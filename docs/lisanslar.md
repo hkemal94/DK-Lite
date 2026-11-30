@@ -69,3 +69,9 @@ Kullanılmayan Canva çizimleri (oyunda yok): ilk Türk kahvesi (süslü fincan,
 29 Ekim'de Dondurmacı Kızlar'dan alınan geçici 3B resimler (müşteriler, külahlar,
 sundae, krem şanti, yazar kasa, külah figürü, üniformalı çalışan) 7. pakette
 kaldırıldı; yerlerine yukarıdaki çizimler geldi.
+
+## Uygulama ikonu
+
+| Dosya | Ne | Kaynak | Lisans |
+|---|---|---|---|
+| `public/ikon/ikon-1024.png` ve boyları (`ikon-512`, `ikon-192`, `ikon-32`, `ikon-16`, `favicon.ico`, `apple-touch-icon`) | Uygulama ikonu (30 Kasım 2026) | Kems Ajans hazırladı, Kemal onayladı; ortadaki külahlı logo Kemal'in logosu, değiştirilmedi. Boylar `araclar/ikon-boyutlari.py` ile | Kemal'in (Kems Company) |
