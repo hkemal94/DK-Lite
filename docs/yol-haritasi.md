@@ -13,6 +13,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 30 Kasım (öneri; `ajans/lokasyon-14`; tasarım belgesi 0.52): **14. lokasyon, bölüm 391–420** (adı [Kemal]; ekranda "Lokasyon 14"). Zorluk testere dişi: lokasyonun başı biraz kolay (müşteri 19, bant 9), 30 bölümde 390'ın düzeyine çıkar; kural sonraki lokasyonlar için de ayar dosyasında (her lokasyonda biraz yüksekten başlar). Yeni öğe: **üç çeşit isteyen müşteri** (adı [Kemal]), 391'de "Yeni!" penceresiyle. Yeni hediye ürün yok (Kemal seçecek). Sayılar DENEME. 0–390'ın dizilimi değişmedi. Gerçek telefonda denenmedi.
 - 30 Kasım (öneri; `ajans/belge-temizligi`): yalnız belge. README'deki eski "30 bölüm" ve sahil yolu bölüm haritası anlatımı güncellendi: 390 bölüm (13 lokasyon × 30, sayı `src/veri/oyun-ayarlari.json`'dan sayıldı) ve 0. öğretici bölüm, kutulu bölüm ekranı. Oyunda değişiklik yok.
 - 30 Kasım (öneri; `ajans/uygulama-ikonu`; tasarım belgesi 0.51): uygulama ikonu (Kemal onayladı) ve "ana ekrana ekle" için manifest. Gerçek telefonda denenmedi.
 - 27 Kasım (öneri; `ajans/pul-kaydi`; tasarım belgesi 0.49): pul koleksiyonunun kayıt yapısı geldi, kart oyunundaki düzenle aynı: `src/pul/seri.ts` (her ay bir pul, çeyrekte 3+1 hesabı) ve `src/pul/pullar.ts` (pul görsellerinin kaydı; anahtarlar `YYYY-AA` ve `YYYY-Q1`..`Q4`). DK Lite'ın onaylı pulu yok, kayıt boş; uydurma pul ya da görsel yok. Ekranda değişiklik yok: pul ekranı ve pulun kazanılması sonraki iş. KKM → Pullar ajansın `kkm/pullar.json`'unu okur; orada DK Lite satırı zaten var.
@@ -173,7 +174,8 @@ kez kazanılınca "Yeni ürün!" olarak açılır).
 
 ### Bölüm 51 ve sonrası
 
-- Durum: yok. Kemal (29 Ekim): ileride yaklaşık 500 bölüm; 5 Kasım: "şu an için" 50.
+- Durum: 420 bölüm (14 lokasyon). Kemal (30 Kasım): 4 yeni lokasyon, 120 bölüm, 510'a kadar; testere dişi zorluk, yeni hediye ürünler, üç yeni öğe (tasarım belgesi 0.52). Yapılan: 14. lokasyon (391–420) ve üç çeşit isteyen müşteri. Sırada, her biri ayrı PR: 15. lokasyon (421–450) ve kilitli bant yeri; 16. lokasyon (451–480) ve çabuk bozulan ürün; 17. lokasyon (481–510). Hediye ürünler Kemal seçince.
+- (Eski) Kemal (29 Ekim): ileride yaklaşık 500 bölüm; 5 Kasım: "şu an için" 50.
 - Bölüm sayısı yalnız `BOLUM_SAYISI` ile artar; Bölümler ekranı, kayıt ve zorluk kendiliğinden uyar.
 - Kemal'in kararı gereken: kaç bölüme çıkılacak; çok bölümde Bölümler ekranı sayfalara bölünsün mü (Kemal, 5 Kasım: "Bilmem, şu an oyun güzel"; bekliyor). Elle yapılmış bölümler bitince ne olacağı kapandı: sonsuz bölümler (tasarım belgesi 0.50).
 
@@ -417,6 +419,7 @@ Not (5 Kasım 2026): sandık, market, altın ve yeni malzeme kazanma artık "Ner
 
 ## Kemal'in kararını bekleyenler
 
+- Yeni bölümler (30 Kasım; tasarım belgesi 0.52): üç çeşit isteyen müşterinin adı; 14. lokasyonun adı (künyeden aday listesi gelecek); hangi yeni hediye ürünler; 391–420'nin DENEME sayıları ("kolay / zor / tamam").
 - Büyük paketin deneme sayıları: bölüm uzunluğu (müşteri sayısı, adet), sabır çubuğunun renk eşikleri, seri ek puanı (3. doğru gönderimden itibaren +2) (30 Ekim).
 - Bölüm sonu fişindeki teşekkür satırının yazısı [Kemal] (30 Ekim).
 - İki çeşit isteyen müşterilerin, tatlıların ve içeceklerin hangi bölümde başladığı: deneme değeri konacak, Kemal oynayıp söyler (29 Ekim).

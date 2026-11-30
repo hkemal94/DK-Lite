@@ -129,6 +129,8 @@ const EN: Record<string, string> = {
   'Bu topun ne olduğu sütunun en üstüne gelince görünür.': 'You will see what this scoop is when it reaches the top of its column.',
   'Şimşekli müşterinin acelesi var: sabrı kısa, ama ek puan verir.': 'Customers with a lightning bolt are in a hurry: less patience, but bonus points.',
   'Kilitli sütun {0} müşteri karşılanınca açılır.': 'The locked column opens after {0} customer(s) are served.',
+  'Bu müşteri üç çeşit ister; üçü de tamamlanınca gider.': 'This customer wants three kinds; they leave once all three are done.',
+  '[YER TUTUCU: öğe adı]': '[PLACEHOLDER: item name]',
   // Seri, hamle
   'Galibiyet serisi {0}': 'Win streak {0}',
   '+{0} bant yeri': '+{0} belt slots',

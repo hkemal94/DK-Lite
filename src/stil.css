@@ -2682,3 +2682,9 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 .sonsuz-nokta { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--hat); opacity: 0.55; }
 .sonsuz-nokta.simdiki { width: 22px; height: 22px; opacity: 1; box-shadow: 0 0 0 3px var(--sari); }
 .sonsuz-sonraki { text-align: center; font-size: 13px; font-weight: 700; margin-top: -4px; }
+
+/* Üç çeşit isteyen müşterinin tanıtımı (Kemal, 30 Kasım 2026); adı [Kemal], yer tutucu soluk ve küçük. */
+.tanitim-uc { padding: 8px 12px; gap: 8px; }
+.tanitim-uc .istek-satir { position: relative; }
+.tanitim-uc .adet.adet-kose { right: -6px; bottom: -6px; min-width: 18px; font-size: 12px; line-height: 15px; }
+.tanitim-ad { text-align: center; font-size: 12px; opacity: 0.6; margin: -4px 0 6px; }

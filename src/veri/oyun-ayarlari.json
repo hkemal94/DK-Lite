@@ -1,7 +1,7 @@
 {
   "aciklama": "DK Lite oyun ayarları. KKM'deki panel bu dosyayı düzenler; değişiklik öneri (PR) olarak gelir, Kemal birleştirince oyuna girer. Biçimi: docs/ayar-dosyasi.md. Sayıların çoğu DENEME değeridir.",
   "surum": 1,
-  "bolumSayisi": 390,
+  "bolumSayisi": 420,
   "lokasyon": {
     "bolumSayisi": 30,
     "acmaYildizi": 75,
@@ -57,6 +57,10 @@
       {
         "ad": "Lokasyon 13",
         "renk": "#b8641f"
+      },
+      {
+        "ad": "Lokasyon 14",
+        "renk": "#5b6bd1"
       }
     ]
   },
@@ -547,6 +551,28 @@
     "rahatGeri": 3,
     "bantEnAz": 6,
     "ikiCesitEnCok": 0.8,
+    "lokasyonDalgasi": {
+      "aciklama": "Testere dişi (Kemal, 30 Kasım 2026): bu bölümden sonra her lokasyon başında kolay, 30 bölümde zorlaşır; yeni lokasyonda biraz düşer ama bir öncekinden biraz yüksekten başlar. Sayılar DENEME, Kemal onaylamadı.",
+      "bolumden": 391,
+      "baslangic": {
+        "musteri": 19,
+        "cesit": 6,
+        "bantYeri": 9,
+        "ikiCesitOrani": 0.6
+      },
+      "bitis": {
+        "musteri": 22,
+        "cesit": 6,
+        "bantYeri": 8,
+        "ikiCesitOrani": 0.7
+      },
+      "lokasyonBasiArtis": {
+        "musteri": 1,
+        "cesit": 0,
+        "bantYeri": 0,
+        "ikiCesitOrani": 0.02
+      }
+    },
     "yeniOgeler": {
       "buzluTop": {
         "bolum": 31,
@@ -562,6 +588,10 @@
       },
       "kilitliSutun": {
         "bolum": 121
+      },
+      "ucCesitMusteri": {
+        "bolum": 391,
+        "oran": 0.15
       }
     }
   },

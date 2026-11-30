@@ -125,8 +125,25 @@ for (const ad of ['cesit', 'bantYeri', 'ikiCesitOrani']) {
   });
 }
 for (const ad of ['zor', 'cokZor']) if (!b[ad] || !tamSayi(b[ad].musteri) || !tamSayi(b[ad].bantEksik) || !oran(b[ad].ikiCesit)) sorun(`bolumler.${ad}`, 'musteri, bantEksik tam sayı; ikiCesit 0–1 olmalı');
+// Lokasyon dalgası (testere dişi; tasarım belgesi 0.52)
+const d = b.lokasyonDalgasi;
+if (!d) sorun('bolumler.lokasyonDalgasi', 'eksik');
+else {
+  if (!pozitif(d.bolumden) || (pozitif(lok.bolumSayisi) && (d.bolumden - 1) % lok.bolumSayisi !== 0))
+    sorun('bolumler.lokasyonDalgasi.bolumden', `bir lokasyonun ilk bölümü olmalı (1, ${(lok.bolumSayisi || 30) + 1}, ${2 * (lok.bolumSayisi || 30) + 1} ...)`);
+  for (const blok of ['baslangic', 'bitis', 'lokasyonBasiArtis']) {
+    const v = d[blok] ?? {};
+    for (const ad of ['musteri', 'cesit', 'bantYeri']) {
+      const iyi = blok === 'lokasyonBasiArtis' ? tamSayi(v[ad]) : pozitif(v[ad]);
+      if (!iyi) sorun(`bolumler.lokasyonDalgasi.${blok}.${ad}`, blok === 'lokasyonBasiArtis' ? 'tam sayı olmalı' : 'pozitif tam sayı olmalı');
+    }
+    const o = v.ikiCesitOrani;
+    if (blok === 'lokasyonBasiArtis' ? typeof o !== 'number' || o < -1 || o > 1 : !oran(o)) sorun(`bolumler.lokasyonDalgasi.${blok}.ikiCesitOrani`, '0 ile 1 arasında olmalı');
+  }
+  if (pozitif(d.baslangic?.cesit) && pozitif(d.bitis?.cesit) && Math.max(d.baslangic.cesit, d.bitis.cesit) > 6) sorun('bolumler.lokasyonDalgasi', 'çeşit en çok 6 olabilir');
+}
 const y = b.yeniOgeler ?? {};
-for (const ad of ['buzluTop', 'gizliTop', 'aceleciMusteri', 'kilitliSutun']) {
+for (const ad of ['buzluTop', 'gizliTop', 'aceleciMusteri', 'kilitliSutun', 'ucCesitMusteri']) {
   if (!y[ad] || !pozitif(y[ad].bolum) || y[ad].bolum > a.bolumSayisi) sorun(`bolumler.yeniOgeler.${ad}`, `bölüm 1 ile ${a.bolumSayisi} arasında olmalı`);
   if (ad !== 'kilitliSutun' && !oran(y[ad]?.oran)) sorun(`bolumler.yeniOgeler.${ad}`, 'oran 0 ile 1 arasında olmalı');
 }

@@ -224,9 +224,42 @@ function sayilarlaZorluk(no: number): BolumZorlugu & { cesit?: number } {
   return t;
 }
 
-// Düz artan taban: 1–10 tablo, sonrası kural (29 Ekim'den beri).
+// ---------- Lokasyon dalgası: testere dişi (Kemal, 30 Kasım 2026) ----------
+// "Testere dişi gibi": 391. bölümden (14. lokasyon) sonra her lokasyonun başı kolay, 30 bölümde
+// zorlaşır; yeni lokasyonda biraz düşer, ama her seferinde bir öncekinden biraz yüksekten başlar.
+// Lokasyonun k. sırası (0: dalganın ilk lokasyonu) için başlangıç ve bitiş değerleri
+// `lokasyonBasiArtis` × k kadar yukarı kayar; aradaki bölümler düz çizgiyle artar (yuvarlanır).
+// 10'luk dalga (zor, rahat, çok zor) bunun üstüne eskisi gibi biner. Sayılar DENEME, Kemal onaylamadı.
+// 0–390 bu kurala girmez; dizilimleri değişmez.
+const DALGA = AYAR.bolumler.lokasyonDalgasi;
+type DalgaDegeri = { musteri: number; cesit: number; bantYeri: number; ikiCesitOrani: number };
+export const DALGA_BOLUMU: number = DALGA.bolumden;
+function dalgaZorlugu(no: number): BolumZorlugu {
+  const boy: number = AYAR.lokasyon.bolumSayisi; // bir lokasyondaki bölüm (30)
+  const sira = no - DALGA.bolumden; // dalganın ilk bölümünden kaç bölüm sonra (0'dan)
+  const k = Math.floor(sira / boy); // dalgadaki kaçıncı lokasyon (0'dan)
+  const f = boy > 1 ? (sira % boy) / (boy - 1) : 1; // lokasyonda ne kadar ilerledi (0–1)
+  const deger = (ad: keyof DalgaDegeri) => {
+    const bas = DALGA.baslangic[ad] + k * DALGA.lokasyonBasiArtis[ad];
+    const son = DALGA.bitis[ad] + k * DALGA.lokasyonBasiArtis[ad];
+    return bas + (son - bas) * f;
+  };
+  return {
+    sutun: KURAL.sutun,
+    urunler: [],
+    cesit: Math.min(6, Math.round(deger('cesit'))),
+    musteri: Math.round(deger('musteri')),
+    istekEnAz: KURAL.istekEnAz,
+    istekEnCok: KURAL.istekEnCok,
+    bantYeri: Math.max(7, Math.round(deger('bantYeri'))),
+    ikiCesitOrani: Math.min(IKI_CESIT_EN_COK, Math.round(deger('ikiCesitOrani') * 100) / 100),
+  };
+}
+
+// Düz artan taban: 1–10 tablo, sonrası kural (29 Ekim'den beri); 391'den sonra lokasyon dalgası.
 function tabanZorluk(no: number): BolumZorlugu {
   if (no <= BOLUM_ZORLUKLARI.length) return BOLUM_ZORLUKLARI[no - 1];
+  if (no >= DALGA.bolumden) return dalgaZorlugu(no);
   const cesit = kuralCesit(no);
   return {
     sutun: KURAL.sutun, // sabit (Kemal'in 22 Ekim kararıyla tabloda da 4'te kaldı)
@@ -272,7 +305,7 @@ const KADEMELER: BolumTuru[] = ['cok-zor', 'zor', 'normal', 'rahat'];
 export function sonsuzKolaylikEnCok(asama: number): number {
   return KADEMELER.length - 1 - KADEMELER.indexOf(sonsuzTuru(asama));
 }
-// Sonsuz bölümün zorluğu: numaralı bölümlerin en üst zorluğu (son 10'luk dilim, 390 için 381–390);
+// Sonsuz bölümün zorluğu: numaralı bölümlerin en üst zorluğu (son 10'luk dilim; 420 için 411–420);
 // aşama ilerledikçe artmaz, yalnız dalga sürer. `kolaylik`: kurulamayınca kaç kademe kolaylaştı.
 // Ürünler bütün açılmış ürünlerden, numaralı bölümlerdeki dönüşümlü seçimle; sıra `donus`tan gelir.
 export function sonsuzZorlugu(asama: number, donus: number, kolaylik = 0): BolumZorlugu {
@@ -501,13 +534,20 @@ export const ACELECI_EK_PUAN_ORANI = 0.5; // DENEME: istediği topların puanın
 export const KILITLI_SUTUN_BOLUMU: number = YENI_OGE.kilitliSutun.bolum;
 export const KILIT_ACAN_MUSTERI = 1;
 
+// Üç çeşit isteyen müşteri (14. lokasyon, 391. bölümden; Kemal, 30 Kasım 2026: yeni lokasyonların
+// her birine bir yeni öğe; adı [Kemal]). İsteği üç farklı çeşide bölünür, her birinden en az bir tane.
+// Oran DENEME, Kemal onaylamadı.
+export const UC_CESIT_BOLUMU: number = YENI_OGE.ucCesitMusteri.bolum;
+export const UC_CESIT_ORANI: number = YENI_OGE.ucCesitMusteri.oran; // DENEME: müşterilerin kabaca bu kadarı
+
 // Mahallenin ilk bölümünde "Yeni!" penceresiyle tanıtılan öğe.
-export type YeniOge = 'buzlu' | 'gizli' | 'aceleci' | 'kilitli';
+export type YeniOge = 'buzlu' | 'gizli' | 'aceleci' | 'kilitli' | 'uc-cesit';
 export function bolumdeTanitilanOge(no: number): YeniOge | null {
   if (no === BUZLU_TOP_BOLUMU) return 'buzlu';
   if (no === GIZLI_TOP_BOLUMU) return 'gizli';
   if (no === ACELECI_BOLUMU) return 'aceleci';
   if (no === KILITLI_SUTUN_BOLUMU) return 'kilitli';
+  if (no === UC_CESIT_BOLUMU) return 'uc-cesit';
   return null;
 }
 

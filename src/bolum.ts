@@ -51,6 +51,8 @@ import {
   ORTAK_SIRA_ART_ARDA_EN_COK,
   SUTUNDA_GORUNEN_TOP,
   TEK_SEFERDE_TOP,
+  UC_CESIT_BOLUMU,
+  UC_CESIT_ORANI,
   URUNLER,
   SONSUZ_DENEME_SINIRI,
   SONSUZ_OGE_NO,
@@ -66,7 +68,7 @@ export interface IstekParcasi {
   adet: number;
 }
 
-// Bir müşterinin isteği: bir ya da iki çeşit, her birinden birkaç tane.
+// Bir müşterinin isteği: bir, iki ya da (391'den) üç çeşit, her birinden birkaç tane.
 export interface Istek {
   parcalar: IstekParcasi[];
 }
@@ -179,9 +181,15 @@ function tekTekKaristir(r: Uretec, sayilar: number[], enCok: number): number[] |
   return dizi;
 }
 
-function bolumTaslagi(no: number, r: Uretec, z: BolumZorlugu = bolumZorlugu(no)): Taslak | null {
+// `ogeNo`: yeni öğe eşiklerinin denetlendiği numara (sonsuzda SONSUZ_OGE_NO); `tanitimNo`: öğenin
+// tanıtıldığı bölümse öğe mutlaka görünür (sonsuzda -1).
+function bolumTaslagi(no: number, r: Uretec, z: BolumZorlugu = bolumZorlugu(no), ogeNo = no, tanitimNo = no): Taslak | null {
   const urunler = z.urunler.map(urunSirasi);
   const n = urunler.length;
+  // Üç çeşit isteyen müşteri (391'den; tasarım belgesi 0.52). Eşikten önce üreteçten fazladan sayı
+  // çekilmez: 0–390'ın dizilimi değişmez. Tanıtım bölümünde 2. müşteri mutlaka üç çeşit ister.
+  const ucAcik = ogeNo >= UC_CESIT_BOLUMU && n >= 3;
+  const ucTanitim = tanitimNo === UC_CESIT_BOLUMU;
   // Müşteriler: art arda gelen iki müşterinin ilk istediği çeşit aynı olmaz.
   const musteriler: Istek[] = [];
   for (let i = 0; i < z.musteri; i++) {
@@ -190,7 +198,22 @@ function bolumTaslagi(no: number, r: Uretec, z: BolumZorlugu = bolumZorlugu(no))
       k = rastgeleTam(r, 0, n - 1);
     }
     const adet = rastgeleTam(r, z.istekEnAz, z.istekEnCok);
-    if (n > 1 && adet >= 2 && r() < z.ikiCesitOrani) {
+    if (ucAcik && adet >= 3 && ((ucTanitim && i === 1) || r() < UC_CESIT_ORANI)) {
+      // Üç çeşit: toplam adet üçe bölünür, her birinden en az bir tane.
+      let k2 = rastgeleTam(r, 0, n - 1);
+      while (k2 === k) k2 = rastgeleTam(r, 0, n - 1);
+      let k3 = rastgeleTam(r, 0, n - 1);
+      while (k3 === k || k3 === k2) k3 = rastgeleTam(r, 0, n - 1);
+      const ilk = rastgeleTam(r, 1, adet - 2);
+      const ikinci = rastgeleTam(r, 1, adet - ilk - 1);
+      musteriler.push({
+        parcalar: [
+          { cesit: urunler[k], adet: ilk },
+          { cesit: urunler[k2], adet: ikinci },
+          { cesit: urunler[k3], adet: adet - ilk - ikinci },
+        ],
+      });
+    } else if (n > 1 && adet >= 2 && r() < z.ikiCesitOrani) {
       // İki çeşit: toplam adet ikiye bölünür, her birinden en az bir tane.
       let k2 = rastgeleTam(r, 0, n - 1);
       while (k2 === k) k2 = rastgeleTam(r, 0, n - 1);
@@ -436,7 +459,7 @@ export function sonsuzBolumKur(asama: number, seriTohumu: number): Bolum {
       z = sonsuzZorlugu(asama, donus, kolaylik);
       buKademede = 0;
     }
-    const b = bolumTaslagi(asama, r, z);
+    const b = bolumTaslagi(asama, r, z, SONSUZ_OGE_NO, -1);
     const yol = b ? cozumHamlesi(b, kilitliSutun) : null;
     if (b && yol !== null) {
       const bolum = bolumuTamamla(b, yol, o, deneme, kilitliSutun, SONSUZ_OGE_NO, -1);

@@ -30,6 +30,21 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.52 Yeni bölümler: 14. lokasyon, testere dişi zorluk, üç çeşit isteyen müşteri (Kemal, 30 Kasım 2026; öneri, `ajans/lokasyon-14`)
+
+- Kemal'in cevapları (30 Kasım; ajansın planı Kems-Ajans `oneriler/oyun-30-11-2026-dk-lite-yeni-bolumler.md`): **4 yeni lokasyon, 120 bölüm** (510'a kadar; sayılar DENEME); zorluk **"testere dişi gibi"**: her lokasyonun başı kolay, 30 bölümde zorlaşır; yeni lokasyonda biraz düşer, ama her seferinde bir öncekinden biraz yüksekten başlar; **yeni hediye ürünler** (hangi ürünler: Kemal seçecek) ve **yeni öğe**: üçü de ("üçü de müthiş"): üç çeşit isteyen müşteri, kilitli bant yeri, çabuk bozulan ürün; her yeni lokasyona bir tane. Adlar [Kemal] (lokasyon adları için künyeden aday listesi gelecek).
+- **Bu adımda yalnız ilk yeni lokasyon:** 14. lokasyon, bölüm 391–420. Toplam 420 bölüm. Adı "Lokasyon 14" (öbür adsızlar gibi; [Kemal]); rengi ekip seçti (çivit, `#5b6bd1`; DENEME). Kilidi öbürleri gibi toplam yıldızla (13 × 75). Lokasyon kartı albümde 14. kart olarak gelir, bitince para verir (0.39, 0.43).
+- **Testere dişi** (ayar dosyası `bolumler.lokasyonDalgasi`; bütün yeni lokasyonlar için kural, oyunda bugün yalnız 14 açık): 391'den sonra her lokasyonun 1. bölümü "başlangıç", 30. bölümü "bitiş" değerinde; aradakiler düz artar. Sonraki her lokasyonda ikisi de `lokasyonBasiArtis` kadar yukarı kayar. 10'luk dalga (5. zor, 6. rahat, 10. çok zor ve sandık; 0.27) üstüne eskisi gibi biner. DENEME sayılar:
+  - 14. lokasyon: müşteri 19 → 22, çeşit 6, bant yeri 9 → 8, iki çeşit oranı 0,60 → 0,70 (390'da müşteri 22 ve bant 8 idi; 391'de biraz düşer).
+  - Her yeni lokasyonda: müşteri +1, iki çeşit oranı +0,02 (15. lokasyon 20 → 23 gibi; iki çeşit oranı en çok 0,8).
+  - Çeşit 6'da kalır (4 sütunla daha fazlası sütunları tıkar; 29 Ekim'den beri sınır).
+- **Üç çeşit isteyen müşteri** (adı [Kemal]; ekranda "[YER TUTUCU: öğe adı]"): 391'den sonra müşterilerin kabaca %15'i (DENEME) istediği toplamı üç farklı çeşide böler, her birinden en az bir tane. Balonda üç simge yan yana, kalan adetler köşede küçük rozette (0.37'deki iki çeşit balonu gibi; simgeler balona sığacak kadar küçülür). 391. bölümde "Yeni!" penceresiyle tanıtılır; o bölümde 2. müşteri mutlaka üç çeşit ister. Sürekli Mod'da da gelir.
+- **Hediye ürünler:** bu adımda yeni ürün yok; hangi ürünlerin geleceğini **Kemal seçecek**, çizimleri gelince hediye sırasına girer (ayar dosyası `hediyeler`).
+- **Değişmeyenler:** 0–390'ın dizilimi birebir aynı (önce/sonra karşılaştırıldı: bütün bölümlerin kurulmuş hâli aynı). Kayıt aynı; 390'ı bitirmiş oyuncuda 391 açılır, Sürekli Mod girişi 420 bitene kadar kapanır, süren seri saklanır (0.50).
+- **Sürekli Mod'a etkisi:** sonsuz bölümler en üst dilimin zorluğunu alır (bugün 411–420; önceden 381–390) ve üç çeşit isteyen müşteri orada da gelir; 14 lokasyonun rengi döner. Bu yüzden süren bir serinin sıradaki aşamaları önceki sürümden farklı dizilimle kurulur.
+- **Deneme (30 Kasım, bilgisayarda):** 0–420'nin hepsi kazanma yolu bulunarak kuruluyor (bölümü kuran çözücü; 391–420'de en çok 5 deneme, en uzun 0,3 sn). Kaba otomatik oyuncu (sabır ve erime yok sayılır, açgözlü seçer; dikkatli bir insan kadar iyi değil, yalnız karşılaştırma için): 361–390'da 11/30, 391–420'de 13/30 kazandı; yani 14. lokasyon 13. lokasyondan sert değil. Ekran denetimi (`araclar/ekran-denetimi.cjs`; 5 yeni durum: 14. lokasyonun Bölümler sayfası, 391 tanıtımı, 391 oyunda, lokasyon kartı, albüm) iki telefon boyutu ve iki dilde 176 durum, sorun 0. Telefon boyunda görüntüler: `docs/ekran/lokasyon-14/`. Gerçek telefonda denenmedi.
+- **Sıradakiler** (her biri ayrı PR): 15. lokasyon (421–450) ve kilitli bant yeri; 16. lokasyon (451–480) ve çabuk bozulan ürün; 17. lokasyon (481–510) ve üçüncü öğenin sonrası. Hangi öğenin hangi lokasyona gideceği sırası ajansın önerisi; Kemal değiştirebilir.
+
 ### 0.51 Uygulama ikonu (Kemal, 30 Kasım 2026)
 
 - Bütün oyunlar için ortak dilde, Google Play'e hazır ikonlar (ajans hazırladı; Kemal onayladı: "ikisine de koysun"). DK Lite'ınki: mor zemin, ince çift sarı çerçeve, Kemal'in külahlı logosu hiç değişmeden ortada, sağ altta sarı "Lite" etiketi.
@@ -1003,6 +1018,7 @@ Oyuncu bölümün nerede olduğunu üst şeritten görür (3. pakette denendi):
 
 ## 7. Açık sorular
 
+- **Yeni bölümler (0.52):** üç çeşit isteyen müşterinin adı [Kemal]; 14. lokasyonun adı [Kemal] (künyeden aday listesi gelecek); yeni hediye ürünler hangileri (Kemal seçecek); 391–420'nin DENEME sayıları (müşteri, bant, iki ve üç çeşit oranı) Kemal oynayınca kesinleşir.
 - **Gerçek parayla can satışı** (Kemal, 9 Kasım 2026: "Canı gerçek parayla satabiliriz sonrasında"): yayın döneminde. Kemal'e sorulacaklar: fiyat ve paketler, hangi mağazalar, oyun içi parayla can alma kalsın mı.
 
 Karar Kemal'in; karar verilince bölüm 0'a taşınır. 21 Ekim cevaplarıyla

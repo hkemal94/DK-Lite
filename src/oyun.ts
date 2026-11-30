@@ -214,6 +214,7 @@ const TANITIM_YAZISI: Record<YeniOge, string> = {
   gizli: t('Bu topun ne olduğu sütunun en üstüne gelince görünür.'),
   aceleci: t('Şimşekli müşterinin acelesi var: sabrı kısa, ama ek puan verir.'),
   kilitli: t('Kilitli sütun {0} müşteri karşılanınca açılır.', KILIT_ACAN_MUSTERI),
+  'uc-cesit': t('Bu müşteri üç çeşit ister; üçü de tamamlanınca gider.'),
 };
 // Yardımcı simgeleri (ekibin basit çizimleri; koyu kahve hat, canlı dolgu).
 const YARDIMCI_SVG: Record<Yardimci, string> = {
@@ -276,7 +277,7 @@ interface Top {
 }
 
 interface MusteriYeri {
-  parcalar: { cesit: number; kalan: number; ilk: number }[]; // bir ya da iki çeşit; her birinden kalan adet (ilk: istediği adet)
+  parcalar: { cesit: number; kalan: number; ilk: number }[]; // bir, iki ya da üç çeşit; her birinden kalan adet (ilk: istediği adet)
   durum: 'bekliyor' | 'bitti' | 'gitti'; // gitti: sabrı bitti, istediğini alamadan gitti
   bittigiAn: number;
   gelisAn: number; // geldiği an (oyunun saatiyle); sabır buradan sayılır
@@ -1221,6 +1222,21 @@ export class Oyun {
       rozet.innerHTML = SIMSEK_SVG;
       balon.append(satir, rozet);
       sahne.appendChild(balon);
+    } else if (oge === 'uc-cesit') {
+      // Üç çeşit isteyen müşterinin balonu: bölümün ilk üç ürünü yan yana, adetleri köşede.
+      const balon = document.createElement('div');
+      balon.className = 'istek coklu kalabalik tanitim-balon tanitim-uc';
+      this.bolum.urunler.slice(0, 3).forEach((c, i) => {
+        const satir = document.createElement('div');
+        satir.className = 'istek-satir';
+        satir.appendChild(this.topElKur(c, 44));
+        const adet = document.createElement('span');
+        adet.className = 'adet adet-kose';
+        adet.textContent = `×${[1, 2, 1][i]}`;
+        satir.appendChild(adet);
+        balon.appendChild(satir);
+      });
+      sahne.appendChild(balon);
     } else {
       const k = document.createElement('div');
       k.className = 'sutun-kilit tanitim-kilit';
@@ -1230,12 +1246,20 @@ export class Oyun {
     const not = document.createElement('div');
     not.className = 'odul-not tanitim-not';
     not.textContent = TANITIM_YAZISI[oge];
+    // 391'den sonraki öğelerin adı ekranda yer tutucu (adı [Kemal]; Kemal, 30 Kasım 2026).
+    kutu.appendChild(sahne);
+    if (oge === 'uc-cesit') {
+      const ad = document.createElement('div');
+      ad.className = 'tanitim-ad';
+      ad.textContent = t('[YER TUTUCU: öğe adı]');
+      kutu.appendChild(ad);
+    }
     const tamam = odulTamam();
     tamam.addEventListener('click', () => {
       ort.remove();
       this.duraklatildi = false;
     });
-    kutu.append(sahne, not, tamam);
+    kutu.append(not, tamam);
     this.kok.appendChild(ort);
   }
 
