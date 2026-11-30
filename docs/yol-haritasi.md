@@ -13,6 +13,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 30 Kasım (öneri; `ajans/belge-temizligi`): yalnız belge. README'deki eski "30 bölüm" ve sahil yolu bölüm haritası anlatımı güncellendi: 390 bölüm (13 lokasyon × 30, sayı `src/veri/oyun-ayarlari.json`'dan sayıldı) ve 0. öğretici bölüm, kutulu bölüm ekranı. Oyunda değişiklik yok.
 - 30 Kasım (öneri; `ajans/uygulama-ikonu`; tasarım belgesi 0.51): uygulama ikonu (Kemal onayladı) ve "ana ekrana ekle" için manifest. Gerçek telefonda denenmedi.
 - 27 Kasım (öneri; `ajans/pul-kaydi`; tasarım belgesi 0.49): pul koleksiyonunun kayıt yapısı geldi, kart oyunundaki düzenle aynı: `src/pul/seri.ts` (her ay bir pul, çeyrekte 3+1 hesabı) ve `src/pul/pullar.ts` (pul görsellerinin kaydı; anahtarlar `YYYY-AA` ve `YYYY-Q1`..`Q4`). DK Lite'ın onaylı pulu yok, kayıt boş; uydurma pul ya da görsel yok. Ekranda değişiklik yok: pul ekranı ve pulun kazanılması sonraki iş. KKM → Pullar ajansın `kkm/pullar.json`'unu okur; orada DK Lite satırı zaten var.
 - 22 Kasım (öneri; `ajans/aylik-gorev-kararlari`; tasarım belgesi 0.49): yalnız belge. Kemal'in KKM'deki cevapları ayın görevine işlendi: sayılar ajansın DENEME sayıları, web denemesinden sonra düzeltilir (10 ilk kez kazanılan bölüm, 100 müşteri, 5 üç yıldızlı bölüm, üst üste 5 kazanç); "ay" takvim ayı (telefonun tarihi, ayın 1'inde yeni görev); geçen ayın görevi sonradan bitirilebilir, kaldığı yerden sürer. Üç soru 7. bölümden çıktı. Oyunda değişiklik yok.

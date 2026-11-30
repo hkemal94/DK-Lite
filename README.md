@@ -1,7 +1,7 @@
 # DK Lite
 
 Dondurmacı Kızlar'ın küçük, sade bulmaca sürümü (Kems Company).
-Aşama: güncel durum `docs/yol-haritasi.md` → "Neredeyiz"de (3 Kasım 2026: 30 bölüm, parlak çizgi film görselleri, sahil yolu bölüm ekranı).
+Aşama: güncel durum `docs/yol-haritasi.md` → "Neredeyiz"de (30 Kasım 2026: 390 bölüm ve 0. öğretici bölüm, 13 lokasyon, kutulu bölüm ekranı).
 
 - Tasarım belgesi: `docs/tasarim-belgesi.md`
 - Yol haritası: `docs/yol-haritasi.md`
@@ -16,7 +16,7 @@ Telefonda şu bağlantıyı aç: https://hkemal94.github.io/DK-Lite/
 
 - Numaralı bölümler: oyun açılınca kaldığın bölüm doğrudan başlar (ilk
   açılışta Bölüm 1). Üst şeritte solda "Bölüm 3" gibi bölüm numarası yazar.
-  Her bölüm biraz daha zor. 30 bölüm var (önce 10'du; 11–30. bölümlerin zorluğu deneme); sayı senin kararın.
+  Her bölüm biraz daha zor. 390 bölüm var: 13 lokasyon, her birinde 30 bölüm (9 Kasım 2026, tasarım belgesi 0.47); ayrıca 0. bölüm öğretici. Sayılar deneme değeridir (`src/veri/oyun-ayarlari.json`); sayı senin kararın.
 - Aynı bölüm her açılışta aynı başlar (sütunlar ve saklı yerden gelen
   topların sırası aynı); müşterilerin hangi yere ve kaç saniye arayla
   geldiği yine değişir.
@@ -24,14 +24,12 @@ Telefonda şu bağlantıyı aç: https://hkemal94.github.io/DK-Lite/
   kazandığın en iyi yıldız telefonda saklanır; sayfayı kapatıp açınca
   kaldığın yerden sürer. Telefon saklamaya izin vermezse oyun yine açılır,
   Bölüm 1'den.
-- "Bölümler" bölüm haritasını açar (giriş ekranında, duraklatmada, bölüm
-  sonunda; oyun sırasında "Bölüm 3" yazısına dokununca da). Haritada
-  Düzada'nın kaba biçimi, Sahil Yolu ve 30 bölüm noktası var: 1. bölüm
-  Liman'da Dondurmacı Kızlar'ın önünde, yol Stadyum ve Çiftlik'ten geçip
-  İskele'de biter. Geçilen bölüm koyu mor ve altında yıldızları, sıradaki
-  sarı, kilitli olanlar soluk (dokununca başlamaz). Açık bir bölüme
-  dokununca o bölüm başlar. Sol üstteki "Geri" haritanın açıldığı yere
-  döner.
+- "Bölümler" bölüm seçme ekranını açar (giriş ekranında, duraklatmada, bölüm
+  sonunda; oyun sırasında "Bölüm 3" yazısına dokununca da). Bölümler sabit
+  mor zeminin üstünde numaralı kutular, her lokasyon kendi sayfasında (30 bölüm;
+  tasarım belgesi 0.24, 0.47). Geçilen bölüm mor ve altında yıldızları, sıradaki
+  sarı, kilitli olanlar soluk (dokununca başlamaz). Açık bir bölüme dokununca
+  o bölüm başlar.
 - Üstte müşteriler (aynı anda en çok 5) ve her birinin istediği çeşit (harf) ve adet.
   Bölüm birkaç müşteriyle başlar, ötekiler arayla gelir; giden müşterinin
   yerine yenisi birkaç saniye sonra gelir.
