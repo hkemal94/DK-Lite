@@ -333,7 +333,7 @@
   },
   "magaza": {
     "yardimciFiyati": 100,
-    "canFiyati": 80,
+    "canFiyati": 90,
     "temaFiyati": 500,
     "kostumFiyati": 800,
     "temalar": [
@@ -398,7 +398,7 @@
         "istekEnAz": 2,
         "istekEnCok": 4,
         "bantYeri": 12,
-        "ikiCesitOrani": 0.0
+        "ikiCesitOrani": 0
       },
       {
         "sutun": 4,
@@ -407,7 +407,7 @@
         "istekEnAz": 2,
         "istekEnCok": 4,
         "bantYeri": 12,
-        "ikiCesitOrani": 0.0
+        "ikiCesitOrani": 0
       },
       {
         "sutun": 4,
@@ -416,7 +416,7 @@
         "istekEnAz": 3,
         "istekEnCok": 4,
         "bantYeri": 12,
-        "ikiCesitOrani": 0.0
+        "ikiCesitOrani": 0
       },
       {
         "sutun": 4,
@@ -425,7 +425,7 @@
         "istekEnAz": 3,
         "istekEnCok": 4,
         "bantYeri": 12,
-        "ikiCesitOrani": 0.0
+        "ikiCesitOrani": 0
       },
       {
         "sutun": 4,
@@ -434,7 +434,7 @@
         "istekEnAz": 3,
         "istekEnCok": 4,
         "bantYeri": 12,
-        "ikiCesitOrani": 0.0
+        "ikiCesitOrani": 0
       },
       {
         "sutun": 4,
