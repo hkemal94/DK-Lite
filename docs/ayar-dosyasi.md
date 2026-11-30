@@ -20,7 +20,7 @@ Bu belge panelin düzenleyeceği dosyayı anlatır. Panelin kendisi KKM deposund
 ## Alanlar
 
 ### `bolumSayisi`
-Toplam bölüm (0. bölüm hariç). Şu an 390. Lokasyon sayısı × lokasyondaki bölümden fazla olamaz.
+Toplam bölüm (0. bölüm hariç). Şu an 420. Lokasyon sayısı × lokasyondaki bölümden fazla olamaz.
 
 ### `lokasyon`
 - `bolumSayisi`: bir lokasyonda kaç bölüm (30).
@@ -72,8 +72,12 @@ Sırayla `{ "urun": id, "bolum": n }`. Ürün, `bolum` ilk kez kazanılınca aç
   - `istekEnAz`, `istekEnCok`, `sutun`: sabit.
 - `zor` (her 10'luk dilimin 5. bölümü), `cokZor` (10. bölümü, sandıklı): `musteri` fazla, `bantEksik`,
   `ikiCesit` artışı. `rahatGeri`: 6. bölüm kaç bölüm önceki kadar kolay. `bantEnAz`, `ikiCesitEnCok`: sınırlar.
-- `yeniOgeler`: `buzluTop`, `gizliTop`, `aceleciMusteri` (`bolum`: ilk geldiği bölüm, o bölümde "Yeni!"
-  penceresiyle tanıtılır; `oran`: 0–1), `kilitliSutun` (`bolum`).
+- `lokasyonDalgasi` (testere dişi; tasarım belgesi 0.52): `bolumden` (bir lokasyonun ilk bölümü, 391) sonrası
+  bu kuralla kurulur. `baslangic` ve `bitis`: lokasyonun 1. ve 30. bölümündeki `musteri`, `cesit` (en çok 6),
+  `bantYeri`, `ikiCesitOrani`; aradakiler düz artar. `lokasyonBasiArtis`: sonraki her lokasyonda ikisine eklenen
+  (tam sayı; oran −1–1). 10'luk dalga (`zor`, `cokZor`, `rahatGeri`) üstüne biner. `aciklama` yalnız not.
+- `yeniOgeler`: `buzluTop`, `gizliTop`, `aceleciMusteri`, `ucCesitMusteri` (`bolum`: ilk geldiği bölüm, o bölümde
+  "Yeni!" penceresiyle tanıtılır; `oran`: 0–1), `kilitliSutun` (`bolum`).
 
 ### `sonsuz` (sonsuz bölümler; tasarım belgesi 0.50)
 - `asamaBasiArtis`: seri puanında aşama katsayısı `1 + (aşama − 1) × artış` (0,5: Aşama 2 ×1,5, Aşama 3 ×2). 0 ya da pozitif. Yarım kat (0,5): Kemal 17 Kasım.

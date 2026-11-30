@@ -59,6 +59,12 @@ const DURUMLAR = [
   ['oyun-23-coklu-istek', kayitKur({ acik: 23, kadar: 22 }), 'o.bolumBaslat(23)', 2500],
   ['oyun-91-aceleci', kayitKur({ acik: 91, kadar: 90 }), "o.bolumBaslat(91); document.querySelector('#tanitim .odul-tamam')?.click()", 4000],
   ['tanitim-121', kayitKur({ acik: 121, kadar: 120 }), 'o.bolumBaslat(121)', 900],
+  // 14. lokasyon ve üç çeşit isteyen müşteri (tasarım belgesi 0.52).
+  ['bolumler-lokasyon-14', kayitKur({ acik: 391, yildiz: 3, kadar: 390 }), "o.listeAc('giris')", 600],
+  ['tanitim-391', kayitKur({ acik: 391, kadar: 390 }), 'o.bolumBaslat(391)', 900],
+  ['oyun-391-uc-cesit', kayitKur({ acik: 391, kadar: 390 }), "o.bolumBaslat(391); document.querySelector('#tanitim .odul-tamam')?.click()", 3000],
+  ['kart-odul-14', kayitKur({ acik: 420, kadar: 420 }), "o.odulSirasi([() => o.kartPenceresi(13)], false, o.kok)", 900],
+  ['album-kart-14', kayitKur({ acik: 420, kadar: 420 }), "o.albumAc('kart')", 500],
   ['duraklat', kayitKur(), 'o.bolumBaslat(1); o.duraklat()', 900],
   ['birak-onay', kayitKur(), 'o.bolumBaslat(1); o.anaSayfayaDonSor()', 900],
   ['sonuc-kazandi', kayitKur({ seri: 2 }), "o.bolumBaslat(4); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
@@ -83,11 +89,11 @@ const DURUMLAR = [
   ['oyun-tema-gece', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ temalar: ['mor', 'gece'], tema: 'gece' }) }, 'o.bolumBaslat(1)', 2500],
   ['hamle-bitti', kayitKur({ acik: 12, kadar: 11 }), 'o.bolumBaslat(12); o.hamleBittiGoster()', 700],
   // Sonsuz bölümler (tasarım belgesi 0.50): bütün numaralı bölümler bitmiş kayıt.
-  ['bolumler-sonsuz', kayitKur({ acik: 390, kadar: 390 }), "o.listeAc('giris')", 600],
-  ['oyun-sonsuz', kayitKur({ acik: 390, kadar: 390 }), "document.querySelector('#giris-basla').click()", 2500],
-  ['birak-onay-sonsuz', kayitKur({ acik: 390, kadar: 390 }), 'o.sonsuzBaslat(); o.anaSayfayaDonSor()', 900],
-  ['sonuc-sonsuz-kazandi', kayitKur({ acik: 390, kadar: 390 }), "o.sonsuzBaslat(); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
-  ['sonuc-sonsuz-kaybetti', kayitKur({ acik: 390, kadar: 390 }), "o.sonsuzBaslat(); o.bitir('kacti')", 1800],
+  ['bolumler-sonsuz', kayitKur({ acik: 420, kadar: 420 }), "o.listeAc('giris')", 600],
+  ['oyun-sonsuz', kayitKur({ acik: 420, kadar: 420 }), "document.querySelector('#giris-basla').click()", 2500],
+  ['birak-onay-sonsuz', kayitKur({ acik: 420, kadar: 420 }), 'o.sonsuzBaslat(); o.anaSayfayaDonSor()', 900],
+  ['sonuc-sonsuz-kazandi', kayitKur({ acik: 420, kadar: 420 }), "o.sonsuzBaslat(); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
+  ['sonuc-sonsuz-kaybetti', kayitKur({ acik: 420, kadar: 420 }), "o.sonsuzBaslat(); o.bitir('kacti')", 1800],
 ];
 
 // Sayfada çalışan ölçüm: sorunların listesini verir.
