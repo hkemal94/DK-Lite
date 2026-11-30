@@ -30,6 +30,14 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.51 Uygulama ikonu (Kemal, 30 Kasım 2026)
+
+- Bütün oyunlar için ortak dilde, Google Play'e hazır ikonlar (ajans hazırladı; Kemal onayladı: "ikisine de koysun"). DK Lite'ınki: mor zemin, ince çift sarı çerçeve, Kemal'in külahlı logosu hiç değişmeden ortada, sağ altta sarı "Lite" etiketi.
+- Görsele dokunulmadı, yalnız boyutlandırıldı (`araclar/ikon-boyutlari.py`): `public/ikon/` altında 1024 (asıl), 512 (Google Play), 192 (Android ana ekran), 32 ve 16 (sekme), `favicon.ico`, `apple-touch-icon.png` (180). Tek istisna iPhone ikonu: iPhone saydam köşeleri siyaha boyadığı için yalnız o boyda köşeler kenarın moruyla doldu; iPhone köşeyi kendisi yuvarlar.
+- `manifest.webmanifest` eklendi: telefonda "ana ekrana ekle" denince ikon ve "DK Lite" adıyla, tam ekran ve dik açılır. Ad çalışma adı; yayın adı [Kemal].
+- Denendi: tarayıcı manifesti hatasız okuyor, "ana ekrana ekle"ye engel yok, bütün ikon dosyaları açılıyor. Boylar: `docs/ekran/ikon/dk-lite-ikon-boylari.png`. Gerçek telefonda ana ekrana eklenip denenmedi.
+- Not: ikonun asıl PNG'si bu oturuma sıkıştırılmış kopya olarak geldi; asıl dosya gelirse aynı araçla yeniden boyutlandırılır.
+
 ### 0.50 Sonsuz bölümler (Sürekli Mod): numaralı bölümler bitince kaybedene kadar (Kemal, 16 Kasım 2026; belge kesinleşti; kod 16 Kasım; ad, çarpan ve açık soru 3 Kemal 17 Kasım; görev sayımı Kemal 19 Kasım teyit)
 
 - Kemal: "boşu eksiği olmayan, yanana (kaybedene) kadar ilerleyebileceğin mod, kart oyunundaki gibi". Amaç: bütün bölümleri bitiren oyuncu, ayın görevinde "bölüm kazan" geldiğinde görevi doldurabilsin (tekrar oynanan bölüm sayılmaz, 0.49). Modun adı şimdilik "Sürekli Mod" (İngilizcesi "Endless Mode"; çalışma adı; Kemal, 17 Kasım); bu belgede "sonsuz bölümler" de aynı mod için kullanılır. Kemal'in 6 cevabı (S1–S6) aşağıya işlendi; ajansın taslağı: Kems-Ajans `oneriler/dk-lite-sonsuz-mod-16-11-2026.md`.
