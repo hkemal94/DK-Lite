@@ -615,9 +615,10 @@ export const YAS_EGILIM_KATI = 2; // DENEME
 // açılmasın." Seçim: o mahallede 75 yıldız (en çok 90); 0. bölüm sayılmaz. 9 Kasım'dan beri
 // toplam yıldızla (aşağıda mahalleAcikMi).
 export const MAHALLE_ACMA_YILDIZ: number = AYAR.lokasyon.acmaYildizi;
-// Lokasyonların adı ve rengi (adlar [Kemal]; 6. lokasyondan sonrakiler şimdilik "Lokasyon N").
+// Lokasyonların adı ve rengi. Adlar Kemal'in (6–14: Kemal, 1 Aralık 2026, künyeden; 15–17'nin adları
+// belgede, lokasyonlar açılınca listeye girer). Adı konmamış lokasyon "Lokasyon N" yazılır.
 export const LOKASYONLAR: { ad: string; renk: string; resim?: string }[] = AYAR.lokasyon.liste;
-// Lokasyonun ekranda görünen adı. Yer adları çevrilmez; yalnız "Lokasyon N" (adı henüz konmamış) çevrilir.
+// Lokasyonun ekranda görünen adı. Yer adları çevrilmez; yalnız "Lokasyon N" (adı konmamış) çevrilir.
 export function lokasyonAdi(m: number): string {
   const ad = LOKASYONLAR[m % LOKASYONLAR.length]?.ad ?? '';
   const n = /^Lokasyon (\d+)$/.exec(ad);

@@ -30,6 +30,15 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.53 Lokasyon adları 6–17 (Kemal, 1 Aralık 2026; öneri, `ajans/lokasyon-adlari`)
+
+- Kemal, künyeden önerilen 12 adı onayladı (sırayla; yazım aynen): 6 **Kuzey Plajı** · 7 **Kemsköy Caddesi** · 8 **Deniz Feneri** · 9 **Dirlik Stadı** · 10 **Merkez Pazarı** · 11 **Liman İdare Binası** · 12 **Sahil Yolu** · 13 **Sahil Merdiveni** · 14 **Güney Burnu** · 15 **Düzada İlkokulu** · 16 **Küçükçetmi Çiftliği** · 17 **Ada Tepesi**.
+- Oyunda 14 lokasyon var: 6–14'ün adı ayar dosyasında (`src/veri/oyun-ayarlari.json`, `lokasyon.liste`) "Lokasyon N" yerine geldi. Ad gösteren her yer oradan okur: Bölümler ekranının başlığı, albümdeki lokasyon kartları, "Yeni kart!" penceresi, Sürekli Mod'daki lokasyon adı.
+- **15–17 henüz oyunda yok:** adları bu belgede ve `docs/ayar-dosyasi.md`'de durur; o lokasyonlar açılınca ayar dosyasına bu adlarla girer. Ayar dosyasına şimdi yazılmadı (listeye girmek lokasyonu oyunda açar; Sürekli Mod'un renk dönüşü de listeyi sayar).
+- **İngilizce:** yer adları çevrilmez (0.39); 1–5 gibi 6–14 da İngilizcede Türkçe adıyla görünür. "Lokasyon N" → "Location N" çevirisi adı konmamış lokasyon için durur.
+- **Uzun adlar sığsın** (yalnız yazı boyu): albümdeki kartlarda ad biraz küçüldü ve iki satıra dengeli kırılır, küçük telefonda (360×640) ürün simgeleri de biraz alçaldı; yıldız etiketi artık kırpılmaz. Bölümler ekranının başlığında ad ev düğmesiyle can göstergesinin arasına sığmazsa yazı küçülür (ör. "Liman İdare Binası", "Kemsköy Caddesi"). Ekran denetimine kartın içine taşan ad / yıldız denetimi ve iki yeni durum (7. ve 11. lokasyonun Bölümler sayfası, 11. lokasyonun kart penceresi) eklendi. Görüntüler: `docs/ekran/lokasyon-adlari/`. Gerçek telefonda denenmedi.
+- Not: 2. lokasyon "Stadyum", 9. lokasyon "Dirlik Stadı"; ikisi ayrı lokasyon olarak duruyor (Kemal'in onayladığı liste aynen).
+
 ### 0.52 Yeni bölümler: 14. lokasyon, testere dişi zorluk, üç çeşit isteyen müşteri (Kemal, 30 Kasım 2026; öneri, `ajans/lokasyon-14`)
 
 - Kemal'in cevapları (30 Kasım; ajansın planı Kems-Ajans `oneriler/oyun-30-11-2026-dk-lite-yeni-bolumler.md`): **4 yeni lokasyon, 120 bölüm** (510'a kadar; sayılar DENEME); zorluk **"testere dişi gibi"**: her lokasyonun başı kolay, 30 bölümde zorlaşır; yeni lokasyonda biraz düşer, ama her seferinde bir öncekinden biraz yüksekten başlar; **yeni hediye ürünler** (hangi ürünler: Kemal seçecek) ve **yeni öğe**: üçü de ("üçü de müthiş"): üç çeşit isteyen müşteri, kilitli bant yeri, çabuk bozulan ürün; her yeni lokasyona bir tane. Adlar [Kemal] (lokasyon adları için künyeden aday listesi gelecek).
@@ -1018,10 +1027,10 @@ Oyuncu bölümün nerede olduğunu üst şeritten görür (3. pakette denendi):
 
 ## 7. Açık sorular
 
-- **Yeni bölümler (0.52):** üç çeşit isteyen müşterinin adı [Kemal]; 14. lokasyonun adı [Kemal] (künyeden aday listesi gelecek); yeni hediye ürünler hangileri (Kemal seçecek); 391–420'nin DENEME sayıları (müşteri, bant, iki ve üç çeşit oranı) Kemal oynayınca kesinleşir.
+- **Yeni bölümler (0.52):** üç çeşit isteyen müşterinin adı [Kemal]; yeni hediye ürünler hangileri (Kemal seçecek); 391–420'nin DENEME sayıları (müşteri, bant, iki ve üç çeşit oranı) Kemal oynayınca kesinleşir.
 - **Gerçek parayla can satışı** (Kemal, 9 Kasım 2026: "Canı gerçek parayla satabiliriz sonrasında"): yayın döneminde. Kemal'e sorulacaklar: fiyat ve paketler, hangi mağazalar, oyun içi parayla can alma kalsın mı.
 
-Karar Kemal'in; karar verilince bölüm 0'a taşınır. 21 Ekim cevaplarıyla
+Karar Kemal'in; karar verilince bölüm 0'a taşınır. Lokasyon adları sorusu (6–17) 1 Aralık 2026'da kapandı (0.53). 21 Ekim cevaplarıyla
 kapananlar (DK'nın ne olduğu, görsel stil, palet, oynanış seçeneği,
 haritanın Düzada olması, ilk sürümün kapsamı, depo, mekân) çıkarıldı.
 
