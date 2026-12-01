@@ -1,7 +1,7 @@
 // Dil seçimi (Kemal, 9 Kasım 2026: "ayarlar kısmına İngilizce de eklemek istiyorum";
 // seçim "Ayarlarda dil seçimi: Türkçe / English"). Telefonun dili Türkçe değilse ilk
 // açılışta İngilizce gelir; seçim telefonda saklanır. Çeviriler ekibin; Kemal görür.
-// Yer adları (Liman, Stadyum ...) özel ad olduğu için çevrilmez.
+// Yer adları (Liman, Stadyum ...) özel ad olduğu için çevrilmez. Stadyum bir mahalledir (Stadyum Mahallesi).
 
 export type Dil = 'tr' | 'en';
 const ANAHTAR = 'dk-lite-dil';
@@ -129,8 +129,8 @@ const EN: Record<string, string> = {
   'Bu topun ne olduğu sütunun en üstüne gelince görünür.': 'You will see what this scoop is when it reaches the top of its column.',
   'Şimşekli müşterinin acelesi var: sabrı kısa, ama ek puan verir.': 'Customers with a lightning bolt are in a hurry: less patience, but bonus points.',
   'Kilitli sütun {0} müşteri karşılanınca açılır.': 'The locked column opens after {0} customer(s) are served.',
-  'Bu müşteri üç çeşit ister; üçü de tamamlanınca gider.': 'This customer wants three kinds; they leave once all three are done.',
-  '[YER TUTUCU: öğe adı]': '[PLACEHOLDER: item name]',
+  'Her şeyden biraz tatmak ister: üç çeşit ister, üçü de tamamlanınca gider.': 'Wants a little taste of everything: asks for three kinds and leaves once all three are done.',
+  'Meraklı müşteri': 'Curious customer',
   // Seri, hamle
   'Galibiyet serisi {0}': 'Win streak {0}',
   '+{0} bant yeri': '+{0} belt slots',
@@ -228,6 +228,9 @@ const EN: Record<string, string> = {
   'Künefe': 'Künefe',
   'Ayva tatlısı': 'Quince dessert',
   'Waffle': 'Waffle',
+  'Kaymak': 'Clotted cream',
+  'İncir': 'Fig',
+  'Şeftali suyu': 'Peach juice',
   // Yardımcılar
   'Bandı boşalt': 'Clear belt',
   'Sütunları karıştır': 'Shuffle columns',

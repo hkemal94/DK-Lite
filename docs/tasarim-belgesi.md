@@ -54,6 +54,17 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 - **Kaldırılanlar:** `src/gorev.ts` (ayın görevi sayacı) ve sonuç penceresindeki görev sayımı; `src/main.ts`'teki "oyun açılınca pul" çağrısı; `pulAyiniKazan`; belgedeki ayın görevi kuralları (0.49, 0.50).
 - **Deneme (1 Aralık, bilgisayarda):** Ekim 2026 – Aralık 2027 arasındaki 457 günün hepsi kazanma yolu bulunarak kuruldu (en çok 2 deneme; ortalama 2 ms, en uzun 0,16 sn); aynı gün iki kez kurulunca aynı, az ürünlü ve çok ürünlü oyuncuda yapı aynı. Ekran denetimi (`araclar/ekran-denetimi.cjs`; 13 yeni durum: giriş düğmesi, takvim, kazanılmış gün, ay tamam, ilk ay, yeni oyuncu, oyun, bırakma sorusu, sonuç kazandı / kaybetti, ayın pulu, büyük pul, sonuçtan takvim) iki telefon boyutu ve iki dilde, sorun 0. Görüntüler: `docs/ekran/gunluk-bolum/`. Gerçek telefonda denenmedi.
 
+### 0.54 Güney Burnu'nun içeriği: Meraklı müşteri, üç yeni hediye ürün (Kemal, 1 Aralık 2026; öneri, `ajans/guney-burnu-icerik`)
+
+- Kemal'in üç cevabı (0.52'deki açık sorular; KKM'den):
+  - **Üç çeşit isteyen müşterinin adı: "Meraklı müşteri"** (açıklaması: her şeyden biraz tatmak ister). Ekrandaki yer tutucunun yerine; 391. bölümün "Yeni!" penceresinde ad ve "Her şeyden biraz tatmak ister: üç çeşit ister, üçü de tamamlanınca gider." yazar. İngilizcesi ekibin önerisi: "Curious customer" (açıklaması "Wants a little taste of everything: asks for three kinds and leaves once all three are done."); öbür öğelerin İngilizcesi gibi düz anlatım. Kemal değiştirebilir.
+  - **Yeni hediye ürünler: Kaymak ve İncir (dondurma), Şeftali suyu (içecek);** sırayla 395, 405 ve 415. bölümde (Kemal onayladı). Ayar dosyasında `urunler` ve `hediyeler`e girdi; ürün o bölüm ilk kez kazanılınca "Yeni ürün!" penceresiyle açılır ve sonraki bölümde mutlaka gelir. İngilizce adları ekibin: Clotted cream, Fig, Peach juice. Renkleri ekip seçti (DENEME).
+  - **Zorluk: bugünkü testere dişi kalır;** 391–420'nin sayılarına dokunulmadı (müşteri, bant, iki ve üç çeşit oranı aynı).
+- **Görseller yer tutucu:** üç ürünün çizimi yok (İllüstratör çizecek, Kemal onaylayınca girer). Şimdilik `public/gorseller/urunler/kaymak.webp`, `incir.webp`, `seftali-suyu.webp`: türün mevcut simgesinin (dondurma topu, içecek bardağı) soluk, ürün rengine boyanmış hâli, üstünde baş harf (K, İ, Ş). Yer tutucu olduğu bakınca belli. Gerçek çizim gelince yalnız bu dosyalar değişir, kod değişmez.
+- **Etkisi:** 396–420'nin ürün karışımı değişti (yeni ürün sonraki bölümde gelir ve bir süre sık gelir; 0.38, `yeniUrun`). Bölümleri kuran çözücü her bölümü yine kazanma yolu bularak kurar. 0–395 aynı. Sürekli Mod açılmış bütün ürünlerden seçtiği için orada da yeni ürünler gelir.
+- **Not (Kemal, 1 Aralık):** 2. lokasyonun adı "Stadyum" kalır; Stadyum bir yer ya da bina değil, **Stadyum Mahallesi**'nin adıdır. 9. lokasyon Dirlik Stadı ayrı yerdir (stadın kendisi).
+- Gerçek telefonda denenmedi.
+
 ### 0.53 Lokasyon adları 6–17 (Kemal, 1 Aralık 2026; öneri, `ajans/lokasyon-adlari`)
 
 - Kemal, künyeden önerilen 12 adı onayladı (sırayla; yazım aynen): 6 **Kuzey Plajı** · 7 **Kemsköy Caddesi** · 8 **Deniz Feneri** · 9 **Dirlik Stadı** · 10 **Merkez Pazarı** · 11 **Liman İdare Binası** · 12 **Sahil Yolu** · 13 **Sahil Merdiveni** · 14 **Güney Burnu** · 15 **Düzada İlkokulu** · 16 **Küçükçetmi Çiftliği** · 17 **Ada Tepesi**.
@@ -61,7 +72,7 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 - **15–17 henüz oyunda yok:** adları bu belgede ve `docs/ayar-dosyasi.md`'de durur; o lokasyonlar açılınca ayar dosyasına bu adlarla girer. Ayar dosyasına şimdi yazılmadı (listeye girmek lokasyonu oyunda açar; Sürekli Mod'un renk dönüşü de listeyi sayar).
 - **İngilizce:** yer adları çevrilmez (0.39); 1–5 gibi 6–14 da İngilizcede Türkçe adıyla görünür. "Lokasyon N" → "Location N" çevirisi adı konmamış lokasyon için durur.
 - **Uzun adlar sığsın** (yalnız yazı boyu): albümdeki kartlarda ad biraz küçüldü ve iki satıra dengeli kırılır, küçük telefonda (360×640) ürün simgeleri de biraz alçaldı; yıldız etiketi artık kırpılmaz. Bölümler ekranının başlığında ad ev düğmesiyle can göstergesinin arasına sığmazsa yazı küçülür (ör. "Liman İdare Binası", "Kemsköy Caddesi"). Ekran denetimine kartın içine taşan ad / yıldız denetimi ve iki yeni durum (7. ve 11. lokasyonun Bölümler sayfası, 11. lokasyonun kart penceresi) eklendi. Görüntüler: `docs/ekran/lokasyon-adlari/`. Gerçek telefonda denenmedi.
-- Not: 2. lokasyon "Stadyum", 9. lokasyon "Dirlik Stadı"; ikisi ayrı lokasyon olarak duruyor (Kemal'in onayladığı liste aynen).
+- Not: 2. lokasyon "Stadyum" (Stadyum Mahallesi; mahallenin adı, bir yer ya da bina değil; Kemal, 1 Aralık), 9. lokasyon "Dirlik Stadı" (stadın kendisi); ikisi ayrı lokasyon olarak duruyor (Kemal'in onayladığı liste aynen).
 
 ### 0.52 Yeni bölümler: 14. lokasyon, testere dişi zorluk, üç çeşit isteyen müşteri (Kemal, 30 Kasım 2026; öneri, `ajans/lokasyon-14`)
 
@@ -71,8 +82,8 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
   - 14. lokasyon: müşteri 19 → 22, çeşit 6, bant yeri 9 → 8, iki çeşit oranı 0,60 → 0,70 (390'da müşteri 22 ve bant 8 idi; 391'de biraz düşer).
   - Her yeni lokasyonda: müşteri +1, iki çeşit oranı +0,02 (15. lokasyon 20 → 23 gibi; iki çeşit oranı en çok 0,8).
   - Çeşit 6'da kalır (4 sütunla daha fazlası sütunları tıkar; 29 Ekim'den beri sınır).
-- **Üç çeşit isteyen müşteri** (adı [Kemal]; ekranda "[YER TUTUCU: öğe adı]"): 391'den sonra müşterilerin kabaca %15'i (DENEME) istediği toplamı üç farklı çeşide böler, her birinden en az bir tane. Balonda üç simge yan yana, kalan adetler köşede küçük rozette (0.37'deki iki çeşit balonu gibi; simgeler balona sığacak kadar küçülür). 391. bölümde "Yeni!" penceresiyle tanıtılır; o bölümde 2. müşteri mutlaka üç çeşit ister. Sürekli Mod'da da gelir.
-- **Hediye ürünler:** bu adımda yeni ürün yok; hangi ürünlerin geleceğini **Kemal seçecek**, çizimleri gelince hediye sırasına girer (ayar dosyası `hediyeler`).
+- **Üç çeşit isteyen müşteri** (adı "Meraklı müşteri"; Kemal, 1 Aralık; 0.54): 391'den sonra müşterilerin kabaca %15'i (DENEME) istediği toplamı üç farklı çeşide böler, her birinden en az bir tane. Balonda üç simge yan yana, kalan adetler köşede küçük rozette (0.37'deki iki çeşit balonu gibi; simgeler balona sığacak kadar küçülür). 391. bölümde "Yeni!" penceresiyle tanıtılır; o bölümde 2. müşteri mutlaka üç çeşit ister. Sürekli Mod'da da gelir.
+- **Hediye ürünler:** bu adımda yeni ürün yok; hangi ürünlerin geleceğini **Kemal seçecek**, çizimleri gelince hediye sırasına girer (ayar dosyası `hediyeler`). Cevaplandı (Kemal, 1 Aralık; 0.54): Kaymak 395, İncir 405, Şeftali suyu 415; çizimleri gelene kadar yer tutucu.
 - **Değişmeyenler:** 0–390'ın dizilimi birebir aynı (önce/sonra karşılaştırıldı: bütün bölümlerin kurulmuş hâli aynı). Kayıt aynı; 390'ı bitirmiş oyuncuda 391 açılır, Sürekli Mod girişi 420 bitene kadar kapanır, süren seri saklanır (0.50).
 - **Sürekli Mod'a etkisi:** sonsuz bölümler en üst dilimin zorluğunu alır (bugün 411–420; önceden 381–390) ve üç çeşit isteyen müşteri orada da gelir; 14 lokasyonun rengi döner. Bu yüzden süren bir serinin sıradaki aşamaları önceki sürümden farklı dizilimle kurulur.
 - **Deneme (30 Kasım, bilgisayarda):** 0–420'nin hepsi kazanma yolu bulunarak kuruluyor (bölümü kuran çözücü; 391–420'de en çok 5 deneme, en uzun 0,3 sn). Kaba otomatik oyuncu (sabır ve erime yok sayılır, açgözlü seçer; dikkatli bir insan kadar iyi değil, yalnız karşılaştırma için): 361–390'da 11/30, 391–420'de 13/30 kazandı; yani 14. lokasyon 13. lokasyondan sert değil. Ekran denetimi (`araclar/ekran-denetimi.cjs`; 5 yeni durum: 14. lokasyonun Bölümler sayfası, 391 tanıtımı, 391 oyunda, lokasyon kartı, albüm) iki telefon boyutu ve iki dilde 176 durum, sorun 0. Telefon boyunda görüntüler: `docs/ekran/lokasyon-14/`. Gerçek telefonda denenmedi.
@@ -1046,7 +1057,7 @@ Oyuncu bölümün nerede olduğunu üst şeritten görür (3. pakette denendi):
 ## 7. Açık sorular
 
 - **Günlük bölüm (0.55):** düğmenin ve pencerenin adı (şimdi sade işlev adı "Günlük bölüm" / "Daily level"; [Kemal]); zorluk sayıları ve hamle sınırı DENEME; yeni öğeler (buzlu top, gizli top, aceleci müşteri, kilitli sütun, üç çeşit) günlük bölüme gelsin mi (şimdi yok); günlük bölüm galibiyet serisine, sandığa, paraya girsin mi (şimdi girmez); kaç ürün açılınca oynanır (şimdi 4, yani 0. bölümden sonra).
-- **Yeni bölümler (0.52):** üç çeşit isteyen müşterinin adı [Kemal]; yeni hediye ürünler hangileri (Kemal seçecek); 391–420'nin DENEME sayıları (müşteri, bant, iki ve üç çeşit oranı) Kemal oynayınca kesinleşir.
+- **Yeni bölümler (0.52):** üç çeşit isteyen müşterinin adı? Cevaplandı (Kemal, 1 Aralık): "Meraklı müşteri" (0.54). Yeni hediye ürünler hangileri? Cevaplandı (Kemal, 1 Aralık): Kaymak, İncir, Şeftali suyu; 395, 405, 415 (0.54). 391–420'nin DENEME sayıları? Cevaplandı (Kemal, 1 Aralık): bugünkü testere dişi kalsın, sayılara dokunulmadı (0.54).
 - **Gerçek parayla can satışı** (Kemal, 9 Kasım 2026: "Canı gerçek parayla satabiliriz sonrasında"): yayın döneminde. Kemal'e sorulacaklar: fiyat ve paketler, hangi mağazalar, oyun içi parayla can alma kalsın mı.
 
 Karar Kemal'in; karar verilince bölüm 0'a taşınır. Lokasyon adları sorusu (6–17) 1 Aralık 2026'da kapandı (0.53). 21 Ekim cevaplarıyla

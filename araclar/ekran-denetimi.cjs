@@ -76,6 +76,10 @@ const DURUMLAR = [
   // Uzun lokasyon adı (1 Aralık 2026): 11. lokasyon "Liman İdare Binası" kart penceresinde.
   ['bolumler-lokasyon-11', kayitKur({ acik: 301, yildiz: 3, kadar: 300 }), "o.listeAc('giris')", 600],
   ['bolumler-lokasyon-7', kayitKur({ acik: 181, yildiz: 3, kadar: 180 }), "o.listeAc('giris')", 600],
+  // Yeni hediye ürün (1 Aralık 2026; tasarım belgesi 0.54): 395'te Kaymak, yer tutucu simgesiyle.
+  ['yeni-urun-395', kayitKur({ acik: 395, kadar: 394 }), "o.bolumBaslat(395); o.bitir('kazandin')", 2500],
+  ['oyun-396-kaymak', kayitKur({ acik: 396, kadar: 395 }), 'o.bolumBaslat(396)', 2500],
+  ['album-urun-tumu', kayitKur({ acik: 420, kadar: 420 }), "o.albumAc('urun')", 500],
   ['kart-odul-11', kayitKur({ acik: 420, kadar: 420 }), "o.odulSirasi([() => o.kartPenceresi(10)], false, o.kok)", 900],
   ['duraklat', kayitKur(), 'o.bolumBaslat(1); o.duraklat()', 900],
   ['birak-onay', kayitKur(), 'o.bolumBaslat(1); o.anaSayfayaDonSor()', 900],

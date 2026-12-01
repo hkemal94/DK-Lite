@@ -220,6 +220,24 @@
       "ad": "Waffle",
       "tur": "tatli",
       "renk": "#d9a05b"
+    },
+    {
+      "id": "kaymak",
+      "ad": "Kaymak",
+      "tur": "dondurma",
+      "renk": "#fbf3df"
+    },
+    {
+      "id": "incir",
+      "ad": "İncir",
+      "tur": "dondurma",
+      "renk": "#8a4a6b"
+    },
+    {
+      "id": "seftali-suyu",
+      "ad": "Şeftali suyu",
+      "tur": "icecek",
+      "renk": "#f6a46a"
     }
   ],
   "baslangicUrunleri": [
@@ -319,6 +337,18 @@
     {
       "urun": "waffle",
       "bolum": 290
+    },
+    {
+      "urun": "kaymak",
+      "bolum": 395
+    },
+    {
+      "urun": "incir",
+      "bolum": 405
+    },
+    {
+      "urun": "seftali-suyu",
+      "bolum": 415
     }
   ],
   "yeniUrun": {
