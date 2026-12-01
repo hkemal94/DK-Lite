@@ -39,6 +39,8 @@ Toplam bölüm (0. bölüm hariç). Şu an 420. Lokasyon sayısı × lokasyondak
 Oyundaki bütün ürünler. Her biri `id` (küçük harf, rakam, `-`), `ad`, `tur` (`dondurma` | `tatli` | `icecek`),
 `renk` (`#rrggbb`, simgenin ana rengi). Resmi `public/gorseller/urunler/<id>.webp` olmalı (Canva çizimi;
 kaynağı `docs/lisanslar.md`'ye yazılır). Panel yeni ürünü ancak resmiyle birlikte ekleyebilir.
+Çizimi henüz olmayan ürün soluk yer tutucu simgeyle girebilir; bugün `kaymak`, `incir`, `seftali-suyu` (1 Aralık 2026,
+tasarım belgesi 0.54). Çizim gelince yalnız resim dosyası değişir.
 
 ### `baslangicUrunleri`
 Oyunun başında açık ürünler (en az iki dondurma).
