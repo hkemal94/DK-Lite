@@ -142,7 +142,7 @@ export function haritaCiz(
   const okDugme = (yon: -1 | 1) => {
     const d = document.createElement('button');
     d.className = 'kose-dugme yuvarlak mor sayfa-ok';
-    d.setAttribute('aria-label', yon < 0 ? 'Önceki sayfa' : t('Sonraki sayfa'));
+    d.setAttribute('aria-label', yon < 0 ? t('Önceki sayfa') : t('Sonraki sayfa'));
     const o = svgOge('svg', { viewBox: '0 0 24 24', class: 'geri-ok' });
     o.appendChild(svgOge('path', { d: yon < 0 ? 'M15 5 L8 12 L15 19' : 'M9 5 L16 12 L9 19' }));
     d.appendChild(o);
@@ -287,7 +287,7 @@ export function haritaCiz(
     const bitti = ogreticiBittiMi();
     d.className = 'bolum-kutu ogretici ' + (bitti ? 'gecildi' : 'siradaki');
     d.dataset.no = '0';
-    d.setAttribute('aria-label', 'Bölüm 0');
+    d.setAttribute('aria-label', t('Bölüm {0}', 0));
     const sayi = document.createElement('span');
     sayi.className = 'bolum-kutu-sayi';
     sayi.textContent = '0';
@@ -323,7 +323,7 @@ export function haritaCiz(
     if (tur === 'zor' || tur === 'cok-zor') d.classList.add('zorlu');
     d.dataset.no = String(no);
     d.dataset.yildiz = String(yildiz);
-    d.setAttribute('aria-label', t('Bölüm {0}', no) + (kilitli ? ', kilitli' : ''));
+    d.setAttribute('aria-label', kilitli ? t('Bölüm {0}, kilitli', no) : t('Bölüm {0}', no));
     if (kilitli) d.setAttribute('aria-disabled', 'true');
     const sayi = document.createElement('span');
     sayi.className = 'bolum-kutu-sayi';

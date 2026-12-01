@@ -576,7 +576,7 @@ export class Oyun {
     this.onuEl.className = 'tezgah-onu';
     const logo = document.createElement('img');
     logo.src = LOGO_RESMI;
-    logo.alt = 'Dondurmacı Kızlar';
+    logo.alt = 'Dondurmacı Kızlar'; // özel ad: dükkânın adı çevrilmez
     logo.draggable = false;
     this.onuEl.appendChild(logo);
     this.sahne.appendChild(this.onuEl);
