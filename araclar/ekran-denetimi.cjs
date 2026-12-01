@@ -181,14 +181,6 @@ function olc() {
         if (w > 2 && h > 2) sorunlar.push(`üst üste: ${ad(a)} ↔ ${ad(b)} (${Math.round(w)}x${Math.round(h)})`);
       }
     }
-    // Albüm sekmeleri pencerenin içinde kalsın (dört sekme; Pullar eklendi, 1 Aralık 2026).
-    for (const k of [...kap.querySelectorAll('.album-kutu')].filter(gorunur)) {
-      const q = k.getBoundingClientRect();
-      for (const sk of [...k.querySelectorAll('.album-sekme')].filter(gorunur)) {
-        const r = sk.getBoundingClientRect();
-        if (r.left < q.left - 1 || r.right > q.right + 1) sorunlar.push(`pencereden taşıyor: ${ad(sk)}`);
-      }
-    }
     // Işık halesi başlığa binmesin: hale görünen kısmı (daire) ile başlık kutusu.
     const basliklar = [...kap.querySelectorAll('.pencere-baslik')].filter(gorunur);
     const haleler = [...kap.querySelectorAll('.odul-isik, .sandik-isik')].filter(gorunur);
@@ -199,6 +191,14 @@ function olc() {
         const q = t.getBoundingClientRect();
         const nx = Math.max(q.left, Math.min(cx, q.right)), ny = Math.max(q.top, Math.min(cy, q.bottom));
         if ((nx - cx) ** 2 + (ny - cy) ** 2 < (yc * 0.85) ** 2) sorunlar.push(`ışık halesi başlığa biniyor: ${ad(h)} ↔ ${ad(t)}`);
+      }
+    }
+    // Albüm sekmeleri pencerenin içinde kalsın (dört sekme; Pullar eklendi, 1 Aralık 2026).
+    for (const k of [...kap.querySelectorAll('.album-kutu')].filter(gorunur)) {
+      const q = k.getBoundingClientRect();
+      for (const sk of [...k.querySelectorAll('.album-sekme')].filter(gorunur)) {
+        const r = sk.getBoundingClientRect();
+        if (r.left < q.left - 1 || r.right > q.right + 1) sorunlar.push(`pencereden taşıyor: ${ad(sk)}`);
       }
     }
   }
