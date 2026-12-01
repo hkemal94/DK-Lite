@@ -28,6 +28,9 @@ Toplam bölüm (0. bölüm hariç). Şu an 420. Lokasyon sayısı × lokasyondak
   Bir lokasyondaki en çok yıldızdan (bölüm × 3) büyük olamaz.
 - `liste`: sırayla lokasyonlar. Her biri:
   - `ad`: görünen ad (adlar Kemal'in). "Lokasyon 11" gibi adlar İngilizcede "Location 11" olur; yer adları çevrilmez.
+    Onaylı adlar (Kemal, 1 Aralık 2026; tasarım belgesi 0.53): 6 Kuzey Plajı, 7 Kemsköy Caddesi, 8 Deniz Feneri,
+    9 Dirlik Stadı, 10 Merkez Pazarı, 11 Liman İdare Binası, 12 Sahil Yolu, 13 Sahil Merdiveni, 14 Güney Burnu.
+    Sıradaki lokasyonlar açılınca bu adlarla eklenir: 15 Düzada İlkokulu, 16 Küçükçetmi Çiftliği, 17 Ada Tepesi.
   - `renk`: `#rrggbb`. Bölümler ekranının zemini ve albümdeki kartın rengi; açık ve koyu tonlar oyunda türetilir.
   - `resim` (isteğe bağlı): zemine konacak resim, `public/` altındaki yol (ör. `gorseller/lokasyon/liman.webp`).
     Resim dosyası depoda olmalı; panel resmi yüklüyorsa aynı PR'a koyar.

@@ -65,6 +65,10 @@ const DURUMLAR = [
   ['oyun-391-uc-cesit', kayitKur({ acik: 391, kadar: 390 }), "o.bolumBaslat(391); document.querySelector('#tanitim .odul-tamam')?.click()", 3000],
   ['kart-odul-14', kayitKur({ acik: 420, kadar: 420 }), "o.odulSirasi([() => o.kartPenceresi(13)], false, o.kok)", 900],
   ['album-kart-14', kayitKur({ acik: 420, kadar: 420 }), "o.albumAc('kart')", 500],
+  // Uzun lokasyon adı (1 Aralık 2026): 11. lokasyon "Liman İdare Binası" kart penceresinde.
+  ['bolumler-lokasyon-11', kayitKur({ acik: 301, yildiz: 3, kadar: 300 }), "o.listeAc('giris')", 600],
+  ['bolumler-lokasyon-7', kayitKur({ acik: 181, yildiz: 3, kadar: 180 }), "o.listeAc('giris')", 600],
+  ['kart-odul-11', kayitKur({ acik: 420, kadar: 420 }), "o.odulSirasi([() => o.kartPenceresi(10)], false, o.kok)", 900],
   ['duraklat', kayitKur(), 'o.bolumBaslat(1); o.duraklat()', 900],
   ['birak-onay', kayitKur(), 'o.bolumBaslat(1); o.anaSayfayaDonSor()', 900],
   ['sonuc-kazandi', kayitKur({ seri: 2 }), "o.bolumBaslat(4); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
@@ -175,6 +179,20 @@ function olc() {
         const w = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
         const h = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
         if (w > 2 && h > 2) sorunlar.push(`üst üste: ${ad(a)} ↔ ${ad(b)} (${Math.round(w)}x${Math.round(h)})`);
+      }
+    }
+    // Lokasyon kartı (1 Aralık 2026): ad, ürünler ve yıldız etiketi kartın içinde kalsın, birbirine binmesin
+    // (kart taşanı kestiği için yukarıdaki denetimler bunu görmüyordu).
+    for (const kart of [...kap.querySelectorAll('.kartpostal:not(.kapali)')].filter(gorunur)) {
+      const kr = kart.getBoundingClientRect();
+      const parcalar = ['.kartpostal-urunler', '.kartpostal-ad', '.kartpostal-yildiz'].map((s) => kart.querySelector(s)).filter(Boolean);
+      for (const p of parcalar) {
+        const r = p.getBoundingClientRect();
+        if (r.top < kr.top + 1 || r.bottom > kr.bottom - 1 || r.left < kr.left - 1 || r.right > kr.right + 1) sorunlar.push(`kartın dışına taşıyor: ${ad(p)} (${ad(kart)})`);
+      }
+      for (let i = 0; i + 1 < parcalar.length; i++) {
+        const ust = parcalar[i].getBoundingClientRect(), alt = parcalar[i + 1].getBoundingClientRect();
+        if (ust.bottom > alt.top + 1) sorunlar.push(`kartta üst üste: ${ad(parcalar[i])} ↔ ${ad(parcalar[i + 1])}`);
       }
     }
     // Işık halesi başlığa binmesin: hale görünen kısmı (daire) ile başlık kutusu.

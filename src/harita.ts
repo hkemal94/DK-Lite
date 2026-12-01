@@ -18,7 +18,7 @@ const NS = 'http://www.w3.org/2000/svg';
 // Yer adları yalnız künyeden (KKM docs/03-duzada-kunyesi.md). Sayfa sayısı durak
 // sayısını geçerse duraklar baştan tekrar eder.
 // 150 bölüm = 5 mahalle × 30 (Kemal: "Künyedeki yerleri kullan, bir mahalleye de 30'ar bölüm").
-// 6–10: adları sonra (Kemal, 9 Kasım: "şimdilik isimleri lokasyon 6, lokasyon 7 gibi ilerlet").
+// 6–14: adlar künyeden (Kemal, 1 Aralık 2026; 9 Kasım'dan beri "Lokasyon 6" … yazıyordu).
 // Lokasyonların adı ve rengi ayar dosyasında (LOKASYONLAR).
 // Kaldığın bölümün üstünde dondurmacının başı.
 const DONDURMACI_BAS = 'gorseller/dondurmaci-bas.webp';
@@ -31,6 +31,22 @@ function svgOge<K extends keyof SVGElementTagNameMap>(ad: K, nitelik: Record<str
 }
 
 // Kilitli kutudaki küçük kilit (yuvarlak, kalın; arayüz dili).
+// Uzun lokasyon adı başlığa sığsın (1 Aralık 2026; ör. "Liman İdare Binası"): ad, soldaki ev düğmesiyle
+// sağdaki can göstergesinin arasına sığmazsa yazı küçülür (tek satır kalır). Ölçü yazı tipinden, ekran
+// açılmadan da çalışır.
+let olcer: CanvasRenderingContext2D | null = null;
+function basligiSigdir(el: HTMLElement): void {
+  el.style.fontSize = '';
+  const s = getComputedStyle(el);
+  const boy = parseFloat(s.fontSize);
+  olcer ??= document.createElement('canvas').getContext('2d');
+  if (!olcer || !boy) return;
+  olcer.font = `${s.fontWeight} ${boy}px ${s.fontFamily}`;
+  const genislik = olcer.measureText(el.textContent ?? '').width;
+  const yer = Math.max(120, window.innerWidth - 204); // iki yandaki düğmeler ve pay
+  if (genislik > yer) el.style.fontSize = `${Math.max(14, Math.floor((boy * yer) / genislik))}px`;
+}
+
 const KILIT_SVG =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><rect x="5" y="10" width="14" height="11" rx="3" fill="currentColor"/></svg>';
 
@@ -245,6 +261,7 @@ export function haritaCiz(
   let simdiki: HTMLButtonElement | null = null;
   const ciz = () => {
   izgara.innerHTML = '';
+  baslik.style.fontSize = '';
   simdiki = null;
   const sonsuzda = sayfa === sonsuzSayfa && !!s.sonsuz;
   izgara.hidden = sonsuzda;
@@ -257,6 +274,7 @@ export function haritaCiz(
   const son = Math.min(BOLUM_SAYISI, ilk + SAYFADA_BOLUM - 1);
   sayfaYazi.textContent = `${ilk}–${son}`;
   baslik.textContent = lokasyonAdi(sayfa);
+  basligiSigdir(baslik);
   delete kutu.dataset.sonsuz;
   zeminKur(sayfa);
   let gecilen = 0;
@@ -367,6 +385,11 @@ export function haritaCiz(
 
   // Açılınca kaldığı bölüm ekranın ortasına gelsin (ekrana eklendikten sonra).
   requestAnimationFrame(() => {
+    // İlk çizimde ekran henüz eklenmemişti; başlık şimdi sığdırılır, yazı tipi geç yüklenirse yeniden.
+    if (!kutu.dataset.sonsuz) {
+      basligiSigdir(baslik);
+      document.fonts?.ready.then(() => !kutu.dataset.sonsuz && baslik.isConnected && basligiSigdir(baslik));
+    }
     const k = simdiki as HTMLButtonElement | null;
     if (!k) return;
     const hedef = k.offsetTop - kaydir.clientHeight / 2 + k.offsetHeight / 2;
