@@ -8,7 +8,7 @@ import { PUL_BASLANGIC } from './pullar';
 import { ceyreginAylari, pulDurumu, ayAnahtari, type PulDurumu } from './seri';
 
 const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
-const ayAdi = (ay: number) => t(AYLAR[ay - 1]);
+export const ayAdi = (ay: number) => t(AYLAR[ay - 1]);
 
 const DURUM_ADI: Record<PulDurumu, string> = { kazanildi: 'Kazanıldı', eksik: 'Henüz yok', gelecek: 'Kilitli' };
 
@@ -59,7 +59,7 @@ export function pulSayfasiCiz(kazanilanAylar: string[], bugun: string): PulSayfa
   }
   const not = document.createElement('p');
   not.className = 'pul-not';
-  not.textContent = t('Her ay oyunu açınca o ayın pulu gelir. Bir çeyreğin üç pulu tamamlanınca büyük pul gelir.');
+  not.textContent = t('Bir ayın bütün günlük bölümleri kazanılınca o ayın pulu gelir. Bir çeyreğin üç pulu tamamlanınca büyük pul gelir.');
   el.appendChild(not);
   return { el, kazanilan, toplam };
 }

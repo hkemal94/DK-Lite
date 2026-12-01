@@ -153,6 +153,15 @@ const so = a.sonsuz ?? {};
 if (typeof so.asamaBasiArtis !== 'number' || !(so.asamaBasiArtis >= 0)) sorun('sonsuz.asamaBasiArtis', '0 ya da pozitif sayı olmalı');
 for (const ad of ['sandikAraligi', 'lokasyonAraligi', 'denemeSiniri']) if (!pozitif(so[ad])) sorun(`sonsuz.${ad}`, 'pozitif tam sayı olmalı');
 
+// Günlük bölüm (tasarım belgesi 0.55)
+const gu = a.gunluk ?? {};
+for (const ad of ['sutun', 'cesit', 'musteri', 'istekEnAz', 'istekEnCok', 'bantYeri']) if (!pozitif(gu[ad])) sorun(`gunluk.${ad}`, 'pozitif tam sayı olmalı');
+if (!oran(gu.ikiCesitOrani)) sorun('gunluk.ikiCesitOrani', '0 ile 1 arasında olmalı');
+if (pozitif(gu.istekEnAz) && pozitif(gu.istekEnCok) && gu.istekEnAz > gu.istekEnCok) sorun('gunluk', 'istekEnAz istekEnCok\'tan büyük olamaz');
+if (pozitif(gu.cesit) && (gu.cesit < 2 || gu.cesit > 6)) sorun('gunluk.cesit', '2 ile 6 arasında olmalı');
+if (pozitif(gu.cesit) && Array.isArray(a.baslangicUrunleri) && gu.cesit > a.baslangicUrunleri.length + 1) sorun('gunluk.cesit', 'başlangıç ürünleri ve 0. bölümün hediyesinden fazla olamaz (yoksa yeni oyuncu günlük bölümü oynayamaz)');
+if (typeof gu.hamleSiniri !== 'boolean') sorun('gunluk.hamleSiniri', 'true ya da false olmalı');
+
 if (sorunlar.length) {
   console.error(`Ayar dosyasında ${sorunlar.length} sorun var (src/veri/oyun-ayarlari.json):`);
   for (const s of sorunlar) console.error('  - ' + s);

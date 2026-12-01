@@ -46,6 +46,14 @@ function kayitKur({ acik = 5, yildiz = 3, kadar = acik - 1, gunlukAlindi = true,
   };
 }
 
+// Günlük bölüm (tasarım belgesi 0.55): bir ayın bütün günleri ("YYYY-AA-GG"); `haric` o güne yıldız konmaz.
+function ayinGunleri(yil, ay, haric = '') {
+  const g = [];
+  for (let i = 1; i <= new Date(yil, ay, 0).getDate(); i++) g.push(`${yil}-${String(ay).padStart(2, '0')}-${String(i).padStart(2, '0')}`);
+  return g.filter((t) => t !== haric);
+}
+const gunlukKayit = (gunler, k = kayitKur()) => ({ ...k, 'dk-lite-gunluk-bolum': JSON.stringify(gunler) });
+
 // Denetlenecek durumlar: [ad, kayıt, yapılacak (sayfada çalışır), bekleme ms]
 const DURUMLAR = [
   ['giris', kayitKur(), null, 600],
@@ -88,8 +96,23 @@ const DURUMLAR = [
   ['album-kart-altin', kayitKur({ acik: 100, yildiz: 3, kadar: 99 }), "o.albumAc('kart')", 500],
   // Pul koleksiyonu (tasarım belgesi 0.49): Albüm → Pullar. Bu ayın pulu oyun açılınca gelir (DENEME);
   // ikincisinde 2026'nın son çeyreği tam (onaylı dört pul resimli).
+  // Pullar günlük bölümün yıldızlarından gelir (0.55): ikincisinde 2026'nın son çeyreği tam (onaylı dört pul resimli).
   ['album-pul', kayitKur(), "o.albumAc('pul')", 600],
-  ['album-pul-tam', { ...kayitKur(), 'dk-lite-pul': JSON.stringify(['2026-10', '2026-11', '2026-12']) }, "o.albumAc('pul')", 800],
+  ['album-pul-tam', gunlukKayit([...ayinGunleri(2026, 10), ...ayinGunleri(2026, 11), ...ayinGunleri(2026, 12)]), "o.albumAc('pul')", 800],
+  // Günlük bölüm (tasarım belgesi 0.55): giriş düğmesi, takvim penceresi, oyun, sonuç, pul penceresi.
+  ['giris-gunluk-yildiz', gunlukKayit([bugun()]), null, 600],
+  ['takvim', gunlukKayit([bugun(-3), bugun(-5)]), 'o.gunlukTakvimAc()', 600],
+  ['takvim-kazanildi', gunlukKayit([bugun()]), 'o.gunlukTakvimAc()', 600],
+  ['takvim-ay-tamam', gunlukKayit(ayinGunleri(2026, 11)), 'o.gunlukTakvimAc(2026, 11)', 600],
+  ['takvim-ilk-ay', gunlukKayit(ayinGunleri(2026, 10, '2026-10-14')), "o.gunlukTakvimAc(2026, 10, '2026-10-14')", 600],
+  ['takvim-yeni-oyuncu', (() => { const k = kayitKur({ acik: 1, kadar: 0 }); delete k['dk-lite-ogretici']; return k; })(), 'o.gunlukTakvimAc()', 600],
+  ['oyun-gunluk', kayitKur(), `o.gunlukBaslat('${bugun()}')`, 2500],
+  ['birak-onay-gunluk', kayitKur(), `o.gunlukBaslat('${bugun()}'); o.anaSayfayaDonSor()`, 900],
+  ['sonuc-gunluk-kazandi', kayitKur(), `o.gunlukBaslat('${bugun()}'); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())`, 2500],
+  ['sonuc-gunluk-kaybetti', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, `o.gunlukBaslat('${bugun()}'); o.bitir('kacti')`, 1800],
+  ['pul-odul', gunlukKayit(ayinGunleri(2026, 11, '2026-11-30')), "o.gunlukBaslat('2026-11-30'); o.bitir('kazandin')", 3000],
+  ['pul-odul-buyuk', gunlukKayit([...ayinGunleri(2026, 10), ...ayinGunleri(2026, 11), ...ayinGunleri(2026, 12, '2026-12-01')]), "o.gunlukBaslat('2026-12-01'); o.bitir('kazandin')", 3000],
+  ['takvim-sonuctan', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, `o.gunlukBaslat('${bugun()}'); o.bitir('kacti'); document.querySelector('#son .son-dugmeler .dugme').click()`, 1800],
   ['kart-odul', kayitKur({ acik: 40, kadar: 39 }), "o.odulSirasi([() => o.kartPenceresi(0)], false, o.kok)", 900],
   ['oyun-tema-kis', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ temalar: ['mor', 'kis'], tema: 'kis', kostumler: ['klasik', 'kislik'], kostum: 'kislik' }) }, 'o.bolumBaslat(1)', 2500],
   ['magaza-kostum-yeni', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 900, kostumler: ['klasik', 'yazlik'], kostum: 'yazlik' }) }, "o.magazaAc('kostum'); document.querySelector('#magaza .album-izgara').scrollTop = 999", 500],

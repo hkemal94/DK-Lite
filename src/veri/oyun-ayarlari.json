@@ -631,5 +631,16 @@
     "sandikAraligi": 10,
     "lokasyonAraligi": 30,
     "denemeSiniri": 40
+  },
+  "gunluk": {
+    "aciklama": "Günlük bölüm (tasarım belgesi 0.55; Kemal, 1 Aralık 2026): her gün herkese aynı bulmaca, tek orta zorluk. Sayılar DENEME, Kemal onaylamadı: 10. bölümün değerleri (ilkBolumler'in son satırı). hamleSiniri: Sürekli Mod'daki gibi hamle sınırı açık mı (DENEME).",
+    "sutun": 4,
+    "cesit": 4,
+    "musteri": 15,
+    "istekEnAz": 3,
+    "istekEnCok": 5,
+    "bantYeri": 10,
+    "ikiCesitOrani": 0.5,
+    "hamleSiniri": true
   }
 }
