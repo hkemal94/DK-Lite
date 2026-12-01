@@ -115,6 +115,7 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 - **Mevcut ödüller pulla birlikte durur, pula dönüşmez** (Kemal, 15 Kasım 2026): rozetler, lokasyon kartları, günlük ödül ve albüm olduğu gibi kalır.
 - Ayrıntı: Kems-Ajans deposunda `docs/pul-koleksiyonu.md`. Kod yapısı kart oyunundaki `src/pul/` klasörü örnek alınarak kurulacak.
 - Kayıt yapısı oyunda (27 Kasım 2026, öneri; `ajans/pul-kaydi`): `src/pul/seri.ts` (3+1 hesabı) ve `src/pul/pullar.ts` (görsel kaydı, boş; onaylı pul yok), kart oyunundaki düzenle aynı. Pul ekranı, pulun kazanılması ve ayın görevi henüz kodda yok.
+- Pul ekranı oyunda (1 Aralık 2026, öneri; `ajans/pul-koleksiyonu`): Albüm'de dördüncü sekme **Pullar**. Koleksiyon Ekim 2026'dan başlar (Kemal onayladı); her yıl bir kutu (yeniden eskiye), her çeyrek bir satır: üç aylık pul ve yanında büyük pul, altında çeyreğin ayları ve yılı. Kazanılan pul resmiyle (resmi yoksa dolu yer tutucu çerçeve), kazanılmayan soluk, gelecek ay soluk ve kilitli; üstte kazanılan / görünen pul sayısı. Kemal'in onayladığı 4 pul resmiyle oyunda (Ekim, Kasım, Aralık 2026 ve 2026'nın 4. çeyreğinin büyük pulu; `src/pul/pullar.ts`). Pul çerçevesi kart oyunundakinin DOM hâli (`src/pul/pul.ts`). **Kazanma kuralı DENEME** (Kemal onaylamadı): ayın görevi kodda olmadığı için şimdilik oyun o ay açılınca o ayın pulu gelir (`src/pul/kazanma.ts`, `src/main.ts`); görev paketi gelince yalnız çağrılan yer değişir. Soru 7. bölümde.
 
 ### 0.48 Ayarlar tek dosyada (KKM paneli 1. adım) (Kemal, 9 Kasım 2026; öneri)
 
@@ -1046,6 +1047,7 @@ Sonrası için:
 - Pul koleksiyonu (0.49): ayın büyük görevi ne olsun? Cevaplandı (Kemal, 16 Kasım): her ay farklı, sırayla: bölüm kazan → müşteri karşıla → 3 yıldızlı bölüm → üst üste kazanma, sonra başa.
 - Ayın büyük görevi (0.49): tekrar oynanan bölümler sayılır mı? Cevaplandı (Kemal, 16 Kasım): "bölüm kazan"da sayılmaz; yalnız ilk kez kazanılan bölüm sayılır.
 - Pul koleksiyonu (0.49): mevcut rozetler, lokasyon kartları, günlük ödül ve albüm pulla birlikte mi durur, pula mı dönüşür? Cevaplandı (Kemal, 15 Kasım): pulla birlikte durur, pula dönüşmez.
+- Pul koleksiyonu (0.49, 1 Aralık 2026): ayın görevi kodlanana kadar pul nasıl gelsin? Şimdilik DENEME: oyun o ay açılınca o ayın pulu gelir. Seçenekler: (a, önerilen) görev paketi gelene kadar DENEME kuralı kalsın, görev gelince pul görevle gelir; (b) pul hiç gelmesin, ekran yalnız boş çerçeveleri göstersin; (c) başka bir geçici kural [Kemal].
 - Sonu yok: elle yapılmış bölümler bitince ne olur? Cevaplandı (Kemal, 16 Kasım; 0.50): sonsuz bölümler, kaybedene kadar. Açılış (sigorta: oynanacak numaralı bölüm kalmayınca), kaybedince can, zorluk, dizilim ve görev sayımı, görünüm, yıldız, puan ve ödül soruları (S1–S6) cevaplandı.
 - Sonsuz bölümler (0.50): modun adı? Cevaplandı (Kemal, 17 Kasım): şimdilik "Sürekli Mod" (İngilizcesi "Endless Mode"; çalışma adı).
 - Sonsuz bölümler (0.50): seri puanında aşama çarpanının sayısı? Cevaplandı (Kemal, 17 Kasım): yarım kat (artış 0,5; Aşama 2 ×1,5, Aşama 3 ×2).

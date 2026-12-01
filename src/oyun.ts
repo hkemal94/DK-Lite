@@ -89,6 +89,8 @@ import { bolumKur, gidecekTopSayisi, istekAdedi, sonsuzBolumKur, type Bolum, typ
 import { urunSimgesi } from './urunSimgesi';
 import { ayarOku, ayarYaz, bolumKazanildi, hepsiBitti, kayitOku, ogreticiBitti, ogreticiBittiMi, sonsuzKazanildi, sonsuzOku, sonsuzSeriBitti, type Ayarlar, type Kayit } from './kayit';
 import { gorevBolumEkle, gorevBolumSayisi } from './gorev';
+import { pulSayfasiCiz } from './pul/sayfa';
+import { buAy, kazanilanAylar } from './pul/kazanma';
 import { EV_SVG, haritaCiz } from './harita';
 import { DESENLI_MUSTERILER } from './musteriCesitleri';
 import { kaydet as koleksiyonKaydet, koleksiyon, paraEkle, paraHarca } from './koleksiyon';
@@ -2858,7 +2860,7 @@ export class Oyun {
 
   // Albüm (Kemal, 9 Kasım): sekmeler Ürünler · Rozetler · Kartpostallar. Açılmamış ürünler
   // yalnız "?" (Kemal: "kaçıncı bölümde açılacakları yazmasın, sürpriz olsun").
-  private albumAc(sekme: 'urun' | 'rozet' | 'kart' = 'urun') {
+  private albumAc(sekme: 'urun' | 'rozet' | 'kart' | 'pul' = 'urun') {
     const eskiAlbum = this.kok.querySelector('#album');
     const ort = odulOrtusu('album', t('Albüm'));
     ort.classList.add('album-ortu');
@@ -2867,7 +2869,7 @@ export class Oyun {
     kutu.appendChild(kapatDugme('album-kapat', () => ort.remove()));
     const sekmeler = document.createElement('div');
     sekmeler.className = 'album-sekmeler';
-    const sekmeDugme = (ad: string, s2: 'urun' | 'rozet' | 'kart') => {
+    const sekmeDugme = (ad: string, s2: 'urun' | 'rozet' | 'kart' | 'pul') => {
       const d = document.createElement('button');
       d.className = 'album-sekme' + (s2 === sekme ? ' secili' : '');
       d.dataset.sekme = s2;
@@ -2875,7 +2877,17 @@ export class Oyun {
       d.addEventListener('click', () => this.albumAc(s2));
       return d;
     };
-    sekmeler.append(sekmeDugme(t('Ürünler'), 'urun'), sekmeDugme(t('Rozetler'), 'rozet'), sekmeDugme(t('Kartlar'), 'kart'));
+    // Pullar (tasarım belgesi 0.49): pul koleksiyonu, Albüm'ün dördüncü sekmesi (src/pul/).
+    sekmeler.append(sekmeDugme(t('Ürünler'), 'urun'), sekmeDugme(t('Rozetler'), 'rozet'), sekmeDugme(t('Kartlar'), 'kart'), sekmeDugme(t('Pullar'), 'pul'));
+    if (sekme === 'pul') {
+      const p = pulSayfasiCiz(kazanilanAylar(), buAy());
+      const sayac = document.createElement('div');
+      sayac.className = 'album-sayac';
+      sayac.textContent = `${p.kazanilan} / ${p.toplam}`;
+      kutu.append(sekmeler, sayac, p.el);
+      pencereYerlestir(this.kok, ort, eskiAlbum);
+      return;
+    }
     const izgara = document.createElement('div');
     izgara.className = 'album-izgara' + (sekme === 'kart' ? ' kart-izgara' : '');
     const sayac = document.createElement('div');

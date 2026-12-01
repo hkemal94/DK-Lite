@@ -12,8 +12,13 @@ import '@fontsource/poppins/latin-ext-800.css';
 import './stil.css';
 import { Oyun } from './oyun';
 import { dilAl } from './dil';
+import { buAy, pulAyiniKazan } from './pul/kazanma';
 
 document.documentElement.lang = dilAl();
+
+// Pul koleksiyonu, DENEME kuralı (Kemal onaylamadı; tasarım belgesi 0.49): oyun bu ay açılınca bu
+// ayın pulu gelir. Ayın görevi kodlanınca bu satır görevin bittiği yere taşınır.
+pulAyiniKazan(buAy());
 
 const kok = document.getElementById('kok');
 if (kok) {

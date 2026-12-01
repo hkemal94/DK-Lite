@@ -75,3 +75,9 @@ kaldırıldı; yerlerine yukarıdaki çizimler geldi.
 | Dosya | Ne | Kaynak | Lisans |
 |---|---|---|---|
 | `public/ikon/ikon-1024.png` ve boyları (`ikon-512`, `ikon-192`, `ikon-32`, `ikon-16`, `favicon.ico`, `apple-touch-icon`) | Uygulama ikonu (30 Kasım 2026) | Kems Ajans hazırladı, Kemal onayladı; ortadaki külahlı logo Kemal'in logosu, değiştirilmedi. Boylar `araclar/ikon-boyutlari.py` ile | Kemal'in (Kems Company) |
+
+## Pullar
+
+| Dosya | Ne | Kaynak | Lisans |
+|---|---|---|---|
+| `public/pullar/2026-10.webp`, `2026-11.webp`, `2026-12.webp`, `2026-Q4.webp` | Pul koleksiyonunun 4 pulu (Ekim, Kasım, Aralık 2026 ve 4. çeyreğin büyük pulu). Kenardaki bej zemin saydam yapıldı, pul kenarına kırpıldı, küçültüldü; çizim değişmedi | Kems Ajans / İllüstratör, yapay zekâ taslağı; Kemal onayladı; oyuna 1 Aralık 2026 (Kems Ajans `gece-turu-gorseller` dalı, `gorseller/2026-12-01/pul-dk-*.jpg`) | Kemal'in (Kems Company) |

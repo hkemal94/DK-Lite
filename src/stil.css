@@ -2693,3 +2693,31 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 .tanitim-uc .istek-satir { position: relative; }
 .tanitim-uc .adet.adet-kose { right: -6px; bottom: -6px; min-width: 18px; font-size: 12px; line-height: 15px; }
 .tanitim-ad { text-align: center; font-size: 12px; opacity: 0.6; margin: -4px 0 6px; }
+
+/* Pul koleksiyonu (tasarım belgesi 0.49; src/pul): Albüm → Pullar. Kart oyunundaki pul çerçevesinin
+   DK Lite renkleriyle hâli: krem zemin, mor ince çizgi, tırtıklı kenar. Kazanılmamış pul soluk;
+   gelecek ayın pulu çok soluk ve kilitli. Resimli pulun kendi kenarı ve kâğıdı var. */
+.pul { display: block; flex: none; width: 56px; height: auto; overflow: visible; }
+.pul.buyuk { width: 74px; }
+.pul-zemin { fill: #fffaf0; }
+.pul-cizgi { fill: none; stroke: var(--mor); stroke-width: 0.8; }
+.pul-sus { fill: var(--mor); }
+.pul.kazanildi { filter: drop-shadow(0 1.5px 1.5px rgba(40, 14, 60, 0.35)); }
+.pul.eksik .pul-zemin { fill: #efe3cf; }
+.pul.eksik .pul-cizgi { stroke: rgba(78, 36, 112, 0.35); }
+.pul.eksik .pul-sus { fill: rgba(78, 36, 112, 0.35); }
+.pul.gelecek .pul-zemin { fill: #e6d8c2; }
+.pul.gelecek .pul-cizgi { stroke: rgba(90, 58, 34, 0.25); }
+.pul.gelecek .pul-sus { fill: rgba(90, 58, 34, 0.25); }
+.pul-kilit { fill: none; stroke: rgba(90, 58, 34, 0.55); stroke-width: 0.9; }
+.pul-koleksiyonu { align-self: stretch; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; padding: 2px 2px 4px; }
+.pul-yil { border-radius: 14px; border: 2px solid var(--hat); background: #fff; box-shadow: 0 3px 0 #d8c39f; padding: 6px 8px 8px; display: flex; flex-direction: column; gap: 8px; }
+.pul-yil h3 { margin: 0; text-align: center; font-size: 13px; font-weight: 800; color: #6b4a2a; }
+.pul-ceyrek { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.pul-seri { display: flex; align-items: center; gap: 7px; }
+.pul-seri .pul.buyuk { margin-left: 5px; }
+.pul-ceyrek figcaption { font-size: 11.5px; font-weight: 700; color: #6b4a2a; }
+.pul-not { margin: 0; text-align: center; font-size: 11.5px; font-weight: 600; color: #8b7a66; line-height: 1.3; }
+/* Albümde dört sekme (Pullar eklendi): 360 genişlikte ve İngilizcede pencereye sığsın. */
+.album-sekmeler { gap: 4px; align-self: stretch; }
+.album-sekme { font-size: 12.5px; padding: 4px 8px; flex: 0 1 auto; min-width: 0; }
