@@ -78,6 +78,10 @@ const DURUMLAR = [
   ['rozet-bilgi', { ...kayitKur({ acik: 40, kadar: 39 }), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, "o.albumAc('rozet'); document.querySelector('[data-rozet=\"musteri-1000\"]').click()", 600],
   ['album-kart', kayitKur({ acik: 70, kadar: 69 }), "o.albumAc('kart')", 500],
   ['album-kart-altin', kayitKur({ acik: 100, yildiz: 3, kadar: 99 }), "o.albumAc('kart')", 500],
+  // Pul koleksiyonu (tasarım belgesi 0.49): Albüm → Pullar. Bu ayın pulu oyun açılınca gelir (DENEME);
+  // ikincisinde 2026'nın son çeyreği tam (onaylı dört pul resimli).
+  ['album-pul', kayitKur(), "o.albumAc('pul')", 600],
+  ['album-pul-tam', { ...kayitKur(), 'dk-lite-pul': JSON.stringify(['2026-10', '2026-11', '2026-12']) }, "o.albumAc('pul')", 800],
   ['kart-odul', kayitKur({ acik: 40, kadar: 39 }), "o.odulSirasi([() => o.kartPenceresi(0)], false, o.kok)", 900],
   ['oyun-tema-kis', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ temalar: ['mor', 'kis'], tema: 'kis', kostumler: ['klasik', 'kislik'], kostum: 'kislik' }) }, 'o.bolumBaslat(1)', 2500],
   ['magaza-kostum-yeni', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 900, kostumler: ['klasik', 'yazlik'], kostum: 'yazlik' }) }, "o.magazaAc('kostum'); document.querySelector('#magaza .album-izgara').scrollTop = 999", 500],
@@ -175,6 +179,14 @@ function olc() {
         const w = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
         const h = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
         if (w > 2 && h > 2) sorunlar.push(`üst üste: ${ad(a)} ↔ ${ad(b)} (${Math.round(w)}x${Math.round(h)})`);
+      }
+    }
+    // Albüm sekmeleri pencerenin içinde kalsın (dört sekme; Pullar eklendi, 1 Aralık 2026).
+    for (const k of [...kap.querySelectorAll('.album-kutu')].filter(gorunur)) {
+      const q = k.getBoundingClientRect();
+      for (const sk of [...k.querySelectorAll('.album-sekme')].filter(gorunur)) {
+        const r = sk.getBoundingClientRect();
+        if (r.left < q.left - 1 || r.right > q.right + 1) sorunlar.push(`pencereden taşıyor: ${ad(sk)}`);
       }
     }
     // Işık halesi başlığa binmesin: hale görünen kısmı (daire) ile başlık kutusu.
