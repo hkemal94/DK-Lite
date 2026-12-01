@@ -30,7 +30,7 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
-### 0.55 Günlük bölüm: takvim, yıldız, pul (Kemal, 1 Aralık 2026; öneri, `ajans/gunluk-bolum`)
+### 0.55 Günlük Bölüm: takvim, yıldız, pul (Kemal, 1 Aralık 2026; öneri, `ajans/gunluk-bolum`)
 
 - Kemal'in kararları (1 Aralık, KKM; ajansın planı Kems-Ajans `oneriler/pul-kazanim-plani-01-12-2026.md`; örnek kart oyunundaki günlük mücadele):
   1. **Günün bölümü herkese aynı:** bulmaca tarihten çıkan sabit tohumla Sürekli Mod'un kazanılabilir bölüm kurulumuyla kurulur; çeşitler oyuncunun açtığı ürünlerle eşlenir. Tek orta zorluk, kendi ayarı.
@@ -39,16 +39,16 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
   4. **Pul:** ayın takvimi (bütün günleri) tamamlanınca o ayın pulu; çeyreğin üç pulu tamamlanınca büyük pul (`src/pul/seri.ts`). Geçmişe dönük tamamlanabilir.
   5. **Ayın görevi kalkar** (belgeden ve koddan: `src/gorev.ts` ve bağlı her şey). "Oyun o ay açılınca pul" DENEME kuralı (`src/main.ts`) kalkar. Kemal: "Daha oyunu yayınlamadığımız için kayıp olacak bir şey yok": geçiş ya da koruma kodu yazılmadı; eski kayıtlar (`dk-lite-pul`, `dk-lite-gorev-bolum`) artık okunmuyor.
 - **Ekranda:**
-  - Giriş ekranında "Bölümler"in altında **"Günlük bölüm"** düğmesi (adı sade işlev adı; İngilizcesi "Daily level"; [Kemal]). Bugün kazanıldıysa yazının önünde küçük sarı yıldız.
-  - **Takvim penceresi:** üstte ay ve yıl, altında yıldız sayısı ("★ 12 / 31"); iki yanda önceki / sonraki ay okları (geri en çok Ekim 2026, ileri en çok bu ay). Pazartesi'den başlayan ızgara: kazanılan gün sarı ve yıldızlı, bugün mor çerçeveli, seçili gün mor, gelecek günler soluk ve kapalı. Altta seçili günün tarihi ("Bugün" ya da "★ Kazanıldı") ve **Oyna** (kazanılmışsa **Tekrar oyna**). En altta ayın pulu: ay tamamsa resmiyle "Ayın pulu kazanıldı.", değilse soluk çerçeve ve "Ayın bütün günlerini kazan, ayın pulu gelsin." Geri tuşu ve ✕ pencereyi kapatır.
+  - Giriş ekranında "Bölümler"in altında **"Günlük Bölüm"** düğmesi (İngilizcesi "Daily Level"; ad Kemal'in, 1 Aralık 2026). Takvim penceresinin başlığı da "Günlük Bölüm". Bugün kazanıldıysa yazının önünde küçük sarı yıldız.
+  - **Takvim penceresi:** üstte ay ve yıl, altında yıldız sayısı ("★ 12 / 31"); iki yanda önceki / sonraki ay okları (geri en çok Ekim 2026, ileri en çok bu ay). Pazartesi'den başlayan ızgara: kazanılan gün sarı ve yıldızlı, bugün mor çerçeveli, seçili gün mor, gelecek günler soluk ve kapalı. Altta seçili günün tarihi ("Bugün" ya da "★ Kazanıldı") ve **Oyna** (kazanılmışsa **Tekrar Oyna**). En altta ayın pulu: ay tamamsa resmiyle "Ayın pulu kazanıldı.", değilse soluk çerçeve ve "Ayın bütün günlerini kazan, ayın pulu gelsin." Geri tuşu ve ✕ pencereyi kapatır.
   - **Oyun:** üst şeritte bölüm numarası yerine günün tarihi ("1 Aralık"). Bölüm numaralı bölümlerdeki gibi oynanır; yardımcılar kullanılır.
-  - **Sonuç penceresi:** başlıkta tarih ("1 Aralık 2026"); yıldızlar, puan, müşteriler, hamle; "Takvim" satırında bu ayın yıldızları. Kazanınca **Takvim**; kaybedince **Takvim** ve **Tekrar oyna**. Ay tamamlandıysa ardından **"Ayın pulu!"** penceresi (çeyrek de tamamsa **"Büyük pul!"**, iki pul yan yana).
+  - **Sonuç penceresi:** başlıkta tarih ("1 Aralık 2026"); yıldızlar, puan, müşteriler, hamle; "Takvim" satırında bu ayın yıldızları. Kazanınca **Takvim**; kaybedince **Takvim** ve **Tekrar Oyna**. Ay tamamlandıysa ardından **"Ayın pulu!"** penceresi (çeyrek de tamamsa **"Büyük pul!"**, iki pul yan yana).
   - Albüm → Pullar'ın altındaki not yeni kurala göre: "Bir ayın bütün günlük bölümleri kazanılınca o ayın pulu gelir. …"
 - **Bölüm kurma** (`src/bolum.ts` → `gunlukBolumKur`): tohum tarihten (`src/gunlukBolum.ts` → `gunlukTohum`). Bulmaca hep aynı ilk çeşitlerle kurulur, çözücü kazanma yolu bulamazsa sıradaki deneme; sonra her çeşit oyuncunun açtığı ürünlerden birine eşlenir (hangisi de tarihten). Böylece sütunlar, saklı sıra ve müşterilerin istekleri herkeste aynı, ürün resimleri oyuncunun kendi ürünleri. Yeni öğe yok (buzlu top, gizli top, aceleci müşteri, kilitli sütun, üç çeşit); sade bulmaca (öneri, karar değil).
 - **Zorluk** (ayar dosyası `gunluk`; `docs/ayar-dosyasi.md`): DENEME, Kemal onaylamadı: 10. bölümün değerleri: 4 sütun, 4 çeşit, 15 müşteri, istek 3–5, bant yeri 10, iki çeşit oranı 0,5; hamle sınırı açık (Sürekli Mod'daki gibi). Bir sayı değişirse bütün günlerin bulmacası değişir.
 - **Ne zaman oynanır:** 4 çeşit için oyuncunun en az 4 ürünü açık olmalı (başlangıçtaki 3 dondurma ve 0. bölümün hediyesi; yani 0. bölüm bitince). Daha önce takvim açılır, "Oyna" yerine "4 ürün açılınca oynanır." yazar.
-- **Can:** başlamak can ister (can yoksa "Can yok" penceresi). Kaybedince ya da yarıda bırakınca (Ana sayfa, Baştan başla) 1 can gider; sınırsız candayken gitmez. Uygulamayı kapatmak kaybetmek değildir.
-- **Neye girmez** (öneri, karar değil): numaralı bölümlerin kaydına, galibiyet serisine, sandığa ve yıldız parasına girmez; rozet sayaçları (karşılanan müşteri) sayar. 7 günlük "Günlük ödül" (0.34) olduğu gibi durur.
+- **Can:** başlamak can ister (can yoksa "Can yok" penceresi). Kaybedince ya da yarıda bırakınca (Ana Sayfa, Baştan Başla) 1 can gider; sınırsız candayken gitmez. Uygulamayı kapatmak kaybetmek değildir.
+- **Neye girmez** (öneri, karar değil): numaralı bölümlerin kaydına, galibiyet serisine, sandığa ve yıldız parasına girmez; rozet sayaçları (karşılanan müşteri) sayar. 7 günlük "Günlük Ödül" (0.34) olduğu gibi durur.
 - **Kayıt:** kazanılan günler telefonda (`dk-lite-gunluk-bolum`). Ayrı pul kaydı yok: kazanılan aylar bu yıldızlardan hesaplanır (`src/pul/kazanma.ts`). Gelecek bir güne yıldız konmaz.
 - **Değişmeyenler:** 0–420'nin dizilimi birebir aynı (önce/sonra karşılaştırıldı). Sürekli Mod aynı.
 - **Kaldırılanlar:** `src/gorev.ts` (ayın görevi sayacı) ve sonuç penceresindeki görev sayımı; `src/main.ts`'teki "oyun açılınca pul" çağrısı; `pulAyiniKazan`; belgedeki ayın görevi kuralları (0.49, 0.50).
@@ -124,9 +124,9 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
   - Sonsuz bölümde buzlu top, gizli top, aceleci müşteri, kilitli sütun ve hamle sınırı açık; "Yeni!" tanıtım penceresi çıkmaz.
   - Galibiyet serisi sonsuzda da sayılır ve yardımı geçerli (öneri, karar değil).
   - Uygulamayı kapatmak kaybetmek değildir; aynı aşama aynı dizilimle açılır (öneri, karar değil).
-  - Yarıda bırakmak (ana sayfa, Baştan başla, sonsuz sürerken Bölümler'den başka bölüme geçmek) önce sorar; evet denirse 1 can gider, seri biter. Numaralı bölümlerde Baştan başla ve Bölümler'den geçiş eskisi gibi sormaz.
-  - Bölümler ekranı: 13. lokasyondan sonra bir sayfa; başlık "Sürekli Mod" (İngilizcesi "Endless Mode"; Kemal, 17 Kasım), altında aşamanın lokasyonu, zemin o lokasyonun rengi; ortada kart: aşama, seri puanı, en iyi seri, en iyi puan, 13 lokasyonun sırası, sonraki lokasyonun aşaması, "Başla" / "Devam et". Giriş ekranında "Başla" sonsuzu açar (öneri, karar değil). Oyun ekranının kendisi lokasyonla değişmez (numaralı bölümlerde de değişmiyor; zemini mağazadaki tema verir).
-  - Sonuç penceresi: başlıkta "Aşama N"; yıldız görünür; "Seri puanı" (eklenen ve katsayı) ve "En iyi seri" satırları. Kazanınca "Devam et" sıradaki aşama; kaybedince "Tekrar oyna" yeni seri Aşama 1.
+  - Yarıda bırakmak (ana sayfa, Baştan Başla, sonsuz sürerken Bölümler'den başka bölüme geçmek) önce sorar; evet denirse 1 can gider, seri biter. Numaralı bölümlerde Baştan Başla ve Bölümler'den geçiş eskisi gibi sormaz.
+  - Bölümler ekranı: 13. lokasyondan sonra bir sayfa; başlık "Sürekli Mod" (İngilizcesi "Endless Mode"; Kemal, 17 Kasım), altında aşamanın lokasyonu, zemin o lokasyonun rengi; ortada kart: aşama, seri puanı, en iyi seri, en iyi puan, 13 lokasyonun sırası, sonraki lokasyonun aşaması, "Başla" / "Devam Et". Giriş ekranında "Başla" sonsuzu açar (öneri, karar değil). Oyun ekranının kendisi lokasyonla değişmez (numaralı bölümlerde de değişmiyor; zemini mağazadaki tema verir).
+  - Sonuç penceresi: başlıkta "Aşama N"; yıldız görünür; "Seri puanı" (eklenen ve katsayı) ve "En iyi seri" satırları. Kazanınca "Devam Et" sıradaki aşama; kaybedince "Tekrar Oyna" yeni seri Aşama 1.
   - Ayın görevi sayımı (`src/gorev.ts`) 1 Aralık 2026'da kalktı (0.55).
   - Seri sürerken yeni numaralı bölüm eklenirse: seri saklanır (Kemal, 17 Kasım; kod zaten böyle): oynanmamış numaralı bölüm olunca sonsuz giriş kapanır, "Başla" yeni bölümü açar; sonsuz kayıt silinmez, yeni bölümler bitince seri kaldığı aşamadan sürer.
   - 17 Kasım (öneri, `ajans/surekli-mod`): ekrandaki yer tutucu yerine "Sürekli Mod" / "Endless Mode"; aşama başına artış 0,5. Sonuç penceresinde katsayı Türkçede virgülle (×1,5) yazılır.
@@ -260,7 +260,7 @@ Kemal: "Bölümlerde hamle sayısının hiç önemi yok, sürekli bir şeylere b
 ### 0.36 Kemal'in 6 Kasım listesi (öneri)
 
 Kemal (6 Kasım): "Yazdıklarımı direkt yapma, ben sana tamam dediğimde toplu halledersin." Liste soru turlarıyla netleşti; "Bunları bir hazırla bakalım" ile yapıldı.
-- **Ana sayfaya dönüş:** ev simgeli yuvarlak düğme: bölüm sonu penceresinin sol üst köşesi, duraklat menüsü ("Ana sayfa"), Bölümler ekranında geri okunun yanı. Duraklat menüsünden dönmek bölümü yarıda bırakmaktır: önce sorar ("Bölümü bırak?"), 1 can gider, galibiyet serisi sıfırlanır.
+- **Ana sayfaya dönüş:** ev simgeli yuvarlak düğme: bölüm sonu penceresinin sol üst köşesi, duraklat menüsü ("Ana Sayfa"), Bölümler ekranında geri okunun yanı. Duraklat menüsünden dönmek bölümü yarıda bırakmaktır: önce sorar ("Bölümü bırak?"), 1 can gider, galibiyet serisi sıfırlanır.
 - **"Erime" yerine "Bozulma":** ayarlarda "Bozulma" (Yok / 1 tur sonra / 2 tur sonra), üst şeritte "Bozulma: 2 tur" ya da "Bozulma yok". Ürünlerin solması aynı.
 - **Mahalle kilidi:** sonraki mahalle, bulunulan mahallede 75 yıldızla açılır (en çok 90; 0. bölüm sayılmaz). Bölümler ekranında sağ alttaki ok kilitli, yanında "★ 60/75". Oka basınca "Mahalle kilitli" penceresi: "Sonraki mahalle: ?", yıldız çubuğu, yıldızı az olan en çok 8 bölüm (dokununca başlar). Kilit oynamayı da kapatır: yıldız yetmezse 31. bölüm başlamaz, aynı pencere çıkar.
 - **Buzlu top:** çay ve Türk kahvesi buzlu gelmez; öbür ürünler gelebilir.
@@ -293,7 +293,7 @@ Kemal'in seçimleri: yardımcılar "Bandı boşalt, Sütunları karıştır, Sab
   - +1 sütun: sıradaki toplardan dolan bir sütun eklenir (sıra bittiyse kullanılamaz).
 - **Galibiyet serisi:** art arda kazanılan bölümler (0. bölüm sayılmaz). Sonraki bölümde: 1 kazanç +1 bant yeri; 2 kazanç +1 bant yeri ve bölüm başında sabır 30 saniye durur; 3 ve üstü +2 bant yeri ve sabır durur. Bölüm başında üstte kısa bir afiş söyler. Kaybedince ya da yarıda bırakınca sıfırlanır. Her 5 art arda kazançta 1 yardımcı ("Seri ödülü!"). Sonuç penceresinde "Galibiyet serisi" satırı.
 - **Sandık:** can ödülüne ek olarak 1 yardımcı da verir (rastgele).
-- **Günlük ödül:** giriş ekranında, o gün alınmadıysa 7 günlük takvim açılır: 1. gün +1 can, 2. yardımcı, 3. +1 can, 4. yardımcı, 5. 30 dakika sınırsız can, 6. yardımcı, 7. sandık. "Al" deyince ödül penceresi. Bir gün atlanırsa 1. güne dönülür; 7. günden sonra yeniden 1. gün. Gün telefonun saatine göre.
+- **Günlük Ödül:** giriş ekranında, o gün alınmadıysa 7 günlük takvim açılır: 1. gün +1 can, 2. yardımcı, 3. +1 can, 4. yardımcı, 5. 30 dakika sınırsız can, 6. yardımcı, 7. sandık. "Al" deyince ödül penceresi. Bir gün atlanırsa 1. güne dönülür; 7. günden sonra yeniden 1. gün. Gün telefonun saatine göre.
 - **Albüm:** giriş ekranında "Albüm" düğmesi. 18 ürün (3 başlangıç + 15 hediye): açılanlar resmi ve adıyla, açılmayanlar "?" ve hangi bölümden sonra geleceği; üstte "6 / 18" gibi sayaç.
 - Simgeler ekibin basit çizimleri. Bilgisayarda telefon boyutunda denendi: beş yardımcının hepsi, seri afişi, seri ödülü, sandıktan yardımcı, günlük takvim ve ödülü, albüm. Ekran görüntüleri: `docs/ekran/yardimcilar/`. Telefonda denenmedi.
 
@@ -317,7 +317,7 @@ Kemal: "Hediyeleri 1 - 10 - 20 - 30 gibi bölümlerde ver ilk onda başka hediye
 - Sandık her 10 bölümde hediyeyle birlikte kalır. Açık sandık yalnız ışık (içinde kutu yok; Canva'da yeniden çizildi).
 - Muzlu süt: pipetli, kapaklı karton bardak, üstünde muz etiketi (Canva).
 - 150 bölüm; 5 mahalle × 30 bölüm, her biri kendi renginde: Liman 1–30 (mor), Stadyum 31–60 (deniz mavisi), Çiftlik 61–90 (zeytin yeşili), İskele 91–120 (şeftali), Merkez 121–150 (gül pembesi). Yer adları künyeden.
-- 0. bölüm (öğretici): Liman sayfasının ilk kutusu; Başla'ya ilk kez basınca açılır. Kolay (3 müşteri, 3 dondurma), bir el işareti dokunulacak sütunu gösterir, kaybedilmez (kaybederse sessizce yeniden başlar), can harcatmaz. Kazanınca limonata hediyesi, "Devam et" ile 1. bölüm.
+- 0. bölüm (öğretici): Liman sayfasının ilk kutusu; Başla'ya ilk kez basınca açılır. Kolay (3 müşteri, 3 dondurma), bir el işareti dokunulacak sütunu gösterir, kaybedilmez (kaybederse sessizce yeniden başlar), can harcatmaz. Kazanınca limonata hediyesi, "Devam Et" ile 1. bölüm.
 - 0–150 bütün bölümler kazanılabilir kuruluyor (bilgisayarda denendi). Sayılar deneme.
 - Ekran görüntüleri: `docs/ekran/ogretici-ve-mahalleler/`. Telefonda denenmedi.
 
@@ -392,7 +392,7 @@ Ne değişti:
 Kemal: "Sandıktan hak çıkabilir ama oyunun oynanmasında can barı olması lazım yani bölüm bitmeyince yeniden oyna falan olması lazım". Soru turundaki cevapları: can sayısı "5 can (Önerilen)"; can ne zaman gider "Yalnız kaybedince (Önerilen)"; can bitince "Zamanla dolar, 30 dk (Önerilen)"; sandık "10 bölümde bir sandık açılsın ve bazen bir can versin bazen canı doldursun bazen 1 saat süresiz can versin". Bu, 4.1'deki "can sistemi" maddesini ve 7. bölümdeki "can sistemi sakin oyuncu ile nasıl bağdaşır" sorusunu kapatır.
 
 Ne yapıldı (öneri; `ajans/can-sandik`):
-- En çok 5 can. Bölüm kaybedilince (bant doldu, top kalmadı, müşteriler gitti) ya da yarıda bırakılınca (duraklatmadan "Baştan başla", ya da oyun sürerken Bölümler'den bir bölüm seçmek) 1 can gider. Kazanınca can gitmez. Uygulama kapatılınca giden can yok (yarıda bırakma sayılmaz).
+- En çok 5 can. Bölüm kaybedilince (bant doldu, top kalmadı, müşteriler gitti) ya da yarıda bırakılınca (duraklatmadan "Baştan Başla", ya da oyun sürerken Bölümler'den bir bölüm seçmek) 1 can gider. Kazanınca can gitmez. Uygulama kapatılınca giden can yok (yarıda bırakma sayılmaz).
 - Can 5'ten azsa her 30 dakikada 1 can kendiliğinden dolar, oyun kapalıyken de. Can yokken bölüm başlamaz; "Can yok" penceresinde sonraki canın süresi ve "Her 30 dakikada 1 can dolar" yazar.
 - Can göstergesi (kalbin içinde sayı): giriş ekranında sol üstte ve Bölümler ekranında sağ üstte, yanında sonraki canın süresi ya da "Dolu"; oyunda üst şeritte "Bölüm 3"ün yanında küçük kalp. Kaybedince fişte "Can −1 (kalan 4)".
 - Sandık: 10., 20., 30. ... bölüm ilk kez kazanılınca "Sandık!" penceresi çıkar; sandığın kapağı açılır, içinden kalp yükselir. Üç ödülden biri: +1 can (5'i geçebilir), canlar dolar (5'e), 1 saat sınırsız can (bu sürede can gitmez; kalpte ∞ ve kalan süre). Üçü eşit şansla: bu oran ekibin DENEME değeri (Kemal "bazen" dedi).
@@ -436,7 +436,7 @@ Kemal'in cevapları (sohbette soru turu): ilk adım "Düğme + giriş (Önerilen
 
 Ne değişti (1. adım; oynanış, sayılar, yazılar aynı):
 - Bütün büyük düğmeler tek ortak biçimde: iki ucu yuvarlak hap, kalın kahverengi hat, altta düğmenin kendi renginin koyu tonunda kalın taban, üstte ince parlaklık. Basınca taban incelir, düğme aşağı iner.
-- Renk anlamı: yeşil = oyna / ilerle (Başla, Devam et; yazı beyaz), krem = ikinci iş (Bölümler, Tekrar oyna, Baştan başla), sarı = tamam (ayarlardaki Kapat), mor = küçük yuvarlak düğmeler (giriş ekranındaki ayarlar dişlisi), kırmızı = kapat / vazgeç (köşedeki ✕ ile 2. adımda gelecek). Yeşil ve kırmızının tonları taslak.
+- Renk anlamı: yeşil = oyna / ilerle (Başla, Devam Et; yazı beyaz), krem = ikinci iş (Bölümler, Tekrar Oyna, Baştan Başla), sarı = tamam (ayarlardaki Kapat), mor = küçük yuvarlak düğmeler (giriş ekranındaki ayarlar dişlisi), kırmızı = kapat / vazgeç (köşedeki ✕ ile 2. adımda gelecek). Yeşil ve kırmızının tonları taslak.
 - Palet notu: bölüm 6'daki mor-sarıya yeşil ve kırmızı düğme rengi eklendi (yalnız düğmelerde).
 - Giriş ekranında "Başla" büyük ve yeşil, "Bölümler" krem.
 - Yazı tipi Poppins artık gerçekten oyunda (önceden yüklenmiyor, telefonun yazısı görünüyordu).
@@ -447,7 +447,7 @@ Ne değişti (1. adım; oynanış, sayılar, yazılar aynı):
 - Arka planlar: giriş ekranı koyu mor, oyun ekranı açık lila; ikisinde de soluk külah-yıldız-nokta deseni ve ortada ışık. Giriş ve oyun ekranındaki deniz manzarası resmi (`arka-plan.webp`) artık görünmüyor; dosya 10 Kasım 2026'da depodan silindi (Kemal). Bölüm haritasının sahil yolu çizimi kaldı.
 - Pencereler (ayarlar, duraklatma): üstte mor başlık şeridi, köşede kırmızı ✕; ayarlardaki "Kapat" kalktı. Duraklatma penceresinin başlığı "Duraklatıldı".
 - Oyun içi: üst şerit koyu mor; sayaçlar simgeli hap; 2× ve duraklatma mor yuvarlak. Müşteri balonları kalın hatlı ve kuyruklu; sütunlar kalın hatlı.
-- Bölüm sonu: ikonlu düğmeler, büyük yıldızlar, "Bölümler" küçük düğme. Kaybedince "Tekrar oyna" yeşil (tek ileri yol).
+- Bölüm sonu: ikonlu düğmeler, büyük yıldızlar, "Bölümler" küçük düğme. Kaybedince "Tekrar Oyna" yeşil (tek ileri yol).
 - Bölüm haritası: mor üst şerit, yuvarlak geri, kalın tabanlı bölüm taşları.
 - Geçişler: pencere zıplayarak açılır, giriş ve harita yumuşak belirir; logo ve "Başla" hafif hareketli.
 - Ayrıntı ve ekran ekran liste: `docs/arayuz-dili.md`.
@@ -458,7 +458,7 @@ Kemal'in istekleri (CEO iletti): bölüm sonunda sevinen dondurmacı havada ası
 
 Bölüm sonu:
 - Neden değişti: dondurmacı fişin dışında, fişin üstüne yapıştırılmış gibi duruyordu; telefonda fiş uzun olunca başı ekranın üstünden taşıyor, logonun üstünde havada duruyordu.
-- Şimdi: dondurmacı fişin sol üstünde, fişin üst kenarına basıyormuş gibi durur (alt kenarı fişin arkasına biraz girer). Kısa ekranda küçülür; hiçbir ekran boyunda ekrandan taşmaz, logoyu kapatmaz. Yer yetmezse fiş kısalır ve kendi içinde kayar; "Tekrar oyna", "Devam et" ve "Bölümler" hep görünür. Sevinç hareketi yalnız hafif sallanma.
+- Şimdi: dondurmacı fişin sol üstünde, fişin üst kenarına basıyormuş gibi durur (alt kenarı fişin arkasına biraz girer). Kısa ekranda küçülür; hiçbir ekran boyunda ekrandan taşmaz, logoyu kapatmaz. Yer yetmezse fiş kısalır ve kendi içinde kayar; "Tekrar Oyna", "Devam Et" ve "Bölümler" hep görünür. Sevinç hareketi yalnız hafif sallanma.
 
 30 bölüm:
 - Bölüm sayısı 10'dan 30'a çıktı. 1–10. bölüm değişmedi. Sayı yalnız `src/ayarlar.ts`'te (`BOLUM_SAYISI`); ileride artırılırsa harita, kayıt ve zorluk kendiliğinden uyar.
@@ -537,7 +537,7 @@ Müşteri tepkileri ve seri:
 Bölüm sonu fişi:
 - Kâğıt fiş: üstte logo ve "Bölüm 3", sonuç yazısı; bölümün ürünleri simgeleriyle ve kaç tane satıldığı; hizmet edilen müşteri (11 / 14 gibi) ve giden müşteri (varsa kırmızı); "TOPLAM PUAN"; kazanınca yıldızlar; en altta teşekkür satırının yeri `[Kemal]`.
 - Kazanınca: yıldızlar teker teker parlayarak gelir, konfeti dökülür, fişin üstünde sevinen dondurmacı (aynı karakter, kollar havada; Canva) sallanır.
-- Kaybedince de fiş çıkar (sonuç: "Bant doldu", "Top kalmadı" ya da "Müşteriler gitti"); yalnız "Tekrar oyna".
+- Kaybedince de fiş çıkar (sonuç: "Bant doldu", "Top kalmadı" ya da "Müşteriler gitti"); yalnız "Tekrar Oyna".
 - Duraklatma, bölüm sonu ve ayarlar kutuları çizgi film tarzında: krem zemin, kalın kahverengi hat, gölgeli düğmeler.
 
 Ayarlar: giriş ekranının sağ üstünde dişli. İçinde "Erime" (Erime yok / 1 tur sonra / 2 tur sonra) ve "Titreşim" (Açık / Kapalı; açıkken sütuna dokununca telefon çok kısa titrer, telefon destekliyorsa). Seçimler telefonda saklanır; erime seçimi artık sayfa yenilenince de kalır. Üst şeritteki erime düğmesi de duruyor (Kemal: "Şimdilik kalsın"), ikisi aynı seçimi kullanır.
@@ -702,7 +702,7 @@ Kemal'in kararları (CEO iletti):
 Kemal'in istekleri (CEO iletti):
 - Renk: DK Lite'ın mor-sarı tonları Dondurmacı Kızlar'ınkine yaklaşsın.
 - Giriş ekranı: oyun açılınca önce giriş ekranı gelsin (oyunun adı yerine yer tutucu, "Başla" ve "Bölümler").
-- Duraklatma: oyun sırasında köşede duraklatma düğmesi; basınca oyun durur, "Devam et", "Baştan başla", "Bölümler" seçenekleri çıkar.
+- Duraklatma: oyun sırasında köşede duraklatma düğmesi; basınca oyun durur, "Devam Et", "Baştan Başla", "Bölümler" seçenekleri çıkar.
 - Hızlandırma: oyun sırasında bir hızlandırma düğmesi; basınca oyun 2 kat hızlanır, tekrar basınca normale döner. 2 kat öneri; Kemal onaylayınca kesinleşir.
 - Bölüm sayısı: ilk sürüm 10 bölüm (Kemal'in 22 Ekim cevabı).
 - Zorluk: bölümlerde zorluk daha yavaş artsın (Kemal'in 22 Ekim cevabı).
@@ -710,7 +710,7 @@ Kemal'in istekleri (CEO iletti):
 Öneri oyununda böyle yapıldı:
 - Renk: koyu mor `#4e2470` (yazılar, müşteri kutuları), mor `#7a3fa8` (bant ve B çeşidi), sarı `#ffc928` (düğmeler, A çeşidi, yıldız). Tonlar Dondurmacı Kızlar ile aynı; açık lila zemin ve öbür çeşit renkleri değişmedi, ekranın genel görünüşü aynı.
 - Giriş ekranı: oyun açılınca ilk o gelir. Ortada oyunun adı yerine kesik çerçeveli `[Kemal]` yer tutucusu (ad Kemal'in), altında "Başla" ve "Bölümler". "Başla" kaldığı bölümü (açılan en ileri bölüm) baştan başlatır; bütün bölümler bittiyse Bölümler listesini açar. "Bölümler" listeyi açar. Giriş ekranı açıkken oyun akmaz. Eskiden oyun açılınca bölüm doğrudan başlıyordu.
-- Duraklatma: üst şeridin sağ köşesinde iki dik çizgili yuvarlak düğme. Basınca oyun tamamen durur (bant, erime, müşteri gelişi, havadaki toplar); üstüne "Devam et", "Baştan başla" (aynı bölüm baştan) ve "Bölümler" çıkar. Oyunun kendi saati var; duraklatınca, giriş ekranında ve Bölümler listesinde bu saat durur, devam edince her şey kaldığı yerden sürer.
+- Duraklatma: üst şeridin sağ köşesinde iki dik çizgili yuvarlak düğme. Basınca oyun tamamen durur (bant, erime, müşteri gelişi, havadaki toplar); üstüne "Devam Et", "Baştan Başla" (aynı bölüm baştan) ve "Bölümler" çıkar. Oyunun kendi saati var; duraklatınca, giriş ekranında ve Bölümler listesinde bu saat durur, devam edince her şey kaldığı yerden sürer.
 - Hızlandırma: duraklatma düğmesinin solunda "2×" yazan yuvarlak düğme. Basınca oyunun bütün akışı (bant, erime, müşteri gelişi, uçuşlar) 2 kat hızlanır ve düğme sarı dolar; tekrar basınca normale döner. Seçim bölüm değişince de kalır, sayfa yenilenince normale döner. 2 kat Kemal'in kararı (0.12; `src/ayarlar.ts`, `HIZ_KATI`).
 - Bölüm sayısı: ilk sürüm 10 bölüm; artık Kemal'in kararı, deneme değeri değil. Oyunda zaten 10 bölüm vardı; kodda yalnız not değişti. 0.9'daki "bölüm sayısı Kemal'in kararı" açık sorusu kapandı.
 - Zorluk: artış adımı eskisinin yaklaşık yarısı; her bölümde yalnız bir şey biraz zorlaşır. Bölüm 1'den 10'a toplam artış: müşteri 8 → 12 (eskiden 16), çeşit 3 → 4 (eskiden 5), sütun 4'te kalır (eskiden 5'e çıkıyordu), istek 2–3 → 3–4, bant yeri 12 → 10 (eskiden 9). Son bölüm eski tablonun 4.–5. bölümü kadar zor. Bölüm 1 aynı kaldı; öbür bölümlerin dizilimi değişti. Yeni tablo (bölüm: sütun / çeşit / müşteri / istek / bant yeri): 1: 4 / 3 / 8 / 2–3 / 12; 2: 4 / 3 / 9 / 2–3 / 12; 3: 4 / 3 / 9 / 2–4 / 12; 4: 4 / 3 / 10 / 2–4 / 12; 5: 4 / 3 / 11 / 2–4 / 12; 6: 4 / 4 / 11 / 2–4 / 12; 7: 4 / 4 / 11 / 2–4 / 11; 8: 4 / 4 / 12 / 2–4 / 11; 9: 4 / 4 / 12 / 2–4 / 10; 10: 4 / 4 / 12 / 3–4 / 10. Sayılar deneme değeri; Kemal oynayıp söyler. Bütün bölümlerin kazanılabilir kurulduğu denendi.
@@ -742,7 +742,7 @@ Kemal'in cevapları, olduğu gibi:
 Öneri oyununda böyle denendi:
 - Bölüm başında her sütunda yalnız görünen kadar top durur (sütunda görünen top 4, deneme değeri). Geri kalan bütün toplar (fazla toplar dahil) tek bir ortak sırada saklıdır; sayısı yazmaz (0.6 sürüyor).
 - Bir sütundan top gidince kalanlar yukarı kayar, ortak sıradaki sıradaki top o sütunun en altına gelir. Ortak sıra bitince sütunlar kısalır.
-- Ortak sıra bölüm kurulurken karıştırılır ve sabittir; "Tekrar oyna" aynı sırayı getirir. Kazanılabilirlik denetimi bu kurala göre yapılır.
+- Ortak sıra bölüm kurulurken karıştırılır ve sabittir; "Tekrar Oyna" aynı sırayı getirir. Kazanılabilirlik denetimi bu kurala göre yapılır.
 - Yarım puan (0.7) yalnız erime açıkken ("1 tur sonra", "2 tur sonra"). "Erime yok"ta her top tam puan getirir, 1 turu geçen top soluklaşmaz. 0.7'deki "puan kuralı her erime biçiminde aynıdır" yorumu bununla değişti.
 - Yıldız ölçüsü şimdiki deneme olarak kalır (0.7); soru ertelendi.
 
@@ -752,14 +752,14 @@ Kemal'in cevapları, olduğu gibi:
 - Erime biçimi: "2 tur olsun ama 1. turun sonunda kazanacağın puan %50'ye düşsün"
 - Fazla top: "Şimdiki gibi, istenenin yarısı kadar fazla"
 - Müşteri arası: "1–5 saniye (şu anki)"
-- Sıradaki: "3. paket (sayaçlar ve bölüm sonu: yıldız ekranı, Tekrar oyna, Devam et) şimdi başlasın"
+- Sıradaki: "3. paket (sayaçlar ve bölüm sonu: yıldız ekranı, Tekrar Oyna, Devam Et) şimdi başlasın"
 
 Öneri oyununda böyle denendi (3. paket):
 - Bantta alınmayan top 2. turun sonunda erir; erime düğmesi denemede kalır, başlangıçta "2 tur sonra".
 - Banttan müşteriye giden her top puan getirir (bir topun puanı deneme değeri). 1. turun sonunu geçmiş top alınırsa puanın %50'si. Böyle bir top bantta hafif soluk, alttan biraz erimiş görünür.
 - Puan kuralı her erime biçiminde aynıdır (şefin yorumu; "Erime yok"ta da 1 turu geçen top yarım puan getirir, yalnız erimez). 0.8 ile değişti: yarım puan yalnız erime açıkken.
 - Fazla top oranı 0,5 ve müşteri arası 1–5 saniye artık Kemal'in onayladığı değerlerdir.
-- Üstte sayaçlar (karşılanan / toplam müşteri, puan, bant doluluğu); bölüm sonunda yıldız, puan, Tekrar oyna ve Devam et (kaybedince yalnız Tekrar oyna).
+- Üstte sayaçlar (karşılanan / toplam müşteri, puan, bant doluluğu); bölüm sonunda yıldız, puan, Tekrar Oyna ve Devam Et (kaybedince yalnız Tekrar Oyna).
 - Yıldız ölçüsü hâlâ Kemal'in kararı (bölüm 7). Denemede puana göre: en yüksek olası puanın %70'i 2, %90'ı 3 yıldız; kazanınca en az 1. Deneme değeri.
 
 ### 0.6 Müşteri sayısı, sütunda görünen top, fazla top (Kemal, 22 Ekim 2026; panodaki cevaplar)
@@ -889,8 +889,8 @@ ve girmeyen parçalar her ekranın altında yazılı.
   toplam ve bir ilerleme çubuğu). Köşede "Dondurmacı Kızlar Lite" simgesi.
   - Seçenek A'nın ekranı; ilk sürümün asıl ekranı.
 - **Bölüm sonu:** "Bölüm tamamlandı", üç yıldız, kazanılanlar (altın ve
-  yeni bir malzeme, ör. çilek sosu), deneyim çubuğu; Tekrar oyna, Devam et.
-  - İlk sürümde: yıldız, Tekrar oyna, Devam et.
+  yeni bir malzeme, ör. çilek sosu), deneyim çubuğu; Tekrar Oyna, Devam Et.
+  - İlk sürümde: yıldız, Tekrar Oyna, Devam Et.
   - Sonra: altın, yeni malzeme, deneyim çubuğu.
 - **Bölüm haritası:** adada yukarı kıvrılan yol üstünde numaralı bölümler,
   kilitli olanlar, sandıklar; üstte can, altın, seviye; yanda Lig ve
@@ -945,7 +945,7 @@ bir "hangi sırayla?" sorusu.
 
 - **Bölüm haritası:** Düzada; yol üstünde numaralı bölümler sırayla açılır, her bölümde kazanılan yıldız görünür. Ayrıntı 2.3.
 - **Oyun ekranı (dik):** üstte müşteriler ve sayaçlar, ortada tezgâh ve dönen bant, altta sütunlar. "2D yandan" kamera: tezgâh ve müşteriler yandan görünür.
-- **Bölüm sonu:** kaç yıldız; Tekrar oyna, Devam et.
+- **Bölüm sonu:** kaç yıldız; Tekrar Oyna, Devam Et.
 
 Sonra gelecek ekranlar (bölüm 4.1): koleksiyon ve başarımlar, hikâye
 bölümleri, market, dükkânım, etkinlikler.
@@ -1056,7 +1056,7 @@ Oyuncu bölümün nerede olduğunu üst şeritten görür (3. pakette denendi):
 
 ## 7. Açık sorular
 
-- **Günlük bölüm (0.55):** düğmenin ve pencerenin adı (şimdi sade işlev adı "Günlük bölüm" / "Daily level"; [Kemal]); zorluk sayıları ve hamle sınırı DENEME; yeni öğeler (buzlu top, gizli top, aceleci müşteri, kilitli sütun, üç çeşit) günlük bölüme gelsin mi (şimdi yok); günlük bölüm galibiyet serisine, sandığa, paraya girsin mi (şimdi girmez); kaç ürün açılınca oynanır (şimdi 4, yani 0. bölümden sonra).
+- **Günlük Bölüm (0.55):** düğmenin ve pencerenin adı? Cevaplandı (Kemal, 1 Aralık): Günlük Bölüm / Daily Level. Açık kalanlar: zorluk sayıları ve hamle sınırı DENEME; yeni öğeler (buzlu top, gizli top, aceleci müşteri, kilitli sütun, üç çeşit) günlük bölüme gelsin mi (şimdi yok); günlük bölüm galibiyet serisine, sandığa, paraya girsin mi (şimdi girmez); kaç ürün açılınca oynanır (şimdi 4, yani 0. bölümden sonra).
 - **Yeni bölümler (0.52):** üç çeşit isteyen müşterinin adı? Cevaplandı (Kemal, 1 Aralık): "Meraklı müşteri" (0.54). Yeni hediye ürünler hangileri? Cevaplandı (Kemal, 1 Aralık): Kaymak, İncir, Şeftali suyu; 395, 405, 415 (0.54). 391–420'nin DENEME sayıları? Cevaplandı (Kemal, 1 Aralık): bugünkü testere dişi kalsın, sayılara dokunulmadı (0.54).
 - **Gerçek parayla can satışı** (Kemal, 9 Kasım 2026: "Canı gerçek parayla satabiliriz sonrasında"): yayın döneminde. Kemal'e sorulacaklar: fiyat ve paketler, hangi mağazalar, oyun içi parayla can alma kalsın mı.
 

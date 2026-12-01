@@ -91,7 +91,7 @@ Sırayla `{ "urun": id, "bolum": n }`. Ürün, `bolum` ilk kez kazanılınca aç
 - `denemeSiniri`: bir kademede en çok kaç dizilim denenir; aşılırsa bölüm bir kademe kolay kurulur (40). DENEME, Kemal onaylamadı.
 - `aciklama`: yalnız okuyan için not.
 
-### `gunluk` (günlük bölüm; tasarım belgesi 0.55)
+### `gunluk` (Günlük Bölüm; tasarım belgesi 0.55)
 Her gün herkese aynı bulmaca; tek orta zorluk (Kemal, 1 Aralık 2026). Sayılar DENEME, Kemal onaylamadı: 10. bölümün
 değerleri. Ürün yazılmaz: çeşitler oyuncunun açtığı ürünlerle eşlenir. Bir sayı değişirse bütün günlerin bulmacası değişir.
 - `sutun`, `musteri`, `istekEnAz`, `istekEnCok`, `bantYeri`, `ikiCesitOrani`: numaralı bölümlerdeki anlamıyla.
