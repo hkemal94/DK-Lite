@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "node araclar/ayar-denetimi.mjs && tsc --noEmit && vite build",
+    "build": "node araclar/ayar-denetimi.mjs && node araclar/etiket-denetimi.mjs && tsc --noEmit && vite build",
     "ayar-denetimi": "node araclar/ayar-denetimi.mjs",
+    "etiket-denetimi": "node araclar/etiket-denetimi.mjs",
     "preview": "vite preview --host"
   },
   "devDependencies": {

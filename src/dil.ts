@@ -72,6 +72,7 @@ const EN: Record<string, string> = {
   'Önceki sayfa': 'Previous page',
   'Sonraki sayfa': 'Next page',
   'Bölüm {0}': 'Level {0}',
+  'Bölüm {0}, kilitli': 'Level {0}, locked',
   'Bütün bölümler bitti': 'All levels complete',
   // Bozulma
   'Bozulma': 'Spoiling',
