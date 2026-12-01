@@ -216,7 +216,7 @@ const TANITIM_YAZISI: Record<YeniOge, string> = {
   gizli: t('Bu topun ne olduğu sütunun en üstüne gelince görünür.'),
   aceleci: t('Şimşekli müşterinin acelesi var: sabrı kısa, ama ek puan verir.'),
   kilitli: t('Kilitli sütun {0} müşteri karşılanınca açılır.', KILIT_ACAN_MUSTERI),
-  'uc-cesit': t('Bu müşteri üç çeşit ister; üçü de tamamlanınca gider.'),
+  'uc-cesit': t('Her şeyden biraz tatmak ister: üç çeşit ister, üçü de tamamlanınca gider.'),
 };
 // Yardımcı simgeleri (ekibin basit çizimleri; koyu kahve hat, canlı dolgu).
 const YARDIMCI_SVG: Record<Yardimci, string> = {
@@ -1248,12 +1248,12 @@ export class Oyun {
     const not = document.createElement('div');
     not.className = 'odul-not tanitim-not';
     not.textContent = TANITIM_YAZISI[oge];
-    // 391'den sonraki öğelerin adı ekranda yer tutucu (adı [Kemal]; Kemal, 30 Kasım 2026).
+    // Üç çeşit isteyen müşterinin adı: "Meraklı müşteri" (Kemal, 1 Aralık 2026).
     kutu.appendChild(sahne);
     if (oge === 'uc-cesit') {
       const ad = document.createElement('div');
       ad.className = 'tanitim-ad';
-      ad.textContent = t('[YER TUTUCU: öğe adı]');
+      ad.textContent = t('Meraklı müşteri');
       kutu.appendChild(ad);
     }
     const tamam = odulTamam();

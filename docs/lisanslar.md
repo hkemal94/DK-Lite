@@ -81,3 +81,9 @@ kaldırıldı; yerlerine yukarıdaki çizimler geldi.
 | Dosya | Ne | Kaynak | Lisans |
 |---|---|---|---|
 | `public/pullar/2026-10.webp`, `2026-11.webp`, `2026-12.webp`, `2026-Q4.webp` | Pul koleksiyonunun 4 pulu (Ekim, Kasım, Aralık 2026 ve 4. çeyreğin büyük pulu). Kenardaki bej zemin saydam yapıldı, pul kenarına kırpıldı, küçültüldü; çizim değişmedi | Kems Ajans / İllüstratör, yapay zekâ taslağı; Kemal onayladı; oyuna 1 Aralık 2026 (Kems Ajans `gece-turu-gorseller` dalı, `gorseller/2026-12-01/pul-dk-*.jpg`) | Kemal'in (Kems Company) |
+
+## Yeni hediye ürünlerin yer tutucuları (1 Aralık 2026)
+
+| Dosya | Ne | Kaynak |
+|---|---|---|
+| `public/gorseller/urunler/kaymak.webp`, `incir.webp`, `seftali-suyu.webp` | **Yer tutucu**, gerçek çizim değil: vanilya topu (kaymak, incir) ve vişne suyu bardağı (şeftali suyu) simgesinin soluk, ürün rengine boyanmış hâli, üstünde baş harf (DejaVu Sans Bold, serbest lisans). Çizimler İllüstratör'den gelip Kemal onaylayınca aynı adla değişir. | Yukarıdaki 7. paket ve 3. tur Canva çizimlerinden, ekibin aracıyla |
