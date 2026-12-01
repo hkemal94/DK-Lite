@@ -4,6 +4,8 @@
 // altındaki kodda bu yazılara doğrudan yazılmış metin arar; metin t('...') ile dil.ts'ten
 // gelmeli. npm run build bunu önce çalıştırır; bulursa derleme durur.
 // Özel adlar (dükkânın, oyunun adı) çevrilmez: o satırın sonuna "// özel ad" yazılır.
+// Ayrıca (Kemal, 1 Aralık 2026): src/dil.ts'teki ekran yazılarında "[YER TUTUCU" ya da
+// "[PLACEHOLDER" kalmışsa açık bir uyarı yazar; bu uyarı derlemeyi durdurmaz.
 // Çalıştırma: node araclar/etiket-denetimi.mjs   (sorun yoksa "Etiketler temiz" yazar)
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
@@ -49,6 +51,20 @@ for (const yol of dosyalar(join(KOK, 'src'))) {
       if (HARF.test(temizle(h[1]))) sorunlar.push(`${yer}: "${h[1]}"`);
     }
   });
+}
+
+// Yer tutucu uyarısı: ekrana yer tutucu sızmasın (yorum satırlarına bakılmaz).
+const DIL = process.env.DIL_DOSYASI || join(KOK, 'src/dil.ts');
+const yerTutucular = [];
+readFileSync(DIL, 'utf8').split('\n').forEach((satir, i) => {
+  if (/^\s*\/\//.test(satir)) return;
+  if (/\[(YER TUTUCU|PLACEHOLDER)/i.test(satir)) yerTutucular.push(`${relative(KOK, DIL)}:${i + 1}: ${satir.trim()}`);
+});
+if (yerTutucular.length) {
+  console.warn(`UYARI: ekran yazılarında ${yerTutucular.length} yer tutucu var (oyuna böyle çıkar; derleme durmadı):`);
+  for (const y of yerTutucular) console.warn('  - ' + y);
+} else {
+  console.log('Yer tutucu yok.');
 }
 
 if (sorunlar.length) {
