@@ -106,7 +106,7 @@ export function haritaCiz(
   const ev = document.createElement('button');
   ev.className = 'harita-ev kose-dugme yuvarlak mor ev-dugme';
   ev.id = 'harita-ev';
-  ev.setAttribute('aria-label', t('Ana sayfa'));
+  ev.setAttribute('aria-label', t('Ana Sayfa'));
   ev.innerHTML = EV_SVG;
   ev.addEventListener('click', s.anaSayfa);
   ust.append(geri, ev, baslikKutu);
@@ -248,7 +248,7 @@ export function haritaCiz(
     const oyna = document.createElement('button');
     oyna.className = 'dugme yesil sonsuz-oyna';
     oyna.id = 'sonsuz-oyna';
-    oyna.textContent = g.suruyor ? t('Devam et') : g.asama > 1 ? t('Devam et') : t('Başla');
+    oyna.textContent = g.suruyor ? t('Devam Et') : g.asama > 1 ? t('Devam Et') : t('Başla');
     oyna.addEventListener('click', () => (g.suruyor ? s.geri() : s.sonsuzSec()));
     sonsuzKart.append(bas, asama, satirlar, serit, sonraki, not, oyna);
   };

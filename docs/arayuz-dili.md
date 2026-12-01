@@ -86,13 +86,18 @@ kahverengi bir gölge var. Önerilen:
 - **Basınca:** düğme tabanının içine iner (taban incelir), parmak kalkınca çıkar.
   Bugünkü basma hareketi aynı mantık, yalnız daha belirgin.
 - **Renk anlamı:** her rengin tek işi olsun, oyuncu rengi okuyunca ne olacağını bilsin.
-  - **Yeşil** (yazı beyaz): oyna / ilerle. Başla, Devam et. (Kemal, 5 Kasım: "Yeşil ve kırmızı da olsun".)
+  - **Yeşil** (yazı beyaz): oyna / ilerle. Başla, Devam Et. (Kemal, 5 Kasım: "Yeşil ve kırmızı da olsun".)
   - **Kırmızı** (yazı beyaz): kapat / vazgeç. Pencerenin köşesindeki ✕ (2. adım).
   - **Sarı** (`#ffc928`): tamam. Bugün ayarlardaki "Kapat"; seçili seçenek.
-  - **Krem** (`#fffaf0`): ikinci iş. Bölümler, Tekrar oyna, Baştan başla.
+  - **Krem** (`#fffaf0`): ikinci iş. Bölümler, Tekrar Oyna, Baştan Başla.
   - **Mor** (`#7a3fa8`, yazı beyaz): küçük yuvarlak ikon düğmeler.
   - Yeşil ve kırmızının tonları taslak; ekranın ağırlığı yine mor-sarı. Mavi eklenmez.
 - **Yazı:** kalın (Poppins kalın), koyu mor; mor düğmede beyaz. Büyük harf zorunlu değil.
+- **Adın yazımı** (Kemal, 1 Aralık 2026; "Günlük Bölüm"): çok kelimeli düğme ve pencere adlarında her kelime büyük
+  harfle başlar (Sürekli Mod, Günlük Bölüm, Devam Et, Tekrar Oyna, Baştan Başla, Ana Sayfa, Günlük Ödül); İngilizcede
+  de öyle (Endless Mode, Daily Level, Play Again, Daily Reward). Cümle olan başlıklar ("Bölüm tamamlandı", "Bant doldu",
+  "Bölümü bırak?", "Yeni ürün!"), açıklama ve uyarı yazıları, sonuç satırlarının etiketleri ve ürün, yardımcı, tema adları
+  cümle gibi yazılır.
 
 ### 2. Pencere (kutu)
 
@@ -139,7 +144,7 @@ Ayarlar, duraklatma ve (fiş dışında) bütün açılır kutular aynı iskelet
 ### 6. Bölüm sonu
 
 - Kâğıt fiş kalır (Kemal'in seçimi, 0.18). Arayüz dilinden alınan yalnız:
-  fişin altındaki düğmeler yeni düğme yüzünde; "Tekrar oyna" ve "Devam et"
+  fişin altındaki düğmeler yeni düğme yüzünde; "Tekrar Oyna" ve "Devam Et"
   yazının yanında ↻ ve → ikonları.
 - Yıldızlar büyük, hafif yay çizerek dizilir (ortadaki biraz yukarıda).
 
@@ -176,7 +181,7 @@ Ekran görüntüleri: `docs/ekran/arayuz-dili/once-*-390x844.png`.
 | Giriş | Düz sarı "Başla", krem "Bölümler"; ayarlar dişlisi beyaz daire | Şişkin, kalın tabanlı hap düğmeler; mor yuvarlak ayarlar düğmesi |
 | Ayarlar | Düz başlık, beyaz seçenekler, seçili sarı; altta "Kapat" | Mor şerit başlık, köşede ✕; seçili seçenek mor, beyaz yazı |
 | Oyun içi üst şerit | Çok küçük etiketli yazı sayaçlar; beyaz yuvarlak 2× ve duraklatma | Simgeli sayaç hapları; mor yuvarlak ikon düğmeler |
-| Duraklatma | Krem kutu, üç düğme, başlık yok | Mor şerit başlık; sarı "Devam et", krem öbürleri |
+| Duraklatma | Krem kutu, üç düğme, başlık yok | Mor şerit başlık; sarı "Devam Et", krem öbürleri |
 | Bölüm sonu | Fiş; altında sarı ve krem düğmeler, alt satırda "Bölümler" yazısı | Fiş aynı; düğmeler yeni yüzde, ↻ ve → ikonlu |
 | Bölüm haritası | Krem üst şerit, "Geri" hap düğmesi, yuvarlak noktalar | Yuvarlak ← düğmesi, kalın tabanlı taşlar, sıradakinde işaret |
 
@@ -194,13 +199,13 @@ Ne yapıldı, ekran ekran:
   yavaşça büyüyüp küçülür, krem "Bölümler", mor yuvarlak ayarlar.
 - **Ayarlar:** krem pencere, üstte mor başlık şeridi, köşede kırmızı ✕;
   seçenekler hap biçiminde, seçili olan mor. Alttaki "Kapat" kalktı.
-- **Duraklatma:** aynı pencere; başlık "Duraklatıldı", köşedeki ✕ "Devam et" ile aynı işi yapar.
+- **Duraklatma:** aynı pencere; başlık "Duraklatıldı", köşedeki ✕ "Devam Et" ile aynı işi yapar.
 - **Oyun ekranı:** arkada açık lila desenli zemin (eski deniz manzarası yerine;
   mor bant öne çıksın diye açık). Üst şerit koyu mor; sayaçlar simgeli hap
   (müşteri, yıldız, külah); 2× ve duraklatma mor yuvarlak düğme. Müşteri
   balonları krem, kalın hatlı, altta küçük kuyruklu. Sütunlar kalın hatlı.
 - **Bölüm sonu:** fiş kaldı; fişin başında külahlı logo; yıldızlar büyüdü,
-  ortadaki daha büyük ve yukarıda; "Tekrar oyna" ↻ ve "Devam et" → ikonlu;
+  ortadaki daha büyük ve yukarıda; "Tekrar Oyna" ↻ ve "Devam Et" → ikonlu;
   "Bölümler" küçük krem düğme.
 - **Bölüm haritası:** (5 Kasım akşamı değişti) sahil yolu kalktı; Kemal: "kutulu olarak bölümleri koy sabit arka zeminde". Bölümler desenli mor zeminde numaralı kutular; tasarım belgesi 0.24.
   İlk hâli: sahil yolu çizimi kaldı (Kemal'in seçtiği harita).

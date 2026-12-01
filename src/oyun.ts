@@ -694,15 +694,15 @@ export class Oyun {
       return d;
     };
     menuKutu.append(
-      menuDugme(t('Devam et'), 'yesil', 'menu-devam', () => this.devamEt()),
-      menuDugme(t('Baştan başla'), 'krem', 'menu-bastan', () => (this.sonsuz ? this.sonsuzBaslat() : this.bolum.gunluk ? this.gunlukBaslat(this.bolum.gunluk) : this.bolumBaslat(this.bolum.no))),
+      menuDugme(t('Devam Et'), 'yesil', 'menu-devam', () => this.devamEt()),
+      menuDugme(t('Baştan Başla'), 'krem', 'menu-bastan', () => (this.sonsuz ? this.sonsuzBaslat() : this.bolum.gunluk ? this.gunlukBaslat(this.bolum.gunluk) : this.bolumBaslat(this.bolum.no))),
       menuDugme(t('Bölümler'), 'krem', 'menu-bolumler', () => {
         this.duraklatMenuKapat();
         this.listeAc('duraklat');
       }),
     );
     // Ana sayfa (Kemal, 6 Kasım): bölüm yarıda kalır; 1 can gider, seri bozulur (önce sorar).
-    const evDugme = menuDugme(t('Ana sayfa'), 'krem ikonlu', 'menu-ana-sayfa', () => this.anaSayfayaDonSor());
+    const evDugme = menuDugme(t('Ana Sayfa'), 'krem ikonlu', 'menu-ana-sayfa', () => this.anaSayfayaDonSor());
     evDugme.insertAdjacentHTML('afterbegin', EV_SVG);
     menuKutu.appendChild(evDugme);
     this.duraklatMenuEl.appendChild(menuKutu);
@@ -982,7 +982,7 @@ export class Oyun {
       this.anaSayfayaDon();
       return;
     }
-    this.birakSor(t('Ana sayfa'), () => this.anaSayfayaDon());
+    this.birakSor(t('Ana Sayfa'), () => this.anaSayfayaDon());
   }
 
   // Bölümü yarıda bırakmadan önce sorar. Sonsuz bölümde yarıda bırakmak kaybetmektir: seri biter.
@@ -1068,7 +1068,7 @@ export class Oyun {
   private gunlukBaslat(tarih: string, onayli = false) {
     if (!oynanabilirMi(tarih, bugunTarih()) || this.acikUrunler().length < GUNLUK_CESIT) return;
     if (this.sonsuz && this.basladi && !this.bitti && !onayli) {
-      this.birakSor(t('Günlük bölüm'), () => this.gunlukBaslat(tarih, true));
+      this.birakSor(t('Günlük Bölüm'), () => this.gunlukBaslat(tarih, true));
       return;
     }
     this.kok.querySelector('#gunluk-bolum')?.remove();
@@ -1108,7 +1108,7 @@ export class Oyun {
   private sonsuzBaslat(onayli = false) {
     if (!hepsiBitti(this.kayit)) return;
     if (this.basladi && !this.bitti && !onayli) {
-      this.birakSor(t('Baştan başla'), () => this.sonsuzBaslat(true));
+      this.birakSor(t('Baştan Başla'), () => this.sonsuzBaslat(true));
       return;
     }
     this.suruyorsaBirak();
@@ -2436,7 +2436,7 @@ export class Oyun {
     const ev = document.createElement('button');
     ev.className = 'kose-dugme yuvarlak mor ev-dugme sonuc-ev';
     ev.id = 'sonuc-ana-sayfa';
-    ev.setAttribute('aria-label', t('Ana sayfa'));
+    ev.setAttribute('aria-label', t('Ana Sayfa'));
     ev.innerHTML = EV_SVG;
     ev.addEventListener('click', () => this.anaSayfayaDon());
     kutu.appendChild(ev);
@@ -2579,23 +2579,23 @@ export class Oyun {
         this.gunlukTakvimAc(yil, ay, gunluk);
       };
       if (kazandi) dugmeler.append(dugme(t('Takvim'), 'yesil', takvim, ILERI_SVG));
-      else dugmeler.append(dugme(t('Takvim'), 'krem', takvim), dugme(t('Tekrar oyna'), 'yesil', () => this.gunlukBaslat(gunluk), TEKRAR_SVG));
+      else dugmeler.append(dugme(t('Takvim'), 'krem', takvim), dugme(t('Tekrar Oyna'), 'yesil', () => this.gunlukBaslat(gunluk), TEKRAR_SVG));
     } else if (sonsuz) {
       // Kazanınca sıradaki aşama; kaybedince yeni seri Aşama 1'den (yeni dizilim).
       dugmeler.append(
         kazandi
-          ? dugme(t('Devam et'), 'yesil', () => this.sonsuzBaslat(), ILERI_SVG)
-          : dugme(t('Tekrar oyna'), 'yesil', () => this.sonsuzBaslat(), TEKRAR_SVG),
+          ? dugme(t('Devam Et'), 'yesil', () => this.sonsuzBaslat(), ILERI_SVG)
+          : dugme(t('Tekrar Oyna'), 'yesil', () => this.sonsuzBaslat(), TEKRAR_SVG),
       );
     } else if (kazandi) {
       const sonBolum = no >= BOLUM_SAYISI;
       dugmeler.append(
-        dugme(t('Tekrar oyna'), 'krem', () => this.bolumBaslat(no), TEKRAR_SVG),
+        dugme(t('Tekrar Oyna'), 'krem', () => this.bolumBaslat(no), TEKRAR_SVG),
         // Sonraki bölüm; son bölümdeyse bölüm haritası.
-        dugme(t('Devam et'), 'yesil', () => (sonBolum ? this.listeAc('yerinde') : this.bolumBaslat(no + 1)), ILERI_SVG),
+        dugme(t('Devam Et'), 'yesil', () => (sonBolum ? this.listeAc('yerinde') : this.bolumBaslat(no + 1)), ILERI_SVG),
       );
     } else {
-      dugmeler.append(dugme(t('Tekrar oyna'), 'yesil', () => this.bolumBaslat(no), TEKRAR_SVG));
+      dugmeler.append(dugme(t('Tekrar Oyna'), 'yesil', () => this.bolumBaslat(no), TEKRAR_SVG));
     }
     kutu.appendChild(dugmeler);
     // Bölüm haritasına dönüş için küçük bir yol.
@@ -2652,7 +2652,7 @@ export class Oyun {
 
   // Kalp simgeli basit ödül penceresi (günlük ödülde can ve sınırsız can).
   private canOdulPenceresi(yazi: string, simge: string): HTMLDivElement {
-    const ort = odulOrtusu('can-odul', t('Günlük ödül'));
+    const ort = odulOrtusu('can-odul', t('Günlük Ödül'));
     const kutu = ort.firstElementChild as HTMLDivElement;
     const sahne = document.createElement('div');
     sahne.className = 'odul-sahne';
@@ -2678,7 +2678,7 @@ export class Oyun {
     if (!ogreticiBittiMi()) return;
     const sira = gunlukBugun();
     if (sira === null || this.kok.querySelector('#gunluk')) return;
-    const ort = odulOrtusu('gunluk', t('Günlük ödül'));
+    const ort = odulOrtusu('gunluk', t('Günlük Ödül'));
     ort.dataset.gun = String(sira + 1);
     const kutu = ort.firstElementChild as HTMLDivElement;
     kutu.classList.add('gunluk-kutu');
@@ -2740,7 +2740,7 @@ export class Oyun {
     if (o === 'yardimci') {
       const y = rastgeleYardimci();
       yardimciEkle(y);
-      return () => this.yardimciPenceresi(t('Günlük ödül'), y);
+      return () => this.yardimciPenceresi(t('Günlük Ödül'), y);
     }
     const odul = sandikOdulSec(Math.random());
     if (odul === 'bir-can') canEkle(1);
@@ -3025,7 +3025,7 @@ export class Oyun {
       y.textContent = '★';
       el.appendChild(y);
     }
-    el.append(t('Günlük bölüm'));
+    el.append(t('Günlük Bölüm'));
   }
 
   // Takvim penceresi (kart oyunundaki günlük mücadelenin DOM hâli): ay ve yıldız sayısı, önceki /
@@ -3038,7 +3038,7 @@ export class Oyun {
     if (yil === undefined || ay === undefined) ({ yil, ay } = tarihOku(secili));
     const gun = secili;
     const eski = this.kok.querySelector('#gunluk-bolum');
-    const ort = odulOrtusu('gunluk-bolum', t('Günlük bölüm'));
+    const ort = odulOrtusu('gunluk-bolum', t('Günlük Bölüm'));
     const kutu = ort.firstElementChild as HTMLDivElement;
     kutu.classList.add('takvim-kutu');
     kutu.appendChild(kapatDugme('gunluk-bolum-kapat', () => ort.remove()));
@@ -3119,7 +3119,7 @@ export class Oyun {
       oyna.className = 'dugme yesil ikonlu';
       oyna.id = 'gunluk-oyna';
       oyna.innerHTML = kazanildi ? TEKRAR_SVG : ILERI_SVG;
-      oyna.append(kazanildi ? t('Tekrar oyna') : t('Oyna'));
+      oyna.append(kazanildi ? t('Tekrar Oyna') : t('Oyna'));
       oyna.addEventListener('click', () => this.gunlukBaslat(gun));
       secim.appendChild(oyna);
     }
