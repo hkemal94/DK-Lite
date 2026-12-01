@@ -2721,3 +2721,41 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 /* Albümde dört sekme (Pullar eklendi): 360 genişlikte ve İngilizcede pencereye sığsın. */
 .album-sekmeler { gap: 4px; align-self: stretch; }
 .album-sekme { font-size: 12.5px; padding: 4px 8px; flex: 0 1 auto; min-width: 0; }
+
+/* Günlük bölüm (tasarım belgesi 0.55): giriş ekranındaki düğme ve takvim penceresi. Kart oyunundaki
+   günlük mücadele takviminin DK Lite arayüz diliyle hâli (krem kutular, kahve hat, mor-sarı). */
+.gunluk-dugme-yildiz { color: #e0a100; margin-right: 6px; }
+.odul-ortu > .odul-kutu.takvim-kutu { width: min(340px, calc(100vw - 28px)); gap: 10px; max-height: calc(100% - 24px); }
+.takvim-ust { align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.takvim-ok { font: inherit; width: 36px; height: 36px; flex: none; border-radius: 50%; border: 2px solid var(--hat); background: #f3e2c4; box-shadow: 0 2px 0 #c9a774; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.takvim-ok svg { width: 18px; height: 18px; fill: none; stroke: var(--mor); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.takvim-ok:disabled { opacity: 0.35; cursor: default; }
+.takvim-baslik { display: flex; flex-direction: column; align-items: center; line-height: 1.15; min-width: 0; }
+.takvim-baslik strong { font-size: 17px; font-weight: 800; color: var(--mor); }
+.takvim-sayi { font-size: 13px; font-weight: 700; color: #6b4a2a; }
+.takvim-izgara { align-self: stretch; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.takvim-gun-adi { text-align: center; font-size: 11px; font-weight: 700; color: #8b7a66; }
+.takvim-gun { font: inherit; font-size: 14px; font-weight: 700; color: #6b4a2a; aspect-ratio: 1 / 0.86; border-radius: 10px; border: 2px solid var(--hat); background: #f3e2c4; box-shadow: 0 2px 0 #c9a774; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; min-width: 0; }
+.takvim-gun.yildizli { background: var(--sari); color: var(--mor); font-size: 17px; box-shadow: 0 2px 0 #c98f00; }
+.takvim-gun.bugun { outline: 3px solid rgba(122, 63, 168, 0.55); outline-offset: 1px; }
+.takvim-gun.secili { background: var(--mor); color: #fff; box-shadow: 0 2px 0 #2a1040; }
+.takvim-gun.yildizli.secili { color: var(--sari); }
+.takvim-gun.gelecek { opacity: 0.4; cursor: default; box-shadow: none; }
+.takvim-secim { align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 8px; border-radius: 14px; border: 2px solid var(--hat); background: #fff; box-shadow: 0 3px 0 #d8c39f; padding: 8px; }
+.takvim-secim-ust { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; }
+.takvim-secim-ust strong { font-size: 15px; font-weight: 800; color: var(--mor); }
+.takvim-rozet { font-size: 12px; font-weight: 700; color: var(--mor); background: var(--mor-acik); border-radius: 99px; padding: 1px 8px; }
+.takvim-secim .dugme { min-width: 160px; }
+.takvim-not { margin: 0; font-size: 13px; font-weight: 600; color: #8b7a66; text-align: center; }
+.takvim-pul { align-self: stretch; display: flex; align-items: center; gap: 10px; padding: 0 4px; }
+.takvim-pul .pul { width: 38px; }
+.takvim-pul span { font-size: 12.5px; font-weight: 600; color: #6b4a2a; line-height: 1.3; }
+.pul-sahne { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 120px; }
+.pul-sahne .pul { position: relative; width: 84px; animation: odul-zipla 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) 0.25s backwards; }
+.pul-sahne .pul.buyuk { width: 108px; }
+@media (max-height: 700px) {
+  .odul-ortu > .odul-kutu.takvim-kutu { gap: 7px; }
+  .takvim-gun { aspect-ratio: 1 / 0.74; font-size: 13px; }
+  .takvim-ok { width: 32px; height: 32px; }
+  .takvim-secim { padding: 6px; gap: 6px; }
+}

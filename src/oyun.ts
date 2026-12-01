@@ -85,18 +85,36 @@ import {
   TUTMA_MS,
   YILDIZ_ESIKLERI,
 } from './ayarlar';
-import { bolumKur, gidecekTopSayisi, istekAdedi, sonsuzBolumKur, type Bolum, type TopOzel } from './bolum';
+import { bolumKur, gidecekTopSayisi, gunlukBolumKur, istekAdedi, sonsuzBolumKur, type Bolum, type TopOzel } from './bolum';
 import { urunSimgesi } from './urunSimgesi';
 import { ayarOku, ayarYaz, bolumKazanildi, hepsiBitti, kayitOku, ogreticiBitti, ogreticiBittiMi, sonsuzKazanildi, sonsuzOku, sonsuzSeriBitti, type Ayarlar, type Kayit } from './kayit';
-import { gorevBolumEkle, gorevBolumSayisi } from './gorev';
-import { pulSayfasiCiz } from './pul/sayfa';
+import { ayAdi, pulSayfasiCiz } from './pul/sayfa';
 import { buAy, kazanilanAylar } from './pul/kazanma';
+import { pulCiz } from './pul/pul';
+import { ceyrekTamamMi, ayinCeyregi, ceyrekAnahtari } from './pul/seri';
+import {
+  aydakiYildizlar,
+  ayinGunSayisi,
+  ayTamamMi,
+  bugunTarih,
+  gunDurumu,
+  gunlukYildizEkle,
+  gunlukYildizlar,
+  oncekiAy,
+  oncekiAyaGidilirMi,
+  oynanabilirMi,
+  sonrakiAy,
+  takvimHucreleri,
+  tamamlananAylar,
+  tarihOku,
+  tarihYaz,
+} from './gunlukBolum';
 import { EV_SVG, haritaCiz } from './harita';
 import { DESENLI_MUSTERILER } from './musteriCesitleri';
 import { kaydet as koleksiyonKaydet, koleksiyon, paraEkle, paraHarca } from './koleksiyon';
 import { gunlukAlindi, gunlukBugun, rastgeleYardimci, seriGuncelle, seriOku, yardimciAdet, yardimciEkle, yardimciHarca } from './yardim';
 import { BASLANGIC_URUNLERI, HEDIYE_SIRASI, hediyeBolumu, urunSirasi } from './ayarlar';
-import { bolumdeYeniUrunler, bolumTuru, CAN_DOLUM_DK, CAN_EN_COK, SANDIK_ARALIGI, sandikOdulSec, SINIRSIZ_CAN_DK, SONSUZ_SANDIK_ARALIGI, sonsuzKatsayi, type SandikOdulu } from './ayarlar';
+import { bolumdeYeniUrunler, bolumTuru, CAN_DOLUM_DK, CAN_EN_COK, GUNLUK_CESIT, GUNLUK_HAMLE_SINIRI, SANDIK_ARALIGI, sandikOdulSec, SINIRSIZ_CAN_DK, SONSUZ_SANDIK_ARALIGI, sonsuzKatsayi, type SandikOdulu } from './ayarlar';
 import {
   canDurumu,
   canEkle,
@@ -366,6 +384,7 @@ export class Oyun {
   // seçenekleri ya da haritanın açıldığı yer (oyun ya da bölüm sonu).
   private haritaDonus: HaritaDonus = 'yerinde';
   private girisAcik = false;
+  private gunlukDugmeEl!: HTMLButtonElement;
   private duraklatildi = false;
   // Hızlandırma açık mı. Bölüm değişince de kalır; sayfa yenilenince normale döner.
   private hizli = false;
@@ -676,7 +695,7 @@ export class Oyun {
     };
     menuKutu.append(
       menuDugme(t('Devam et'), 'yesil', 'menu-devam', () => this.devamEt()),
-      menuDugme(t('Baştan başla'), 'krem', 'menu-bastan', () => (this.sonsuz ? this.sonsuzBaslat() : this.bolumBaslat(this.bolum.no))),
+      menuDugme(t('Baştan başla'), 'krem', 'menu-bastan', () => (this.sonsuz ? this.sonsuzBaslat() : this.bolum.gunluk ? this.gunlukBaslat(this.bolum.gunluk) : this.bolumBaslat(this.bolum.no))),
       menuDugme(t('Bölümler'), 'krem', 'menu-bolumler', () => {
         this.duraklatMenuKapat();
         this.listeAc('duraklat');
@@ -721,6 +740,13 @@ export class Oyun {
     bolumler.id = 'giris-bolumler';
     bolumler.textContent = t('Bölümler');
     bolumler.addEventListener('click', () => this.listeAc('giris'));
+    // Günlük bölüm (tasarım belgesi 0.55; Kemal, 1 Aralık 2026): takvim penceresini açar. Bugün
+    // kazanıldıysa yazının önünde küçük yıldız. Düğmenin adı sade işlev adı ([Kemal]).
+    this.gunlukDugmeEl = document.createElement('button');
+    this.gunlukDugmeEl.className = 'dugme krem';
+    this.gunlukDugmeEl.id = 'giris-gunluk-bolum';
+    this.gunlukDugmeEl.addEventListener('click', () => this.gunlukTakvimAc());
+    this.gunlukDugmesiCiz();
     const album = document.createElement('button');
     album.className = 'dugme krem';
     album.id = 'giris-album';
@@ -735,7 +761,7 @@ export class Oyun {
     const ikili = document.createElement('div');
     ikili.className = 'giris-ikili';
     ikili.append(album, magaza);
-    girisKutu.append(ad, basla, bolumler, ikili);
+    girisKutu.append(ad, basla, bolumler, this.gunlukDugmeEl, ikili);
     this.girisEl.appendChild(girisKutu);
     // Sağ üstte ayarlar dişlisi (Kemal, 30 Ekim: ayarlar "Şimdi, basit").
     const disli = document.createElement('button');
@@ -888,6 +914,7 @@ export class Oyun {
   private girisAc() {
     this.girisAcik = true;
     this.girisEl.className = 'giris desenli';
+    this.gunlukDugmesiCiz();
     this.gunlukBak();
   }
 
@@ -1033,6 +1060,25 @@ export class Oyun {
   // Oynanan bölüm sonsuz bölüm mü (tasarım belgesi 0.50).
   private get sonsuz(): boolean {
     return (this.bolum?.asama ?? 0) > 0;
+  }
+
+  // Günlük bölüm (tasarım belgesi 0.55): bugün ya da geçmiş bir gün. Numaralı bölüm gibi can ister;
+  // kaybedince ya da yarıda bırakınca 1 can gider. Numaralı kayda, galibiyet serisine, sandığa ve
+  // yıldız parasına girmez.
+  private gunlukBaslat(tarih: string, onayli = false) {
+    if (!oynanabilirMi(tarih, bugunTarih()) || this.acikUrunler().length < GUNLUK_CESIT) return;
+    if (this.sonsuz && this.basladi && !this.bitti && !onayli) {
+      this.birakSor(t('Günlük bölüm'), () => this.gunlukBaslat(tarih, true));
+      return;
+    }
+    this.kok.querySelector('#gunluk-bolum')?.remove();
+    this.suruyorsaBirak();
+    if (!canVar()) {
+      this.canYokGoster();
+      return;
+    }
+    this.yenidenBasla(-1, false, tarih);
+    this.basladi = true;
   }
 
   // Yarıda bırakma: 1 can gider, galibiyet serisi bozulur; sonsuz bölümde seri biter.
@@ -1268,8 +1314,9 @@ export class Oyun {
   // Numaralı bölümü baştan kurar. Aynı numara her zaman aynı dizilimi getirir
   // (Tekrar oyna da budur). Kilitli bölüm başlamaz.
   // `sonsuz`: kayıttaki aşamanın sonsuz bölümü kurulur (no kullanılmaz).
-  yenidenBasla(no: number, sonsuz = false) {
-    if (!sonsuz && (no < 0 || no > BOLUM_SAYISI || no > this.kayit.acik)) return;
+  // `gunluk`: o günün günlük bölümü kurulur (tasarım belgesi 0.55; no -1 olur).
+  yenidenBasla(no: number, sonsuz = false, gunluk = '') {
+    if (!sonsuz && !gunluk && (no < 0 || no > BOLUM_SAYISI || no > this.kayit.acik)) return;
     this.listeKapat();
     this.girisKapat();
     this.duraklatildi = false;
@@ -1279,12 +1326,17 @@ export class Oyun {
       this.bolum = sonsuzBolumKur(k.asama, k.seriTohumu);
       no = k.asama;
       this.bolumNoEl.textContent = t('Aşama {0}', no);
+    } else if (gunluk) {
+      this.bolum = gunlukBolumKur(gunluk, this.acikUrunler());
+      no = this.bolum.no;
+      this.bolumNoEl.textContent = kisaTarih(gunluk);
     } else {
       this.bolum = bolumKur(no);
       this.bolumNoEl.textContent = t('Bölüm {0}', no);
     }
     this.bolumNoEl.dataset.no = String(no);
     this.bolumNoEl.dataset.sonsuz = sonsuz ? '1' : '';
+    this.bolumNoEl.dataset.gunluk = gunluk;
     this.sutunlar = this.bolum.sutunlar.map((s) => s.slice());
     this.ozel = this.bolum.sutunOzel.map((s) => s.map((t) => ({ ...t })));
     this.sakli = this.bolum.sakli.slice();
@@ -1305,7 +1357,7 @@ export class Oyun {
     this.seriPuani = 0;
     this.hamle = 0;
     this.bosaTop = 0;
-    this.hamleSiniri = sonsuz || no >= HAMLE_SINIRI_BOLUMU ? Math.ceil(this.bolum.hedefHamle * HAMLE_SINIRI_KATI) : Infinity;
+    this.hamleSiniri = sonsuz || (gunluk ? GUNLUK_HAMLE_SINIRI : no >= HAMLE_SINIRI_BOLUMU) ? Math.ceil(this.bolum.hedefHamle * HAMLE_SINIRI_KATI) : Infinity;
     this.puan = 0;
     // Bölüm birkaç müşteriyle başlar (rastgele yerlerde); ötekiler teker teker gelir.
     const an = this.oyunAn;
@@ -2306,6 +2358,8 @@ export class Oyun {
     const no = this.bolum.no;
     // Sonsuz bölüm (tasarım belgesi 0.50): no aşamadır; numaralı kayda, yıldız parasına ve kilide girmez.
     const sonsuz = this.sonsuz;
+    // Günlük bölüm (tasarım belgesi 0.55): no -1; numaralı kayda, seriye, sandığa ve paraya girmez.
+    const gunluk = this.bolum.gunluk ?? '';
     // 0. bölüm kaybedilmez: kaybederse sonuç penceresi çıkmadan sessizce yeniden başlar.
     if (no === 0 && !kazandi) {
       this.sonEl.className = 'son gizli';
@@ -2364,12 +2418,10 @@ export class Oyun {
     if (sonsuz && kazandi) seriEklenen = sonsuzKazanildi(this.puan);
     else if (sonsuz) sonsuzSeriBitti();
     const seriSonrasi = sonsuz ? sonsuzOku() : null;
-    // Ayın görevi: "bölüm kazan" sayımına katkı (görev paketi gelince buradan okunur).
-    const gorevBolum = kazandi
-      ? gorevBolumSayisi(sonsuz ? { tur: 'sonsuz', asama: no } : { tur: 'numarali', no, ilkKez: ilkKazanma })
-      : 0;
-    // Sayaca yazılır: Sürekli Mod'da kazanılan her aşama da 1 sayılır (Kemal, 19 Kasım teyit).
-    gorevBolumEkle(gorevBolum);
+    // Günlük bölüm kazanılınca o güne yıldız; ay tamamlandıysa ayın pulu, çeyrek de tamamsa büyük pul.
+    const gunlukSonuc = gunluk && kazandi ? gunlukYildizEkle(gunluk) : null;
+    const pulAyi = gunlukSonuc?.ayTamam ? gunluk.slice(0, 7) : '';
+    const buyukPul = !!pulAyi && ceyrekTamamMi(tamamlananAylar(gunlukYildizlar()), pulAyi);
     // Yeni rozetler (kayıt güncellendikten sonra bakılır).
     const yeniRozetler = this.rozetBak(kazandi && no > 0 && this.bosaTop === 0);
     const yeniKartlar = this.kartBak();
@@ -2379,8 +2431,7 @@ export class Oyun {
     // sonuç yazısı, puan, satılan ürünler tek sıra, müşteri sayıları, kazanılanlar.
     const kutu = document.createElement('div');
     kutu.className = 'son-kutu pencere sonuc-kutu' + (kazandi ? ' kazandi' : ' kaybetti');
-    kutu.appendChild(pencereBaslik(sonsuz ? t('Aşama {0}', no) : t('Bölüm {0}', no)));
-    kutu.dataset.gorevBolum = String(gorevBolum);
+    kutu.appendChild(pencereBaslik(sonsuz ? t('Aşama {0}', no) : gunluk ? uzunTarih(gunluk) : t('Bölüm {0}', no)));
     // Sol üst köşede ana sayfa (ev) düğmesi.
     const ev = document.createElement('button');
     ev.className = 'kose-dugme yuvarlak mor ev-dugme sonuc-ev';
@@ -2470,6 +2521,11 @@ export class Oyun {
       }
       bilgiSatir(t('En iyi seri'), t('{0} aşama · {1} puan', seriSonrasi.enIyiSeri, seriSonrasi.enIyiPuan), 'en-iyi-satir');
     }
+    // Günlük: bu ayın takvimindeki yıldızlar.
+    if (gunluk) {
+      const { yil, ay } = tarihOku(gunluk);
+      bilgiSatir(t('Takvim'), `★ ${aydakiYildizlar(gunlukYildizlar(), yil, ay)} / ${ayinGunSayisi(yil, ay)}`, 'takvim-satir');
+    }
     if (!kazandi) {
       const kalan = canDurumu().can;
       if (canGitti) bilgiSatir(t('Can'), t('−1 (kalan {0})', kalan), 'uyari can-satir');
@@ -2516,7 +2572,15 @@ export class Oyun {
     };
     const dugmeler = document.createElement('div');
     dugmeler.className = 'son-dugmeler';
-    if (sonsuz) {
+    if (gunluk) {
+      // Günlük: kazanınca takvime dönülür; kaybedince aynı gün baştan ya da takvim.
+      const takvim = () => {
+        const { yil, ay } = tarihOku(gunluk);
+        this.gunlukTakvimAc(yil, ay, gunluk);
+      };
+      if (kazandi) dugmeler.append(dugme(t('Takvim'), 'yesil', takvim, ILERI_SVG));
+      else dugmeler.append(dugme(t('Takvim'), 'krem', takvim), dugme(t('Tekrar oyna'), 'yesil', () => this.gunlukBaslat(gunluk), TEKRAR_SVG));
+    } else if (sonsuz) {
       // Kazanınca sıradaki aşama; kaybedince yeni seri Aşama 1'den (yeni dizilim).
       dugmeler.append(
         kazandi
@@ -2545,6 +2609,7 @@ export class Oyun {
     const oduller: (() => HTMLDivElement)[] = [];
     if (sandik) oduller.push(() => paraSatiri(this.sandikPenceresi(sandik, sandikYardimci), sandikParasi));
     if (seriOdulu) oduller.push(() => this.yardimciPenceresi(t('Seri ödülü!'), seriOdulu!));
+    if (pulAyi) oduller.push(() => this.pulPenceresi(pulAyi, buyukPul));
     if (yeniUrunler.length > 0) oduller.push(() => this.yeniUrunPenceresi(yeniUrunler));
     for (const r of yeniRozetler) oduller.push(() => this.rozetPenceresi(r));
     for (const m of yeniKartlar) oduller.push(() => this.kartPenceresi(m));
@@ -2947,6 +3012,156 @@ export class Oyun {
     pencereYerlestir(this.kok, ort, eskiAlbum);
   }
 
+  // ---------- Günlük bölüm (tasarım belgesi 0.55; Kemal, 1 Aralık 2026) ----------
+
+  // Giriş ekranındaki düğme: bugün kazanıldıysa yazının önünde küçük yıldız.
+  private gunlukDugmesiCiz() {
+    const el = this.gunlukDugmeEl;
+    if (!el) return;
+    el.textContent = '';
+    if (gunlukYildizlar().includes(bugunTarih())) {
+      const y = document.createElement('span');
+      y.className = 'gunluk-dugme-yildiz';
+      y.textContent = '★';
+      el.appendChild(y);
+    }
+    el.append(t('Günlük bölüm'));
+  }
+
+  // Takvim penceresi (kart oyunundaki günlük mücadelenin DOM hâli): ay ve yıldız sayısı, önceki /
+  // sonraki ay okları (geri en çok Ekim 2026), Pazartesi'den başlayan ızgara; altta seçili gün ve
+  // "Oyna", en altta ayın pulu. Kazanılan gün yıldızlı, bugün vurgulu, gelecek günler soluk ve kapalı.
+  private gunlukTakvimAc(yil?: number, ay?: number, secili?: string) {
+    const bugun = bugunTarih();
+    const b = tarihOku(bugun);
+    if (!secili || !oynanabilirMi(secili, bugun)) secili = bugun;
+    if (yil === undefined || ay === undefined) ({ yil, ay } = tarihOku(secili));
+    const gun = secili;
+    const eski = this.kok.querySelector('#gunluk-bolum');
+    const ort = odulOrtusu('gunluk-bolum', t('Günlük bölüm'));
+    const kutu = ort.firstElementChild as HTMLDivElement;
+    kutu.classList.add('takvim-kutu');
+    kutu.appendChild(kapatDugme('gunluk-bolum-kapat', () => ort.remove()));
+    const yildizlar = gunlukYildizlar();
+    const git = (a: { yil: number; ay: number }) => this.gunlukTakvimAc(a.yil, a.ay, gun);
+    // Üst: önceki ay, ayın adı ve yıldız sayısı, sonraki ay.
+    const ust = document.createElement('div');
+    ust.className = 'takvim-ust';
+    const ok = (geri: boolean, acik: boolean, is: () => void) => {
+      const d = document.createElement('button');
+      d.className = 'takvim-ok';
+      d.id = geri ? 'takvim-geri' : 'takvim-ileri';
+      d.disabled = !acik;
+      d.setAttribute('aria-label', geri ? t('Önceki ay') : t('Sonraki ay'));
+      d.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${geri ? 'M10 3.5 5.5 8 10 12.5' : 'M6 3.5 10.5 8 6 12.5'}"/></svg>`;
+      d.addEventListener('click', is);
+      return d;
+    };
+    const baslik = document.createElement('div');
+    baslik.className = 'takvim-baslik';
+    const ayYazi = document.createElement('strong');
+    ayYazi.textContent = `${ayAdi(ay)} ${yil}`;
+    const sayi = document.createElement('span');
+    sayi.className = 'takvim-sayi';
+    sayi.textContent = `★ ${aydakiYildizlar(yildizlar, yil, ay)} / ${ayinGunSayisi(yil, ay)}`;
+    baslik.append(ayYazi, sayi);
+    const sonAyda = yil > b.yil || (yil === b.yil && ay >= b.ay);
+    ust.append(ok(true, oncekiAyaGidilirMi(yil, ay), () => git(oncekiAy(yil!, ay!))), baslik, ok(false, !sonAyda, () => git(sonrakiAy(yil!, ay!))));
+    // Izgara: haftanın günleri, sonra günler.
+    const izgara = document.createElement('div');
+    izgara.className = 'takvim-izgara';
+    for (const g of GUN_KISA) {
+      const e = document.createElement('span');
+      e.className = 'takvim-gun-adi';
+      e.textContent = t(g);
+      izgara.appendChild(e);
+    }
+    for (const h of takvimHucreleri(yil, ay)) {
+      if (h === null) {
+        izgara.appendChild(document.createElement('span')).className = 'takvim-bos';
+        continue;
+      }
+      const tarih = tarihYaz(yil, ay, h);
+      const d = gunDurumu(tarih, bugun);
+      const yildiz = yildizlar.includes(tarih);
+      const g = document.createElement('button');
+      g.className = ['takvim-gun', d, yildiz ? 'yildizli' : '', tarih === gun ? 'secili' : ''].filter(Boolean).join(' ');
+      g.dataset.tarih = tarih;
+      g.disabled = d === 'gelecek';
+      g.setAttribute('aria-label', uzunTarih(tarih));
+      g.textContent = yildiz ? '★' : String(h);
+      g.addEventListener('click', () => this.gunlukTakvimAc(yil, ay, tarih));
+      izgara.appendChild(g);
+    }
+    // Seçili gün: tarih, durum ve "Oyna" (kazanılmışsa "Tekrar oyna").
+    const secim = document.createElement('div');
+    secim.className = 'takvim-secim';
+    const secimUst = document.createElement('div');
+    secimUst.className = 'takvim-secim-ust';
+    const tarihYazi = document.createElement('strong');
+    tarihYazi.textContent = uzunTarih(gun);
+    secimUst.appendChild(tarihYazi);
+    const kazanildi = yildizlar.includes(gun);
+    if (kazanildi || gun === bugun) {
+      const r = document.createElement('small');
+      r.className = 'takvim-rozet';
+      r.textContent = kazanildi ? `★ ${t('Kazanıldı')}` : t('Bugün');
+      secimUst.appendChild(r);
+    }
+    secim.appendChild(secimUst);
+    if (this.acikUrunler().length < GUNLUK_CESIT) {
+      const not = document.createElement('p');
+      not.className = 'takvim-not';
+      not.textContent = t('{0} ürün açılınca oynanır.', GUNLUK_CESIT);
+      secim.appendChild(not);
+    } else {
+      const oyna = document.createElement('button');
+      oyna.className = 'dugme yesil ikonlu';
+      oyna.id = 'gunluk-oyna';
+      oyna.innerHTML = kazanildi ? TEKRAR_SVG : ILERI_SVG;
+      oyna.append(kazanildi ? t('Tekrar oyna') : t('Oyna'));
+      oyna.addEventListener('click', () => this.gunlukBaslat(gun));
+      secim.appendChild(oyna);
+    }
+    // Ayın pulu: ay tamamsa resmiyle; değilse soluk çerçeve ve nasıl geldiği.
+    const ayAnahtar = tarihYaz(yil, ay, 1).slice(0, 7);
+    const tamam = ayTamamMi(yildizlar, yil, ay);
+    const pul = document.createElement('div');
+    pul.className = 'takvim-pul';
+    pul.appendChild(pulCiz(ayAnahtar, tamam ? 'kazanildi' : 'eksik', false, `${ayAdi(ay)} ${yil}`));
+    const pulYazi = document.createElement('span');
+    pulYazi.textContent = tamam
+      ? ceyrekTamamMi(tamamlananAylar(yildizlar), ayAnahtar)
+        ? t('Ayın pulu ve büyük pul kazanıldı.')
+        : t('Ayın pulu kazanıldı.')
+      : t('Ayın bütün günlerini kazan, ayın pulu gelsin.');
+    pul.appendChild(pulYazi);
+    kutu.append(ust, izgara, secim, pul);
+    pencereYerlestir(this.kok, ort, eski);
+  }
+
+  // Ay tamamlanınca: ayın pulu; çeyrek de tamamsa yanında büyük pul.
+  private pulPenceresi(ay: string, buyuk: boolean): HTMLDivElement {
+    const ort = odulOrtusu('pul-odul', buyuk ? t('Büyük pul!') : t('Ayın pulu!'));
+    const kutu = ort.firstElementChild as HTMLDivElement;
+    const yil = Number(ay.slice(0, 4));
+    const ayNo = Number(ay.slice(5, 7));
+    const sahne = document.createElement('div');
+    sahne.className = 'odul-sahne pul-sahne';
+    const isik = document.createElement('div');
+    isik.className = 'odul-isik';
+    sahne.append(isik, pulCiz(ay, 'kazanildi', false, `${ayAdi(ayNo)} ${yil}`));
+    if (buyuk) sahne.appendChild(pulCiz(ceyrekAnahtari(yil, ayinCeyregi(ayNo)), 'kazanildi', true, t('Büyük pul')));
+    const ad = document.createElement('div');
+    ad.className = 'odul-ad';
+    ad.textContent = `${ayAdi(ayNo)} ${yil}`;
+    const not = document.createElement('div');
+    not.className = 'odul-not';
+    not.textContent = buyuk ? t('Çeyreğin üç pulu tamam.') : t('Ayın bütün günleri kazanıldı.');
+    kutu.append(sahne, ad, not, odulTamam());
+    return ort;
+  }
+
   // Mağaza (Kemal, 9 Kasım): arka plan temaları, kızın kostümleri, yardımcılar, can.
   // Kaplamalar (ürün, müşteri, oyun teması) sonraya; oyuncu görmez (Kemal: "yalnızca biz bilelim").
   private magazaAc(sekme: 'tema' | 'kostum' | 'yardim' = 'tema') {
@@ -3324,6 +3539,18 @@ function yildizCiz(dolu: boolean): SVGSVGElement {
 }
 
 // Pencerenin üst kenarına binen mor başlık şeridi (arayüz dili, 5 Kasım 2026).
+// Günlük bölümün tarih yazıları: "1 Aralık 2026" / "December 1, 2026"; kısa "1 Aralık" / "Dec 1".
+function uzunTarih(tarih: string): string {
+  const { yil, ay, gun } = tarihOku(tarih);
+  return t('{0} {1} {2}', gun, ayAdi(ay), yil);
+}
+function kisaTarih(tarih: string): string {
+  const { ay, gun } = tarihOku(tarih);
+  return t('{0} {1}', gun, ayAdi(ay));
+}
+// Takvimde haftanın günleri (Pazartesi'den).
+const GUN_KISA = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+
 function pencereBaslik(yazi: string): HTMLDivElement {
   const b = document.createElement('div');
   b.className = 'pencere-baslik';

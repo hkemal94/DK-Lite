@@ -321,6 +321,25 @@ export function sonsuzZorlugu(asama: number, donus: number, kolaylik = 0): Bolum
 // bu numaraya göre denetlenir (en üst dilimin numarası).
 export const SONSUZ_OGE_NO: number = Math.max(10, Math.floor(BOLUM_SAYISI / 10) * 10);
 
+// ---------- Günlük bölüm (tasarım belgesi 0.55; Kemal, 1 Aralık 2026) ----------
+// Her gün herkese aynı bulmaca, tek orta zorluk; ayar dosyasının "gunluk" bloğu. Sayılar DENEME, Kemal
+// onaylamadı (10. bölümün değerleri). Ürünler burada yok: çeşitler oyuncunun açtığı ürünlerle eşlenir
+// (src/bolum.ts → gunlukBolumKur). Yeni öğeler (buzlu top, gizli top, aceleci müşteri, kilitli sütun,
+// üç çeşit) günlük bölümde yok.
+const GUNLUK = AYAR.gunluk;
+export const GUNLUK_CESIT: number = GUNLUK.cesit;
+export const GUNLUK_ZORLUGU: BolumZorlugu = {
+  sutun: GUNLUK.sutun,
+  urunler: [],
+  musteri: GUNLUK.musteri,
+  istekEnAz: GUNLUK.istekEnAz,
+  istekEnCok: GUNLUK.istekEnCok,
+  bantYeri: GUNLUK.bantYeri,
+  ikiCesitOrani: GUNLUK.ikiCesitOrani,
+};
+// Hamle sınırı açık mı (Sürekli Mod'daki gibi; DENEME).
+export const GUNLUK_HAMLE_SINIRI: boolean = GUNLUK.hamleSiniri;
+
 // Müşterinin sabrı (Kemal, 30 Ekim: "Sabir bitince gider ama cok hizli bitmesin sabir";
 // "Uzun: 60 saniye"): bir müşteri bu kadar saniye bekler; başının üstündeki çubuk
 // yavaşça azalır (yeşil → sarı → kırmızı). Bitince müşteri gider, onun puanı alınamaz.

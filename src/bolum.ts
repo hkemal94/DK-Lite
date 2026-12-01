@@ -56,12 +56,15 @@ import {
   URUNLER,
   SONSUZ_DENEME_SINIRI,
   SONSUZ_OGE_NO,
+  GUNLUK_CESIT,
+  GUNLUK_ZORLUGU,
   bolumZorlugu,
   sonsuzKolaylikEnCok,
   sonsuzZorlugu,
   urunSirasi,
   type BolumZorlugu,
 } from './ayarlar';
+import { gunlukTohum } from './gunlukBolum';
 
 export interface IstekParcasi {
   cesit: number; // ürünün URUNLER içindeki sırası
@@ -100,6 +103,8 @@ export interface Bolum {
   // kolaylaştığı. Numaralı bölümlerde bu alanlar yoktur.
   asama?: number;
   kolaylik?: number;
+  // Yalnız günlük bölümde (tasarım belgesi 0.55): günün tarihi ("YYYY-AA-GG"). no -1'dir.
+  gunluk?: string;
 }
 
 export interface TopOzel {
@@ -107,7 +112,7 @@ export interface TopOzel {
   gizli: boolean;
 }
 
-type Taslak = Omit<Bolum, 'deneme' | 'sutunOzel' | 'sakliOzel' | 'aceleci' | 'kilitliSutun' | 'hedefHamle' | 'asama' | 'kolaylik'>;
+type Taslak = Omit<Bolum, 'deneme' | 'sutunOzel' | 'sakliOzel' | 'aceleci' | 'kilitliSutun' | 'hedefHamle' | 'asama' | 'kolaylik' | 'gunluk'>;
 
 // Tohumlu rastgele sayı üreteci: aynı tohum her zaman aynı sayıları verir.
 type Uretec = () => number; // [0, 1)
@@ -467,6 +472,48 @@ export function sonsuzBolumKur(asama: number, seriTohumu: number): Bolum {
       bolum.kolaylik = kolaylik;
       if (sonsuzKurulanlar.size > 20) sonsuzKurulanlar.clear();
       sonsuzKurulanlar.set(anahtar, bolum);
+      return bolum;
+    }
+  }
+}
+
+// ---------- Günlük bölüm (tasarım belgesi 0.55; Kemal, 1 Aralık 2026) ----------
+// Sürekli Mod'daki yol: taslak kurulur, çözücü kazanma yolu bulamazsa atılır, sıradaki deneme kurulur;
+// oyuncuya yalnız kazanma yolu bulunmuş dizilim gelir. Tohum tarihten çıkar: aynı gün herkese aynı
+// bulmaca (sütunlar, saklı sıra, müşterilerin istekleri; "1. çeşit, 2. çeşit…"). Zorluk tek ve sabit
+// (ayar dosyası "gunluk"). Bulmaca sabit sıradaki ilk çeşitlerle kurulur, sonra her çeşit oyuncunun
+// açtığı ürünlerden birine eşlenir (seçim de tarihten); çözücü ürünü değil yalnız çeşidi bildiği için
+// eşlenen bölüm aynı yolla kazanılır. Yeni öğe yok (buz, gizli, aceleci, kilitli sütun, üç çeşit).
+const gunlukKurulanlar = new Map<string, Bolum>();
+
+export function gunlukBolumKur(tarih: string, acikUrunler: string[]): Bolum {
+  const n = Math.min(GUNLUK_CESIT, acikUrunler.length, URUNLER.length);
+  const tohum = gunlukTohum(tarih);
+  // Hangi açık ürün hangi çeşide düşer: tarihten karıştırılır.
+  const secim = karistir(uretecKur(tohum ^ 0x51ed270b), acikUrunler.slice()).slice(0, n).map(urunSirasi);
+  const anahtar = `${tarih}|${secim.join('.')}`;
+  const hazir = gunlukKurulanlar.get(anahtar);
+  if (hazir) return hazir;
+  const r = uretecKur(tohum);
+  const o = uretecKur(tohum ^ 0x9e3779b9);
+  // Bulmaca hep aynı ilk n çeşitle kurulur (ürün listesi değişse de bulmaca değişmesin).
+  const z: BolumZorlugu = { ...GUNLUK_ZORLUGU, urunler: URUNLER.slice(0, n).map((u) => u.id) };
+  for (let deneme = 1; ; deneme++) {
+    const b = bolumTaslagi(-1, r, z, 0, -1);
+    const yol = b ? cozumHamlesi(b, -1) : null;
+    if (b && yol !== null) {
+      const es = (c: number) => secim[c] ?? c;
+      const eslenmis: Taslak = {
+        ...b,
+        urunler: b.urunler.map(es),
+        musteriler: b.musteriler.map((m) => ({ parcalar: m.parcalar.map((p) => ({ cesit: es(p.cesit), adet: p.adet })) })),
+        sutunlar: b.sutunlar.map((s) => s.map(es)),
+        sakli: b.sakli.map(es),
+      };
+      const bolum = bolumuTamamla(eslenmis, yol, o, deneme, -1, 0, -1);
+      bolum.gunluk = tarih;
+      if (gunlukKurulanlar.size > 20) gunlukKurulanlar.clear();
+      gunlukKurulanlar.set(anahtar, bolum);
       return bolum;
     }
   }

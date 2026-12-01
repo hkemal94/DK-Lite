@@ -13,6 +13,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 1 Aralık (öneri; `ajans/gunluk-bolum`; tasarım belgesi 0.55): **günlük bölüm** (Kemal'in 5 kararı). Giriş ekranında "Günlük bölüm" düğmesi (adı sade işlev adı, [Kemal]) takvim penceresini açar: bugün ve geçmiş günler oynanır (geri en çok Ekim 2026), kazanılan güne yıldız. Günün bulmacası herkese aynı (tarihten), çeşitler oyuncunun açtığı ürünler; tek orta zorluk (ayar dosyası `gunluk`, DENEME: 10. bölümün değerleri, hamle sınırı açık). Kaybedince 1 can gider. Ayın bütün günleri kazanılınca ayın pulu, çeyrek tamamsa büyük pul (geçmiş ay sonradan da). **Kalktı:** ayın görevi (`src/gorev.ts`, belgede 0.49 ve 0.50) ve "oyun açılınca pul" DENEME kuralı. 0–420'nin dizilimi değişmedi. Ekran denetimine 13 durum. Gerçek telefonda denenmedi.
 - 1 Aralık (öneri; `ajans/lokasyon-adlari`; tasarım belgesi 0.53): **lokasyon adları geldi** (Kemal onayladı, künyeden): 6 Kuzey Plajı, 7 Kemsköy Caddesi, 8 Deniz Feneri, 9 Dirlik Stadı, 10 Merkez Pazarı, 11 Liman İdare Binası, 12 Sahil Yolu, 13 Sahil Merdiveni, 14 Güney Burnu. "Lokasyon 6" … "Lokasyon 14" yazıları kalktı: Bölümler başlığı, albüm kartları, "Yeni kart!" penceresi. 15 Düzada İlkokulu, 16 Küçükçetmi Çiftliği, 17 Ada Tepesi o lokasyonlar açılınca girer (belgede). Uzun adlar küçük telefonda sığsın diye albüm kartında ve Bölümler başlığında yazı küçülüyor; yıldız etiketi artık kırpılmıyor. İngilizcede yer adları Türkçe kalır. Gerçek telefonda denenmedi.
 - 30 Kasım (öneri; `ajans/lokasyon-14`; tasarım belgesi 0.52): **14. lokasyon, bölüm 391–420** (adı [Kemal]; ekranda "Lokasyon 14"). Zorluk testere dişi: lokasyonun başı biraz kolay (müşteri 19, bant 9), 30 bölümde 390'ın düzeyine çıkar; kural sonraki lokasyonlar için de ayar dosyasında (her lokasyonda biraz yüksekten başlar). Yeni öğe: **üç çeşit isteyen müşteri** (adı [Kemal]), 391'de "Yeni!" penceresiyle. Yeni hediye ürün yok (Kemal seçecek). Sayılar DENEME. 0–390'ın dizilimi değişmedi. Gerçek telefonda denenmedi.
 - 30 Kasım (öneri; `ajans/belge-temizligi`): yalnız belge. README'deki eski "30 bölüm" ve sahil yolu bölüm haritası anlatımı güncellendi: 390 bölüm (13 lokasyon × 30, sayı `src/veri/oyun-ayarlari.json`'dan sayıldı) ve 0. öğretici bölüm, kutulu bölüm ekranı. Oyunda değişiklik yok.
@@ -187,29 +188,24 @@ Oyun Geliştiricisi için iş planı. Dal `ajans/sonsuz-bolumler`, tek PR. Sayı
 Yedi maddenin yedisi yapıldı (16 Kasım). Ayrıntı ve kodun seçtikleri tasarım belgesi 0.50 → "Kod". Yazılar
 `src/dil.ts` üstünden (bu oyunda yazılar orada; İngilizcesi aynı dosyada). Modun adı (Sürekli Mod, çalışma adı), aşama
 çarpanı (yarım kat) ve açık soru 3 (seri saklanır) Kemal'in 17 Kasım cevaplarıyla kapandı (`ajans/surekli-mod`). Sona kalanlar: gerçek telefonda deneme;
-ayın görevi paketi gelince `src/gorev.ts` ona bağlanır.
+ayın görevi 1 Aralık'ta kalktı (tasarım belgesi 0.55).
 
 1. **Ayar dosyası** (`src/veri/oyun-ayarlari.json`, `docs/ayar-dosyasi.md`, `araclar/ayar-denetimi.mjs`): sonsuz bölümler bloğu (aşama çarpanı [Kemal], sandık aralığı 10 aşama, deneme sınırı DENEME).
 2. **Bölüm kurma** (`src/bolum.ts`): `bolumKur`'a dokunmadan `sonsuzBolumKur(asama, seriTohumu)`; aynı taslak + çözücü deneme döngüsü, zorluk 390 tavanı + `bolumTuru(asama)` dalgası; deneme döngüsüne üst sınır, aşılınca bir kademe kolay. 0–390'ın dizilimi değişmemeli (önce/sonra karşılaştırması, 0.48'deki gibi).
 3. **Kayıt** (`src/kayit.ts`): ayrı anahtarla sonsuz kaydı (aşama, seri puanı, seri tohumu, en iyi seri, en iyi puan); numaralı kayda dokunulmaz.
 4. **Oyun akışı** (`src/oyun.ts`): kazanınca aşama artar, "Devam et" sıradaki sonsuz bölümü açar; kaybedince ya da yarıda bırakınca 1 can gider, seri biter; her 10 aşamada sandık; sonuç penceresinde aşama, seri puanı, en iyi seri.
 5. **Ekranlar** (`src/harita.ts`, giriş ekranı): oynanmamış numaralı bölüm kalmayınca Bölümler ekranında sonsuz girişi ve "Başla" sonsuzu açar; zemin her 30 aşamada sıradaki lokasyon. Yazılar `src/dil.ts` üstünden, İngilizcesiyle; modun adı gelene kadar `[YER TUTUCU]`.
-6. **Ayın görevi bağlantısı:** "bölüm kazanıldı" bilgisini tek yerden veren küçük fonksiyon (ilk kez kazanılan numaralı bölüm ya da kazanılan sonsuz bölüm = 1); görev paketi gelince buraya bağlanır.
+6. **Ayın görevi bağlantısı:** "bölüm kazanıldı" bilgisini tek yerden veren küçük fonksiyon (ilk kez kazanılan numaralı bölüm ya da kazanılan sonsuz bölüm = 1); görev paketi gelince buraya bağlanır. (1 Aralık: ayın göreviyle birlikte kalktı.)
 7. **Deneme:** çözücüyle çok sayıda sonsuz bölüm kur, kazanılabilir ve hızlı kurulduğunu ölç (ölçülen hâliyle PR'a); otomatik oyuncuyla birkaç seri; `node araclar/ekran-denetimi.cjs` (sorun 0); `npm run build`; telefon boyutunda ekran görüntüleri. Gerçek telefonda denenmediyse "denenmedi".
 
-#### Ayın görevi (tasarım belgesi 0.49, 0.50): kod yok; sayaç hazır (19 Kasım, öneri; `ajans/surekli-mod-gorev`)
+#### Günlük bölüm ve pul (tasarım belgesi 0.49, 0.55): yapıldı (1 Aralık, öneri; `ajans/gunluk-bolum`)
 
-Kemal 19 Kasım teyit: son bölüme gelmiş oyuncu Sürekli Mod bölümlerini oynar ve bunlar "bölüm kazan" görevine sayılır.
-Bugün kodda olan: `src/gorev.ts`. `gorevBolumSayisi` bir bölümün katkısını verir (ilk kez kazanılan numaralı bölüm 1,
-tekrar 0, Sürekli Mod'da kazanılan aşama 1, kaybedilen 0); `gorevBolumEkle` her bölüm sonunda (`src/oyun.ts` → `bitir`)
-bunu telefonda gün gün saklar (`dk-lite-gorev-bolum`); `gorevSayaciOku` okur. Görev paketi geldiğinde "bölüm kazan"
-ilerlemesini bu sayaçtan toplar; Sürekli Mod için ayrıca bir şey yazılmaz. Paketin beklediği kararlar verildi (Kemal, 22 Kasım):
-DENEME sayıları 10 bölüm, 100 müşteri, 5 üç yıldızlı bölüm, üst üste 5 kazanç; "ay" takvim ayı; geçen ayın görevi
-sonradan bitirilebilir (belge 0.49). Gün gün saklanan sayaç takvim ayına göre toplanabilir.
-Sonraki iş (kod): dört sayı kodda değil ayar dosyasında (`src/veri/oyun-ayarlari.json`, biçimi `docs/ayar-dosyasi.md`)
-"DENEME" notuyla durur; KKM panelinden değişir.
-Öbür üç görevin (müşteri karşıla, 3 yıldızlı bölüm, üst üste kazan) sayacı yok; görev paketiyle gelir.
-Pul kaydı ve ekranı hazır (27 Kasım ve 1 Aralık, öneri): `src/pul/seri.ts` kazanılan aylardan 3+1 seriyi hesaplar, `src/pul/pullar.ts` onaylı pul görsellerini tutar (4 pul), ekran Albüm → Pullar. Kazanılan aylar `src/pul/kazanma.ts`'te (`dk-lite-pul`); şimdilik DENEME kuralıyla oyun açılınca yazılır (`src/main.ts`). Görev paketi bittiğinde `pulAyiniKazan` çağrısı görevin bittiği yere taşınır.
+Ayın görevi kalktı (Kemal, 1 Aralık: belgeden ve koddan); pul günlük bölümle gelir. Kodda: `src/gunlukBolum.ts` (tarih,
+takvim, tohum, kazanılan günler `dk-lite-gunluk-bolum`), `src/bolum.ts` → `gunlukBolumKur`, ayar dosyasının `gunluk`
+bloğu (DENEME), `src/oyun.ts` (giriş düğmesi, takvim penceresi, sonuç ve "Ayın pulu!" penceresi). `src/pul/kazanma.ts`
+kazanılan ayları yıldızlardan hesaplar; `seri.ts`, `pullar.ts`, `sayfa.ts` aynı. Sona kalanlar: düğmenin adı [Kemal];
+DENEME zorluk ve hamle sınırı Kemal oynayınca; yeni öğeler, seri, sandık, para günlük bölüme girsin mi (7. bölüm);
+gerçek telefonda deneme.
 
 ## Nasıl ilerler (tek kişilik ekip için)
 

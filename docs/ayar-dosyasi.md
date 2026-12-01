@@ -89,6 +89,14 @@ Sırayla `{ "urun": id, "bolum": n }`. Ürün, `bolum` ilk kez kazanılınca aç
 - `denemeSiniri`: bir kademede en çok kaç dizilim denenir; aşılırsa bölüm bir kademe kolay kurulur (40). DENEME, Kemal onaylamadı.
 - `aciklama`: yalnız okuyan için not.
 
+### `gunluk` (günlük bölüm; tasarım belgesi 0.55)
+Her gün herkese aynı bulmaca; tek orta zorluk (Kemal, 1 Aralık 2026). Sayılar DENEME, Kemal onaylamadı: 10. bölümün
+değerleri. Ürün yazılmaz: çeşitler oyuncunun açtığı ürünlerle eşlenir. Bir sayı değişirse bütün günlerin bulmacası değişir.
+- `sutun`, `musteri`, `istekEnAz`, `istekEnCok`, `bantYeri`, `ikiCesitOrani`: numaralı bölümlerdeki anlamıyla.
+- `cesit`: kaç çeşit (2–6). Başlangıç ürünleri ve 0. bölümün hediyesinden fazla olamaz; oyuncu bu kadar ürün açınca günlük bölümü oynar.
+- `hamleSiniri`: Sürekli Mod'daki gibi hamle sınırı açık mı (`true` / `false`; DENEME).
+- `aciklama`: yalnız okuyan için not.
+
 ## Panelin yapamayacakları (ekip yapar)
 
 - Yeni çizim (ürün, kostüm, lokasyon resmi) üretmek: Canva'da çizilir, sonra panelden seçilir/yüklenir.
