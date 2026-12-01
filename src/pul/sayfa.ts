@@ -2,6 +2,7 @@
 // KoleksiyonSayfasi.tsx'in DOM hâli. Her yıl bir bölüm (yeniden eskiye); her çeyrek bir satır:
 // üç aylık pul ve yanında büyük 4. pul, altında çeyreğin ayları ve yılı. Pullar yazısız.
 // Koleksiyonun ilk ayından (pullar.ts → PUL_BASLANGIC) önce biten çeyrekler görünmez.
+// Burada ilk kez görünen yeni pul açılışını bir kez oynar (acilis.ts).
 import { t } from '../dil';
 import { pulCiz } from './pul';
 import { PUL_BASLANGIC } from './pullar';
@@ -45,11 +46,11 @@ export function pulSayfasiCiz(kazanilanAylar: string[], bugun: string): PulSayfa
       for (const a of c.aylar) {
         toplam++;
         if (a.durum === 'kazanildi') kazanilan++;
-        seri.appendChild(pulCiz(a.anahtar, a.durum, false, `${ayAdi(a.ay)} ${a.yil} · ${t(DURUM_ADI[a.durum])}`));
+        seri.appendChild(pulCiz(a.anahtar, a.durum, false, `${ayAdi(a.ay)} ${a.yil} · ${t(DURUM_ADI[a.durum])}`, { acilabilir: true }));
       }
       toplam++;
       if (c.buyuk === 'kazanildi') kazanilan++;
-      seri.appendChild(pulCiz(c.anahtar, c.buyuk, true, `${t('Büyük pul')} · ${ceyrekAdi} · ${t(DURUM_ADI[c.buyuk])}`));
+      seri.appendChild(pulCiz(c.anahtar, c.buyuk, true, `${t('Büyük pul')} · ${ceyrekAdi} · ${t(DURUM_ADI[c.buyuk])}`, { acilabilir: true }));
       const alt = document.createElement('figcaption');
       alt.textContent = ceyrekAdi;
       satir.append(seri, alt);

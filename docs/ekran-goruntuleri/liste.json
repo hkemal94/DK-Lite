@@ -1,7 +1,7 @@
 {
   "oyun": "DK Lite",
   "kaynak": "https://hkemal94.github.io/DK-Lite/",
-  "not": "Yayındaki oyundan alındı; ekran ölçüsünün 2 katı çözünürlük. Belgede adı geçmeyen eski taslak görseller 11 Kasım 2026'da silindi (Kemal). 3 Kasım'daki eski görüntüler 11 Kasım'da kaldırıldı (oyun o günden beri değişti).",
+  "not": "Yayındaki oyundan alındı; ekran ölçüsünün 2 katı çözünürlük. Belgede adı geçmeyen eski taslak görseller 11 Kasım 2026'da silindi (Kemal). 3 Kasım'daki eski görüntüler 11 Kasım'da kaldırıldı (oyun o günden beri değişti). 1 Aralık 2026 pul görüntüleri (telefon-01-12-pul-*) öneri dalından (ajans/pul-gorunum-animasyon), bilgisayarda telefon boyutunda; yıldızlar elle konan deneme verisi.",
   "goruntuler": [
     {
       "dosya": "telefon-11-11-giris.png",
@@ -32,6 +32,36 @@
       "dosya": "telefon-11-11-magaza.png",
       "baslik": "Mağaza",
       "tarih": "2026-11-11",
+      "cihaz": "telefon (dik, 390x844)"
+    },
+    {
+      "dosya": "telefon-01-12-pul-takvim-soluk.png",
+      "baslik": "Günlük Bölüm takvimi: ayın pulu kazanılmadı, kenar net, resim siluet (öneri dalı ajans/pul-gorunum-animasyon)",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dik, 390x844)"
+    },
+    {
+      "dosya": "telefon-01-12-pul-takvim-soluk-360x640.png",
+      "baslik": "Günlük Bölüm takvimi, küçük telefon (öneri dalı ajans/pul-gorunum-animasyon)",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dik, 360x640)"
+    },
+    {
+      "dosya": "telefon-01-12-pul-acilis-kareler.png",
+      "baslik": "\"Ayın pulu!\" penceresinde pulun açılışı, dört kare: soluktan renkliye, hafif büyüyüp yerine oturur (öneri dalı ajans/pul-gorunum-animasyon)",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dik, 390x844), yakın plan"
+    },
+    {
+      "dosya": "telefon-01-12-pul-gun-sonu.png",
+      "baslik": "Gün sonu \"Ayın pulu!\" penceresi, açılış bitince (öneri dalı ajans/pul-gorunum-animasyon)",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dik, 390x844)"
+    },
+    {
+      "dosya": "telefon-01-12-pul-albumde.png",
+      "baslik": "Albüm → Pullar: kazanılmamış pullarda kenar net, içi düz siluet rengi (öneri dalı ajans/pul-gorunum-animasyon)",
+      "tarih": "2026-12-01",
       "cihaz": "telefon (dik, 390x844)"
     }
   ],

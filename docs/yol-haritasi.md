@@ -210,6 +210,16 @@ kazanılan ayları yıldızlardan hesaplar; `seri.ts`, `pullar.ts`, `sayfa.ts` a
 DENEME zorluk ve hamle sınırı Kemal oynayınca; yeni öğeler, seri, sandık, para günlük bölüme girsin mi (7. bölüm);
 gerçek telefonda deneme.
 
+#### Pul görünümü ve açılış: yapıldı (1 Aralık, öneri; `ajans/pul-gorunum-animasyon`)
+
+Kemal (Cards Club'da, 1 Aralık): "pul deseni gidiyor pullarda". Üç oyunda aynı: kazanılmamış pulda tırtıklı kenar ve
+kâğıt her durumda tam ve net, soluk olan yalnız resim (neredeyse tek renk, çok düşük kontrastlı siluet; ne olduğu
+anlaşılmaz). Takvimdeki ayın pulu resmi varsa siluet olarak görünür. Pul kazanılınca gün sonundaki "Ayın pulu!"
+penceresinde yaklaşık 1 saniyelik sakin açılış: soluktan renkliye, hafifçe büyüyüp yerine oturur; ses yok; "hareketi
+azalt" açıksa yalnız yumuşak geçiş. Pencerede görülmeyen yeni pul takvimde ya da Albüm → Pullar'da bir kez açılır;
+tekrar açılışta oynamaz (`src/pul/acilis.ts`, `dk-lite-pul-acilislari`). Bilgisayarda telefon boyutunda denendi;
+gerçek telefonda denenmedi.
+
 ## Nasıl ilerler (tek kişilik ekip için)
 
 KKM dosyasındaki ilk risk "motivasyon düşer". Bunun için:

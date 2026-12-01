@@ -3123,12 +3123,12 @@ export class Oyun {
       oyna.addEventListener('click', () => this.gunlukBaslat(gun));
       secim.appendChild(oyna);
     }
-    // Ayın pulu: ay tamamsa resmiyle; değilse soluk çerçeve ve nasıl geldiği.
+    // Ayın pulu: ay tamamsa resmiyle; değilse soluk (kenar net, resim siluet; 1 Aralık 2026) ve nasıl geldiği.
     const ayAnahtar = tarihYaz(yil, ay, 1).slice(0, 7);
     const tamam = ayTamamMi(yildizlar, yil, ay);
     const pul = document.createElement('div');
     pul.className = 'takvim-pul';
-    pul.appendChild(pulCiz(ayAnahtar, tamam ? 'kazanildi' : 'eksik', false, `${ayAdi(ay)} ${yil}`));
+    pul.appendChild(pulCiz(ayAnahtar, tamam ? 'kazanildi' : 'eksik', false, `${ayAdi(ay)} ${yil}`, { onizleme: true, acilabilir: true }));
     const pulYazi = document.createElement('span');
     pulYazi.textContent = tamam
       ? ceyrekTamamMi(tamamlananAylar(yildizlar), ayAnahtar)
@@ -3140,7 +3140,7 @@ export class Oyun {
     pencereYerlestir(this.kok, ort, eski);
   }
 
-  // Ay tamamlanınca: ayın pulu; çeyrek de tamamsa yanında büyük pul.
+  // Ay tamamlanınca: ayın pulu; çeyrek de tamamsa yanında büyük pul. Pullar soluktan renkliye açılır (src/pul/acilis.ts).
   private pulPenceresi(ay: string, buyuk: boolean): HTMLDivElement {
     const ort = odulOrtusu('pul-odul', buyuk ? t('Büyük pul!') : t('Ayın pulu!'));
     const kutu = ort.firstElementChild as HTMLDivElement;
@@ -3150,8 +3150,8 @@ export class Oyun {
     sahne.className = 'odul-sahne pul-sahne';
     const isik = document.createElement('div');
     isik.className = 'odul-isik';
-    sahne.append(isik, pulCiz(ay, 'kazanildi', false, `${ayAdi(ayNo)} ${yil}`));
-    if (buyuk) sahne.appendChild(pulCiz(ceyrekAnahtari(yil, ayinCeyregi(ayNo)), 'kazanildi', true, t('Büyük pul')));
+    sahne.append(isik, pulCiz(ay, 'kazanildi', false, `${ayAdi(ayNo)} ${yil}`, { acilis: true }));
+    if (buyuk) sahne.appendChild(pulCiz(ceyrekAnahtari(yil, ayinCeyregi(ayNo)), 'kazanildi', true, t('Büyük pul'), { acilis: true }));
     const ad = document.createElement('div');
     ad.className = 'odul-ad';
     ad.textContent = `${ayAdi(ayNo)} ${yil}`;
