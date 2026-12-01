@@ -2703,13 +2703,31 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 .pul-cizgi { fill: none; stroke: var(--mor); stroke-width: 0.8; }
 .pul-sus { fill: var(--mor); }
 .pul.kazanildi { filter: drop-shadow(0 1.5px 1.5px rgba(40, 14, 60, 0.35)); }
-.pul.eksik .pul-zemin { fill: #efe3cf; }
+/* Soluk pul (Kemal, 1 Aralık 2026: "pul deseni gidiyor"): kâğıt ve tırtıklı kenar her durumda tam ve
+   net (açık zeminde ince gölgeyle); soluk olan yalnız resim (neredeyse tek renk, çok düşük kontrast
+   siluet; pul.ts). Gelecek ayın pulunda kâğıt biraz kısık ama yine düz renk. */
+.pul.eksik, .pul.gelecek { filter: drop-shadow(0 1px 1px rgba(40, 14, 60, 0.28)); }
+.pul-kagit-renk { flood-color: #fffaf0; }
+.pul-siluet-renk { flood-color: #b7accb; }
+.pul-bos-ic { fill: #b7accb; }
 .pul.eksik .pul-cizgi { stroke: rgba(78, 36, 112, 0.35); }
 .pul.eksik .pul-sus { fill: rgba(78, 36, 112, 0.35); }
-.pul.gelecek .pul-zemin { fill: #e6d8c2; }
+.pul.gelecek .pul-zemin { fill: #efe3cf; }
+.pul.gelecek .pul-bos-ic { fill: #d6cbbd; }
 .pul.gelecek .pul-cizgi { stroke: rgba(90, 58, 34, 0.25); }
 .pul.gelecek .pul-sus { fill: rgba(90, 58, 34, 0.25); }
 .pul-kilit { fill: none; stroke: rgba(90, 58, 34, 0.55); stroke-width: 0.9; }
+/* Açılış (acilis.ts): pul kazanılınca ilk gösteren ekranda bir kez, ~1 sn; soluk hâlin üstünde renkli
+   hâl belirir, pul hafifçe büyüyüp yerine oturur. Ses yok. "Hareketi azalt" açıksa yalnız yumuşak geçiş.
+   Üç oyunda aynı (Cards Club, Dondurmacı Kızlar). */
+.pul.pul-acilis { transform-origin: 50% 50%; animation: pul-acilis-boy 1s cubic-bezier(0.3, 0.7, 0.3, 1) 0.25s both; }
+.pul.pul-acilis .pul-renk { animation: pul-acilis-renk 1s ease-out 0.25s both; }
+@keyframes pul-acilis-boy { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes pul-acilis-renk { 0%, 10% { opacity: 0; } 75%, 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .pul.pul-acilis { animation: none; }
+  .pul.pul-acilis .pul-renk { animation: pul-acilis-renk 0.9s ease-out 0.25s both; }
+}
 .pul-koleksiyonu { align-self: stretch; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; padding: 2px 2px 4px; }
 .pul-yil { border-radius: 14px; border: 2px solid var(--hat); background: #fff; box-shadow: 0 3px 0 #d8c39f; padding: 6px 8px 8px; display: flex; flex-direction: column; gap: 8px; }
 .pul-yil h3 { margin: 0; text-align: center; font-size: 13px; font-weight: 800; color: #6b4a2a; }
@@ -2751,7 +2769,10 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 .takvim-pul .pul { width: 38px; }
 .takvim-pul span { font-size: 12.5px; font-weight: 600; color: #6b4a2a; line-height: 1.3; }
 .pul-sahne { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 120px; }
-.pul-sahne .pul { position: relative; width: 84px; animation: odul-zipla 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) 0.25s backwards; }
+.pul-sahne .pul { position: relative; width: 84px; } /* açılış: .pul.pul-acilis (üç oyunda aynı) */
+/* Gün sonu penceresinde açılış pencere açıldıktan sonra başlar (gecikmeli pencere 1,3 sn sonra açılır) */
+.pul-sahne .pul.pul-acilis, .pul-sahne .pul.pul-acilis .pul-renk { animation-delay: 0.5s; }
+.odul-ortu.gecikmeli .pul-sahne .pul.pul-acilis, .odul-ortu.gecikmeli .pul-sahne .pul.pul-acilis .pul-renk { animation-delay: 1.8s; }
 .pul-sahne .pul.buyuk { width: 108px; }
 @media (max-height: 700px) {
   .odul-ortu > .odul-kutu.takvim-kutu { gap: 7px; }
