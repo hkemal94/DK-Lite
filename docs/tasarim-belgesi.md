@@ -30,6 +30,57 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.63 Aylık tema ve etkinlikler (Kemal, 5 Aralık 2026; öneri, `ajans/aylik-etkinlik`)
+
+- Kemal'in kararları (5 Aralık; ajansın planı Kems-Ajans Mesai 5 Aralık, "DK Lite 18–20. lokasyon planı ve aylık tema / etkinlik soru seti", B bölümü):
+  - B1 Aylık tema **yalnız görünüm**; oynanış aynı. B2 **Her ay bir tema**. B4 Takvim: **mevsimler ve künyedeki hava** (yaz, sonbahar lodosu, kış poyrazı, bahar sisi) **ve gerçek takvimin günleri**.
+  - B5 Ödül: **ikisi birlikte**: bugünkü ödüller (yardımcı, can, para, sandık) ve etkinliğe özel tema (adı Kemal'in). Etkinlik pul vermez; pul kuralı aynı (0.55).
+  - B6 **Etkinlik günlerinde Günlük Bölüm o günün etkinlik bölümü olur**; takvim, yıldız ve pul aynı.
+  - B7 Etkinlik **ayrı kısa bölüm dizisi** olarak da oynanır, etkinliğin ürünüyle (bölüm sayısı DENEME).
+  - **İlk öneriden sonra üç cevap (5 Aralık):** (1) **tente de aya göre renk değiştirir** (çizgiler ayın renklerini alır; 0.40'taki "mor-sarı değişmez" kuralının yerine, yalnız aylık temada); (2) aylık tema **yalnız "Dükkân" teması seçiliyken** (değişmedi); (3) "Uzun bir liste olsun, her özel günü kendimizce kutlayalım": **her özel gün kısa bir etkinlik** (günün çevresinde birkaç gün), kendi ürünü ve temasıyla; **aylık tema yine bütün ay**. B2'deki "etkinlik yalnız şenlik aylarında" ve B3'teki "ayın tamamı" bununla değişti.
+- **Tarih:** telefonun tarihi (`src/tarih.ts`). Deneme için tarih taklit edilebilir; oyuncuya kapalıdır: deneme modu açıkken (0.59) Ayarlar'da **"Deneme tarihi"** satırı (tarih seçilir, "Bugün" telefonun tarihine döner), ekran denetiminde (`?denetim` adresi) adresteki `tarih=YYYY-AA-GG` ya da saklı deneme tarihi. Taklit yalnız günü değiştirir; can dolumu ve süreler gerçek saatle.
+- **Aylık tema (yalnız görünüm, bütün ay):** oyun ekranının **zemini** (ayın rengi ve soluk süs deseni), **tentenin çizgileri** ve **bandın renkleri**, barın içindeki duvar, üst şeridin hemen altında küçük **süs dizisi** (flama; yılbaşında ışık) ve **giriş ekranında küçük süs** (logonun sol üstünde). Tezgâhın önündeki mor-sarı çizgiler ve logo marka renginde kalır.
+  - Yalnız mağazada **"Dükkân"** (başlangıç) teması seçiliyken; başka tema seçildiyse o tema geçerli (Kemal).
+  - 12 ay, ayar dosyası `takvim.aylar` (renkler ekibin, DENEME): Ocak, Şubat, Aralık **kış · poyraz** (kar tanesi); Mart, Nisan **bahar · sis** (sis bantları); Mayıs **bahar** (çiçek; künyede Mayıs'a ait hava yok); Haziran, Temmuz, Ağustos **yaz** (güneş ve dalga); Eylül, Ekim, Kasım **sonbahar · lodos** (yaprak). Her ayın rengi ayrı.
+  - Süsler ekibin basit şekilleri (`src/ayTemasi.ts`; kar, sis, çiçek, güneş, yaprak, yıldız, şeker, flama, kalp, üzüm, zeytin, balon); ad, yazı, logo yok.
+- **Özel günler: her biri kısa bir etkinlik** (DENEME, Kemal onaylamadı; ayar dosyası `takvim.gunler` ve `takvim.etkinlikler`). Süre: özel günün **2 gün öncesinden 2 gün sonrasına** (5 gün); yılbaşı 3 gün önceden; bayramlarda arifeden bayramın ertesi gününe. Künyede günü yazmayan ada dönemleri (deniz şenliği, bağ bozumu, zeytin hasadı, sürek geleneği) **bütün dönem** sürer (gün uydurulmadı).
+
+  | Özel gün | 2026–2027 tarihi | Ürün (DENEME) | Süs | Kaynak |
+  |---|---|---|---|---|
+  | Zeytin hasadı | Ekim–Kasım (bütün dönem) | Ayva tatlısı | zeytin | künye |
+  | Cumhuriyet Bayramı | 29 Ekim | Gazoz | flama | resmî |
+  | Öğretmenler Günü | 24 Kasım | Küçük kek | yıldız | yaygın |
+  | Sürek geleneği | Aralık (künye "kış başı"; ay DENEME) | Sıcak tahin helvası | kar | künye |
+  | Yılbaşı | 1 Ocak (29 Aralık – 3 Ocak) | Kakaolu süt | yıldız | resmî |
+  | Sevgililer Günü | 14 Şubat | Çilek | kalp | yaygın |
+  | Dünya Kadınlar Günü | 8 Mart | Profiterol | çiçek | yaygın |
+  | Ramazan Bayramı | 9–11 Mart 2027 (arife 8 Mart; **Diyanet takviminden teyit edilmeli**) | Baklava | şeker | dini |
+  | 23 Nisan (Ulusal Egemenlik ve Çocuk Bayramı) | 23 Nisan | Waffle | balon | resmî |
+  | 1 Mayıs (Emek ve Dayanışma Günü) | 1 Mayıs | Çay | çiçek | resmî |
+  | Hıdırellez | 5–6 Mayıs | Kâsede meyve | çiçek | yaygın |
+  | Anneler Günü | 9 Mayıs 2027 (Mayıs'ın 2. pazarı) | Dilim pasta | kalp | yaygın |
+  | Dirlik kulüp günü | 12 Mayıs | Şeftali suyu | flama | künye |
+  | Kurban Bayramı | 16–19 Mayıs 2027 (arife 15 Mayıs; **Diyanet takviminden teyit edilmeli**) | Sütlaç | şeker | dini |
+  | 19 Mayıs (Atatürk'ü Anma, Gençlik ve Spor Bayramı) | 19 Mayıs | Limonata | flama | resmî |
+  | Babalar Günü | 20 Haziran 2027 (Haziran'ın 3. pazarı) | Türk kahvesi | yıldız | yaygın |
+  | Deniz şenliği | Temmuz (bütün ay) | Kavun | güneş | künye |
+  | Zafer Bayramı | 30 Ağustos | Vişne suyu | flama | resmî |
+  | Bağ bozumu | Eylül (bütün ay) | Üzüm | üzüm | künye |
+
+  Tablo Ekim 2026'dan (oyunun takviminin başı) Aralık 2027'ye ve 1 Ocak 2028'e kadar yazıldı; 2026'nın dini bayramları ve Anneler / Babalar Günü takvimin başından önce kaldı. Dini bayramların ve Anneler / Babalar Günü'nün tarihi yıldan yıla değişir: 2028 satırları eklenmeli. Anma günleri (10 Kasım, 15 Temmuz) kutlama olmadığı için listeye alınmadı. Pencere başlıklarında kısa adlar ("23 Nisan", "19 Mayıs", "1 Mayıs") kullanıldı; uzun resmî ad küçük telefonda sığmıyor.
+- **Çakışma kuralı (DENEME):** bir anda tek etkinlik. Belli günü olan etkinlik, mevsimlik ada etkinliğine üstün gelir (ör. 29 Ekim zeytin hasadının içinde). İki belli günlü etkinlik çakışırsa **özel günü o güne yakın olan**; eşitse **özel günü daha sonra olan** (19 Mayıs, Kurban Bayramı'nın son gününe denk gelince 19 Mayıs). 2027'de bu kuralla: 6–8 Mart Kadınlar Günü, 9–12 Mart Ramazan Bayramı; 7–10 Mayıs Anneler Günü, 11–14 Mayıs Dirlik, 15–18 Mayıs Kurban Bayramı, 19–21 Mayıs 19 Mayıs.
+- **Etkinlik bölümleri** (B7): giriş ekranında, yalnız etkinlik günlerinde, "Günlük Bölüm"ün altında **"Etkinlik"** düğmesi (etkinliğin süsüyle; dizi bittiyse önünde küçük yıldız). Pencerenin başlığı özel günün adı; etkinliğin ürünü ve "6 Mart – 10 Mart açık. Her bölümde bu ürün gelir."; **5 bölüm kutusu** (kazanılan mor ve yıldızlı, sıradaki sarı, sonrakiler kilitli); ödül kutusu (sandık ve tema örneği, adı yer tutucu); **Oyna**. Geri sayım ve "kaçırma" dili yok; süre bitince etkinlik kapanır, cezası yok.
+  - **Etkinlik bölümünde oyun ekranı etkinliğin temasıyla** görünür (zemin, tente, bant, süs); giriş ekranında ve numaralı bölümlerde ayın teması. ("Dükkân" teması seçiliyken.)
+  - Bölümler sırayla açılır; günlük bölümün kurulumu (herkese aynı, kazanma yolu bulunmuş dizilim), tohum etkinlikten ve sıradan. Zorluk günlük bölümün ayarı (`gunluk`) ve **her bölümde 1 fazla müşteri** (15 → 19); hamle sınırı günlük bölümdeki gibi. Çeşitlerden biri **etkinliğin ürünü** (oyuncu açmamış olsa da), öbürleri oyuncunun açtığı ürünler. Yeni öğe yok. Oynamak için günlük bölümdeki gibi 4 ürün açık olmalı.
+  - Üst şeritte "Etkinlik 1/5"; sonuç penceresinin başlığı "Yılbaşı · 1/5", "Etkinlik 1 / 5" satırı. Kazanınca **Devam Et** (sıradaki) ve **Etkinlik**; kaybedince **Tekrar Oyna** ve **Etkinlik**.
+  - Can ister; kaybedince ya da yarıda bırakınca 1 can gider. Numaralı kayda, galibiyet serisine ve yıldız parasına girmez; rozet sayaçları (müşteri) sayar.
+  - **Ödül (DENEME):** her bölüm ilk kez kazanılınca **20 para**; son bölüm ilk kez kazanılınca **sandık** (bugünkü sandık: can, yardımcı, para) ve **etkinliğin teması** ("Yeni tema!" penceresi). Her özel günün kendi teması var (19 tema); her yıl aynı tema. Kazanılan tema mağazanın Temalar sekmesinde durur, satılmaz; seçilince oyun o temayla açılır. Adları yer tutucu: `[YER TUTUCU: yılbaşı teması]` ve öbürleri (`takvim.etkinlikTemalari`; ad Kemal'in). Kostüm ödülü yapılmadı: yeni kostüm için Canva çizimi gerekir.
+  - **Pul vermez**; pul kuralı aynı.
+  - Kayıt telefonda: `dk-lite-etkinlik` (etkinlik başına kazanılan bölüm sayısı; etkinlik her yıl yeniden).
+- **Günlük Bölüm etkinlik günlerinde** (B6): günün bölümü **o günün etkinlik bölümü**: bulmaca aynı (aynı tohum, sütunlar, saklı sıra, istekler, hedef hamle), yalnız çeşitlerden biri etkinliğin ürünü (yeri tarihten); ekran etkinliğin temasıyla. Takvimde etkinlik günlerinin altında sarı çizgi; seçili gün etkinlikse "Etkinlik" rozeti (ürünün küçük resmiyle); sonuçta "Etkinlik" satırı. Takvim, yıldız ve ayın pulu aynı. Geçmişteki etkinlik günleri (Ekim–Kasım 2026) de etkinlik bölümü olarak kurulur; kazanılmış yıldızlar yerinde.
+- **Değişmeyenler:** 0–600 numaralı bölümlerin dizilimi birebir aynı (önce/sonra karşılaştırıldı: 601 bölümün kurulmuş hâli bayt bayt aynı). Etkinliksiz günlerin günlük bölümleri aynı (karşılaştırıldı). Sürekli Mod aynı. Oynanış, sayılar, mağaza temaları aynı.
+- **Deneme (5 Aralık, bilgisayarda):** 12 ayın görünüşü, özel günlerin etkinlikleri ve çakışmaları deneme tarihiyle tarayıcıda görüldü (Ekim 2026 – Ocak 2028 her gün hangi etkinliğin açık olduğu listelendi); etkinlik penceresi, etkinlik bölümü, sonuç, sandık ve "Yeni tema!", mağazada etkinlik teması, takvimdeki etkinlik günleri, Ayarlar'daki deneme tarihi. Etkinlik bölümlerinin hepsi ilk denemede kazanma yolu bularak kuruluyor. Ekran denetimine 27 yeni durum (`araclar/ekran-denetimi.cjs`; tarih deneme tarihiyle sabit); bütün denetim iki telefon boyutu ve iki dilde 620 durum: ilk tam turda 6 sorun (uzun özel gün adı etkinlik penceresinin başlığında ✕ düğmesine biniyordu); başlık küçültüldü, İngilizce adlar kısaldı, etkinlikle ilgili 80 durum yeniden denetlendi, **sorun 0** (tam tur yeniden çalıştırılmadı). Tema ödülü görüntüsünde sandık penceresi elle kapatıldı; bölümlerin kazanılması elle tetiklendi (oynanarak bitirilmedi). Telefon boyunda görüntüler: `docs/ekran/aylik-etkinlik/`. **Gerçek telefonda denenmedi.**
+
 ### 0.62 20. lokasyon Sade Meyhane, sıralı sipariş, Sıcak tahin helvası; 600 bölüm (Kemal, 5 Aralık 2026; öneri, `ajans/lokasyon-18-20`)
 
 - Kemal'in kararları (5 Aralık; 0.60'taki karar turu): 20. lokasyonun yeni öğesi **sıralı sipariş**; adı **Sade Meyhane**; hediyesi **Sıcak tahin helvası** (Kemal'in kendi seçimi). Müşteri sayısı 17'deki gibi (0.60).
@@ -1145,7 +1196,7 @@ Oyuncu bölümün nerede olduğunu üst şeritten görür (3. pakette denendi):
 - Hikâye bölümleri (KKM dosyasında ödül olarak seçili). Kaç bölümde bir açılacağı ve metinleri [Kemal].
 - Başarımlar: neler olacağı ve adları [Kemal].
 - Koleksiyon: ne toplanacağı [Kemal]. Biçim seçenekleri (adsız): dükkânın ürünleri, müşteri kartları, dükkâna eklenen süs eşyaları.
-- Taslak ekranlardaki öbür düğmeler: Dükkânım, Etkinlikler, Ekip, Hediyeler, Bilgi/Galeri.
+- Taslak ekranlardaki öbür düğmeler: Dükkânım, Etkinlikler (etkinlik düğmesi geldi, 0.63), Ekip, Hediyeler, Bilgi/Galeri.
 - Kısmi seslendirme.
 - Seçenek C (hazırla ve ver) yeni bir bölüm türü olarak.
 - "Sonu yok": kapandı (0.50): numaralı bölümler bitince sonsuz bölümler açılır (adı şimdilik "Sürekli Mod", çalışma adı; Kemal, 17 Kasım). Kod 16 Kasım'da geldi (öneri).
@@ -1181,6 +1232,7 @@ Oyuncu bölümün nerede olduğunu üst şeritten görür (3. pakette denendi):
 
 ## 7. Açık sorular
 
+- **Aylık tema ve etkinlikler (0.63):** tente, "Dükkân" kuralı ve özel günler cevaplandı (Kemal, 5 Aralık). Açık: özel günler tablosu, ürünleri, süreler (2 gün önce / 2 gün sonra), çakışma kuralı, bölüm sayısı (5), müşteri artışı (1), bölüm başı para (20), renkler DENEME; sürek geleneğinin ayı (künyede "kış başı") ve künyedeki ada günlerinin günü; etkinlik temalarının adları [Kemal]; kostüm ödülü çizim gelince.
 - **Günlük Bölüm (0.55):** düğmenin ve pencerenin adı? Cevaplandı (Kemal, 1 Aralık): Günlük Bölüm / Daily Level. Açık kalanlar: zorluk sayıları ve hamle sınırı DENEME; yeni öğeler (buzlu top, gizli top, aceleci müşteri, kilitli sütun, üç çeşit) günlük bölüme gelsin mi (şimdi yok); günlük bölüm galibiyet serisine, sandığa, paraya girsin mi (şimdi girmez); kaç ürün açılınca oynanır (şimdi 4, yani 0. bölümden sonra).
 - **Yeni bölümler (0.52):** üç çeşit isteyen müşterinin adı? Cevaplandı (Kemal, 1 Aralık): "Meraklı müşteri" (0.54). Yeni hediye ürünler hangileri? Cevaplandı (Kemal, 1 Aralık): Kaymak, İncir, Şeftali suyu; 395, 405, 415 (0.54). 391–420'nin DENEME sayıları? Cevaplandı (Kemal, 1 Aralık): bugünkü testere dişi kalsın, sayılara dokunulmadı (0.54).
 - **17. lokasyon (0.58):** öğelerin takımları ve sırası (481–490 ikili, 491'den üçü), takımda Meraklı varken 2. müşterinin mutlaka Meraklı olması, 491'den kilitli bant yeri 2 yer, Çam balı'nın bölümü (485) ve rengi, lokasyonun rengi: DENEME, Kemal oynayınca kesinleşir ("kolay / zor / tamam").
@@ -1196,7 +1248,7 @@ haritanın Düzada olması, ilk sürümün kapsamı, depo, mekân) çıkarıldı
 - 11–30. bölümlerin zorluk eğrisi böyle mi? (0.22; sayılar deneme)
 - 500 bölüme giderken harita ve zorluk nasıl olsun? (0.22)
 - Yıldız neye göre verilir? Kapandı (0.28): puana göre.
-- Hangi sezon: kapandı (0.28): şimdilik yaz; sonra aylık temalar ve etkinlikler.
+- Hangi sezon: kapandı (0.28): şimdilik yaz; sonra aylık temalar ve etkinlikler (geldi, 0.63).
 - Oyunun yayın adı: [Kemal] (0.28; kısa, DK ile ilgili bir ad düşünülüyor).
 
 Sonrası için:

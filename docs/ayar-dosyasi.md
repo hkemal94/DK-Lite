@@ -134,6 +134,26 @@ değerleri. Ürün yazılmaz: çeşitler oyuncunun açtığı ürünlerle eşlen
 - `hamleSiniri`: Sürekli Mod'daki gibi hamle sınırı açık mı (`true` / `false`; DENEME).
 - `aciklama`: yalnız okuyan için not.
 
+### `takvim` (aylık tema ve özel gün etkinlikleri; tasarım belgesi 0.63)
+Kemal, 5 Aralık 2026: her ay bir tema (yalnız görünüm, bütün ay); her özel gün kısa bir etkinlik, kendi ürünü ve
+temasıyla. Sayılar, renkler ve takvim DENEME, Kemal onaylamadı.
+- `aylar`: 12 satır, sırayla (`ay` 1–12). `mevsim`, `hava`: not (künyeden: kışın poyraz, baharda sis, sonbaharda lodos).
+  `sus`: `kar` | `sis` | `cicek` | `gunes` | `yaprak` | `yildiz` | `seker` | `bayrak` | `kalp` | `uzum` | `zeytin` | `balon`
+  (çizimi kodda; yeni süs ekipten). `renk`: `zemin`, `zeminAcik`, `zeminKoyu` (oyun ekranının zemini), `bant`, `bant2`
+  (bandın ve tentenin açık çizgisi), `bantYan`, `sus` (zemindeki soluk süs), `dizi1`, `dizi2` (üst şeridin altındaki süs
+  dizisi); hepsi `#rrggbb`.
+- `etkinlik`: `once`, `sonra` (özel günün kaç gün öncesinden kaç gün sonrasına kadar açık; 2 / 2), `bolumSayisi` (5),
+  `musteriArtis` (her bölümde günlük bölüme göre kaç fazla müşteri; 1), `para` (her bölüm ilk kez kazanılınca; 20).
+- `gunler`: özel günlerin türü: `{ tur, ad, urun, tema }`. `ad` takvimdeki adı (ekranda; İngilizcesi `src/dil.ts`),
+  `urun` var olan bir ürün, `tema` `etkinlikTemalari`'ndan.
+- `etkinlikler`: tarih sırasıyla `{ tur, gun: "YYYY-AA-GG", gunSayisi?, once?, sonra?, mevsimlik?, bitis?, not? }`.
+  `gun` özel günün (ilk) günü; `gunSayisi` bayram gibi birkaç günlükse; `once` / `sonra` varsayılanın yerine.
+  `mevsimlik: true` künyedeki günü yazmayan ada dönemi: `gun`'den `bitis`'e kadar bütün dönem. Çakışma: belli günlü
+  etkinlik mevsimliğe üstün; iki belli günlüden özel günü yakın olan, eşitse daha sonra olan. Dini bayramlar ve Anneler /
+  Babalar Günü yıldan yıla değişir: liste yıl yıl yazılır. `not` yalnız okuyan için.
+- `etkinlikTemalari`: `{ id: "etk-…", ad, sus, renk }` (`renk` aylarınki gibi). Etkinlik bölümlerinde görünür; son
+  bölümün ödülü olarak mağazada seçilebilir. `ad` Kemal'in (şimdilik `[YER TUTUCU: …]`); İngilizcesi `src/dil.ts`'e.
+
 ## Panelin yapamayacakları (ekip yapar)
 
 - Yeni çizim (ürün, kostüm, lokasyon resmi) üretmek: Canva'da çizilir, sonra panelden seçilir/yüklenir.

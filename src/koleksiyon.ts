@@ -1,5 +1,6 @@
 // Para, mağaza, rozetler ve sayaçlar (tasarım belgesi 0.39). Telefonda saklanır.
 import { KOSTUMLER, TEMALAR, type Kostum, type Tema } from './ayarlar';
+import { etkinlikTemasiMi } from './ayTemasi';
 
 const ANAHTAR = 'dk-lite-koleksiyon';
 
@@ -26,7 +27,8 @@ export function koleksiyon(): KoleksiyonKaydi {
     const h = JSON.parse(window.localStorage.getItem(ANAHTAR) ?? 'null') as Partial<KoleksiyonKaydi> | null;
     if (h) {
       if (Number.isFinite(h.para)) k.para = Math.max(0, Math.floor(h.para!));
-      if (Array.isArray(h.temalar)) k.temalar = h.temalar.filter((t): t is Tema => (TEMALAR as readonly string[]).includes(t));
+      // Mağazanın temaları ve etkinliklerden kazanılan temalar (tasarım belgesi 0.63).
+      if (Array.isArray(h.temalar)) k.temalar = h.temalar.filter((t): t is Tema => (TEMALAR as readonly string[]).includes(t) || etkinlikTemasiMi(t));
       if (!k.temalar.includes('mor')) k.temalar.unshift('mor');
       if (h.tema && k.temalar.includes(h.tema)) k.tema = h.tema;
       if (Array.isArray(h.kostumler)) k.kostumler = h.kostumler.filter((x): x is Kostum => (KOSTUMLER as readonly string[]).includes(x));
