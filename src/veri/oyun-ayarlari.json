@@ -1,7 +1,7 @@
 {
   "aciklama": "DK Lite oyun ayarları. KKM'deki panel bu dosyayı düzenler; değişiklik öneri (PR) olarak gelir, Kemal birleştirince oyuna girer. Biçimi: docs/ayar-dosyasi.md. Sayıların çoğu DENEME değeridir.",
   "surum": 1,
-  "bolumSayisi": 570,
+  "bolumSayisi": 600,
   "lokasyon": {
     "bolumSayisi": 30,
     "acmaYildizi": 75,
@@ -81,6 +81,10 @@
       {
         "ad": "Kuzey Sırtı",
         "renk": "#6b7f99"
+      },
+      {
+        "ad": "Sade Meyhane",
+        "renk": "#7a2f3f"
       }
     ]
   },
@@ -288,6 +292,12 @@
       "ad": "Keçi sütlü",
       "tur": "dondurma",
       "renk": "#f4efe2"
+    },
+    {
+      "id": "sicak-tahin-helvasi",
+      "ad": "Sıcak tahin helvası",
+      "tur": "tatli",
+      "renk": "#c79a62"
     }
   ],
   "baslangicUrunleri": [
@@ -419,6 +429,10 @@
     {
       "urun": "keci-sutlu",
       "bolum": 545
+    },
+    {
+      "urun": "sicak-tahin-helvasi",
+      "bolum": 575
     }
   ],
   "yeniUrun": {
@@ -779,8 +793,14 @@
           }
         ]
       },
+      "siraliSiparis": {
+        "aciklama": "Sıralı sipariş (20. lokasyon, Kemal 5 Aralık 2026): birden çok çeşit isteyen bazı müşteriler istediklerini sırayla alır; balonda çeşitlerin arasında küçük ok, sıradaki parlak, sonrakiler soluk. Müşteri yalnız sıradaki çeşidi alır, öbürü önünden geçer. 'oran': birden çok çeşit isteyen müşterilerin kabaca ne kadarı sıralı; 'ucluBolum': bu bölümden sonra üç çeşit isteyen (Meraklı) müşteri de sıralı olabilir (önce yalnız iki çeşitli). Bölümü kuran çözücü sırayı bilir. Sayılar DENEME, Kemal onaylamadı.",
+        "bolum": 571,
+        "oran": 0.3,
+        "ucluBolum": 581
+      },
       "birlikte": {
-        "aciklama": "Öğelerin birlikteliği (17. lokasyondan; Kemal 5 Aralık 2026): Meraklı müşteri ('ucCesit'), kilitli bant yeri ('kilitliBant'), çabuk bozulan ürün ('cabukBozulan') ve 18. lokasyondan sonraki yeni öğeler ('yonBant' yön değiştiren bant, 'bagliSutun' bağlı sütunlar) aynı bölümlerde, sırayla. Her dilim 'bolumden' başlar, sonraki dilime kadar sürer; 'ogeler' listesindeki takımlar bölümden bölüme sırayla döner (dilimin ilk bölümü ilk takımı alır). Takımda olmayan öğe o bölümde gelmez; takımdaki Meraklı müşteri bölümde en az bir kez gelir. Sürekli Mod son dilimi alır. Takımlar ve dilimler DENEME, Kemal onaylamadı.",
+        "aciklama": "Öğelerin birlikteliği (17. lokasyondan; Kemal 5 Aralık 2026): Meraklı müşteri ('ucCesit'), kilitli bant yeri ('kilitliBant'), çabuk bozulan ürün ('cabukBozulan') ve 18. lokasyondan sonraki yeni öğeler ('yonBant' yön değiştiren bant, 'bagliSutun' bağlı sütunlar, 'siraliSiparis' sıralı sipariş) aynı bölümlerde, sırayla. Her dilim 'bolumden' başlar, sonraki dilime kadar sürer; 'ogeler' listesindeki takımlar bölümden bölüme sırayla döner (dilimin ilk bölümü ilk takımı alır). Takımda olmayan öğe o bölümde gelmez; takımdaki Meraklı müşteri bölümde en az bir kez gelir. Sürekli Mod son dilimi alır. Takımlar ve dilimler DENEME, Kemal onaylamadı.",
         "dilimler": [
           {
             "bolumden": 481,
@@ -853,6 +873,52 @@
                 "bagliSutun",
                 "yonBant",
                 "cabukBozulan"
+              ]
+            ]
+          },
+          {
+            "bolumden": 571,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun"
+              ]
+            ]
+          },
+          {
+            "bolumden": 581,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "cabukBozulan",
+                "bagliSutun"
+              ]
+            ]
+          },
+          {
+            "bolumden": 591,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan",
+                "yonBant",
+                "bagliSutun",
+                "siraliSiparis"
               ]
             ]
           }

@@ -66,6 +66,10 @@ import {
   birlikteTakimi,
   yonDegisimTuru,
   bagliSutunMusteri,
+  siraliAcik,
+  SIRALI_BOLUMU,
+  SIRALI_ORANI,
+  SIRALI_UCLU_BOLUMU,
   sonsuzKolaylikEnCok,
   sonsuzZorlugu,
   urunSirasi,
@@ -82,6 +86,8 @@ export interface IstekParcasi {
 // Bir müşterinin isteği: bir, iki ya da (391'den) üç çeşit, her birinden birkaç tane.
 export interface Istek {
   parcalar: IstekParcasi[];
+  // Sıralı sipariş (571'den; tasarım belgesi 0.62): parçaları sırayla alır. Yalnız sıralı müşteride yazılır.
+  sirali?: true;
 }
 
 // İsteğin toplam adedi.
@@ -222,6 +228,12 @@ function bolumTaslagi(no: number, r: Uretec, z: BolumZorlugu = bolumZorlugu(no),
   const ucAcik = ogeNo >= UC_CESIT_BOLUMU && n >= 3 && birlikteAcik(ogeNo, 'ucCesit');
   const birlikteUc = ucAcik && (birlikteTakimi(ogeNo)?.includes('ucCesit') ?? false);
   const ucZorunlu = tanitimNo === UC_CESIT_BOLUMU || birlikteUc;
+  // Sıralı sipariş (571'den; tasarım belgesi 0.62): birden çok çeşit isteyenlerin bir kısmı sıralı. Eşikten önce
+  // üreteçten fazladan sayı çekilmez: 0–570'in dizilimi değişmez. Tanıtım bölümünde 1. müşteri mutlaka iki
+  // çeşitli ve sıralı (2. müşteri Meraklı olabilir; Meraklı ancak SIRALI_UCLU_BOLUMU'ndan sonra sıralı olur).
+  const siraliVar = siraliAcik(ogeNo);
+  const siraliZorunlu = tanitimNo === SIRALI_BOLUMU;
+  const ucluSirali = ogeNo >= SIRALI_UCLU_BOLUMU;
   // Müşteriler: art arda gelen iki müşterinin ilk istediği çeşit aynı olmaz.
   const musteriler: Istek[] = [];
   for (let i = 0; i < z.musteri; i++) {
@@ -230,7 +242,7 @@ function bolumTaslagi(no: number, r: Uretec, z: BolumZorlugu = bolumZorlugu(no),
       k = rastgeleTam(r, 0, n - 1);
     }
     const adet = rastgeleTam(r, z.istekEnAz, z.istekEnCok);
-    if (ucAcik && adet >= 3 && ((ucZorunlu && i === 1) || r() < UC_CESIT_ORANI)) {
+    if (ucAcik && adet >= 3 && ((ucZorunlu && i === 1) || (!(siraliZorunlu && i === 0) && r() < UC_CESIT_ORANI))) {
       // Üç çeşit: toplam adet üçe bölünür, her birinden en az bir tane.
       let k2 = rastgeleTam(r, 0, n - 1);
       while (k2 === k) k2 = rastgeleTam(r, 0, n - 1);
@@ -245,7 +257,7 @@ function bolumTaslagi(no: number, r: Uretec, z: BolumZorlugu = bolumZorlugu(no),
           { cesit: urunler[k3], adet: adet - ilk - ikinci },
         ],
       });
-    } else if (n > 1 && adet >= 2 && r() < z.ikiCesitOrani) {
+    } else if (n > 1 && adet >= 2 && ((siraliZorunlu && i === 0) || r() < z.ikiCesitOrani)) {
       // İki çeşit: toplam adet ikiye bölünür, her birinden en az bir tane.
       let k2 = rastgeleTam(r, 0, n - 1);
       while (k2 === k) k2 = rastgeleTam(r, 0, n - 1);
@@ -253,6 +265,10 @@ function bolumTaslagi(no: number, r: Uretec, z: BolumZorlugu = bolumZorlugu(no),
       musteriler.push({ parcalar: [{ cesit: urunler[k], adet: ilk }, { cesit: urunler[k2], adet: adet - ilk }] });
     } else {
       musteriler.push({ parcalar: [{ cesit: urunler[k], adet }] });
+    }
+    const m = musteriler[i];
+    if (siraliVar && m.parcalar.length > 1 && (m.parcalar.length === 2 || ucluSirali)) {
+      if ((siraliZorunlu && i === 0) || r() < SIRALI_ORANI) m.sirali = true;
     }
   }
 
@@ -338,7 +354,7 @@ export function cozumHamlesi(bolum: Taslak, kilitliSutun = -1, kilitliYer: Kilit
     sutunlar: number[][],
     sakliSira: number, // ortak sıradan sıradaki topun yeri
     bant: number[],
-    gorunen: { cesit: number; kalan: number }[][], // her müşterinin kalan istek parçaları
+    gorunen: { cesit: number; kalan: number; sirali?: boolean }[][], // her müşterinin kalan istek parçaları
     siradaki: number,
     derinlik: number,
   ): boolean {
@@ -356,12 +372,14 @@ export function cozumHamlesi(bolum: Taslak, kilitliSutun = -1, kilitliYer: Kilit
             bant[g.cesit] -= al;
             degisti = true;
           }
+          // Sıralı müşteri (0.62): sıradaki çeşit bitmeden sonrakini almaz.
+          if (g.sirali && g.kalan > 0) break;
         }
       }
       const kalanlar = gorunen.filter((m) => m.some((g) => g.kalan > 0));
       while (kalanlar.length < AYNI_ANDA_MUSTERI && siradaki < musteriler.length) {
         const m = musteriler[siradaki++];
-        kalanlar.push(m.parcalar.map((p) => ({ cesit: p.cesit, kalan: p.adet })));
+        kalanlar.push(m.parcalar.map((p) => (m.sirali ? { cesit: p.cesit, kalan: p.adet, sirali: true } : { cesit: p.cesit, kalan: p.adet })));
         degisti = true;
       }
       gorunen = kalanlar;
@@ -372,7 +390,7 @@ export function cozumHamlesi(bolum: Taslak, kilitliSutun = -1, kilitliYer: Kilit
     }
 
     const anahtar = sutunlar.map((s) => s.join('.')).join(',') + '|' + sakliSira + '|' +
-      bant.join(',') + '|' + gorunen.map((m) => m.map((g) => g.cesit + ':' + g.kalan).join('+')).join(',') + '|' + siradaki;
+      bant.join(',') + '|' + gorunen.map((m) => m.map((g) => g.cesit + ':' + g.kalan + (g.sirali ? 's' : '')).join('+')).join(',') + '|' + siradaki;
     if (gorulen.has(anahtar)) return false;
     gorulen.add(anahtar);
     if (++denenen > COZUCU_SINIRI) return false;

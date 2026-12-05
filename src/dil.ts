@@ -137,6 +137,7 @@ const EN: Record<string, string> = {
   'Halkalı top çabuk bozulur: bantta öbürlerinden hızlı erir, sütunun en üstünde beklerken de süresi işler.': 'A ringed scoop spoils fast: it melts quicker on the belt, and its time runs while it waits on top of a column too.',
   'Bant arada yön değiştirir; ok yanıp sönünce bant az sonra öbür yöne döner.': 'Now and then the belt changes direction; when the arrow blinks, the belt is about to turn the other way.',
   'Bandın yönü': 'Belt direction',
+  'Oklu siparişi olan müşteri sırayla alır: önce ilk çeşidi, o bitince sonrakini. Sırası gelmeyen top önünden geçer.': 'A customer with an arrowed order takes things in turn: the first kind, then the next once it is done. A scoop out of turn passes by.',
   'Bağlı sütunlar birlikte gider: birine dokununca ikisinin de en üstteki topu banda gider. Bağ {0} müşteri karşılanınca kopar.': 'Linked columns go together: tap one and the top scoop of both goes to the belt. The link breaks after {0} customer(s) are served.',
   // Seri, hamle
   'Galibiyet serisi {0}': 'Win streak {0}',
@@ -243,6 +244,7 @@ const EN: Record<string, string> = {
   'Çam balı': 'Pine honey',
   'Kola': 'Cola',
   'Keçi sütlü': "Goat's milk",
+  'Sıcak tahin helvası': 'Warm tahini halva',
   // Yardımcılar
   'Bandı boşalt': 'Clear belt',
   'Sütunları karıştır': 'Shuffle columns',

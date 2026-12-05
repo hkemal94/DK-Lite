@@ -606,7 +606,7 @@ export const BOZULAN_FAZLA_ORANI: number = CABUK_BOZULAN.fazlaOrani; // DENEME: 
 // takımları ("ogeler") bölümden bölüme sırayla döner (481–490 ikili, 491'den üçü). Takımda olmayan öğe o
 // bölümde gelmez. Dilimden önceki bölümlerde (0–480) bir şey değişmez: öğeler kendi eşikleriyle gelir.
 // Sürekli Mod son dilimi alır (SONSUZ_OGE_NO ile çağrılır). Takımlar ve dilimler DENEME, Kemal onaylamadı.
-export type BirlikteOge = 'ucCesit' | 'kilitliBant' | 'cabukBozulan' | 'yonBant' | 'bagliSutun';
+export type BirlikteOge = 'ucCesit' | 'kilitliBant' | 'cabukBozulan' | 'yonBant' | 'bagliSutun' | 'siraliSiparis';
 const BIRLIKTE: { bolumden: number; ogeler: string[][] }[] = YENI_OGE.birlikte.dilimler;
 export const BIRLIKTE_BOLUMU: number = BIRLIKTE[0]?.bolumden ?? Infinity;
 // Bölümün öğe takımı (dilimden önce null: eski kural).
@@ -651,8 +651,20 @@ export function bagliSutunMusteri(no: number): number | null {
   return d && d.musteri > 0 ? d.musteri : null;
 }
 
+// Sıralı sipariş (20. lokasyon, 571. bölümden; Kemal, 5 Aralık 2026). Birden çok çeşit isteyen bazı müşteriler
+// istediklerini sırayla alır: yalnız sıradaki çeşidi alır, öbürü önünden geçer. SIRALI_ORANI: birden çok çeşit
+// isteyenlerin kabaca ne kadarı sıralı; SIRALI_UCLU_BOLUMU'ndan önce yalnız iki çeşitliler sıralı olur.
+// Bölümü kuran çözücü sırayı bilir. Sayılar DENEME, Kemal onaylamadı. Adı [Kemal].
+const SIRALI = YENI_OGE.siraliSiparis;
+export const SIRALI_BOLUMU: number = SIRALI.bolum;
+export const SIRALI_ORANI: number = SIRALI.oran; // DENEME
+export const SIRALI_UCLU_BOLUMU: number = SIRALI.ucluBolum; // DENEME
+export function siraliAcik(no: number): boolean {
+  return no >= SIRALI_BOLUMU && birlikteAcik(no, 'siraliSiparis');
+}
+
 // Mahallenin ilk bölümünde "Yeni!" penceresiyle tanıtılan öğe.
-export type YeniOge = 'buzlu' | 'gizli' | 'aceleci' | 'kilitli' | 'uc-cesit' | 'kilitli-bant' | 'kilitli-bant-tur' | 'cabuk-bozulan' | 'yon-bant' | 'bagli-sutun';
+export type YeniOge = 'buzlu' | 'gizli' | 'aceleci' | 'kilitli' | 'uc-cesit' | 'kilitli-bant' | 'kilitli-bant-tur' | 'cabuk-bozulan' | 'yon-bant' | 'bagli-sutun' | 'sirali-siparis';
 export function bolumdeTanitilanOge(no: number): YeniOge | null {
   if (no === BUZLU_TOP_BOLUMU) return 'buzlu';
   if (no === GIZLI_TOP_BOLUMU) return 'gizli';
@@ -664,6 +676,7 @@ export function bolumdeTanitilanOge(no: number): YeniOge | null {
   if (no === CABUK_BOZULAN_BOLUMU) return 'cabuk-bozulan';
   if (no === YON_BANT_BOLUMU) return 'yon-bant';
   if (no === BAGLI_SUTUN_BOLUMU) return 'bagli-sutun';
+  if (no === SIRALI_BOLUMU) return 'sirali-siparis';
   return null;
 }
 

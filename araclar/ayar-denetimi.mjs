@@ -197,10 +197,17 @@ else bs.dilimler.forEach((x, i) => {
   if (i > 0 && x.bolumden <= bs.dilimler[i - 1].bolumden) sorun(yer, '"bolumden" artan sırada olmalı');
   if (!pozitif(x.musteri)) sorun(yer, '"musteri" pozitif tam sayı olmalı');
 });
+// Sıralı sipariş (tasarım belgesi 0.62): oran 0–1, üçlü bölümü ilk bölümden sonra.
+const ss = y.siraliSiparis;
+if (!ss || !pozitif(ss.bolum) || ss.bolum > a.bolumSayisi) sorun('bolumler.yeniOgeler.siraliSiparis', `bölüm 1 ile ${a.bolumSayisi} arasında olmalı`);
+else {
+  if (!oran(ss.oran)) sorun('bolumler.yeniOgeler.siraliSiparis.oran', 'oran 0 ile 1 arasında olmalı');
+  if (!pozitif(ss.ucluBolum) || ss.ucluBolum < ss.bolum) sorun('bolumler.yeniOgeler.siraliSiparis.ucluBolum', `${ss.bolum} ya da sonrası olmalı`);
+}
 // Öğelerin birlikteliği (tasarım belgesi 0.58): dilimler artan sırada; her dilimde en az bir takım, takımda
 // bilinen öğeler, aynı öğe iki kez yok.
 const bi = y.birlikte;
-const BIRLIKTE_OGELER = ['ucCesit', 'kilitliBant', 'cabukBozulan', 'yonBant', 'bagliSutun'];
+const BIRLIKTE_OGELER = ['ucCesit', 'kilitliBant', 'cabukBozulan', 'yonBant', 'bagliSutun', 'siraliSiparis'];
 if (!bi || !Array.isArray(bi.dilimler)) sorun('bolumler.yeniOgeler.birlikte.dilimler', 'liste olmalı');
 else bi.dilimler.forEach((x, i) => {
   const yer = `bolumler.yeniOgeler.birlikte.dilimler[${i}]`;

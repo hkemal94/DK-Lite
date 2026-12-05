@@ -1,7 +1,7 @@
 # DK Lite
 
 Dondurmacı Kızlar'ın küçük, sade bulmaca sürümü (Kems Company).
-Aşama: güncel durum `docs/yol-haritasi.md` → "Neredeyiz"de (5 Aralık 2026: 570 bölüm ve 0. öğretici bölüm, 19 lokasyon, kutulu bölüm ekranı).
+Aşama: güncel durum `docs/yol-haritasi.md` → "Neredeyiz"de (5 Aralık 2026: 600 bölüm ve 0. öğretici bölüm, 20 lokasyon, kutulu bölüm ekranı).
 
 - Tasarım belgesi: `docs/tasarim-belgesi.md`
 - Yol haritası: `docs/yol-haritasi.md`
@@ -16,7 +16,7 @@ Telefonda şu bağlantıyı aç: https://hkemal94.github.io/DK-Lite/
 
 - Numaralı bölümler: oyun açılınca kaldığın bölüm doğrudan başlar (ilk
   açılışta Bölüm 1). Üst şeritte solda "Bölüm 3" gibi bölüm numarası yazar.
-  Her bölüm biraz daha zor. 570 bölüm var: 19 lokasyon, her birinde 30 bölüm (9 Kasım 2026, tasarım belgesi 0.47; 14. lokasyon 30 Kasım, 0.52; 15. lokasyon 5 Aralık, 0.56; 16. lokasyon 5 Aralık, 0.57; 17. lokasyon 5 Aralık, 0.58; 18. lokasyon 5 Aralık, 0.60; 19. lokasyon 5 Aralık, 0.61); ayrıca 0. bölüm öğretici. Sayılar deneme değeridir (`src/veri/oyun-ayarlari.json`); sayı senin kararın.
+  Her bölüm biraz daha zor. 600 bölüm var: 20 lokasyon, her birinde 30 bölüm (9 Kasım 2026, tasarım belgesi 0.47; 14. lokasyon 30 Kasım, 0.52; 15. lokasyon 5 Aralık, 0.56; 16. lokasyon 5 Aralık, 0.57; 17. lokasyon 5 Aralık, 0.58; 18. lokasyon 5 Aralık, 0.60; 19. lokasyon 5 Aralık, 0.61; 20. lokasyon 5 Aralık, 0.62); ayrıca 0. bölüm öğretici. Sayılar deneme değeridir (`src/veri/oyun-ayarlari.json`); sayı senin kararın.
 - Aynı bölüm her açılışta aynı başlar (sütunlar ve saklı yerden gelen
   topların sırası aynı); müşterilerin hangi yere ve kaç saniye arayla
   geldiği yine değişir.

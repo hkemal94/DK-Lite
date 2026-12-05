@@ -257,6 +257,8 @@ const TANITIM_YAZISI: Record<YeniOge, string> = {
   // Yön değiştiren bant (Kemal, 5 Aralık 2026). Adı [Kemal].
   'yon-bant': t('Bant arada yön değiştirir; ok yanıp sönünce bant az sonra öbür yöne döner.'),
   // Bağlı sütunlar (Kemal, 5 Aralık 2026). Adı [Kemal].
+  // Sıralı sipariş (Kemal, 5 Aralık 2026). Adı [Kemal].
+  'sirali-siparis': t('Oklu siparişi olan müşteri sırayla alır: önce ilk çeşidi, o bitince sonrakini. Sırası gelmeyen top önünden geçer.'),
   'bagli-sutun': t('Bağlı sütunlar birlikte gider: birine dokununca ikisinin de en üstteki topu banda gider. Bağ {0} müşteri karşılanınca kopar.', bagliSutunMusteri(BAGLI_SUTUN_BOLUMU) ?? 1),
 };
 // Yardımcı simgeleri (ekibin basit çizimleri; koyu kahve hat, canlı dolgu).
@@ -327,6 +329,7 @@ interface MusteriYeri {
   gelisAn: number; // geldiği an (oyunun saatiyle); sabır buradan sayılır
   resim: string; // müşterinin görünüşü (kişi resmi)
   aceleci: boolean; // sabrı kısa, karşılanınca ek puan (91. bölümden)
+  sirali: boolean; // sıralı sipariş (571'den): parçaları sırayla alır
 }
 
 interface Yerlesim {
@@ -1432,6 +1435,21 @@ export class Oyun {
         bant.appendChild(yv);
       });
       sahne.appendChild(bant);
+    } else if (oge === 'sirali-siparis') {
+      // Sıralı siparişin balonu: iki çeşit, aralarında ok; ilki parlak, ikincisi soluk.
+      const balon = document.createElement('div');
+      balon.className = 'istek coklu sirali tanitim-balon tanitim-uc';
+      this.bolum.urunler.slice(0, 2).forEach((c, i) => {
+        const satir = document.createElement('div');
+        satir.className = 'istek-satir' + (i > 0 ? ' sonra' : '');
+        satir.appendChild(this.topElKur(c, 44));
+        const adet = document.createElement('span');
+        adet.className = 'adet adet-kose';
+        adet.textContent = `×${[2, 1][i]}`;
+        satir.appendChild(adet);
+        balon.appendChild(satir);
+      });
+      sahne.appendChild(balon);
     } else if (oge === 'bagli-sutun') {
       // İki küçük sütun, en üstlerinde birer top; aralarında bağ ve kopmasına kalan müşteri.
       const ikili = document.createElement('div');
@@ -1744,7 +1762,7 @@ export class Oyun {
     }
     this.sonResim = resim;
     const parcalar = m.parcalar.map((p) => ({ cesit: p.cesit, kalan: p.adet, ilk: p.adet }));
-    return { parcalar, durum: 'bekliyor', bittigiAn: 0, gelisAn: this.oyunAn, resim, aceleci };
+    return { parcalar, durum: 'bekliyor', bittigiAn: 0, gelisAn: this.oyunAn, resim, aceleci, sirali: !!m.sirali };
   }
 
   private erimeTuru(): number {
@@ -2015,22 +2033,24 @@ export class Oyun {
       // Biten çeşitte ✓.
       const istek = document.createElement('div');
       const coklu = m.parcalar.length > 1;
-      istek.className = 'istek' + (coklu ? ' coklu' : '') + (m.parcalar.length > 2 ? ' kalabalik' : '');
+      istek.className = 'istek' + (coklu ? ' coklu' : '') + (m.parcalar.length > 2 ? ' kalabalik' : '') + (m.sirali ? ' sirali' : '');
+      // Sıralı sipariş (0.62): sıradaki çeşit parlak, sonrakiler soluk; aralarında küçük ok (CSS).
+      const siradakiParca = m.sirali ? m.parcalar.findIndex((p) => p.kalan > 0) : -1;
       istek.style.height = `${istekBoy + (dar ? 8 : 12) + 4}px`;
       const n = m.parcalar.length;
       // Balonun iç eni: kart eni - iç boşluk (2 x 5 ya da 2 x 8) - çerçeve (2 x 2); aralık 3 px.
       const icEn = kartG - (dar ? 10 : 16) - 4;
       const cokluBoy = Math.max(12, Math.min(istekBoy, Math.floor((icEn - 3 * (n - 1)) / n)));
-      for (const p of m.parcalar) {
+      m.parcalar.forEach((p, pi) => {
         const satir = document.createElement('div');
-        satir.className = 'istek-satir' + (p.kalan === 0 ? ' tamam' : '');
+        satir.className = 'istek-satir' + (p.kalan === 0 ? ' tamam' : '') + (siradakiParca >= 0 && pi > siradakiParca ? ' sonra' : '');
         satir.appendChild(this.topElKur(p.cesit, coklu ? cokluBoy : istekBoy));
         const adet = document.createElement('span');
         adet.className = coklu ? 'adet adet-kose' : 'adet';
         adet.textContent = p.kalan === 0 ? '✓' : `×${p.kalan}`;
         satir.appendChild(adet);
         istek.appendChild(satir);
-      }
+      });
       const kisi = document.createElement('img');
       kisi.className = 'kisi';
       kisi.src = m.resim;
@@ -2592,8 +2612,9 @@ export class Oyun {
         for (let m = 0; m < this.musteriYerleri.length; m++) {
           const my = this.musteriYerleri[m];
           if (!my || my.durum !== 'bekliyor') continue;
-          const parca = my.parcalar.find((p) => p.cesit === t.cesit && p.kalan > 0);
-          if (!parca) continue;
+          // Sıralı müşteri (0.62) yalnız sıradaki çeşidi alır; sırası gelmeyen top önünden geçer.
+          const parca = my.sirali ? my.parcalar.find((p) => p.kalan > 0) : my.parcalar.find((p) => p.cesit === t.cesit && p.kalan > 0);
+          if (!parca || parca.cesit !== t.cesit) continue;
           // Top müşterinin önünden bu karede geçti mi (bandın yönüne göre).
           const ara = this.bantYonu > 0 ? y.musteriYolu[m] - sOnce : sOnce - y.musteriYolu[m];
           const fark = ((ara % y.cevre) + y.cevre) % y.cevre;
@@ -2761,7 +2782,7 @@ export class Oyun {
     const istenen = new Set(
       this.musteriYerleri
         .filter((m): m is MusteriYeri => !!m && m.durum === 'bekliyor')
-        .flatMap((m) => m.parcalar.filter((p) => p.kalan > 0).map((p) => p.cesit)),
+        .flatMap((m) => (m.sirali ? m.parcalar.filter((p) => p.kalan > 0).slice(0, 1) : m.parcalar.filter((p) => p.kalan > 0)).map((p) => p.cesit)),
     );
     if (this.yuvalar.some((t) => t && istenen.has(t.cesit))) return;
     this.bitir('doldu');

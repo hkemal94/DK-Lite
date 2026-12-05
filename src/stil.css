@@ -2958,3 +2958,25 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 }
 .tanitim-sutun .top { position: relative; }
 .tanitim-bag { left: 32px; right: 32px; top: -9px; }
+
+/* Sıralı sipariş (tasarım belgesi 0.62): balonda çeşitlerin arasında küçük ok; sıradaki çeşit parlak, sonrakiler
+   soluk. Balonun kenarı mor. Ok yer kaplamaz (simgelerin arasına biner). */
+.musteri .istek.sirali, .istek.sirali { border-color: var(--mor); }
+.istek.sirali .istek-satir + .istek-satir::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 34%;
+  z-index: 2;
+  width: 8px;
+  height: 10px;
+  transform: translateY(-50%);
+  background: var(--mor);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  filter: drop-shadow(0 0 1px #fff);
+}
+.istek.sirali .istek-satir:not(.sonra):not(.tamam) .top { filter: drop-shadow(0 0 2px #ffd23f) drop-shadow(0 0 2px #ffd23f); }
+.istek.sirali .istek-satir.sonra .top { opacity: 0.4; }
+.istek.sirali .istek-satir.sonra .adet { opacity: 0.6; }
+.tanitim-balon.sirali { gap: 16px; }
+.tanitim-balon.sirali .istek-satir + .istek-satir::before { left: -13px; width: 10px; height: 14px; }
