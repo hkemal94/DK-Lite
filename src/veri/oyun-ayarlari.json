@@ -1,7 +1,7 @@
 {
   "aciklama": "DK Lite oyun ayarları. KKM'deki panel bu dosyayı düzenler; değişiklik öneri (PR) olarak gelir, Kemal birleştirince oyuna girer. Biçimi: docs/ayar-dosyasi.md. Sayıların çoğu DENEME değeridir.",
   "surum": 1,
-  "bolumSayisi": 510,
+  "bolumSayisi": 600,
   "lokasyon": {
     "bolumSayisi": 30,
     "acmaYildizi": 75,
@@ -73,6 +73,18 @@
       {
         "ad": "Ada Tepesi",
         "renk": "#8c5a2b"
+      },
+      {
+        "ad": "Liman Balık Hali",
+        "renk": "#1d6f6a"
+      },
+      {
+        "ad": "Kuzey Sırtı",
+        "renk": "#6b7f99"
+      },
+      {
+        "ad": "Sade Meyhane",
+        "renk": "#7a2f3f"
       }
     ]
   },
@@ -268,6 +280,24 @@
       "ad": "Çam balı",
       "tur": "tatli",
       "renk": "#c9861a"
+    },
+    {
+      "id": "kola",
+      "ad": "Kola",
+      "tur": "icecek",
+      "renk": "#4a2a1c"
+    },
+    {
+      "id": "keci-sutlu",
+      "ad": "Keçi sütlü",
+      "tur": "dondurma",
+      "renk": "#f4efe2"
+    },
+    {
+      "id": "sicak-tahin-helvasi",
+      "ad": "Sıcak tahin helvası",
+      "tur": "tatli",
+      "renk": "#c79a62"
     }
   ],
   "baslangicUrunleri": [
@@ -391,6 +421,18 @@
     {
       "urun": "cam-bali",
       "bolum": 485
+    },
+    {
+      "urun": "kola",
+      "bolum": 515
+    },
+    {
+      "urun": "keci-sutlu",
+      "bolum": 545
+    },
+    {
+      "urun": "sicak-tahin-helvasi",
+      "bolum": 575
     }
   ],
   "yeniUrun": {
@@ -643,6 +685,10 @@
         "cesit": 0,
         "bantYeri": 0,
         "ikiCesitOrani": 0.02
+      },
+      "artisDurur": {
+        "aciklama": "Kemal, 5 Aralık 2026: müşteri sayısı 18. lokasyondan sonra artmasın, 17'deki sayıda kalsın; zorluğu yeni öğeler versin (DENEME). Bu bölümden sonraki lokasyonlarda yazılan değerin lokasyon başı artışı durur, bir önceki lokasyonun sayılarında kalır.",
+        "musteri": 511
       }
     },
     "yeniOgeler": {
@@ -710,8 +756,51 @@
         "sutunKati": 1,
         "fazlaOrani": 0.25
       },
+      "yonBant": {
+        "aciklama": "Yön değiştiren bant (18. lokasyon, Kemal 5 Aralık 2026): bant belli sayıda tur döndükten sonra yön değiştirir; değişmeden 'uyariTur' kadar önce yön oku yanıp söner. Her dilim 'bolumden' başlar, sonraki dilime kadar sürer ('tur': kaç turda bir yön değişir); Sürekli Mod son dilimi alır. Bütün sayılar DENEME, Kemal onaylamadı.",
+        "bolum": 511,
+        "uyariTur": 0.25,
+        "dilimler": [
+          {
+            "bolumden": 511,
+            "tur": 2
+          },
+          {
+            "bolumden": 521,
+            "tur": 1.5
+          },
+          {
+            "bolumden": 541,
+            "tur": 2.5
+          },
+          {
+            "bolumden": 551,
+            "tur": 1.5
+          }
+        ]
+      },
+      "bagliSutun": {
+        "aciklama": "Bağlı sütunlar (19. lokasyon, Kemal 5 Aralık 2026): yan yana iki sütun bağlı başlar; birine dokununca ikisinin de en üstteki topu banda gider (buz da ikisinde birlikte çatlar). Kilitli sütun bağlı olmaz. 'musteri' kadar müşteri karşılanınca bağ kopar, sütunlar ayrı çalışır. Her dilim 'bolumden' başlar, sonraki dilime kadar sürer; Sürekli Mod son dilimi alır. Sayılar DENEME, Kemal onaylamadı.",
+        "bolum": 541,
+        "dilimler": [
+          {
+            "bolumden": 541,
+            "musteri": 4
+          },
+          {
+            "bolumden": 551,
+            "musteri": 6
+          }
+        ]
+      },
+      "siraliSiparis": {
+        "aciklama": "Sıralı sipariş (20. lokasyon, Kemal 5 Aralık 2026): birden çok çeşit isteyen bazı müşteriler istediklerini sırayla alır; balonda çeşitlerin arasında küçük ok, sıradaki parlak, sonrakiler soluk. Müşteri yalnız sıradaki çeşidi alır, öbürü önünden geçer. 'oran': birden çok çeşit isteyen müşterilerin kabaca ne kadarı sıralı; 'ucluBolum': bu bölümden sonra üç çeşit isteyen (Meraklı) müşteri de sıralı olabilir (önce yalnız iki çeşitli). Bölümü kuran çözücü sırayı bilir. Sayılar DENEME, Kemal onaylamadı.",
+        "bolum": 571,
+        "oran": 0.3,
+        "ucluBolum": 581
+      },
       "birlikte": {
-        "aciklama": "Üçünün birlikteliği (17. lokasyon, Kemal 5 Aralık 2026): yeni öğe yok; Meraklı müşteri ('ucCesit'), kilitli bant yeri ('kilitliBant') ve çabuk bozulan ürün ('cabukBozulan') aynı bölümlerde, sırayla. Her dilim 'bolumden' başlar, sonraki dilime kadar sürer; 'ogeler' listesindeki takımlar bölümden bölüme sırayla döner (dilimin ilk bölümü ilk takımı alır). Takımda olmayan öğe o bölümde gelmez; takımdaki Meraklı müşteri bölümde en az bir kez gelir. Sürekli Mod son dilimi alır. Takımlar ve dilimler DENEME, Kemal onaylamadı.",
+        "aciklama": "Öğelerin birlikteliği (17. lokasyondan; Kemal 5 Aralık 2026): Meraklı müşteri ('ucCesit'), kilitli bant yeri ('kilitliBant'), çabuk bozulan ürün ('cabukBozulan') ve 18. lokasyondan sonraki yeni öğeler ('yonBant' yön değiştiren bant, 'bagliSutun' bağlı sütunlar, 'siraliSiparis' sıralı sipariş) aynı bölümlerde, sırayla. Her dilim 'bolumden' başlar, sonraki dilime kadar sürer; 'ogeler' listesindeki takımlar bölümden bölüme sırayla döner (dilimin ilk bölümü ilk takımı alır). Takımda olmayan öğe o bölümde gelmez; takımdaki Meraklı müşteri bölümde en az bir kez gelir. Sürekli Mod son dilimi alır. Takımlar ve dilimler DENEME, Kemal onaylamadı.",
         "dilimler": [
           {
             "bolumden": 481,
@@ -737,6 +826,99 @@
                 "ucCesit",
                 "kilitliBant",
                 "cabukBozulan"
+              ]
+            ]
+          },
+          {
+            "bolumden": 511,
+            "ogeler": [
+              [
+                "ucCesit",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 521,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 541,
+            "ogeler": [
+              [
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 551,
+            "ogeler": [
+              [
+                "ucCesit",
+                "bagliSutun",
+                "yonBant",
+                "kilitliBant"
+              ],
+              [
+                "ucCesit",
+                "bagliSutun",
+                "yonBant",
+                "cabukBozulan"
+              ]
+            ]
+          },
+          {
+            "bolumden": 571,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun"
+              ]
+            ]
+          },
+          {
+            "bolumden": 581,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "cabukBozulan",
+                "bagliSutun"
+              ]
+            ]
+          },
+          {
+            "bolumden": 591,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan",
+                "yonBant",
+                "bagliSutun",
+                "siraliSiparis"
               ]
             ]
           }

@@ -235,14 +235,20 @@ function sayilarlaZorluk(no: number): BolumZorlugu & { cesit?: number } {
 const DALGA = AYAR.bolumler.lokasyonDalgasi;
 type DalgaDegeri = { musteri: number; cesit: number; bantYeri: number; ikiCesitOrani: number };
 export const DALGA_BOLUMU: number = DALGA.bolumden;
+// Lokasyon başı artışı duran değerler (Kemal, 5 Aralık 2026: "18'den sonra müşteri sayısı artmasın, 17'deki
+// sayıda kalsın; zorluğu yeni öğeler versin"; DENEME): değer → artışın durduğu bölüm (bir lokasyonun ilk bölümü).
+const ARTIS_DURUR = DALGA.artisDurur as unknown as Partial<Record<keyof DalgaDegeri, number>>;
 function dalgaZorlugu(no: number): BolumZorlugu {
   const boy: number = AYAR.lokasyon.bolumSayisi; // bir lokasyondaki bölüm (30)
   const sira = no - DALGA.bolumden; // dalganın ilk bölümünden kaç bölüm sonra (0'dan)
   const k = Math.floor(sira / boy); // dalgadaki kaçıncı lokasyon (0'dan)
   const f = boy > 1 ? (sira % boy) / (boy - 1) : 1; // lokasyonda ne kadar ilerledi (0–1)
   const deger = (ad: keyof DalgaDegeri) => {
-    const bas = DALGA.baslangic[ad] + k * DALGA.lokasyonBasiArtis[ad];
-    const son = DALGA.bitis[ad] + k * DALGA.lokasyonBasiArtis[ad];
+    // Artışı duran değer (ör. müşteri, 511'den; Kemal, 5 Aralık 2026) bir önceki lokasyonun kaymasında kalır.
+    const durur = ARTIS_DURUR[ad];
+    const kk = typeof durur === 'number' ? Math.min(k, Math.floor((durur - DALGA.bolumden) / boy) - 1) : k;
+    const bas = DALGA.baslangic[ad] + kk * DALGA.lokasyonBasiArtis[ad];
+    const son = DALGA.bitis[ad] + kk * DALGA.lokasyonBasiArtis[ad];
     return bas + (son - bas) * f;
   };
   return {
@@ -600,7 +606,7 @@ export const BOZULAN_FAZLA_ORANI: number = CABUK_BOZULAN.fazlaOrani; // DENEME: 
 // takımları ("ogeler") bölümden bölüme sırayla döner (481–490 ikili, 491'den üçü). Takımda olmayan öğe o
 // bölümde gelmez. Dilimden önceki bölümlerde (0–480) bir şey değişmez: öğeler kendi eşikleriyle gelir.
 // Sürekli Mod son dilimi alır (SONSUZ_OGE_NO ile çağrılır). Takımlar ve dilimler DENEME, Kemal onaylamadı.
-export type BirlikteOge = 'ucCesit' | 'kilitliBant' | 'cabukBozulan';
+export type BirlikteOge = 'ucCesit' | 'kilitliBant' | 'cabukBozulan' | 'yonBant' | 'bagliSutun' | 'siraliSiparis';
 const BIRLIKTE: { bolumden: number; ogeler: string[][] }[] = YENI_OGE.birlikte.dilimler;
 export const BIRLIKTE_BOLUMU: number = BIRLIKTE[0]?.bolumden ?? Infinity;
 // Bölümün öğe takımı (dilimden önce null: eski kural).
@@ -616,8 +622,49 @@ export function birlikteAcik(no: number, oge: BirlikteOge): boolean {
   return !t || t.includes(oge);
 }
 
+// Yön değiştiren bant (18. lokasyon, 511. bölümden; Kemal, 5 Aralık 2026). Bant belli sayıda tur döndükten
+// sonra yön değiştirir; değişmeden YON_UYARI_TURU kadar önce yön oku yanıp söner. Dilimler ayar dosyasında
+// ("tur": kaç turda bir); bölümü kuran çözücü bandın yönünü bilmez (sabır ve erime gibi). Sayılar DENEME,
+// Kemal onaylamadı. Adı [Kemal].
+const YON_BANT = YENI_OGE.yonBant;
+export const YON_BANT_BOLUMU: number = YON_BANT.bolum;
+export const YON_UYARI_TURU: number = YON_BANT.uyariTur; // DENEME: değişimden kaç tur önce ok yanıp söner
+// Bölümde bandın kaç turda bir yön değiştirdiği (yoksa null). Sürekli Mod son dilimi alır (SONSUZ_OGE_NO ile).
+export function yonDegisimTuru(no: number): number | null {
+  if (no < YON_BANT_BOLUMU || !birlikteAcik(no, 'yonBant')) return null;
+  let d: (typeof YON_BANT.dilimler)[number] | null = null;
+  for (const x of YON_BANT.dilimler) if (no >= x.bolumden) d = x;
+  return d && d.tur > 0 ? d.tur : null;
+}
+
+// Bağlı sütunlar (19. lokasyon, 541. bölümden; Kemal, 5 Aralık 2026). Yan yana iki sütun bağlı başlar: birine
+// dokununca ikisinin de en üstteki topu banda gider (buz da ikisinde birlikte çatlar). Kilitli sütun bağlı olmaz.
+// Belli sayıda müşteri karşılanınca bağ kopar. Bölümü kuran çözücü bağlı sütunu "tek hamlede iki top" diye bilir.
+// Dilimler ayar dosyasında; sayılar DENEME, Kemal onaylamadı. Adı [Kemal].
+const BAGLI_SUTUN = YENI_OGE.bagliSutun;
+export const BAGLI_SUTUN_BOLUMU: number = BAGLI_SUTUN.bolum;
+// Bölümde bağın kaç müşteri karşılanınca koptuğu (bağlı sütun yoksa null). Sürekli Mod son dilimi alır.
+export function bagliSutunMusteri(no: number): number | null {
+  if (no < BAGLI_SUTUN_BOLUMU || !birlikteAcik(no, 'bagliSutun')) return null;
+  let d: (typeof BAGLI_SUTUN.dilimler)[number] | null = null;
+  for (const x of BAGLI_SUTUN.dilimler) if (no >= x.bolumden) d = x;
+  return d && d.musteri > 0 ? d.musteri : null;
+}
+
+// Sıralı sipariş (20. lokasyon, 571. bölümden; Kemal, 5 Aralık 2026). Birden çok çeşit isteyen bazı müşteriler
+// istediklerini sırayla alır: yalnız sıradaki çeşidi alır, öbürü önünden geçer. SIRALI_ORANI: birden çok çeşit
+// isteyenlerin kabaca ne kadarı sıralı; SIRALI_UCLU_BOLUMU'ndan önce yalnız iki çeşitliler sıralı olur.
+// Bölümü kuran çözücü sırayı bilir. Sayılar DENEME, Kemal onaylamadı. Adı [Kemal].
+const SIRALI = YENI_OGE.siraliSiparis;
+export const SIRALI_BOLUMU: number = SIRALI.bolum;
+export const SIRALI_ORANI: number = SIRALI.oran; // DENEME
+export const SIRALI_UCLU_BOLUMU: number = SIRALI.ucluBolum; // DENEME
+export function siraliAcik(no: number): boolean {
+  return no >= SIRALI_BOLUMU && birlikteAcik(no, 'siraliSiparis');
+}
+
 // Mahallenin ilk bölümünde "Yeni!" penceresiyle tanıtılan öğe.
-export type YeniOge = 'buzlu' | 'gizli' | 'aceleci' | 'kilitli' | 'uc-cesit' | 'kilitli-bant' | 'kilitli-bant-tur' | 'cabuk-bozulan';
+export type YeniOge = 'buzlu' | 'gizli' | 'aceleci' | 'kilitli' | 'uc-cesit' | 'kilitli-bant' | 'kilitli-bant-tur' | 'cabuk-bozulan' | 'yon-bant' | 'bagli-sutun' | 'sirali-siparis';
 export function bolumdeTanitilanOge(no: number): YeniOge | null {
   if (no === BUZLU_TOP_BOLUMU) return 'buzlu';
   if (no === GIZLI_TOP_BOLUMU) return 'gizli';
@@ -627,6 +674,9 @@ export function bolumdeTanitilanOge(no: number): YeniOge | null {
   if (no === KILITLI_BANT_BOLUMU) return kilitliBantYeri(no)?.acilis === 'tur' ? 'kilitli-bant-tur' : 'kilitli-bant';
   if (no === KILITLI_BANT_TUR_BOLUMU) return 'kilitli-bant-tur';
   if (no === CABUK_BOZULAN_BOLUMU) return 'cabuk-bozulan';
+  if (no === YON_BANT_BOLUMU) return 'yon-bant';
+  if (no === BAGLI_SUTUN_BOLUMU) return 'bagli-sutun';
+  if (no === SIRALI_BOLUMU) return 'sirali-siparis';
   return null;
 }
 

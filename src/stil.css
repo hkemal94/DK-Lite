@@ -2885,3 +2885,98 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 .top.sutunda-eriyor { z-index: 4; animation: sutunda-eri ease-in forwards; }
 @keyframes sutunda-eri { to { opacity: 0; transform: scale(0.4) translateY(30%); } }
 .top.kulahli.bozulan::after { inset: auto; left: 6%; top: -18%; width: 88%; height: 88%; }
+
+/* Yön değiştiren bant (tasarım belgesi 0.60): tezgâhın önünde logonun iki yanında yön oku; ters dönerken
+   aynası. Değişmeden az önce yanıp söner. */
+.bant-yon {
+  position: absolute;
+  bottom: 4px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--krem, #fff6e6);
+  border: 2px solid var(--hat);
+  box-shadow: 0 2px 0 rgba(40, 14, 60, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s ease;
+}
+.bant-yon svg { width: 80%; height: 80%; }
+.bant-yon-sol { left: 4%; }
+.bant-yon-sag { right: 4%; }
+.bant-yon.gizli { display: none; }
+.bant-yon.ters svg { transform: scaleX(-1); }
+.bant-yon.yakinda { animation: bant-yon-yanip 0.5s ease-in-out infinite alternate; }
+@keyframes bant-yon-yanip { from { background: var(--krem, #fff6e6); } to { background: #ffd23f; transform: scale(1.15); } }
+.tanitim-yon { position: relative; bottom: auto; width: 40px; height: 40px; }
+.tanitim-yon svg { animation: tanitim-yon-don 2.4s steps(1, end) infinite; }
+@keyframes tanitim-yon-don { 50% { transform: scaleX(-1); } }
+
+/* Bağlı sütunlar (tasarım belgesi 0.61): iki sütunun üst kenarında aralarına uzanan zincir, ortasında kopmasına
+   kalan müşteri (kilitli bant yerindeki mor rozet gibi). Bağlı sütunların kenarı sarı. Kopunca yukarı uçar. */
+.sutun-bag {
+  position: absolute;
+  z-index: 3;
+  height: 18px;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 2px 0 rgba(40, 14, 60, 0.35));
+}
+.sutun-bag svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sutun-bag span {
+  position: relative;
+  min-width: 20px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--mor);
+  color: #fff;
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 17px;
+  border: 1.5px solid var(--hat);
+  text-align: center;
+}
+.sutun-bag span:empty { display: none; }
+.sutun-bag.koptu { animation: sutun-bag-kop 0.7s ease-in forwards; }
+@keyframes sutun-bag-kop { 30% { transform: translateY(-20%) scale(1.15); } 100% { transform: translateY(-160%) scale(0.6); opacity: 0; } }
+.sutun.bagli-sutun { box-shadow: inset 0 0 0 3px #ffd23f, inset 0 -6px 0 rgba(150, 100, 50, 0.35), 0 4px 0 rgba(78, 36, 112, 0.3); }
+.tanitim-bagli { position: relative; display: flex; gap: 14px; }
+.tanitim-sutun {
+  width: 64px;
+  height: 84px;
+  border-radius: 12px;
+  border: 3px solid var(--hat);
+  box-shadow: inset 0 0 0 3px #ffd23f;
+  background: linear-gradient(90deg, #e2bf8d, #efd5ad 50%, #e2bf8d);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 8px;
+}
+.tanitim-sutun .top { position: relative; }
+.tanitim-bag { left: 32px; right: 32px; top: -9px; }
+
+/* Sıralı sipariş (tasarım belgesi 0.62): balonda çeşitlerin arasında küçük ok; sıradaki çeşit parlak, sonrakiler
+   soluk. Balonun kenarı mor. Ok yer kaplamaz (simgelerin arasına biner). */
+.musteri .istek.sirali, .istek.sirali { border-color: var(--mor); }
+.istek.sirali .istek-satir + .istek-satir::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 34%;
+  z-index: 2;
+  width: 8px;
+  height: 10px;
+  transform: translateY(-50%);
+  background: var(--mor);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  filter: drop-shadow(0 0 1px #fff);
+}
+.istek.sirali .istek-satir:not(.sonra):not(.tamam) .top { filter: drop-shadow(0 0 2px #ffd23f) drop-shadow(0 0 2px #ffd23f); }
+.istek.sirali .istek-satir.sonra .top { opacity: 0.4; }
+.istek.sirali .istek-satir.sonra .adet { opacity: 0.6; }
+.tanitim-balon.sirali { gap: 16px; }
+.tanitim-balon.sirali .istek-satir + .istek-satir::before { left: -13px; width: 10px; height: 14px; }

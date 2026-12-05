@@ -14,6 +14,9 @@ import {
   KILITLI_BANT_BOLUMU,
   BOZULAN_BANT_KATI,
   BOZULAN_SUTUN_KATI,
+  YON_UYARI_TURU,
+  bagliSutunMusteri,
+  BAGLI_SUTUN_BOLUMU,
   kilitliBantYeri,
   KISI_YAS,
   CAN_FIYATI,
@@ -233,6 +236,12 @@ const SIMSEK_SVG =
   '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M13.5 2 4.5 13.5h6L9.5 22l9-11.5h-6z" fill="#ffd23f" stroke="#4a2a12" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 const KILIT_SVG =
   '<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#4a2a12" stroke-width="2.6"/><rect x="4.5" y="10.5" width="15" height="11" rx="3" fill="#ffc83d" stroke="#4a2a12" stroke-width="1.8"/><circle cx="12" cy="15.5" r="1.8" fill="#4a2a12"/></svg>';
+// Yön değiştiren bandın yön oku (ekibin basit çizimi): saat yönünde dönen ok; bant ters dönünce aynası.
+const YON_SVG =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.2A6.8 6.8 0 1 1 5.2 12" fill="none" stroke="#4a2a12" stroke-width="5.2" stroke-linecap="round"/><path d="M12 5.2A6.8 6.8 0 1 1 5.2 12" fill="none" stroke="#ffd23f" stroke-width="2.4" stroke-linecap="round"/><path d="M1.6 12.6h7.2L5.2 7z" fill="#ffd23f" stroke="#4a2a12" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+// Bağlı sütunların bağı (ekibin basit çizimi): iki halkalı kısa zincir.
+const BAG_SVG =
+  '<svg viewBox="0 0 48 20" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="4" width="20" height="12" rx="6" fill="none" stroke="#4a2a12" stroke-width="5.2"/><rect x="26" y="4" width="20" height="12" rx="6" fill="none" stroke="#4a2a12" stroke-width="5.2"/><rect x="2" y="4" width="20" height="12" rx="6" fill="none" stroke="#ffd23f" stroke-width="2.4"/><rect x="26" y="4" width="20" height="12" rx="6" fill="none" stroke="#ffd23f" stroke-width="2.4"/><rect x="15" y="7" width="18" height="6" rx="3" fill="#ffd23f" stroke="#4a2a12" stroke-width="1.6"/></svg>';
 // Yeni öğe pencerelerinde ne yaptığını anlatan tek satır (ad değil; adlar [Kemal]).
 const TANITIM_YAZISI: Record<YeniOge, string> = {
   buzlu: t('Buzlu topa iki kez dokun: buz çözülür, sonra gönderebilirsin.'),
@@ -245,6 +254,12 @@ const TANITIM_YAZISI: Record<YeniOge, string> = {
   'kilitli-bant-tur': t('Kilitli bant yerine top konmaz; bant her tur döndüğünde bir kilit açılır.'),
   // Çabuk bozulan ürün (Kemal, 5 Aralık 2026). Adı [Kemal].
   'cabuk-bozulan': t('Halkalı top çabuk bozulur: bantta öbürlerinden hızlı erir, sütunun en üstünde beklerken de süresi işler.'),
+  // Yön değiştiren bant (Kemal, 5 Aralık 2026). Adı [Kemal].
+  'yon-bant': t('Bant arada yön değiştirir; ok yanıp sönünce bant az sonra öbür yöne döner.'),
+  // Bağlı sütunlar (Kemal, 5 Aralık 2026). Adı [Kemal].
+  // Sıralı sipariş (Kemal, 5 Aralık 2026). Adı [Kemal].
+  'sirali-siparis': t('Oklu siparişi olan müşteri sırayla alır: önce ilk çeşidi, o bitince sonrakini. Sırası gelmeyen top önünden geçer.'),
+  'bagli-sutun': t('Bağlı sütunlar birlikte gider: birine dokununca ikisinin de en üstteki topu banda gider. Bağ {0} müşteri karşılanınca kopar.', bagliSutunMusteri(BAGLI_SUTUN_BOLUMU) ?? 1),
 };
 // Yardımcı simgeleri (ekibin basit çizimleri; koyu kahve hat, canlı dolgu).
 const YARDIMCI_SVG: Record<Yardimci, string> = {
@@ -314,6 +329,7 @@ interface MusteriYeri {
   gelisAn: number; // geldiği an (oyunun saatiyle); sabır buradan sayılır
   resim: string; // müşterinin görünüşü (kişi resmi)
   aceleci: boolean; // sabrı kısa, karşılanınca ek puan (91. bölümden)
+  sirali: boolean; // sıralı sipariş (571'den): parçaları sırayla alır
 }
 
 interface Yerlesim {
@@ -450,6 +466,12 @@ export class Oyun {
   private kilitliYuvalar: number[] = [];
   private kilitliIlk = 0; // bölüm başında kaç yer kilitliydi
   private bantTuru = 0;
+  // Yön değiştiren bant (tasarım belgesi 0.60): 1 saat yönü, -1 ters; son yön değişiminden beri dönülen tur.
+  private bantYonu = 1;
+  private yonTuru = 0;
+  private yonEller: HTMLDivElement[] = []; // tezgâhın önündeki iki yön oku
+  // Bağlı sütunlar (tasarım belgesi 0.61): iki sütunun arasındaki bağ (bağ yoksa ya da koptuysa null).
+  private bagEl: HTMLDivElement | null = null;
   private toplar: Top[] = [];
   private kayma = 0; // bandın dönüşü (çevre boyunca)
   private sonAn = 0;
@@ -595,6 +617,15 @@ export class Oyun {
     logo.alt = 'Dondurmacı Kızlar'; // özel ad: dükkânın adı çevrilmez
     logo.draggable = false;
     this.onuEl.appendChild(logo);
+    // Yön değiştiren bandın yön oku (tasarım belgesi 0.60): logonun iki yanında; yalnız o bölümlerde görünür.
+    this.yonEller = ['sol', 'sag'].map((yan) => {
+      const ok = document.createElement('div');
+      ok.className = `bant-yon bant-yon-${yan} gizli`;
+      ok.setAttribute('aria-label', t('Bandın yönü'));
+      ok.innerHTML = YON_SVG;
+      this.onuEl.appendChild(ok);
+      return ok;
+    });
     this.sahne.appendChild(this.onuEl);
 
     this.bantEl = document.createElement('div');
@@ -1386,6 +1417,54 @@ export class Oyun {
       t.classList.add('bozulan');
       t.style.setProperty('--tazelik', '0.6');
       sahne.appendChild(t);
+    } else if (oge === 'yon-bant') {
+      // Bandın bir parçası: iki top, ortada yanıp sönen yön oku (bir saat yönünde, bir ters döner).
+      const bant = document.createElement('div');
+      bant.className = 'tanitim-bant';
+      [0, 1, 2].forEach((j) => {
+        const yv = document.createElement('div');
+        yv.className = 'yuva tanitim-yuva';
+        if (j === 1) {
+          const ok = document.createElement('div');
+          ok.className = 'bant-yon tanitim-yon yakinda';
+          ok.innerHTML = YON_SVG;
+          yv.appendChild(ok);
+        } else {
+          yv.appendChild(this.topElKur(this.bolum.urunler[j === 0 ? 0 : 1] ?? ilk, 40));
+        }
+        bant.appendChild(yv);
+      });
+      sahne.appendChild(bant);
+    } else if (oge === 'sirali-siparis') {
+      // Sıralı siparişin balonu: iki çeşit, aralarında ok; ilki parlak, ikincisi soluk.
+      const balon = document.createElement('div');
+      balon.className = 'istek coklu sirali tanitim-balon tanitim-uc';
+      this.bolum.urunler.slice(0, 2).forEach((c, i) => {
+        const satir = document.createElement('div');
+        satir.className = 'istek-satir' + (i > 0 ? ' sonra' : '');
+        satir.appendChild(this.topElKur(c, 44));
+        const adet = document.createElement('span');
+        adet.className = 'adet adet-kose';
+        adet.textContent = `×${[2, 1][i]}`;
+        satir.appendChild(adet);
+        balon.appendChild(satir);
+      });
+      sahne.appendChild(balon);
+    } else if (oge === 'bagli-sutun') {
+      // İki küçük sütun, en üstlerinde birer top; aralarında bağ ve kopmasına kalan müşteri.
+      const ikili = document.createElement('div');
+      ikili.className = 'tanitim-bagli';
+      [0, 1].forEach((j) => {
+        const sut = document.createElement('div');
+        sut.className = 'tanitim-sutun';
+        sut.appendChild(this.topElKur(this.bolum.urunler[j] ?? ilk, 46));
+        ikili.appendChild(sut);
+      });
+      const bag = document.createElement('div');
+      bag.className = 'sutun-bag tanitim-bag';
+      bag.innerHTML = `${BAG_SVG}<span>${bagliSutunMusteri(BAGLI_SUTUN_BOLUMU) ?? 1}</span>`;
+      ikili.appendChild(bag);
+      sahne.appendChild(ikili);
     } else if (oge === 'kilitli-bant' || oge === 'kilitli-bant-tur') {
       // Bandın bir parçası: iki dolu yer, ortada kilitli yer (rozetinde müşteri sayısı ya da tur halkası).
       const bant = document.createElement('div');
@@ -1517,12 +1596,23 @@ export class Oyun {
       this.yuvaEller.push(y);
     }
     this.bantKilitKur();
+    this.bantYonu = 1;
+    this.yonTuru = 0;
+    this.yonCiz();
     this.bitti = null;
     this.sonEl.className = 'son gizli';
     this.sonEl.innerHTML = '';
 
     for (const el of this.sutunEller) el.remove();
     this.sutunEller = this.sutunlar.map((_, i) => this.sutunElKur(i));
+    this.bagEl?.remove();
+    this.bagEl = null;
+    if (this.bolum.bagliSutun) {
+      this.bagEl = document.createElement('div');
+      this.bagEl.className = 'sutun-bag';
+      this.bagEl.innerHTML = `${BAG_SVG}<span></span>`;
+      this.sahne.appendChild(this.bagEl);
+    }
     this.kilitGuncelle();
 
     this.yerlesimHesapla();
@@ -1672,7 +1762,7 @@ export class Oyun {
     }
     this.sonResim = resim;
     const parcalar = m.parcalar.map((p) => ({ cesit: p.cesit, kalan: p.adet, ilk: p.adet }));
-    return { parcalar, durum: 'bekliyor', bittigiAn: 0, gelisAn: this.oyunAn, resim, aceleci };
+    return { parcalar, durum: 'bekliyor', bittigiAn: 0, gelisAn: this.oyunAn, resim, aceleci, sirali: !!m.sirali };
   }
 
   private erimeTuru(): number {
@@ -1943,22 +2033,24 @@ export class Oyun {
       // Biten çeşitte ✓.
       const istek = document.createElement('div');
       const coklu = m.parcalar.length > 1;
-      istek.className = 'istek' + (coklu ? ' coklu' : '') + (m.parcalar.length > 2 ? ' kalabalik' : '');
+      istek.className = 'istek' + (coklu ? ' coklu' : '') + (m.parcalar.length > 2 ? ' kalabalik' : '') + (m.sirali ? ' sirali' : '');
+      // Sıralı sipariş (0.62): sıradaki çeşit parlak, sonrakiler soluk; aralarında küçük ok (CSS).
+      const siradakiParca = m.sirali ? m.parcalar.findIndex((p) => p.kalan > 0) : -1;
       istek.style.height = `${istekBoy + (dar ? 8 : 12) + 4}px`;
       const n = m.parcalar.length;
       // Balonun iç eni: kart eni - iç boşluk (2 x 5 ya da 2 x 8) - çerçeve (2 x 2); aralık 3 px.
       const icEn = kartG - (dar ? 10 : 16) - 4;
       const cokluBoy = Math.max(12, Math.min(istekBoy, Math.floor((icEn - 3 * (n - 1)) / n)));
-      for (const p of m.parcalar) {
+      m.parcalar.forEach((p, pi) => {
         const satir = document.createElement('div');
-        satir.className = 'istek-satir' + (p.kalan === 0 ? ' tamam' : '');
+        satir.className = 'istek-satir' + (p.kalan === 0 ? ' tamam' : '') + (siradakiParca >= 0 && pi > siradakiParca ? ' sonra' : '');
         satir.appendChild(this.topElKur(p.cesit, coklu ? cokluBoy : istekBoy));
         const adet = document.createElement('span');
         adet.className = coklu ? 'adet adet-kose' : 'adet';
         adet.textContent = p.kalan === 0 ? '✓' : `×${p.kalan}`;
         satir.appendChild(adet);
         istek.appendChild(satir);
-      }
+      });
       const kisi = document.createElement('img');
       kisi.className = 'kisi';
       kisi.src = m.resim;
@@ -2074,6 +2166,7 @@ export class Oyun {
 
   // Kilitli sütunun görünüşü: kilit ve kaç müşteri kaldığı; açılınca kilit uçar.
   private kilitGuncelle() {
+    this.bagGuncelle();
     this.sutunEller.forEach((el, i) => {
       const kilitli = this.kilitliMi(i);
       const vardi = el.classList.contains('kilitli-sutun');
@@ -2093,6 +2186,40 @@ export class Oyun {
         window.setTimeout(() => k?.remove(), 700);
       }
     });
+  }
+
+  // ---------- Bağlı sütunlar (tasarım belgesi 0.61; Kemal, 5 Aralık 2026) ----------
+  // Bağ kopmadıysa bağlı sütunun eşi (yoksa -1).
+  private bagEsi(sutunNo: number): number {
+    const b = this.bolum.bagliSutun;
+    if (!b || this.karsilanan >= b.musteri) return -1;
+    return sutunNo === b.sutunlar[0] ? b.sutunlar[1] : sutunNo === b.sutunlar[1] ? b.sutunlar[0] : -1;
+  }
+
+  // Bağ iki sütunun üst kenarında, aralarında durur; ortasındaki rozette kopmasına kalan müşteri. Kopunca uçar.
+  private bagGuncelle() {
+    const b = this.bolum?.bagliSutun;
+    const el = this.bagEl;
+    if (!b || !el || !this.y) return;
+    const bagli = this.karsilanan < b.musteri;
+    b.sutunlar.forEach((i) => this.sutunEller[i]?.classList.toggle('bagli-sutun', bagli));
+    if (!bagli) {
+      if (!el.classList.contains('koptu')) {
+        el.querySelector('span')!.textContent = '0';
+        el.classList.add('koptu');
+        window.setTimeout(() => el.remove(), 700);
+        this.bagEl = null;
+      }
+      return;
+    }
+    const { sutunGenislik, sutunlarUst } = this.y;
+    const [a, c] = b.sutunlar;
+    const sol = 12 + sutunGenislik * (a + 0.5);
+    const sag = 12 + sutunGenislik * (c + 0.5);
+    el.style.left = `${sol}px`;
+    el.style.width = `${sag - sol}px`;
+    el.style.top = `${sutunlarUst - 9}px`;
+    el.querySelector('span')!.textContent = String(Math.max(0, b.musteri - this.karsilanan));
   }
 
   // ---------- Kilitli bant yeri (tasarım belgesi 0.56; Kemal, 5 Aralık 2026) ----------
@@ -2154,6 +2281,20 @@ export class Oyun {
         kilit.style.setProperty('--ilerleme', j === 0 ? String(this.bantTuru % 1) : '0');
       }
     });
+  }
+
+  // ---------- Yön değiştiren bant (tasarım belgesi 0.60; Kemal, 5 Aralık 2026) ----------
+  // Tezgâhın önündeki iki ok bandın yönünü gösterir (ters dönerken aynası); yön değişmeden YON_UYARI_TURU
+  // kadar önce yanıp söner. Yön değiştirmeyen bölümde görünmez.
+  private yonCiz() {
+    const her = this.bolum?.yonDegisim ?? 0;
+    const yakinda = her > 0 && her - this.yonTuru <= YON_UYARI_TURU;
+    for (const ok of this.yonEller) {
+      ok.classList.toggle('gizli', !(her > 0));
+      ok.classList.toggle('ters', this.bantYonu < 0);
+      ok.classList.toggle('yakinda', yakinda);
+      ok.dataset.yon = this.bantYonu < 0 ? 'ters' : 'saat';
+    }
   }
 
   // ---------- Çabuk bozulan ürün (tasarım belgesi 0.57; Kemal, 5 Aralık 2026) ----------
@@ -2230,7 +2371,6 @@ export class Oyun {
   private gonder(sutunNo: number) {
     if (!this.oynuyor()) return;
     const sutun = this.sutunlar[sutunNo];
-    const ozel = this.ozel[sutunNo];
     if (sutun.length === 0) return;
     // Kilitli sütun: açılana dek sallanır.
     if (this.kilitliMi(sutunNo)) {
@@ -2239,34 +2379,68 @@ export class Oyun {
       this.sutunEller[sutunNo].classList.add('sars');
       return;
     }
-    // En üstteki top buzluysa dokunuş buzu kırar (BUZ_DOKUNUS dokunuşta çözülür).
-    const ust = ozel[ozel.length - 1];
-    if (ust.buz > 0) {
+    // Bağlı sütunlar (tasarım belgesi 0.61): bağ kopmadıysa eşi de birlikte gider (önce dokunulan, sonra eşi).
+    const es = this.bagEsi(sutunNo);
+    const grup = es >= 0 && this.sutunlar[es].length > 0 ? [sutunNo, es] : [sutunNo];
+    // En üstteki top buzluysa dokunuş buzu kırar (BUZ_DOKUNUS dokunuşta çözülür). Bağlı sütunlarda
+    // ikisinin buzu birlikte çatlar; ikisi de buzsuz olunca ikisi birlikte gider.
+    const buzlu = grup.filter((i) => this.ozel[i][this.ozel[i].length - 1].buz > 0);
+    if (buzlu.length > 0) {
       if (!this.hamleVarMi()) return;
       this.hamle++;
       this.hamleCiz();
-      ust.buz--;
-      ust.gizli = false;
-      this.sutunlariCiz(sutunNo);
-      const t = this.sutunEller[sutunNo].querySelector('.top');
-      t?.classList.add(ust.buz > 0 ? 'catladi' : 'cozuldu');
+      for (const i of buzlu) {
+        const ust = this.ozel[i][this.ozel[i].length - 1];
+        ust.buz--;
+        ust.gizli = false;
+        this.sutunlariCiz(i);
+        const t = this.sutunEller[i].querySelector('.top');
+        t?.classList.add(ust.buz > 0 ? 'catladi' : 'cozuldu');
+      }
       return;
     }
-    const obek = this.gidecek(sutunNo);
-    if (obek === 0) return;
     const bosYuvalar: number[] = [];
     this.yuvalar.forEach((t, i) => {
       if (!t && !this.yuvaKilitliMi(i)) bosYuvalar.push(i);
     });
-    const giden = Math.min(obek, bosYuvalar.length);
-    if (giden > 0 && !this.hamleVarMi()) return;
-    if (giden === 0) {
+    // Her sütundan kaç top gider: bantta yer kaldıkça.
+    let yer = bosYuvalar.length;
+    const gidenler = grup.map((i) => {
+      const g = Math.min(this.gidecek(i), yer);
+      yer -= g;
+      return g;
+    });
+    if (gidenler[0] === 0) {
       this.sutunEller[sutunNo].classList.remove('sars');
       void this.sutunEller[sutunNo].offsetWidth;
       this.sutunEller[sutunNo].classList.add('sars');
       return;
     }
+    if (!this.hamleVarMi()) return;
+    this.hamle++;
+    // Dondurmacı kısa bir tepki verir; ayarlarda açıksa telefon hafifçe titrer.
+    this.dondurmaciEl.classList.remove('tepki');
+    void this.dondurmaciEl.offsetWidth;
+    this.dondurmaciEl.classList.add('tepki');
+    if (this.ayarlar.titresim && 'vibrate' in navigator) {
+      try {
+        navigator.vibrate(15);
+      } catch {
+        // Titreşim yoksa sessizce geçilir.
+      }
+    }
+    grup.forEach((i, j) => {
+      if (gidenler[j] > 0) this.sutundanBanda(i, gidenler[j], bosYuvalar);
+    });
+    this.sayaclariCiz();
+  }
 
+  // Bir sütunun en üstündeki `giden` top banda uçar: sütunun önüne en yakın boş yuvalara (seçilen yuvalar
+  // `bosYuvalar`dan çıkar). Doğru gönderim seriyi büyütür, boşa giden top puan götürür (her sütun için ayrı).
+  private sutundanBanda(sutunNo: number, giden: number, bosYuvalar: number[]) {
+    const sutun = this.sutunlar[sutunNo];
+    const ozel = this.ozel[sutunNo];
+    const obek = this.gidecek(sutunNo);
     // Sütunun önüne en yakın boş yuvalar seçilir.
     const giris = this.enYakinYol(
       { x: this.sutunTopNoktasi(sutunNo, 0).x, y: this.y.bantY + this.y.bantY2 + 40 },
@@ -2278,6 +2452,7 @@ export class Oyun {
       return Math.min(s, this.y.cevre - s);
     };
     bosYuvalar.sort((a, b) => uzaklik(a) - uzaklik(b));
+    const secilen = bosYuvalar.splice(0, giden);
 
     const an = this.oyunAn;
     // Doğru mu: gönderilen şeyi görünen bir müşteri hâlâ istiyor mu (bantta ve
@@ -2304,18 +2479,6 @@ export class Oyun {
       this.bosaTop++;
       this.puan = Math.max(0, this.puan - BOSA_TOP_CEZASI);
       this.ucanYazi(sutunUstu.x, sutunUstu.y - 20, `−${BOSA_TOP_CEZASI}`, 'ucan-ceza');
-    }
-    this.hamle++;
-    // Dondurmacı kısa bir tepki verir; ayarlarda açıksa telefon hafifçe titrer.
-    this.dondurmaciEl.classList.remove('tepki');
-    void this.dondurmaciEl.offsetWidth;
-    this.dondurmaciEl.classList.add('tepki');
-    if (this.ayarlar.titresim && 'vibrate' in navigator) {
-      try {
-        navigator.vibrate(15);
-      } catch {
-        // Titreşim yoksa sessizce geçilir.
-      }
     }
     for (let k = 0; k < giden; k++) {
       const cesit = sutun.pop()!;
@@ -2344,7 +2507,7 @@ export class Oyun {
         el,
         cesit,
         durum: 'ucuyor',
-        yuva: bosYuvalar[k],
+        yuva: secilen[k],
         baslangic: an,
         nereden,
         musteri: -1,
@@ -2362,7 +2525,6 @@ export class Oyun {
       sutun.unshift(this.sakli[this.sakliSira++]);
     }
     this.sutunlariCiz(sutunNo, giden, obek);
-    this.sayaclariCiz();
   }
 
   // Ekranda kısa süre yukarı uçup kaybolan yazı ya da simge (puan, seri, kalp, üzgün yüz).
@@ -2400,8 +2562,9 @@ export class Oyun {
     const y = this.y;
     const aralik = y.cevre / this.bantYeri;
     const once = this.kayma;
+    // Bandın bu karede aldığı yol (hep pozitif); yön değiştiren bantta (0.60) ters dönerken kayma azalır.
     const adim = (y.cevre / BANT_TUR_SANIYE) * dt;
-    this.kayma = (this.kayma + adim) % y.cevre;
+    this.kayma = (((this.kayma + adim * this.bantYonu) % y.cevre) + y.cevre) % y.cevre;
     if (this.kilitliYuvalar.length > 0) {
       this.bantTuru += adim / y.cevre;
       if (this.bolum.kilitliYer?.acilis === 'tur') this.bantKilitGuncelle();
@@ -2449,9 +2612,12 @@ export class Oyun {
         for (let m = 0; m < this.musteriYerleri.length; m++) {
           const my = this.musteriYerleri[m];
           if (!my || my.durum !== 'bekliyor') continue;
-          const parca = my.parcalar.find((p) => p.cesit === t.cesit && p.kalan > 0);
-          if (!parca) continue;
-          const fark = (((y.musteriYolu[m] - sOnce) % y.cevre) + y.cevre) % y.cevre;
+          // Sıralı müşteri (0.62) yalnız sıradaki çeşidi alır; sırası gelmeyen top önünden geçer.
+          const parca = my.sirali ? my.parcalar.find((p) => p.kalan > 0) : my.parcalar.find((p) => p.cesit === t.cesit && p.kalan > 0);
+          if (!parca || parca.cesit !== t.cesit) continue;
+          // Top müşterinin önünden bu karede geçti mi (bandın yönüne göre).
+          const ara = this.bantYonu > 0 ? y.musteriYolu[m] - sOnce : sOnce - y.musteriYolu[m];
+          const fark = ((ara % y.cevre) + y.cevre) % y.cevre;
           if (fark < adim) {
             parca.kalan--;
             // Puan: tam puan; erime açıkken bantta 1 turdan uzun kaldıysa yarısı (Kemal, 22 Ekim).
@@ -2490,6 +2656,16 @@ export class Oyun {
           }
         }
       }
+    }
+
+    // Yön değiştiren bant: yeterince tur dönünce yön değişir (alım bu kare eski yönle yapıldı).
+    if (this.bolum.yonDegisim) {
+      this.yonTuru += adim / y.cevre;
+      if (this.yonTuru >= this.bolum.yonDegisim) {
+        this.yonTuru -= this.bolum.yonDegisim;
+        this.bantYonu = -this.bantYonu;
+      }
+      this.yonCiz();
     }
 
     // Alınan toplar müşteriye varınca, eriyenler solup bitince kaybolur.
@@ -2606,7 +2782,7 @@ export class Oyun {
     const istenen = new Set(
       this.musteriYerleri
         .filter((m): m is MusteriYeri => !!m && m.durum === 'bekliyor')
-        .flatMap((m) => m.parcalar.filter((p) => p.kalan > 0).map((p) => p.cesit)),
+        .flatMap((m) => (m.sirali ? m.parcalar.filter((p) => p.kalan > 0).slice(0, 1) : m.parcalar.filter((p) => p.kalan > 0)).map((p) => p.cesit)),
     );
     if (this.yuvalar.some((t) => t && istenen.has(t.cesit))) return;
     this.bitir('doldu');

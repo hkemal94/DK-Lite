@@ -20,7 +20,7 @@ Bu belge panelin düzenleyeceği dosyayı anlatır. Panelin kendisi KKM deposund
 ## Alanlar
 
 ### `bolumSayisi`
-Toplam bölüm (0. bölüm hariç). Şu an 510. Lokasyon sayısı × lokasyondaki bölümden fazla olamaz.
+Toplam bölüm (0. bölüm hariç). Şu an 600. Lokasyon sayısı × lokasyondaki bölümden fazla olamaz.
 
 ### `lokasyon`
 - `bolumSayisi`: bir lokasyonda kaç bölüm (30).
@@ -31,7 +31,7 @@ Toplam bölüm (0. bölüm hariç). Şu an 510. Lokasyon sayısı × lokasyondak
     Onaylı adlar (Kemal, 1 Aralık 2026; tasarım belgesi 0.53): 6 Kuzey Plajı, 7 Kemsköy Caddesi, 8 Deniz Feneri,
     9 Dirlik Stadı, 10 Merkez Pazarı, 11 Liman İdare Binası, 12 Sahil Yolu, 13 Sahil Merdiveni, 14 Güney Burnu,
     15 Düzada İlkokulu (oyunda 5 Aralık 2026; rengi `#56708a` DENEME), 16 Küçükçetmi Çiftliği (oyunda 5 Aralık 2026; rengi `#6f7d33` DENEME), 17 Ada Tepesi (oyunda 5 Aralık 2026; rengi `#8c5a2b` DENEME).
-    Onaylı adların hepsi oyunda.
+    18–20 (Kemal, 5 Aralık 2026; tasarım belgesi 0.60): 18 Liman Balık Hali (oyunda; rengi `#1d6f6a` DENEME), 19 Kuzey Sırtı (oyunda; rengi `#6b7f99` DENEME), 20 Sade Meyhane (oyunda; rengi `#7a2f3f` DENEME).
   - `renk`: `#rrggbb`. Bölümler ekranının zemini ve albümdeki kartın rengi; açık ve koyu tonlar oyunda türetilir.
   - `resim` (isteğe bağlı): zemine konacak resim, `public/` altındaki yol (ör. `gorseller/lokasyon/liman.webp`).
     Resim dosyası depoda olmalı; panel resmi yüklüyorsa aynı PR'a koyar.
@@ -82,6 +82,10 @@ Sırayla `{ "urun": id, "bolum": n }`. Ürün, `bolum` ilk kez kazanılınca aç
   bu kuralla kurulur. `baslangic` ve `bitis`: lokasyonun 1. ve 30. bölümündeki `musteri`, `cesit` (en çok 6),
   `bantYeri`, `ikiCesitOrani`; aradakiler düz artar. `lokasyonBasiArtis`: sonraki her lokasyonda ikisine eklenen
   (tam sayı; oran −1–1). 10'luk dalga (`zor`, `cokZor`, `rahatGeri`) üstüne biner. `aciklama` yalnız not.
+  `artisDurur` (tasarım belgesi 0.60; Kemal, 5 Aralık 2026): değer adı (`musteri`, `cesit`, `bantYeri`,
+  `ikiCesitOrani`) → bölüm (dalganın ikinci lokasyonundan sonraki bir lokasyonun ilk bölümü). O bölümden sonra o değerin
+  lokasyon başı artışı durur, bir önceki lokasyonun sayılarında kalır. Bugün `musteri`: 511 (müşteri sayısı 17'deki gibi;
+  DENEME).
 - `yeniOgeler`: `buzluTop`, `gizliTop`, `aceleciMusteri`, `ucCesitMusteri` (`bolum`: ilk geldiği bölüm, o bölümde
   "Yeni!" penceresiyle tanıtılır; `oran`: 0–1), `kilitliSutun` (`bolum`).
 - `yeniOgeler.kilitliBantYeri` (tasarım belgesi 0.56; Kemal, 5 Aralık 2026): `bolum` (ilk geldiği bölüm, 421; "Yeni!"
@@ -94,12 +98,26 @@ Sırayla `{ "urun": id, "bolum": n }`. Ürün, `bolum` ilk kez kazanılınca aç
   penceresi), `bantKati` (bantta normal topa göre kaç kat hızlı erir; pozitif), `sutunKati` (sütunun en üstünde beklerken
   süresinin işleme hızı, bantta normal top = 1; pozitif), `fazlaOrani` (o çeşitten istenenin bu kadarı fazla toplardan o
   çeşide ayrılır; 0 ya da pozitif). Sayılar DENEME. `aciklama` yalnız not.
-- `yeniOgeler.birlikte` (tasarım belgesi 0.58; Kemal, 5 Aralık 2026; 17. lokasyon, yeni öğe yok): `dilimler`: sırayla
+- `yeniOgeler.yonBant` (tasarım belgesi 0.60; Kemal, 5 Aralık 2026): `bolum` (ilk geldiği bölüm, 511; "Yeni!"
+  penceresi), `dilimler`: sırayla `{ bolumden, tur }` (bant kaç turda bir yön değiştirir; en az 0,5), `uyariTur`
+  (değişimden kaç tur önce yön oku yanıp söner; en kısa dilimin turundan küçük). Son dilim sonraki bütün bölümlerde ve
+  Sürekli Mod'da geçerli. Sayılar DENEME. `aciklama` yalnız not.
+- `yeniOgeler.bagliSutun` (tasarım belgesi 0.61; Kemal, 5 Aralık 2026): `bolum` (ilk geldiği bölüm, 541; "Yeni!"
+  penceresi), `dilimler`: sırayla `{ bolumden, musteri }` (bağ kaç müşteri karşılanınca kopar). Son dilim sonraki bütün
+  bölümlerde ve Sürekli Mod'da geçerli. Hangi iki sütunun bağlı olduğu kodda (kilitli sütunun dışındaki yan yana iki
+  sütun, bölüm numarasından). Sayılar DENEME. `aciklama` yalnız not.
+- `yeniOgeler.siraliSiparis` (tasarım belgesi 0.62; Kemal, 5 Aralık 2026): `bolum` (ilk geldiği bölüm, 571; "Yeni!"
+  penceresi), `oran` (birden çok çeşit isteyen müşterilerin kabaca ne kadarı sıralı; 0–1), `ucluBolum` (bu bölümden
+  sonra üç çeşit isteyen Meraklı müşteri de sıralı olabilir; önce yalnız iki çeşitliler). Sayılar DENEME. `aciklama`
+  yalnız not.
+- `yeniOgeler.birlikte` (tasarım belgesi 0.58; Kemal, 5 Aralık 2026; 17. lokasyondan): `dilimler`: sırayla
   `{ bolumden, ogeler }`. `ogeler` takımların listesi; her takım `ucCesit` (Meraklı müşteri), `kilitliBant` (kilitli bant
-  yeri), `cabukBozulan` (çabuk bozulan ürün) adlarından (her biri en çok bir kez). Dilimdeki bölümler takımları sırayla
+  yeri), `cabukBozulan` (çabuk bozulan ürün), `yonBant` (yön değiştiren bant), `bagliSutun` (bağlı sütunlar), `siraliSiparis` (sıralı sipariş) adlarından (her biri en çok bir kez). Dilimdeki bölümler takımları sırayla
   alır (dilimin ilk bölümü ilk takımı); takımda olmayan öğe o bölümde gelmez, takımdaki Meraklı müşteri bölümde en az bir
   kez gelir. İlk dilimden önceki bölümlere dokunmaz; son dilim Sürekli Mod'da da geçerli. Bugün 481'den üç ikili takım
-  dönüşümlü, 491'den üçü birden. Takımlar ve dilimler DENEME. `aciklama` yalnız not.
+  dönüşümlü, 491'den üçü birden, 511'den Meraklı ve yön değiştiren bant, 521'den dördü birden, 541'den Meraklı, bağlı sütunlar ve yön değiştiren bant,
+  551'den iki dörtlü takım dönüşümlü, 571'den sıralı sipariş, Meraklı ve bağlı sütunlar, 581'den üç dörtlü takım
+  dönüşümlü, 591'den altısı birden. Takımlar ve dilimler DENEME. `aciklama` yalnız not.
 
 ### `sonsuz` (sonsuz bölümler; tasarım belgesi 0.50)
 - `asamaBasiArtis`: seri puanında aşama katsayısı `1 + (aşama − 1) × artış` (0,5: Aşama 2 ×1,5, Aşama 3 ×2). 0 ya da pozitif. Yarım kat (0,5): Kemal 17 Kasım.
