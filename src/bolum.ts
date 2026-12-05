@@ -40,7 +40,9 @@ import {
   HEDEF_GENISLIGI,
   HAMLE_PAY_ORANI,
   BUZSUZ_URUNLER,
+  BOZULAN_FAZLA_ORANI,
   BUZLU_TOP_BOLUMU,
+  CABUK_BOZULAN_BOLUMU,
   BUZLU_TOP_ORANI,
   GIZLI_TOP_BOLUMU,
   GIZLI_TOP_ORANI,
@@ -102,6 +104,8 @@ export interface Bolum {
   kilitliSutun: number; // kilitli başlayan sütun (-1: yok)
   // Kilitli bant yeri (421'den; tasarım belgesi 0.56). Yalnız olan bölümde yazılır; 0–420'de alan yoktur.
   kilitliYer?: KilitliYer;
+  // Çabuk bozulan çeşit (451'den; tasarım belgesi 0.57). Yalnız olan bölümde yazılır; 0–450'de alan yoktur.
+  bozulanCesit?: number;
   hedefHamle: number; // 3 yıldız için en çok hamle (çözücünün yolu + buz + pay)
   // Yalnız sonsuz bölümlerde (tasarım belgesi 0.50): aşama (1'den) ve kurulamayınca kaç kademe
   // kolaylaştığı. Numaralı bölümlerde bu alanlar yoktur.
@@ -114,6 +118,8 @@ export interface Bolum {
 export interface TopOzel {
   buz: number;
   gizli: boolean;
+  // Yalnız oyun sırasında: çabuk bozulan topun sütunun üstünde geçirdiği süre (tur). Bölüm verisinde yok.
+  yas?: number;
 }
 
 type Taslak = Omit<Bolum, 'deneme' | 'sutunOzel' | 'sakliOzel' | 'aceleci' | 'kilitliSutun' | 'kilitliYer' | 'hedefHamle' | 'asama' | 'kolaylik' | 'gunluk'>;
@@ -235,12 +241,23 @@ function bolumTaslagi(no: number, r: Uretec, z: BolumZorlugu = bolumZorlugu(no),
 
   const toplamlar = new Array(URUNLER.length).fill(0);
   for (const m of musteriler) for (const p of m.parcalar) toplamlar[p.cesit] += p.adet;
+  // Çabuk bozulan çeşit (451'den; tasarım belgesi 0.57): istenen çeşitlerden biri; o çeşitten istenenin
+  // BOZULAN_FAZLA_ORANI kadarı fazladan konur (eriyen topların yerine). Eşikten önce üreteçten sayı
+  // çekilmez: 0–450'nin dizilimi değişmez.
+  let bozulanCesit = -1;
+  if (ogeNo >= CABUK_BOZULAN_BOLUMU) {
+    const istenen = urunler.filter((c) => toplamlar[c] > 0);
+    bozulanCesit = istenen[rastgeleTam(r, 0, istenen.length - 1)];
+  }
   // Fazla toplar: istenen toplamın FAZLA_TOP_ORANI kadarı, çeşitlere eşit;
   // eşit bölünmeyen artık rastgele çeşitlere birer birer.
   const istenenToplam = toplamlar.reduce((a, b) => a + b, 0);
   const fazla = Math.round(istenenToplam * Math.max(0, FAZLA_TOP_ORANI));
+  // Çabuk bozulan çeşidin payı fazla toplardan ayrılır (toplam top sayısı değişmez; bölüm kurma hızlı kalır).
+  const bozulanEk = bozulanCesit >= 0 ? Math.min(fazla, Math.ceil(toplamlar[bozulanCesit] * Math.max(0, BOZULAN_FAZLA_ORANI))) : 0;
   const fazlaSiralama = karistir(r, urunler.slice());
-  for (let k = 0; k < fazla; k++) toplamlar[fazlaSiralama[k % n]]++;
+  for (let k = 0; k < fazla - bozulanEk; k++) toplamlar[fazlaSiralama[k % n]]++;
+  if (bozulanEk > 0) toplamlar[bozulanCesit] += bozulanEk;
 
   // Bütün toplar tek bir sıraya tek tek karıştırılır. Baştan her sütuna
   // görünen kadar top verilir; kalanı ortak saklı sıradır.
@@ -253,7 +270,7 @@ function bolumTaslagi(no: number, r: Uretec, z: BolumZorlugu = bolumZorlugu(no),
     sutunlar.push(dizi.slice(k, k + boy));
     k += boy;
   }
-  return { no, urunler, bantYeri: z.bantYeri, musteriler, sutunlar, sakli: dizi.slice(k) };
+  return { no, urunler, bantYeri: z.bantYeri, musteriler, sutunlar, sakli: dizi.slice(k), ...(bozulanCesit >= 0 ? { bozulanCesit } : {}) };
 }
 
 // En üstteki aynı çeşitlerin sayısı.

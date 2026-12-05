@@ -474,6 +474,7 @@ export interface Urun {
   ad: string;
   tur: UrunTuru;
   renk: string; // dondurma topunun rengi (tatlı ve içecekte simgenin ana rengi)
+  resimBekliyor?: boolean; // Canva çizimi gelmedi: soluk yer tutucu (urunSimgesi.ts → urunResmi)
 }
 // Ürünler ayar dosyasında (resimleri public/gorseller/urunler/<id>.webp). Çizimler Canva; kaynak docs/lisanslar.md.
 export const URUNLER: Urun[] = AYAR.urunler.map((u) => ({ ...u, tur: u.tur as UrunTuru }));
@@ -583,8 +584,19 @@ export function kilitliBantYeri(no: number): KilitliYer | null {
 export const KILITLI_BANT_TUR_BOLUMU: number =
   KILITLI_BANT.dilimler.find((x) => x.acilis === 'tur' && x.bolumden >= KILITLI_BANT_BOLUMU)?.bolumden ?? -1;
 
+// Çabuk bozulan ürün (16. lokasyon, 451. bölümden; Kemal, 5 Aralık 2026). Bölümde bir çeşit çabuk
+// bozulur: bantta öbür toplardan BOZULAN_BANT_KATI kat hızlı erir; sütunun en üstünde (parlak) beklerken
+// de süresi BOZULAN_SUTUN_KATI hızıyla işler, biterse sütunda erir. Süre seçili erime biçiminden gelir
+// ("Bozulma yok"ta bozulmaz). O çeşitten istenenin BOZULAN_FAZLA_ORANI kadarı fazladan konur.
+// Sayılar DENEME, Kemal onaylamadı. Adı [Kemal].
+const CABUK_BOZULAN = YENI_OGE.cabukBozulan;
+export const CABUK_BOZULAN_BOLUMU: number = CABUK_BOZULAN.bolum;
+export const BOZULAN_BANT_KATI: number = CABUK_BOZULAN.bantKati; // DENEME: bantta 2 kat hızlı
+export const BOZULAN_SUTUN_KATI: number = CABUK_BOZULAN.sutunKati; // DENEME: sütunun üstünde, bantta normal topun hızıyla
+export const BOZULAN_FAZLA_ORANI: number = CABUK_BOZULAN.fazlaOrani; // DENEME: o çeşitte fazladan top payı
+
 // Mahallenin ilk bölümünde "Yeni!" penceresiyle tanıtılan öğe.
-export type YeniOge = 'buzlu' | 'gizli' | 'aceleci' | 'kilitli' | 'uc-cesit' | 'kilitli-bant' | 'kilitli-bant-tur';
+export type YeniOge = 'buzlu' | 'gizli' | 'aceleci' | 'kilitli' | 'uc-cesit' | 'kilitli-bant' | 'kilitli-bant-tur' | 'cabuk-bozulan';
 export function bolumdeTanitilanOge(no: number): YeniOge | null {
   if (no === BUZLU_TOP_BOLUMU) return 'buzlu';
   if (no === GIZLI_TOP_BOLUMU) return 'gizli';
@@ -593,6 +605,7 @@ export function bolumdeTanitilanOge(no: number): YeniOge | null {
   if (no === UC_CESIT_BOLUMU) return 'uc-cesit';
   if (no === KILITLI_BANT_BOLUMU) return kilitliBantYeri(no)?.acilis === 'tur' ? 'kilitli-bant-tur' : 'kilitli-bant';
   if (no === KILITLI_BANT_TUR_BOLUMU) return 'kilitli-bant-tur';
+  if (no === CABUK_BOZULAN_BOLUMU) return 'cabuk-bozulan';
   return null;
 }
 

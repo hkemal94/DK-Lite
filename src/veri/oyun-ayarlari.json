@@ -1,7 +1,7 @@
 {
   "aciklama": "DK Lite oyun ayarları. KKM'deki panel bu dosyayı düzenler; değişiklik öneri (PR) olarak gelir, Kemal birleştirince oyuna girer. Biçimi: docs/ayar-dosyasi.md. Sayıların çoğu DENEME değeridir.",
   "surum": 1,
-  "bolumSayisi": 450,
+  "bolumSayisi": 480,
   "lokasyon": {
     "bolumSayisi": 30,
     "acmaYildizi": 75,
@@ -65,6 +65,10 @@
       {
         "ad": "Düzada İlkokulu",
         "renk": "#56708a"
+      },
+      {
+        "ad": "Küçükçetmi Çiftliği",
+        "renk": "#6f7d33"
       }
     ]
   },
@@ -248,6 +252,13 @@
       "ad": "Kakaolu süt",
       "tur": "icecek",
       "renk": "#7b4a2e"
+    },
+    {
+      "id": "uzum",
+      "ad": "Üzüm",
+      "tur": "dondurma",
+      "renk": "#6a4c9c",
+      "resimBekliyor": true
     }
   ],
   "baslangicUrunleri": [
@@ -363,6 +374,10 @@
     {
       "urun": "kakaolu-sut",
       "bolum": 425
+    },
+    {
+      "urun": "uzum",
+      "bolum": 455
     }
   ],
   "yeniUrun": {
@@ -662,8 +677,20 @@
             "bolumden": 444,
             "acilis": "tur",
             "yer": 3
+          },
+          {
+            "bolumden": 451,
+            "acilis": "tur",
+            "yer": 1
           }
         ]
+      },
+      "cabukBozulan": {
+        "aciklama": "Çabuk bozulan ürün (Kemal, 5 Aralık 2026): bölümde bir çeşit çabuk bozulur. Bantta öbür toplardan 'bantKati' kat hızlı erir; sütunun en üstünde (parlak) beklerken de süresi 'sutunKati' hızıyla işler, süresi biterse sütunda erir. Bozulma süresi oyuncunun seçtiği erime biçiminden gelir; 'Bozulma yok'ta bozulmaz. Bölümü kazanılabilir tutmak için o çeşitten istenenin 'fazlaOrani' kadarı fazladan konur. Bütün sayılar DENEME, Kemal onaylamadı.",
+        "bolum": 451,
+        "bantKati": 2,
+        "sutunKati": 1,
+        "fazlaOrani": 0.25
       }
     }
   },

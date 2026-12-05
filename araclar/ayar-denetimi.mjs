@@ -52,7 +52,9 @@ const urunId = new Set();
   if (!u.ad) sorun(yer, 'adı boş');
   if (!['dondurma', 'tatli', 'icecek'].includes(u.tur)) sorun(yer, 'tür "dondurma", "tatli" ya da "icecek" olmalı');
   if (!renk(u.renk)) sorun(yer, 'renk "#rrggbb" biçiminde olmalı');
-  if (!dosyaVar(`gorseller/urunler/${u.id}.webp`)) sorun(yer, `resmi yok: public/gorseller/urunler/${u.id}.webp`);
+  // "resimBekliyor": Canva çizimi gelmedi, oyunda soluk yer tutucu (5 Aralık 2026). Resim gelince bayrak kalkar.
+  if (u.resimBekliyor !== undefined && u.resimBekliyor !== true) sorun(yer, '"resimBekliyor" yalnız true olabilir');
+  if (!u.resimBekliyor && !dosyaVar(`gorseller/urunler/${u.id}.webp`)) sorun(yer, `resmi yok: public/gorseller/urunler/${u.id}.webp`);
 });
 const urun = (id) => (a.urunler ?? []).find((u) => u.id === id);
 
@@ -159,6 +161,13 @@ else kb.dilimler.forEach((x, i) => {
   if (!pozitif(x.yer) || x.yer > 3) sorun(yer, 'yer 1 ile 3 arasında olmalı');
   if (x.acilis === 'musteri' && !pozitif(x.musteri)) sorun(yer, 'musteri pozitif tam sayı olmalı');
 });
+// Çabuk bozulan ürün (tasarım belgesi 0.57): katlar pozitif, fazla oranı 0 ya da pozitif.
+const cb = y.cabukBozulan;
+if (!cb || !pozitif(cb.bolum) || cb.bolum > a.bolumSayisi) sorun('bolumler.yeniOgeler.cabukBozulan', `bölüm 1 ile ${a.bolumSayisi} arasında olmalı`);
+else {
+  for (const ad of ['bantKati', 'sutunKati']) if (!(typeof cb[ad] === 'number' && cb[ad] > 0)) sorun(`bolumler.yeniOgeler.cabukBozulan.${ad}`, 'pozitif sayı olmalı');
+  if (!(typeof cb.fazlaOrani === 'number' && cb.fazlaOrani >= 0)) sorun('bolumler.yeniOgeler.cabukBozulan.fazlaOrani', '0 ya da pozitif sayı olmalı');
+}
 
 // Sonsuz bölümler (tasarım belgesi 0.50)
 const so = a.sonsuz ?? {};

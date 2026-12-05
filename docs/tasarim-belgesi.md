@@ -30,6 +30,28 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.57 16. lokasyon Küçükçetmi Çiftliği, çabuk bozulan ürün, Üzüm (Kemal, 5 Aralık 2026; öneri, `ajans/lokasyon-16`)
+
+- Kemal'in kararları (5 Aralık; ajansın planı Kems-Ajans gece turu 5 Aralık, "DK Lite 15–17. lokasyon planı"):
+  - 16. lokasyonun yeni öğesi **çabuk bozulan ürün**: **hem bantta öbür toplardan hızlı erir** (planda iki kat), **hem sütunda beklerken de süresi işler**. Sayılar DENEME.
+  - 16. lokasyonun hediyesi **tek ürün: "Üzüm"** (Kemal seçti). Resmi yok: soluk yer tutucu.
+  - Öğeye ad konmadı (adı [Kemal]); ekranda ad satırı yok, yalnız ne yaptığı yazar.
+- **16. lokasyon:** bölüm 451–480, toplam 480 bölüm. Adı **Küçükçetmi Çiftliği** (Kemal'in 1 Aralık'ta onayladığı ad, 0.53). Rengi ekip seçti (zeytin yeşili `#6f7d33`; DENEME). Kilidi öbürleri gibi toplam yıldızla (15 × 75). Lokasyon kartı albümde 16. kart. Zorluk 0.52'deki testere dişi kuralından kendiliğinden geldi (müşteri 21 → 24, bant 9 → 8; 10'luk dalga üstüne biner; 470 ve 480'de bant 6); kurala dokunulmadı.
+- **Çabuk bozulan ürün** (adı [Kemal]): her bölümde bölümün istenen çeşitlerinden **biri** çabuk bozulur (bölümden bölüme değişir; aynı bölüm hep aynı). O çeşidin toplarının çevresinde **ince halka** var: dolu kısmı kalan süreyi gösterir, süre azaldıkça sarıdan kiremide döner.
+  - **Bantta:** öbür toplardan **2 kat hızlı** erir (DENEME). "Bozulma: 2 tur"da 1 turda erir, yarım puana 0,5 turda düşer; "1 tur"da 0,5 turda erir.
+  - **Sütunda:** yalnız sütunun **en üstünde (parlak) duran** çabuk bozulan topun süresi işler, bantta normal bir topun hızıyla (DENEME); alttaki soluk toplarınki işlemez. Süresi biterse top **sütunda erir**: yerinde solup kaybolur, öbürleri yukarı kayar, ortak saklı sıradan sıradaki top alta gelir. Sütunda geçen süre bantta sürer (top banda yarı bozulmuş gider). Kilitli sütunda süre işlemez.
+  - **"Bozulma yok" seçiliyse** çabuk bozulan ürün de bozulmaz, halkası dolu durur (oyuncunun seçimi her topa geçerli; Kemal'e soru, 7. bölüm).
+  - **Fazla top:** o çeşitten istenenin %25'i kadar top (DENEME) fazla toplardan o çeşide ayrılır; toplam top sayısı değişmez. %50 denendi: bölüm kurma bilgisayarda 3,8 saniyeye çıktı, bu yüzden %25.
+  - Eriyen toplar kalanları yetmez yaparsa bölüm eskisi gibi **"Top kalmadı"** ile biter.
+  - **"Yeni!" penceresi 451'de:** halkası bir kısmı boşalmış bir top ve "Halkalı top çabuk bozulur: bantta öbürlerinden hızlı erir, sütunun en üstünde beklerken de süresi işler." İngilizcesi ekibin.
+  - **Sürekli Mod'da da gelir; Günlük Bölüm'de yok** (öbür yeni öğeler gibi).
+  - **Bölümü kuran çözücü** süreyi bilmez (sabır ve erime gibi, 0.50): "kazanılabilir" kanıtı bant ve sütun sırası içindir; bozulma oyuncunun hızına bağlıdır, payı fazla toplar verir.
+- **Kilitli bant yeri 451'den seyrek** (planda "sürer, seyrek"; DENEME): yeni dilim 451'den turla açılan **1 yer** (444–450'de 3 yerdi). Sürekli Mod son dilimi aldığı için orada da 3 yerden 1 yere indi.
+- **Üzüm** (dondurma; İngilizcesi ekibin: "Grape"; rengi ekip seçti `#6a4c9c`, DENEME): hediye sırasında **455. bölüm** (lokasyonun 5. bölümü; DENEME). **Resim dosyası yok:** Canva çizimi gelene kadar oyun dosya yerine soluk yer tutucu gösterir (ürün renginde yarı saydam daire, üstünde "Ü"; ayar dosyasında `"resimBekliyor": true`). Çizim gelince dosya `public/gorseller/urunler/uzum.webp` olarak eklenir, bayrak kalkar.
+- **Değişmeyenler:** 0–450'nin dizilimi birebir aynı (önce/sonra karşılaştırıldı: 451 bölümün kurulmuş hâli bayt bayt aynı). Kayıt aynı; 450'yi bitirmiş oyuncuda 451 açılır, Sürekli Mod girişi 480 bitene kadar kapanır.
+- **Sürekli Mod'a etkisi:** en üst dilim artık 471–480; 16 lokasyonun rengi döner; çabuk bozulan ürün gelir, kilitli bant yeri 1 yer. Süren bir serinin sıradaki aşamaları önceki sürümden farklı dizilimle kurulur.
+- **Deneme (5 Aralık, bilgisayarda):** 451–480'nin hepsi kazanma yolu bulunarak kuruluyor (en çok 5 deneme, en uzun 0,4 sn: 480). Kaba otomatik oyuncu (basit kurallarla dokunan, insandan hızlı ama akılsız; her bölüm 4 kez, "Bozulma: 2 tur"): 451–480'de 120 oyunun 42'si kazanıldı; aynı bölümler bozulma kapalıyken 27; karşılaştırma için 421–450'de 54. Kaybedilenlerin hepsi müşterinin sabrı bitip gitmesiyle ("kaçtı"); **"Top kalmadı" hiç olmadı**. Sütunda eriyen top 20 oyunda toplam 24. Otomatik oyuncu kaba olduğu için bu sayılar zorluk ölçüsü değil, yalnız "çabuk bozulan ürün bölümü kazanılmaz yapıyor mu" sorusuna bakar. Ekran denetimi (`araclar/ekran-denetimi.cjs`; 7 yeni durum) iki telefon boyutu ve iki dilde. Telefon boyunda görüntüler: `docs/ekran/lokasyon-16/`. Gerçek telefonda denenmedi.
+
 ### 0.56 15. lokasyon Düzada İlkokulu, kilitli bant yeri, Kakaolu süt (Kemal, 5 Aralık 2026; öneri, `ajans/lokasyon-15`)
 
 - Kemal'in kararları (5 Aralık; ajansın planı Kems-Ajans gece turu 5 Aralık, "DK Lite 15–17. lokasyon planı"):
@@ -1077,6 +1099,7 @@ Oyuncu bölümün nerede olduğunu üst şeritten görür (3. pakette denendi):
 
 - **Günlük Bölüm (0.55):** düğmenin ve pencerenin adı? Cevaplandı (Kemal, 1 Aralık): Günlük Bölüm / Daily Level. Açık kalanlar: zorluk sayıları ve hamle sınırı DENEME; yeni öğeler (buzlu top, gizli top, aceleci müşteri, kilitli sütun, üç çeşit) günlük bölüme gelsin mi (şimdi yok); günlük bölüm galibiyet serisine, sandığa, paraya girsin mi (şimdi girmez); kaç ürün açılınca oynanır (şimdi 4, yani 0. bölümden sonra).
 - **Yeni bölümler (0.52):** üç çeşit isteyen müşterinin adı? Cevaplandı (Kemal, 1 Aralık): "Meraklı müşteri" (0.54). Yeni hediye ürünler hangileri? Cevaplandı (Kemal, 1 Aralık): Kaymak, İncir, Şeftali suyu; 395, 405, 415 (0.54). 391–420'nin DENEME sayıları? Cevaplandı (Kemal, 1 Aralık): bugünkü testere dişi kalsın, sayılara dokunulmadı (0.54).
+- **16. lokasyon (0.57):** çabuk bozulan ürünün adı [Kemal]; bantta kaç kat hızlı (2), sütunda ne hızla (normal top kadar), fazla top payı (%25), Üzüm'ün bölümü (455) ve rengi, lokasyonun rengi, 451'den kilitli bant yeri 1 yer: DENEME, Kemal oynayınca kesinleşir. "Bozulma yok" seçiliyken çabuk bozulan ürün de bozulmasın mı (şimdi bozulmaz)? Sütunda yalnız en üstteki mi bozulsun, yoksa sütundaki hepsi mi (şimdi yalnız en üstteki)? Tanıtım bölümünde (451) çabuk bozulan top başta en üstte gelmiyor (ilk dokunuşlarla çıkıyor); mutlaka başta görünsün mü?
 - **15. lokasyon (0.56):** kilitli bant yerinin adı [Kemal] (ekranda ad satırı yok); dilimler (hangi bölümde hangi açılma biçimi, kaç yer, kaç müşteri), en az açık yer (4), Kakaolu süt'ün bölümü (425) ve rengi, lokasyonun rengi DENEME: Kemal oynayınca kesinleşir; kilitli bant yeri günlük bölüme gelsin mi (şimdi yok).
 - **Gerçek parayla can satışı** (Kemal, 9 Kasım 2026: "Canı gerçek parayla satabiliriz sonrasında"): yayın döneminde. Kemal'e sorulacaklar: fiyat ve paketler, hangi mağazalar, oyun içi parayla can alma kalsın mı.
 

@@ -134,6 +134,7 @@ const EN: Record<string, string> = {
   'Meraklı müşteri': 'Curious customer',
   'Kilitli bant yerine top konmaz; {0} müşteri karşılanınca açılır.': 'Scoops can\'t go on a locked belt slot; it opens after {0} customer(s) are served.',
   'Kilitli bant yerine top konmaz; bant her tur döndüğünde bir kilit açılır.': 'Scoops can\'t go on a locked belt slot; each time the belt goes round, one lock opens.',
+  'Halkalı top çabuk bozulur: bantta öbürlerinden hızlı erir, sütunun en üstünde beklerken de süresi işler.': 'A ringed scoop spoils fast: it melts quicker on the belt, and its time runs while it waits on top of a column too.',
   // Seri, hamle
   'Galibiyet serisi {0}': 'Win streak {0}',
   '+{0} bant yeri': '+{0} belt slots',
@@ -235,6 +236,7 @@ const EN: Record<string, string> = {
   'İncir': 'Fig',
   'Şeftali suyu': 'Peach juice',
   'Kakaolu süt': 'Cocoa milk',
+  'Üzüm': 'Grape',
   // Yardımcılar
   'Bandı boşalt': 'Clear belt',
   'Sütunları karıştır': 'Shuffle columns',
