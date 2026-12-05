@@ -237,6 +237,7 @@ const EN: Record<string, string> = {
   'Şeftali suyu': 'Peach juice',
   'Kakaolu süt': 'Cocoa milk',
   'Üzüm': 'Grape',
+  'Çam balı': 'Pine honey',
   // Yardımcılar
   'Bandı boşalt': 'Clear belt',
   'Sütunları karıştır': 'Shuffle columns',

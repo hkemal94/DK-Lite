@@ -1,7 +1,7 @@
 {
   "aciklama": "DK Lite oyun ayarları. KKM'deki panel bu dosyayı düzenler; değişiklik öneri (PR) olarak gelir, Kemal birleştirince oyuna girer. Biçimi: docs/ayar-dosyasi.md. Sayıların çoğu DENEME değeridir.",
   "surum": 1,
-  "bolumSayisi": 480,
+  "bolumSayisi": 510,
   "lokasyon": {
     "bolumSayisi": 30,
     "acmaYildizi": 75,
@@ -69,6 +69,10 @@
       {
         "ad": "Küçükçetmi Çiftliği",
         "renk": "#6f7d33"
+      },
+      {
+        "ad": "Ada Tepesi",
+        "renk": "#8c5a2b"
       }
     ]
   },
@@ -258,6 +262,12 @@
       "ad": "Üzüm",
       "tur": "dondurma",
       "renk": "#6a4c9c"
+    },
+    {
+      "id": "cam-bali",
+      "ad": "Çam balı",
+      "tur": "tatli",
+      "renk": "#c9861a"
     }
   ],
   "baslangicUrunleri": [
@@ -377,6 +387,10 @@
     {
       "urun": "uzum",
       "bolum": 455
+    },
+    {
+      "urun": "cam-bali",
+      "bolum": 485
     }
   ],
   "yeniUrun": {
@@ -681,6 +695,11 @@
             "bolumden": 451,
             "acilis": "tur",
             "yer": 1
+          },
+          {
+            "bolumden": 491,
+            "acilis": "tur",
+            "yer": 2
           }
         ]
       },
@@ -690,6 +709,38 @@
         "bantKati": 2,
         "sutunKati": 1,
         "fazlaOrani": 0.25
+      },
+      "birlikte": {
+        "aciklama": "Üçünün birlikteliği (17. lokasyon, Kemal 5 Aralık 2026): yeni öğe yok; Meraklı müşteri ('ucCesit'), kilitli bant yeri ('kilitliBant') ve çabuk bozulan ürün ('cabukBozulan') aynı bölümlerde, sırayla. Her dilim 'bolumden' başlar, sonraki dilime kadar sürer; 'ogeler' listesindeki takımlar bölümden bölüme sırayla döner (dilimin ilk bölümü ilk takımı alır). Takımda olmayan öğe o bölümde gelmez; takımdaki Meraklı müşteri bölümde en az bir kez gelir. Sürekli Mod son dilimi alır. Takımlar ve dilimler DENEME, Kemal onaylamadı.",
+        "dilimler": [
+          {
+            "bolumden": 481,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant"
+              ],
+              [
+                "kilitliBant",
+                "cabukBozulan"
+              ],
+              [
+                "ucCesit",
+                "cabukBozulan"
+              ]
+            ]
+          },
+          {
+            "bolumden": 491,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan"
+              ]
+            ]
+          }
+        ]
       }
     }
   },

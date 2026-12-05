@@ -62,6 +62,8 @@ import {
   GUNLUK_ZORLUGU,
   bolumZorlugu,
   kilitliBantYeri,
+  birlikteAcik,
+  birlikteTakimi,
   sonsuzKolaylikEnCok,
   sonsuzZorlugu,
   urunSirasi,
@@ -203,8 +205,11 @@ function bolumTaslagi(no: number, r: Uretec, z: BolumZorlugu = bolumZorlugu(no),
   const n = urunler.length;
   // Üç çeşit isteyen müşteri (391'den; tasarım belgesi 0.52). Eşikten önce üreteçten fazladan sayı
   // çekilmez: 0–390'ın dizilimi değişmez. Tanıtım bölümünde 2. müşteri mutlaka üç çeşit ister.
-  const ucAcik = ogeNo >= UC_CESIT_BOLUMU && n >= 3;
-  const ucTanitim = tanitimNo === UC_CESIT_BOLUMU;
+  // 481'den (üçünün birlikteliği, tasarım belgesi 0.58): takımda yoksa gelmez; takımdaysa 2. müşteri mutlaka
+  // Meraklı (öğe bölümde gerçekten görünsün). Dilimden önce birlikteAcik hep evet, birlikteUc hep hayır.
+  const ucAcik = ogeNo >= UC_CESIT_BOLUMU && n >= 3 && birlikteAcik(ogeNo, 'ucCesit');
+  const birlikteUc = ucAcik && (birlikteTakimi(ogeNo)?.includes('ucCesit') ?? false);
+  const ucZorunlu = tanitimNo === UC_CESIT_BOLUMU || birlikteUc;
   // Müşteriler: art arda gelen iki müşterinin ilk istediği çeşit aynı olmaz.
   const musteriler: Istek[] = [];
   for (let i = 0; i < z.musteri; i++) {
@@ -213,7 +218,7 @@ function bolumTaslagi(no: number, r: Uretec, z: BolumZorlugu = bolumZorlugu(no),
       k = rastgeleTam(r, 0, n - 1);
     }
     const adet = rastgeleTam(r, z.istekEnAz, z.istekEnCok);
-    if (ucAcik && adet >= 3 && ((ucTanitim && i === 1) || r() < UC_CESIT_ORANI)) {
+    if (ucAcik && adet >= 3 && ((ucZorunlu && i === 1) || r() < UC_CESIT_ORANI)) {
       // Üç çeşit: toplam adet üçe bölünür, her birinden en az bir tane.
       let k2 = rastgeleTam(r, 0, n - 1);
       while (k2 === k) k2 = rastgeleTam(r, 0, n - 1);
@@ -245,7 +250,7 @@ function bolumTaslagi(no: number, r: Uretec, z: BolumZorlugu = bolumZorlugu(no),
   // BOZULAN_FAZLA_ORANI kadarı fazladan konur (eriyen topların yerine). Eşikten önce üreteçten sayı
   // çekilmez: 0–450'nin dizilimi değişmez.
   let bozulanCesit = -1;
-  if (ogeNo >= CABUK_BOZULAN_BOLUMU) {
+  if (ogeNo >= CABUK_BOZULAN_BOLUMU && birlikteAcik(ogeNo, 'cabukBozulan')) {
     const istenen = urunler.filter((c) => toplamlar[c] > 0);
     bozulanCesit = istenen[rastgeleTam(r, 0, istenen.length - 1)];
   }

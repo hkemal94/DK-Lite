@@ -572,7 +572,7 @@ const KILITLI_BANT = YENI_OGE.kilitliBantYeri;
 export const KILITLI_BANT_BOLUMU: number = KILITLI_BANT.bolum;
 // Bölümün kilitli bant yeri (yoksa null). Sürekli Mod son dilimi alır (SONSUZ_OGE_NO ile çağrılır).
 export function kilitliBantYeri(no: number): KilitliYer | null {
-  if (no < KILITLI_BANT_BOLUMU) return null;
+  if (no < KILITLI_BANT_BOLUMU || !birlikteAcik(no, 'kilitliBant')) return null;
   let d: (typeof KILITLI_BANT.dilimler)[number] | null = null;
   for (const x of KILITLI_BANT.dilimler) if (no >= x.bolumden) d = x;
   if (!d || d.yer <= 0) return null;
@@ -593,6 +593,27 @@ export const CABUK_BOZULAN_BOLUMU: number = CABUK_BOZULAN.bolum;
 export const BOZULAN_BANT_KATI: number = CABUK_BOZULAN.bantKati; // DENEME: bantta 2 kat hızlı
 export const BOZULAN_SUTUN_KATI: number = CABUK_BOZULAN.sutunKati; // DENEME: sütunun üstünde, bantta normal topun hızıyla
 export const BOZULAN_FAZLA_ORANI: number = CABUK_BOZULAN.fazlaOrani; // DENEME: o çeşitte fazladan top payı
+
+// Üçünün birlikteliği (17. lokasyon, 481. bölümden; Kemal, 5 Aralık 2026): yeni öğe yok; Meraklı müşteri,
+// kilitli bant yeri ve çabuk bozulan ürün aynı bölümlerde, sırayla. Ayar dosyasında dilimler: her dilimin
+// takımları ("ogeler") bölümden bölüme sırayla döner (481–490 ikili, 491'den üçü). Takımda olmayan öğe o
+// bölümde gelmez. Dilimden önceki bölümlerde (0–480) bir şey değişmez: öğeler kendi eşikleriyle gelir.
+// Sürekli Mod son dilimi alır (SONSUZ_OGE_NO ile çağrılır). Takımlar ve dilimler DENEME, Kemal onaylamadı.
+export type BirlikteOge = 'ucCesit' | 'kilitliBant' | 'cabukBozulan';
+const BIRLIKTE: { bolumden: number; ogeler: string[][] }[] = YENI_OGE.birlikte.dilimler;
+export const BIRLIKTE_BOLUMU: number = BIRLIKTE[0]?.bolumden ?? Infinity;
+// Bölümün öğe takımı (dilimden önce null: eski kural).
+export function birlikteTakimi(no: number): BirlikteOge[] | null {
+  let d: (typeof BIRLIKTE)[number] | null = null;
+  for (const x of BIRLIKTE) if (no >= x.bolumden) d = x;
+  if (!d || d.ogeler.length === 0) return null;
+  return d.ogeler[(no - d.bolumden) % d.ogeler.length] as BirlikteOge[];
+}
+// Öğe bu bölümde gelebilir mi (eşiği ayrıca denetlenir). Dilimden önce hep evet.
+export function birlikteAcik(no: number, oge: BirlikteOge): boolean {
+  const t = birlikteTakimi(no);
+  return !t || t.includes(oge);
+}
 
 // Mahallenin ilk bölümünde "Yeni!" penceresiyle tanıtılan öğe.
 export type YeniOge = 'buzlu' | 'gizli' | 'aceleci' | 'kilitli' | 'uc-cesit' | 'kilitli-bant' | 'kilitli-bant-tur' | 'cabuk-bozulan';
