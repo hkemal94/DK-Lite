@@ -115,7 +115,8 @@ import { EV_SVG, haritaCiz } from './harita';
 import { DESENLI_MUSTERILER } from './musteriCesitleri';
 import { kaydet as koleksiyonKaydet, koleksiyon, paraEkle, paraHarca } from './koleksiyon';
 import { gunlukAlindi, gunlukBugun, rastgeleYardimci, seriGuncelle, seriOku, yardimciAdet, yardimciEkle, yardimciHarca } from './yardim';
-import { BASLANGIC_URUNLERI, HEDIYE_SIRASI, hediyeBolumu, urunSirasi } from './ayarlar';
+import { BASLANGIC_URUNLERI, DENEME_KODU, HEDIYE_SIRASI, hediyeBolumu, urunSirasi } from './ayarlar';
+import { denemeAcikMi, denemeAyarla, surumDokunusu } from './deneme';
 import { bolumdeYeniUrunler, bolumTuru, CAN_DOLUM_DK, CAN_EN_COK, GUNLUK_CESIT, GUNLUK_HAMLE_SINIRI, SANDIK_ARALIGI, sandikOdulSec, SINIRSIZ_CAN_DK, SONSUZ_SANDIK_ARALIGI, sonsuzKatsayi, type SandikOdulu } from './ayarlar';
 import {
   canDurumu,
@@ -843,8 +844,87 @@ export class Oyun {
         const yeni = i === 0 ? 'tr' : 'en';
         if (yeni !== dilAl()) dilSec(yeni);
       }),
+      this.surumSatiri(),
     );
+    // Gizli deneme anahtarı açıksa küçük satır (Kemal, 5 Aralık 2026; src/deneme.ts).
+    if (denemeAcikMi()) {
+      const d = document.createElement('div');
+      d.className = 'deneme-satir';
+      const yazi = document.createElement('span');
+      yazi.textContent = t('Deneme modu açık');
+      const kapatD = document.createElement('button');
+      kapatD.className = 'deneme-kapat';
+      kapatD.textContent = t('Kapat');
+      kapatD.addEventListener('click', () => {
+        denemeAyarla(false);
+        this.ayarlarAc();
+      });
+      d.append(yazi, kapatD);
+      kutu.appendChild(d);
+    }
     this.ayarlarEl.appendChild(kutu);
+  }
+
+  // Sürüm satırı; 7 kez art arda dokununca deneme kodu penceresi açılır (src/deneme.ts).
+  private surumSatiri(): HTMLDivElement {
+    const d = document.createElement('div');
+    d.className = 'surum-satir';
+    const ad = document.createElement('span');
+    ad.textContent = t('Sürüm');
+    const deger = document.createElement('b');
+    deger.textContent = t('Deneme sürümü');
+    d.append(ad, deger);
+    d.addEventListener('click', () => {
+      if (surumDokunusu() && !denemeAcikMi()) this.denemeKoduPenceresi();
+    });
+    return d;
+  }
+
+  // Küçük kod penceresi: 4 haneli kod; doğruysa bu telefon deneme olur.
+  private denemeKoduPenceresi() {
+    this.kok.querySelector('#deneme-kodu')?.remove();
+    const ort = odulOrtusu('deneme-kodu', t('Deneme kodu'));
+    const kutu = ort.querySelector('.odul-kutu') as HTMLDivElement;
+    kutu.classList.add('deneme-kutu');
+    const kapat = () => ort.remove();
+    kutu.appendChild(kapatDugme('deneme-kodu-kapat', kapat));
+    const not = document.createElement('div');
+    not.className = 'odul-not';
+    not.textContent = t('Kodu girince bu telefonda bütün bölümler açılır.');
+    const giris = document.createElement('input');
+    giris.className = 'deneme-giris';
+    giris.type = 'password';
+    giris.inputMode = 'numeric';
+    giris.maxLength = 4;
+    giris.autocomplete = 'off';
+    giris.setAttribute('aria-label', t('Deneme kodu'));
+    const hata = document.createElement('div');
+    hata.className = 'deneme-hata';
+    const ac = document.createElement('button');
+    ac.className = 'dugme yesil';
+    ac.textContent = t('Aç');
+    const dene = () => {
+      if (giris.value.trim() === DENEME_KODU) {
+        denemeAyarla(true);
+        kapat();
+        this.ayarlarAc();
+      } else {
+        hata.textContent = t('Kod yanlış.');
+        giris.value = '';
+      }
+    };
+    ac.addEventListener('click', dene);
+    giris.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') dene();
+    });
+    kutu.append(not, giris, hata, ac);
+    this.kok.appendChild(ort);
+    giris.focus();
+  }
+
+  // Kilitsiz son bölüm: deneme modunda hepsi, değilse kayıttaki açılan en ileri bölüm.
+  private acikSinir(): number {
+    return denemeAcikMi() ? BOLUM_SAYISI : this.kayit.acik;
   }
 
   // Hızlıyken düğme sarı dolu görünür.
@@ -1041,7 +1121,7 @@ export class Oyun {
   // Can: bölüm yarıda bırakılıyorsa 1 can gider; can yoksa bölüm başlamaz,
   // "Can yok" penceresi çıkar (Kemal, 5 Kasım).
   private bolumBaslat(no: number, onayli = false) {
-    if (no < 0 || no > BOLUM_SAYISI || no > this.kayit.acik) return;
+    if (no < 0 || no > BOLUM_SAYISI || no > this.acikSinir()) return;
     // Mahalle kilidi: önceki mahallede yeterli yıldız yoksa bölüm başlamaz.
     const mahalle = bolumMahallesi(no);
     if (!mahalleAcikMi(this.kayit.yildizlar, mahalle)) {
@@ -1348,7 +1428,7 @@ export class Oyun {
   // `sonsuz`: kayıttaki aşamanın sonsuz bölümü kurulur (no kullanılmaz).
   // `gunluk`: o günün günlük bölümü kurulur (tasarım belgesi 0.55; no -1 olur).
   yenidenBasla(no: number, sonsuz = false, gunluk = '') {
-    if (!sonsuz && !gunluk && (no < 0 || no > BOLUM_SAYISI || no > this.kayit.acik)) return;
+    if (!sonsuz && !gunluk && (no < 0 || no > BOLUM_SAYISI || no > this.acikSinir())) return;
     this.listeKapat();
     this.girisKapat();
     this.duraklatildi = false;

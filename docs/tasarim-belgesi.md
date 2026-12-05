@@ -30,6 +30,14 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.57 Gizli deneme anahtarı (Kemal, 5 Aralık 2026; öneri, `ajans/deneme-anahtari`)
+
+- Kemal'in isteği (telefon haftası): "deneme sürecinde bana tüm bölümler açık olsun, ben olduğumu anla". Seçimi: **gizli deneme anahtarı**, dört oyunda aynı (DK Lite, Dondurmacı Kızlar, Düzada Minigolf Club, Düzada Cards Club).
+- **Nasıl açılır:** Ayarlar'ın altında yeni **Sürüm** satırı ("Deneme sürümü"). Bu satıra 7 kez art arda dokununca (dokunuşlar arası en çok 1,5 saniye) küçük **Deneme kodu** penceresi açılır. Doğru 4 haneli kod girilince bu telefon "deneme" olur ve telefonda hatırlanır; Ayarlar'da küçük "Deneme modu açık · Kapat" satırı görünür. Kod dört oyunda aynı, tek yerde: `src/ayarlar.ts` → `DENEME_KODU` (DENEME). Yanlış kodda "Kod yanlış." yazar.
+- **Deneme modunda:** bütün numaralı bölümler (1–450) ve bütün lokasyonlar kilitsiz; yıldız kilidi okta görünmez, kilitli lokasyon penceresi çıkmaz. Kazanma, yıldız, pul, sandık, can **normal işler**: kilit açmak ilerlemeyi doldurmaz; kaldığın bölüm (dondurmacının başı) kayıttan gelir. Sürekli Mod yine 450 bölüm bitince açılır.
+- "Kapat" deneme modunu kapatır; kilitler kayda göre geri gelir. Deneme modunda kazanılan bölüm normal kayda geçer (kayıttaki "açılan en ileri bölüm" de ilerler).
+- **Mağaza sürümünden önce kalkar** (yol haritası, "Yayından önce").
+
 ### 0.56 15. lokasyon Düzada İlkokulu, kilitli bant yeri, Kakaolu süt (Kemal, 5 Aralık 2026; öneri, `ajans/lokasyon-15`)
 
 - Kemal'in kararları (5 Aralık; ajansın planı Kems-Ajans gece turu 5 Aralık, "DK Lite 15–17. lokasyon planı"):
