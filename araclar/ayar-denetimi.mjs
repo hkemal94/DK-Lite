@@ -159,6 +159,28 @@ else kb.dilimler.forEach((x, i) => {
   if (!pozitif(x.yer) || x.yer > 3) sorun(yer, 'yer 1 ile 3 arasında olmalı');
   if (x.acilis === 'musteri' && !pozitif(x.musteri)) sorun(yer, 'musteri pozitif tam sayı olmalı');
 });
+// Çabuk bozulan ürün (tasarım belgesi 0.57): katlar pozitif, fazla oranı 0 ya da pozitif.
+const cb = y.cabukBozulan;
+if (!cb || !pozitif(cb.bolum) || cb.bolum > a.bolumSayisi) sorun('bolumler.yeniOgeler.cabukBozulan', `bölüm 1 ile ${a.bolumSayisi} arasında olmalı`);
+else {
+  for (const ad of ['bantKati', 'sutunKati']) if (!(typeof cb[ad] === 'number' && cb[ad] > 0)) sorun(`bolumler.yeniOgeler.cabukBozulan.${ad}`, 'pozitif sayı olmalı');
+  if (!(typeof cb.fazlaOrani === 'number' && cb.fazlaOrani >= 0)) sorun('bolumler.yeniOgeler.cabukBozulan.fazlaOrani', '0 ya da pozitif sayı olmalı');
+}
+// Üçünün birlikteliği (tasarım belgesi 0.58): dilimler artan sırada; her dilimde en az bir takım, takımda
+// bilinen öğeler, aynı öğe iki kez yok.
+const bi = y.birlikte;
+const BIRLIKTE_OGELER = ['ucCesit', 'kilitliBant', 'cabukBozulan'];
+if (!bi || !Array.isArray(bi.dilimler)) sorun('bolumler.yeniOgeler.birlikte.dilimler', 'liste olmalı');
+else bi.dilimler.forEach((x, i) => {
+  const yer = `bolumler.yeniOgeler.birlikte.dilimler[${i}]`;
+  if (!pozitif(x.bolumden) || x.bolumden > a.bolumSayisi) sorun(yer, `"bolumden" 1 ile ${a.bolumSayisi} arasında olmalı`);
+  if (i > 0 && x.bolumden <= bi.dilimler[i - 1].bolumden) sorun(yer, '"bolumden" artan sırada olmalı');
+  if (!Array.isArray(x.ogeler) || !x.ogeler.length) sorun(yer, '"ogeler" en az bir takım olmalı');
+  else x.ogeler.forEach((t, k) => {
+    if (!Array.isArray(t) || t.some((o) => !BIRLIKTE_OGELER.includes(o)) || new Set(t).size !== t.length)
+      sorun(`${yer}.ogeler[${k}]`, `yalnız ${BIRLIKTE_OGELER.join(', ')}; her biri en çok bir kez`);
+  });
+});
 
 // Sonsuz bölümler (tasarım belgesi 0.50)
 const so = a.sonsuz ?? {};
