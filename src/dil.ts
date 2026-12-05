@@ -327,24 +327,33 @@ const EN: Record<string, string> = {
   'Yeni tema!': 'New theme!',
   "Mağaza → Temalar'dan seçebilirsin.": 'Pick it in Shop → Themes.',
   'Deneme tarihi': 'Test date',
-  // Etkinlik temalarının adları Kemal'in (ayar dosyası takvim.etkinlikTemalari); şimdilik yer tutucu.
-  "[YER TUTUCU: yılbaşı teması]": "[PLACEHOLDER: New Year's theme]",
-  "[YER TUTUCU: Sevgililer Günü teması]": "[PLACEHOLDER: Valentine's Day theme]",
-  "[YER TUTUCU: Dünya Kadınlar Günü teması]": "[PLACEHOLDER: Women's Day theme]",
-  "[YER TUTUCU: Ramazan Bayramı teması]": "[PLACEHOLDER: Eid al-Fitr theme]",
-  "[YER TUTUCU: 23 Nisan teması]": "[PLACEHOLDER: 23 April theme]",
-  "[YER TUTUCU: 1 Mayıs teması]": "[PLACEHOLDER: May Day theme]",
-  "[YER TUTUCU: Hıdırellez teması]": "[PLACEHOLDER: Hıdırellez theme]",
-  "[YER TUTUCU: Anneler Günü teması]": "[PLACEHOLDER: Mother's Day theme]",
-  "[YER TUTUCU: Dirlik kulüp günü teması]": "[PLACEHOLDER: Dirlik club day theme]",
-  "[YER TUTUCU: 19 Mayıs teması]": "[PLACEHOLDER: 19 May theme]",
-  "[YER TUTUCU: Kurban Bayramı teması]": "[PLACEHOLDER: Eid al-Adha theme]",
-  "[YER TUTUCU: Babalar Günü teması]": "[PLACEHOLDER: Father's Day theme]",
-  "[YER TUTUCU: deniz şenliği teması]": "[PLACEHOLDER: sea festival theme]",
-  "[YER TUTUCU: 30 Ağustos teması]": "[PLACEHOLDER: 30 August theme]",
-  "[YER TUTUCU: bağ bozumu teması]": "[PLACEHOLDER: grape harvest theme]",
-  "[YER TUTUCU: Cumhuriyet Bayramı teması]": "[PLACEHOLDER: Republic Day theme]",
-  "[YER TUTUCU: zeytin hasadı teması]": "[PLACEHOLDER: olive harvest theme]",
-  "[YER TUTUCU: Öğretmenler Günü teması]": "[PLACEHOLDER: Teachers' Day theme]",
-  "[YER TUTUCU: sürek geleneği teması]": "[PLACEHOLDER: sürek tradition theme]",
 };
+
+// Etkinlik temalarının adları (Kemal, 5 Aralık 2026: önerilen adların hepsi; ayar dosyası takvim.etkinlikTemalari).
+// Ayrı sözlükte: "19 Mayıs" hem özel günün hem temanın adı, İngilizceleri farklı (Youth and Sports Day / May 19).
+const EN_ETKINLIK_TEMASI: Record<string, string> = {
+  "Yıl Dönerken": "As the Year Turns",
+  "İki Kaşık": "Two Spoons",
+  "8 Mart": "March 8",
+  "Bayram Tepsisi": "The Holiday Tray",
+  "Bugün Çocukların": "The Day Is Theirs",
+  "Emeğe Bir Çay": "A Tea for Labor",
+  "Dilek Gecesi": "Night of Wishes",
+  "Anneme Bir Dilim": "A Slice for Mom",
+  "Birlik ve Dirlik": "Unity and Harmony",
+  "19 Mayıs": "May 19",
+  "Bayram Ziyareti": "The Holiday Visit",
+  "Babama Bir Kahve": "A Coffee for Dad",
+  "Liman Akşamı": "Harbor Evening",
+  "30 Ağustos": "August 30",
+  "Bağ Zamanı": "Vineyard Season",
+  "29 Ekim": "October 29",
+  "Zeytin Vakti": "Olive Season",
+  "Öğretmenime": "For My Teacher",
+  "Sürek Akşamı": "Sürek Evening",
+};
+
+// Etkinlik temasının adını seçili dile çevirir.
+export function tTema(tr: string): string {
+  return dil === 'en' ? EN_ETKINLIK_TEMASI[tr] ?? tr : tr;
+}
