@@ -64,6 +64,12 @@ import {
   kilitliBantYeri,
   birlikteAcik,
   birlikteTakimi,
+  yonDegisimTuru,
+  bagliSutunMusteri,
+  siraliAcik,
+  SIRALI_BOLUMU,
+  SIRALI_ORANI,
+  SIRALI_UCLU_BOLUMU,
   sonsuzKolaylikEnCok,
   sonsuzZorlugu,
   urunSirasi,
@@ -80,6 +86,8 @@ export interface IstekParcasi {
 // Bir müşterinin isteği: bir, iki ya da (391'den) üç çeşit, her birinden birkaç tane.
 export interface Istek {
   parcalar: IstekParcasi[];
+  // Sıralı sipariş (571'den; tasarım belgesi 0.62): parçaları sırayla alır. Yalnız sıralı müşteride yazılır.
+  sirali?: true;
 }
 
 // İsteğin toplam adedi.
@@ -108,6 +116,10 @@ export interface Bolum {
   kilitliYer?: KilitliYer;
   // Çabuk bozulan çeşit (451'den; tasarım belgesi 0.57). Yalnız olan bölümde yazılır; 0–450'de alan yoktur.
   bozulanCesit?: number;
+  // Yön değiştiren bant (511'den; tasarım belgesi 0.60): bant kaç turda bir yön değiştirir. Yalnız olan bölümde yazılır.
+  yonDegisim?: number;
+  // Bağlı sütunlar (541'den; tasarım belgesi 0.61). Yalnız olan bölümde yazılır.
+  bagliSutun?: BagliSutun;
   hedefHamle: number; // 3 yıldız için en çok hamle (çözücünün yolu + buz + pay)
   // Yalnız sonsuz bölümlerde (tasarım belgesi 0.50): aşama (1'den) ve kurulamayınca kaç kademe
   // kolaylaştığı. Numaralı bölümlerde bu alanlar yoktur.
@@ -117,6 +129,12 @@ export interface Bolum {
   gunluk?: string;
 }
 
+// Bağlı sütunlar: yan yana iki sütun ve bağın kaç müşteri karşılanınca koptuğu.
+export interface BagliSutun {
+  sutunlar: [number, number];
+  musteri: number;
+}
+
 export interface TopOzel {
   buz: number;
   gizli: boolean;
@@ -124,7 +142,7 @@ export interface TopOzel {
   yas?: number;
 }
 
-type Taslak = Omit<Bolum, 'deneme' | 'sutunOzel' | 'sakliOzel' | 'aceleci' | 'kilitliSutun' | 'kilitliYer' | 'hedefHamle' | 'asama' | 'kolaylik' | 'gunluk'>;
+type Taslak = Omit<Bolum, 'deneme' | 'sutunOzel' | 'sakliOzel' | 'aceleci' | 'kilitliSutun' | 'kilitliYer' | 'bagliSutun' | 'hedefHamle' | 'asama' | 'kolaylik' | 'gunluk'>;
 
 // Tohumlu rastgele sayı üreteci: aynı tohum her zaman aynı sayıları verir.
 type Uretec = () => number; // [0, 1)
@@ -210,6 +228,12 @@ function bolumTaslagi(no: number, r: Uretec, z: BolumZorlugu = bolumZorlugu(no),
   const ucAcik = ogeNo >= UC_CESIT_BOLUMU && n >= 3 && birlikteAcik(ogeNo, 'ucCesit');
   const birlikteUc = ucAcik && (birlikteTakimi(ogeNo)?.includes('ucCesit') ?? false);
   const ucZorunlu = tanitimNo === UC_CESIT_BOLUMU || birlikteUc;
+  // Sıralı sipariş (571'den; tasarım belgesi 0.62): birden çok çeşit isteyenlerin bir kısmı sıralı. Eşikten önce
+  // üreteçten fazladan sayı çekilmez: 0–570'in dizilimi değişmez. Tanıtım bölümünde 1. müşteri mutlaka iki
+  // çeşitli ve sıralı (2. müşteri Meraklı olabilir; Meraklı ancak SIRALI_UCLU_BOLUMU'ndan sonra sıralı olur).
+  const siraliVar = siraliAcik(ogeNo);
+  const siraliZorunlu = tanitimNo === SIRALI_BOLUMU;
+  const ucluSirali = ogeNo >= SIRALI_UCLU_BOLUMU;
   // Müşteriler: art arda gelen iki müşterinin ilk istediği çeşit aynı olmaz.
   const musteriler: Istek[] = [];
   for (let i = 0; i < z.musteri; i++) {
@@ -218,7 +242,7 @@ function bolumTaslagi(no: number, r: Uretec, z: BolumZorlugu = bolumZorlugu(no),
       k = rastgeleTam(r, 0, n - 1);
     }
     const adet = rastgeleTam(r, z.istekEnAz, z.istekEnCok);
-    if (ucAcik && adet >= 3 && ((ucZorunlu && i === 1) || r() < UC_CESIT_ORANI)) {
+    if (ucAcik && adet >= 3 && ((ucZorunlu && i === 1) || (!(siraliZorunlu && i === 0) && r() < UC_CESIT_ORANI))) {
       // Üç çeşit: toplam adet üçe bölünür, her birinden en az bir tane.
       let k2 = rastgeleTam(r, 0, n - 1);
       while (k2 === k) k2 = rastgeleTam(r, 0, n - 1);
@@ -233,7 +257,7 @@ function bolumTaslagi(no: number, r: Uretec, z: BolumZorlugu = bolumZorlugu(no),
           { cesit: urunler[k3], adet: adet - ilk - ikinci },
         ],
       });
-    } else if (n > 1 && adet >= 2 && r() < z.ikiCesitOrani) {
+    } else if (n > 1 && adet >= 2 && ((siraliZorunlu && i === 0) || r() < z.ikiCesitOrani)) {
       // İki çeşit: toplam adet ikiye bölünür, her birinden en az bir tane.
       let k2 = rastgeleTam(r, 0, n - 1);
       while (k2 === k) k2 = rastgeleTam(r, 0, n - 1);
@@ -241,6 +265,10 @@ function bolumTaslagi(no: number, r: Uretec, z: BolumZorlugu = bolumZorlugu(no),
       musteriler.push({ parcalar: [{ cesit: urunler[k], adet: ilk }, { cesit: urunler[k2], adet: adet - ilk }] });
     } else {
       musteriler.push({ parcalar: [{ cesit: urunler[k], adet }] });
+    }
+    const m = musteriler[i];
+    if (siraliVar && m.parcalar.length > 1 && (m.parcalar.length === 2 || ucluSirali)) {
+      if ((siraliZorunlu && i === 0) || r() < SIRALI_ORANI) m.sirali = true;
     }
   }
 
@@ -308,13 +336,15 @@ const COZUCU_SINIRI = 20000;
 // Kilitli bant yeri (tasarım belgesi 0.56): 'musteri' biçiminde kilitli yerler o kadar müşteri
 // karşılanana dek bandın yerinden düşülür. 'tur' biçiminde düşülmez: bant kendiliğinden döner, oyuncu
 // bekleyerek bütün kilitleri açabilir (yukarıdaki bekleme varsayımı gibi).
-export function kazanilabilirMi(bolum: Taslak, kilitliSutun = -1, kilitliYer: KilitliYer | null = null): boolean {
-  return cozumHamlesi(bolum, kilitliSutun, kilitliYer) !== null;
+// Bağlı sütunlar (tasarım belgesi 0.61): bağ kopana dek bağlı sütunlardan birine dokunmak ikisinin de en üstteki
+// topunu (önce dokunulan, sonra eşi; bantta yer kaldıkça) gönderir; her birinin yerine ortak sıradan top gelir.
+export function kazanilabilirMi(bolum: Taslak, kilitliSutun = -1, kilitliYer: KilitliYer | null = null, bagli: BagliSutun | null = null): boolean {
+  return cozumHamlesi(bolum, kilitliSutun, kilitliYer, bagli) !== null;
 }
 
 // Çözücünün bulduğu kazanma yolunun hamle sayısı (bulamazsa null). Bu yol en kısa
 // olmak zorunda değil; hedef hamle bundan hesaplanır (tasarım belgesi 0.37).
-export function cozumHamlesi(bolum: Taslak, kilitliSutun = -1, kilitliYer: KilitliYer | null = null): number | null {
+export function cozumHamlesi(bolum: Taslak, kilitliSutun = -1, kilitliYer: KilitliYer | null = null, bagli: BagliSutun | null = null): number | null {
   let bulunan: number | null = null;
   const gorulen = new Set<string>();
   const { musteriler, sakli, bantYeri } = bolum;
@@ -324,7 +354,7 @@ export function cozumHamlesi(bolum: Taslak, kilitliSutun = -1, kilitliYer: Kilit
     sutunlar: number[][],
     sakliSira: number, // ortak sıradan sıradaki topun yeri
     bant: number[],
-    gorunen: { cesit: number; kalan: number }[][], // her müşterinin kalan istek parçaları
+    gorunen: { cesit: number; kalan: number; sirali?: boolean }[][], // her müşterinin kalan istek parçaları
     siradaki: number,
     derinlik: number,
   ): boolean {
@@ -342,12 +372,14 @@ export function cozumHamlesi(bolum: Taslak, kilitliSutun = -1, kilitliYer: Kilit
             bant[g.cesit] -= al;
             degisti = true;
           }
+          // Sıralı müşteri (0.62): sıradaki çeşit bitmeden sonrakini almaz.
+          if (g.sirali && g.kalan > 0) break;
         }
       }
       const kalanlar = gorunen.filter((m) => m.some((g) => g.kalan > 0));
       while (kalanlar.length < AYNI_ANDA_MUSTERI && siradaki < musteriler.length) {
         const m = musteriler[siradaki++];
-        kalanlar.push(m.parcalar.map((p) => ({ cesit: p.cesit, kalan: p.adet })));
+        kalanlar.push(m.parcalar.map((p) => (m.sirali ? { cesit: p.cesit, kalan: p.adet, sirali: true } : { cesit: p.cesit, kalan: p.adet })));
         degisti = true;
       }
       gorunen = kalanlar;
@@ -358,7 +390,7 @@ export function cozumHamlesi(bolum: Taslak, kilitliSutun = -1, kilitliYer: Kilit
     }
 
     const anahtar = sutunlar.map((s) => s.join('.')).join(',') + '|' + sakliSira + '|' +
-      bant.join(',') + '|' + gorunen.map((m) => m.map((g) => g.cesit + ':' + g.kalan).join('+')).join(',') + '|' + siradaki;
+      bant.join(',') + '|' + gorunen.map((m) => m.map((g) => g.cesit + ':' + g.kalan + (g.sirali ? 's' : '')).join('+')).join(',') + '|' + siradaki;
     if (gorulen.has(anahtar)) return false;
     gorulen.add(anahtar);
     if (++denenen > COZUCU_SINIRI) return false;
@@ -380,19 +412,28 @@ export function cozumHamlesi(bolum: Taslak, kilitliSutun = -1, kilitliYer: Kilit
 
     // Kilitli sütun: KILIT_ACAN_MUSTERI kadar müşteri karşılanana dek dokunulamaz.
     const kilitAcik = karsilanan >= KILIT_ACAN_MUSTERI;
+    // Bağlı sütunun eşi (bağ kopmadıysa; yoksa -1).
+    const bagVar = bagli !== null && karsilanan < bagli.musteri;
+    const esi = (s: number) => (!bagVar ? -1 : s === bagli!.sutunlar[0] ? bagli!.sutunlar[1] : s === bagli!.sutunlar[1] ? bagli!.sutunlar[0] : -1);
     for (const { i: s } of sira) {
       if (s === kilitliSutun && !kilitAcik) continue;
-      const sutun = sutunlar[s];
-      const giden = Math.min(gidecekTopSayisi(sutun), bos);
-      const yeniSutun = sutun.slice(0, sutun.length - giden);
-      const yeniBant = bant.slice();
-      yeniBant[sutun[sutun.length - 1]] += giden;
-      // Giden her topun yerine ortak sıradan biri alta girer (sıra bittiyse sütun kısalır).
-      let yeniSira = sakliSira;
-      const gelen: number[] = [];
-      for (let k = 0; k < giden && yeniSira < sakli.length; k++) gelen.push(sakli[yeniSira++]);
       const yeniSutunlar = sutunlar.slice();
-      yeniSutunlar[s] = gelen.reverse().concat(yeniSutun);
+      const yeniBant = bant.slice();
+      let yeniSira = sakliSira;
+      let yer = bos;
+      const es = esi(s);
+      for (const c of es >= 0 ? [s, es] : [s]) {
+        const sutun = yeniSutunlar[c];
+        if (sutun.length === 0 || yer <= 0) continue;
+        const giden = Math.min(gidecekTopSayisi(sutun), yer);
+        yer -= giden;
+        const yeniSutun = sutun.slice(0, sutun.length - giden);
+        yeniBant[sutun[sutun.length - 1]] += giden;
+        // Giden her topun yerine ortak sıradan biri alta girer (sıra bittiyse sütun kısalır).
+        const gelen: number[] = [];
+        for (let k = 0; k < giden && yeniSira < sakli.length; k++) gelen.push(sakli[yeniSira++]);
+        yeniSutunlar[c] = gelen.reverse().concat(yeniSutun);
+      }
       if (ara(yeniSutunlar, yeniSira, yeniBant, gorunen, siradaki, derinlik + 1)) return true;
     }
     return false;
@@ -418,13 +459,23 @@ function kilitSinirla(k: KilitliYer | null, bantYeri: number): KilitliYer | null
   return adet > 0 ? { ...k, adet } : null;
 }
 
+// Bağlı sütunlar (tasarım belgesi 0.61): yan yana iki sütun, ikisi de kilitli sütun değil. Hangi ikili olduğu
+// bölüm numarasından (sonsuzda aşamadan) gelir; üreteçten sayı çekilmez (0–540'ın dizilimi değişmez).
+function bagliSutunKur(ogeNo: number, sutunSayisi: number, kilitliSutun: number, sira: number): BagliSutun | null {
+  const musteri = bagliSutunMusteri(ogeNo);
+  if (!musteri) return null;
+  const adaylar: [number, number][] = [];
+  for (let i = 0; i + 1 < sutunSayisi; i++) if (i !== kilitliSutun && i + 1 !== kilitliSutun) adaylar.push([i, i + 1]);
+  return adaylar.length ? { sutunlar: adaylar[Math.abs(sira) % adaylar.length], musteri } : null;
+}
+
 // Kurulan bölümler bellekte tutulur (aynı bölüm ikinci kez hemen açılsın).
 const kurulanlar = new Map<number, Bolum>();
 
 // Kazanma yolu bulunan taslaktan bölümü tamamlar: yeni öğeler (buz, gizli, aceleci) ve 3 yıldız
 // hedefi. `ogeNo`: öğe eşiklerinin denetlendiği numara; `tanitimNo`: öğenin tanıtıldığı bölümse
 // öğe mutlaka görünür (sonsuz bölümlerde tanıtım yok: -1). `o` öğe üretecidir; sırası değişmez.
-function bolumuTamamla(b: Taslak, yol: number, o: Uretec, deneme: number, kilitliSutun: number, ogeNo: number, tanitimNo: number, kilitliYer: KilitliYer | null = null): Bolum {
+function bolumuTamamla(b: Taslak, yol: number, o: Uretec, deneme: number, kilitliSutun: number, ogeNo: number, tanitimNo: number, kilitliYer: KilitliYer | null = null, bagli: BagliSutun | null = null): Bolum {
   const buzOlur = (c: number) => !BUZSUZ_URUNLER.includes(URUNLER[c].id);
   const ozel = (c: number): TopOzel => ({
     buz: ogeNo >= BUZLU_TOP_BOLUMU && o() < BUZLU_TOP_ORANI && buzOlur(c) ? BUZ_DOKUNUS : 0,
@@ -438,6 +489,7 @@ function bolumuTamamla(b: Taslak, yol: number, o: Uretec, deneme: number, kilitl
     aceleci: b.musteriler.map(() => ogeNo >= ACELECI_BOLUMU && o() < ACELECI_ORANI),
     kilitliSutun,
     ...(kilitliYer ? { kilitliYer } : {}),
+    ...(bagli ? { bagliSutun: bagli } : {}),
     hedefHamle: 0,
   };
   // Tanıtım bölümünde öğe mutlaka görünsün: en az bir tane (sütunda görünen bir top).
@@ -477,14 +529,18 @@ export function bolumKur(no: number): Bolum {
   const kilitliSutun = no >= KILITLI_SUTUN_BOLUMU ? rastgeleTam(o, 0, sutunSayisi - 1) : -1;
   // Kilitli bant yeri üreteçten sayı çekmez: 0–420'nin dizilimi değişmez.
   const kilitliYer = kilitSinirla(kilitliBantYeri(no), bolumZorlugu(no).bantYeri);
+  const bagli = bagliSutunKur(no, sutunSayisi, kilitliSutun, no);
   for (let deneme = 1; ; deneme++) {
     let b = bolumTaslagi(no, r);
     // Çabuk bozulan ürünün tanıtım bölümünde (451; Kemal, 5 Aralık 2026) halkalı top baştan açık bir
     // sütunun en üstünde dursun: öyle değilse bu deneme geçilir. Yalnız 451'i etkiler.
     if (b && no === CABUK_BOZULAN_BOLUMU && !b.sutunlar.some((s, i) => i !== kilitliSutun && s.length > 0 && s[s.length - 1] === b!.bozulanCesit)) b = null;
-    const yol = b ? cozumHamlesi(b, kilitliSutun, kilitliYer) : null;
+    const yol = b ? cozumHamlesi(b, kilitliSutun, kilitliYer, bagli) : null;
     if (b && yol !== null) {
-      const bolum = bolumuTamamla(b, yol, o, deneme, kilitliSutun, no, no, kilitliYer);
+      const bolum = bolumuTamamla(b, yol, o, deneme, kilitliSutun, no, no, kilitliYer, bagli);
+      // Yön değiştiren bant üreteçten sayı çekmez (çözücü bandın yönünü bilmez): 0–510'un dizilimi değişmez.
+      const yon = yonDegisimTuru(no);
+      if (yon) bolum.yonDegisim = yon;
       kurulanlar.set(no, bolum);
       return bolum;
     }
@@ -513,6 +569,7 @@ export function sonsuzBolumKur(asama: number, seriTohumu: number): Bolum {
   let z = sonsuzZorlugu(asama, donus, kolaylik);
   const kilitliSutun = rastgeleTam(o, 0, z.sutun - 1);
   let kilitliYer = kilitSinirla(kilitliBantYeri(SONSUZ_OGE_NO), z.bantYeri);
+  const bagli = bagliSutunKur(SONSUZ_OGE_NO, z.sutun, kilitliSutun, asama);
   const enCok = sonsuzKolaylikEnCok(asama);
   for (let deneme = 1, buKademede = 0; ; deneme++, buKademede++) {
     if (buKademede >= Math.max(1, SONSUZ_DENEME_SINIRI) && kolaylik < enCok) {
@@ -522,11 +579,13 @@ export function sonsuzBolumKur(asama: number, seriTohumu: number): Bolum {
       buKademede = 0;
     }
     const b = bolumTaslagi(asama, r, z, SONSUZ_OGE_NO, -1);
-    const yol = b ? cozumHamlesi(b, kilitliSutun, kilitliYer) : null;
+    const yol = b ? cozumHamlesi(b, kilitliSutun, kilitliYer, bagli) : null;
     if (b && yol !== null) {
-      const bolum = bolumuTamamla(b, yol, o, deneme, kilitliSutun, SONSUZ_OGE_NO, -1, kilitliYer);
+      const bolum = bolumuTamamla(b, yol, o, deneme, kilitliSutun, SONSUZ_OGE_NO, -1, kilitliYer, bagli);
       bolum.asama = asama;
       bolum.kolaylik = kolaylik;
+      const yon = yonDegisimTuru(SONSUZ_OGE_NO);
+      if (yon) bolum.yonDegisim = yon;
       if (sonsuzKurulanlar.size > 20) sonsuzKurulanlar.clear();
       sonsuzKurulanlar.set(anahtar, bolum);
       return bolum;
