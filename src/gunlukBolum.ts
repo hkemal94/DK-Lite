@@ -8,14 +8,15 @@
 //   Geçmiş ay sonradan tamamlanabilir. Ayrı pul kaydı yok: kazanılan aylar yıldızlardan hesaplanır.
 // - Takvim en çok koleksiyonun ilk ayına (Ekim 2026) kadar geri gider.
 import { PUL_BASLANGIC } from './pul/pullar';
+import { simdi as telefonTarihi } from './tarih';
 
-// ---------- Tarih: telefonun kendi saatine göre (yerel gece yarısı) ----------
+// ---------- Tarih: telefonun kendi saatine göre (yerel gece yarısı; denemede taklit edilebilir, src/tarih.ts) ----------
 
 const iki = (n: number) => String(n).padStart(2, '0');
 
 export const tarihYaz = (yil: number, ay: number, gun: number) => `${yil}-${iki(ay)}-${iki(gun)}`;
 
-export function bugunTarih(simdi: Date = new Date()): string {
+export function bugunTarih(simdi: Date = telefonTarihi()): string {
   return tarihYaz(simdi.getFullYear(), simdi.getMonth() + 1, simdi.getDate());
 }
 

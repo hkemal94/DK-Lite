@@ -55,6 +55,8 @@ function ayinGunleri(yil, ay, haric = '') {
   return g.filter((t) => t !== haric);
 }
 const gunlukKayit = (gunler, k = kayitKur()) => ({ ...k, 'dk-lite-gunluk-bolum': JSON.stringify(gunler) });
+// Aylık tema ve etkinlik: deneme tarihi saklı (yalnız ?denetim adresinde ve deneme modunda okunur; src/tarih.ts).
+const tarihli = (tarih, ek = {}, k = kayitKur({ acik: 30, kadar: 29 })) => ({ ...k, 'dk-lite-deneme-tarih': tarih, ...ek });
 
 // Denetlenecek durumlar: [ad, kayıt, yapılacak (sayfada çalışır), bekleme ms]
 const DURUMLAR = [
@@ -200,6 +202,25 @@ const DURUMLAR = [
   ['birak-onay-sonsuz', kayitKur({ acik: SON, kadar: SON }), 'o.sonsuzBaslat(); o.anaSayfayaDonSor()', 900],
   ['sonuc-sonsuz-kazandi', kayitKur({ acik: SON, kadar: SON }), "o.sonsuzBaslat(); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   ['sonuc-sonsuz-kaybetti', kayitKur({ acik: SON, kadar: SON }), "o.sonsuzBaslat(); o.bitir('kacti')", 1800],
+  // Aylık tema ve etkinlik (5 Aralık 2026; tasarım belgesi 0.63). Tarih deneme tarihiyle sabit (src/tarih.ts).
+  ['giris-etkinlik-ayi', tarihli('2026-12-10'), null, 600],
+  ['etkinlik-pencere', tarihli('2026-12-10'), 'o.etkinlikAc()', 600],
+  ['etkinlik-pencere-yarim', tarihli('2026-12-10', { 'dk-lite-etkinlik': JSON.stringify({ '2026-12-yilbasi': 3 }) }), 'o.etkinlikAc()', 600],
+  ['etkinlik-pencere-tamam', tarihli('2026-12-10', { 'dk-lite-etkinlik': JSON.stringify({ '2026-12-yilbasi': 5 }) }), 'o.etkinlikAc()', 600],
+  ['oyun-etkinlik', tarihli('2026-12-10'), 'o.etkinlikBaslat(1)', 2500],
+  ['sonuc-etkinlik', tarihli('2026-12-10'), "o.etkinlikBaslat(1); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
+  ['sonuc-etkinlik-kaybetti', tarihli('2026-12-10', { 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }), "o.etkinlikBaslat(1); o.bitir('kacti')", 1800],
+  ['tema-odul', tarihli('2026-12-10', { 'dk-lite-etkinlik': JSON.stringify({ '2026-12-yilbasi': 4 }) }), "o.etkinlikBaslat(5); o.bitir('kazandin'); document.querySelector('#sandik')?.remove()", 2500],
+  ['magaza-etkinlik-temasi', tarihli('2026-12-10', { 'dk-lite-koleksiyon': JSON.stringify({ para: 900, temalar: ['mor', 'etk-yilbasi'], tema: 'etk-yilbasi' }) }), "o.magazaAc('tema')", 600],
+  ['takvim-etkinlik', tarihli('2026-12-10'), 'o.gunlukTakvimAc()', 600],
+  ['oyun-gunluk-etkinlik', tarihli('2026-12-10'), "o.gunlukBaslat('2026-12-10')", 2500],
+  ['giris-ay-ocak', tarihli('2027-01-15'), null, 600],
+  ['oyun-ay-ocak', tarihli('2027-01-15'), 'o.bolumBaslat(4)', 2500],
+  ['oyun-ay-nisan', tarihli('2027-04-10'), 'o.bolumBaslat(4)', 2500],
+  ['oyun-ay-temmuz', tarihli('2027-07-10'), 'o.bolumBaslat(4)', 2500],
+  ['oyun-ay-kasim', tarihli('2026-11-10'), 'o.bolumBaslat(4)', 2500],
+  ['oyun-etkinlik-ramazan', tarihli('2027-03-10'), 'o.etkinlikBaslat(1)', 2500],
+  ['ayarlar-deneme-tarihi', tarihli('2027-01-15', { 'dk-lite-deneme-modu': '1' }), 'o.ayarlarAc()', 500],
 ];
 
 // Sayfada çalışan ölçüm: sorunların listesini verir.

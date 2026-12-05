@@ -2980,3 +2980,50 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 .istek.sirali .istek-satir.sonra .adet { opacity: 0.6; }
 .tanitim-balon.sirali { gap: 16px; }
 .tanitim-balon.sirali .istek-satir + .istek-satir::before { left: -13px; width: 10px; height: 14px; }
+
+/* ---------- Aylık tema ve etkinlik (Kemal, 5 Aralık 2026; tasarım belgesi 0.63) ----------
+   Yalnız görünüm: oyun ekranının zemini (ayın rengi, soluk süs deseni), bandın renkleri, üst şeridin altında
+   süs dizisi, girişte küçük süs. Renkler ve süsler ayar dosyasından (takvim), CSS değişkenleriyle
+   (src/ayTemasi.ts → gorunusUygula). Tentenin mor-sarı çizgileri marka rengi, değişmez. Mağazadan başka tema
+   seçilince data-ay-tema yazılmaz, o temanın görünüşü kalır. */
+#kok[data-ay-tema] .manzara.desenli {
+  background-color: var(--ay-zemin);
+  background-image: var(--ay-desen), radial-gradient(ellipse 100% 55% at 50% 22%, var(--ay-zemin-acik) 0%, var(--ay-zemin) 45%, var(--ay-zemin-koyu) 100%);
+  background-size: 160px 160px, 100% 100%;
+}
+#kok[data-ay-tema] .bant { --bant: var(--ay-bant); --sari: var(--ay-bant-2); --bant-yan: var(--ay-bant-yan); }
+#kok[data-ay-tema] .bar { --duvar-1: var(--ay-zemin-acik); --duvar-2: var(--ay-zemin); }
+.tente-sus { display: none; position: absolute; left: 0; right: 0; height: 18px; z-index: 0; pointer-events: none; }
+#kok[data-ay-tema] .tente-sus { display: block; background: var(--ay-dizi) repeat-x left top / auto 100%; }
+.giris-sus { position: absolute; left: 2%; top: 8%; width: 18%; aspect-ratio: 1; transform: rotate(-12deg); filter: drop-shadow(0 3px 0 rgba(40, 14, 60, 0.35)); pointer-events: none; }
+.giris-sus:empty { display: none; }
+.giris-sus svg { width: 100%; height: 100%; }
+/* Etkinlik ayında Günlük Bölüm'ün altında Etkinlik; ekran kompakt kalsın diye logo biraz küçülür. */
+.giris-etkinlik svg { width: 24px; height: 24px; }
+.giris.etkinlik-ayi .giris-ad { width: min(230px, calc(100vw - 110px), 29vh); margin-bottom: 18px; }
+/* Etkinlik penceresi */
+.etkinlik-kutu { gap: 10px; }
+.etkinlik-ust { display: flex; align-items: center; gap: 10px; width: 100%; }
+.etkinlik-sus { width: 34px; height: 34px; flex: none; }
+.etkinlik-sus svg { width: 100%; height: 100%; }
+.etkinlik-urun { width: 56px; height: 56px; object-fit: contain; flex: none; filter: drop-shadow(0 3px 0 rgba(40, 14, 60, 0.25)); }
+.etkinlik-yazi { display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
+.etkinlik-yazi strong { font-size: 16px; font-weight: 800; color: var(--mor); }
+.etkinlik-yazi span { font-size: 13px; font-weight: 600; color: #6b4a2a; line-height: 1.25; }
+.etkinlik-bolumler { display: flex; justify-content: center; gap: 8px; width: 100%; }
+.etkinlik-bolum { font: inherit; position: relative; width: 48px; height: 52px; border-radius: 12px; border: 3px solid var(--hat); background: #e9dcc6; color: #b9a3d6; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; box-shadow: 0 3px 0 rgba(40, 14, 60, 0.3); cursor: pointer; }
+.etkinlik-bolum b { font-size: 20px; font-weight: 800; }
+.etkinlik-bolum span { font-size: 13px; color: #ffd23f; }
+.etkinlik-bolum.kazanildi { background: var(--mor); color: #fff; }
+.etkinlik-bolum.siradaki { background: var(--sari); color: var(--mor); }
+.etkinlik-bolum.kilitli { cursor: default; opacity: 0.75; }
+.etkinlik-bolum.kilitli svg { width: 20px; height: 20px; fill: #b9a3d6; }
+.etkinlik-odul { display: grid; grid-template-columns: auto auto 1fr; grid-template-rows: auto auto; align-items: center; column-gap: 8px; row-gap: 4px; width: 100%; padding: 8px 10px; border-radius: 12px; background: rgba(138, 76, 188, 0.1); }
+.etkinlik-odul-baslik { grid-column: 1 / -1; font-size: 13px; font-weight: 700; color: var(--mor); text-align: left; }
+.etkinlik-sandik { width: 44px; height: 44px; object-fit: contain; }
+.etkinlik-tema-ornek { width: 40px; height: 40px; border-radius: 10px; }
+.etkinlik-tema-ad { font-size: 12px; font-weight: 700; color: #6b4a2a; text-align: left; line-height: 1.2; overflow-wrap: anywhere; }
+.tema-odul-ornek { position: relative; width: 96px; height: 96px; border-radius: 20px; border-width: 3px; animation: odul-zipla 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) 0.25s backwards; }
+.takvim-etkinlik { display: inline-flex; align-items: center; gap: 3px; background: #fff3c4; }
+.takvim-etkinlik img { width: 16px; height: 16px; object-fit: contain; }
+.deneme-tarih-giris { font: inherit; font-size: 13px; padding: 3px 6px; border-radius: 8px; border: 2px solid var(--hat); background: #fff; min-width: 0; flex: 1 1 auto; }

@@ -77,6 +77,7 @@ import {
   type KilitliYer,
 } from './ayarlar';
 import { gunlukTohum } from './gunlukBolum';
+import { ETKINLIK_MUSTERI_ARTIS } from './ayTemasi';
 
 export interface IstekParcasi {
   cesit: number; // ürünün URUNLER içindeki sırası
@@ -127,6 +128,8 @@ export interface Bolum {
   kolaylik?: number;
   // Yalnız günlük bölümde (tasarım belgesi 0.55): günün tarihi ("YYYY-AA-GG"). no -1'dir.
   gunluk?: string;
+  // Yalnız etkinlik bölümünde (tasarım belgesi 0.63): etkinlik ve kaçıncı bölümü (1'den). no -1'dir.
+  etkinlik?: { id: string; sira: number };
 }
 
 // Bağlı sütunlar: yan yana iki sütun ve bağın kaç müşteri karşılanınca koptuğu.
@@ -142,7 +145,7 @@ export interface TopOzel {
   yas?: number;
 }
 
-type Taslak = Omit<Bolum, 'deneme' | 'sutunOzel' | 'sakliOzel' | 'aceleci' | 'kilitliSutun' | 'kilitliYer' | 'bagliSutun' | 'hedefHamle' | 'asama' | 'kolaylik' | 'gunluk'>;
+type Taslak = Omit<Bolum, 'deneme' | 'sutunOzel' | 'sakliOzel' | 'aceleci' | 'kilitliSutun' | 'kilitliYer' | 'bagliSutun' | 'hedefHamle' | 'asama' | 'kolaylik' | 'gunluk' | 'etkinlik'>;
 
 // Tohumlu rastgele sayı üreteci: aynı tohum her zaman aynı sayıları verir.
 type Uretec = () => number; // [0, 1)
@@ -602,11 +605,18 @@ export function sonsuzBolumKur(asama: number, seriTohumu: number): Bolum {
 // eşlenen bölüm aynı yolla kazanılır. Yeni öğe yok (buz, gizli, aceleci, kilitli sütun, üç çeşit, kilitli bant yeri).
 const gunlukKurulanlar = new Map<string, Bolum>();
 
-export function gunlukBolumKur(tarih: string, acikUrunler: string[]): Bolum {
+// Etkinlik ayındaki gün (tasarım belgesi 0.63; Kemal, 5 Aralık 2026): `etkinlikUrunu` verilirse günün bölümü
+// o günün etkinlik bölümü olur: bulmaca aynı (tohum, sütunlar, saklı sıra, istekler), yalnız çeşitlerden biri
+// etkinliğin ürünü (oyuncu açmamış olsa da). Hangi çeşit olduğu tarihten. Takvim, yıldız ve pul aynı.
+export function gunlukBolumKur(tarih: string, acikUrunler: string[], etkinlikUrunu = ''): Bolum {
   const n = Math.min(GUNLUK_CESIT, acikUrunler.length, URUNLER.length);
   const tohum = gunlukTohum(tarih);
   // Hangi açık ürün hangi çeşide düşer: tarihten karıştırılır.
   const secim = karistir(uretecKur(tohum ^ 0x51ed270b), acikUrunler.slice()).slice(0, n).map(urunSirasi);
+  if (etkinlikUrunu && n > 0) {
+    const u = urunSirasi(etkinlikUrunu);
+    if (!secim.includes(u)) secim[tohum % n] = u;
+  }
   const anahtar = `${tarih}|${secim.join('.')}`;
   const hazir = gunlukKurulanlar.get(anahtar);
   if (hazir) return hazir;
@@ -630,6 +640,52 @@ export function gunlukBolumKur(tarih: string, acikUrunler: string[]): Bolum {
       bolum.gunluk = tarih;
       if (gunlukKurulanlar.size > 20) gunlukKurulanlar.clear();
       gunlukKurulanlar.set(anahtar, bolum);
+      return bolum;
+    }
+  }
+}
+
+// ---------- Etkinlik bölümleri (tasarım belgesi 0.63; Kemal, 5 Aralık 2026) ----------
+// Ayrı kısa bölüm dizisi, etkinliğin ürünüyle. Günlük bölümün yolu: tohum etkinlikten ve sıradan (herkese
+// aynı), taslak kurulur, çözücü kazanma yolu bulamazsa sıradaki deneme. Zorluk günlük bölümün ayarı,
+// her bölümde ETKINLIK_MUSTERI_ARTIS kadar fazla müşteri (DENEME). Çeşitlerden biri her bölümde etkinliğin
+// ürünü, öbürleri oyuncunun açtığı ürünlerden. Yeni öğe yok (günlük bölüm gibi sade bulmaca).
+const etkinlikKurulanlar = new Map<string, Bolum>();
+
+export function etkinlikBolumKur(id: string, sira: number, acikUrunler: string[], urun: string): Bolum {
+  sira = Math.max(1, Math.floor(sira));
+  const urunNo = urunSirasi(urun);
+  const digerleri = acikUrunler.filter((x) => x !== urun);
+  const n = Math.min(GUNLUK_CESIT, digerleri.length + 1, URUNLER.length);
+  const tohum = gunlukTohum(`${id}#${sira}`);
+  const secim = karistir(uretecKur(tohum ^ 0x51ed270b), digerleri).slice(0, n - 1).map(urunSirasi);
+  secim.splice(tohum % n, 0, urunNo);
+  const anahtar = `${id}#${sira}|${secim.join('.')}`;
+  const hazir = etkinlikKurulanlar.get(anahtar);
+  if (hazir) return hazir;
+  const r = uretecKur(tohum);
+  const o = uretecKur(tohum ^ 0x9e3779b9);
+  const z: BolumZorlugu = {
+    ...GUNLUK_ZORLUGU,
+    musteri: GUNLUK_ZORLUGU.musteri + (sira - 1) * ETKINLIK_MUSTERI_ARTIS,
+    urunler: URUNLER.slice(0, n).map((u) => u.id),
+  };
+  for (let deneme = 1; ; deneme++) {
+    const b = bolumTaslagi(-1, r, z, 0, -1);
+    const yol = b ? cozumHamlesi(b, -1) : null;
+    if (b && yol !== null) {
+      const es = (c: number) => secim[c] ?? c;
+      const eslenmis: Taslak = {
+        ...b,
+        urunler: b.urunler.map(es),
+        musteriler: b.musteriler.map((m) => ({ parcalar: m.parcalar.map((p) => ({ cesit: es(p.cesit), adet: p.adet })) })),
+        sutunlar: b.sutunlar.map((s) => s.map(es)),
+        sakli: b.sakli.map(es),
+      };
+      const bolum = bolumuTamamla(eslenmis, yol, o, deneme, -1, 0, -1);
+      bolum.etkinlik = { id, sira };
+      if (etkinlikKurulanlar.size > 20) etkinlikKurulanlar.clear();
+      etkinlikKurulanlar.set(anahtar, bolum);
       return bolum;
     }
   }

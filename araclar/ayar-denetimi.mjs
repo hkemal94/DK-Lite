@@ -234,6 +234,46 @@ if (pozitif(gu.cesit) && (gu.cesit < 2 || gu.cesit > 6)) sorun('gunluk.cesit', '
 if (pozitif(gu.cesit) && Array.isArray(a.baslangicUrunleri) && gu.cesit > a.baslangicUrunleri.length + 1) sorun('gunluk.cesit', 'başlangıç ürünleri ve 0. bölümün hediyesinden fazla olamaz (yoksa yeni oyuncu günlük bölümü oynayamaz)');
 if (typeof gu.hamleSiniri !== 'boolean') sorun('gunluk.hamleSiniri', 'true ya da false olmalı');
 
+// Aylık tema ve etkinlik (tasarım belgesi 0.63)
+const tk = a.takvim ?? {};
+const SUSLER = ['kar', 'sis', 'cicek', 'gunes', 'yaprak', 'yildiz', 'seker', 'bayrak'];
+const RENK_ALANLARI = ['zemin', 'zeminAcik', 'zeminKoyu', 'bant', 'bant2', 'bantYan', 'sus', 'dizi1', 'dizi2'];
+const renkler = (r, yer) => {
+  for (const ad of RENK_ALANLARI) if (!renk(r?.[ad])) sorun(`${yer}.renk.${ad}`, '#rrggbb biçiminde renk olmalı');
+};
+if (!Array.isArray(tk.aylar) || tk.aylar.length !== 12) sorun('takvim.aylar', '12 ay olmalı');
+else tk.aylar.forEach((x, i) => {
+  const yer = `takvim.aylar[${i}]`;
+  if (x.ay !== i + 1) sorun(yer, `"ay" ${i + 1} olmalı (aylar sırayla)`);
+  if (!SUSLER.includes(x.sus)) sorun(`${yer}.sus`, `yalnız ${SUSLER.join(', ')}`);
+  renkler(x.renk, yer);
+});
+const te = tk.etkinlik ?? {};
+if (!pozitif(te.bolumSayisi)) sorun('takvim.etkinlik.bolumSayisi', 'pozitif tam sayı olmalı');
+if (!tamSayi(te.musteriArtis) || te.musteriArtis < 0) sorun('takvim.etkinlik.musteriArtis', '0 ya da pozitif tam sayı olmalı');
+if (!tamSayi(te.para) || te.para < 0) sorun('takvim.etkinlik.para', '0 ya da pozitif tam sayı olmalı');
+const temaIdleri = new Set();
+(tk.etkinlikTemalari ?? []).forEach((x, i) => {
+  const yer = `takvim.etkinlikTemalari[${i}]`;
+  if (typeof x.id !== 'string' || !/^etk-[a-z0-9-]+$/.test(x.id)) sorun(`${yer}.id`, '"etk-" ile başlayan küçük harfli kimlik olmalı');
+  if (temaIdleri.has(x.id) || (m.temalar ?? []).some((y) => y.id === x.id)) sorun(`${yer}.id`, 'kimlik tek olmalı (mağaza temalarıyla da çakışmasın)');
+  temaIdleri.add(x.id);
+  if (typeof x.ad !== 'string' || !x.ad.trim()) sorun(`${yer}.ad`, 'boş olamaz');
+  if (!SUSLER.includes(x.sus)) sorun(`${yer}.sus`, `yalnız ${SUSLER.join(', ')}`);
+  renkler(x.renk, yer);
+});
+const GUNLER = ['yilbasi', 'ramazan-bayrami', 'kurban-bayrami', 'cumhuriyet-bayrami'];
+const etkAylari = new Set();
+(tk.etkinlikler ?? []).forEach((x, i) => {
+  const yer = `takvim.etkinlikler[${i}]`;
+  if (typeof x.ay !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(x.ay)) sorun(`${yer}.ay`, '"YYYY-AA" biçiminde olmalı');
+  if (etkAylari.has(x.ay)) sorun(`${yer}.ay`, 'bir ayda en çok bir etkinlik');
+  etkAylari.add(x.ay);
+  if (!GUNLER.includes(x.gun)) sorun(`${yer}.gun`, `yalnız ${GUNLER.join(', ')} (yeni gün için ekipten kod gerekir)`);
+  if (!urun(x.urun)) sorun(`${yer}.urun`, `"${x.urun}" diye bir ürün yok`);
+  if (!temaIdleri.has(x.tema)) sorun(`${yer}.tema`, `"${x.tema}" etkinlikTemalari'nda yok`);
+});
+
 if (sorunlar.length) {
   console.error(`Ayar dosyasında ${sorunlar.length} sorun var (src/veri/oyun-ayarlari.json):`);
   for (const s of sorunlar) console.error('  - ' + s);

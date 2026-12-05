@@ -943,5 +943,330 @@
     "bantYeri": 10,
     "ikiCesitOrani": 0.5,
     "hamleSiniri": true
+  },
+  "takvim": {
+    "aciklama": "Aylık tema ve etkinlikler (tasarım belgesi 0.63; Kemal, 5 Aralık 2026). Tema yalnız görünüm: oyun ekranının zemini, bandın renkleri, tentenin altındaki süs dizisi ve giriş ekranında küçük süs; oynanış aynı. Tarih telefonun tarihi. aylar: 12 ay sırayla; mevsim ve hava künyeden (kışın poyraz, baharda sis, sonbaharda lodos), renkler ekibin (DENEME). sus: kar | sis | cicek | gunes | yaprak | yildiz | seker | bayrak (çizimi kodda, src/ayTemasi.ts). Etkinlik yalnız etkinlikler listesindeki aylarda, ayın tamamı; o ay temanın yerine etkinliğin teması gelir. Etkinlik ayları gerçek takvimden (yılbaşı, bayramlar); tablo DENEME, Kemal onaylamadı. Dini bayramların günü yıldan yıla değişir: liste yıl yıl yazılır.",
+    "aylar": [
+      {
+        "ay": 1,
+        "mevsim": "kış",
+        "hava": "poyraz",
+        "sus": "kar",
+        "renk": {
+          "zemin": "#dbe7f1",
+          "zeminAcik": "#f4f8fc",
+          "zeminKoyu": "#a8bfd4",
+          "bant": "#4f7fa8",
+          "bant2": "#e9f2f9",
+          "bantYan": "#355a7c",
+          "sus": "#5b7f9f",
+          "dizi1": "#4f7fa8",
+          "dizi2": "#ffffff"
+        }
+      },
+      {
+        "ay": 2,
+        "mevsim": "kış",
+        "hava": "poyraz",
+        "sus": "kar",
+        "renk": {
+          "zemin": "#e0dcef",
+          "zeminAcik": "#f6f4fb",
+          "zeminKoyu": "#b3abd2",
+          "bant": "#6b62a8",
+          "bant2": "#f0edf9",
+          "bantYan": "#4a4380",
+          "sus": "#6b62a8",
+          "dizi1": "#6b62a8",
+          "dizi2": "#ffffff"
+        }
+      },
+      {
+        "ay": 3,
+        "mevsim": "bahar",
+        "hava": "sis",
+        "sus": "sis",
+        "renk": {
+          "zemin": "#dfe8e2",
+          "zeminAcik": "#f5f8f6",
+          "zeminKoyu": "#b2c6b9",
+          "bant": "#6f9a83",
+          "bant2": "#f4f1e6",
+          "bantYan": "#4e735f",
+          "sus": "#7d9b8a",
+          "dizi1": "#6f9a83",
+          "dizi2": "#f3e3a1"
+        }
+      },
+      {
+        "ay": 4,
+        "mevsim": "bahar",
+        "hava": "sis",
+        "sus": "sis",
+        "renk": {
+          "zemin": "#f1e0e4",
+          "zeminAcik": "#fbf5f6",
+          "zeminKoyu": "#d6b3bc",
+          "bant": "#c27a8c",
+          "bant2": "#fbf1e8",
+          "bantYan": "#915566",
+          "sus": "#b07c8a",
+          "dizi1": "#c27a8c",
+          "dizi2": "#f6e8a6"
+        }
+      },
+      {
+        "ay": 5,
+        "mevsim": "bahar",
+        "hava": "",
+        "sus": "cicek",
+        "renk": {
+          "zemin": "#e3f0d8",
+          "zeminAcik": "#f6fbf1",
+          "zeminKoyu": "#b9d69f",
+          "bant": "#6aa84f",
+          "bant2": "#fff4c2",
+          "bantYan": "#4b7d36",
+          "sus": "#6aa84f",
+          "dizi1": "#e66f8f",
+          "dizi2": "#ffd23f"
+        }
+      },
+      {
+        "ay": 6,
+        "mevsim": "yaz",
+        "hava": "",
+        "sus": "gunes",
+        "renk": {
+          "zemin": "#d3f0ee",
+          "zeminAcik": "#f1fbfa",
+          "zeminKoyu": "#9ad8d3",
+          "bant": "#2a9d9a",
+          "bant2": "#fff3c4",
+          "bantYan": "#1d6f6c",
+          "sus": "#2a9d9a",
+          "dizi1": "#ff8a5b",
+          "dizi2": "#ffd23f"
+        }
+      },
+      {
+        "ay": 7,
+        "mevsim": "yaz",
+        "hava": "",
+        "sus": "gunes",
+        "renk": {
+          "zemin": "#fde9c4",
+          "zeminAcik": "#fff8ea",
+          "zeminKoyu": "#f5c97d",
+          "bant": "#f08a3c",
+          "bant2": "#fff6d6",
+          "bantYan": "#b05f22",
+          "sus": "#e0892f",
+          "dizi1": "#2a9dc4",
+          "dizi2": "#ffffff"
+        }
+      },
+      {
+        "ay": 8,
+        "mevsim": "yaz",
+        "hava": "",
+        "sus": "gunes",
+        "renk": {
+          "zemin": "#d2e8f7",
+          "zeminAcik": "#f0f8fd",
+          "zeminKoyu": "#93c3e6",
+          "bant": "#2f7fc0",
+          "bant2": "#ffe27a",
+          "bantYan": "#1f5a8a",
+          "sus": "#2f7fc0",
+          "dizi1": "#ff6b6b",
+          "dizi2": "#ffd23f"
+        }
+      },
+      {
+        "ay": 9,
+        "mevsim": "sonbahar",
+        "hava": "lodos",
+        "sus": "yaprak",
+        "renk": {
+          "zemin": "#ecdde6",
+          "zeminAcik": "#f9f3f6",
+          "zeminKoyu": "#c9a5b9",
+          "bant": "#8e4b74",
+          "bant2": "#f2d38a",
+          "bantYan": "#643350",
+          "sus": "#8e4b74",
+          "dizi1": "#8e4b74",
+          "dizi2": "#e2a93b"
+        }
+      },
+      {
+        "ay": 10,
+        "mevsim": "sonbahar",
+        "hava": "lodos",
+        "sus": "yaprak",
+        "renk": {
+          "zemin": "#e7e7cf",
+          "zeminAcik": "#f7f7ec",
+          "zeminKoyu": "#c4c493",
+          "bant": "#7d8a3a",
+          "bant2": "#f4e6b0",
+          "bantYan": "#566027",
+          "sus": "#7d8a3a",
+          "dizi1": "#b5622e",
+          "dizi2": "#e9c46a"
+        }
+      },
+      {
+        "ay": 11,
+        "mevsim": "sonbahar",
+        "hava": "lodos",
+        "sus": "yaprak",
+        "renk": {
+          "zemin": "#f1dfcf",
+          "zeminAcik": "#fbf3ec",
+          "zeminKoyu": "#dcb594",
+          "bant": "#b8613a",
+          "bant2": "#f6dca5",
+          "bantYan": "#823f22",
+          "sus": "#b8613a",
+          "dizi1": "#b8613a",
+          "dizi2": "#e9b949"
+        }
+      },
+      {
+        "ay": 12,
+        "mevsim": "kış",
+        "hava": "poyraz",
+        "sus": "kar",
+        "renk": {
+          "zemin": "#d9e0ee",
+          "zeminAcik": "#f3f6fb",
+          "zeminKoyu": "#a4b3d2",
+          "bant": "#3d5a8f",
+          "bant2": "#eef2fa",
+          "bantYan": "#283d63",
+          "sus": "#3d5a8f",
+          "dizi1": "#3d5a8f",
+          "dizi2": "#ffffff"
+        }
+      }
+    ],
+    "etkinlik": {
+      "aciklama": "Etkinlik bölümleri: ayrı kısa bölüm dizisi, etkinliğin ürünüyle. bolumSayisi kaç bölüm; zorluk günlük bölümün ayarı (gunluk) ve her bölümde musteriArtis kadar fazla müşteri; para her bölüm ilk kez kazanılınca; son bölüm ilk kez kazanılınca sandık ve etkinliğin teması. Sayılar DENEME, Kemal onaylamadı.",
+      "bolumSayisi": 5,
+      "musteriArtis": 1,
+      "para": 20
+    },
+    "etkinlikler": [
+      {
+        "ay": "2026-10",
+        "gun": "cumhuriyet-bayrami",
+        "not": "29 Ekim",
+        "urun": "gazoz",
+        "tema": "etk-cumhuriyet"
+      },
+      {
+        "ay": "2026-12",
+        "gun": "yilbasi",
+        "not": "31 Aralık gecesi; süsler aralıkta",
+        "urun": "kakaolu-sut",
+        "tema": "etk-yilbasi"
+      },
+      {
+        "ay": "2027-03",
+        "gun": "ramazan-bayrami",
+        "not": "9–11 Mart 2027 (Diyanet takviminden teyit edilmeli)",
+        "urun": "baklava",
+        "tema": "etk-ramazan"
+      },
+      {
+        "ay": "2027-05",
+        "gun": "kurban-bayrami",
+        "not": "16–19 Mayıs 2027 (Diyanet takviminden teyit edilmeli)",
+        "urun": "sutlac",
+        "tema": "etk-kurban"
+      },
+      {
+        "ay": "2027-10",
+        "gun": "cumhuriyet-bayrami",
+        "not": "29 Ekim",
+        "urun": "gazoz",
+        "tema": "etk-cumhuriyet"
+      },
+      {
+        "ay": "2027-12",
+        "gun": "yilbasi",
+        "not": "31 Aralık gecesi; süsler aralıkta",
+        "urun": "kakaolu-sut",
+        "tema": "etk-yilbasi"
+      }
+    ],
+    "etkinlikTemalari": [
+      {
+        "id": "etk-yilbasi",
+        "ad": "[YER TUTUCU: yılbaşı teması]",
+        "sus": "yildiz",
+        "renk": {
+          "zemin": "#f2e2df",
+          "zeminAcik": "#fbf4f2",
+          "zeminKoyu": "#d9b2ab",
+          "bant": "#c0392b",
+          "bant2": "#fff1d6",
+          "bantYan": "#872519",
+          "sus": "#2f7d55",
+          "dizi1": "#2f7d55",
+          "dizi2": "#ffd23f"
+        }
+      },
+      {
+        "id": "etk-ramazan",
+        "ad": "[YER TUTUCU: Ramazan Bayramı teması]",
+        "sus": "seker",
+        "renk": {
+          "zemin": "#dcece9",
+          "zeminAcik": "#f4faf9",
+          "zeminKoyu": "#a7cdc6",
+          "bant": "#1f7a74",
+          "bant2": "#f7e3a1",
+          "bantYan": "#145550",
+          "sus": "#c9a23a",
+          "dizi1": "#1f7a74",
+          "dizi2": "#f2c14e"
+        }
+      },
+      {
+        "id": "etk-kurban",
+        "ad": "[YER TUTUCU: Kurban Bayramı teması]",
+        "sus": "seker",
+        "renk": {
+          "zemin": "#efe3dc",
+          "zeminAcik": "#faf5f1",
+          "zeminKoyu": "#d1b3a3",
+          "bant": "#8c3b4a",
+          "bant2": "#f6e7c1",
+          "bantYan": "#612633",
+          "sus": "#8c3b4a",
+          "dizi1": "#8c3b4a",
+          "dizi2": "#e8c26a"
+        }
+      },
+      {
+        "id": "etk-cumhuriyet",
+        "ad": "[YER TUTUCU: Cumhuriyet Bayramı teması]",
+        "sus": "bayrak",
+        "renk": {
+          "zemin": "#f6e1e1",
+          "zeminAcik": "#fdf5f5",
+          "zeminKoyu": "#e0aeae",
+          "bant": "#c8102e",
+          "bant2": "#ffffff",
+          "bantYan": "#8a0b20",
+          "sus": "#c8102e",
+          "dizi1": "#c8102e",
+          "dizi2": "#ffffff"
+        }
+      }
+    ]
   }
 }

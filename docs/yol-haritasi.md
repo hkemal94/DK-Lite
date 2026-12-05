@@ -13,6 +13,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 5 Aralık (öneri; `ajans/aylik-etkinlik`; tasarım belgesi 0.63): **aylık tema ve etkinlikler** (Kemal'in B1–B7 cevapları). Her ay oyun ekranı ayın renginde: zemin ve soluk süs deseni, bant, tentenin altında süs dizisi, girişte küçük süs (kış poyrazı kar, bahar sisi, yaz güneş, sonbahar lodosu yaprak); oynanış aynı; tentenin mor-sarı çizgileri değişmedi. Etkinlik yalnız gerçek takvimin şenlik aylarında, ayın tamamı (DENEME: Ekim Cumhuriyet Bayramı, Aralık yılbaşı, Mart 2027 Ramazan Bayramı, Mayıs 2027 Kurban Bayramı): girişte "Etkinlik" düğmesi, etkinliğin ürünüyle 5 kısa bölüm; her bölüm 20 para, son bölüm sandık ve etkinliğin teması (adı yer tutucu). O ayın Günlük Bölüm'ü etkinlik bölümü (aynı bulmaca, etkinliğin ürünü), takvim ve pul aynı; etkinlik pul vermez. Deneme modunda Ayarlar'da "Deneme tarihi". 0–600'ün dizilimi değişmedi. Sayılar, renkler, takvim DENEME. Gerçek telefonda denenmedi.
 - 5 Aralık (öneri; `ajans/hediye-ikonlari`): **Kaymak, İncir ve Şeftali suyu çizimleri geldi** (Kemal: eksik ikonlar Canva'dan, öbür ürünlerle aynı tarzda). 391–420'deki hediye ürünlerin soluk yer tutucuları yerine gerçek resimler; oynanış değişmedi. Ayrıca kullanılmayan iki içe aktarma silindi (check-up 5 Aralık). Gerçek telefonda denenmedi.
 - 5 Aralık (öneri; `ajans/lokasyon-18-20`; tasarım belgesi 0.62): **20. lokasyon Sade Meyhane, bölüm 571–600** (toplam **600**). Yeni öğe: **sıralı sipariş** (Kemal): birden çok çeşit isteyen bazı müşteriler (kabaca %30) istediklerini sırayla alır; balonda çeşitlerin arasında küçük ok, sıradaki parlak, sonrakiler soluk; sırası gelmeyen top önünden geçer. 571–580'de yalnız iki çeşitliler, 581'den Meraklı da. Bölümü kuran çözücü sırayı bilir. 571'de "Yeni!" penceresi. 581–590 dörtlü takımlar döner, 591–600 zirve: altı öğe birden. 600 çok zor, sandıklı; Sürekli Mod en üst dilimi (591–600) alır. Hediye ürün: **Sıcak tahin helvası** (575; çizimi gelene kadar soluk yer tutucu). Sayılar ve renkler DENEME. 0–570'in dizilimi değişmedi. Gerçek telefonda denenmedi.
 - 5 Aralık (öneri; `ajans/lokasyon-18-20`; tasarım belgesi 0.61): **19. lokasyon Kuzey Sırtı, bölüm 541–570** (toplam 570). Yeni öğe: **bağlı sütunlar** (Kemal): yan yana iki sütun zincirle bağlı; birine dokununca ikisinin de en üstteki topu banda gider; bağ 541–550'de 4, 551'den 6 müşteri karşılanınca kopar. Kilitli sütun bağlı olmaz. Bölümü kuran çözücü bağı bilir. 541'de "Yeni!" penceresi. 541–550'de yön değiştiren bant seyrek (2,5 turda bir); 551'den her bölümde en çok dört öğe, iki takım döner. Hediye ürün: **Keçi sütlü** (545; çizimi gelene kadar soluk yer tutucu). Sayılar ve renkler DENEME. 0–540'ın dizilimi değişmedi. Gerçek telefonda denenmedi.
@@ -388,7 +389,7 @@ KKM dosyasındaki ilk risk "motivasyon düşer". Bunun için:
 
 ## Sonra (ilk sürümde yok; sırası Kemal'le)
 
-- Aylık temalar ve etkinlikler (Kemal, 5 Kasım: "ondan sonra aylık temalar falan yaparız etkinlikler olur").
+- Aylık temalar ve etkinlikler (Kemal, 5 Kasım: "ondan sonra aylık temalar falan yaparız etkinlikler olur"): geldi (5 Aralık, öneri; tasarım belgesi 0.63). Sırada: Kemal'in adları (etkinlik temaları), kostüm ödülü (çizim gelince), 2028'in bayram tarihleri.
 
 Not (5 Kasım 2026): sandık, market, altın ve yeni malzeme kazanma artık "Neredeyiz"deki kazanç sırasında (tasarım belgesi 0.25).
 
@@ -439,6 +440,7 @@ Not (5 Kasım 2026): sandık, market, altın ve yeni malzeme kazanma artık "Ner
 
 ## Kemal'in kararını bekleyenler
 
+- Aylık tema ve etkinlikler (5 Aralık; tasarım belgesi 0.63): tente çizgileri değişsin mi (şimdi değişmiyor, süs altta); aylık tema satın alınan temanın üstüne gelsin mi (şimdi yalnız "Dükkân"ta); etkinlik takvimi ve ürünleri, 5 bölüm, +1 müşteri, 20 para, renkler (DENEME); 23 Nisan / 19 Mayıs / 30 Ağustos etkinlik olsun mu; etkinlik temalarının adları; kostüm ödülü için çizim.
 - 20. lokasyon (5 Aralık; tasarım belgesi 0.62): sıralı siparişin adı; ne kadar müşterinin sıralı olduğu (%30), 581'den Meraklı'nın da sıralı olabilmesi; 571–580 / 581–590 takımları; 591–600'de altı öğenin birden gelmesi (planın "3–4 öğe" önerisinden fazla); Sıcak tahin helvası'nın bölümü (575), rengi ve çizimi (şimdilik yer tutucu); lokasyonun rengi. Hepsi DENEME ("kolay / zor / tamam").
 - 18–20'nin üç hediye ürününün çizimleri (Kola, Keçi sütlü, Sıcak tahin helvası): şimdilik soluk yer tutucu; Canva çizimi gelince aynı adla değişir.
 - 19. lokasyon (5 Aralık; tasarım belgesi 0.61): bağlı sütunların adı; bağın kaç müşteride koptuğu (541–550'de 4, 551'den 6); buzlu topta ikisinin birlikte çatlaması; 541–550'de yön değiştiren bandın 2,5 turda bir olması; 551'den dönen iki takım (her bölümde en çok dört öğe); Keçi sütlü'nün bölümü (545), rengi ve çizimi (şimdilik yer tutucu); lokasyonun rengi. Hepsi DENEME ("kolay / zor / tamam").
@@ -454,7 +456,7 @@ Not (5 Kasım 2026): sandık, market, altın ve yeni malzeme kazanma artık "Ner
 - Bölümlerin zorluk artışı: 22 Ekim'de yavaşlatıldı (adım yaklaşık yarıya indi); yeni tablo yine deneme, Kemal oynayıp söyler.
 - Yıldız ölçüsü. Şimdilik deneme: puana göre (en yüksek olası puanın %70'i 2 yıldız, %90'ı 3 yıldız; kazanınca en az 1). Kemal (22 Ekim): "Sonra bakariz simdiki kalsin".
 - Bir topun puanı (şimdilik deneme değeri 10; yalnız oranlar önemli olduğu için yıldızı etkilemez).
-- Hangi sezon.
+- Hangi sezon: aylık temalar geldi (0.63); her ay kendi görünüşü.
 - Açıklama, fikir notları, karakter adları, ürün adları.
 - Müzik.
 

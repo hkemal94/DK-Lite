@@ -134,6 +134,22 @@ değerleri. Ürün yazılmaz: çeşitler oyuncunun açtığı ürünlerle eşlen
 - `hamleSiniri`: Sürekli Mod'daki gibi hamle sınırı açık mı (`true` / `false`; DENEME).
 - `aciklama`: yalnız okuyan için not.
 
+### `takvim` (aylık tema ve etkinlikler; tasarım belgesi 0.63)
+Kemal, 5 Aralık 2026: her ay bir tema (yalnız görünüm), etkinlik şenlik aylarında, ayın tamamı. Sayılar, renkler ve
+takvim DENEME, Kemal onaylamadı.
+- `aylar`: 12 satır, sırayla (`ay` 1–12). `mevsim`, `hava`: not (künyeden: kışın poyraz, baharda sis, sonbaharda lodos).
+  `sus`: `kar` | `sis` | `cicek` | `gunes` | `yaprak` | `yildiz` | `seker` | `bayrak` (çizimi kodda; yeni süs ekipten).
+  `renk`: `zemin`, `zeminAcik`, `zeminKoyu` (oyun ekranının zemini), `bant`, `bant2` (bandın açık çizgisi), `bantYan`,
+  `sus` (zemindeki soluk süs), `dizi1`, `dizi2` (tentenin altındaki süs dizisi); hepsi `#rrggbb`.
+- `etkinlik`: `bolumSayisi` (etkinlik dizisinde kaç bölüm; 5), `musteriArtis` (her bölümde günlük bölüme göre kaç
+  fazla müşteri; 1), `para` (her bölüm ilk kez kazanılınca; 20). Zorluğun gerisi `gunluk`'ten.
+- `etkinlikler`: `{ ay: "YYYY-AA", gun, not, urun, tema }`. `gun`: `yilbasi` | `ramazan-bayrami` | `kurban-bayrami` |
+  `cumhuriyet-bayrami` (ekranda takvimdeki adı; yeni gün için ekipten kod). Bir ayda en çok bir etkinlik. `urun`: var olan
+  bir ürün. `tema`: `etkinlikTemalari`'ndan. `not` yalnız okuyan için (bayramın günleri). Dini bayramların günü yıldan
+  yıla değişir: liste yıl yıl yazılır.
+- `etkinlikTemalari`: `{ id: "etk-…", ad, sus, renk }` (`renk` aylarınki gibi). Etkinlik ayında ayın teması yerine gelir;
+  son bölümün ödülü olarak mağazada seçilebilir. `ad` Kemal'in (şimdilik `[YER TUTUCU: …]`); İngilizcesi `src/dil.ts`'e.
+
 ## Panelin yapamayacakları (ekip yapar)
 
 - Yeni çizim (ürün, kostüm, lokasyon resmi) üretmek: Canva'da çizilir, sonra panelden seçilir/yüklenir.

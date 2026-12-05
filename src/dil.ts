@@ -298,4 +298,23 @@ const EN: Record<string, string> = {
   'Aç': 'Unlock',
   'Kod yanlış.': 'Wrong code.',
   'Deneme modu açık': 'Test mode on',
+  // Aylık tema ve etkinlik (Kemal, 5 Aralık 2026; tasarım belgesi 0.63). Gün adları gerçek takvimden.
+  'Etkinlik': 'Event',
+  'Etkinlik {0}/{1}': 'Event {0}/{1}',
+  'Yılbaşı': "New Year's",
+  'Ramazan Bayramı': 'Eid al-Fitr',
+  'Kurban Bayramı': 'Eid al-Adha',
+  'Cumhuriyet Bayramı': 'Republic Day',
+  'Bu ay boyunca açık. Her bölümde bu ürün gelir.': 'Open all month. This product comes in every level.',
+  'Son bölümün ödülü': 'Reward for the last level',
+  'Ödül alındı': 'Reward claimed',
+  'Etkinlik tamam. Bölümleri yeniden oynayabilirsin.': 'Event complete. You can replay the levels.',
+  'Yeni tema!': 'New theme!',
+  "Mağaza → Temalar'dan seçebilirsin.": 'Pick it in Shop → Themes.',
+  'Deneme tarihi': 'Test date',
+  // Etkinlik temalarının adları Kemal'in (ayar dosyası takvim.etkinlikTemalari); şimdilik yer tutucu.
+  '[YER TUTUCU: yılbaşı teması]': "[PLACEHOLDER: New Year's theme]",
+  '[YER TUTUCU: Ramazan Bayramı teması]': '[PLACEHOLDER: Eid al-Fitr theme]',
+  '[YER TUTUCU: Kurban Bayramı teması]': '[PLACEHOLDER: Eid al-Adha theme]',
+  '[YER TUTUCU: Cumhuriyet Bayramı teması]': '[PLACEHOLDER: Republic Day theme]',
 };
