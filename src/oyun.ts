@@ -15,6 +15,8 @@ import {
   BOZULAN_BANT_KATI,
   BOZULAN_SUTUN_KATI,
   YON_UYARI_TURU,
+  bagliSutunMusteri,
+  BAGLI_SUTUN_BOLUMU,
   kilitliBantYeri,
   KISI_YAS,
   CAN_FIYATI,
@@ -237,6 +239,9 @@ const KILIT_SVG =
 // Yön değiştiren bandın yön oku (ekibin basit çizimi): saat yönünde dönen ok; bant ters dönünce aynası.
 const YON_SVG =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.2A6.8 6.8 0 1 1 5.2 12" fill="none" stroke="#4a2a12" stroke-width="5.2" stroke-linecap="round"/><path d="M12 5.2A6.8 6.8 0 1 1 5.2 12" fill="none" stroke="#ffd23f" stroke-width="2.4" stroke-linecap="round"/><path d="M1.6 12.6h7.2L5.2 7z" fill="#ffd23f" stroke="#4a2a12" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+// Bağlı sütunların bağı (ekibin basit çizimi): iki halkalı kısa zincir.
+const BAG_SVG =
+  '<svg viewBox="0 0 48 20" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="4" width="20" height="12" rx="6" fill="none" stroke="#4a2a12" stroke-width="5.2"/><rect x="26" y="4" width="20" height="12" rx="6" fill="none" stroke="#4a2a12" stroke-width="5.2"/><rect x="2" y="4" width="20" height="12" rx="6" fill="none" stroke="#ffd23f" stroke-width="2.4"/><rect x="26" y="4" width="20" height="12" rx="6" fill="none" stroke="#ffd23f" stroke-width="2.4"/><rect x="15" y="7" width="18" height="6" rx="3" fill="#ffd23f" stroke="#4a2a12" stroke-width="1.6"/></svg>';
 // Yeni öğe pencerelerinde ne yaptığını anlatan tek satır (ad değil; adlar [Kemal]).
 const TANITIM_YAZISI: Record<YeniOge, string> = {
   buzlu: t('Buzlu topa iki kez dokun: buz çözülür, sonra gönderebilirsin.'),
@@ -251,6 +256,8 @@ const TANITIM_YAZISI: Record<YeniOge, string> = {
   'cabuk-bozulan': t('Halkalı top çabuk bozulur: bantta öbürlerinden hızlı erir, sütunun en üstünde beklerken de süresi işler.'),
   // Yön değiştiren bant (Kemal, 5 Aralık 2026). Adı [Kemal].
   'yon-bant': t('Bant arada yön değiştirir; ok yanıp sönünce bant az sonra öbür yöne döner.'),
+  // Bağlı sütunlar (Kemal, 5 Aralık 2026). Adı [Kemal].
+  'bagli-sutun': t('Bağlı sütunlar birlikte gider: birine dokununca ikisinin de en üstteki topu banda gider. Bağ {0} müşteri karşılanınca kopar.', bagliSutunMusteri(BAGLI_SUTUN_BOLUMU) ?? 1),
 };
 // Yardımcı simgeleri (ekibin basit çizimleri; koyu kahve hat, canlı dolgu).
 const YARDIMCI_SVG: Record<Yardimci, string> = {
@@ -460,6 +467,8 @@ export class Oyun {
   private bantYonu = 1;
   private yonTuru = 0;
   private yonEller: HTMLDivElement[] = []; // tezgâhın önündeki iki yön oku
+  // Bağlı sütunlar (tasarım belgesi 0.61): iki sütunun arasındaki bağ (bağ yoksa ya da koptuysa null).
+  private bagEl: HTMLDivElement | null = null;
   private toplar: Top[] = [];
   private kayma = 0; // bandın dönüşü (çevre boyunca)
   private sonAn = 0;
@@ -1423,6 +1432,21 @@ export class Oyun {
         bant.appendChild(yv);
       });
       sahne.appendChild(bant);
+    } else if (oge === 'bagli-sutun') {
+      // İki küçük sütun, en üstlerinde birer top; aralarında bağ ve kopmasına kalan müşteri.
+      const ikili = document.createElement('div');
+      ikili.className = 'tanitim-bagli';
+      [0, 1].forEach((j) => {
+        const sut = document.createElement('div');
+        sut.className = 'tanitim-sutun';
+        sut.appendChild(this.topElKur(this.bolum.urunler[j] ?? ilk, 46));
+        ikili.appendChild(sut);
+      });
+      const bag = document.createElement('div');
+      bag.className = 'sutun-bag tanitim-bag';
+      bag.innerHTML = `${BAG_SVG}<span>${bagliSutunMusteri(BAGLI_SUTUN_BOLUMU) ?? 1}</span>`;
+      ikili.appendChild(bag);
+      sahne.appendChild(ikili);
     } else if (oge === 'kilitli-bant' || oge === 'kilitli-bant-tur') {
       // Bandın bir parçası: iki dolu yer, ortada kilitli yer (rozetinde müşteri sayısı ya da tur halkası).
       const bant = document.createElement('div');
@@ -1563,6 +1587,14 @@ export class Oyun {
 
     for (const el of this.sutunEller) el.remove();
     this.sutunEller = this.sutunlar.map((_, i) => this.sutunElKur(i));
+    this.bagEl?.remove();
+    this.bagEl = null;
+    if (this.bolum.bagliSutun) {
+      this.bagEl = document.createElement('div');
+      this.bagEl.className = 'sutun-bag';
+      this.bagEl.innerHTML = `${BAG_SVG}<span></span>`;
+      this.sahne.appendChild(this.bagEl);
+    }
     this.kilitGuncelle();
 
     this.yerlesimHesapla();
@@ -2114,6 +2146,7 @@ export class Oyun {
 
   // Kilitli sütunun görünüşü: kilit ve kaç müşteri kaldığı; açılınca kilit uçar.
   private kilitGuncelle() {
+    this.bagGuncelle();
     this.sutunEller.forEach((el, i) => {
       const kilitli = this.kilitliMi(i);
       const vardi = el.classList.contains('kilitli-sutun');
@@ -2133,6 +2166,40 @@ export class Oyun {
         window.setTimeout(() => k?.remove(), 700);
       }
     });
+  }
+
+  // ---------- Bağlı sütunlar (tasarım belgesi 0.61; Kemal, 5 Aralık 2026) ----------
+  // Bağ kopmadıysa bağlı sütunun eşi (yoksa -1).
+  private bagEsi(sutunNo: number): number {
+    const b = this.bolum.bagliSutun;
+    if (!b || this.karsilanan >= b.musteri) return -1;
+    return sutunNo === b.sutunlar[0] ? b.sutunlar[1] : sutunNo === b.sutunlar[1] ? b.sutunlar[0] : -1;
+  }
+
+  // Bağ iki sütunun üst kenarında, aralarında durur; ortasındaki rozette kopmasına kalan müşteri. Kopunca uçar.
+  private bagGuncelle() {
+    const b = this.bolum?.bagliSutun;
+    const el = this.bagEl;
+    if (!b || !el || !this.y) return;
+    const bagli = this.karsilanan < b.musteri;
+    b.sutunlar.forEach((i) => this.sutunEller[i]?.classList.toggle('bagli-sutun', bagli));
+    if (!bagli) {
+      if (!el.classList.contains('koptu')) {
+        el.querySelector('span')!.textContent = '0';
+        el.classList.add('koptu');
+        window.setTimeout(() => el.remove(), 700);
+        this.bagEl = null;
+      }
+      return;
+    }
+    const { sutunGenislik, sutunlarUst } = this.y;
+    const [a, c] = b.sutunlar;
+    const sol = 12 + sutunGenislik * (a + 0.5);
+    const sag = 12 + sutunGenislik * (c + 0.5);
+    el.style.left = `${sol}px`;
+    el.style.width = `${sag - sol}px`;
+    el.style.top = `${sutunlarUst - 9}px`;
+    el.querySelector('span')!.textContent = String(Math.max(0, b.musteri - this.karsilanan));
   }
 
   // ---------- Kilitli bant yeri (tasarım belgesi 0.56; Kemal, 5 Aralık 2026) ----------
@@ -2284,7 +2351,6 @@ export class Oyun {
   private gonder(sutunNo: number) {
     if (!this.oynuyor()) return;
     const sutun = this.sutunlar[sutunNo];
-    const ozel = this.ozel[sutunNo];
     if (sutun.length === 0) return;
     // Kilitli sütun: açılana dek sallanır.
     if (this.kilitliMi(sutunNo)) {
@@ -2293,34 +2359,68 @@ export class Oyun {
       this.sutunEller[sutunNo].classList.add('sars');
       return;
     }
-    // En üstteki top buzluysa dokunuş buzu kırar (BUZ_DOKUNUS dokunuşta çözülür).
-    const ust = ozel[ozel.length - 1];
-    if (ust.buz > 0) {
+    // Bağlı sütunlar (tasarım belgesi 0.61): bağ kopmadıysa eşi de birlikte gider (önce dokunulan, sonra eşi).
+    const es = this.bagEsi(sutunNo);
+    const grup = es >= 0 && this.sutunlar[es].length > 0 ? [sutunNo, es] : [sutunNo];
+    // En üstteki top buzluysa dokunuş buzu kırar (BUZ_DOKUNUS dokunuşta çözülür). Bağlı sütunlarda
+    // ikisinin buzu birlikte çatlar; ikisi de buzsuz olunca ikisi birlikte gider.
+    const buzlu = grup.filter((i) => this.ozel[i][this.ozel[i].length - 1].buz > 0);
+    if (buzlu.length > 0) {
       if (!this.hamleVarMi()) return;
       this.hamle++;
       this.hamleCiz();
-      ust.buz--;
-      ust.gizli = false;
-      this.sutunlariCiz(sutunNo);
-      const t = this.sutunEller[sutunNo].querySelector('.top');
-      t?.classList.add(ust.buz > 0 ? 'catladi' : 'cozuldu');
+      for (const i of buzlu) {
+        const ust = this.ozel[i][this.ozel[i].length - 1];
+        ust.buz--;
+        ust.gizli = false;
+        this.sutunlariCiz(i);
+        const t = this.sutunEller[i].querySelector('.top');
+        t?.classList.add(ust.buz > 0 ? 'catladi' : 'cozuldu');
+      }
       return;
     }
-    const obek = this.gidecek(sutunNo);
-    if (obek === 0) return;
     const bosYuvalar: number[] = [];
     this.yuvalar.forEach((t, i) => {
       if (!t && !this.yuvaKilitliMi(i)) bosYuvalar.push(i);
     });
-    const giden = Math.min(obek, bosYuvalar.length);
-    if (giden > 0 && !this.hamleVarMi()) return;
-    if (giden === 0) {
+    // Her sütundan kaç top gider: bantta yer kaldıkça.
+    let yer = bosYuvalar.length;
+    const gidenler = grup.map((i) => {
+      const g = Math.min(this.gidecek(i), yer);
+      yer -= g;
+      return g;
+    });
+    if (gidenler[0] === 0) {
       this.sutunEller[sutunNo].classList.remove('sars');
       void this.sutunEller[sutunNo].offsetWidth;
       this.sutunEller[sutunNo].classList.add('sars');
       return;
     }
+    if (!this.hamleVarMi()) return;
+    this.hamle++;
+    // Dondurmacı kısa bir tepki verir; ayarlarda açıksa telefon hafifçe titrer.
+    this.dondurmaciEl.classList.remove('tepki');
+    void this.dondurmaciEl.offsetWidth;
+    this.dondurmaciEl.classList.add('tepki');
+    if (this.ayarlar.titresim && 'vibrate' in navigator) {
+      try {
+        navigator.vibrate(15);
+      } catch {
+        // Titreşim yoksa sessizce geçilir.
+      }
+    }
+    grup.forEach((i, j) => {
+      if (gidenler[j] > 0) this.sutundanBanda(i, gidenler[j], bosYuvalar);
+    });
+    this.sayaclariCiz();
+  }
 
+  // Bir sütunun en üstündeki `giden` top banda uçar: sütunun önüne en yakın boş yuvalara (seçilen yuvalar
+  // `bosYuvalar`dan çıkar). Doğru gönderim seriyi büyütür, boşa giden top puan götürür (her sütun için ayrı).
+  private sutundanBanda(sutunNo: number, giden: number, bosYuvalar: number[]) {
+    const sutun = this.sutunlar[sutunNo];
+    const ozel = this.ozel[sutunNo];
+    const obek = this.gidecek(sutunNo);
     // Sütunun önüne en yakın boş yuvalar seçilir.
     const giris = this.enYakinYol(
       { x: this.sutunTopNoktasi(sutunNo, 0).x, y: this.y.bantY + this.y.bantY2 + 40 },
@@ -2332,6 +2432,7 @@ export class Oyun {
       return Math.min(s, this.y.cevre - s);
     };
     bosYuvalar.sort((a, b) => uzaklik(a) - uzaklik(b));
+    const secilen = bosYuvalar.splice(0, giden);
 
     const an = this.oyunAn;
     // Doğru mu: gönderilen şeyi görünen bir müşteri hâlâ istiyor mu (bantta ve
@@ -2358,18 +2459,6 @@ export class Oyun {
       this.bosaTop++;
       this.puan = Math.max(0, this.puan - BOSA_TOP_CEZASI);
       this.ucanYazi(sutunUstu.x, sutunUstu.y - 20, `−${BOSA_TOP_CEZASI}`, 'ucan-ceza');
-    }
-    this.hamle++;
-    // Dondurmacı kısa bir tepki verir; ayarlarda açıksa telefon hafifçe titrer.
-    this.dondurmaciEl.classList.remove('tepki');
-    void this.dondurmaciEl.offsetWidth;
-    this.dondurmaciEl.classList.add('tepki');
-    if (this.ayarlar.titresim && 'vibrate' in navigator) {
-      try {
-        navigator.vibrate(15);
-      } catch {
-        // Titreşim yoksa sessizce geçilir.
-      }
     }
     for (let k = 0; k < giden; k++) {
       const cesit = sutun.pop()!;
@@ -2398,7 +2487,7 @@ export class Oyun {
         el,
         cesit,
         durum: 'ucuyor',
-        yuva: bosYuvalar[k],
+        yuva: secilen[k],
         baslangic: an,
         nereden,
         musteri: -1,
@@ -2416,7 +2505,6 @@ export class Oyun {
       sutun.unshift(this.sakli[this.sakliSira++]);
     }
     this.sutunlariCiz(sutunNo, giden, obek);
-    this.sayaclariCiz();
   }
 
   // Ekranda kısa süre yukarı uçup kaybolan yazı ya da simge (puan, seri, kalp, üzgün yüz).

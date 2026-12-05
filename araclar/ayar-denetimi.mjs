@@ -187,10 +187,20 @@ else {
   const enKisa = Math.min(...yb.dilimler.map((x) => x.tur));
   if (!(typeof yb.uyariTur === 'number' && yb.uyariTur >= 0 && yb.uyariTur < enKisa)) sorun('bolumler.yeniOgeler.yonBant.uyariTur', 'en kısa dilimin turundan küçük, 0 ya da pozitif olmalı');
 }
+// Bağlı sütunlar (tasarım belgesi 0.61): dilimler artan sırada, "musteri" pozitif tam sayı.
+const bs = y.bagliSutun;
+if (!bs || !pozitif(bs.bolum) || bs.bolum > a.bolumSayisi) sorun('bolumler.yeniOgeler.bagliSutun', `bölüm 1 ile ${a.bolumSayisi} arasında olmalı`);
+else if (!Array.isArray(bs.dilimler) || !bs.dilimler.length) sorun('bolumler.yeniOgeler.bagliSutun.dilimler', 'en az bir dilim olmalı');
+else bs.dilimler.forEach((x, i) => {
+  const yer = `bolumler.yeniOgeler.bagliSutun.dilimler[${i}]`;
+  if (!pozitif(x.bolumden) || x.bolumden < bs.bolum) sorun(yer, `"bolumden" ${bs.bolum} ya da sonrası olmalı`);
+  if (i > 0 && x.bolumden <= bs.dilimler[i - 1].bolumden) sorun(yer, '"bolumden" artan sırada olmalı');
+  if (!pozitif(x.musteri)) sorun(yer, '"musteri" pozitif tam sayı olmalı');
+});
 // Öğelerin birlikteliği (tasarım belgesi 0.58): dilimler artan sırada; her dilimde en az bir takım, takımda
 // bilinen öğeler, aynı öğe iki kez yok.
 const bi = y.birlikte;
-const BIRLIKTE_OGELER = ['ucCesit', 'kilitliBant', 'cabukBozulan', 'yonBant'];
+const BIRLIKTE_OGELER = ['ucCesit', 'kilitliBant', 'cabukBozulan', 'yonBant', 'bagliSutun'];
 if (!bi || !Array.isArray(bi.dilimler)) sorun('bolumler.yeniOgeler.birlikte.dilimler', 'liste olmalı');
 else bi.dilimler.forEach((x, i) => {
   const yer = `bolumler.yeniOgeler.birlikte.dilimler[${i}]`;

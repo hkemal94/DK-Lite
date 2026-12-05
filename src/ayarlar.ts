@@ -606,7 +606,7 @@ export const BOZULAN_FAZLA_ORANI: number = CABUK_BOZULAN.fazlaOrani; // DENEME: 
 // takımları ("ogeler") bölümden bölüme sırayla döner (481–490 ikili, 491'den üçü). Takımda olmayan öğe o
 // bölümde gelmez. Dilimden önceki bölümlerde (0–480) bir şey değişmez: öğeler kendi eşikleriyle gelir.
 // Sürekli Mod son dilimi alır (SONSUZ_OGE_NO ile çağrılır). Takımlar ve dilimler DENEME, Kemal onaylamadı.
-export type BirlikteOge = 'ucCesit' | 'kilitliBant' | 'cabukBozulan' | 'yonBant';
+export type BirlikteOge = 'ucCesit' | 'kilitliBant' | 'cabukBozulan' | 'yonBant' | 'bagliSutun';
 const BIRLIKTE: { bolumden: number; ogeler: string[][] }[] = YENI_OGE.birlikte.dilimler;
 export const BIRLIKTE_BOLUMU: number = BIRLIKTE[0]?.bolumden ?? Infinity;
 // Bölümün öğe takımı (dilimden önce null: eski kural).
@@ -637,8 +637,22 @@ export function yonDegisimTuru(no: number): number | null {
   return d && d.tur > 0 ? d.tur : null;
 }
 
+// Bağlı sütunlar (19. lokasyon, 541. bölümden; Kemal, 5 Aralık 2026). Yan yana iki sütun bağlı başlar: birine
+// dokununca ikisinin de en üstteki topu banda gider (buz da ikisinde birlikte çatlar). Kilitli sütun bağlı olmaz.
+// Belli sayıda müşteri karşılanınca bağ kopar. Bölümü kuran çözücü bağlı sütunu "tek hamlede iki top" diye bilir.
+// Dilimler ayar dosyasında; sayılar DENEME, Kemal onaylamadı. Adı [Kemal].
+const BAGLI_SUTUN = YENI_OGE.bagliSutun;
+export const BAGLI_SUTUN_BOLUMU: number = BAGLI_SUTUN.bolum;
+// Bölümde bağın kaç müşteri karşılanınca koptuğu (bağlı sütun yoksa null). Sürekli Mod son dilimi alır.
+export function bagliSutunMusteri(no: number): number | null {
+  if (no < BAGLI_SUTUN_BOLUMU || !birlikteAcik(no, 'bagliSutun')) return null;
+  let d: (typeof BAGLI_SUTUN.dilimler)[number] | null = null;
+  for (const x of BAGLI_SUTUN.dilimler) if (no >= x.bolumden) d = x;
+  return d && d.musteri > 0 ? d.musteri : null;
+}
+
 // Mahallenin ilk bölümünde "Yeni!" penceresiyle tanıtılan öğe.
-export type YeniOge = 'buzlu' | 'gizli' | 'aceleci' | 'kilitli' | 'uc-cesit' | 'kilitli-bant' | 'kilitli-bant-tur' | 'cabuk-bozulan' | 'yon-bant';
+export type YeniOge = 'buzlu' | 'gizli' | 'aceleci' | 'kilitli' | 'uc-cesit' | 'kilitli-bant' | 'kilitli-bant-tur' | 'cabuk-bozulan' | 'yon-bant' | 'bagli-sutun';
 export function bolumdeTanitilanOge(no: number): YeniOge | null {
   if (no === BUZLU_TOP_BOLUMU) return 'buzlu';
   if (no === GIZLI_TOP_BOLUMU) return 'gizli';
@@ -649,6 +663,7 @@ export function bolumdeTanitilanOge(no: number): YeniOge | null {
   if (no === KILITLI_BANT_TUR_BOLUMU) return 'kilitli-bant-tur';
   if (no === CABUK_BOZULAN_BOLUMU) return 'cabuk-bozulan';
   if (no === YON_BANT_BOLUMU) return 'yon-bant';
+  if (no === BAGLI_SUTUN_BOLUMU) return 'bagli-sutun';
   return null;
 }
 

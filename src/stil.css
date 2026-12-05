@@ -2912,3 +2912,49 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 .tanitim-yon { position: relative; bottom: auto; width: 40px; height: 40px; }
 .tanitim-yon svg { animation: tanitim-yon-don 2.4s steps(1, end) infinite; }
 @keyframes tanitim-yon-don { 50% { transform: scaleX(-1); } }
+
+/* Bağlı sütunlar (tasarım belgesi 0.61): iki sütunun üst kenarında aralarına uzanan zincir, ortasında kopmasına
+   kalan müşteri (kilitli bant yerindeki mor rozet gibi). Bağlı sütunların kenarı sarı. Kopunca yukarı uçar. */
+.sutun-bag {
+  position: absolute;
+  z-index: 3;
+  height: 18px;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 2px 0 rgba(40, 14, 60, 0.35));
+}
+.sutun-bag svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sutun-bag span {
+  position: relative;
+  min-width: 20px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--mor);
+  color: #fff;
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 17px;
+  border: 1.5px solid var(--hat);
+  text-align: center;
+}
+.sutun-bag span:empty { display: none; }
+.sutun-bag.koptu { animation: sutun-bag-kop 0.7s ease-in forwards; }
+@keyframes sutun-bag-kop { 30% { transform: translateY(-20%) scale(1.15); } 100% { transform: translateY(-160%) scale(0.6); opacity: 0; } }
+.sutun.bagli-sutun { box-shadow: inset 0 0 0 3px #ffd23f, inset 0 -6px 0 rgba(150, 100, 50, 0.35), 0 4px 0 rgba(78, 36, 112, 0.3); }
+.tanitim-bagli { position: relative; display: flex; gap: 14px; }
+.tanitim-sutun {
+  width: 64px;
+  height: 84px;
+  border-radius: 12px;
+  border: 3px solid var(--hat);
+  box-shadow: inset 0 0 0 3px #ffd23f;
+  background: linear-gradient(90deg, #e2bf8d, #efd5ad 50%, #e2bf8d);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 8px;
+}
+.tanitim-sutun .top { position: relative; }
+.tanitim-bag { left: 32px; right: 32px; top: -9px; }

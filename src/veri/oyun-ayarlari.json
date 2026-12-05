@@ -1,7 +1,7 @@
 {
   "aciklama": "DK Lite oyun ayarları. KKM'deki panel bu dosyayı düzenler; değişiklik öneri (PR) olarak gelir, Kemal birleştirince oyuna girer. Biçimi: docs/ayar-dosyasi.md. Sayıların çoğu DENEME değeridir.",
   "surum": 1,
-  "bolumSayisi": 540,
+  "bolumSayisi": 570,
   "lokasyon": {
     "bolumSayisi": 30,
     "acmaYildizi": 75,
@@ -77,6 +77,10 @@
       {
         "ad": "Liman Balık Hali",
         "renk": "#1d6f6a"
+      },
+      {
+        "ad": "Kuzey Sırtı",
+        "renk": "#6b7f99"
       }
     ]
   },
@@ -278,6 +282,12 @@
       "ad": "Kola",
       "tur": "icecek",
       "renk": "#4a2a1c"
+    },
+    {
+      "id": "keci-sutlu",
+      "ad": "Keçi sütlü",
+      "tur": "dondurma",
+      "renk": "#f4efe2"
     }
   ],
   "baslangicUrunleri": [
@@ -405,6 +415,10 @@
     {
       "urun": "kola",
       "bolum": 515
+    },
+    {
+      "urun": "keci-sutlu",
+      "bolum": 545
     }
   ],
   "yeniUrun": {
@@ -740,11 +754,33 @@
           {
             "bolumden": 521,
             "tur": 1.5
+          },
+          {
+            "bolumden": 541,
+            "tur": 2.5
+          },
+          {
+            "bolumden": 551,
+            "tur": 1.5
+          }
+        ]
+      },
+      "bagliSutun": {
+        "aciklama": "Bağlı sütunlar (19. lokasyon, Kemal 5 Aralık 2026): yan yana iki sütun bağlı başlar; birine dokununca ikisinin de en üstteki topu banda gider (buz da ikisinde birlikte çatlar). Kilitli sütun bağlı olmaz. 'musteri' kadar müşteri karşılanınca bağ kopar, sütunlar ayrı çalışır. Her dilim 'bolumden' başlar, sonraki dilime kadar sürer; Sürekli Mod son dilimi alır. Sayılar DENEME, Kemal onaylamadı.",
+        "bolum": 541,
+        "dilimler": [
+          {
+            "bolumden": 541,
+            "musteri": 4
+          },
+          {
+            "bolumden": 551,
+            "musteri": 6
           }
         ]
       },
       "birlikte": {
-        "aciklama": "Öğelerin birlikteliği (17. lokasyondan; Kemal 5 Aralık 2026): Meraklı müşteri ('ucCesit'), kilitli bant yeri ('kilitliBant'), çabuk bozulan ürün ('cabukBozulan') ve 18. lokasyondan sonraki yeni öğeler ('yonBant' yön değiştiren bant) aynı bölümlerde, sırayla. Her dilim 'bolumden' başlar, sonraki dilime kadar sürer; 'ogeler' listesindeki takımlar bölümden bölüme sırayla döner (dilimin ilk bölümü ilk takımı alır). Takımda olmayan öğe o bölümde gelmez; takımdaki Meraklı müşteri bölümde en az bir kez gelir. Sürekli Mod son dilimi alır. Takımlar ve dilimler DENEME, Kemal onaylamadı.",
+        "aciklama": "Öğelerin birlikteliği (17. lokasyondan; Kemal 5 Aralık 2026): Meraklı müşteri ('ucCesit'), kilitli bant yeri ('kilitliBant'), çabuk bozulan ürün ('cabukBozulan') ve 18. lokasyondan sonraki yeni öğeler ('yonBant' yön değiştiren bant, 'bagliSutun' bağlı sütunlar) aynı bölümlerde, sırayla. Her dilim 'bolumden' başlar, sonraki dilime kadar sürer; 'ogeler' listesindeki takımlar bölümden bölüme sırayla döner (dilimin ilk bölümü ilk takımı alır). Takımda olmayan öğe o bölümde gelmez; takımdaki Meraklı müşteri bölümde en az bir kez gelir. Sürekli Mod son dilimi alır. Takımlar ve dilimler DENEME, Kemal onaylamadı.",
         "dilimler": [
           {
             "bolumden": 481,
@@ -790,6 +826,33 @@
                 "kilitliBant",
                 "cabukBozulan",
                 "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 541,
+            "ogeler": [
+              [
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 551,
+            "ogeler": [
+              [
+                "ucCesit",
+                "bagliSutun",
+                "yonBant",
+                "kilitliBant"
+              ],
+              [
+                "ucCesit",
+                "bagliSutun",
+                "yonBant",
+                "cabukBozulan"
               ]
             ]
           }
