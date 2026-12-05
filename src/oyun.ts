@@ -12,6 +12,8 @@ import {
   ACELECI_SABIR_ORANI,
   KILIT_ACAN_MUSTERI,
   KILITLI_BANT_BOLUMU,
+  BOZULAN_BANT_KATI,
+  BOZULAN_SUTUN_KATI,
   kilitliBantYeri,
   KISI_YAS,
   CAN_FIYATI,
@@ -241,6 +243,8 @@ const TANITIM_YAZISI: Record<YeniOge, string> = {
   // Kilitli bant yeri (Kemal, 5 Aralık 2026); iki açılma biçimi, iki ayrı tanıtım. Adı [Kemal].
   'kilitli-bant': t('Kilitli bant yerine top konmaz; {0} müşteri karşılanınca açılır.', kilitliBantYeri(KILITLI_BANT_BOLUMU)?.musteri ?? 1),
   'kilitli-bant-tur': t('Kilitli bant yerine top konmaz; bant her tur döndüğünde bir kilit açılır.'),
+  // Çabuk bozulan ürün (Kemal, 5 Aralık 2026). Adı [Kemal].
+  'cabuk-bozulan': t('Halkalı top çabuk bozulur: bantta öbürlerinden hızlı erir, sütunun en üstünde beklerken de süresi işler.'),
 };
 // Yardımcı simgeleri (ekibin basit çizimleri; koyu kahve hat, canlı dolgu).
 const YARDIMCI_SVG: Record<Yardimci, string> = {
@@ -300,6 +304,7 @@ interface Top {
   gec: boolean; // GEC_TOP_TURU'nu geçti: alınırsa puanı düşük
   nereden: Nokta;
   musteri: number; // alınıyorsa hangi müşteri yerine
+  bozulan: boolean; // çabuk bozulan çeşit (451'den): bantta BOZULAN_BANT_KATI kat hızlı erir
 }
 
 interface MusteriYeri {
@@ -1375,6 +1380,12 @@ export class Oyun {
         balon.appendChild(satir);
       });
       sahne.appendChild(balon);
+    } else if (oge === 'cabuk-bozulan') {
+      // Halkalı top: halkanın bir kısmı boşalmış (süresi işliyor).
+      const t = this.topElKur(this.bolum.bozulanCesit ?? ilk, boy);
+      t.classList.add('bozulan');
+      t.style.setProperty('--tazelik', '0.6');
+      sahne.appendChild(t);
     } else if (oge === 'kilitli-bant' || oge === 'kilitli-bant-tur') {
       // Bandın bir parçası: iki dolu yer, ortada kilitli yer (rozetinde müşteri sayısı ya da tur halkası).
       const bant = document.createElement('div');
@@ -2011,6 +2022,12 @@ export class Oyun {
         t.style.left = `${p.x - solX - boy / 2}px`;
         t.style.top = `${p.y - y.sutunlarUst - boy / 2}px`;
         if (k < ustBoy) t.classList.add('ustte');
+        // Çabuk bozulan top (451'den): halkası kalan süresini gösterir (yalnız üstteki topun süresi işler).
+        if (!gizli && sutun[sutun.length - 1 - k] === this.bolum.bozulanCesit) {
+          t.classList.add('bozulan');
+          t.dataset.k = String(k);
+          t.style.setProperty('--tazelik', String(this.tazelik(o.yas ?? 0)));
+        }
         el.appendChild(t);
         if (i === kayanSutun && giden > 0) this.kaydir(t, k, giden, oncekiUst);
       }
@@ -2139,6 +2156,66 @@ export class Oyun {
     });
   }
 
+  // ---------- Çabuk bozulan ürün (tasarım belgesi 0.57; Kemal, 5 Aralık 2026) ----------
+  // Kalan süre (1: taze, 0: bozuldu). `yas` tur cinsinden; ömür seçili erime biçiminin turu.
+  // "Bozulma yok"ta bozulmaz: halka dolu durur.
+  private tazelik(yas: number): number {
+    const omur = this.erimeTuru();
+    return omur > 0 ? Math.max(0, Math.min(1, 1 - yas / omur)) : 1;
+  }
+
+  // Sütunun en üstünde (parlak) bekleyen çabuk bozulan topların süresi işler; süresi biten en üstteki
+  // top sütunda erir, ortak saklı sıradan sıradaki top alta gelir. Kilitli sütunda süre işlemez.
+  private sutunBozulmasi(dTur: number): boolean {
+    const b = this.bolum.bozulanCesit;
+    const omur = this.erimeTuru();
+    if (b === undefined || omur <= 0 || dTur <= 0) return false;
+    let eridi = false;
+    this.sutunlar.forEach((sutun, i) => {
+      if (sutun.length === 0 || this.kilitliMi(i)) return;
+      const ozel = this.ozel[i];
+      const ust = Math.min(sutun.length, Math.max(1, this.gidecek(i)));
+      for (let k = 0; k < ust; k++) {
+        const j = sutun.length - 1 - k;
+        if (sutun[j] !== b) continue;
+        ozel[j].yas = (ozel[j].yas ?? 0) + dTur * BOZULAN_SUTUN_KATI;
+        this.sutunEller[i]
+          .querySelector<HTMLDivElement>(`.top.bozulan[data-k="${k}"]`)
+          ?.style.setProperty('--tazelik', String(this.tazelik(ozel[j].yas!)));
+      }
+      const j = sutun.length - 1;
+      if (sutun[j] === b && (ozel[j].yas ?? 0) >= omur) {
+        this.sutundaErit(i);
+        eridi = true;
+      }
+    });
+    return eridi;
+  }
+
+  private sutundaErit(i: number) {
+    const sutun = this.sutunlar[i];
+    const ozel = this.ozel[i];
+    const boy = this.y.sutunTopBoyu - 4;
+    const p = this.sutunTopNoktasi(i, 0);
+    const cesit = sutun.pop()!;
+    ozel.pop();
+    // Eriyen top yerinde solup küçülerek kaybolur (bantta erimeyle aynı süre).
+    const el = this.topElKur(cesit, boy);
+    el.classList.add('bozulan', 'sutunda-eriyor');
+    el.style.setProperty('--tazelik', '0');
+    el.style.left = `${p.x - boy / 2}px`;
+    el.style.top = `${p.y - boy / 2}px`;
+    el.style.animationDuration = `${ERIME_MS}ms`;
+    this.sahne.appendChild(el);
+    window.setTimeout(() => el.remove(), ERIME_MS);
+    if (this.sakliSira < this.sakli.length) {
+      ozel.unshift({ ...this.sakliOzel[this.sakliSira] });
+      sutun.unshift(this.sakli[this.sakliSira++]);
+    }
+    this.sutunlariCiz(i, 1, 1);
+    this.sayaclariCiz();
+  }
+
   private gizliTopElKur(boy: number): HTMLDivElement {
     const el = document.createElement('div');
     el.className = 'top gizli-top';
@@ -2242,7 +2319,8 @@ export class Oyun {
     }
     for (let k = 0; k < giden; k++) {
       const cesit = sutun.pop()!;
-      ozel.pop();
+      const yas = ozel.pop()?.yas ?? 0; // çabuk bozulan topun sütunda geçen süresi bantta sürer
+      const bozulan = cesit === this.bolum.bozulanCesit;
       const nereden = this.sutunTopNoktasi(sutunNo, k); // sütundaki yerinden kalkar
       const el = this.topElKur(cesit, this.y.topBoyu);
       el.classList.add('bantta');
@@ -2257,6 +2335,10 @@ export class Oyun {
         kulah.draggable = false;
         el.prepend(kulah);
       }
+      if (bozulan) {
+        el.classList.add('bozulan');
+        el.style.setProperty('--tazelik', String(this.tazelik(yas)));
+      }
       this.sahne.appendChild(el);
       const top: Top = {
         el,
@@ -2266,8 +2348,9 @@ export class Oyun {
         baslangic: an,
         nereden,
         musteri: -1,
-        tur: 0,
+        tur: bozulan ? yas : 0,
         gec: false,
+        bozulan,
       };
       this.yuvalar[top.yuva] = top;
       this.toplar.push(top);
@@ -2335,7 +2418,8 @@ export class Oyun {
     const erimeTuru = this.erimeTuru();
     for (const t of this.toplar) {
       if (t.durum !== 'bantta') continue;
-      t.tur += adim / y.cevre;
+      t.tur += (adim / y.cevre) * (t.bozulan ? BOZULAN_BANT_KATI : 1);
+      if (t.bozulan) t.el.style.setProperty('--tazelik', String(this.tazelik(t.tur)));
       if (erimeTuru > 0 && t.tur >= erimeTuru) {
         t.durum = 'eriyor';
         t.baslangic = an;
@@ -2352,6 +2436,9 @@ export class Oyun {
         }
       }
     }
+
+    // Çabuk bozulan top sütunun en üstünde beklerken de bozulur; süresi biterse sütunda erir.
+    const sutundaEridi = this.sutunBozulmasi(adim / y.cevre);
 
     // İstediği çeşit önünden geçen müşteri onu alır.
     if (adim > 0) {
@@ -2465,7 +2552,7 @@ export class Oyun {
     if (musteriDegisti) this.musterileriCiz();
     if (musteriDegisti || eridi) this.sayaclariCiz();
 
-    this.sonucBak(eridi);
+    this.sonucBak(eridi || sutundaEridi);
   }
 
   // Sütunda, ortak saklı sırada ve bantta kalan toplar kalan istekleri karşılayabiliyor mu?

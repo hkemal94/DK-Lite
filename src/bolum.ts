@@ -40,7 +40,9 @@ import {
   HEDEF_GENISLIGI,
   HAMLE_PAY_ORANI,
   BUZSUZ_URUNLER,
+  BOZULAN_FAZLA_ORANI,
   BUZLU_TOP_BOLUMU,
+  CABUK_BOZULAN_BOLUMU,
   BUZLU_TOP_ORANI,
   GIZLI_TOP_BOLUMU,
   GIZLI_TOP_ORANI,
@@ -60,6 +62,8 @@ import {
   GUNLUK_ZORLUGU,
   bolumZorlugu,
   kilitliBantYeri,
+  birlikteAcik,
+  birlikteTakimi,
   sonsuzKolaylikEnCok,
   sonsuzZorlugu,
   urunSirasi,
@@ -102,6 +106,8 @@ export interface Bolum {
   kilitliSutun: number; // kilitli başlayan sütun (-1: yok)
   // Kilitli bant yeri (421'den; tasarım belgesi 0.56). Yalnız olan bölümde yazılır; 0–420'de alan yoktur.
   kilitliYer?: KilitliYer;
+  // Çabuk bozulan çeşit (451'den; tasarım belgesi 0.57). Yalnız olan bölümde yazılır; 0–450'de alan yoktur.
+  bozulanCesit?: number;
   hedefHamle: number; // 3 yıldız için en çok hamle (çözücünün yolu + buz + pay)
   // Yalnız sonsuz bölümlerde (tasarım belgesi 0.50): aşama (1'den) ve kurulamayınca kaç kademe
   // kolaylaştığı. Numaralı bölümlerde bu alanlar yoktur.
@@ -114,6 +120,8 @@ export interface Bolum {
 export interface TopOzel {
   buz: number;
   gizli: boolean;
+  // Yalnız oyun sırasında: çabuk bozulan topun sütunun üstünde geçirdiği süre (tur). Bölüm verisinde yok.
+  yas?: number;
 }
 
 type Taslak = Omit<Bolum, 'deneme' | 'sutunOzel' | 'sakliOzel' | 'aceleci' | 'kilitliSutun' | 'kilitliYer' | 'hedefHamle' | 'asama' | 'kolaylik' | 'gunluk'>;
@@ -197,8 +205,11 @@ function bolumTaslagi(no: number, r: Uretec, z: BolumZorlugu = bolumZorlugu(no),
   const n = urunler.length;
   // Üç çeşit isteyen müşteri (391'den; tasarım belgesi 0.52). Eşikten önce üreteçten fazladan sayı
   // çekilmez: 0–390'ın dizilimi değişmez. Tanıtım bölümünde 2. müşteri mutlaka üç çeşit ister.
-  const ucAcik = ogeNo >= UC_CESIT_BOLUMU && n >= 3;
-  const ucTanitim = tanitimNo === UC_CESIT_BOLUMU;
+  // 481'den (üçünün birlikteliği, tasarım belgesi 0.58): takımda yoksa gelmez; takımdaysa 2. müşteri mutlaka
+  // Meraklı (öğe bölümde gerçekten görünsün). Dilimden önce birlikteAcik hep evet, birlikteUc hep hayır.
+  const ucAcik = ogeNo >= UC_CESIT_BOLUMU && n >= 3 && birlikteAcik(ogeNo, 'ucCesit');
+  const birlikteUc = ucAcik && (birlikteTakimi(ogeNo)?.includes('ucCesit') ?? false);
+  const ucZorunlu = tanitimNo === UC_CESIT_BOLUMU || birlikteUc;
   // Müşteriler: art arda gelen iki müşterinin ilk istediği çeşit aynı olmaz.
   const musteriler: Istek[] = [];
   for (let i = 0; i < z.musteri; i++) {
@@ -207,7 +218,7 @@ function bolumTaslagi(no: number, r: Uretec, z: BolumZorlugu = bolumZorlugu(no),
       k = rastgeleTam(r, 0, n - 1);
     }
     const adet = rastgeleTam(r, z.istekEnAz, z.istekEnCok);
-    if (ucAcik && adet >= 3 && ((ucTanitim && i === 1) || r() < UC_CESIT_ORANI)) {
+    if (ucAcik && adet >= 3 && ((ucZorunlu && i === 1) || r() < UC_CESIT_ORANI)) {
       // Üç çeşit: toplam adet üçe bölünür, her birinden en az bir tane.
       let k2 = rastgeleTam(r, 0, n - 1);
       while (k2 === k) k2 = rastgeleTam(r, 0, n - 1);
@@ -235,12 +246,23 @@ function bolumTaslagi(no: number, r: Uretec, z: BolumZorlugu = bolumZorlugu(no),
 
   const toplamlar = new Array(URUNLER.length).fill(0);
   for (const m of musteriler) for (const p of m.parcalar) toplamlar[p.cesit] += p.adet;
+  // Çabuk bozulan çeşit (451'den; tasarım belgesi 0.57): istenen çeşitlerden biri; o çeşitten istenenin
+  // BOZULAN_FAZLA_ORANI kadarı fazladan konur (eriyen topların yerine). Eşikten önce üreteçten sayı
+  // çekilmez: 0–450'nin dizilimi değişmez.
+  let bozulanCesit = -1;
+  if (ogeNo >= CABUK_BOZULAN_BOLUMU && birlikteAcik(ogeNo, 'cabukBozulan')) {
+    const istenen = urunler.filter((c) => toplamlar[c] > 0);
+    bozulanCesit = istenen[rastgeleTam(r, 0, istenen.length - 1)];
+  }
   // Fazla toplar: istenen toplamın FAZLA_TOP_ORANI kadarı, çeşitlere eşit;
   // eşit bölünmeyen artık rastgele çeşitlere birer birer.
   const istenenToplam = toplamlar.reduce((a, b) => a + b, 0);
   const fazla = Math.round(istenenToplam * Math.max(0, FAZLA_TOP_ORANI));
+  // Çabuk bozulan çeşidin payı fazla toplardan ayrılır (toplam top sayısı değişmez; bölüm kurma hızlı kalır).
+  const bozulanEk = bozulanCesit >= 0 ? Math.min(fazla, Math.ceil(toplamlar[bozulanCesit] * Math.max(0, BOZULAN_FAZLA_ORANI))) : 0;
   const fazlaSiralama = karistir(r, urunler.slice());
-  for (let k = 0; k < fazla; k++) toplamlar[fazlaSiralama[k % n]]++;
+  for (let k = 0; k < fazla - bozulanEk; k++) toplamlar[fazlaSiralama[k % n]]++;
+  if (bozulanEk > 0) toplamlar[bozulanCesit] += bozulanEk;
 
   // Bütün toplar tek bir sıraya tek tek karıştırılır. Baştan her sütuna
   // görünen kadar top verilir; kalanı ortak saklı sıradır.
@@ -253,7 +275,7 @@ function bolumTaslagi(no: number, r: Uretec, z: BolumZorlugu = bolumZorlugu(no),
     sutunlar.push(dizi.slice(k, k + boy));
     k += boy;
   }
-  return { no, urunler, bantYeri: z.bantYeri, musteriler, sutunlar, sakli: dizi.slice(k) };
+  return { no, urunler, bantYeri: z.bantYeri, musteriler, sutunlar, sakli: dizi.slice(k), ...(bozulanCesit >= 0 ? { bozulanCesit } : {}) };
 }
 
 // En üstteki aynı çeşitlerin sayısı.
@@ -426,6 +448,15 @@ function bolumuTamamla(b: Taslak, yol: number, o: Uretec, deneme: number, kilitl
   }
   if (tanitimNo === GIZLI_TOP_BOLUMU && !bolum.sutunOzel.some((s) => s.slice(0, -1).some((t) => t.gizli))) bolum.sutunOzel[1][0].gizli = true;
   if (tanitimNo === ACELECI_BOLUMU && !bolum.aceleci.slice(0, 3).some((a) => a)) bolum.aceleci[1] = true;
+  // Çabuk bozulan ürünün tanıtımı: en üstteki halkalı top buzsuz ve açık görünür (yukarıdaki sütunda).
+  if (tanitimNo === CABUK_BOZULAN_BOLUMU) {
+    bolum.sutunlar.forEach((s, i) => {
+      if (i === kilitliSutun || s.length === 0 || s[s.length - 1] !== bolum.bozulanCesit) return;
+      const ust = bolum.sutunOzel[i][s.length - 1];
+      ust.buz = 0;
+      ust.gizli = false;
+    });
+  }
   // Hedef hamle: çözücünün yolu + buz kırma dokunuşları + pay (rahat ayar; DENEME).
   const buzDokunus = [...bolum.sutunOzel.flat(), ...bolum.sakliOzel].reduce((a, t) => a + t.buz, 0);
   bolum.hedefHamle = Math.ceil((yol + buzDokunus) * (1 + HAMLE_PAY_ORANI) * HEDEF_GENISLIGI) + HAMLE_PAY_EN_AZ;
@@ -447,7 +478,10 @@ export function bolumKur(no: number): Bolum {
   // Kilitli bant yeri üreteçten sayı çekmez: 0–420'nin dizilimi değişmez.
   const kilitliYer = kilitSinirla(kilitliBantYeri(no), bolumZorlugu(no).bantYeri);
   for (let deneme = 1; ; deneme++) {
-    const b = bolumTaslagi(no, r);
+    let b = bolumTaslagi(no, r);
+    // Çabuk bozulan ürünün tanıtım bölümünde (451; Kemal, 5 Aralık 2026) halkalı top baştan açık bir
+    // sütunun en üstünde dursun: öyle değilse bu deneme geçilir. Yalnız 451'i etkiler.
+    if (b && no === CABUK_BOZULAN_BOLUMU && !b.sutunlar.some((s, i) => i !== kilitliSutun && s.length > 0 && s[s.length - 1] === b!.bozulanCesit)) b = null;
     const yol = b ? cozumHamlesi(b, kilitliSutun, kilitliYer) : null;
     if (b && yol !== null) {
       const bolum = bolumuTamamla(b, yol, o, deneme, kilitliSutun, no, no, kilitliYer);
