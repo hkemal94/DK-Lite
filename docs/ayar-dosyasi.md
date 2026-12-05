@@ -42,9 +42,6 @@ Oyundaki bütün ürünler. Her biri `id` (küçük harf, rakam, `-`), `ad`, `tu
 kaynağı `docs/lisanslar.md`'ye yazılır). Panel yeni ürünü ancak resmiyle birlikte ekleyebilir.
 Çizimi henüz olmayan ürün soluk yer tutucu simgeyle girebilir; bugün `kaymak`, `incir`, `seftali-suyu`, `kakaolu-sut` (1 ve 5 Aralık 2026,
 tasarım belgesi 0.54). Çizim gelince yalnız resim dosyası değişir.
-`resimBekliyor: true` (isteğe bağlı; 5 Aralık 2026, tasarım belgesi 0.57): Canva çizimi henüz gelmemiş ürün dosyasız girer;
-oyun dosya yerine soluk yer tutucu gösterir (ürün renginde yarı saydam daire, baş harf). Bugün `uzum`. Çizim gelince dosya
-eklenir, bayrak kalkar. Bayrak yokken resim dosyası şarttır.
 
 ### `baslangicUrunleri`
 Oyunun başında açık ürünler (en az iki dondurma).

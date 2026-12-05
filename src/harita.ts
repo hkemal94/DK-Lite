@@ -8,7 +8,6 @@
 import { t } from './dil';
 import { BOLUM_SAYISI, LOKASYONLAR, SAYFADA_BOLUM, lokasyonAdi, YILDIZ_ESIKLERI, bolumdeYeniUrunler, bolumTuru, mahalleAcikMi, mahalleGereken, SONSUZ_LOKASYON_ARALIGI, sonsuzLokasyonu, toplamYildiz } from './ayarlar';
 import { ogreticiBittiMi, type Kayit } from './kayit';
-import { urunResmi } from './urunSimgesi';
 
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -299,7 +298,7 @@ export function haritaCiz(
       rozet.className = 'bolum-kutu-rozet';
       if (bitti) {
         const r = document.createElement('img');
-        r.src = urunResmi(hediye);
+        r.src = `gorseller/urunler/${hediye}.webp`;
         r.alt = '';
         rozet.appendChild(r);
       } else {
@@ -355,7 +354,7 @@ export function haritaCiz(
         rozet.textContent = '?';
       } else {
         const r = document.createElement('img');
-        r.src = urunResmi(yeni[0]);
+        r.src = `gorseller/urunler/${yeni[0]}.webp`;
         r.alt = '';
         r.draggable = false;
         rozet.appendChild(r);

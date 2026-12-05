@@ -90,7 +90,7 @@ import {
   YILDIZ_ESIKLERI,
 } from './ayarlar';
 import { bolumKur, gidecekTopSayisi, gunlukBolumKur, istekAdedi, sonsuzBolumKur, type Bolum, type TopOzel } from './bolum';
-import { urunResmi, urunSimgesi } from './urunSimgesi';
+import { urunSimgesi } from './urunSimgesi';
 import { ayarOku, ayarYaz, bolumKazanildi, hepsiBitti, kayitOku, ogreticiBitti, ogreticiBittiMi, sonsuzKazanildi, sonsuzOku, sonsuzSeriBitti, type Ayarlar, type Kayit } from './kayit';
 import { ayAdi, pulSayfasiCiz } from './pul/sayfa';
 import { buAy, kazanilanAylar } from './pul/kazanma';
@@ -2736,7 +2736,7 @@ export class Oyun {
         if (!u) continue;
         const k = document.createElement('span');
         k.className = 'sonuc-kazanc';
-        k.innerHTML = `<img src="${urunResmi(u.id)}" alt="" draggable="false">`;
+        k.innerHTML = `<img src="gorseller/urunler/${u.id}.webp" alt="" draggable="false">`;
         k.append(t('Yeni: {0}', u.ad));
         kaz.appendChild(k);
       }
@@ -3585,7 +3585,7 @@ export class Oyun {
       const isik = document.createElement('span');
       isik.className = 'odul-isik';
       const resim = document.createElement('img');
-      resim.src = urunResmi(u.id);
+      resim.src = `gorseller/urunler/${u.id}.webp`;
       resim.alt = '';
       resim.draggable = false;
       const ad = document.createElement('span');

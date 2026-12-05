@@ -474,7 +474,6 @@ export interface Urun {
   ad: string;
   tur: UrunTuru;
   renk: string; // dondurma topunun rengi (tatlı ve içecekte simgenin ana rengi)
-  resimBekliyor?: boolean; // Canva çizimi gelmedi: soluk yer tutucu (urunSimgesi.ts → urunResmi)
 }
 // Ürünler ayar dosyasında (resimleri public/gorseller/urunler/<id>.webp). Çizimler Canva; kaynak docs/lisanslar.md.
 export const URUNLER: Urun[] = AYAR.urunler.map((u) => ({ ...u, tur: u.tur as UrunTuru }));

@@ -52,9 +52,7 @@ const urunId = new Set();
   if (!u.ad) sorun(yer, 'adı boş');
   if (!['dondurma', 'tatli', 'icecek'].includes(u.tur)) sorun(yer, 'tür "dondurma", "tatli" ya da "icecek" olmalı');
   if (!renk(u.renk)) sorun(yer, 'renk "#rrggbb" biçiminde olmalı');
-  // "resimBekliyor": Canva çizimi gelmedi, oyunda soluk yer tutucu (5 Aralık 2026). Resim gelince bayrak kalkar.
-  if (u.resimBekliyor !== undefined && u.resimBekliyor !== true) sorun(yer, '"resimBekliyor" yalnız true olabilir');
-  if (!u.resimBekliyor && !dosyaVar(`gorseller/urunler/${u.id}.webp`)) sorun(yer, `resmi yok: public/gorseller/urunler/${u.id}.webp`);
+  if (!dosyaVar(`gorseller/urunler/${u.id}.webp`)) sorun(yer, `resmi yok: public/gorseller/urunler/${u.id}.webp`);
 });
 const urun = (id) => (a.urunler ?? []).find((u) => u.id === id);
 
