@@ -1,7 +1,7 @@
 {
   "aciklama": "DK Lite oyun ayarları. KKM'deki panel bu dosyayı düzenler; değişiklik öneri (PR) olarak gelir, Kemal birleştirince oyuna girer. Biçimi: docs/ayar-dosyasi.md. Sayıların çoğu DENEME değeridir.",
   "surum": 1,
-  "bolumSayisi": 420,
+  "bolumSayisi": 450,
   "lokasyon": {
     "bolumSayisi": 30,
     "acmaYildizi": 75,
@@ -61,6 +61,10 @@
       {
         "ad": "Güney Burnu",
         "renk": "#5b6bd1"
+      },
+      {
+        "ad": "Düzada İlkokulu",
+        "renk": "#56708a"
       }
     ]
   },
@@ -238,6 +242,12 @@
       "ad": "Şeftali suyu",
       "tur": "icecek",
       "renk": "#f6a46a"
+    },
+    {
+      "id": "kakaolu-sut",
+      "ad": "Kakaolu süt",
+      "tur": "icecek",
+      "renk": "#7b4a2e"
     }
   ],
   "baslangicUrunleri": [
@@ -349,6 +359,10 @@
     {
       "urun": "seftali-suyu",
       "bolum": 415
+    },
+    {
+      "urun": "kakaolu-sut",
+      "bolum": 425
     }
   ],
   "yeniUrun": {
@@ -622,6 +636,34 @@
       "ucCesitMusteri": {
         "bolum": 391,
         "oran": 0.15
+      },
+      "kilitliBantYeri": {
+        "aciklama": "Kilitli bant yeri (Kemal, 5 Aralık 2026): bantta bazı yerler kilitli başlar, oraya top konmaz. İki açılma biçimi: 'musteri' (bu kadar müşteri karşılanınca kilitlerin hepsi açılır) ve 'tur' (bant her tur döndüğünde bir kilit açılır). Her dilim 'bolumden' başlar, sonraki dilime kadar sürer; Sürekli Mod son dilimi alır. Hangi bölümde hangisi ve bütün sayılar DENEME, Kemal onaylamadı.",
+        "bolum": 421,
+        "dilimler": [
+          {
+            "bolumden": 421,
+            "acilis": "musteri",
+            "yer": 1,
+            "musteri": 3
+          },
+          {
+            "bolumden": 429,
+            "acilis": "musteri",
+            "yer": 2,
+            "musteri": 4
+          },
+          {
+            "bolumden": 436,
+            "acilis": "tur",
+            "yer": 2
+          },
+          {
+            "bolumden": 444,
+            "acilis": "tur",
+            "yer": 3
+          }
+        ]
       }
     }
   },

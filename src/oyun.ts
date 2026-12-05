@@ -11,6 +11,8 @@ import {
   ACELECI_EK_PUAN_ORANI,
   ACELECI_SABIR_ORANI,
   KILIT_ACAN_MUSTERI,
+  KILITLI_BANT_BOLUMU,
+  kilitliBantYeri,
   KISI_YAS,
   CAN_FIYATI,
   KOSTUMLER,
@@ -235,6 +237,9 @@ const TANITIM_YAZISI: Record<YeniOge, string> = {
   aceleci: t('Şimşekli müşterinin acelesi var: sabrı kısa, ama ek puan verir.'),
   kilitli: t('Kilitli sütun {0} müşteri karşılanınca açılır.', KILIT_ACAN_MUSTERI),
   'uc-cesit': t('Her şeyden biraz tatmak ister: üç çeşit ister, üçü de tamamlanınca gider.'),
+  // Kilitli bant yeri (Kemal, 5 Aralık 2026); iki açılma biçimi, iki ayrı tanıtım. Adı [Kemal].
+  'kilitli-bant': t('Kilitli bant yerine top konmaz; {0} müşteri karşılanınca açılır.', kilitliBantYeri(KILITLI_BANT_BOLUMU)?.musteri ?? 1),
+  'kilitli-bant-tur': t('Kilitli bant yerine top konmaz; bant her tur döndüğünde bir kilit açılır.'),
 };
 // Yardımcı simgeleri (ekibin basit çizimleri; koyu kahve hat, canlı dolgu).
 const YARDIMCI_SVG: Record<Yardimci, string> = {
@@ -434,6 +439,11 @@ export class Oyun {
   private sabirEller: (HTMLDivElement | null)[] = [];
   private ayarlarEl!: HTMLDivElement;
   private yuvalar: (Top | null)[] = [];
+  // Kilitli bant yerleri (tasarım belgesi 0.56): kilitli yuvaların sırası (açılan çıkar) ve bölüm
+  // başından beri bandın kaç tur döndüğü ('tur' biçiminde her turda bir kilit açılır).
+  private kilitliYuvalar: number[] = [];
+  private kilitliIlk = 0; // bölüm başında kaç yer kilitliydi
+  private bantTuru = 0;
   private toplar: Top[] = [];
   private kayma = 0; // bandın dönüşü (çevre boyunca)
   private sonAn = 0;
@@ -1285,6 +1295,28 @@ export class Oyun {
         balon.appendChild(satir);
       });
       sahne.appendChild(balon);
+    } else if (oge === 'kilitli-bant' || oge === 'kilitli-bant-tur') {
+      // Bandın bir parçası: iki dolu yer, ortada kilitli yer (rozetinde müşteri sayısı ya da tur halkası).
+      const bant = document.createElement('div');
+      bant.className = 'tanitim-bant';
+      const kb = kilitliBantYeri(this.bolum.no);
+      [0, 1, 2].forEach((j) => {
+        const yv = document.createElement('div');
+        yv.className = 'yuva tanitim-yuva';
+        if (j === 1) {
+          yv.classList.add('kilitli-yuva');
+          const kilit = document.createElement('div');
+          kilit.className = 'yuva-kilit';
+          kilit.dataset.acilis = oge === 'kilitli-bant' ? 'musteri' : 'tur';
+          kilit.innerHTML = `${KILIT_SVG}<span>${oge === 'kilitli-bant' ? (kb?.musteri ?? 1) : ''}</span>`;
+          if (oge === 'kilitli-bant-tur') kilit.style.setProperty('--ilerleme', '0.6');
+          yv.appendChild(kilit);
+        } else {
+          yv.appendChild(this.topElKur(this.bolum.urunler[j === 0 ? 0 : 1] ?? ilk, 40));
+        }
+        bant.appendChild(yv);
+      });
+      sahne.appendChild(bant);
     } else {
       const k = document.createElement('div');
       k.className = 'sutun-kilit tanitim-kilit';
@@ -1393,6 +1425,7 @@ export class Oyun {
       this.bantEl.after(y);
       this.yuvaEller.push(y);
     }
+    this.bantKilitKur();
     this.bitti = null;
     this.sonEl.className = 'son gizli';
     this.sonEl.innerHTML = '';
@@ -1513,7 +1546,7 @@ export class Oyun {
     this.puanEl.textContent = String(Math.round(this.puan * 10) / 10);
     this.puanEl.dataset.puan = String(this.puan);
     const dolu = this.yuvalar.filter((t) => t !== null).length;
-    const yer = this.bantYeri;
+    const yer = this.bantYeri - this.kilitliYuvalar.length; // kilitli yerler sayılmaz
     this.doluEl.style.width = `${(100 * dolu) / yer}%`;
     this.doluKutuEl.dataset.dolu = String(dolu);
     this.doluKutuEl.dataset.yer = String(yer);
@@ -1965,6 +1998,67 @@ export class Oyun {
     });
   }
 
+  // ---------- Kilitli bant yeri (tasarım belgesi 0.56; Kemal, 5 Aralık 2026) ----------
+  // Kilitli yuvalar bandın çevresine eşit aralıkla dağılır; üstlerinde kilit durur, top konmaz.
+  private bantKilitKur() {
+    const k = this.bolum.kilitliYer;
+    this.bantTuru = 0;
+    this.kilitliYuvalar = [];
+    this.kilitliIlk = 0;
+    if (!k) return;
+    const n = Math.min(k.adet, this.bantYeri - 1);
+    this.kilitliIlk = n;
+    for (let j = 0; j < n; j++) this.kilitliYuvalar.push(Math.floor(((j + 0.5) * this.bantYeri) / n));
+    for (const i of this.kilitliYuvalar) {
+      const el = this.yuvaEller[i];
+      el.classList.add('kilitli-yuva');
+      const kilit = document.createElement('div');
+      kilit.className = 'yuva-kilit';
+      kilit.dataset.acilis = k.acilis;
+      kilit.innerHTML = `${KILIT_SVG}<span></span>`;
+      el.appendChild(kilit);
+    }
+    this.bantKilitGuncelle();
+  }
+
+  private yuvaKilitliMi(i: number): boolean {
+    return this.kilitliYuvalar.includes(i);
+  }
+
+  // Kilidin üstündeki küçük rozet: 'musteri' biçiminde kaç müşteri kaldığı; 'tur' biçiminde sıradaki
+  // kilidin çevresinde bandın turunu gösteren halka. Açılma zamanı gelen kilit uçar.
+  private bantKilitGuncelle() {
+    const k = this.bolum.kilitliYer;
+    if (!k || this.kilitliYuvalar.length === 0) return;
+    let acilacak = 0;
+    if (k.acilis === 'musteri') {
+      if (this.karsilanan >= k.musteri) acilacak = this.kilitliYuvalar.length;
+    } else {
+      // Bölüm başından beri dönülen tam tur kadar kilit açılmış olmalı.
+      acilacak = Math.max(0, Math.min(this.kilitliYuvalar.length, Math.floor(this.bantTuru) - (this.kilitliIlk - this.kilitliYuvalar.length)));
+    }
+    for (let j = 0; j < acilacak; j++) {
+      const i = this.kilitliYuvalar.shift()!;
+      const el = this.yuvaEller[i];
+      el.classList.remove('kilitli-yuva');
+      const kilit = el.querySelector('.yuva-kilit');
+      kilit?.classList.add('acildi');
+      window.setTimeout(() => kilit?.remove(), 700);
+    }
+    if (acilacak > 0) this.sayaclariCiz();
+    this.kilitliYuvalar.forEach((i, j) => {
+      const kilit = this.yuvaEller[i].querySelector<HTMLDivElement>('.yuva-kilit');
+      if (!kilit) return;
+      const rozet = kilit.querySelector('span')!;
+      if (k.acilis === 'musteri') {
+        rozet.textContent = String(Math.max(0, k.musteri - this.karsilanan));
+      } else {
+        // Yalnız sıradaki kilidin halkası dolar; ötekiler boş bekler.
+        kilit.style.setProperty('--ilerleme', j === 0 ? String(this.bantTuru % 1) : '0');
+      }
+    });
+  }
+
   private gizliTopElKur(boy: number): HTMLDivElement {
     const el = document.createElement('div');
     el.className = 'top gizli-top';
@@ -2005,7 +2099,7 @@ export class Oyun {
     if (obek === 0) return;
     const bosYuvalar: number[] = [];
     this.yuvalar.forEach((t, i) => {
-      if (!t) bosYuvalar.push(i);
+      if (!t && !this.yuvaKilitliMi(i)) bosYuvalar.push(i);
     });
     const giden = Math.min(obek, bosYuvalar.length);
     if (giden > 0 && !this.hamleVarMi()) return;
@@ -2145,6 +2239,10 @@ export class Oyun {
     const once = this.kayma;
     const adim = (y.cevre / BANT_TUR_SANIYE) * dt;
     this.kayma = (this.kayma + adim) % y.cevre;
+    if (this.kilitliYuvalar.length > 0) {
+      this.bantTuru += adim / y.cevre;
+      if (this.bolum.kilitliYer?.acilis === 'tur') this.bantKilitGuncelle();
+    }
 
     let musteriDegisti = false;
 
@@ -2213,6 +2311,7 @@ export class Oyun {
                 this.ucanYazi(mp.x, mp.y - 30, `${SIMSEK_SVG}+${ek}`, 'ucan-seri ucan-aceleci');
               }
               this.kilitGuncelle();
+              this.bantKilitGuncelle();
             }
             this.yuvalar[i] = null;
             t.durum = 'aliniyor';
@@ -2329,8 +2428,10 @@ export class Oyun {
     // Bant doldu: bütün yerler dolu, hareket yok ve bantta olanı kimse istemiyor.
     // Erime açıkken bant kendiliğinden boşalır; o zaman bölüm bununla bitmez.
     if (this.erimeTuru() > 0) return;
-    const dolu = this.yuvalar.every((t) => t !== null);
+    const dolu = this.yuvalar.every((t, i) => t !== null || this.yuvaKilitliMi(i));
     if (!dolu) return;
+    // 'tur' biçiminde kilit bant dönünce açılacak: bant dolmuş sayılmaz.
+    if (this.kilitliYuvalar.length > 0 && this.bolum.kilitliYer?.acilis === 'tur') return;
     if (this.toplar.some((t) => t.durum !== 'bantta')) return;
     if (this.musteriYerleri.some((m) => m && m.durum !== 'bekliyor')) return;
     // Boş bir müşteri yerine yenisi gelecekse beklenir (o, bantta olanı isteyebilir).

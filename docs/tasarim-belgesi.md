@@ -30,6 +30,25 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.56 15. lokasyon Düzada İlkokulu, kilitli bant yeri, Kakaolu süt (Kemal, 5 Aralık 2026; öneri, `ajans/lokasyon-15`)
+
+- Kemal'in kararları (5 Aralık; ajansın planı Kems-Ajans gece turu 5 Aralık, "DK Lite 15–17. lokasyon planı"):
+  - 15. lokasyonun yeni öğesi **kilitli bant yeri**; **iki açılma biçimi de olacak, farklı bölümlerde farklı zorlukla:** (a) belli sayıda müşteri karşılanınca kendiliğinden açılır, (b) bant her tur döndüğünde bir kilit açılır. Hangi bölümde hangisi ve sayılar DENEME.
+  - 15. lokasyonun hediyesi **tek ürün: "Kakaolu süt"** (Kemal seçti). Çizim yok: 0.54'teki soluk yer tutucu düzeni.
+  - Yalnız 15. lokasyon; 16 ve 17 sonra, ayrı iş.
+- **15. lokasyon:** bölüm 421–450, toplam 450 bölüm. Adı **Düzada İlkokulu** (Kemal'in 1 Aralık'ta onayladığı ad, 0.53; ayar dosyasına bu adla girdi). Rengi ekip seçti (arduvaz mavisi `#56708a`; DENEME). Kilidi öbürleri gibi toplam yıldızla (14 × 75). Lokasyon kartı albümde 15. kart. Zorluk 0.52'deki testere dişi kuralından kendiliğinden geldi (müşteri 20 → 23, bant 9 → 8, iki çeşit oranı 0,62 → 0,72; 10'luk dalga üstüne biner); kurala dokunulmadı.
+- **Kilitli bant yeri** (adı [Kemal]; ekranda ad satırı yok, kilitli sütundaki gibi yalnız ne yaptığı yazar): bantta bazı yerler asma kilitli başlar; kilit bantla birlikte döner, oraya top konmaz. "Bant" sayacı kilitli yerleri saymaz. Kilit açılınca yukarı uçup kaybolur, yer boşalır.
+  - (a) **Müşteriyle açılan:** kilidin köşesindeki mor rozette kaç müşteri kaldığı yazar; o kadar müşteri karşılanınca kilitlerin hepsi birden açılır. Sabrı bitip giden müşteri sayılmaz (kilitli sütundaki gibi).
+  - (b) **Turla açılan:** kilidin çevresinde sarı bir halka bandın turuyla dolar (yalnız sıradaki kilidinki); bant bir tur dönünce o kilit açılır, sonra sıradakinin halkası dolmaya başlar. Bekleyen oyuncu bütün kilitleri açar; bant dolu olsa da "Bant doldu" ile bölüm bitmez, kilit açılması beklenir.
+  - **Dilimler (DENEME, Kemal onaylamadı; ayar dosyası `bolumler.yeniOgeler.kilitliBantYeri`):** 421–428 müşteriyle, 1 yer, 3 müşteri · 429–435 müşteriyle, 2 yer, 4 müşteri · 436–443 turla, 2 yer · 444–450 turla, 3 yer. Dar bantlı bölümde kilit sayısı azalır: kilitler açılmadan en az 4 yer açık kalır (DENEME; 440 ve 450'de bant 6, kilit 2).
+  - **"Yeni!" penceresi iki kez:** 421'de (müşteriyle açılan: "Kilitli bant yerine top konmaz; 3 müşteri karşılanınca açılır.") ve 436'da (turla açılan: "Kilitli bant yerine top konmaz; bant her tur döndüğünde bir kilit açılır."). Pencerede bandın küçük bir parçası: iki top, ortada kilitli yer. İngilizceleri ekibin.
+  - **Sürekli Mod'da da gelir** (son dilim: turla, 3 yer; bant darsa az). **Günlük Bölüm'de yok** (öbür yeni öğeler gibi).
+  - **Bölümü kuran çözücü:** müşteriyle açılan kilitte bant o kadar müşteri karşılanana dek dar sayılır; turla açılanda dar sayılmaz (bant kendiliğinden döner, oyuncu bekleyerek bütün kilitleri açabilir; çözücü zaten sabrı ve erimeyi hesaba katmıyor, 0.50). Yani turla açılan kilit "kazanılabilir" kanıtını değiştirmez, yalnız oyuncuyu bekletir.
+- **Kakaolu süt** (içecek; İngilizcesi ekibin: "Cocoa milk"; rengi ekip seçti, DENEME): hediye sırasında **425. bölüm** (lokasyonun 5. bölümü, 14'teki 395 gibi; bölüm DENEME). 425 ilk kez kazanılınca "Yeni ürün!" penceresi, 426'da mutlaka gelir. Resmi yer tutucu: `public/gorseller/urunler/kakaolu-sut.webp`, vişne suyu bardağının soluk, kakao rengine boyanmış hâli, üstünde "K". Çizim gelince yalnız bu dosya değişir.
+- **Değişmeyenler:** 0–420'nin dizilimi birebir aynı (önce/sonra karşılaştırıldı: bütün bölümlerin kurulmuş hâli aynı). Kayıt aynı; 420'yi bitirmiş oyuncuda 421 açılır, Sürekli Mod girişi 450 bitene kadar kapanır, süren seri saklanır (0.50).
+- **Sürekli Mod'a etkisi:** en üst dilim artık 441–450; 15 lokasyonun rengi döner; kilitli bant yeri gelir. Süren bir serinin sıradaki aşamaları önceki sürümden farklı dizilimle kurulur.
+- **Deneme (5 Aralık, bilgisayarda):** 421–450'nin hepsi kazanma yolu bulunarak kuruluyor (en çok 7 deneme, en uzun 0,7 sn: 450). Sürekli Mod 100 aşama (5 seri × 20): hepsi kuruldu, hiçbiri kolaylaşmadı, en uzun 0,5 sn. Kaba otomatik oyuncuyla ölçülmedi. Ekran denetimi (`araclar/ekran-denetimi.cjs`; 11 yeni durum: 15. lokasyonun Bölümler sayfası, 421 ve 436 tanıtımı, 421 ve 436 oyunda, iki kilidin açılışı, 425'te Kakaolu süt, 426 oyunda, lokasyon kartı, albüm) iki telefon boyutu ve iki dilde 304 durum, sorun 0. Açılış görüntülerinde kilit elle açtırıldı (müşteri sayısı 3'e, bandın turu 1'e çekildi); oynayarak açılması bilgisayarda izlenmedi. Telefon boyunda görüntüler: `docs/ekran/lokasyon-15/`. Gerçek telefonda denenmedi.
+
 ### 0.55 Günlük Bölüm: takvim, yıldız, pul (Kemal, 1 Aralık 2026; öneri, `ajans/gunluk-bolum`)
 
 - Kemal'in kararları (1 Aralık, KKM; ajansın planı Kems-Ajans `oneriler/pul-kazanim-plani-01-12-2026.md`; örnek kart oyunundaki günlük mücadele):
@@ -1058,6 +1077,7 @@ Oyuncu bölümün nerede olduğunu üst şeritten görür (3. pakette denendi):
 
 - **Günlük Bölüm (0.55):** düğmenin ve pencerenin adı? Cevaplandı (Kemal, 1 Aralık): Günlük Bölüm / Daily Level. Açık kalanlar: zorluk sayıları ve hamle sınırı DENEME; yeni öğeler (buzlu top, gizli top, aceleci müşteri, kilitli sütun, üç çeşit) günlük bölüme gelsin mi (şimdi yok); günlük bölüm galibiyet serisine, sandığa, paraya girsin mi (şimdi girmez); kaç ürün açılınca oynanır (şimdi 4, yani 0. bölümden sonra).
 - **Yeni bölümler (0.52):** üç çeşit isteyen müşterinin adı? Cevaplandı (Kemal, 1 Aralık): "Meraklı müşteri" (0.54). Yeni hediye ürünler hangileri? Cevaplandı (Kemal, 1 Aralık): Kaymak, İncir, Şeftali suyu; 395, 405, 415 (0.54). 391–420'nin DENEME sayıları? Cevaplandı (Kemal, 1 Aralık): bugünkü testere dişi kalsın, sayılara dokunulmadı (0.54).
+- **15. lokasyon (0.56):** kilitli bant yerinin adı [Kemal] (ekranda ad satırı yok); dilimler (hangi bölümde hangi açılma biçimi, kaç yer, kaç müşteri), en az açık yer (4), Kakaolu süt'ün bölümü (425) ve rengi, lokasyonun rengi DENEME: Kemal oynayınca kesinleşir; kilitli bant yeri günlük bölüme gelsin mi (şimdi yok).
 - **Gerçek parayla can satışı** (Kemal, 9 Kasım 2026: "Canı gerçek parayla satabiliriz sonrasında"): yayın döneminde. Kemal'e sorulacaklar: fiyat ve paketler, hangi mağazalar, oyun içi parayla can alma kalsın mı.
 
 Karar Kemal'in; karar verilince bölüm 0'a taşınır. Lokasyon adları sorusu (6–17) 1 Aralık 2026'da kapandı (0.53). 21 Ekim cevaplarıyla

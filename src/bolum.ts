@@ -59,10 +59,12 @@ import {
   GUNLUK_CESIT,
   GUNLUK_ZORLUGU,
   bolumZorlugu,
+  kilitliBantYeri,
   sonsuzKolaylikEnCok,
   sonsuzZorlugu,
   urunSirasi,
   type BolumZorlugu,
+  type KilitliYer,
 } from './ayarlar';
 import { gunlukTohum } from './gunlukBolum';
 
@@ -98,6 +100,8 @@ export interface Bolum {
   sakliOzel: TopOzel[];
   aceleci: boolean[]; // müşteriler sırasıyla: sabrı kısa, ek puanlı
   kilitliSutun: number; // kilitli başlayan sütun (-1: yok)
+  // Kilitli bant yeri (421'den; tasarım belgesi 0.56). Yalnız olan bölümde yazılır; 0–420'de alan yoktur.
+  kilitliYer?: KilitliYer;
   hedefHamle: number; // 3 yıldız için en çok hamle (çözücünün yolu + buz + pay)
   // Yalnız sonsuz bölümlerde (tasarım belgesi 0.50): aşama (1'den) ve kurulamayınca kaç kademe
   // kolaylaştığı. Numaralı bölümlerde bu alanlar yoktur.
@@ -112,7 +116,7 @@ export interface TopOzel {
   gizli: boolean;
 }
 
-type Taslak = Omit<Bolum, 'deneme' | 'sutunOzel' | 'sakliOzel' | 'aceleci' | 'kilitliSutun' | 'hedefHamle' | 'asama' | 'kolaylik' | 'gunluk'>;
+type Taslak = Omit<Bolum, 'deneme' | 'sutunOzel' | 'sakliOzel' | 'aceleci' | 'kilitliSutun' | 'kilitliYer' | 'hedefHamle' | 'asama' | 'kolaylik' | 'gunluk'>;
 
 // Tohumlu rastgele sayı üreteci: aynı tohum her zaman aynı sayıları verir.
 type Uretec = () => number; // [0, 1)
@@ -279,13 +283,16 @@ const COZUCU_SINIRI = 20000;
 // Kazanma: bütün müşteriler karşılandı (bantta ya da sütunda artan top olabilir).
 // Ekranda müşteri yerleri hep dolu sayılır: erime yokken oyuncu bekleyerek
 // yerlerin dolmasını sağlayabilir, bu yüzden bu varsayım oyuncunun elindedir.
-export function kazanilabilirMi(bolum: Taslak, kilitliSutun = -1): boolean {
-  return cozumHamlesi(bolum, kilitliSutun) !== null;
+// Kilitli bant yeri (tasarım belgesi 0.56): 'musteri' biçiminde kilitli yerler o kadar müşteri
+// karşılanana dek bandın yerinden düşülür. 'tur' biçiminde düşülmez: bant kendiliğinden döner, oyuncu
+// bekleyerek bütün kilitleri açabilir (yukarıdaki bekleme varsayımı gibi).
+export function kazanilabilirMi(bolum: Taslak, kilitliSutun = -1, kilitliYer: KilitliYer | null = null): boolean {
+  return cozumHamlesi(bolum, kilitliSutun, kilitliYer) !== null;
 }
 
 // Çözücünün bulduğu kazanma yolunun hamle sayısı (bulamazsa null). Bu yol en kısa
 // olmak zorunda değil; hedef hamle bundan hesaplanır (tasarım belgesi 0.37).
-export function cozumHamlesi(bolum: Taslak, kilitliSutun = -1): number | null {
+export function cozumHamlesi(bolum: Taslak, kilitliSutun = -1, kilitliYer: KilitliYer | null = null): number | null {
   let bulunan: number | null = null;
   const gorulen = new Set<string>();
   const { musteriler, sakli, bantYeri } = bolum;
@@ -335,7 +342,9 @@ export function cozumHamlesi(bolum: Taslak, kilitliSutun = -1): number | null {
     if (++denenen > COZUCU_SINIRI) return false;
 
     const bantta = bant.reduce((a, b) => a + b, 0);
-    const bos = bantYeri - bantta;
+    const karsilanan = siradaki - gorunen.length;
+    const kapali = kilitliYer && kilitliYer.acilis === 'musteri' && karsilanan < kilitliYer.musteri ? kilitliYer.adet : 0;
+    const bos = bantYeri - kapali - bantta;
     if (bos <= 0) return false;
 
     // Önce görünen müşterilerin istediği üst topları dener (yalnız hız için;
@@ -348,7 +357,7 @@ export function cozumHamlesi(bolum: Taslak, kilitliSutun = -1): number | null {
       .sort((a, b) => b.puan - a.puan);
 
     // Kilitli sütun: KILIT_ACAN_MUSTERI kadar müşteri karşılanana dek dokunulamaz.
-    const kilitAcik = siradaki - gorunen.length >= KILIT_ACAN_MUSTERI;
+    const kilitAcik = karsilanan >= KILIT_ACAN_MUSTERI;
     for (const { i: s } of sira) {
       if (s === kilitliSutun && !kilitAcik) continue;
       const sutun = sutunlar[s];
@@ -378,13 +387,22 @@ export function cozumHamlesi(bolum: Taslak, kilitliSutun = -1): number | null {
   return bulunan;
 }
 
+// Kilitli bant yeri bandı fazla daraltmasın: kilitler açılmadan en az bu kadar yer açık kalır
+// (DENEME, Kemal onaylamadı). Dar bantlı bölümde (zor, çok zor) kilit sayısı buna göre azalır.
+const KILITSIZ_EN_AZ_YER = 4;
+function kilitSinirla(k: KilitliYer | null, bantYeri: number): KilitliYer | null {
+  if (!k) return null;
+  const adet = Math.min(k.adet, bantYeri - KILITSIZ_EN_AZ_YER);
+  return adet > 0 ? { ...k, adet } : null;
+}
+
 // Kurulan bölümler bellekte tutulur (aynı bölüm ikinci kez hemen açılsın).
 const kurulanlar = new Map<number, Bolum>();
 
 // Kazanma yolu bulunan taslaktan bölümü tamamlar: yeni öğeler (buz, gizli, aceleci) ve 3 yıldız
 // hedefi. `ogeNo`: öğe eşiklerinin denetlendiği numara; `tanitimNo`: öğenin tanıtıldığı bölümse
 // öğe mutlaka görünür (sonsuz bölümlerde tanıtım yok: -1). `o` öğe üretecidir; sırası değişmez.
-function bolumuTamamla(b: Taslak, yol: number, o: Uretec, deneme: number, kilitliSutun: number, ogeNo: number, tanitimNo: number): Bolum {
+function bolumuTamamla(b: Taslak, yol: number, o: Uretec, deneme: number, kilitliSutun: number, ogeNo: number, tanitimNo: number, kilitliYer: KilitliYer | null = null): Bolum {
   const buzOlur = (c: number) => !BUZSUZ_URUNLER.includes(URUNLER[c].id);
   const ozel = (c: number): TopOzel => ({
     buz: ogeNo >= BUZLU_TOP_BOLUMU && o() < BUZLU_TOP_ORANI && buzOlur(c) ? BUZ_DOKUNUS : 0,
@@ -397,6 +415,7 @@ function bolumuTamamla(b: Taslak, yol: number, o: Uretec, deneme: number, kilitl
     sakliOzel: b.sakli.map((c) => ozel(c)),
     aceleci: b.musteriler.map(() => ogeNo >= ACELECI_BOLUMU && o() < ACELECI_ORANI),
     kilitliSutun,
+    ...(kilitliYer ? { kilitliYer } : {}),
     hedefHamle: 0,
   };
   // Tanıtım bölümünde öğe mutlaka görünsün: en az bir tane (sütunda görünen bir top).
@@ -425,11 +444,13 @@ export function bolumKur(no: number): Bolum {
   const o = uretecKur(bolumTohumu(no) ^ 0x9e3779b9);
   const sutunSayisi = bolumZorlugu(no).sutun;
   const kilitliSutun = no >= KILITLI_SUTUN_BOLUMU ? rastgeleTam(o, 0, sutunSayisi - 1) : -1;
+  // Kilitli bant yeri üreteçten sayı çekmez: 0–420'nin dizilimi değişmez.
+  const kilitliYer = kilitSinirla(kilitliBantYeri(no), bolumZorlugu(no).bantYeri);
   for (let deneme = 1; ; deneme++) {
     const b = bolumTaslagi(no, r);
-    const yol = b ? cozumHamlesi(b, kilitliSutun) : null;
+    const yol = b ? cozumHamlesi(b, kilitliSutun, kilitliYer) : null;
     if (b && yol !== null) {
-      const bolum = bolumuTamamla(b, yol, o, deneme, kilitliSutun, no, no);
+      const bolum = bolumuTamamla(b, yol, o, deneme, kilitliSutun, no, no, kilitliYer);
       kurulanlar.set(no, bolum);
       return bolum;
     }
@@ -457,17 +478,19 @@ export function sonsuzBolumKur(asama: number, seriTohumu: number): Bolum {
   let kolaylik = 0;
   let z = sonsuzZorlugu(asama, donus, kolaylik);
   const kilitliSutun = rastgeleTam(o, 0, z.sutun - 1);
+  let kilitliYer = kilitSinirla(kilitliBantYeri(SONSUZ_OGE_NO), z.bantYeri);
   const enCok = sonsuzKolaylikEnCok(asama);
   for (let deneme = 1, buKademede = 0; ; deneme++, buKademede++) {
     if (buKademede >= Math.max(1, SONSUZ_DENEME_SINIRI) && kolaylik < enCok) {
       kolaylik++;
       z = sonsuzZorlugu(asama, donus, kolaylik);
+      kilitliYer = kilitSinirla(kilitliBantYeri(SONSUZ_OGE_NO), z.bantYeri);
       buKademede = 0;
     }
     const b = bolumTaslagi(asama, r, z, SONSUZ_OGE_NO, -1);
-    const yol = b ? cozumHamlesi(b, kilitliSutun) : null;
+    const yol = b ? cozumHamlesi(b, kilitliSutun, kilitliYer) : null;
     if (b && yol !== null) {
-      const bolum = bolumuTamamla(b, yol, o, deneme, kilitliSutun, SONSUZ_OGE_NO, -1);
+      const bolum = bolumuTamamla(b, yol, o, deneme, kilitliSutun, SONSUZ_OGE_NO, -1, kilitliYer);
       bolum.asama = asama;
       bolum.kolaylik = kolaylik;
       if (sonsuzKurulanlar.size > 20) sonsuzKurulanlar.clear();
@@ -483,7 +506,7 @@ export function sonsuzBolumKur(asama: number, seriTohumu: number): Bolum {
 // bulmaca (sütunlar, saklı sıra, müşterilerin istekleri; "1. çeşit, 2. çeşit…"). Zorluk tek ve sabit
 // (ayar dosyası "gunluk"). Bulmaca sabit sıradaki ilk çeşitlerle kurulur, sonra her çeşit oyuncunun
 // açtığı ürünlerden birine eşlenir (seçim de tarihten); çözücü ürünü değil yalnız çeşidi bildiği için
-// eşlenen bölüm aynı yolla kazanılır. Yeni öğe yok (buz, gizli, aceleci, kilitli sütun, üç çeşit).
+// eşlenen bölüm aynı yolla kazanılır. Yeni öğe yok (buz, gizli, aceleci, kilitli sütun, üç çeşit, kilitli bant yeri).
 const gunlukKurulanlar = new Map<string, Bolum>();
 
 export function gunlukBolumKur(tarih: string, acikUrunler: string[]): Bolum {
