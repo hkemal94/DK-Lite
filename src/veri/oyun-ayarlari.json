@@ -945,7 +945,7 @@
     "hamleSiniri": true
   },
   "takvim": {
-    "aciklama": "Aylık tema ve etkinlikler (tasarım belgesi 0.63; Kemal, 5 Aralık 2026). Tema yalnız görünüm: oyun ekranının zemini, bandın renkleri, tentenin altındaki süs dizisi ve giriş ekranında küçük süs; oynanış aynı. Tarih telefonun tarihi. aylar: 12 ay sırayla; mevsim ve hava künyeden (kışın poyraz, baharda sis, sonbaharda lodos), renkler ekibin (DENEME). sus: kar | sis | cicek | gunes | yaprak | yildiz | seker | bayrak (çizimi kodda, src/ayTemasi.ts). Etkinlik yalnız etkinlikler listesindeki aylarda, ayın tamamı; o ay temanın yerine etkinliğin teması gelir. Etkinlik ayları gerçek takvimden (yılbaşı, bayramlar); tablo DENEME, Kemal onaylamadı. Dini bayramların günü yıldan yıla değişir: liste yıl yıl yazılır.",
+    "aciklama": "Aylık tema ve etkinlikler (tasarım belgesi 0.63; Kemal, 5 Aralık 2026). Aylık tema bütün ay, yalnız görünüm: oyun ekranının zemini, tentenin ve bandın renkleri, üst şeridin altında süs dizisi, girişte küçük süs; oynanış aynı. Tarih telefonun tarihi. aylar: 12 ay sırayla; mevsim ve hava künyeden (kışın poyraz, baharda sis, sonbaharda lodos), renkler ekibin (DENEME). sus: kar | sis | cicek | gunes | yaprak | yildiz | seker | bayrak | kalp | uzum | zeytin | balon (çizimi kodda, src/ayTemasi.ts). Etkinlik: her özel gün kısa bir etkinlik (Kemal, 5 Aralık: \"her özel günü kendimizce kutlayalım\"), kendi ürünü ve temasıyla; günler etkinlikler listesinde. Tablo DENEME, Kemal onaylamadı. Dini bayramların ve Anneler / Babalar Günü'nün tarihi yıldan yıla değişir: liste yıl yıl yazılır.",
     "aylar": [
       {
         "ay": 1,
@@ -1153,53 +1153,261 @@
       }
     ],
     "etkinlik": {
-      "aciklama": "Etkinlik bölümleri: ayrı kısa bölüm dizisi, etkinliğin ürünüyle. bolumSayisi kaç bölüm; zorluk günlük bölümün ayarı (gunluk) ve her bölümde musteriArtis kadar fazla müşteri; para her bölüm ilk kez kazanılınca; son bölüm ilk kez kazanılınca sandık ve etkinliğin teması. Sayılar DENEME, Kemal onaylamadı.",
+      "aciklama": "Etkinlik süresi ve bölümleri (DENEME, Kemal onaylamadı). once / sonra: özel günün kaç gün öncesinden kaç gün sonrasına kadar açık (girişte kendi once / sonra'sı olan geçerli). Çakışma: belli günü olan etkinlik, mevsimlik ada etkinliğine (mevsimlik: true) üstün gelir; iki belli günlü etkinlik çakışırsa özel günü o güne yakın olan, eşitse özel günü daha sonra olan. bolumSayisi kaç bölüm; zorluk günlük bölümün ayarı (gunluk) ve her bölümde musteriArtis kadar fazla müşteri; para her bölüm ilk kez kazanılınca; son bölüm ilk kez kazanılınca sandık ve etkinliğin teması.",
+      "once": 2,
+      "sonra": 2,
       "bolumSayisi": 5,
       "musteriArtis": 1,
       "para": 20
     },
+    "gunler": [
+      {
+        "tur": "yilbasi",
+        "ad": "Yılbaşı",
+        "urun": "kakaolu-sut",
+        "tema": "etk-yilbasi"
+      },
+      {
+        "tur": "sevgililer-gunu",
+        "ad": "Sevgililer Günü",
+        "urun": "cilek",
+        "tema": "etk-sevgililer-gunu"
+      },
+      {
+        "tur": "kadinlar-gunu",
+        "ad": "Dünya Kadınlar Günü",
+        "urun": "profiterol",
+        "tema": "etk-kadinlar-gunu"
+      },
+      {
+        "tur": "ramazan-bayrami",
+        "ad": "Ramazan Bayramı",
+        "urun": "baklava",
+        "tema": "etk-ramazan-bayrami"
+      },
+      {
+        "tur": "cocuk-bayrami",
+        "ad": "23 Nisan",
+        "urun": "waffle",
+        "tema": "etk-cocuk-bayrami"
+      },
+      {
+        "tur": "emek-gunu",
+        "ad": "1 Mayıs",
+        "urun": "cay",
+        "tema": "etk-emek-gunu"
+      },
+      {
+        "tur": "hidirellez",
+        "ad": "Hıdırellez",
+        "urun": "meyve",
+        "tema": "etk-hidirellez"
+      },
+      {
+        "tur": "anneler-gunu",
+        "ad": "Anneler Günü",
+        "urun": "pasta",
+        "tema": "etk-anneler-gunu"
+      },
+      {
+        "tur": "dirlik-kulup-gunu",
+        "ad": "Dirlik kulüp günü",
+        "urun": "seftali-suyu",
+        "tema": "etk-dirlik-kulup-gunu"
+      },
+      {
+        "tur": "genclik-bayrami",
+        "ad": "19 Mayıs",
+        "urun": "limonata",
+        "tema": "etk-genclik-bayrami"
+      },
+      {
+        "tur": "kurban-bayrami",
+        "ad": "Kurban Bayramı",
+        "urun": "sutlac",
+        "tema": "etk-kurban-bayrami"
+      },
+      {
+        "tur": "babalar-gunu",
+        "ad": "Babalar Günü",
+        "urun": "kahve",
+        "tema": "etk-babalar-gunu"
+      },
+      {
+        "tur": "deniz-senligi",
+        "ad": "Deniz şenliği",
+        "urun": "kavun",
+        "tema": "etk-deniz-senligi"
+      },
+      {
+        "tur": "zafer-bayrami",
+        "ad": "Zafer Bayramı",
+        "urun": "visne-suyu",
+        "tema": "etk-zafer-bayrami"
+      },
+      {
+        "tur": "bag-bozumu",
+        "ad": "Bağ bozumu",
+        "urun": "uzum",
+        "tema": "etk-bag-bozumu"
+      },
+      {
+        "tur": "cumhuriyet-bayrami",
+        "ad": "Cumhuriyet Bayramı",
+        "urun": "gazoz",
+        "tema": "etk-cumhuriyet-bayrami"
+      },
+      {
+        "tur": "zeytin-hasadi",
+        "ad": "Zeytin hasadı",
+        "urun": "ayva",
+        "tema": "etk-zeytin-hasadi"
+      },
+      {
+        "tur": "ogretmenler-gunu",
+        "ad": "Öğretmenler Günü",
+        "urun": "kek",
+        "tema": "etk-ogretmenler-gunu"
+      },
+      {
+        "tur": "surek-gelenegi",
+        "ad": "Sürek geleneği",
+        "urun": "sicak-tahin-helvasi",
+        "tema": "etk-surek-gelenegi"
+      }
+    ],
     "etkinlikler": [
       {
-        "ay": "2026-10",
-        "gun": "cumhuriyet-bayrami",
-        "not": "29 Ekim",
-        "urun": "gazoz",
-        "tema": "etk-cumhuriyet"
+        "tur": "zeytin-hasadi",
+        "gun": "2026-10-01",
+        "mevsimlik": true,
+        "bitis": "2026-11-30",
+        "not": "künye: zeytin hasadı ekim–kasım; günü yazmıyor, bütün dönem"
       },
       {
-        "ay": "2026-12",
-        "gun": "yilbasi",
-        "not": "31 Aralık gecesi; süsler aralıkta",
-        "urun": "kakaolu-sut",
-        "tema": "etk-yilbasi"
+        "tur": "cumhuriyet-bayrami",
+        "gun": "2026-10-29"
       },
       {
-        "ay": "2027-03",
-        "gun": "ramazan-bayrami",
-        "not": "9–11 Mart 2027 (Diyanet takviminden teyit edilmeli)",
-        "urun": "baklava",
-        "tema": "etk-ramazan"
+        "tur": "ogretmenler-gunu",
+        "gun": "2026-11-24"
       },
       {
-        "ay": "2027-05",
-        "gun": "kurban-bayrami",
-        "not": "16–19 Mayıs 2027 (Diyanet takviminden teyit edilmeli)",
-        "urun": "sutlac",
-        "tema": "etk-kurban"
+        "tur": "surek-gelenegi",
+        "gun": "2026-12-01",
+        "mevsimlik": true,
+        "bitis": "2026-12-31",
+        "not": "künye: sürek geleneği kış başı; günü yazmıyor, aralık (DENEME)"
       },
       {
-        "ay": "2027-10",
-        "gun": "cumhuriyet-bayrami",
-        "not": "29 Ekim",
-        "urun": "gazoz",
-        "tema": "etk-cumhuriyet"
+        "tur": "yilbasi",
+        "gun": "2027-01-01",
+        "once": 3,
+        "not": "31 Aralık gecesi"
       },
       {
-        "ay": "2027-12",
-        "gun": "yilbasi",
-        "not": "31 Aralık gecesi; süsler aralıkta",
-        "urun": "kakaolu-sut",
-        "tema": "etk-yilbasi"
+        "tur": "sevgililer-gunu",
+        "gun": "2027-02-14"
+      },
+      {
+        "tur": "kadinlar-gunu",
+        "gun": "2027-03-08"
+      },
+      {
+        "tur": "ramazan-bayrami",
+        "gun": "2027-03-09",
+        "gunSayisi": 3,
+        "once": 1,
+        "sonra": 1,
+        "not": "9–11 Mart 2027, arife 8 Mart; Diyanet takviminden teyit edilmeli"
+      },
+      {
+        "tur": "cocuk-bayrami",
+        "gun": "2027-04-23"
+      },
+      {
+        "tur": "emek-gunu",
+        "gun": "2027-05-01"
+      },
+      {
+        "tur": "hidirellez",
+        "gun": "2027-05-06",
+        "once": 1,
+        "sonra": 0,
+        "not": "5 Mayıs gecesi"
+      },
+      {
+        "tur": "anneler-gunu",
+        "gun": "2027-05-09",
+        "not": "Mayıs'ın 2. pazarı"
+      },
+      {
+        "tur": "dirlik-kulup-gunu",
+        "gun": "2027-05-12",
+        "not": "künye: her 12 Mayıs kulüp günü"
+      },
+      {
+        "tur": "kurban-bayrami",
+        "gun": "2027-05-16",
+        "gunSayisi": 4,
+        "once": 1,
+        "sonra": 1,
+        "not": "16–19 Mayıs 2027, arife 15 Mayıs; Diyanet takviminden teyit edilmeli"
+      },
+      {
+        "tur": "genclik-bayrami",
+        "gun": "2027-05-19"
+      },
+      {
+        "tur": "babalar-gunu",
+        "gun": "2027-06-20",
+        "not": "Haziran'ın 3. pazarı"
+      },
+      {
+        "tur": "deniz-senligi",
+        "gun": "2027-07-01",
+        "mevsimlik": true,
+        "bitis": "2027-07-31",
+        "not": "künye: deniz şenliği temmuz; günü yazmıyor, bütün ay"
+      },
+      {
+        "tur": "zafer-bayrami",
+        "gun": "2027-08-30"
+      },
+      {
+        "tur": "bag-bozumu",
+        "gun": "2027-09-01",
+        "mevsimlik": true,
+        "bitis": "2027-09-30",
+        "not": "künye: bağ bozumu eylül; günü yazmıyor, bütün ay"
+      },
+      {
+        "tur": "zeytin-hasadi",
+        "gun": "2027-10-01",
+        "mevsimlik": true,
+        "bitis": "2027-11-30",
+        "not": "künye: zeytin hasadı ekim–kasım; günü yazmıyor, bütün dönem"
+      },
+      {
+        "tur": "cumhuriyet-bayrami",
+        "gun": "2027-10-29"
+      },
+      {
+        "tur": "ogretmenler-gunu",
+        "gun": "2027-11-24"
+      },
+      {
+        "tur": "surek-gelenegi",
+        "gun": "2027-12-01",
+        "mevsimlik": true,
+        "bitis": "2027-12-31",
+        "not": "künye: sürek geleneği kış başı; günü yazmıyor, aralık (DENEME)"
+      },
+      {
+        "tur": "yilbasi",
+        "gun": "2028-01-01",
+        "once": 3,
+        "not": "31 Aralık gecesi"
       }
     ],
     "etkinlikTemalari": [
@@ -1208,63 +1416,303 @@
         "ad": "[YER TUTUCU: yılbaşı teması]",
         "sus": "yildiz",
         "renk": {
-          "zemin": "#f2e2df",
-          "zeminAcik": "#fbf4f2",
-          "zeminKoyu": "#d9b2ab",
+          "zemin": "#f4dbd9",
+          "zeminAcik": "#fbf3f2",
+          "zeminKoyu": "#e6b0aa",
           "bant": "#c0392b",
           "bant2": "#fff1d6",
-          "bantYan": "#872519",
+          "bantYan": "#86281e",
           "sus": "#2f7d55",
-          "dizi1": "#2f7d55",
+          "dizi1": "#c0392b",
+          "dizi2": "#2f7d55"
+        }
+      },
+      {
+        "id": "etk-sevgililer-gunu",
+        "ad": "[YER TUTUCU: Sevgililer Günü teması]",
+        "sus": "kalp",
+        "renk": {
+          "zemin": "#f8dfe5",
+          "zeminAcik": "#fdf4f6",
+          "zeminKoyu": "#f0b9c6",
+          "bant": "#d94f70",
+          "bant2": "#fff0f3",
+          "bantYan": "#98374e",
+          "sus": "#ffd23f",
+          "dizi1": "#d94f70",
           "dizi2": "#ffd23f"
         }
       },
       {
-        "id": "etk-ramazan",
-        "ad": "[YER TUTUCU: Ramazan Bayramı teması]",
-        "sus": "seker",
+        "id": "etk-kadinlar-gunu",
+        "ad": "[YER TUTUCU: Dünya Kadınlar Günü teması]",
+        "sus": "cicek",
         "renk": {
-          "zemin": "#dcece9",
-          "zeminAcik": "#f4faf9",
-          "zeminKoyu": "#a7cdc6",
-          "bant": "#1f7a74",
-          "bant2": "#f7e3a1",
-          "bantYan": "#145550",
-          "sus": "#c9a23a",
-          "dizi1": "#1f7a74",
-          "dizi2": "#f2c14e"
+          "zemin": "#ebddf0",
+          "zeminAcik": "#f8f4fa",
+          "zeminKoyu": "#d2b4de",
+          "bant": "#8e44ad",
+          "bant2": "#fbeefa",
+          "bantYan": "#633079",
+          "sus": "#f4b6c2",
+          "dizi1": "#8e44ad",
+          "dizi2": "#f4b6c2"
         }
       },
       {
-        "id": "etk-kurban",
+        "id": "etk-ramazan-bayrami",
+        "ad": "[YER TUTUCU: Ramazan Bayramı teması]",
+        "sus": "seker",
+        "renk": {
+          "zemin": "#d7e7e6",
+          "zeminAcik": "#f2f7f7",
+          "zeminKoyu": "#a5cac7",
+          "bant": "#1f7a74",
+          "bant2": "#f7e3a1",
+          "bantYan": "#165551",
+          "sus": "#e0b23a",
+          "dizi1": "#1f7a74",
+          "dizi2": "#e0b23a"
+        }
+      },
+      {
+        "id": "etk-cocuk-bayrami",
+        "ad": "[YER TUTUCU: 23 Nisan teması]",
+        "sus": "balon",
+        "renk": {
+          "zemin": "#fbdfdc",
+          "zeminAcik": "#fef4f3",
+          "zeminKoyu": "#f5b7b1",
+          "bant": "#e74c3c",
+          "bant2": "#ffffff",
+          "bantYan": "#a2352a",
+          "sus": "#3498db",
+          "dizi1": "#e74c3c",
+          "dizi2": "#3498db"
+        }
+      },
+      {
+        "id": "etk-emek-gunu",
+        "ad": "[YER TUTUCU: 1 Mayıs teması]",
+        "sus": "cicek",
+        "renk": {
+          "zemin": "#f1dcd9",
+          "zeminAcik": "#faf3f2",
+          "zeminKoyu": "#dfb0ab",
+          "bant": "#b03a2e",
+          "bant2": "#fdebd0",
+          "bantYan": "#7b2920",
+          "sus": "#f5b041",
+          "dizi1": "#b03a2e",
+          "dizi2": "#f5b041"
+        }
+      },
+      {
+        "id": "etk-hidirellez",
+        "ad": "[YER TUTUCU: Hıdırellez teması]",
+        "sus": "cicek",
+        "renk": {
+          "zemin": "#e1efe4",
+          "zeminAcik": "#f5faf6",
+          "zeminKoyu": "#bddbc3",
+          "bant": "#5aa469",
+          "bant2": "#f1fae9",
+          "bantYan": "#3f734a",
+          "sus": "#f7a5c0",
+          "dizi1": "#5aa469",
+          "dizi2": "#f7a5c0"
+        }
+      },
+      {
+        "id": "etk-anneler-gunu",
+        "ad": "[YER TUTUCU: Anneler Günü teması]",
+        "sus": "kalp",
+        "renk": {
+          "zemin": "#f4e2e7",
+          "zeminAcik": "#fbf5f7",
+          "zeminKoyu": "#e6bfca",
+          "bant": "#c0607a",
+          "bant2": "#fff3f6",
+          "bantYan": "#864355",
+          "sus": "#ffd1dc",
+          "dizi1": "#c0607a",
+          "dizi2": "#ffd1dc"
+        }
+      },
+      {
+        "id": "etk-dirlik-kulup-gunu",
+        "ad": "[YER TUTUCU: Dirlik kulüp günü teması]",
+        "sus": "bayrak",
+        "renk": {
+          "zemin": "#d4d6df",
+          "zeminAcik": "#f1f1f4",
+          "zeminKoyu": "#9fa4b9",
+          "bant": "#0e1c4f",
+          "bant2": "#f3efe8",
+          "bantYan": "#0a1437",
+          "sus": "#f26b6f",
+          "dizi1": "#0e1c4f",
+          "dizi2": "#f26b6f"
+        }
+      },
+      {
+        "id": "etk-genclik-bayrami",
+        "ad": "[YER TUTUCU: 19 Mayıs teması]",
+        "sus": "bayrak",
+        "renk": {
+          "zemin": "#f5d4d9",
+          "zeminAcik": "#fcf1f2",
+          "zeminKoyu": "#e99fab",
+          "bant": "#c8102e",
+          "bant2": "#ffffff",
+          "bantYan": "#8c0b20",
+          "sus": "#ffffff",
+          "dizi1": "#c8102e",
+          "dizi2": "#ffffff"
+        }
+      },
+      {
+        "id": "etk-kurban-bayrami",
         "ad": "[YER TUTUCU: Kurban Bayramı teması]",
         "sus": "seker",
         "renk": {
-          "zemin": "#efe3dc",
-          "zeminAcik": "#faf5f1",
-          "zeminKoyu": "#d1b3a3",
+          "zemin": "#eadcde",
+          "zeminAcik": "#f8f3f4",
+          "zeminKoyu": "#d1b1b7",
           "bant": "#8c3b4a",
           "bant2": "#f6e7c1",
-          "bantYan": "#612633",
-          "sus": "#8c3b4a",
+          "bantYan": "#622934",
+          "sus": "#e8c26a",
           "dizi1": "#8c3b4a",
           "dizi2": "#e8c26a"
         }
       },
       {
-        "id": "etk-cumhuriyet",
+        "id": "etk-babalar-gunu",
+        "ad": "[YER TUTUCU: Babalar Günü teması]",
+        "sus": "yildiz",
+        "renk": {
+          "zemin": "#d9e2ea",
+          "zeminAcik": "#f2f5f8",
+          "zeminKoyu": "#abbed0",
+          "bant": "#2e5c8a",
+          "bant2": "#eaf1f8",
+          "bantYan": "#204061",
+          "sus": "#f2c14e",
+          "dizi1": "#2e5c8a",
+          "dizi2": "#f2c14e"
+        }
+      },
+      {
+        "id": "etk-deniz-senligi",
+        "ad": "[YER TUTUCU: deniz şenliği teması]",
+        "sus": "gunes",
+        "renk": {
+          "zemin": "#d6e8f1",
+          "zeminAcik": "#f1f7fa",
+          "zeminKoyu": "#a4cce1",
+          "bant": "#1b7fb3",
+          "bant2": "#e8f6fd",
+          "bantYan": "#13597d",
+          "sus": "#ffb347",
+          "dizi1": "#1b7fb3",
+          "dizi2": "#ffb347"
+        }
+      },
+      {
+        "id": "etk-zafer-bayrami",
+        "ad": "[YER TUTUCU: 30 Ağustos teması]",
+        "sus": "bayrak",
+        "renk": {
+          "zemin": "#f5d4d9",
+          "zeminAcik": "#fcf1f2",
+          "zeminKoyu": "#e99fab",
+          "bant": "#c8102e",
+          "bant2": "#ffffff",
+          "bantYan": "#8c0b20",
+          "sus": "#ffffff",
+          "dizi1": "#c8102e",
+          "dizi2": "#ffffff"
+        }
+      },
+      {
+        "id": "etk-bag-bozumu",
+        "ad": "[YER TUTUCU: bağ bozumu teması]",
+        "sus": "uzum",
+        "renk": {
+          "zemin": "#e5dae9",
+          "zeminAcik": "#f6f3f8",
+          "zeminKoyu": "#c4aecd",
+          "bant": "#6c3483",
+          "bant2": "#f4ecf7",
+          "bantYan": "#4c245c",
+          "sus": "#7dbb5a",
+          "dizi1": "#6c3483",
+          "dizi2": "#7dbb5a"
+        }
+      },
+      {
+        "id": "etk-cumhuriyet-bayrami",
         "ad": "[YER TUTUCU: Cumhuriyet Bayramı teması]",
         "sus": "bayrak",
         "renk": {
-          "zemin": "#f6e1e1",
-          "zeminAcik": "#fdf5f5",
-          "zeminKoyu": "#e0aeae",
+          "zemin": "#f5d4d9",
+          "zeminAcik": "#fcf1f2",
+          "zeminKoyu": "#e99fab",
           "bant": "#c8102e",
           "bant2": "#ffffff",
-          "bantYan": "#8a0b20",
-          "sus": "#c8102e",
+          "bantYan": "#8c0b20",
+          "sus": "#ffffff",
           "dizi1": "#c8102e",
           "dizi2": "#ffffff"
+        }
+      },
+      {
+        "id": "etk-zeytin-hasadi",
+        "ad": "[YER TUTUCU: zeytin hasadı teması]",
+        "sus": "zeytin",
+        "renk": {
+          "zemin": "#e4e7d9",
+          "zeminAcik": "#f6f7f2",
+          "zeminKoyu": "#c4caaa",
+          "bant": "#6b7a2a",
+          "bant2": "#f3f1dc",
+          "bantYan": "#4b551d",
+          "sus": "#3d4a17",
+          "dizi1": "#6b7a2a",
+          "dizi2": "#3d4a17"
+        }
+      },
+      {
+        "id": "etk-ogretmenler-gunu",
+        "ad": "[YER TUTUCU: Öğretmenler Günü teması]",
+        "sus": "yildiz",
+        "renk": {
+          "zemin": "#f7e0d1",
+          "zeminAcik": "#fcf5f0",
+          "zeminKoyu": "#edbb99",
+          "bant": "#d35400",
+          "bant2": "#fdf2e9",
+          "bantYan": "#943b00",
+          "sus": "#2e86c1",
+          "dizi1": "#d35400",
+          "dizi2": "#2e86c1"
+        }
+      },
+      {
+        "id": "etk-surek-gelenegi",
+        "ad": "[YER TUTUCU: sürek geleneği teması]",
+        "sus": "kar",
+        "renk": {
+          "zemin": "#e2dddb",
+          "zeminAcik": "#f5f4f3",
+          "zeminKoyu": "#beb3af",
+          "bant": "#5d4037",
+          "bant2": "#f3ece4",
+          "bantYan": "#412d26",
+          "sus": "#c8a165",
+          "dizi1": "#5d4037",
+          "dizi2": "#c8a165"
         }
       }
     ]

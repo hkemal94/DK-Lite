@@ -2983,8 +2983,8 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 
 /* ---------- Aylık tema ve etkinlik (Kemal, 5 Aralık 2026; tasarım belgesi 0.63) ----------
    Yalnız görünüm: oyun ekranının zemini (ayın rengi, soluk süs deseni), bandın renkleri, üst şeridin altında
-   süs dizisi, girişte küçük süs. Renkler ve süsler ayar dosyasından (takvim), CSS değişkenleriyle
-   (src/ayTemasi.ts → gorunusUygula). Tentenin mor-sarı çizgileri marka rengi, değişmez. Mağazadan başka tema
+   süs dizisi, girişte küçük süs, tentenin çizgileri. Renkler ve süsler ayar dosyasından (takvim), CSS değişkenleriyle
+   (src/ayTemasi.ts → gorunusUygula). Mağazadan başka tema
    seçilince data-ay-tema yazılmaz, o temanın görünüşü kalır. */
 #kok[data-ay-tema] .manzara.desenli {
   background-color: var(--ay-zemin);
@@ -2992,6 +2992,9 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
   background-size: 160px 160px, 100% 100%;
 }
 #kok[data-ay-tema] .bant { --bant: var(--ay-bant); --sari: var(--ay-bant-2); --bant-yan: var(--ay-bant-yan); }
+/* Tente de ayın renklerinde (Kemal, 5 Aralık 2026; 0.40'taki "mor-sarı değişmez" kuralının yerine). Tezgâhın önü marka renginde kalır. */
+#kok[data-ay-tema] .tente:not(.tente-kenar) { --bant: var(--ay-bant); --sari: var(--ay-bant-2); }
+.takvim-gun.etkinlik-gunu { box-shadow: inset 0 -3px 0 #ffc928; }
 #kok[data-ay-tema] .bar { --duvar-1: var(--ay-zemin-acik); --duvar-2: var(--ay-zemin); }
 .tente-sus { display: none; position: absolute; left: 0; right: 0; height: 18px; z-index: 0; pointer-events: none; }
 #kok[data-ay-tema] .tente-sus { display: block; background: var(--ay-dizi) repeat-x left top / auto 100%; }
@@ -3027,3 +3030,5 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 .takvim-etkinlik { display: inline-flex; align-items: center; gap: 3px; background: #fff3c4; }
 .takvim-etkinlik img { width: 16px; height: 16px; object-fit: contain; }
 .deneme-tarih-giris { font: inherit; font-size: 13px; padding: 3px 6px; border-radius: 8px; border: 2px solid var(--hat); background: #fff; min-width: 0; flex: 1 1 auto; }
+/* Özel günlerin adları uzun olabilir ("Dünya Kadınlar Günü"): etkinlik penceresinin başlığı biraz küçük, ✕'e binmesin. */
+.etkinlik-kutu > .pencere-baslik { font-size: 17px; padding: 5px 14px 8px; }

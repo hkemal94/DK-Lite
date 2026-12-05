@@ -1,18 +1,19 @@
 // Aylık tema ve etkinlik takvimi (tasarım belgesi 0.63; Kemal, 5 Aralık 2026).
 //
-// Kemal'in kararları: her ay bir tema, yalnız görünüm (oynanış aynı); etkinlik yalnız şenlik aylarında,
-// ayın tamamı; takvim mevsimler ve künyedeki hava (yaz, sonbahar lodosu, kış poyrazı, bahar sisi) ile
-// gerçek takvimin günleri (yılbaşı, bayramlar). Hangi ayın etkinlik ayı olduğu ve renkler ayar
-// dosyasında (`takvim`), DENEME.
+// Kemal'in kararları: her ay bir tema, bütün ay, yalnız görünüm (oynanış aynı); takvim mevsimler ve künyedeki
+// hava (yaz, sonbahar lodosu, kış poyrazı, bahar sisi). Etkinlik: her özel gün (resmî, dini, yaygın kutlanan
+// günler ve künyedeki ada günleri) kısa bir etkinlik, kendi ürünü ve temasıyla ("her özel günü kendimizce
+// kutlayalım"). Günler, süreler ve renkler ayar dosyasında (`takvim`), DENEME.
 //
-// Görünüm: oyun ekranının zemini (renk ve soluk süs deseni), bandın renkleri, tentenin altında küçük
-// süs dizisi, giriş ekranında küçük süs. Tentenin mor-sarı çizgileri marka rengi, değişmez (Kemal,
-// 9 Kasım; tasarım belgesi 0.40). Mağazadan başka tema seçilmişse o tema geçerli; aylık tema yalnız
-// "Dükkân" (başlangıç) temasında görünür. Etkinliğin ödül teması seçilmişse onun görünüşü.
+// Görünüm: oyun ekranının zemini (renk ve soluk süs deseni), tentenin ve bandın renkleri, üst şeridin altında
+// süs dizisi, giriş ekranında küçük süs. Tentenin çizgileri aylık temada ayın renklerini alır (Kemal, 5 Aralık;
+// 0.40'taki "mor-sarı değişmez" kuralının yerine; tezgâhın önündeki çizgiler marka renginde kalır). Mağazadan
+// başka tema seçilmişse o tema geçerli; aylık tema yalnız "Dükkân" (başlangıç) temasında görünür (Kemal).
+// Etkinliğin teması etkinlik bölümlerinde ve o günün günlük bölümünde; ödül teması seçilmişse onun görünüşü.
 import AYAR from './veri/oyun-ayarlari.json';
 import { t } from './dil';
 
-export type SusTuru = 'kar' | 'sis' | 'cicek' | 'gunes' | 'yaprak' | 'yildiz' | 'seker' | 'bayrak';
+export type SusTuru = 'kar' | 'sis' | 'cicek' | 'gunes' | 'yaprak' | 'yildiz' | 'seker' | 'bayrak' | 'kalp' | 'uzum' | 'zeytin' | 'balon';
 
 export interface TemaRenkleri {
   zemin: string;
@@ -32,12 +33,15 @@ export interface AyGorunusu {
   renk: TemaRenkleri;
 }
 
-export type EtkinlikGunu = 'yilbasi' | 'ramazan-bayrami' | 'kurban-bayrami' | 'cumhuriyet-bayrami';
-
 export interface Etkinlik {
-  id: string; // "2026-12-yilbasi"
-  ay: string; // "YYYY-AA"
-  gun: EtkinlikGunu;
+  id: string; // "yilbasi-2027-01-01" (tür ve özel günün ilk günü)
+  tur: string; // gunler listesindeki tür
+  ad: string; // özel günün takvimdeki adı (çevrilmiş)
+  gun: string; // özel günün ilk günü "YYYY-AA-GG"
+  gunSon: string; // özel günün son günü (bayramlarda birkaç gün)
+  baslangic: string; // etkinliğin açıldığı gün
+  bitis: string; // etkinliğin son günü
+  mevsimlik: boolean; // künyedeki ada dönemi (günü belli değil; bütün dönem)
   urun: string; // etkinliğin ürünü (URUNLER id)
   tema: string; // etkinliğin teması (etkinlikTemalari id); son bölümün ödülü
 }
@@ -53,31 +57,58 @@ export const ETKINLIK_TEMALARI: { id: string; ad: string; sus: SusTuru; renk: Te
   renk: x.renk,
 }));
 
-export const ETKINLIKLER: Etkinlik[] = TAKVIM.etkinlikler.map((e) => ({
-  id: `${e.ay}-${e.gun}`,
-  ay: e.ay,
-  gun: e.gun as EtkinlikGunu,
-  urun: e.urun,
-  tema: e.tema,
-}));
+// Tarih hesabı ("YYYY-AA-GG"; yerel gün, saat yok).
+const iki = (n: number) => String(n).padStart(2, '0');
+function gunEkle(tarih: string, n: number): string {
+  const [y, a, g] = tarih.split('-').map(Number);
+  const d = new Date(y, a - 1, g + n);
+  return `${d.getFullYear()}-${iki(d.getMonth() + 1)}-${iki(d.getDate())}`;
+}
+function gunFarki(a: string, b: string): number {
+  const [y1, a1, g1] = a.split('-').map(Number);
+  const [y2, a2, g2] = b.split('-').map(Number);
+  return Math.round((Date.UTC(y2, a2 - 1, g2) - Date.UTC(y1, a1 - 1, g1)) / 86400000);
+}
+
+// Etkinlik takvimi (ayar dosyası takvim.etkinlikler; DENEME): her özel gün kısa bir etkinlik, özel günün
+// `once` gün öncesinden `sonra` gün sonrasına kadar. Künyedeki ada dönemleri (günü yazmayan) bütün dönem.
+const VARSAYILAN = TAKVIM.etkinlik;
+export const ETKINLIKLER: Etkinlik[] = TAKVIM.etkinlikler.map((e) => {
+  const g = TAKVIM.gunler.find((x) => x.tur === e.tur)!;
+  const x = e as { tur: string; gun: string; gunSayisi?: number; once?: number; sonra?: number; mevsimlik?: boolean; bitis?: string };
+  const gunSon = x.mevsimlik && x.bitis ? x.bitis : gunEkle(x.gun, (x.gunSayisi ?? 1) - 1);
+  return {
+    id: `${x.tur}-${x.gun}`,
+    tur: x.tur,
+    ad: t(g.ad),
+    gun: x.gun,
+    gunSon,
+    baslangic: x.mevsimlik ? x.gun : gunEkle(x.gun, -(x.once ?? VARSAYILAN.once)),
+    bitis: x.mevsimlik ? gunSon : gunEkle(gunSon, x.sonra ?? VARSAYILAN.sonra),
+    mevsimlik: !!x.mevsimlik,
+    urun: g.urun,
+    tema: g.tema,
+  };
+});
 
 // Etkinlik bölümleri (DENEME): kaç bölüm, her bölümde kaç fazla müşteri, ilk kazanmada para.
 export const ETKINLIK_BOLUM_SAYISI: number = TAKVIM.etkinlik.bolumSayisi;
 export const ETKINLIK_MUSTERI_ARTIS: number = TAKVIM.etkinlik.musteriArtis;
 export const ETKINLIK_PARASI: number = TAKVIM.etkinlik.para;
 
-// Gerçek takvimin günleri: ad değil, takvimdeki adı (çevrilir).
-const GUN_ADLARI: Record<EtkinlikGunu, string> = {
-  yilbasi: 'Yılbaşı',
-  'ramazan-bayrami': 'Ramazan Bayramı',
-  'kurban-bayrami': 'Kurban Bayramı',
-  'cumhuriyet-bayrami': 'Cumhuriyet Bayramı',
-};
-export const etkinlikAdi = (e: Etkinlik) => t(GUN_ADLARI[e.gun]);
+export const etkinlikAdi = (e: Etkinlik) => e.ad;
+export const etkinlikIdIle = (id: string) => ETKINLIKLER.find((e) => e.id === id) ?? null;
 
-// O ayın etkinliği ("YYYY-AA"), yoksa null.
-export function etkinlikBul(ay: string): Etkinlik | null {
-  return ETKINLIKLER.find((e) => e.ay === ay) ?? null;
+// O günün etkinliği ("YYYY-AA-GG"), yoksa null. Bir anda tek etkinlik. Çakışma kuralı (DENEME):
+// belli günü olan etkinlik mevsimlik ada etkinliğine üstün gelir; iki belli günlü etkinlikten özel günü o
+// güne yakın olan (özel günün içindeyse uzaklık 0); eşitse özel günü daha sonra olan (ör. 19 Mayıs,
+// Kurban Bayramı'nın son gününe denk gelince 19 Mayıs).
+export function etkinlikBul(tarih: string): Etkinlik | null {
+  const acik = ETKINLIKLER.filter((e) => e.baslangic <= tarih && tarih <= e.bitis);
+  if (!acik.length) return null;
+  const uzaklik = (e: Etkinlik) => (tarih < e.gun ? gunFarki(tarih, e.gun) : tarih > e.gunSon ? gunFarki(e.gunSon, tarih) : 0);
+  const puan = (e: Etkinlik) => (e.mevsimlik ? 100000 : 0) + uzaklik(e);
+  return acik.reduce((en, e) => (puan(e) < puan(en) || (puan(e) === puan(en) && e.gun > en.gun) ? e : en));
 }
 
 export function etkinlikTemasi(id: string) {
@@ -86,13 +117,16 @@ export function etkinlikTemasi(id: string) {
 
 export const etkinlikTemasiMi = (id: string) => ETKINLIK_TEMALARI.some((x) => x.id === id);
 
-// Bir ayın görünüşü: etkinlik ayıysa etkinliğin teması, değilse ayın teması.
+// Ayın görünüşü (bütün ay; "YYYY-AA" ya da "YYYY-AA-GG").
 export function ayGorunusu(ay: string): AyGorunusu {
-  const e = etkinlikBul(ay);
-  const et = e ? etkinlikTemasi(e.tema) : null;
-  if (et) return { anahtar: et.id, sus: et.sus, renk: et.renk };
   const no = Math.min(12, Math.max(1, Number(ay.slice(5, 7)) || 1));
   return AY_GORUNUSLERI[no - 1];
+}
+
+// Etkinliğin görünüşü (etkinlik bölümlerinde ve o günün günlük bölümünde; pencerede).
+export function etkinlikGorunusu(e: Etkinlik): AyGorunusu {
+  const et = etkinlikTemasi(e.tema);
+  return et ? { anahtar: et.id, sus: et.sus, renk: et.renk } : ayGorunusu(e.gun);
 }
 
 // ---------- Süs çizimleri (ekibin basit şekilleri; ad, yazı, logo yok) ----------
@@ -116,6 +150,14 @@ function susSekli(sus: SusTuru, r: string, r2: string): string {
       return `<path d="M2.5 8.5l4.5 3.5-4.5 3.5zM21.5 8.5L17 12l4.5 3.5z" fill="${r}"/><ellipse cx="12" cy="12" rx="5.6" ry="4.4" fill="${r}"/><path d="M9.5 9.2c1.2 1.6 1.2 4 0 5.6M13 8.3c1.4 2 1.4 5.4 0 7.4" stroke="${r2}" stroke-width="1.2" fill="none"/>`;
     case 'bayrak': // kırmızı-beyaz flama
       return `<path d="M4 4h16l-8 16z" fill="${r}"/><path d="M8 4h8l-4 8z" fill="${r2}"/>`;
+    case 'kalp':
+      return `<path d="M12 20.5S3 15 3 8.8A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 9 2.2C21 15 12 20.5 12 20.5z" fill="${r}"/>`;
+    case 'uzum': // üzüm salkımı ve yaprak
+      return `<path d="M12 4c2-2 5-2 7 0-2 1.5-4.5 1.5-7 0z" fill="${r2}"/><g fill="${r}"><circle cx="9" cy="8" r="2.6"/><circle cx="14" cy="8" r="2.6"/><circle cx="6.8" cy="12.3" r="2.6"/><circle cx="11.5" cy="12.3" r="2.6"/><circle cx="16.2" cy="12.3" r="2.6"/><circle cx="9.2" cy="16.6" r="2.6"/><circle cx="13.9" cy="16.6" r="2.6"/><circle cx="11.5" cy="20.6" r="2.4"/></g>`;
+    case 'zeytin': // dal, iki yaprak, iki zeytin
+      return `<path d="M3 20C8 15 13 10 21 4" stroke="${r2}" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M8 15c-3-1-4-4-3-6 3 0 4 3 3 6zM14 9c0-3 2-5 5-5 0 3-2 5-5 5z" fill="${r2}"/><ellipse cx="12" cy="15" rx="2.6" ry="3.4" transform="rotate(-30 12 15)" fill="${r}"/><ellipse cx="17.5" cy="11" rx="2.4" ry="3.1" transform="rotate(-30 17.5 11)" fill="${r}"/>`;
+    case 'balon': // iki balon
+      return `<ellipse cx="9" cy="8.5" rx="4.6" ry="5.6" fill="${r}"/><ellipse cx="15.5" cy="10" rx="4.2" ry="5.2" fill="${r2}"/><path d="M9 14c0 3 1 5 2.5 8M15.5 15.2c0 2.5-1 4.5-4 6.8" stroke="#4a2a12" stroke-width="1" fill="none"/>`;
   }
 }
 
