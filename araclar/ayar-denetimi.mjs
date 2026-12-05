@@ -147,6 +147,18 @@ for (const ad of ['buzluTop', 'gizliTop', 'aceleciMusteri', 'kilitliSutun', 'ucC
   if (!y[ad] || !pozitif(y[ad].bolum) || y[ad].bolum > a.bolumSayisi) sorun(`bolumler.yeniOgeler.${ad}`, `bölüm 1 ile ${a.bolumSayisi} arasında olmalı`);
   if (ad !== 'kilitliSutun' && !oran(y[ad]?.oran)) sorun(`bolumler.yeniOgeler.${ad}`, 'oran 0 ile 1 arasında olmalı');
 }
+// Kilitli bant yeri (tasarım belgesi 0.56): dilimler artan sırada; açılma biçimi 'musteri' ya da 'tur'.
+const kb = y.kilitliBantYeri;
+if (!kb || !pozitif(kb.bolum) || kb.bolum > a.bolumSayisi) sorun('bolumler.yeniOgeler.kilitliBantYeri', `bölüm 1 ile ${a.bolumSayisi} arasında olmalı`);
+else if (!Array.isArray(kb.dilimler) || !kb.dilimler.length) sorun('bolumler.yeniOgeler.kilitliBantYeri.dilimler', 'en az bir dilim olmalı');
+else kb.dilimler.forEach((x, i) => {
+  const yer = `bolumler.yeniOgeler.kilitliBantYeri.dilimler[${i}]`;
+  if (!pozitif(x.bolumden) || x.bolumden < kb.bolum) sorun(yer, `"bolumden" ${kb.bolum} ya da sonrası olmalı`);
+  if (i > 0 && x.bolumden <= kb.dilimler[i - 1].bolumden) sorun(yer, '"bolumden" artan sırada olmalı');
+  if (x.acilis !== 'musteri' && x.acilis !== 'tur') sorun(yer, 'acilis "musteri" ya da "tur" olmalı');
+  if (!pozitif(x.yer) || x.yer > 3) sorun(yer, 'yer 1 ile 3 arasında olmalı');
+  if (x.acilis === 'musteri' && !pozitif(x.musteri)) sorun(yer, 'musteri pozitif tam sayı olmalı');
+});
 
 // Sonsuz bölümler (tasarım belgesi 0.50)
 const so = a.sonsuz ?? {};

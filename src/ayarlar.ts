@@ -559,14 +559,40 @@ export const KILIT_ACAN_MUSTERI = 1;
 export const UC_CESIT_BOLUMU: number = YENI_OGE.ucCesitMusteri.bolum;
 export const UC_CESIT_ORANI: number = YENI_OGE.ucCesitMusteri.oran; // DENEME: müşterilerin kabaca bu kadarı
 
+// Kilitli bant yeri (15. lokasyon, 421. bölümden; Kemal, 5 Aralık 2026). Bantta bazı yerler kilitli
+// başlar, oraya top konmaz. İki açılma biçimi, farklı bölümlerde: 'musteri' (o kadar müşteri karşılanınca
+// kilitlerin hepsi açılır) ve 'tur' (bant her tur döndüğünde bir kilit açılır). Dilimler ayar dosyasında;
+// hangi bölümde hangisi ve bütün sayılar DENEME, Kemal onaylamadı.
+export interface KilitliYer {
+  adet: number; // kaç bant yeri kilitli başlar
+  acilis: 'musteri' | 'tur';
+  musteri: number; // 'musteri' biçiminde kaç müşteri karşılanınca açılır (öbüründe 0)
+}
+const KILITLI_BANT = YENI_OGE.kilitliBantYeri;
+export const KILITLI_BANT_BOLUMU: number = KILITLI_BANT.bolum;
+// Bölümün kilitli bant yeri (yoksa null). Sürekli Mod son dilimi alır (SONSUZ_OGE_NO ile çağrılır).
+export function kilitliBantYeri(no: number): KilitliYer | null {
+  if (no < KILITLI_BANT_BOLUMU) return null;
+  let d: (typeof KILITLI_BANT.dilimler)[number] | null = null;
+  for (const x of KILITLI_BANT.dilimler) if (no >= x.bolumden) d = x;
+  if (!d || d.yer <= 0) return null;
+  const acilis = d.acilis === 'tur' ? 'tur' : 'musteri';
+  return { adet: d.yer, acilis, musteri: acilis === 'musteri' ? (d.musteri ?? 1) : 0 };
+}
+// İkinci açılma biçiminin (tur) ilk geldiği bölüm: orada da "Yeni!" penceresi çıkar.
+export const KILITLI_BANT_TUR_BOLUMU: number =
+  KILITLI_BANT.dilimler.find((x) => x.acilis === 'tur' && x.bolumden >= KILITLI_BANT_BOLUMU)?.bolumden ?? -1;
+
 // Mahallenin ilk bölümünde "Yeni!" penceresiyle tanıtılan öğe.
-export type YeniOge = 'buzlu' | 'gizli' | 'aceleci' | 'kilitli' | 'uc-cesit';
+export type YeniOge = 'buzlu' | 'gizli' | 'aceleci' | 'kilitli' | 'uc-cesit' | 'kilitli-bant' | 'kilitli-bant-tur';
 export function bolumdeTanitilanOge(no: number): YeniOge | null {
   if (no === BUZLU_TOP_BOLUMU) return 'buzlu';
   if (no === GIZLI_TOP_BOLUMU) return 'gizli';
   if (no === ACELECI_BOLUMU) return 'aceleci';
   if (no === KILITLI_SUTUN_BOLUMU) return 'kilitli';
   if (no === UC_CESIT_BOLUMU) return 'uc-cesit';
+  if (no === KILITLI_BANT_BOLUMU) return kilitliBantYeri(no)?.acilis === 'tur' ? 'kilitli-bant-tur' : 'kilitli-bant';
+  if (no === KILITLI_BANT_TUR_BOLUMU) return 'kilitli-bant-tur';
   return null;
 }
 

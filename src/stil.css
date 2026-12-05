@@ -2780,3 +2780,42 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
   .takvim-ok { width: 32px; height: 32px; }
   .takvim-secim { padding: 6px; gap: 6px; }
 }
+
+/* Kilitli bant yeri (Kemal, 5 Aralık 2026; tasarım belgesi 0.56): yuvada kilit, top konmaz.
+   'musteri' biçiminde rozette kaç müşteri kaldığı; 'tur' biçiminde kilidin çevresinde bandın turu dolan halka. */
+.yuva.kilitli-yuva { border: 2px solid var(--hat); background: rgba(60, 30, 90, 0.55); }
+.yuva-kilit { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.yuva-kilit svg { width: 72%; height: 72%; filter: drop-shadow(0 2px 0 rgba(40, 14, 60, 0.35)); }
+.yuva-kilit span {
+  position: absolute;
+  right: -7px;
+  top: -7px;
+  min-width: 17px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: var(--mor);
+  color: #fff;
+  font-weight: 800;
+  font-size: 11px;
+  line-height: 15px;
+  border: 1.5px solid var(--hat);
+  text-align: center;
+}
+.yuva-kilit span:empty { display: none; }
+.yuva-kilit[data-acilis='tur']::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: conic-gradient(var(--sari) calc(var(--ilerleme, 0) * 360deg), rgba(255, 255, 255, 0.25) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px));
+}
+.yuva-kilit.acildi { animation: yuva-kilit-acil 0.7s ease-in forwards; }
+.yuva-kilit.acildi span, .yuva-kilit.acildi::before { display: none; }
+@keyframes yuva-kilit-acil { 30% { transform: translateY(-10%) scale(1.25); } 100% { transform: translateY(-140%) scale(0.6); opacity: 0; } }
+/* Tanıtım penceresinde bandın küçük bir parçası. */
+.tanitim-bant { display: flex; gap: 14px; padding: 12px 18px; border-radius: 99px; background: var(--hat); }
+.tanitim-yuva { position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+.tanitim-yuva .top { position: relative; }
+.tanitim-yuva .yuva-kilit span { font-size: 13px; line-height: 17px; min-width: 20px; }

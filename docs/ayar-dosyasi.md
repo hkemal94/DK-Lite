@@ -20,7 +20,7 @@ Bu belge panelin düzenleyeceği dosyayı anlatır. Panelin kendisi KKM deposund
 ## Alanlar
 
 ### `bolumSayisi`
-Toplam bölüm (0. bölüm hariç). Şu an 420. Lokasyon sayısı × lokasyondaki bölümden fazla olamaz.
+Toplam bölüm (0. bölüm hariç). Şu an 450. Lokasyon sayısı × lokasyondaki bölümden fazla olamaz.
 
 ### `lokasyon`
 - `bolumSayisi`: bir lokasyonda kaç bölüm (30).
@@ -29,8 +29,9 @@ Toplam bölüm (0. bölüm hariç). Şu an 420. Lokasyon sayısı × lokasyondak
 - `liste`: sırayla lokasyonlar. Her biri:
   - `ad`: görünen ad (adlar Kemal'in). "Lokasyon 11" gibi adlar İngilizcede "Location 11" olur; yer adları çevrilmez.
     Onaylı adlar (Kemal, 1 Aralık 2026; tasarım belgesi 0.53): 6 Kuzey Plajı, 7 Kemsköy Caddesi, 8 Deniz Feneri,
-    9 Dirlik Stadı, 10 Merkez Pazarı, 11 Liman İdare Binası, 12 Sahil Yolu, 13 Sahil Merdiveni, 14 Güney Burnu.
-    Sıradaki lokasyonlar açılınca bu adlarla eklenir: 15 Düzada İlkokulu, 16 Küçükçetmi Çiftliği, 17 Ada Tepesi.
+    9 Dirlik Stadı, 10 Merkez Pazarı, 11 Liman İdare Binası, 12 Sahil Yolu, 13 Sahil Merdiveni, 14 Güney Burnu,
+    15 Düzada İlkokulu (oyunda 5 Aralık 2026; rengi `#56708a` DENEME).
+    Sıradaki lokasyonlar açılınca bu adlarla eklenir: 16 Küçükçetmi Çiftliği, 17 Ada Tepesi.
   - `renk`: `#rrggbb`. Bölümler ekranının zemini ve albümdeki kartın rengi; açık ve koyu tonlar oyunda türetilir.
   - `resim` (isteğe bağlı): zemine konacak resim, `public/` altındaki yol (ör. `gorseller/lokasyon/liman.webp`).
     Resim dosyası depoda olmalı; panel resmi yüklüyorsa aynı PR'a koyar.
@@ -39,7 +40,7 @@ Toplam bölüm (0. bölüm hariç). Şu an 420. Lokasyon sayısı × lokasyondak
 Oyundaki bütün ürünler. Her biri `id` (küçük harf, rakam, `-`), `ad`, `tur` (`dondurma` | `tatli` | `icecek`),
 `renk` (`#rrggbb`, simgenin ana rengi). Resmi `public/gorseller/urunler/<id>.webp` olmalı (Canva çizimi;
 kaynağı `docs/lisanslar.md`'ye yazılır). Panel yeni ürünü ancak resmiyle birlikte ekleyebilir.
-Çizimi henüz olmayan ürün soluk yer tutucu simgeyle girebilir; bugün `kaymak`, `incir`, `seftali-suyu` (1 Aralık 2026,
+Çizimi henüz olmayan ürün soluk yer tutucu simgeyle girebilir; bugün `kaymak`, `incir`, `seftali-suyu`, `kakaolu-sut` (1 ve 5 Aralık 2026,
 tasarım belgesi 0.54). Çizim gelince yalnız resim dosyası değişir.
 
 ### `baslangicUrunleri`
@@ -83,6 +84,12 @@ Sırayla `{ "urun": id, "bolum": n }`. Ürün, `bolum` ilk kez kazanılınca aç
   (tam sayı; oran −1–1). 10'luk dalga (`zor`, `cokZor`, `rahatGeri`) üstüne biner. `aciklama` yalnız not.
 - `yeniOgeler`: `buzluTop`, `gizliTop`, `aceleciMusteri`, `ucCesitMusteri` (`bolum`: ilk geldiği bölüm, o bölümde
   "Yeni!" penceresiyle tanıtılır; `oran`: 0–1), `kilitliSutun` (`bolum`).
+- `yeniOgeler.kilitliBantYeri` (tasarım belgesi 0.56; Kemal, 5 Aralık 2026): `bolum` (ilk geldiği bölüm, 421; "Yeni!"
+  penceresi), `dilimler`: sırayla `{ bolumden, acilis, yer, musteri? }`. Her dilim `bolumden`'den sonraki dilime kadar
+  sürer; son dilim sonraki bütün bölümlerde ve Sürekli Mod'da geçerli. `acilis`: `musteri` (kilitlerin hepsi `musteri`
+  kadar müşteri karşılanınca açılır) ya da `tur` (bant her tur döndüğünde bir kilit açılır; ilk `tur` diliminin ilk
+  bölümünde de "Yeni!" penceresi çıkar). `yer`: kaç bant yeri kilitli (1–3; bant yerinden en az 4 yer açık kalacak
+  kadar azalır). Sayılar DENEME. `aciklama` yalnız not.
 
 ### `sonsuz` (sonsuz bölümler; tasarım belgesi 0.50)
 - `asamaBasiArtis`: seri puanında aşama katsayısı `1 + (aşama − 1) × artış` (0,5: Aşama 2 ×1,5, Aşama 3 ×2). 0 ya da pozitif. Yarım kat (0,5): Kemal 17 Kasım.

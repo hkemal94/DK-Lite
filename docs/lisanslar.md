@@ -87,3 +87,4 @@ kaldırıldı; yerlerine yukarıdaki çizimler geldi.
 | Dosya | Ne | Kaynak |
 |---|---|---|
 | `public/gorseller/urunler/kaymak.webp`, `incir.webp`, `seftali-suyu.webp` | **Yer tutucu**, gerçek çizim değil: vanilya topu (kaymak, incir) ve vişne suyu bardağı (şeftali suyu) simgesinin soluk, ürün rengine boyanmış hâli, üstünde baş harf (DejaVu Sans Bold, serbest lisans). Çizimler İllüstratör'den gelip Kemal onaylayınca aynı adla değişir. | Yukarıdaki 7. paket ve 3. tur Canva çizimlerinden, ekibin aracıyla |
+| `public/gorseller/urunler/kakaolu-sut.webp` (5 Aralık 2026) | **Yer tutucu**, gerçek çizim değil: vişne suyu bardağı simgesinin soluk, kakao rengine boyanmış hâli, üstünde "K" (DejaVu Sans Bold, serbest lisans). Çizim gelip Kemal onaylayınca aynı adla değişir. | Yukarıdaki 3. tur Canva çizimlerinden, ekibin aracıyla |

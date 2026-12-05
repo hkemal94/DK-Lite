@@ -132,6 +132,8 @@ const EN: Record<string, string> = {
   'Kilitli sütun {0} müşteri karşılanınca açılır.': 'The locked column opens after {0} customer(s) are served.',
   'Her şeyden biraz tatmak ister: üç çeşit ister, üçü de tamamlanınca gider.': 'Wants a little taste of everything: asks for three kinds and leaves once all three are done.',
   'Meraklı müşteri': 'Curious customer',
+  'Kilitli bant yerine top konmaz; {0} müşteri karşılanınca açılır.': 'Scoops can\'t go on a locked belt slot; it opens after {0} customer(s) are served.',
+  'Kilitli bant yerine top konmaz; bant her tur döndüğünde bir kilit açılır.': 'Scoops can\'t go on a locked belt slot; each time the belt goes round, one lock opens.',
   // Seri, hamle
   'Galibiyet serisi {0}': 'Win streak {0}',
   '+{0} bant yeri': '+{0} belt slots',
@@ -232,6 +234,7 @@ const EN: Record<string, string> = {
   'Kaymak': 'Clotted cream',
   'İncir': 'Fig',
   'Şeftali suyu': 'Peach juice',
+  'Kakaolu süt': 'Cocoa milk',
   // Yardımcılar
   'Bandı boşalt': 'Clear belt',
   'Sütunları karıştır': 'Shuffle columns',
