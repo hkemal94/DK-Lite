@@ -443,6 +443,15 @@ function bolumuTamamla(b: Taslak, yol: number, o: Uretec, deneme: number, kilitl
   }
   if (tanitimNo === GIZLI_TOP_BOLUMU && !bolum.sutunOzel.some((s) => s.slice(0, -1).some((t) => t.gizli))) bolum.sutunOzel[1][0].gizli = true;
   if (tanitimNo === ACELECI_BOLUMU && !bolum.aceleci.slice(0, 3).some((a) => a)) bolum.aceleci[1] = true;
+  // Çabuk bozulan ürünün tanıtımı: en üstteki halkalı top buzsuz ve açık görünür (yukarıdaki sütunda).
+  if (tanitimNo === CABUK_BOZULAN_BOLUMU) {
+    bolum.sutunlar.forEach((s, i) => {
+      if (i === kilitliSutun || s.length === 0 || s[s.length - 1] !== bolum.bozulanCesit) return;
+      const ust = bolum.sutunOzel[i][s.length - 1];
+      ust.buz = 0;
+      ust.gizli = false;
+    });
+  }
   // Hedef hamle: çözücünün yolu + buz kırma dokunuşları + pay (rahat ayar; DENEME).
   const buzDokunus = [...bolum.sutunOzel.flat(), ...bolum.sakliOzel].reduce((a, t) => a + t.buz, 0);
   bolum.hedefHamle = Math.ceil((yol + buzDokunus) * (1 + HAMLE_PAY_ORANI) * HEDEF_GENISLIGI) + HAMLE_PAY_EN_AZ;
@@ -464,7 +473,10 @@ export function bolumKur(no: number): Bolum {
   // Kilitli bant yeri üreteçten sayı çekmez: 0–420'nin dizilimi değişmez.
   const kilitliYer = kilitSinirla(kilitliBantYeri(no), bolumZorlugu(no).bantYeri);
   for (let deneme = 1; ; deneme++) {
-    const b = bolumTaslagi(no, r);
+    let b = bolumTaslagi(no, r);
+    // Çabuk bozulan ürünün tanıtım bölümünde (451; Kemal, 5 Aralık 2026) halkalı top baştan açık bir
+    // sütunun en üstünde dursun: öyle değilse bu deneme geçilir. Yalnız 451'i etkiler.
+    if (b && no === CABUK_BOZULAN_BOLUMU && !b.sutunlar.some((s, i) => i !== kilitliSutun && s.length > 0 && s[s.length - 1] === b!.bozulanCesit)) b = null;
     const yol = b ? cozumHamlesi(b, kilitliSutun, kilitliYer) : null;
     if (b && yol !== null) {
       const bolum = bolumuTamamla(b, yol, o, deneme, kilitliSutun, no, no, kilitliYer);
