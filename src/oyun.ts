@@ -38,7 +38,6 @@ import {
   LOKASYONLAR,
   lokasyonAdi,
   type Tema,
-  MAHALLE_ACMA_YILDIZ,
   bolumMahallesi,
   mahalleAcikMi,
   mahalleGereken,
@@ -122,7 +121,7 @@ import { kaydet as koleksiyonKaydet, koleksiyon, paraEkle, paraHarca } from './k
 import { gunlukAlindi, gunlukBugun, rastgeleYardimci, seriGuncelle, seriOku, yardimciAdet, yardimciEkle, yardimciHarca } from './yardim';
 import { BASLANGIC_URUNLERI, DENEME_KODU, HEDIYE_SIRASI, hediyeBolumu, urunSirasi } from './ayarlar';
 import { denemeAcikMi, denemeAyarla, surumDokunusu } from './deneme';
-import { bolumdeYeniUrunler, bolumTuru, CAN_DOLUM_DK, CAN_EN_COK, GUNLUK_CESIT, GUNLUK_HAMLE_SINIRI, SANDIK_ARALIGI, sandikOdulSec, SINIRSIZ_CAN_DK, SONSUZ_SANDIK_ARALIGI, sonsuzKatsayi, type SandikOdulu } from './ayarlar';
+import { bolumdeYeniUrunler, CAN_DOLUM_DK, CAN_EN_COK, GUNLUK_CESIT, GUNLUK_HAMLE_SINIRI, SANDIK_ARALIGI, sandikOdulSec, SINIRSIZ_CAN_DK, SONSUZ_SANDIK_ARALIGI, sonsuzKatsayi, type SandikOdulu } from './ayarlar';
 import {
   canDurumu,
   canEkle,
