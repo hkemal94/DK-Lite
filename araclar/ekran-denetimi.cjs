@@ -15,6 +15,8 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
+// Toplam bölüm ayar dosyasından (bütün bölümleri bitmiş kayıt: Sürekli Mod durumları).
+const SON = require('../src/veri/oyun-ayarlari.json').bolumSayisi;
 const ADRES = process.env.ADRES || 'http://localhost:4173/?denetim';
 const CIKTI = path.join(__dirname, '..', 'denetim-ciktisi');
 // Her durum iki dilde de denetlenir (Türkçe, İngilizce; 9 Kasım).
@@ -32,7 +34,7 @@ function bugun(fark = 0) {
 
 // Kayıt: kaç bölüm açık, kaç yıldızlı; günlük ödül alınmış mı.
 function kayitKur({ acik = 5, yildiz = 3, kadar = acik - 1, gunlukAlindi = true, seri = 0 } = {}) {
-  const y = new Array(510).fill(0);
+  const y = new Array(SON).fill(0);
   for (let i = 0; i < kadar; i++) y[i] = yildiz;
   return {
     'dk-lite-ogretici': '1',
@@ -79,7 +81,7 @@ const DURUMLAR = [
   // Yeni hediye ürün (1 Aralık 2026; tasarım belgesi 0.54): 395'te Kaymak, yer tutucu simgesiyle.
   ['yeni-urun-395', kayitKur({ acik: 395, kadar: 394 }), "o.bolumBaslat(395); o.bitir('kazandin')", 2500],
   ['oyun-396-kaymak', kayitKur({ acik: 396, kadar: 395 }), 'o.bolumBaslat(396)', 2500],
-  ['album-urun-tumu', kayitKur({ acik: 510, kadar: 510 }), "o.albumAc('urun')", 500],
+  ['album-urun-tumu', kayitKur({ acik: SON, kadar: SON }), "o.albumAc('urun')", 500],
   // 15. lokasyon ve kilitli bant yeri (5 Aralık 2026; tasarım belgesi 0.56).
   ['bolumler-lokasyon-15', kayitKur({ acik: 421, yildiz: 3, kadar: 420 }), "o.listeAc('giris')", 600],
   ['tanitim-421', kayitKur({ acik: 421, kadar: 420 }), 'o.bolumBaslat(421)', 900],
@@ -112,6 +114,18 @@ const DURUMLAR = [
   ['sonuc-510-kazandi', kayitKur({ acik: 510, kadar: 509 }), "o.bolumBaslat(510); o.bitir('kazandin')", 2500],
   ['kart-odul-17', kayitKur({ acik: 510, kadar: 510 }), "o.odulSirasi([() => o.kartPenceresi(16)], false, o.kok)", 900],
   ['album-kart-17', kayitKur({ acik: 510, kadar: 510 }), "o.albumAc('kart')", 500],
+  // 18. lokasyon Liman Balık Hali ve yön değiştiren bant (5 Aralık 2026; tasarım belgesi 0.60).
+  ['bolumler-lokasyon-18', kayitKur({ acik: 511, yildiz: 3, kadar: 510 }), "o.listeAc('giris')", 600],
+  ['tanitim-511', kayitKur({ acik: 511, kadar: 510 }), 'o.bolumBaslat(511)', 900],
+  ['oyun-511-yon-bant', kayitKur({ acik: 511, kadar: 510 }), "o.bolumBaslat(511); document.querySelector('#tanitim .odul-tamam')?.click()", 2500],
+  ['oyun-511-yon-yakinda', kayitKur({ acik: 511, kadar: 510 }), "o.bolumBaslat(511); document.querySelector('#tanitim .odul-tamam')?.click(); setTimeout(() => { o.yonTuru = o.bolum.yonDegisim - 0.15; }, 1500)", 1900],
+  ['oyun-511-ters', kayitKur({ acik: 511, kadar: 510 }), "o.bolumBaslat(511); document.querySelector('#tanitim .odul-tamam')?.click(); setTimeout(() => { o.yonTuru = o.bolum.yonDegisim - 0.02; }, 1000)", 2000],
+  ['yeni-urun-515', kayitKur({ acik: 515, kadar: 514 }), "o.bolumBaslat(515); o.bitir('kazandin')", 2500],
+  ['oyun-516-kola', kayitKur({ acik: 516, kadar: 515 }), 'o.bolumBaslat(516)', 3000],
+  ['oyun-521-dort-oge', kayitKur({ acik: 521, kadar: 520 }), 'o.bolumBaslat(521)', 3000],
+  ['oyun-540-final', kayitKur({ acik: 540, kadar: 539 }), 'o.bolumBaslat(540)', 3000],
+  ['kart-odul-18', kayitKur({ acik: 540, kadar: 540 }), "o.odulSirasi([() => o.kartPenceresi(17)], false, o.kok)", 900],
+  ['album-kart-18', kayitKur({ acik: 540, kadar: 540 }), "o.albumAc('kart')", 500],
   ['kart-odul-11', kayitKur({ acik: 420, kadar: 420 }), "o.odulSirasi([() => o.kartPenceresi(10)], false, o.kok)", 900],
   ['duraklat', kayitKur(), 'o.bolumBaslat(1); o.duraklat()', 900],
   ['birak-onay', kayitKur(), 'o.bolumBaslat(1); o.anaSayfayaDonSor()', 900],
@@ -156,11 +170,11 @@ const DURUMLAR = [
   ['oyun-tema-gece', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ temalar: ['mor', 'gece'], tema: 'gece' }) }, 'o.bolumBaslat(1)', 2500],
   ['hamle-bitti', kayitKur({ acik: 12, kadar: 11 }), 'o.bolumBaslat(12); o.hamleBittiGoster()', 700],
   // Sonsuz bölümler (tasarım belgesi 0.50): bütün numaralı bölümler bitmiş kayıt.
-  ['bolumler-sonsuz', kayitKur({ acik: 510, kadar: 510 }), "o.listeAc('giris')", 600],
-  ['oyun-sonsuz', kayitKur({ acik: 510, kadar: 510 }), "document.querySelector('#giris-basla').click()", 2500],
-  ['birak-onay-sonsuz', kayitKur({ acik: 510, kadar: 510 }), 'o.sonsuzBaslat(); o.anaSayfayaDonSor()', 900],
-  ['sonuc-sonsuz-kazandi', kayitKur({ acik: 510, kadar: 510 }), "o.sonsuzBaslat(); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
-  ['sonuc-sonsuz-kaybetti', kayitKur({ acik: 510, kadar: 510 }), "o.sonsuzBaslat(); o.bitir('kacti')", 1800],
+  ['bolumler-sonsuz', kayitKur({ acik: SON, kadar: SON }), "o.listeAc('giris')", 600],
+  ['oyun-sonsuz', kayitKur({ acik: SON, kadar: SON }), "document.querySelector('#giris-basla').click()", 2500],
+  ['birak-onay-sonsuz', kayitKur({ acik: SON, kadar: SON }), 'o.sonsuzBaslat(); o.anaSayfayaDonSor()', 900],
+  ['sonuc-sonsuz-kazandi', kayitKur({ acik: SON, kadar: SON }), "o.sonsuzBaslat(); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
+  ['sonuc-sonsuz-kaybetti', kayitKur({ acik: SON, kadar: SON }), "o.sonsuzBaslat(); o.bitir('kacti')", 1800],
 ];
 
 // Sayfada çalışan ölçüm: sorunların listesini verir.

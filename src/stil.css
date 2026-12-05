@@ -2885,3 +2885,30 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 .top.sutunda-eriyor { z-index: 4; animation: sutunda-eri ease-in forwards; }
 @keyframes sutunda-eri { to { opacity: 0; transform: scale(0.4) translateY(30%); } }
 .top.kulahli.bozulan::after { inset: auto; left: 6%; top: -18%; width: 88%; height: 88%; }
+
+/* Yön değiştiren bant (tasarım belgesi 0.60): tezgâhın önünde logonun iki yanında yön oku; ters dönerken
+   aynası. Değişmeden az önce yanıp söner. */
+.bant-yon {
+  position: absolute;
+  bottom: 4px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--krem, #fff6e6);
+  border: 2px solid var(--hat);
+  box-shadow: 0 2px 0 rgba(40, 14, 60, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s ease;
+}
+.bant-yon svg { width: 80%; height: 80%; }
+.bant-yon-sol { left: 4%; }
+.bant-yon-sag { right: 4%; }
+.bant-yon.gizli { display: none; }
+.bant-yon.ters svg { transform: scaleX(-1); }
+.bant-yon.yakinda { animation: bant-yon-yanip 0.5s ease-in-out infinite alternate; }
+@keyframes bant-yon-yanip { from { background: var(--krem, #fff6e6); } to { background: #ffd23f; transform: scale(1.15); } }
+.tanitim-yon { position: relative; bottom: auto; width: 40px; height: 40px; }
+.tanitim-yon svg { animation: tanitim-yon-don 2.4s steps(1, end) infinite; }
+@keyframes tanitim-yon-don { 50% { transform: scaleX(-1); } }

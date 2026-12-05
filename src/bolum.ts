@@ -64,6 +64,7 @@ import {
   kilitliBantYeri,
   birlikteAcik,
   birlikteTakimi,
+  yonDegisimTuru,
   sonsuzKolaylikEnCok,
   sonsuzZorlugu,
   urunSirasi,
@@ -108,6 +109,8 @@ export interface Bolum {
   kilitliYer?: KilitliYer;
   // Çabuk bozulan çeşit (451'den; tasarım belgesi 0.57). Yalnız olan bölümde yazılır; 0–450'de alan yoktur.
   bozulanCesit?: number;
+  // Yön değiştiren bant (511'den; tasarım belgesi 0.60): bant kaç turda bir yön değiştirir. Yalnız olan bölümde yazılır.
+  yonDegisim?: number;
   hedefHamle: number; // 3 yıldız için en çok hamle (çözücünün yolu + buz + pay)
   // Yalnız sonsuz bölümlerde (tasarım belgesi 0.50): aşama (1'den) ve kurulamayınca kaç kademe
   // kolaylaştığı. Numaralı bölümlerde bu alanlar yoktur.
@@ -485,6 +488,9 @@ export function bolumKur(no: number): Bolum {
     const yol = b ? cozumHamlesi(b, kilitliSutun, kilitliYer) : null;
     if (b && yol !== null) {
       const bolum = bolumuTamamla(b, yol, o, deneme, kilitliSutun, no, no, kilitliYer);
+      // Yön değiştiren bant üreteçten sayı çekmez (çözücü bandın yönünü bilmez): 0–510'un dizilimi değişmez.
+      const yon = yonDegisimTuru(no);
+      if (yon) bolum.yonDegisim = yon;
       kurulanlar.set(no, bolum);
       return bolum;
     }
@@ -527,6 +533,8 @@ export function sonsuzBolumKur(asama: number, seriTohumu: number): Bolum {
       const bolum = bolumuTamamla(b, yol, o, deneme, kilitliSutun, SONSUZ_OGE_NO, -1, kilitliYer);
       bolum.asama = asama;
       bolum.kolaylik = kolaylik;
+      const yon = yonDegisimTuru(SONSUZ_OGE_NO);
+      if (yon) bolum.yonDegisim = yon;
       if (sonsuzKurulanlar.size > 20) sonsuzKurulanlar.clear();
       sonsuzKurulanlar.set(anahtar, bolum);
       return bolum;

@@ -141,6 +141,13 @@ else {
     if (blok === 'lokasyonBasiArtis' ? typeof o !== 'number' || o < -1 || o > 1 : !oran(o)) sorun(`bolumler.lokasyonDalgasi.${blok}.ikiCesitOrani`, '0 ile 1 arasında olmalı');
   }
   if (pozitif(d.baslangic?.cesit) && pozitif(d.bitis?.cesit) && Math.max(d.baslangic.cesit, d.bitis.cesit) > 6) sorun('bolumler.lokasyonDalgasi', 'çeşit en çok 6 olabilir');
+  // Artışı duran değerler (Kemal, 5 Aralık 2026; tasarım belgesi 0.60): bölüm, dalganın ikinci lokasyonundan sonraki bir lokasyonun ilk bölümü.
+  for (const [ad, no] of Object.entries(d.artisDurur ?? {})) {
+    if (ad === 'aciklama') continue;
+    if (!['musteri', 'cesit', 'bantYeri', 'ikiCesitOrani'].includes(ad)) sorun(`bolumler.lokasyonDalgasi.artisDurur.${ad}`, 'bilinmeyen değer');
+    else if (!pozitif(no) || no <= d.bolumden || (pozitif(lok.bolumSayisi) && (no - d.bolumden) % lok.bolumSayisi !== 0))
+      sorun(`bolumler.lokasyonDalgasi.artisDurur.${ad}`, `dalganın ilk lokasyonundan sonraki bir lokasyonun ilk bölümü olmalı (${d.bolumden + (lok.bolumSayisi || 30)}, ${d.bolumden + 2 * (lok.bolumSayisi || 30)} ...)`);
+  }
 }
 const y = b.yeniOgeler ?? {};
 for (const ad of ['buzluTop', 'gizliTop', 'aceleciMusteri', 'kilitliSutun', 'ucCesitMusteri']) {
@@ -166,10 +173,24 @@ else {
   for (const ad of ['bantKati', 'sutunKati']) if (!(typeof cb[ad] === 'number' && cb[ad] > 0)) sorun(`bolumler.yeniOgeler.cabukBozulan.${ad}`, 'pozitif sayı olmalı');
   if (!(typeof cb.fazlaOrani === 'number' && cb.fazlaOrani >= 0)) sorun('bolumler.yeniOgeler.cabukBozulan.fazlaOrani', '0 ya da pozitif sayı olmalı');
 }
-// Üçünün birlikteliği (tasarım belgesi 0.58): dilimler artan sırada; her dilimde en az bir takım, takımda
+// Yön değiştiren bant (tasarım belgesi 0.60): dilimler artan sırada, "tur" pozitif; uyarı turu 0 ile en kısa dilim arasında.
+const yb = y.yonBant;
+if (!yb || !pozitif(yb.bolum) || yb.bolum > a.bolumSayisi) sorun('bolumler.yeniOgeler.yonBant', `bölüm 1 ile ${a.bolumSayisi} arasında olmalı`);
+else if (!Array.isArray(yb.dilimler) || !yb.dilimler.length) sorun('bolumler.yeniOgeler.yonBant.dilimler', 'en az bir dilim olmalı');
+else {
+  yb.dilimler.forEach((x, i) => {
+    const yer = `bolumler.yeniOgeler.yonBant.dilimler[${i}]`;
+    if (!pozitif(x.bolumden) || x.bolumden < yb.bolum) sorun(yer, `"bolumden" ${yb.bolum} ya da sonrası olmalı`);
+    if (i > 0 && x.bolumden <= yb.dilimler[i - 1].bolumden) sorun(yer, '"bolumden" artan sırada olmalı');
+    if (!(typeof x.tur === 'number' && x.tur >= 0.5)) sorun(yer, '"tur" en az 0,5 olmalı');
+  });
+  const enKisa = Math.min(...yb.dilimler.map((x) => x.tur));
+  if (!(typeof yb.uyariTur === 'number' && yb.uyariTur >= 0 && yb.uyariTur < enKisa)) sorun('bolumler.yeniOgeler.yonBant.uyariTur', 'en kısa dilimin turundan küçük, 0 ya da pozitif olmalı');
+}
+// Öğelerin birlikteliği (tasarım belgesi 0.58): dilimler artan sırada; her dilimde en az bir takım, takımda
 // bilinen öğeler, aynı öğe iki kez yok.
 const bi = y.birlikte;
-const BIRLIKTE_OGELER = ['ucCesit', 'kilitliBant', 'cabukBozulan'];
+const BIRLIKTE_OGELER = ['ucCesit', 'kilitliBant', 'cabukBozulan', 'yonBant'];
 if (!bi || !Array.isArray(bi.dilimler)) sorun('bolumler.yeniOgeler.birlikte.dilimler', 'liste olmalı');
 else bi.dilimler.forEach((x, i) => {
   const yer = `bolumler.yeniOgeler.birlikte.dilimler[${i}]`;

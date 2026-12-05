@@ -14,6 +14,7 @@ import {
   KILITLI_BANT_BOLUMU,
   BOZULAN_BANT_KATI,
   BOZULAN_SUTUN_KATI,
+  YON_UYARI_TURU,
   kilitliBantYeri,
   KISI_YAS,
   CAN_FIYATI,
@@ -233,6 +234,9 @@ const SIMSEK_SVG =
   '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M13.5 2 4.5 13.5h6L9.5 22l9-11.5h-6z" fill="#ffd23f" stroke="#4a2a12" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 const KILIT_SVG =
   '<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#4a2a12" stroke-width="2.6"/><rect x="4.5" y="10.5" width="15" height="11" rx="3" fill="#ffc83d" stroke="#4a2a12" stroke-width="1.8"/><circle cx="12" cy="15.5" r="1.8" fill="#4a2a12"/></svg>';
+// Yön değiştiren bandın yön oku (ekibin basit çizimi): saat yönünde dönen ok; bant ters dönünce aynası.
+const YON_SVG =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.2A6.8 6.8 0 1 1 5.2 12" fill="none" stroke="#4a2a12" stroke-width="5.2" stroke-linecap="round"/><path d="M12 5.2A6.8 6.8 0 1 1 5.2 12" fill="none" stroke="#ffd23f" stroke-width="2.4" stroke-linecap="round"/><path d="M1.6 12.6h7.2L5.2 7z" fill="#ffd23f" stroke="#4a2a12" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 // Yeni öğe pencerelerinde ne yaptığını anlatan tek satır (ad değil; adlar [Kemal]).
 const TANITIM_YAZISI: Record<YeniOge, string> = {
   buzlu: t('Buzlu topa iki kez dokun: buz çözülür, sonra gönderebilirsin.'),
@@ -245,6 +249,8 @@ const TANITIM_YAZISI: Record<YeniOge, string> = {
   'kilitli-bant-tur': t('Kilitli bant yerine top konmaz; bant her tur döndüğünde bir kilit açılır.'),
   // Çabuk bozulan ürün (Kemal, 5 Aralık 2026). Adı [Kemal].
   'cabuk-bozulan': t('Halkalı top çabuk bozulur: bantta öbürlerinden hızlı erir, sütunun en üstünde beklerken de süresi işler.'),
+  // Yön değiştiren bant (Kemal, 5 Aralık 2026). Adı [Kemal].
+  'yon-bant': t('Bant arada yön değiştirir; ok yanıp sönünce bant az sonra öbür yöne döner.'),
 };
 // Yardımcı simgeleri (ekibin basit çizimleri; koyu kahve hat, canlı dolgu).
 const YARDIMCI_SVG: Record<Yardimci, string> = {
@@ -450,6 +456,10 @@ export class Oyun {
   private kilitliYuvalar: number[] = [];
   private kilitliIlk = 0; // bölüm başında kaç yer kilitliydi
   private bantTuru = 0;
+  // Yön değiştiren bant (tasarım belgesi 0.60): 1 saat yönü, -1 ters; son yön değişiminden beri dönülen tur.
+  private bantYonu = 1;
+  private yonTuru = 0;
+  private yonEller: HTMLDivElement[] = []; // tezgâhın önündeki iki yön oku
   private toplar: Top[] = [];
   private kayma = 0; // bandın dönüşü (çevre boyunca)
   private sonAn = 0;
@@ -595,6 +605,15 @@ export class Oyun {
     logo.alt = 'Dondurmacı Kızlar'; // özel ad: dükkânın adı çevrilmez
     logo.draggable = false;
     this.onuEl.appendChild(logo);
+    // Yön değiştiren bandın yön oku (tasarım belgesi 0.60): logonun iki yanında; yalnız o bölümlerde görünür.
+    this.yonEller = ['sol', 'sag'].map((yan) => {
+      const ok = document.createElement('div');
+      ok.className = `bant-yon bant-yon-${yan} gizli`;
+      ok.setAttribute('aria-label', t('Bandın yönü'));
+      ok.innerHTML = YON_SVG;
+      this.onuEl.appendChild(ok);
+      return ok;
+    });
     this.sahne.appendChild(this.onuEl);
 
     this.bantEl = document.createElement('div');
@@ -1386,6 +1405,24 @@ export class Oyun {
       t.classList.add('bozulan');
       t.style.setProperty('--tazelik', '0.6');
       sahne.appendChild(t);
+    } else if (oge === 'yon-bant') {
+      // Bandın bir parçası: iki top, ortada yanıp sönen yön oku (bir saat yönünde, bir ters döner).
+      const bant = document.createElement('div');
+      bant.className = 'tanitim-bant';
+      [0, 1, 2].forEach((j) => {
+        const yv = document.createElement('div');
+        yv.className = 'yuva tanitim-yuva';
+        if (j === 1) {
+          const ok = document.createElement('div');
+          ok.className = 'bant-yon tanitim-yon yakinda';
+          ok.innerHTML = YON_SVG;
+          yv.appendChild(ok);
+        } else {
+          yv.appendChild(this.topElKur(this.bolum.urunler[j === 0 ? 0 : 1] ?? ilk, 40));
+        }
+        bant.appendChild(yv);
+      });
+      sahne.appendChild(bant);
     } else if (oge === 'kilitli-bant' || oge === 'kilitli-bant-tur') {
       // Bandın bir parçası: iki dolu yer, ortada kilitli yer (rozetinde müşteri sayısı ya da tur halkası).
       const bant = document.createElement('div');
@@ -1517,6 +1554,9 @@ export class Oyun {
       this.yuvaEller.push(y);
     }
     this.bantKilitKur();
+    this.bantYonu = 1;
+    this.yonTuru = 0;
+    this.yonCiz();
     this.bitti = null;
     this.sonEl.className = 'son gizli';
     this.sonEl.innerHTML = '';
@@ -2156,6 +2196,20 @@ export class Oyun {
     });
   }
 
+  // ---------- Yön değiştiren bant (tasarım belgesi 0.60; Kemal, 5 Aralık 2026) ----------
+  // Tezgâhın önündeki iki ok bandın yönünü gösterir (ters dönerken aynası); yön değişmeden YON_UYARI_TURU
+  // kadar önce yanıp söner. Yön değiştirmeyen bölümde görünmez.
+  private yonCiz() {
+    const her = this.bolum?.yonDegisim ?? 0;
+    const yakinda = her > 0 && her - this.yonTuru <= YON_UYARI_TURU;
+    for (const ok of this.yonEller) {
+      ok.classList.toggle('gizli', !(her > 0));
+      ok.classList.toggle('ters', this.bantYonu < 0);
+      ok.classList.toggle('yakinda', yakinda);
+      ok.dataset.yon = this.bantYonu < 0 ? 'ters' : 'saat';
+    }
+  }
+
   // ---------- Çabuk bozulan ürün (tasarım belgesi 0.57; Kemal, 5 Aralık 2026) ----------
   // Kalan süre (1: taze, 0: bozuldu). `yas` tur cinsinden; ömür seçili erime biçiminin turu.
   // "Bozulma yok"ta bozulmaz: halka dolu durur.
@@ -2400,8 +2454,9 @@ export class Oyun {
     const y = this.y;
     const aralik = y.cevre / this.bantYeri;
     const once = this.kayma;
+    // Bandın bu karede aldığı yol (hep pozitif); yön değiştiren bantta (0.60) ters dönerken kayma azalır.
     const adim = (y.cevre / BANT_TUR_SANIYE) * dt;
-    this.kayma = (this.kayma + adim) % y.cevre;
+    this.kayma = (((this.kayma + adim * this.bantYonu) % y.cevre) + y.cevre) % y.cevre;
     if (this.kilitliYuvalar.length > 0) {
       this.bantTuru += adim / y.cevre;
       if (this.bolum.kilitliYer?.acilis === 'tur') this.bantKilitGuncelle();
@@ -2451,7 +2506,9 @@ export class Oyun {
           if (!my || my.durum !== 'bekliyor') continue;
           const parca = my.parcalar.find((p) => p.cesit === t.cesit && p.kalan > 0);
           if (!parca) continue;
-          const fark = (((y.musteriYolu[m] - sOnce) % y.cevre) + y.cevre) % y.cevre;
+          // Top müşterinin önünden bu karede geçti mi (bandın yönüne göre).
+          const ara = this.bantYonu > 0 ? y.musteriYolu[m] - sOnce : sOnce - y.musteriYolu[m];
+          const fark = ((ara % y.cevre) + y.cevre) % y.cevre;
           if (fark < adim) {
             parca.kalan--;
             // Puan: tam puan; erime açıkken bantta 1 turdan uzun kaldıysa yarısı (Kemal, 22 Ekim).
@@ -2490,6 +2547,16 @@ export class Oyun {
           }
         }
       }
+    }
+
+    // Yön değiştiren bant: yeterince tur dönünce yön değişir (alım bu kare eski yönle yapıldı).
+    if (this.bolum.yonDegisim) {
+      this.yonTuru += adim / y.cevre;
+      if (this.yonTuru >= this.bolum.yonDegisim) {
+        this.yonTuru -= this.bolum.yonDegisim;
+        this.bantYonu = -this.bantYonu;
+      }
+      this.yonCiz();
     }
 
     // Alınan toplar müşteriye varınca, eriyenler solup bitince kaybolur.
