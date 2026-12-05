@@ -6,6 +6,7 @@
 // artınca yalnız BOLUM_SAYISI değişir, kutular kendiliğinden çoğalır.
 
 import { t } from './dil';
+import { denemeAcikMi } from './deneme';
 import { BOLUM_SAYISI, LOKASYONLAR, SAYFADA_BOLUM, lokasyonAdi, YILDIZ_ESIKLERI, bolumdeYeniUrunler, bolumTuru, mahalleAcikMi, mahalleGereken, SONSUZ_LOKASYON_ARALIGI, sonsuzLokasyonu, toplamYildiz } from './ayarlar';
 import { ogreticiBittiMi, type Kayit } from './kayit';
 
@@ -127,6 +128,8 @@ export function haritaCiz(
   izgara.className = 'bolum-izgara';
 
   const acik = Math.min(kayit.acik, BOLUM_SAYISI);
+  // Kilitsiz son bölüm: deneme modunda hepsi (src/deneme.ts); kaldığın yer yine kayıttan.
+  const acikSinir = denemeAcikMi() ? BOLUM_SAYISI : kayit.acik;
   // Sayfalar (Kemal, 5 Kasım: "Daha küçük sayfalar"): her sayfada SAYFADA_BOLUM bölüm;
   // açılınca kaldığın bölümün sayfası gelir. Altta önceki / sonraki sayfa düğmeleri.
   const numaraliSayfa = Math.ceil(BOLUM_SAYISI / SAYFADA_BOLUM);
@@ -311,7 +314,7 @@ export function haritaCiz(
     izgara.appendChild(d);
   }
   for (let no = ilk; no <= son; no++) {
-    const kilitli = no > kayit.acik;
+    const kilitli = no > acikSinir;
     const yildiz = kayit.yildizlar[no - 1] ?? 0;
     const siradaki = !kilitli && yildiz === 0;
     const d = document.createElement('button');
@@ -362,7 +365,7 @@ export function haritaCiz(
       d.appendChild(rozet);
     }
     d.addEventListener('click', () => {
-      if (no > kayit.acik) return; // kilitli: başlamaz
+      if (no > acikSinir) return; // kilitli: başlamaz
       s.bolumSec(no);
     });
     if (no === acik) {

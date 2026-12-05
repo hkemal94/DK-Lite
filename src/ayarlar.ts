@@ -11,6 +11,7 @@
 // bölüm hazırla" → 15 hediye ürün, her 10 bölümde bir; "150 bölüm". Bunun önünde 0. bölüm
 // (ipuçlu başlangıç bölümü) var; o BOLUM_SAYISI'na girmez.
 import { t } from './dil';
+import { denemeAcikMi } from './deneme';
 // Panelle değişen ayarlar tek dosyada (Kemal, 9 Kasım: KKM'de "sürükle bırakla" düzenleme paneli).
 // Biçimi docs/ayar-dosyasi.md; denetimi araclar/ayar-denetimi.mjs (derlemeden önce çalışır).
 import AYAR from './veri/oyun-ayarlari.json';
@@ -688,6 +689,11 @@ export const YAS_SEVDIKLERI: Record<YasGrubu, string[]> = {
 };
 export const YAS_EGILIM_KATI = 2; // DENEME
 
+// ---------- Gizli deneme anahtarı (Kemal, 5 Aralık 2026) ----------
+// Ayarlar'daki sürüm satırına 7 kez dokununca sorulan kod (src/deneme.ts). Dört oyunda aynı.
+// DENEME: mağaza sürümünden önce kalkar (yol haritası, "yayından önce").
+export const DENEME_KODU = '4815'; // DENEME
+
 // ---------- Mahalle kilidi (Kemal, 6 Kasım 2026) ----------
 // "Diğer mahalleye gitme butonuna kilit koy, toplam bir yıldız sayısını geçmeden
 // açılmasın." Seçim: o mahallede 75 yıldız (en çok 90); 0. bölüm sayılmaz. 9 Kasım'dan beri
@@ -722,6 +728,7 @@ export function mahalleGereken(m: number): number {
   return m * MAHALLE_ACMA_YILDIZ;
 }
 export function mahalleAcikMi(yildizlar: number[], m: number): boolean {
+  if (denemeAcikMi()) return true; // deneme modunda bütün lokasyonlar açık (src/deneme.ts)
   return toplamYildiz(yildizlar) >= mahalleGereken(m);
 }
 

@@ -283,4 +283,12 @@ const EN: Record<string, string> = {
   "Kaybedince seri biter, Aşama 1'den yeniden başlar.": 'If you lose, the run ends and starts again from Stage 1.',
   "Seri biter, yeni seri Aşama 1'den başlar. 1 can gider.": 'The run ends and a new run starts from Stage 1. You lose 1 life.',
   "Seri biter, yeni seri Aşama 1'den başlar. Sınırsız canın var, can gitmez.": 'The run ends and a new run starts from Stage 1. You have unlimited lives, so no life is lost.',
+  // Gizli deneme anahtarı (Kemal, 5 Aralık 2026; src/deneme.ts)
+  'Sürüm': 'Version',
+  'Deneme sürümü': 'Test build',
+  'Deneme kodu': 'Test code',
+  'Kodu girince bu telefonda bütün bölümler açılır.': 'Enter the code to unlock every level on this phone.',
+  'Aç': 'Unlock',
+  'Kod yanlış.': 'Wrong code.',
+  'Deneme modu açık': 'Test mode on',
 };

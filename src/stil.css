@@ -2820,6 +2820,48 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 .tanitim-yuva .top { position: relative; }
 .tanitim-yuva .yuva-kilit span { font-size: 13px; line-height: 17px; min-width: 20px; }
 
+/* Gizli deneme anahtarı (Kemal, 5 Aralık 2026; src/deneme.ts): sürüm satırı, deneme satırı, kod penceresi. */
+.surum-satir {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  opacity: 0.75;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+.deneme-satir {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(138, 76, 188, 0.12);
+}
+.deneme-kapat {
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 2px solid var(--hat);
+  background: #fff;
+}
+.deneme-giris {
+  width: 140px;
+  font: inherit;
+  font-size: 22px;
+  letter-spacing: 8px;
+  text-align: center;
+  padding: 6px;
+  border-radius: 10px;
+  border: 3px solid var(--hat);
+}
+.deneme-hata { min-height: 18px; font-size: 13px; color: #c0392b; }
 /* Çabuk bozulan ürün (Kemal, 5 Aralık 2026; tasarım belgesi 0.57): topun çevresinde ince halka; kalan süre
    (--tazelik, 1 → 0) kadarı dolu, süre azaldıkça sarıdan kiremide döner. */
 .top.bozulan { overflow: visible; }
