@@ -3688,7 +3688,7 @@ export class Oyun {
       if (!kilitli) d.addEventListener('click', () => this.etkinlikBaslat(i));
       kutular.appendChild(d);
     }
-    // Ödül: sandık ve etkinliğin teması (adı Kemal'in; yer tutucu).
+    // Ödül: sandık ve etkinliğin teması (adı Kemal'in, 5 Aralık 2026).
     const et = etkinlikTemasi(e.tema);
     const odul = document.createElement('div');
     odul.className = 'etkinlik-odul';

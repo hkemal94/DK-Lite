@@ -13,6 +13,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 5 Aralık gece (öneri; `ajans/etkinlik-tema-adlari`; tasarım belgesi 0.63): **19 etkinlik temasının adları geldi** (Kemal: "Önerilenlerin hepsi girsin"; beğenmediğini sonra değiştirir). Yer tutucuların yerine Oyun Tasarımcısı'nın önerdiği adlar ve İngilizceleri (ör. Yılbaşı "Yıl Dönerken", Sevgililer Günü "İki Kaşık", Deniz şenliği "Liman Akşamı"); etkinlik penceresinde, "Yeni tema!" penceresinde ve Mağaza → Temalar'da. Adların hepsi iki telefon boyunda ve iki dilde sığıyor (bilgisayarda ölçüldü, yazı boyu değişmedi). Oynanış değişmedi. Gerçek telefonda denenmedi.
 - 5 Aralık (öneri; `ajans/hediye-ikonlari-2`): **Kola, Keçi sütlü ve Sıcak tahin helvası çizimleri geldi** (Kemal: eksik ikonlar Canva'dan). 18–20. lokasyonun hediye ürünlerinde yer tutucuların yerine gerçek resimler; oynanış değişmedi. Gerçek telefonda denenmedi.
 - 5 Aralık (öneri; `ajans/aylik-etkinlik`; tasarım belgesi 0.63): **aylık tema ve özel gün etkinlikleri** (Kemal'in B1–B7 cevapları ve 5 Aralık'taki üç cevabı). Her ay bütün ay oyun ekranı ayın renginde: zemin ve soluk süs deseni, **tente** ve bant, üst şeridin altında süs dizisi, girişte küçük süs (kış poyrazı kar, bahar sisi, yaz güneş, sonbahar lodosu yaprak); yalnız "Dükkân" teması seçiliyken; oynanış aynı. **Her özel gün kısa bir etkinlik** (19 gün: resmî, dini, yaygın kutlanan günler ve künyedeki ada günleri; 2 gün önce – 2 gün sonra, ada dönemleri bütün dönem; çakışmada özel günü yakın olan): girişte "Etkinlik" düğmesi, etkinliğin ürünüyle 5 kısa bölüm, ekran etkinliğin temasıyla; her bölüm 20 para, son bölüm sandık ve o günün teması (adı yer tutucu). O günlerde Günlük Bölüm etkinlik bölümü (aynı bulmaca, etkinliğin ürünü), takvim ve pul aynı; etkinlik pul vermez. Deneme modunda Ayarlar'da "Deneme tarihi". 0–600'ün dizilimi değişmedi. Tablo, sayılar, renkler DENEME; dini bayram tarihleri teyit edilmeli. Gerçek telefonda denenmedi.
 - 5 Aralık (öneri; `ajans/hediye-ikonlari`): **Kaymak, İncir ve Şeftali suyu çizimleri geldi** (Kemal: eksik ikonlar Canva'dan, öbür ürünlerle aynı tarzda). 391–420'deki hediye ürünlerin soluk yer tutucuları yerine gerçek resimler; oynanış değişmedi. Ayrıca kullanılmayan iki içe aktarma silindi (check-up 5 Aralık). Gerçek telefonda denenmedi.
@@ -390,7 +391,7 @@ KKM dosyasındaki ilk risk "motivasyon düşer". Bunun için:
 
 ## Sonra (ilk sürümde yok; sırası Kemal'le)
 
-- Aylık temalar ve etkinlikler (Kemal, 5 Kasım: "ondan sonra aylık temalar falan yaparız etkinlikler olur"): geldi (5 Aralık, öneri; tasarım belgesi 0.63). Sırada: Kemal'in adları (19 etkinlik teması), kostüm ödülü (çizim gelince), 2028'in tarihleri.
+- Aylık temalar ve etkinlikler (Kemal, 5 Kasım: "ondan sonra aylık temalar falan yaparız etkinlikler olur"): geldi (5 Aralık, öneri; tasarım belgesi 0.63). 19 etkinlik temasının adları geldi (Kemal, 5 Aralık). Sırada: kostüm ödülü (çizim gelince), 2028'in tarihleri.
 
 Not (5 Kasım 2026): sandık, market, altın ve yeni malzeme kazanma artık "Neredeyiz"deki kazanç sırasında (tasarım belgesi 0.25).
 
@@ -441,7 +442,7 @@ Not (5 Kasım 2026): sandık, market, altın ve yeni malzeme kazanma artık "Ner
 
 ## Kemal'in kararını bekleyenler
 
-- Aylık tema ve etkinlikler (5 Aralık; tasarım belgesi 0.63): özel günler tablosu ve ürünleri, süreler, çakışma kuralı, 5 bölüm, +1 müşteri, 20 para, renkler (DENEME); dini bayram tarihlerinin teyidi; sürek geleneğinin ayı ve ada günlerinin günü; etkinlik temalarının adları; kostüm ödülü için çizim; 2028 satırları.
+- Aylık tema ve etkinlikler (5 Aralık; tasarım belgesi 0.63): özel günler tablosu ve ürünleri, süreler, çakışma kuralı, 5 bölüm, +1 müşteri, 20 para, renkler (DENEME); dini bayram tarihlerinin teyidi; sürek geleneğinin ayı ve ada günlerinin günü; kostüm ödülü için çizim; 2028 satırları.
 - 20. lokasyon (5 Aralık; tasarım belgesi 0.62): sıralı siparişin adı; ne kadar müşterinin sıralı olduğu (%30), 581'den Meraklı'nın da sıralı olabilmesi; 571–580 / 581–590 takımları; 591–600'de altı öğenin birden gelmesi (planın "3–4 öğe" önerisinden fazla); Sıcak tahin helvası'nın bölümü (575), rengi ve çizimi (şimdilik yer tutucu); lokasyonun rengi. Hepsi DENEME ("kolay / zor / tamam").
 - 18–20'nin üç hediye ürününün çizimleri (Kola, Keçi sütlü, Sıcak tahin helvası): şimdilik soluk yer tutucu; Canva çizimi gelince aynı adla değişir.
 - 19. lokasyon (5 Aralık; tasarım belgesi 0.61): bağlı sütunların adı; bağın kaç müşteride koptuğu (541–550'de 4, 551'den 6); buzlu topta ikisinin birlikte çatlaması; 541–550'de yön değiştiren bandın 2,5 turda bir olması; 551'den dönen iki takım (her bölümde en çok dört öğe); Keçi sütlü'nün bölümü (545), rengi ve çizimi (şimdilik yer tutucu); lokasyonun rengi. Hepsi DENEME ("kolay / zor / tamam").

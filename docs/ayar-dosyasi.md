@@ -152,7 +152,8 @@ temasıyla. Sayılar, renkler ve takvim DENEME, Kemal onaylamadı.
   etkinlik mevsimliğe üstün; iki belli günlüden özel günü yakın olan, eşitse daha sonra olan. Dini bayramlar ve Anneler /
   Babalar Günü yıldan yıla değişir: liste yıl yıl yazılır. `not` yalnız okuyan için.
 - `etkinlikTemalari`: `{ id: "etk-…", ad, sus, renk }` (`renk` aylarınki gibi). Etkinlik bölümlerinde görünür; son
-  bölümün ödülü olarak mağazada seçilebilir. `ad` Kemal'in (şimdilik `[YER TUTUCU: …]`); İngilizcesi `src/dil.ts`'e.
+  bölümün ödülü olarak mağazada seçilebilir. `ad` Kemal'in (5 Aralık 2026; tasarım belgesi 0.63); İngilizcesi `src/dil.ts`'te
+  `EN_ETKINLIK_TEMASI` listesine (ad değişince orada da değişir).
 
 ## Panelin yapamayacakları (ekip yapar)
 

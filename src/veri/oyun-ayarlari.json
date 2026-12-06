@@ -1413,7 +1413,7 @@
     "etkinlikTemalari": [
       {
         "id": "etk-yilbasi",
-        "ad": "[YER TUTUCU: yılbaşı teması]",
+        "ad": "Yıl Dönerken",
         "sus": "yildiz",
         "renk": {
           "zemin": "#f4dbd9",
@@ -1429,7 +1429,7 @@
       },
       {
         "id": "etk-sevgililer-gunu",
-        "ad": "[YER TUTUCU: Sevgililer Günü teması]",
+        "ad": "İki Kaşık",
         "sus": "kalp",
         "renk": {
           "zemin": "#f8dfe5",
@@ -1445,7 +1445,7 @@
       },
       {
         "id": "etk-kadinlar-gunu",
-        "ad": "[YER TUTUCU: Dünya Kadınlar Günü teması]",
+        "ad": "8 Mart",
         "sus": "cicek",
         "renk": {
           "zemin": "#ebddf0",
@@ -1461,7 +1461,7 @@
       },
       {
         "id": "etk-ramazan-bayrami",
-        "ad": "[YER TUTUCU: Ramazan Bayramı teması]",
+        "ad": "Bayram Tepsisi",
         "sus": "seker",
         "renk": {
           "zemin": "#d7e7e6",
@@ -1477,7 +1477,7 @@
       },
       {
         "id": "etk-cocuk-bayrami",
-        "ad": "[YER TUTUCU: 23 Nisan teması]",
+        "ad": "Bugün Çocukların",
         "sus": "balon",
         "renk": {
           "zemin": "#fbdfdc",
@@ -1493,7 +1493,7 @@
       },
       {
         "id": "etk-emek-gunu",
-        "ad": "[YER TUTUCU: 1 Mayıs teması]",
+        "ad": "Emeğe Bir Çay",
         "sus": "cicek",
         "renk": {
           "zemin": "#f1dcd9",
@@ -1509,7 +1509,7 @@
       },
       {
         "id": "etk-hidirellez",
-        "ad": "[YER TUTUCU: Hıdırellez teması]",
+        "ad": "Dilek Gecesi",
         "sus": "cicek",
         "renk": {
           "zemin": "#e1efe4",
@@ -1525,7 +1525,7 @@
       },
       {
         "id": "etk-anneler-gunu",
-        "ad": "[YER TUTUCU: Anneler Günü teması]",
+        "ad": "Anneme Bir Dilim",
         "sus": "kalp",
         "renk": {
           "zemin": "#f4e2e7",
@@ -1541,7 +1541,7 @@
       },
       {
         "id": "etk-dirlik-kulup-gunu",
-        "ad": "[YER TUTUCU: Dirlik kulüp günü teması]",
+        "ad": "Birlik ve Dirlik",
         "sus": "bayrak",
         "renk": {
           "zemin": "#d4d6df",
@@ -1557,7 +1557,7 @@
       },
       {
         "id": "etk-genclik-bayrami",
-        "ad": "[YER TUTUCU: 19 Mayıs teması]",
+        "ad": "19 Mayıs",
         "sus": "bayrak",
         "renk": {
           "zemin": "#f5d4d9",
@@ -1573,7 +1573,7 @@
       },
       {
         "id": "etk-kurban-bayrami",
-        "ad": "[YER TUTUCU: Kurban Bayramı teması]",
+        "ad": "Bayram Ziyareti",
         "sus": "seker",
         "renk": {
           "zemin": "#eadcde",
@@ -1589,7 +1589,7 @@
       },
       {
         "id": "etk-babalar-gunu",
-        "ad": "[YER TUTUCU: Babalar Günü teması]",
+        "ad": "Babama Bir Kahve",
         "sus": "yildiz",
         "renk": {
           "zemin": "#d9e2ea",
@@ -1605,7 +1605,7 @@
       },
       {
         "id": "etk-deniz-senligi",
-        "ad": "[YER TUTUCU: deniz şenliği teması]",
+        "ad": "Liman Akşamı",
         "sus": "gunes",
         "renk": {
           "zemin": "#d6e8f1",
@@ -1621,7 +1621,7 @@
       },
       {
         "id": "etk-zafer-bayrami",
-        "ad": "[YER TUTUCU: 30 Ağustos teması]",
+        "ad": "30 Ağustos",
         "sus": "bayrak",
         "renk": {
           "zemin": "#f5d4d9",
@@ -1637,7 +1637,7 @@
       },
       {
         "id": "etk-bag-bozumu",
-        "ad": "[YER TUTUCU: bağ bozumu teması]",
+        "ad": "Bağ Zamanı",
         "sus": "uzum",
         "renk": {
           "zemin": "#e5dae9",
@@ -1653,7 +1653,7 @@
       },
       {
         "id": "etk-cumhuriyet-bayrami",
-        "ad": "[YER TUTUCU: Cumhuriyet Bayramı teması]",
+        "ad": "29 Ekim",
         "sus": "bayrak",
         "renk": {
           "zemin": "#f5d4d9",
@@ -1669,7 +1669,7 @@
       },
       {
         "id": "etk-zeytin-hasadi",
-        "ad": "[YER TUTUCU: zeytin hasadı teması]",
+        "ad": "Zeytin Vakti",
         "sus": "zeytin",
         "renk": {
           "zemin": "#e4e7d9",
@@ -1685,7 +1685,7 @@
       },
       {
         "id": "etk-ogretmenler-gunu",
-        "ad": "[YER TUTUCU: Öğretmenler Günü teması]",
+        "ad": "Öğretmenime",
         "sus": "yildiz",
         "renk": {
           "zemin": "#f7e0d1",
@@ -1701,7 +1701,7 @@
       },
       {
         "id": "etk-surek-gelenegi",
-        "ad": "[YER TUTUCU: sürek geleneği teması]",
+        "ad": "Sürek Akşamı",
         "sus": "kar",
         "renk": {
           "zemin": "#e2dddb",

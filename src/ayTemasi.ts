@@ -11,7 +11,7 @@
 // başka tema seçilmişse o tema geçerli; aylık tema yalnız "Dükkân" (başlangıç) temasında görünür (Kemal).
 // Etkinliğin teması etkinlik bölümlerinde ve o günün günlük bölümünde; ödül teması seçilmişse onun görünüşü.
 import AYAR from './veri/oyun-ayarlari.json';
-import { t } from './dil';
+import { t, tTema } from './dil';
 
 export type SusTuru = 'kar' | 'sis' | 'cicek' | 'gunes' | 'yaprak' | 'yildiz' | 'seker' | 'bayrak' | 'kalp' | 'uzum' | 'zeytin' | 'balon';
 
@@ -52,7 +52,7 @@ export const AY_GORUNUSLERI: AyGorunusu[] = TAKVIM.aylar.map((a) => ({ anahtar: 
 
 export const ETKINLIK_TEMALARI: { id: string; ad: string; sus: SusTuru; renk: TemaRenkleri }[] = TAKVIM.etkinlikTemalari.map((x) => ({
   id: x.id,
-  ad: t(x.ad),
+  ad: tTema(x.ad),
   sus: x.sus as SusTuru,
   renk: x.renk,
 }));
