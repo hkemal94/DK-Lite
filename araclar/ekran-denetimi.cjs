@@ -167,11 +167,11 @@ const DURUMLAR = [
   ['rozet-bilgi', { ...kayitKur({ acik: 40, kadar: 39 }), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, "o.albumAc('rozet'); document.querySelector('[data-rozet=\"musteri-1000\"]').click()", 600],
   ['album-kart', kayitKur({ acik: 70, kadar: 69 }), "o.albumAc('kart')", 500],
   ['album-kart-altin', kayitKur({ acik: 100, yildiz: 3, kadar: 99 }), "o.albumAc('kart')", 500],
-  // Pul koleksiyonu (tasarım belgesi 0.49): Albüm → Pullar. Bu ayın pulu oyun açılınca gelir (DENEME);
-  // ikincisinde 2026'nın son çeyreği tam (onaylı dört pul resimli).
-  // Pullar günlük bölümün yıldızlarından gelir (0.55): ikincisinde 2026'nın son çeyreği tam (onaylı dört pul resimli).
+  // Pul koleksiyonu (tasarım belgesi 0.49): Albüm → Pullar. Pullar günlük bölümün yıldızlarından gelir (0.55).
+  // Koleksiyon Ocak 2027'den başlar (Kemal, 7 Aralık 2026; 1.0): ikincisinde tarih 31 Aralık 2027 ve
+  // 2027'nin son çeyreği tam (onaylı dört pul resimli; Ocak–Eylül pulları henüz yok, boş çerçeve).
   ['album-pul', kayitKur(), "o.albumAc('pul')", 600],
-  ['album-pul-tam', gunlukKayit([...ayinGunleri(2026, 10), ...ayinGunleri(2026, 11), ...ayinGunleri(2026, 12)]), "o.albumAc('pul')", 800],
+  ['album-pul-tam', tarihli('2027-12-31', { 'dk-lite-gunluk-bolum': JSON.stringify([...ayinGunleri(2027, 10), ...ayinGunleri(2027, 11), ...ayinGunleri(2027, 12)]) }, kayitKur()), "o.albumAc('pul')", 800],
   // Günlük bölüm (tasarım belgesi 0.55): giriş düğmesi, takvim penceresi, oyun, sonuç, pul penceresi.
   ['giris-gunluk-yildiz', gunlukKayit([bugun()]), null, 600],
   ['takvim', gunlukKayit([bugun(-3), bugun(-5)]), 'o.gunlukTakvimAc()', 600],
@@ -183,8 +183,9 @@ const DURUMLAR = [
   ['birak-onay-gunluk', kayitKur(), `o.gunlukBaslat('${bugun()}'); o.anaSayfayaDonSor()`, 900],
   ['sonuc-gunluk-kazandi', kayitKur(), `o.gunlukBaslat('${bugun()}'); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())`, 2500],
   ['sonuc-gunluk-kaybetti', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, `o.gunlukBaslat('${bugun()}'); o.bitir('kacti')`, 1800],
-  ['pul-odul', gunlukKayit(ayinGunleri(2026, 11, '2026-11-30')), "o.gunlukBaslat('2026-11-30'); o.bitir('kazandin')", 3000],
-  ['pul-odul-buyuk', gunlukKayit([...ayinGunleri(2026, 10), ...ayinGunleri(2026, 11), ...ayinGunleri(2026, 12, '2026-12-01')]), "o.gunlukBaslat('2026-12-01'); o.bitir('kazandin')", 3000],
+  // Pul penceresi: koleksiyon 2027'den (1.0), tarih taklitle 2027'ye alınır.
+  ['pul-odul', tarihli('2027-11-30', { 'dk-lite-gunluk-bolum': JSON.stringify(ayinGunleri(2027, 11, '2027-11-30')) }, kayitKur()), "o.gunlukBaslat('2027-11-30'); o.bitir('kazandin')", 3000],
+  ['pul-odul-buyuk', tarihli('2027-12-01', { 'dk-lite-gunluk-bolum': JSON.stringify([...ayinGunleri(2027, 10), ...ayinGunleri(2027, 11), ...ayinGunleri(2027, 12, '2027-12-01')]) }, kayitKur()), "o.gunlukBaslat('2027-12-01'); o.bitir('kazandin')", 3000],
   ['takvim-sonuctan', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, `o.gunlukBaslat('${bugun()}'); o.bitir('kacti'); document.querySelector('#son .son-dugmeler .dugme').click()`, 1800],
   ['kart-odul', kayitKur({ acik: 40, kadar: 39 }), "o.odulSirasi([() => o.kartPenceresi(0)], false, o.kok)", 900],
   ['oyun-tema-kis', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ temalar: ['mor', 'kis'], tema: 'kis', kostumler: ['klasik', 'kislik'], kostum: 'kislik' }) }, 'o.bolumBaslat(1)', 2500],

@@ -2,7 +2,7 @@
 //
 // - Etkinlik yalnız kendi günlerinde açık (özel günün çevresinde birkaç gün; src/ayTemasi.ts → etkinlikBul).
 //   Süre bitince kapanır; kaçırılan etkinliğin cezası yok, bir sonraki etkinlik baştan.
-// - Ayrı kısa bölüm dizisi (ETKINLIK_BOLUM_SAYISI, DENEME), etkinliğin ürünüyle. Bölümler sırayla açılır.
+// - Ayrı kısa bölüm dizisi (ETKINLIK_BOLUM_SAYISI, onaylı, Kemal 7 Aralık 2026), etkinliğin ürünüyle. Bölümler sırayla açılır.
 // - Ödül: her bölüm ilk kez kazanılınca para; son bölüm ilk kez kazanılınca sandık (can, yardımcı, para)
 //   ve etkinliğin teması (mağazanın Temalar sekmesinde "seçilebilir" olarak durur). Etkinlik pul vermez.
 // Kayıt telefonda: her etkinlik için kazanılan bölüm sayısı.

@@ -6,7 +6,8 @@
 // - Bugün ve geçmiş günler oynanır; gelecek günler kilitli. Kazanılan güne yıldız konur.
 // - Ayın bütün günleri yıldızlanınca o ayın pulu; çeyreğin üç pulu tamamlanınca büyük pul (src/pul/seri.ts).
 //   Geçmiş ay sonradan tamamlanabilir. Ayrı pul kaydı yok: kazanılan aylar yıldızlardan hesaplanır.
-// - Takvim en çok koleksiyonun ilk ayına (Ekim 2026) kadar geri gider.
+// - Takvim en çok Ekim 2026'ya kadar geri gider. Pul koleksiyonu ise Ocak 2027'den başlar (Kemal, 7 Aralık
+//   2026; src/pul/pullar.ts → PUL_BASLANGIC): ondan önceki aylar tamamlansa da pul vermez.
 import { PUL_BASLANGIC } from './pul/pullar';
 import { simdi as telefonTarihi } from './tarih';
 
@@ -41,8 +42,10 @@ export function takvimHucreleri(yil: number, ay: number): (number | null)[] {
 export const oncekiAy = (yil: number, ay: number) => (ay === 1 ? { yil: yil - 1, ay: 12 } : { yil, ay: ay - 1 });
 export const sonrakiAy = (yil: number, ay: number) => (ay === 12 ? { yil: yil + 1, ay: 1 } : { yil, ay: ay + 1 });
 
-// Takvimin ilk ayı: pul koleksiyonunun ilk ayı (Ekim 2026; Kemal). O ayda geri ok kapalı.
-export const TAKVIM_ILK_AY = { yil: Number(PUL_BASLANGIC.slice(0, 4)), ay: Number(PUL_BASLANGIC.slice(5, 7)) };
+// Takvimin ilk ayı (Ekim 2026; Kemal). O ayda geri ok kapalı. 7 Aralık 2026'ya kadar pul koleksiyonunun
+// da ilk ayıydı; pullar 2027'ye ötelenince takvim yerinde kaldı.
+const TAKVIM_BASLANGIC = '2026-10';
+export const TAKVIM_ILK_AY = { yil: Number(TAKVIM_BASLANGIC.slice(0, 4)), ay: Number(TAKVIM_BASLANGIC.slice(5, 7)) };
 export const oncekiAyaGidilirMi = (yil: number, ay: number) =>
   yil > TAKVIM_ILK_AY.yil || (yil === TAKVIM_ILK_AY.yil && ay > TAKVIM_ILK_AY.ay);
 
@@ -56,7 +59,7 @@ export function gunDurumu(tarih: string, bugun: string): GunDurumu {
 
 // Oynanabilir gün: takvimin ilk ayından bugüne kadar (gelecek günler kilitli)
 export const oynanabilirMi = (tarih: string, bugun: string) =>
-  gunDurumu(tarih, bugun) !== 'gelecek' && tarih.slice(0, 7) >= PUL_BASLANGIC;
+  gunDurumu(tarih, bugun) !== 'gelecek' && tarih.slice(0, 7) >= TAKVIM_BASLANGIC;
 
 // ---------- Tohum: aynı gün her telefonda aynı sayı ----------
 
@@ -93,7 +96,7 @@ export const aydakiYildizlar = (yildizlar: string[], yil: number, ay: number) =>
 export const ayTamamMi = (yildizlar: string[], yil: number, ay: number) =>
   aydakiYildizlar(yildizlar, yil, ay) === ayinGunSayisi(yil, ay);
 
-// Bütün günleri yıldızlanan aylar ("YYYY-AA", eskiden yeniye): her biri bir pul (src/pul girdisi)
+// Bütün günleri yıldızlanan aylar ("YYYY-AA", eskiden yeniye), pul koleksiyonunun ilk ayından: her biri bir pul (src/pul girdisi)
 export function tamamlananAylar(yildizlar: string[]): string[] {
   const aylar = [...new Set(yildizlar.map((t) => t.slice(0, 7)))].sort();
   return aylar.filter((a) => a >= PUL_BASLANGIC && ayTamamMi(yildizlar, Number(a.slice(0, 4)), Number(a.slice(5, 7))));
@@ -101,7 +104,7 @@ export function tamamlananAylar(yildizlar: string[]): string[] {
 
 export interface YildizSonucu {
   yeniYildiz: boolean; // bu kazançla o güne ilk kez yıldız geldi
-  ayTamam: boolean; // bu yıldızla ay tamamlandı (ayın pulu geldi)
+  ayTamam: boolean; // bu yıldızla ay tamamlandı ve ayın pulu geldi (yalnız PUL_BASLANGIC'tan sonra)
 }
 
 // Günün bölümü kazanıldı: o güne yıldız konur. Gelecek bir güne yıldız konmaz.
@@ -116,5 +119,5 @@ export function gunlukYildizEkle(tarih: string, bugun: string = bugunTarih()): Y
     // Saklanamadı (telefon saklamaya izin vermiyor); yıldız kalıcı olmaz, oyun sürer.
   }
   const { yil, ay } = tarihOku(tarih);
-  return { yeniYildiz: true, ayTamam: ayTamamMi(liste, yil, ay) };
+  return { yeniYildiz: true, ayTamam: tarih.slice(0, 7) >= PUL_BASLANGIC && ayTamamMi(liste, yil, ay) };
 }

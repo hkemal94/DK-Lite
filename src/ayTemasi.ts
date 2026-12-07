@@ -3,7 +3,7 @@
 // Kemal'in kararları: her ay bir tema, bütün ay, yalnız görünüm (oynanış aynı); takvim mevsimler ve künyedeki
 // hava (yaz, sonbahar lodosu, kış poyrazı, bahar sisi). Etkinlik: her özel gün (resmî, dini, yaygın kutlanan
 // günler ve künyedeki ada günleri) kısa bir etkinlik, kendi ürünü ve temasıyla ("her özel günü kendimizce
-// kutlayalım"). Günler, süreler ve renkler ayar dosyasında (`takvim`), DENEME.
+// kutlayalım"). Günler, süreler ve renkler ayar dosyasında (`takvim`), onaylı (Kemal, 7 Aralık 2026).
 //
 // Görünüm: oyun ekranının zemini (renk ve soluk süs deseni), tentenin ve bandın renkleri, üst şeridin altında
 // süs dizisi, giriş ekranında küçük süs. Tentenin çizgileri aylık temada ayın renklerini alır (Kemal, 5 Aralık;
@@ -70,7 +70,7 @@ function gunFarki(a: string, b: string): number {
   return Math.round((Date.UTC(y2, a2 - 1, g2) - Date.UTC(y1, a1 - 1, g1)) / 86400000);
 }
 
-// Etkinlik takvimi (ayar dosyası takvim.etkinlikler; DENEME): her özel gün kısa bir etkinlik, özel günün
+// Etkinlik takvimi (ayar dosyası takvim.etkinlikler; onaylı, Kemal 7 Aralık 2026): her özel gün kısa bir etkinlik, özel günün
 // `once` gün öncesinden `sonra` gün sonrasına kadar. Künyedeki ada dönemleri (günü yazmayan) bütün dönem.
 const VARSAYILAN = TAKVIM.etkinlik;
 export const ETKINLIKLER: Etkinlik[] = TAKVIM.etkinlikler.map((e) => {
@@ -91,7 +91,7 @@ export const ETKINLIKLER: Etkinlik[] = TAKVIM.etkinlikler.map((e) => {
   };
 });
 
-// Etkinlik bölümleri (DENEME): kaç bölüm, her bölümde kaç fazla müşteri, ilk kazanmada para.
+// Etkinlik bölümleri (onaylı, Kemal 7 Aralık 2026): kaç bölüm, her bölümde kaç fazla müşteri, ilk kazanmada para.
 export const ETKINLIK_BOLUM_SAYISI: number = TAKVIM.etkinlik.bolumSayisi;
 export const ETKINLIK_MUSTERI_ARTIS: number = TAKVIM.etkinlik.musteriArtis;
 export const ETKINLIK_PARASI: number = TAKVIM.etkinlik.para;
@@ -99,7 +99,7 @@ export const ETKINLIK_PARASI: number = TAKVIM.etkinlik.para;
 export const etkinlikAdi = (e: Etkinlik) => e.ad;
 export const etkinlikIdIle = (id: string) => ETKINLIKLER.find((e) => e.id === id) ?? null;
 
-// O günün etkinliği ("YYYY-AA-GG"), yoksa null. Bir anda tek etkinlik. Çakışma kuralı (DENEME):
+// O günün etkinliği ("YYYY-AA-GG"), yoksa null. Bir anda tek etkinlik. Çakışma kuralı (onaylı, Kemal 7 Aralık 2026):
 // belli günü olan etkinlik mevsimlik ada etkinliğine üstün gelir; iki belli günlü etkinlikten özel günü o
 // güne yakın olan (özel günün içindeyse uzaklık 0); eşitse özel günü daha sonra olan (ör. 19 Mayıs,
 // Kurban Bayramı'nın son gününe denk gelince 19 Mayıs).

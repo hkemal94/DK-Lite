@@ -80,9 +80,9 @@ kaldırıldı; yerlerine yukarıdaki çizimler geldi.
 
 | Dosya | Ne | Kaynak | Lisans |
 |---|---|---|---|
-| `public/pullar/2026-10.webp`, `2026-11.webp`, `2026-12.webp`, `2026-Q4.webp` | Pul koleksiyonunun 4 pulu (Ekim, Kasım, Aralık 2026 ve 4. çeyreğin büyük pulu). Kenardaki bej zemin saydam yapıldı, pul kenarına kırpıldı, küçültüldü; çizim değişmedi | Kems Ajans / İllüstratör, yapay zekâ taslağı; Kemal onayladı; oyuna 1 Aralık 2026 (Kems Ajans `gece-turu-gorseller` dalı, `gorseller/2026-12-01/pul-dk-*.jpg`) | Kemal'in (Kems Company) |
+| `public/pullar/2027-10.webp`, `2027-11.webp`, `2027-12.webp`, `2027-Q4.webp` | Pul koleksiyonunun 4 pulu (Ekim, Kasım, Aralık 2027 ve 4. çeyreğin büyük pulu; çizildiğinde 2026'nındı, 7 Aralık 2026'da Kemal'in kararıyla bir yıl ötelendi, dosya adı değişti, resim aynı). Kenardaki bej zemin saydam yapıldı, pul kenarına kırpıldı, küçültüldü; çizim değişmedi | Kems Ajans / İllüstratör, yapay zekâ taslağı; Kemal onayladı; oyuna 1 Aralık 2026 (Kems Ajans `gece-turu-gorseller` dalı, `gorseller/2026-12-01/pul-dk-*.jpg`) | Kemal'in (Kems Company) |
 
-## Yeni hediye ürünlerin yer tutucuları (1 Aralık 2026)
+## Yeni hediye ürünlerin çizimleri (1–6 Aralık 2026)
 
 | Dosya | Ne | Kaynak |
 |---|---|---|

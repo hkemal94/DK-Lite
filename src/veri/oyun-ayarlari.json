@@ -1,5 +1,5 @@
 {
-  "aciklama": "DK Lite oyun ayarları. KKM'deki panel bu dosyayı düzenler; değişiklik öneri (PR) olarak gelir, Kemal birleştirince oyuna girer. Biçimi: docs/ayar-dosyasi.md. Sayıların çoğu DENEME değeridir.",
+  "aciklama": "DK Lite oyun ayarları. KKM'deki panel bu dosyayı düzenler; değişiklik öneri (PR) olarak gelir, Kemal birleştirince oyuna girer. Biçimi: docs/ayar-dosyasi.md. Sayılar onaylı (Kemal, 7 Aralık 2026; DK Lite 1.0).",
   "surum": 1,
   "bolumSayisi": 600,
   "lokasyon": {
@@ -666,7 +666,7 @@
     "bantEnAz": 6,
     "ikiCesitEnCok": 0.8,
     "lokasyonDalgasi": {
-      "aciklama": "Testere dişi (Kemal, 30 Kasım 2026): bu bölümden sonra her lokasyon başında kolay, 30 bölümde zorlaşır; yeni lokasyonda biraz düşer ama bir öncekinden biraz yüksekten başlar. Sayılar DENEME, Kemal onaylamadı.",
+      "aciklama": "Testere dişi (Kemal, 30 Kasım 2026): bu bölümden sonra her lokasyon başında kolay, 30 bölümde zorlaşır; yeni lokasyonda biraz düşer ama bir öncekinden biraz yüksekten başlar. Sayılar onaylı (Kemal, 7 Aralık 2026).",
       "bolumden": 391,
       "baslangic": {
         "musteri": 19,
@@ -687,7 +687,7 @@
         "ikiCesitOrani": 0.02
       },
       "artisDurur": {
-        "aciklama": "Kemal, 5 Aralık 2026: müşteri sayısı 18. lokasyondan sonra artmasın, 17'deki sayıda kalsın; zorluğu yeni öğeler versin (DENEME). Bu bölümden sonraki lokasyonlarda yazılan değerin lokasyon başı artışı durur, bir önceki lokasyonun sayılarında kalır.",
+        "aciklama": "Kemal, 5 Aralık 2026: müşteri sayısı 18. lokasyondan sonra artmasın, 17'deki sayıda kalsın; zorluğu yeni öğeler versin (onaylı, Kemal 7 Aralık 2026). Bu bölümden sonraki lokasyonlarda yazılan değerin lokasyon başı artışı durur, bir önceki lokasyonun sayılarında kalır.",
         "musteri": 511
       }
     },
@@ -712,7 +712,7 @@
         "oran": 0.15
       },
       "kilitliBantYeri": {
-        "aciklama": "Kilitli bant yeri (Kemal, 5 Aralık 2026): bantta bazı yerler kilitli başlar, oraya top konmaz. İki açılma biçimi: 'musteri' (bu kadar müşteri karşılanınca kilitlerin hepsi açılır) ve 'tur' (bant her tur döndüğünde bir kilit açılır). Her dilim 'bolumden' başlar, sonraki dilime kadar sürer; Sürekli Mod son dilimi alır. Hangi bölümde hangisi ve bütün sayılar DENEME, Kemal onaylamadı.",
+        "aciklama": "Kilitli bant yeri (Kemal, 5 Aralık 2026): bantta bazı yerler kilitli başlar, oraya top konmaz. İki açılma biçimi: 'musteri' (bu kadar müşteri karşılanınca kilitlerin hepsi açılır) ve 'tur' (bant her tur döndüğünde bir kilit açılır). Her dilim 'bolumden' başlar, sonraki dilime kadar sürer; Sürekli Mod son dilimi alır. Hangi bölümde hangisi ve bütün sayılar onaylı (Kemal, 7 Aralık 2026).",
         "bolum": 421,
         "dilimler": [
           {
@@ -750,14 +750,14 @@
         ]
       },
       "cabukBozulan": {
-        "aciklama": "Çabuk bozulan ürün (Kemal, 5 Aralık 2026): bölümde bir çeşit çabuk bozulur. Bantta öbür toplardan 'bantKati' kat hızlı erir; sütunun en üstünde (parlak) beklerken de süresi 'sutunKati' hızıyla işler, süresi biterse sütunda erir. Bozulma süresi oyuncunun seçtiği erime biçiminden gelir; 'Bozulma yok'ta bozulmaz. Bölümü kazanılabilir tutmak için o çeşitten istenenin 'fazlaOrani' kadarı fazladan konur. Bütün sayılar DENEME, Kemal onaylamadı.",
+        "aciklama": "Çabuk bozulan ürün (Kemal, 5 Aralık 2026): bölümde bir çeşit çabuk bozulur. Bantta öbür toplardan 'bantKati' kat hızlı erir; sütunun en üstünde (parlak) beklerken de süresi 'sutunKati' hızıyla işler, süresi biterse sütunda erir. Bozulma süresi oyuncunun seçtiği erime biçiminden gelir; 'Bozulma yok'ta bozulmaz. Bölümü kazanılabilir tutmak için o çeşitten istenenin 'fazlaOrani' kadarı fazladan konur. Bütün sayılar onaylı (Kemal, 7 Aralık 2026).",
         "bolum": 451,
         "bantKati": 2,
         "sutunKati": 1,
         "fazlaOrani": 0.25
       },
       "yonBant": {
-        "aciklama": "Yön değiştiren bant (18. lokasyon, Kemal 5 Aralık 2026): bant belli sayıda tur döndükten sonra yön değiştirir; değişmeden 'uyariTur' kadar önce yön oku yanıp söner. Her dilim 'bolumden' başlar, sonraki dilime kadar sürer ('tur': kaç turda bir yön değişir); Sürekli Mod son dilimi alır. Bütün sayılar DENEME, Kemal onaylamadı.",
+        "aciklama": "Yön değiştiren bant (18. lokasyon, Kemal 5 Aralık 2026): bant belli sayıda tur döndükten sonra yön değiştirir; değişmeden 'uyariTur' kadar önce yön oku yanıp söner. Her dilim 'bolumden' başlar, sonraki dilime kadar sürer ('tur': kaç turda bir yön değişir); Sürekli Mod son dilimi alır. Bütün sayılar onaylı (Kemal, 7 Aralık 2026).",
         "bolum": 511,
         "uyariTur": 0.25,
         "dilimler": [
@@ -780,7 +780,7 @@
         ]
       },
       "bagliSutun": {
-        "aciklama": "Bağlı sütunlar (19. lokasyon, Kemal 5 Aralık 2026): yan yana iki sütun bağlı başlar; birine dokununca ikisinin de en üstteki topu banda gider (buz da ikisinde birlikte çatlar). Kilitli sütun bağlı olmaz. 'musteri' kadar müşteri karşılanınca bağ kopar, sütunlar ayrı çalışır. Her dilim 'bolumden' başlar, sonraki dilime kadar sürer; Sürekli Mod son dilimi alır. Sayılar DENEME, Kemal onaylamadı.",
+        "aciklama": "Bağlı sütunlar (19. lokasyon, Kemal 5 Aralık 2026): yan yana iki sütun bağlı başlar; birine dokununca ikisinin de en üstteki topu banda gider (buz da ikisinde birlikte çatlar). Kilitli sütun bağlı olmaz. 'musteri' kadar müşteri karşılanınca bağ kopar, sütunlar ayrı çalışır. Her dilim 'bolumden' başlar, sonraki dilime kadar sürer; Sürekli Mod son dilimi alır. Sayılar onaylı (Kemal, 7 Aralık 2026).",
         "bolum": 541,
         "dilimler": [
           {
@@ -794,13 +794,13 @@
         ]
       },
       "siraliSiparis": {
-        "aciklama": "Sıralı sipariş (20. lokasyon, Kemal 5 Aralık 2026): birden çok çeşit isteyen bazı müşteriler istediklerini sırayla alır; balonda çeşitlerin arasında küçük ok, sıradaki parlak, sonrakiler soluk. Müşteri yalnız sıradaki çeşidi alır, öbürü önünden geçer. 'oran': birden çok çeşit isteyen müşterilerin kabaca ne kadarı sıralı; 'ucluBolum': bu bölümden sonra üç çeşit isteyen (Meraklı) müşteri de sıralı olabilir (önce yalnız iki çeşitli). Bölümü kuran çözücü sırayı bilir. Sayılar DENEME, Kemal onaylamadı.",
+        "aciklama": "Sıralı sipariş (20. lokasyon, Kemal 5 Aralık 2026): birden çok çeşit isteyen bazı müşteriler istediklerini sırayla alır; balonda çeşitlerin arasında küçük ok, sıradaki parlak, sonrakiler soluk. Müşteri yalnız sıradaki çeşidi alır, öbürü önünden geçer. 'oran': birden çok çeşit isteyen müşterilerin kabaca ne kadarı sıralı; 'ucluBolum': bu bölümden sonra üç çeşit isteyen (Meraklı) müşteri de sıralı olabilir (önce yalnız iki çeşitli). Bölümü kuran çözücü sırayı bilir. Sayılar onaylı (Kemal, 7 Aralık 2026).",
         "bolum": 571,
         "oran": 0.3,
         "ucluBolum": 581
       },
       "birlikte": {
-        "aciklama": "Öğelerin birlikteliği (17. lokasyondan; Kemal 5 Aralık 2026): Meraklı müşteri ('ucCesit'), kilitli bant yeri ('kilitliBant'), çabuk bozulan ürün ('cabukBozulan') ve 18. lokasyondan sonraki yeni öğeler ('yonBant' yön değiştiren bant, 'bagliSutun' bağlı sütunlar, 'siraliSiparis' sıralı sipariş) aynı bölümlerde, sırayla. Her dilim 'bolumden' başlar, sonraki dilime kadar sürer; 'ogeler' listesindeki takımlar bölümden bölüme sırayla döner (dilimin ilk bölümü ilk takımı alır). Takımda olmayan öğe o bölümde gelmez; takımdaki Meraklı müşteri bölümde en az bir kez gelir. Sürekli Mod son dilimi alır. Takımlar ve dilimler DENEME, Kemal onaylamadı.",
+        "aciklama": "Öğelerin birlikteliği (17. lokasyondan; Kemal 5 Aralık 2026): Meraklı müşteri ('ucCesit'), kilitli bant yeri ('kilitliBant'), çabuk bozulan ürün ('cabukBozulan') ve 18. lokasyondan sonraki yeni öğeler ('yonBant' yön değiştiren bant, 'bagliSutun' bağlı sütunlar, 'siraliSiparis' sıralı sipariş) aynı bölümlerde, sırayla. Her dilim 'bolumden' başlar, sonraki dilime kadar sürer; 'ogeler' listesindeki takımlar bölümden bölüme sırayla döner (dilimin ilk bölümü ilk takımı alır). Takımda olmayan öğe o bölümde gelmez; takımdaki Meraklı müşteri bölümde en az bir kez gelir. Sürekli Mod son dilimi alır. Takımlar ve dilimler onaylı (Kemal, 7 Aralık 2026).",
         "dilimler": [
           {
             "bolumden": 481,
@@ -927,14 +927,14 @@
     }
   },
   "sonsuz": {
-    "aciklama": "Sonsuz bölümler (tasarım belgesi 0.50; modun adı Sürekli Mod, çalışma adı). asamaBasiArtis 0,5 yarım kat (Kemal 17 Kasım). denemeSiniri DENEME, Kemal onaylamadı. sandikAraligi (10) ve lokasyonAraligi (30) Kemal'in kararı (16 Kasım).",
+    "aciklama": "Sonsuz bölümler (tasarım belgesi 0.50; modun adı Sürekli Mod, çalışma adı). asamaBasiArtis 0,5 yarım kat (Kemal 17 Kasım). denemeSiniri onaylı (Kemal, 7 Aralık 2026). sandikAraligi (10) ve lokasyonAraligi (30) Kemal'in kararı (16 Kasım).",
     "asamaBasiArtis": 0.5,
     "sandikAraligi": 10,
     "lokasyonAraligi": 30,
     "denemeSiniri": 40
   },
   "gunluk": {
-    "aciklama": "Günlük Bölüm (tasarım belgesi 0.55; Kemal, 1 Aralık 2026): her gün herkese aynı bulmaca, tek orta zorluk. Sayılar DENEME, Kemal onaylamadı: 10. bölümün değerleri (ilkBolumler'in son satırı). hamleSiniri: Sürekli Mod'daki gibi hamle sınırı açık mı (DENEME).",
+    "aciklama": "Günlük Bölüm (tasarım belgesi 0.55; Kemal, 1 Aralık 2026): her gün herkese aynı bulmaca, tek orta zorluk. Sayılar onaylı (Kemal, 7 Aralık 2026): 10. bölümün değerleri (ilkBolumler'in son satırı). hamleSiniri: Sürekli Mod'daki gibi hamle sınırı açık mı (onaylı, Kemal 7 Aralık 2026).",
     "sutun": 4,
     "cesit": 4,
     "musteri": 15,
@@ -945,7 +945,7 @@
     "hamleSiniri": true
   },
   "takvim": {
-    "aciklama": "Aylık tema ve etkinlikler (tasarım belgesi 0.63; Kemal, 5 Aralık 2026). Aylık tema bütün ay, yalnız görünüm: oyun ekranının zemini, tentenin ve bandın renkleri, üst şeridin altında süs dizisi, girişte küçük süs; oynanış aynı. Tarih telefonun tarihi. aylar: 12 ay sırayla; mevsim ve hava künyeden (kışın poyraz, baharda sis, sonbaharda lodos), renkler ekibin (DENEME). sus: kar | sis | cicek | gunes | yaprak | yildiz | seker | bayrak | kalp | uzum | zeytin | balon (çizimi kodda, src/ayTemasi.ts). Etkinlik: her özel gün kısa bir etkinlik (Kemal, 5 Aralık: \"her özel günü kendimizce kutlayalım\"), kendi ürünü ve temasıyla; günler etkinlikler listesinde. Tablo DENEME, Kemal onaylamadı. Dini bayramların ve Anneler / Babalar Günü'nün tarihi yıldan yıla değişir: liste yıl yıl yazılır.",
+    "aciklama": "Aylık tema ve etkinlikler (tasarım belgesi 0.63; Kemal, 5 Aralık 2026). Aylık tema bütün ay, yalnız görünüm: oyun ekranının zemini, tentenin ve bandın renkleri, üst şeridin altında süs dizisi, girişte küçük süs; oynanış aynı. Tarih telefonun tarihi. aylar: 12 ay sırayla; mevsim ve hava künyeden (kışın poyraz, baharda sis, sonbaharda lodos), renkler ekibin (onaylı, Kemal 7 Aralık 2026). sus: kar | sis | cicek | gunes | yaprak | yildiz | seker | bayrak | kalp | uzum | zeytin | balon (çizimi kodda, src/ayTemasi.ts). Etkinlik: her özel gün kısa bir etkinlik (Kemal, 5 Aralık: \"her özel günü kendimizce kutlayalım\"), kendi ürünü ve temasıyla; günler etkinlikler listesinde. Tablo onaylı (Kemal, 7 Aralık 2026). Dini bayramların ve Anneler / Babalar Günü'nün tarihi yıldan yıla değişir: liste yıl yıl yazılır.",
     "aylar": [
       {
         "ay": 1,
@@ -1153,7 +1153,7 @@
       }
     ],
     "etkinlik": {
-      "aciklama": "Etkinlik süresi ve bölümleri (DENEME, Kemal onaylamadı). once / sonra: özel günün kaç gün öncesinden kaç gün sonrasına kadar açık (girişte kendi once / sonra'sı olan geçerli). Çakışma: belli günü olan etkinlik, mevsimlik ada etkinliğine (mevsimlik: true) üstün gelir; iki belli günlü etkinlik çakışırsa özel günü o güne yakın olan, eşitse özel günü daha sonra olan. bolumSayisi kaç bölüm; zorluk günlük bölümün ayarı (gunluk) ve her bölümde musteriArtis kadar fazla müşteri; para her bölüm ilk kez kazanılınca; son bölüm ilk kez kazanılınca sandık ve etkinliğin teması.",
+      "aciklama": "Etkinlik süresi ve bölümleri (onaylı (Kemal, 7 Aralık 2026)). once / sonra: özel günün kaç gün öncesinden kaç gün sonrasına kadar açık (girişte kendi once / sonra'sı olan geçerli). Çakışma: belli günü olan etkinlik, mevsimlik ada etkinliğine (mevsimlik: true) üstün gelir; iki belli günlü etkinlik çakışırsa özel günü o güne yakın olan, eşitse özel günü daha sonra olan. bolumSayisi kaç bölüm; zorluk günlük bölümün ayarı (gunluk) ve her bölümde musteriArtis kadar fazla müşteri; para her bölüm ilk kez kazanılınca; son bölüm ilk kez kazanılınca sandık ve etkinliğin teması.",
       "once": 2,
       "sonra": 2,
       "bolumSayisi": 5,
@@ -1297,7 +1297,7 @@
         "gun": "2026-12-01",
         "mevsimlik": true,
         "bitis": "2026-12-31",
-        "not": "künye: sürek geleneği kış başı; günü yazmıyor, aralık (DENEME)"
+        "not": "künye: sürek geleneği kış başı; günü yazmıyor, aralık (onaylı, Kemal 7 Aralık 2026)"
       },
       {
         "tur": "yilbasi",
@@ -1401,7 +1401,7 @@
         "gun": "2027-12-01",
         "mevsimlik": true,
         "bitis": "2027-12-31",
-        "not": "künye: sürek geleneği kış başı; günü yazmıyor, aralık (DENEME)"
+        "not": "künye: sürek geleneği kış başı; günü yazmıyor, aralık (onaylı, Kemal 7 Aralık 2026)"
       },
       {
         "tur": "yilbasi",

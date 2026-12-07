@@ -13,6 +13,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 7 Aralık (öneri; `ajans/surum-1-0`; tasarım belgesi 0.64): **Sürüm 1.0** (Kemal: "Hepsi önerildiği gibi"). 49 DENEME değeri olduğu gibi onaylı (sayılar değişmedi, işaretler "onaylı" oldu). Ayarlar'daki Sürüm satırı "1.0". Sonuç penceresindeki teşekkür satırı yer tutucusu kalktı (ekranda yoktu). Oyun sessiz çıkar; gizli deneme anahtarı kalır. **Pullar Ocak 2027'den başlar:** onaylı 4 pul bir yıl ötelendi (Ekim–Aralık 2027 ve 2027'nin son çeyreğinin büyük pulu); Ocak–Eylül 2027 pulları henüz yok, boş çerçeve. Günlük Bölüm takvimi Ekim 2026'dan sürer; 2026'nın aylarında pul kutusu görünmez. Belge künyeyle uyumlu (dükkân 2020, sahibi Eylül Alimyeri). Bilgisayarda tarayıcıda denendi; **gerçek telefonda denenmedi** (aşağıda "Sürüm 1.0", telefon turu).
 - 5 Aralık gece (öneri; `ajans/etkinlik-tema-adlari`; tasarım belgesi 0.63): **19 etkinlik temasının adları geldi** (Kemal: "Önerilenlerin hepsi girsin"; beğenmediğini sonra değiştirir). Yer tutucuların yerine Oyun Tasarımcısı'nın önerdiği adlar ve İngilizceleri (ör. Yılbaşı "Yıl Dönerken", Sevgililer Günü "İki Kaşık", Deniz şenliği "Liman Akşamı"); etkinlik penceresinde, "Yeni tema!" penceresinde ve Mağaza → Temalar'da. Adların hepsi iki telefon boyunda ve iki dilde sığıyor (bilgisayarda ölçüldü, yazı boyu değişmedi). Oynanış değişmedi. Gerçek telefonda denenmedi.
 - 6 Aralık (öneri; `ajans/keci-sutlu-ikon`): **Keçi sütlü çizimi yenilendi** (Kemal: Kaymak'tan ayrılsın). Topun yanında keçi sütü şişesi ve keçi var; oynanış değişmedi. Gerçek telefonda denenmedi.
 - 5 Aralık (öneri; `ajans/hediye-ikonlari-2`): **Kola, Keçi sütlü ve Sıcak tahin helvası çizimleri geldi** (Kemal: eksik ikonlar Canva'dan). 18–20. lokasyonun hediye ürünlerinde yer tutucuların yerine gerçek resimler; oynanış değişmedi. Gerçek telefonda denenmedi.
@@ -85,6 +86,26 @@ alttaki "Geçmiş notlar" bölümüne taşındı.
 - Müşteri renk çeşitleri (5 Kasım gecesi, öneri; `ajans/musteri-renk`): 10 kişiden 46 görünüş (kıyafetin mavisi kırmızı/mor/yeşil/pembe); sırada parça parça kombinasyon (desenler ve renkler) ve Canva'da yeni kişiler (farklı kökenler, saçlar) (Kemal: "Hepsi"; "Desenler ve renkler ayrıca etnik kökenler ve saçlar falan etkili olabilir"). Tasarım belgesi 0.29. Devir raporu: `docs/devir-raporu-06-11-2026.md`.
 - Sırada (Kemal: hepsi uygun): yeni öğeler (buzlu top 11., gizli top 21., aceleci müşteri 31., kilitli sütun 41. bölümde), sonra yardımcılar, galibiyet serisi, günlük ödül, koleksiyon albümü; her biri ayrı paket.
 - Yayın: tarih yok, acele yok. Ses ve nasıl oynanır gösterimi yayına yakın.
+
+## Sürüm 1.0 (7 Aralık 2026; tasarım belgesi 0.64)
+
+1.0 = webde bitmiş oyun: yer tutucusuz, sayılar onaylı. Mağaza sürümü sonra.
+
+- Yapıldı (öneri, `ajans/surum-1-0`): sayılar onaylı; Sürüm "1.0"; teşekkür satırı yer tutucusu kalktı; pullar 2027'ye; belge düzeltmeleri.
+- **Kalan: Kemal'in telefon turu** (15–20 dakika; ana daldaki web adresinden; 500'den sonraki bölümler için gizli deneme anahtarı, Ayarlar → Sürüm satırına 7 dokunuş, kodu Kems verir):
+  1. Giriş ekranı: logo, düğmeler ve Aralık'ın süsü sığıyor mu; can ve para okunuyor mu.
+  2. 0. ve 1.–3. bölüm: dokunma, bant, müşteri, sonuç penceresi, yıldızlar.
+  3. 10. bölüm (çok zor): sandık ve kalp.
+  4. Telefonun geri tuşu: duraklatıyor mu, pencereyi kapatıyor mu, oyundan çıkmıyor mu.
+  5. Aralık teması (yalnız "Dükkân" teması seçiliyken) ve Sürek geleneği etkinliği.
+  6. Günlük Bölüm takvimi: bugün kazanılınca güne yıldız.
+  7. Deneme anahtarıyla 511, 541, 571, 591: yön oku, bağlı sütun, oklu sipariş anlaşılıyor mu; 591 çok mu zor.
+  8. Albüm: dört sekme; Pullar 2027'den başlıyor mu; 20 lokasyon kartı sığıyor mu.
+  9. Mağaza: tema alınca zemin değişiyor, para düşüyor mu.
+  10. Ayarlar: Sürüm "1.0"; titreşim, dil, "Deneme tarihi" ile başka aya geçince tema.
+  11. Ana ekrana ekle: ikon ve "DK Lite" adıyla tam ekran (iPhone ve Android ayrı).
+- Takılan olursa yalnız o grubun sayısı değişir.
+- Ayrıca kalan: Ocak–Eylül 2027 pulları (İllüstratör çizer, Kemal onaylar); dini bayram tarihlerinin teyidi ve 2028'in özel günleri.
 
 ## Bölüm bölüm
 
@@ -387,6 +408,7 @@ KKM dosyasındaki ilk risk "motivasyon düşer". Bunun için:
 
 ### 8. Ses
 
+- 1.0 sessiz çıkar, yalnız titreşim (Kemal, 7 Aralık 2026); ses sonra.
 - İçerik: dokunma, gönderme, sipariş tamam sesleri; geçici lo-fi müzik. Kemal'in müziği gelince yerine geçer.
 - Kimde: Asset Hazırlayıcı.
 
@@ -397,7 +419,7 @@ KKM dosyasındaki ilk risk "motivasyon düşer". Bunun için:
 Not (5 Kasım 2026): sandık, market, altın ve yeni malzeme kazanma artık "Neredeyiz"deki kazanç sırasında (tasarım belgesi 0.25).
 
 - Can sistemi: geldi (5 Kasım 2026, tasarım belgesi 0.26). Canın parayla alınması gibi para modeli yayın döneminde.
-- Can gerçek parayla satılacak (Kemal, 9 Kasım 2026: "Canı gerçek parayla satabiliriz sonrasında"). Yayın döneminde; fiyat, paket ve mağaza (Google Play, App Store) kararı Kemal'in. Oyun içi parayla can alma (80, DENEME) bugünkü gibi kalır mı, o da sorulacak.
+- Can gerçek parayla satılacak (Kemal, 9 Kasım 2026: "Canı gerçek parayla satabiliriz sonrasında"). Yayın döneminde; fiyat, paket ve mağaza (Google Play, App Store) kararı Kemal'in. Oyun içi parayla can alma (bugün 90; onaylı, Kemal 7 Aralık 2026) bugünkü gibi kalır mı, o da sorulacak.
 - Lig.
 - Festival.
 - Sandık.
@@ -431,43 +453,32 @@ Not (5 Kasım 2026): sandık, market, altın ve yeni malzeme kazanma artık "Ner
 
 - Örnek oyunun ekran görüntüsü depoda yok; tarif yazılı anlatımdan.
 
-## Yayından önce
+## Yayından önce (mağaza sürümü)
 
-- Can sistemi geldi (0.26). Canın parayla alınması gibi para modeli yayın döneminde konuşulacak.
-- Oyunun son adı ("DK Lite" yayın adı mı, çalışma adı mı: [Kemal]).
+- Para modeli (canın gerçek parayla alınması) yayın döneminde konuşulacak.
+- Oyunun adı "DK Lite" (Kemal, 7 Aralık 2026; 0.64).
 - Denemeye özel kolaylıklar (erime biçimi düğmesi gibi) kalkar.
-- Gizli deneme anahtarı (tasarım belgesi 0.57; Sürüm satırına 7 dokunuş, `DENEME_KODU`) mağaza sürümünden önce kalkar.
+- Gizli deneme anahtarı (tasarım belgesi 0.59; Sürüm satırına 7 dokunuş, `DENEME_KODU`) 1.0'da kalır, mağaza sürümünden önce kalkar (Kemal, 7 Aralık 2026).
 - Örnek oyuna benzerlik denetimi: görsel, karakter, ad, ekran düzeni birebir kopya değil.
 - Bütün yazıların ve haritanın kanon ve marka denetimi (kanonda olmayan Düzada bilgisi yok).
 - Mağaza ve dil seçenekleri: [Kemal].
 
 ## Kemal'in kararını bekleyenler
 
-- Aylık tema ve etkinlikler (5 Aralık; tasarım belgesi 0.63): özel günler tablosu ve ürünleri, süreler, çakışma kuralı, 5 bölüm, +1 müşteri, 20 para, renkler (DENEME); dini bayram tarihlerinin teyidi; sürek geleneğinin ayı ve ada günlerinin günü; kostüm ödülü için çizim; 2028 satırları.
-- 20. lokasyon (5 Aralık; tasarım belgesi 0.62): sıralı siparişin adı; ne kadar müşterinin sıralı olduğu (%30), 581'den Meraklı'nın da sıralı olabilmesi; 571–580 / 581–590 takımları; 591–600'de altı öğenin birden gelmesi (planın "3–4 öğe" önerisinden fazla); Sıcak tahin helvası'nın bölümü (575), rengi ve çizimi (şimdilik yer tutucu); lokasyonun rengi. Hepsi DENEME ("kolay / zor / tamam").
-- 18–20'nin üç hediye ürününün çizimleri (Kola, Keçi sütlü, Sıcak tahin helvası): şimdilik soluk yer tutucu; Canva çizimi gelince aynı adla değişir.
-- 19. lokasyon (5 Aralık; tasarım belgesi 0.61): bağlı sütunların adı; bağın kaç müşteride koptuğu (541–550'de 4, 551'den 6); buzlu topta ikisinin birlikte çatlaması; 541–550'de yön değiştiren bandın 2,5 turda bir olması; 551'den dönen iki takım (her bölümde en çok dört öğe); Keçi sütlü'nün bölümü (545), rengi ve çizimi (şimdilik yer tutucu); lokasyonun rengi. Hepsi DENEME ("kolay / zor / tamam").
-- 18. lokasyon (5 Aralık; tasarım belgesi 0.60): yön değiştiren bandın adı; kaç turda bir yön değiştiği (511–520 iki turda, 521'den 1,5 turda), okun ne kadar önce yanıp söndüğü; 511–520'de kilitli bant yeri ve çabuk bozulan ürünün gelmemesi, 521'den dördünün birden gelmesi; müşteri sayısının 17'deki gibi kalması; Kola'nın bölümü (515), rengi ve çizimi (şimdilik yer tutucu); lokasyonun rengi. Hepsi DENEME ("kolay / zor / tamam").
-- 17. lokasyon (5 Aralık; tasarım belgesi 0.58): öğe takımları ve sırası (481–490 ikili, 491'den üçü); takımda Meraklı varken 2. müşterinin mutlaka Meraklı olması; 491'den kilitli bant yeri 2 yer; Çam balı'nın bölümü (485) ve rengi; lokasyonun rengi. Hepsi DENEME ("kolay / zor / tamam").
-- 16. lokasyon (5 Aralık; tasarım belgesi 0.57): çabuk bozulan ürünün adı; bantta kaç kat hızlı, sütunda ne hızla, fazla top payı; Üzüm'ün bölümü (455) ve rengi; lokasyonun rengi. Hepsi DENEME ("kolay / zor / tamam").
-- 15. lokasyon (5 Aralık; tasarım belgesi 0.56): kilitli bant yerinin adı (ekranda ad satırı yok); hangi bölümde hangi açılma biçimi, kaç kilit, kaç müşteri; Kakaolu süt'ün bölümü (425); lokasyonun ve ürünün rengi. Hepsi DENEME ("kolay / zor / tamam").
-- Yeni bölümler (30 Kasım; tasarım belgesi 0.52): üç çeşit isteyen müşterinin adı; hangi yeni hediye ürünler; 391–420'nin DENEME sayıları ("kolay / zor / tamam").
-- Büyük paketin deneme sayıları: bölüm uzunluğu (müşteri sayısı, adet), sabır çubuğunun renk eşikleri, seri ek puanı (3. doğru gönderimden itibaren +2) (30 Ekim).
-- Bölüm sonu fişindeki teşekkür satırının yazısı [Kemal] (30 Ekim).
-- İki çeşit isteyen müşterilerin, tatlıların ve içeceklerin hangi bölümde başladığı: deneme değeri konacak, Kemal oynayıp söyler (29 Ekim).
-- Oyunun son adı: "Dondurmacı Kızlar Lite" şimdilik çalışma adı (29 Ekim).
-- Bölümlerin zorluk artışı: 22 Ekim'de yavaşlatıldı (adım yaklaşık yarıya indi); yeni tablo yine deneme, Kemal oynayıp söyler.
-- Yıldız ölçüsü. Şimdilik deneme: puana göre (en yüksek olası puanın %70'i 2 yıldız, %90'ı 3 yıldız; kazanınca en az 1). Kemal (22 Ekim): "Sonra bakariz simdiki kalsin".
-- Bir topun puanı (şimdilik deneme değeri 10; yalnız oranlar önemli olduğu için yıldızı etkilemez).
-- Hangi sezon: aylık temalar geldi (0.63); her ay kendi görünüşü.
-- Açıklama, fikir notları, karakter adları, ürün adları.
-- Müzik.
+7 Aralık 2026'da (sürüm 1.0, tasarım belgesi 0.64) Kemal'in "Hepsi önerildiği gibi" cevabıyla kapandı: bütün DENEME sayıları (bölüm zorluğu, 15–20. lokasyonlar, yeni öğeler, tempo, puan ve yıldız, can ve sandık, para ve mağaza, Sürekli Mod, Günlük Bölüm, aylık tema ve etkinlikler, renkler); yeni öğelerin ve paranın adı (adsız kalır); oyunun adı ("DK Lite"); teşekkür satırı (kalktı); yıldız ölçüsü (puana göre, %70 ve %90); ses (1.0 sessiz).
+
+Açık:
+- Dini bayram tarihlerinin Diyanet takviminden teyidi; 2028'in özel günleri (0.63).
+- Etkinliğin kostüm ödülü için çizim (0.63).
+- Ocak–Eylül 2027 pulları (0.64).
+- Gerçek parayla can satışı: fiyat, paket, mağaza (yayın döneminde).
+- Açıklama, fikir notları, karakter adları, ürün adları; müzik.
 
 ## Kemal'e sorular
 
 Açık soru yok. Yol yönü, Merkez, haritanın duruşu ve hızlandırma katı soruları kapandı (Kemal, 22 Ekim akşamı; tasarım belgesi 0.12).
 
-Yıldız sorusu ertelendi (Kemal, 22 Ekim: "Sonra bakariz simdiki kalsin"); "Kemal'in kararını bekleyenler"de duruyor.
+Yıldız sorusu 7 Aralık 2026'da kapandı (1.0: puana göre, olduğu gibi).
 
 ## Geçmiş notlar (eski "Neredeyiz")
 

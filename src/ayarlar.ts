@@ -1,6 +1,6 @@
 // Öneri oyununun bütün ayarları bu dosyada.
-// Buradaki sayıların hepsi DENEME DEĞERİDİR; karar değildir.
-// Kemal oynayıp karar verecek. Aralıklar tasarım belgesi 7.1'den.
+// Buradaki sayılar onaylı (Kemal, 7 Aralık 2026, DK Lite 1.0); önceden deneme değeriydi.
+// Aralıklar tasarım belgesi 7.1'den.
 
 // ---------- Numaralı bölümler ----------
 
@@ -36,25 +36,25 @@ export interface BolumZorlugu {
 // Bölüm 1'den 10'a toplam artış: müşteri 8 → 12 (eskiden 16), çeşit 3 → 4 (eskiden 5),
 // sütun 4'te kalır (eskiden 5'e çıkıyordu), istek 2–3 → 3–4, bant yeri 12 → 10 (eskiden 9).
 // Son bölüm eski tablonun 4.–5. bölümü kadar zor.
-// Sayılar DENEME DEĞERİDİR; Kemal oynayıp karar verecek.
+// Sayılar onaylı (Kemal, 7 Aralık 2026).
 // Tablo 1–10. bölümdür; 11. bölümden sonrası aşağıdaki bolumZorlugu'nda kuralla gelir.
 //
 // Ürünler (Kemal, 29 Ekim: "zorlaştıkça çeşitler eklensin"): çeşit SAYISI eski
 // tablodaki gibi (3, sonra 4) kalır ki zorluk değişmesin; bölüm ilerledikçe
 // yeni türler gelir: 1–2 yalnız dondurma, 3'ten tatlılar, 6'dan içecekler.
-// Her bölümde en az iki dondurma çeşidi var. Hangi bölümde hangi ürün: DENEME.
+// Her bölümde en az iki dondurma çeşidi var. Hangi bölümde hangi ürün: onaylı (Kemal, 7 Aralık 2026).
 // İki çeşit isteyen müşteri (Kemal, 29 Ekim: "Ortalardan itibaren"): 6. bölümden;
-// oranı DENEME DEĞERİDİR.
+// oranı onaylı (Kemal, 7 Aralık 2026).
 // Bölüm uzunluğu (Kemal, 30 Ekim: bölümler "Kısa geldi"; "İkisi birden, az az";
 // "Biraz (1,5 kat)"): müşteri sayısı yaklaşık 1,25 kat, müşteri başına istenen
 // adet yaklaşık 1,2 kat; bölüm toplamda yaklaşık 1,5 kat uzun (2–3 dakika).
-// Çeşit sayısı, bant yeri ve iki çeşit oranı değişmedi. Sayılar DENEME DEĞERİDİR.
+// Çeşit sayısı, bant yeri ve iki çeşit oranı değişmedi. Sayılar onaylı (Kemal, 7 Aralık 2026).
 // Ürünler burada yazmaz: her bölümün ürünü bolumUrunleri ile seçilir; tabloda yalnız çeşit sayısı var.
 export const BOLUM_ZORLUKLARI: BolumZorlugu[] = AYAR.bolumler.ilkBolumler.map((z) => ({ ...z, urunler: [] }));
 
 // 11. bölümden sonrası: tablo yerine kural (Kemal, 29 Ekim 2026: 30 bölüm; ileride
 // yaklaşık 500). Satır satır yazmak yerine kural, ki bölüm sayısı arttıkça kendiliğinden uzasın.
-// Bütün sayılar DENEME DEĞERİDİR, Kemal oynayıp karar verecek.
+// Bütün sayılar onaylı (Kemal, 7 Aralık 2026).
 // İlke (Kemal, 22 Ekim): zorluk yavaş artsın, her adımda yalnız bir şey biraz zorlaşsın.
 // Bu yüzden aşağıdaki artışlar farklı bölümlere düşer (11, 14, 15, 16, 18, 19, 22, 23, 25, 26, 27).
 // Başlangıç 10. bölümün değerleri: sütun 4, çeşit 4, müşteri 15, istek 3–5, bant yeri 10, iki çeşit 0.5.
@@ -88,7 +88,7 @@ function kuralIkiCesit(no: number): number {
 }
 // Ürünler: yalnız URUNLER'deki mevcut ürünler. Her bölümde iki dondurma çeşidi;
 // kalan yerler tatlı ve içecekten dönüşümlü. Seçim bölüm numarasından çıkar,
-// aynı bölüm her açılışta aynı ürünleri verir. Hangi bölümde hangi ürün: DENEME.
+// aynı bölüm her açılışta aynı ürünleri verir. Hangi bölümde hangi ürün: onaylı (Kemal, 7 Aralık 2026).
 // ---------- Ürün düzeni: başlangıç ve hediyeler (Kemal, 5 Kasım 2026 gecesi) ----------
 // Başlangıçta yalnız üç dondurma. Geri kalan bütün ürünler hediye: 0. bölümde ve sonra her
 // 10 bölümde bir (10, 20 ... 140), birer birer (Kemal: "1'er 1'er"): içecek, dondurma, tatlı
@@ -96,11 +96,11 @@ function kuralIkiCesit(no: number): number {
 // "İlk onda başka hediye istemiyorum": ilk bölümlerdeki ürünler de bu sıraya taşındı.
 export const BASLANGIC_URUNLERI: string[] = AYAR.baslangicUrunleri;
 // Hediyeler ve bölümleri (Kemal, 9 Kasım: "10'da bir devam etmeyelim ... arttırarak", "Baştan artarak
-// dağıt"; aralık 5'ten 21'e yavaşça artar, DENEME). Sıra ve bölümler ayar dosyasında.
+// dağıt"; aralık 5'ten 21'e yavaşça artar, onaylı, Kemal 7 Aralık 2026). Sıra ve bölümler ayar dosyasında.
 export const HEDIYE_SIRASI: string[] = AYAR.hediyeler.map((h) => h.urun);
 export const HEDIYE_BOLUMLERI: number[] = AYAR.hediyeler.map((h) => h.bolum);
 export const YENI_URUN_SAYISI: number = AYAR.yeniUrun.sayi;
-export const YENI_URUN_SURESI: number = AYAR.yeniUrun.sure; // bir ürün açıldıktan sonra kaç bölüm "yeni" sayılır (DENEME)
+export const YENI_URUN_SURESI: number = AYAR.yeniUrun.sure; // bir ürün açıldıktan sonra kaç bölüm "yeni" sayılır (onaylı, Kemal 7 Aralık 2026)
 // Ürünün hediye olarak verildiği bölüm (başlangıç ürünleri için -1).
 export function hediyeBolumu(id: string): number {
   const i = HEDIYE_SIRASI.indexOf(id);
@@ -117,7 +117,7 @@ function urunIzinli(id: string, no: number): boolean {
 
 // Bölümün ürünleri: o bölüme kadar açılmış ürünlerden, bölüm numarasına göre dönüşümlü
 // (aynı bölüm her açılışta aynı). En az iki dondurma; kalanı tatlı ve içecekten. Bir önceki
-// bölümde açılan hediye bu bölümde mutlaka gelir. Hangi bölümde hangi ürün: DENEME.
+// bölümde açılan hediye bu bölümde mutlaka gelir. Hangi bölümde hangi ürün: onaylı (Kemal, 7 Aralık 2026).
 // `d`: dönüşüm sırası (hangi ürünün sırası geldiği). Numaralı bölümlerde bölüm numarasıdır; sonsuz
 // bölümlerde (tasarım belgesi 0.50) seriden ve aşamadan gelir, `no` yalnız hangi ürünlerin açık olduğunu söyler.
 function bolumUrunleri(no: number, cesit: number, d: number = no): string[] {
@@ -133,7 +133,7 @@ function bolumUrunleri(no: number, cesit: number, d: number = no): string[] {
   };
   ekle(bolumHediyesi(no - 1) ?? undefined);
   // Son açılan 3 ürün daha sık gelir (Kemal, 9 Kasım: "6 kalsın, yeniler sık gelsin"):
-  // her biri bölümlerin kabaca 2/3'ünde (sabit sırayla), eskiler sırayla döner. DENEME.
+  // her biri bölümlerin kabaca 2/3'ünde (sabit sırayla), eskiler sırayla döner. Onaylı (Kemal, 7 Aralık 2026).
   // "Yeni" sayılan: son YENI_URUN_SURESI bölümde açılan. Hediyeler bitince (290'dan sonra) aynı üç
   // ürün yüz bölüm boyunca öne çıkmasın; karışım dengeye döner (9 Kasım, 390 bölüm).
   const yeniler = HEDIYE_SIRASI.filter((id) => urunIzinli(id, no) && no - hediyeBolumu(id) <= YENI_URUN_SURESI)
@@ -163,7 +163,7 @@ function bolumUrunleri(no: number, cesit: number, d: number = no): string[] {
 // Araştırma: docs/arastirma-zorluk-ve-baglilik.md. Her 10 bölüm bir dilim:
 // 5. bölüm "Zor", 6. bölüm rahatlatan, 10. bölüm "Çok zor" (kazanınca sandık),
 // öbürleri yavaş artar. Ürünler her bölümün kendi ürünleri kalır; yalnız sayılar değişir.
-// Zor ve çok zor bölümlerdeki artışlar ve rahat bölümün ne kadar kolay olduğu DENEME DEĞERİDİR.
+// Zor ve çok zor bölümlerdeki artışlar ve rahat bölümün ne kadar kolay olduğu onaylı (Kemal, 7 Aralık 2026).
 export type BolumTuru = 'normal' | 'zor' | 'cok-zor' | 'rahat';
 // İlk dilimde (1–10) yalnız 10. bölüm çok zor; 5. ve 6. normal (Kemal, 5 Kasım:
 // ilk zor bölüm "10. bölüm", yeni oyuncu alışsın diye).
@@ -230,13 +230,13 @@ function sayilarlaZorluk(no: number): BolumZorlugu & { cesit?: number } {
 // zorlaşır; yeni lokasyonda biraz düşer, ama her seferinde bir öncekinden biraz yüksekten başlar.
 // Lokasyonun k. sırası (0: dalganın ilk lokasyonu) için başlangıç ve bitiş değerleri
 // `lokasyonBasiArtis` × k kadar yukarı kayar; aradaki bölümler düz çizgiyle artar (yuvarlanır).
-// 10'luk dalga (zor, rahat, çok zor) bunun üstüne eskisi gibi biner. Sayılar DENEME, Kemal onaylamadı.
+// 10'luk dalga (zor, rahat, çok zor) bunun üstüne eskisi gibi biner. Sayılar onaylı (Kemal, 7 Aralık 2026).
 // 0–390 bu kurala girmez; dizilimleri değişmez.
 const DALGA = AYAR.bolumler.lokasyonDalgasi;
 type DalgaDegeri = { musteri: number; cesit: number; bantYeri: number; ikiCesitOrani: number };
 export const DALGA_BOLUMU: number = DALGA.bolumden;
 // Lokasyon başı artışı duran değerler (Kemal, 5 Aralık 2026: "18'den sonra müşteri sayısı artmasın, 17'deki
-// sayıda kalsın; zorluğu yeni öğeler versin"; DENEME): değer → artışın durduğu bölüm (bir lokasyonun ilk bölümü).
+// sayıda kalsın; zorluğu yeni öğeler versin"; onaylı, Kemal 7 Aralık 2026): değer → artışın durduğu bölüm (bir lokasyonun ilk bölümü).
 const ARTIS_DURUR = DALGA.artisDurur as unknown as Partial<Record<keyof DalgaDegeri, number>>;
 function dalgaZorlugu(no: number): BolumZorlugu {
   const boy: number = AYAR.lokasyon.bolumSayisi; // bir lokasyondaki bölüm (30)
@@ -282,7 +282,7 @@ function tabanZorluk(no: number): BolumZorlugu {
 
 // ---------- Sonsuz bölümler (tasarım belgesi 0.50; Kemal, 16 Kasım 2026) ----------
 // Numaralı bölümler bitince kaybedene kadar süren bölümler (modun adı [Kemal]). Sayılar ayar
-// dosyasının "sonsuz" bloğunda; onaysız olanlar aşağıda "DENEME, Kemal onaylamadı" diye yazılı.
+// dosyasının "sonsuz" bloğunda; eskiden onaysız olanlar Kemal 7 Aralık 2026'da onayladı.
 const SONSUZ = AYAR.sonsuz;
 // Seri puanı: her sonsuz bölümün puanı aşama katsayısıyla çarpılıp eklenir (kart oyunundaki formül a
 // gibi). Katsayı = 1 + (aşama − 1) × artış; artış 0,5 (yarım kat; Kemal, 17 Kasım): Aşama 2 ×1,5, Aşama 3 ×2.
@@ -292,7 +292,7 @@ export const SONSUZ_SANDIK_ARALIGI: number = SONSUZ.sandikAraligi;
 // Her bu kadar aşamada sıradaki lokasyonun zemini (Kemal, S5: "her 30 aşamada").
 export const SONSUZ_LOKASYON_ARALIGI: number = SONSUZ.lokasyonAraligi;
 // Bölüm kurulurken bir kademede en çok bu kadar dizilim denenir; kazanma yolu bulunamazsa bölüm
-// bir kademe kolay kurulur (çok zor → zor → normal → rahat). DENEME, Kemal onaylamadı.
+// bir kademe kolay kurulur (çok zor → zor → normal → rahat). Onaylı (Kemal, 7 Aralık 2026).
 export const SONSUZ_DENEME_SINIRI: number = SONSUZ.denemeSiniri;
 
 export function sonsuzKatsayi(asama: number): number {
@@ -329,8 +329,8 @@ export function sonsuzZorlugu(asama: number, donus: number, kolaylik = 0): Bolum
 export const SONSUZ_OGE_NO: number = Math.max(10, Math.floor(BOLUM_SAYISI / 10) * 10);
 
 // ---------- Günlük bölüm (tasarım belgesi 0.55; Kemal, 1 Aralık 2026) ----------
-// Her gün herkese aynı bulmaca, tek orta zorluk; ayar dosyasının "gunluk" bloğu. Sayılar DENEME, Kemal
-// onaylamadı (10. bölümün değerleri). Ürünler burada yok: çeşitler oyuncunun açtığı ürünlerle eşlenir
+// Her gün herkese aynı bulmaca, tek orta zorluk; ayar dosyasının "gunluk" bloğu. Sayılar onaylı (Kemal,
+// 7 Aralık 2026) (10. bölümün değerleri). Ürünler burada yok: çeşitler oyuncunun açtığı ürünlerle eşlenir
 // (src/bolum.ts → gunlukBolumKur). Yeni öğeler (buzlu top, gizli top, aceleci müşteri, kilitli sütun,
 // üç çeşit) günlük bölümde yok.
 const GUNLUK = AYAR.gunluk;
@@ -344,7 +344,7 @@ export const GUNLUK_ZORLUGU: BolumZorlugu = {
   bantYeri: GUNLUK.bantYeri,
   ikiCesitOrani: GUNLUK.ikiCesitOrani,
 };
-// Hamle sınırı açık mı (Sürekli Mod'daki gibi; DENEME).
+// Hamle sınırı açık mı (Sürekli Mod'daki gibi; onaylı, Kemal 7 Aralık 2026).
 export const GUNLUK_HAMLE_SINIRI: boolean = GUNLUK.hamleSiniri;
 
 // Müşterinin sabrı (Kemal, 30 Ekim: "Sabir bitince gider ama cok hizli bitmesin sabir";
@@ -352,19 +352,19 @@ export const GUNLUK_HAMLE_SINIRI: boolean = GUNLUK.hamleSiniri;
 // yavaşça azalır (yeşil → sarı → kırmızı). Bitince müşteri gider, onun puanı alınamaz.
 // Kemal, 30 Ekim: "sabirlar biraz daha uzun olsun" (bant ürünü önünden ilk geçen
 // müşteriye verir, bu böyle kalır; sondakiler daha uzun bekleyebilsin): 60'tan 90'a.
-// 90 deneme değeridir; Kemal oynayıp onaylayınca kesinleşir.
+// 90 onaylı (Kemal, 7 Aralık 2026).
 export const SABIR_SN = 90;
 // Bir bölümde bu kadar müşteri sabrı bitip giderse bölüm kaybedilir
 // (Kemal, 30 Ekim: "Üç kaçırma bölümü bitirir" ve "Yalnız puan gitsin" birlikte).
 export const KACAN_EN_COK = 3;
-// Çubuk bu orandan az kalınca sarı, bundan az kalınca kırmızı olur. Deneme değeri.
+// Çubuk bu orandan az kalınca sarı, bundan az kalınca kırmızı olur. Onaylı (Kemal, 7 Aralık 2026).
 export const SABIR_SARI = 0.5;
 export const SABIR_KIRMIZI = 0.25;
 
 // Art arda doğru gönderim (Kemal, 30 Ekim: "Ek puan"): görünen bir müşterinin
 // istediği (bantta olanlar düşüldükten sonra) bir şeyi göndermek "doğru" sayılır.
 // Art arda SERI_BASLANGIC. doğru gönderimden itibaren her doğru gönderim
-// SERI_EK_PUAN ek puan getirir; yanlış gönderim seriyi sıfırlar. DENEME DEĞERİ.
+// SERI_EK_PUAN ek puan getirir; yanlış gönderim seriyi sıfırlar. Onaylı (Kemal, 7 Aralık 2026).
 export const SERI_BASLANGIC = 3;
 export const SERI_EK_PUAN = 2;
 
@@ -375,12 +375,12 @@ export const AYNI_ANDA_MUSTERI = 5;
 
 // Bir müşteri gidince yerine yenisi hemen değil, bu aralıkta rastgele
 // bir bekleyişten sonra gelir (saniye): en az / en çok.
-// Deneme değeri, Kemal oynayıp karar verecek.
+// Onaylı (Kemal, 7 Aralık 2026).
 export const MUSTERI_GELIS_ARALIGI_SN = { enAz: 1, enCok: 5 };
 
 // Bölüm başında kaç müşteriyle başlanır: en az / en çok.
 // Ötekiler yukarıdaki aralıkla teker teker gelir.
-// Deneme değeri, Kemal oynayıp karar verecek.
+// Onaylı (Kemal, 7 Aralık 2026).
 export const BASTA_MUSTERI = { enAz: 2, enCok: 3 };
 
 // Sütunlara müşterilerin istediğinden fazla top konur ki hata yapma payı olsun.
@@ -394,11 +394,11 @@ export const FAZLA_TOP_ORANI = 0.5;
 // Ortak saklı sıra (ve bölüm başında sütunlara dizilen toplar) tek tek karıştırılır;
 // öbek yoktur. Aynı çeşit art arda en çok bu kadar gelir.
 // Kemal, 22 Ekim: "Toplar tek tek karıştırılsın; art arda aynı çeşit daha az gelsin".
-// Deneme değeri, Kemal oynayıp karar verecek.
+// Onaylı (Kemal, 7 Aralık 2026).
 export const ORTAK_SIRA_ART_ARDA_EN_COK = 2;
 
 // Bant bir turu kaç saniyede döner (büyüdükçe yavaşlar; sakin oyuncu için yavaş).
-// Deneme değeri, Kemal oynayıp karar verecek.
+// Onaylı (Kemal, 7 Aralık 2026).
 export const BANT_TUR_SANIYE = 12;
 
 // Hızlandırma düğmesine basınca oyun bu kadar kat hızlı akar (bant, erime,
@@ -409,14 +409,14 @@ export const HIZ_KATI = 2;
 // Sütundan gönderme biçimi:
 //  'dokun' : sütuna dokununca hemen gider.
 //  'tut'   : sütuna basılı tutunca (TUTMA_MS kadar) gider.
-// Deneme değeri, Kemal oynayıp karar verecek.
+// Onaylı (Kemal, 7 Aralık 2026).
 export const GONDERME_BICIMI: 'dokun' | 'tut' = 'dokun';
 export const TUTMA_MS = 300;
 
 // Bir gönderişte (dokunuş ya da basılı tutuş) sütunun üstünden banda kaç top gider.
 // 1: her seferinde yalnız en üstteki top gider (Kemal, 21 Ekim: "tek tek gitsin, toplu değil").
 // Üstteki aynı çeşitler bu sayıdan fazlaysa kalanlar sütunda bekler.
-// Deneme değeri, Kemal oynayıp karar verecek.
+// Onaylı (Kemal, 7 Aralık 2026).
 export const TEK_SEFERDE_TOP = 1;
 
 // Her sütunda kaç top görünür (bölüm başında her sütuna bu kadar top dizilir).
@@ -425,7 +425,7 @@ export const TEK_SEFERDE_TOP = 1;
 // o sütunun en altına gelir. Ortak sıra bitince sütunlar kısalır.
 // Kemal, 21 Ekim: "bütün gelecekleri görmemem lazım ... alttan gelmeye devam etmesi lazım".
 // Kemal, 22 Ekim: "Saklı toplar ortak bir yerde dursun; bir sütun azaldıkça alttan ona gelsin."
-// Deneme değeri, Kemal oynayıp karar verecek.
+// Onaylı (Kemal, 7 Aralık 2026).
 export const SUTUNDA_GORUNEN_TOP = 4;
 
 // Erime: bantta alınmayan top bu kadar tur sonra erir ve kaybolur (yeri açılır).
@@ -442,13 +442,13 @@ export const ERIME_BICIMLERI = [
 export const ERIME_VARSAYILAN = 2;
 
 // Eriyen topun yavaşça solup küçülerek kaybolma süresi (milisaniye).
-// Deneme değeri, Kemal oynayıp karar verecek.
+// Onaylı (Kemal, 7 Aralık 2026).
 export const ERIME_MS = 1500;
 
 // ---------- Puan ve yıldız ----------
 
 // Banttan müşteriye giden her top bu kadar puan kazandırır.
-// Deneme değeri, Kemal oynayıp karar verecek.
+// Onaylı (Kemal, 7 Aralık 2026).
 export const TOP_PUANI = 10;
 
 // Bantta bu kadar turdan uzun kalmış top alınırsa puanı düşer.
@@ -462,13 +462,13 @@ export const GEC_TOP_TURU = 1;
 export const GEC_TOP_PUAN_ORANI = 0.5;
 
 // Geç kalmış (yarım puanlı) topun bantta solukluğu (1: hiç soluk değil).
-// Deneme değeri, Kemal oynayıp karar verecek.
+// Onaylı (Kemal, 7 Aralık 2026).
 export const GEC_TOP_SOLUKLUK = 0.6;
 
 // Yıldız eşikleri: bölümün en yüksek olası puanına (her top tam puanla alınırsa)
 // oranla. Kazanınca en az 1 yıldız; oran 0.7 ve üstüyse 2, 0.9 ve üstüyse 3.
 // Kaybedince yıldız yok.
-// DENEME; Kemal karar verecek (yıldız ölçüsü açık soru).
+// onaylı (Kemal, 7 Aralık 2026).
 export const YILDIZ_ESIKLERI = [0, 0.7, 0.9];
 
 // Ürünler (Kemal, 29 Ekim soru turu; tasarım belgesi 0.14): harflerin yerine
@@ -512,7 +512,7 @@ export const CAN_DOLUM_DK = 15;
 export const SANDIK_ARALIGI = 10;
 export const SINIRSIZ_CAN_DK = 60;
 // Sandıktan hangisinin çıkacağı (Kemal, 5 Kasım: "Sınırsız can nadir"): +1 can sık,
-// canlar dolar orta, 1 saat sınırsız can nadir. Şanslar ekibin DENEME değeri.
+// canlar dolar orta, 1 saat sınırsız can nadir. Şanslar ekibin; onaylı (Kemal, 7 Aralık 2026).
 export type SandikOdulu = 'bir-can' | 'canlar-dolu' | 'sinirsiz';
 export const SANDIK_SANSLARI: { odul: SandikOdulu; sans: number }[] = [
   { odul: 'bir-can', sans: 0.5 },
@@ -535,25 +535,25 @@ export const SAYFADA_BOLUM: number = AYAR.lokasyon.bolumSayisi;
 // ---------- Yeni öğeler (Kemal, 5 Kasım 2026 gecesi: "Her mahallede bir") ----------
 // Her mahallenin ilk bölümünde bir yeni öğe tanıtılır; o bölümden sonra bütün
 // bölümlerde gelebilir. Adları [Kemal]; koddaki adlar yalnız ne olduğunu anlatır.
-// Oranlar ve süreler DENEME.
+// Oranlar ve süreler onaylı (Kemal, 7 Aralık 2026).
 
 // Buzlu top (Stadyum, 31. bölümden): buz içindeki top iki dokunuşta çözülür, sonra gider.
 const YENI_OGE = AYAR.bolumler.yeniOgeler;
 export const BUZLU_TOP_BOLUMU: number = YENI_OGE.buzluTop.bolum;
-export const BUZLU_TOP_ORANI: number = YENI_OGE.buzluTop.oran; // DENEME: topların kabaca bu kadarı buzlu
+export const BUZLU_TOP_ORANI: number = YENI_OGE.buzluTop.oran; // onaylı (Kemal, 7 Aralık 2026): topların kabaca bu kadarı buzlu
 export const BUZ_DOKUNUS = 2;
 // Sıcak içilenler buzlu gelmez (Kemal, 6 Kasım: "sıcak içilen içeceklere buz olmasın çay gibi kahve gibi").
 export const BUZSUZ_URUNLER = ['cay', 'kahve'];
 
 // Gizli top (Çiftlik, 61. bölümden): rengi görünmez ("?"); sütunun en üstüne gelince açılır.
 export const GIZLI_TOP_BOLUMU: number = YENI_OGE.gizliTop.bolum;
-export const GIZLI_TOP_ORANI: number = YENI_OGE.gizliTop.oran; // DENEME
+export const GIZLI_TOP_ORANI: number = YENI_OGE.gizliTop.oran; // onaylı (Kemal, 7 Aralık 2026)
 
 // Aceleci müşteri (İskele, 91. bölümden): sabrı kısa; karşılanınca ek puan.
 export const ACELECI_BOLUMU: number = YENI_OGE.aceleciMusteri.bolum;
-export const ACELECI_ORANI: number = YENI_OGE.aceleciMusteri.oran; // DENEME: müşterilerin kabaca bu kadarı
-export const ACELECI_SABIR_ORANI = 0.6; // DENEME: sabrı normalin bu kadarı
-export const ACELECI_EK_PUAN_ORANI = 0.5; // DENEME: istediği topların puanının bu kadarı ek
+export const ACELECI_ORANI: number = YENI_OGE.aceleciMusteri.oran; // onaylı (Kemal, 7 Aralık 2026): müşterilerin kabaca bu kadarı
+export const ACELECI_SABIR_ORANI = 0.6; // onaylı (Kemal, 7 Aralık 2026): sabrı normalin bu kadarı
+export const ACELECI_EK_PUAN_ORANI = 0.5; // onaylı (Kemal, 7 Aralık 2026): istediği topların puanının bu kadarı ek
 
 // Kilitli sütun (Merkez, 121. bölümden): bir sütun kilitli başlar; bu kadar müşteri
 // karşılanınca açılır.
@@ -562,14 +562,14 @@ export const KILIT_ACAN_MUSTERI = 1;
 
 // Üç çeşit isteyen müşteri (14. lokasyon, 391. bölümden; Kemal, 30 Kasım 2026: yeni lokasyonların
 // her birine bir yeni öğe; adı [Kemal]). İsteği üç farklı çeşide bölünür, her birinden en az bir tane.
-// Oran DENEME, Kemal onaylamadı.
+// Oran onaylı (Kemal, 7 Aralık 2026).
 export const UC_CESIT_BOLUMU: number = YENI_OGE.ucCesitMusteri.bolum;
-export const UC_CESIT_ORANI: number = YENI_OGE.ucCesitMusteri.oran; // DENEME: müşterilerin kabaca bu kadarı
+export const UC_CESIT_ORANI: number = YENI_OGE.ucCesitMusteri.oran; // onaylı (Kemal, 7 Aralık 2026): müşterilerin kabaca bu kadarı
 
 // Kilitli bant yeri (15. lokasyon, 421. bölümden; Kemal, 5 Aralık 2026). Bantta bazı yerler kilitli
 // başlar, oraya top konmaz. İki açılma biçimi, farklı bölümlerde: 'musteri' (o kadar müşteri karşılanınca
 // kilitlerin hepsi açılır) ve 'tur' (bant her tur döndüğünde bir kilit açılır). Dilimler ayar dosyasında;
-// hangi bölümde hangisi ve bütün sayılar DENEME, Kemal onaylamadı.
+// hangi bölümde hangisi ve bütün sayılar onaylı (Kemal, 7 Aralık 2026).
 export interface KilitliYer {
   adet: number; // kaç bant yeri kilitli başlar
   acilis: 'musteri' | 'tur';
@@ -594,18 +594,18 @@ export const KILITLI_BANT_TUR_BOLUMU: number =
 // bozulur: bantta öbür toplardan BOZULAN_BANT_KATI kat hızlı erir; sütunun en üstünde (parlak) beklerken
 // de süresi BOZULAN_SUTUN_KATI hızıyla işler, biterse sütunda erir. Süre seçili erime biçiminden gelir
 // ("Bozulma yok"ta bozulmaz). O çeşitten istenenin BOZULAN_FAZLA_ORANI kadarı fazladan konur.
-// Sayılar DENEME, Kemal onaylamadı. Adı [Kemal].
+// Sayılar onaylı (Kemal, 7 Aralık 2026). Adı [Kemal].
 const CABUK_BOZULAN = YENI_OGE.cabukBozulan;
 export const CABUK_BOZULAN_BOLUMU: number = CABUK_BOZULAN.bolum;
-export const BOZULAN_BANT_KATI: number = CABUK_BOZULAN.bantKati; // DENEME: bantta 2 kat hızlı
-export const BOZULAN_SUTUN_KATI: number = CABUK_BOZULAN.sutunKati; // DENEME: sütunun üstünde, bantta normal topun hızıyla
-export const BOZULAN_FAZLA_ORANI: number = CABUK_BOZULAN.fazlaOrani; // DENEME: o çeşitte fazladan top payı
+export const BOZULAN_BANT_KATI: number = CABUK_BOZULAN.bantKati; // onaylı (Kemal, 7 Aralık 2026): bantta 2 kat hızlı
+export const BOZULAN_SUTUN_KATI: number = CABUK_BOZULAN.sutunKati; // onaylı (Kemal, 7 Aralık 2026): sütunun üstünde, bantta normal topun hızıyla
+export const BOZULAN_FAZLA_ORANI: number = CABUK_BOZULAN.fazlaOrani; // onaylı (Kemal, 7 Aralık 2026): o çeşitte fazladan top payı
 
 // Üçünün birlikteliği (17. lokasyon, 481. bölümden; Kemal, 5 Aralık 2026): yeni öğe yok; Meraklı müşteri,
 // kilitli bant yeri ve çabuk bozulan ürün aynı bölümlerde, sırayla. Ayar dosyasında dilimler: her dilimin
 // takımları ("ogeler") bölümden bölüme sırayla döner (481–490 ikili, 491'den üçü). Takımda olmayan öğe o
 // bölümde gelmez. Dilimden önceki bölümlerde (0–480) bir şey değişmez: öğeler kendi eşikleriyle gelir.
-// Sürekli Mod son dilimi alır (SONSUZ_OGE_NO ile çağrılır). Takımlar ve dilimler DENEME, Kemal onaylamadı.
+// Sürekli Mod son dilimi alır (SONSUZ_OGE_NO ile çağrılır). Takımlar ve dilimler onaylı (Kemal, 7 Aralık 2026).
 export type BirlikteOge = 'ucCesit' | 'kilitliBant' | 'cabukBozulan' | 'yonBant' | 'bagliSutun' | 'siraliSiparis';
 const BIRLIKTE: { bolumden: number; ogeler: string[][] }[] = YENI_OGE.birlikte.dilimler;
 export const BIRLIKTE_BOLUMU: number = BIRLIKTE[0]?.bolumden ?? Infinity;
@@ -624,11 +624,11 @@ export function birlikteAcik(no: number, oge: BirlikteOge): boolean {
 
 // Yön değiştiren bant (18. lokasyon, 511. bölümden; Kemal, 5 Aralık 2026). Bant belli sayıda tur döndükten
 // sonra yön değiştirir; değişmeden YON_UYARI_TURU kadar önce yön oku yanıp söner. Dilimler ayar dosyasında
-// ("tur": kaç turda bir); bölümü kuran çözücü bandın yönünü bilmez (sabır ve erime gibi). Sayılar DENEME,
-// Kemal onaylamadı. Adı [Kemal].
+// ("tur": kaç turda bir); bölümü kuran çözücü bandın yönünü bilmez (sabır ve erime gibi). Sayılar onaylı
+// (Kemal, 7 Aralık 2026). Adı [Kemal].
 const YON_BANT = YENI_OGE.yonBant;
 export const YON_BANT_BOLUMU: number = YON_BANT.bolum;
-export const YON_UYARI_TURU: number = YON_BANT.uyariTur; // DENEME: değişimden kaç tur önce ok yanıp söner
+export const YON_UYARI_TURU: number = YON_BANT.uyariTur; // onaylı (Kemal, 7 Aralık 2026): değişimden kaç tur önce ok yanıp söner
 // Bölümde bandın kaç turda bir yön değiştirdiği (yoksa null). Sürekli Mod son dilimi alır (SONSUZ_OGE_NO ile).
 export function yonDegisimTuru(no: number): number | null {
   if (no < YON_BANT_BOLUMU || !birlikteAcik(no, 'yonBant')) return null;
@@ -640,7 +640,7 @@ export function yonDegisimTuru(no: number): number | null {
 // Bağlı sütunlar (19. lokasyon, 541. bölümden; Kemal, 5 Aralık 2026). Yan yana iki sütun bağlı başlar: birine
 // dokununca ikisinin de en üstteki topu banda gider (buz da ikisinde birlikte çatlar). Kilitli sütun bağlı olmaz.
 // Belli sayıda müşteri karşılanınca bağ kopar. Bölümü kuran çözücü bağlı sütunu "tek hamlede iki top" diye bilir.
-// Dilimler ayar dosyasında; sayılar DENEME, Kemal onaylamadı. Adı [Kemal].
+// Dilimler ayar dosyasında; sayılar onaylı (Kemal, 7 Aralık 2026). Adı [Kemal].
 const BAGLI_SUTUN = YENI_OGE.bagliSutun;
 export const BAGLI_SUTUN_BOLUMU: number = BAGLI_SUTUN.bolum;
 // Bölümde bağın kaç müşteri karşılanınca koptuğu (bağlı sütun yoksa null). Sürekli Mod son dilimi alır.
@@ -654,11 +654,11 @@ export function bagliSutunMusteri(no: number): number | null {
 // Sıralı sipariş (20. lokasyon, 571. bölümden; Kemal, 5 Aralık 2026). Birden çok çeşit isteyen bazı müşteriler
 // istediklerini sırayla alır: yalnız sıradaki çeşidi alır, öbürü önünden geçer. SIRALI_ORANI: birden çok çeşit
 // isteyenlerin kabaca ne kadarı sıralı; SIRALI_UCLU_BOLUMU'ndan önce yalnız iki çeşitliler sıralı olur.
-// Bölümü kuran çözücü sırayı bilir. Sayılar DENEME, Kemal onaylamadı. Adı [Kemal].
+// Bölümü kuran çözücü sırayı bilir. Sayılar onaylı (Kemal, 7 Aralık 2026). Adı [Kemal].
 const SIRALI = YENI_OGE.siraliSiparis;
 export const SIRALI_BOLUMU: number = SIRALI.bolum;
-export const SIRALI_ORANI: number = SIRALI.oran; // DENEME
-export const SIRALI_UCLU_BOLUMU: number = SIRALI.ucluBolum; // DENEME
+export const SIRALI_ORANI: number = SIRALI.oran; // onaylı (Kemal, 7 Aralık 2026)
+export const SIRALI_UCLU_BOLUMU: number = SIRALI.ucluBolum; // onaylı (Kemal, 7 Aralık 2026)
 export function siraliAcik(no: number): boolean {
   return no >= SIRALI_BOLUMU && birlikteAcik(no, 'siraliSiparis');
 }
@@ -684,7 +684,7 @@ export function bolumdeTanitilanOge(no: number): YeniOge | null {
 // Kemal'in seçtikleri: beş yardımcı ("Bandı boşalt, Sütunları karıştır, Sabrı durdur,
 // Fazla bant yeri, +1 sütun"); başlangıçta her birinden 1; sandıktan, günlük ödülden ve
 // galibiyet serisinden kazanılır. Seri: "3 kazançta yardım". Günlük: "7 günlük takvim".
-// Sayılar DENEME.
+// Sayılar onaylı (Kemal, 7 Aralık 2026).
 export const YARDIMCI_IDLERI = ['bant-bosalt', 'karistir', 'sabir-durdur', 'fazla-bant', 'ek-sutun', 'ek-hamle'] as const;
 // Alttaki şeritte görünenler; "+5 hamle" yalnız hamle bitince sunulur (Kemal, 9 Kasım).
 export const SERITTEKI_YARDIMCILAR = ['bant-bosalt', 'karistir', 'sabir-durdur', 'fazla-bant', 'ek-sutun'] as const;
@@ -699,9 +699,9 @@ export const YARDIMCI_ADLARI: Record<Yardimci, string> = {
   'ek-hamle': '+5 hamle',
 };
 export const BASLANGIC_YARDIMCI = 1; // her birinden
-export const SABIR_DURDUR_SN = 30; // DENEME
-export const FAZLA_BANT_YERI = 2; // DENEME
-export const BOLUMDE_YARDIMCI_EN_COK = 1; // DENEME: bir bölümde her yardımcıdan en çok bu kadar
+export const SABIR_DURDUR_SN = 30; // onaylı (Kemal, 7 Aralık 2026)
+export const FAZLA_BANT_YERI = 2; // onaylı (Kemal, 7 Aralık 2026)
+export const BOLUMDE_YARDIMCI_EN_COK = 1; // onaylı (Kemal, 7 Aralık 2026): bir bölümde her yardımcıdan en çok bu kadar
 
 // Galibiyet serisi: art arda kazanılan bölüm sayısına göre sonraki bölümde yardım.
 // Kaybedince (ya da yarıda bırakınca) seri sıfırlanır. 0. bölüm sayılmaz.
@@ -711,19 +711,19 @@ export function seriYardimi(seri: number): { bant: number; sabir: boolean } {
   if (seri === 1) return { bant: 1, sabir: false };
   return { bant: 0, sabir: false };
 }
-export const SERI_YARDIMCI_ARALIGI = 5; // DENEME: her 5 art arda kazançta 1 yardımcı
+export const SERI_YARDIMCI_ARALIGI = 5; // onaylı (Kemal, 7 Aralık 2026): her 5 art arda kazançta 1 yardımcı
 
 // Günlük ödül: 7 günlük takvim; bir gün atlanırsa 1. güne döner, 7. günden sonra yeniden 1.
 export type GunlukOdul = 'bir-can' | 'yardimci' | 'sinirsiz' | 'sandik';
 export const GUNLUK_ODULLER: GunlukOdul[] = ['bir-can', 'yardimci', 'bir-can', 'yardimci', 'sinirsiz', 'yardimci', 'sandik'];
-export const GUNLUK_SINIRSIZ_DK = 30; // DENEME
+export const GUNLUK_SINIRSIZ_DK = 30; // onaylı (Kemal, 7 Aralık 2026)
 
 // ---------- Yaşa göre istekler (Kemal, 6 Kasım 2026) ----------
 // "Basit bir ihtimaller oyunu ... Herkes dondurma isteyebilir ... yaşlara göre bazı
 // ürünler daha çok talep edilir ... herkes her şeyi isteme özgürlüğüne sahip."
 // İstekler bölümde aynı kalır; isteğe göre gelen kişinin yaşı değişir: istekte
 // yaş grubunun sevdiği bir ürün varsa o gruptan biri YAS_EGILIM_KATI kat daha sık gelir.
-// Gruplar Kemal'in onayıyla (6 Kasım). Kat DENEME.
+// Gruplar Kemal'in onayıyla (6 Kasım). Kat onaylı (Kemal, 7 Aralık 2026).
 export type YasGrubu = 'cocuk' | 'genc' | 'yetiskin' | 'yasli';
 export const KISI_YAS: Record<number, YasGrubu> = {
   3: 'cocuk', 7: 'cocuk', 14: 'cocuk', 20: 'cocuk',
@@ -737,12 +737,12 @@ export const YAS_SEVDIKLERI: Record<YasGrubu, string[]> = {
   yetiskin: ['cay', 'kahve', 'baklava'],
   yasli: ['cay', 'kahve', 'sutlac', 'lokma'],
 };
-export const YAS_EGILIM_KATI = 2; // DENEME
+export const YAS_EGILIM_KATI = 2; // onaylı (Kemal, 7 Aralık 2026)
 
 // ---------- Gizli deneme anahtarı (Kemal, 5 Aralık 2026) ----------
 // Ayarlar'daki sürüm satırına 7 kez dokununca sorulan kod (src/deneme.ts). Dört oyunda aynı.
-// DENEME: mağaza sürümünden önce kalkar (yol haritası, "yayından önce").
-export const DENEME_KODU = '4815'; // DENEME
+// 1.0'da kalır (Kemal, 7 Aralık 2026: gizli deneme anahtarı mağaza sürümüne kadar durur).
+export const DENEME_KODU = '4815'; // kod onaylı (Kemal, 7 Aralık 2026)
 
 // ---------- Mahalle kilidi (Kemal, 6 Kasım 2026) ----------
 // "Diğer mahalleye gitme butonuna kilit koy, toplam bir yıldız sayısını geçmeden
@@ -787,24 +787,24 @@ export function mahalleAcikMi(yildizlar: number[], m: number): boolean {
 // Seçimler: hamleye göre yıldız ("Rahat"), boşa giden top cezası ve hamle sınırı birlikte
 // ("Hepsi olur"); sınır hedefin 2 katı, 11. bölümden; hamle bitince "+5 hamle" yardımcısı.
 // Hamle: top gönderme ve buz kırma. Yardımcı ve sallanma (bant dolu, kilitli sütun) sayılmaz.
-// Sayılar DENEME.
+// Sayılar onaylı (Kemal, 7 Aralık 2026).
 export const HAMLE_PAY_ORANI = 0.1; // hedef = çözücünün yolu × 1,1 ...
 export const HAMLE_PAY_EN_AZ = 2; // ... + 2
 // Kemal, 9 Kasım: "3 yıldız almak çok zorlaştı" → "Hedef %15 büyüse yeter gibi".
-export const HEDEF_GENISLIGI = 1.05; // Kemal, 9 Kasım: önce "%15 büyüse yeter", sonra "fazla kolay oldu" → %5 (DENEME)
+export const HEDEF_GENISLIGI = 1.05; // Kemal, 9 Kasım: önce "%15 büyüse yeter", sonra "fazla kolay oldu" → %5 (onaylı, Kemal 7 Aralık 2026)
 export const HAMLE_IKI_YILDIZ_KATI = 1.5; // hedefin 1,5 katına kadar 2 yıldız; fazlası 1
 export const HAMLE_SINIRI_KATI = 2; // sınır = hedef × 2
 export const HAMLE_SINIRI_BOLUMU = 11; // sınır bu bölümden itibaren
 export const BOSA_TOP_CEZASI = 2; // müşterinin istemediği her gönderiş bu kadar puan götürür
 // İsabet yıldızı: boşa giden topun hamleye oranı. Ölçüm (9 Kasım): dikkatli oynayan %10–26,
 // rastgele dokunan %35–69; puan cezası ikisini ayıramıyordu (dikkatli oyuncu da kazı yapar).
-// %30'a kadar 3 yıldız, %40'a kadar 2, fazlası 1. DENEME.
+// %30'a kadar 3 yıldız, %40'a kadar 2, fazlası 1. Onaylı (Kemal, 7 Aralık 2026).
 export const ISABET_ESIKLERI = [0.3, 0.4];
 export const EK_HAMLE = 5; // "+5 hamle" yardımcısı
 
 // ---------- Para, mağaza, rozetler, kartpostallar (Kemal, 9 Kasım 2026) ----------
 // "Toplanan bir para olur onunla alınabilen temalar, arka planlar ..."; para adı [Kemal]
-// (ekranda yalnız simge). Kazanma: yıldız, sandık, günlük ödül, rozet. Bütün sayılar DENEME.
+// (ekranda yalnız simge). Kazanma: yıldız, sandık, günlük ödül, rozet. Bütün sayılar onaylı (Kemal, 7 Aralık 2026).
 export const YILDIZ_PARASI: number = AYAR.para.yildiz; // yeni kazanılan her yıldız
 export const SANDIK_PARA: number[] = AYAR.para.sandik; // sandıktan rastgele, bu aralıkta
 export const GUNLUK_PARA: number = AYAR.para.gunluk; // günlük ödülün her günü ayrıca
@@ -818,12 +818,12 @@ export const TEMALAR: string[] = AYAR.magaza.temalar.map((x) => x.id);
 export type Tema = string;
 export const TEMA_ADLARI: Record<Tema, string> = Object.fromEntries(AYAR.magaza.temalar.map((x) => [x.id, x.ad]));
 // Dondurmacı kızın kostümleri (Kemal, 9 Kasım: "Kızın kostümleri olsun satılan"; "kızlar olsun
-// çalışan"). İlki başta açık; resmi gorseller/tezgah/dondurmaci-<id>.webp (ilki dondurmaci.webp). Fiyat DENEME.
+// çalışan"). İlki başta açık; resmi gorseller/tezgah/dondurmaci-<id>.webp (ilki dondurmaci.webp). Fiyat onaylı (Kemal, 7 Aralık 2026).
 export const KOSTUMLER: string[] = AYAR.magaza.kostumler.map((x) => x.id);
 export type Kostum = string;
 export const KOSTUM_ADLARI: Record<Kostum, string> = Object.fromEntries(AYAR.magaza.kostumler.map((x) => [x.id, x.ad]));
 export const KOSTUM_FIYATI: number = AYAR.magaza.kostumFiyati;
-// Lokasyon kartı açılınca verilen para (Kemal, 9 Kasım: "Lokasyon kartı + ödül"). DENEME.
+// Lokasyon kartı açılınca verilen para (Kemal, 9 Kasım: "Lokasyon kartı + ödül"). Onaylı (Kemal, 7 Aralık 2026).
 export const KART_PARASI: number = AYAR.para.kart;
 // Rozetler (Kemal onayladı, 9 Kasım). Ödül: para; bazılarında yardımcı ya da can.
 export type RozetOdulu = { para: number; yardimci?: boolean; can?: boolean };

@@ -292,7 +292,7 @@ const EN: Record<string, string> = {
   "Seri biter, yeni seri Aşama 1'den başlar. Sınırsız canın var, can gitmez.": 'The run ends and a new run starts from Stage 1. You have unlimited lives, so no life is lost.',
   // Gizli deneme anahtarı (Kemal, 5 Aralık 2026; src/deneme.ts)
   'Sürüm': 'Version',
-  'Deneme sürümü': 'Test build',
+  '1.0': '1.0',
   'Deneme kodu': 'Test code',
   'Kodu girince bu telefonda bütün bölümler açılır.': 'Enter the code to unlock every level on this phone.',
   'Aç': 'Unlock',

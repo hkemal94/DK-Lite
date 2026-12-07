@@ -115,6 +115,7 @@ import { ayarOku, ayarYaz, bolumKazanildi, hepsiBitti, kayitOku, ogreticiBitti, 
 import { ayAdi, pulSayfasiCiz } from './pul/sayfa';
 import { buAy, kazanilanAylar } from './pul/kazanma';
 import { pulCiz } from './pul/pul';
+import { PUL_BASLANGIC } from './pul/pullar';
 import { ceyrekTamamMi, ayinCeyregi, ceyrekAnahtari } from './pul/seri';
 import {
   aydakiYildizlar,
@@ -981,7 +982,7 @@ export class Oyun {
     const ad = document.createElement('span');
     ad.textContent = t('Sürüm');
     const deger = document.createElement('b');
-    deger.textContent = t('Deneme sürümü');
+    deger.textContent = t('1.0'); // 1.0 (Kemal, 7 Aralık 2026)
     d.append(ad, deger);
     d.addEventListener('click', () => {
       if (surumDokunusu() && !denemeAcikMi()) this.denemeKoduPenceresi();
@@ -1736,7 +1737,7 @@ export class Oyun {
     return this.bolum.musteriler.reduce((a, m) => a + istekAdedi(m), 0) * TOP_PUANI;
   }
 
-  // Kazanınca yıldız sayısı (deneme ölçüsü; Kemal karar verecek).
+  // Kazanınca yıldız sayısı (onaylı, Kemal 7 Aralık 2026).
   private yildizSayisi(): number {
     // Seri ek puanı yıldızı kolaylaştırmasın: yıldız yalnız ürünlerden gelen puana göre.
     const oran = (this.puan - this.seriPuani) / Math.max(1, this.enYuksekPuan());
@@ -2901,7 +2902,7 @@ export class Oyun {
 
   // Bölüm sonu: dükkân fişi gibi (Kemal, 30 Ekim: "Bir receipt ekrani olabilir bolum sonu gibi").
   // Üstte logo ve bölüm numarası; satılan ürünler ve adetleri; hizmet edilen ve
-  // giden müşteri; en altta toplam puan ve yıldızlar; teşekkür satırı [Kemal].
+  // giden müşteri; en altta toplam puan ve yıldızlar. Teşekkür satırı yok (Kemal, 7 Aralık 2026).
   // Kazanınca yıldızlar teker teker parlar, konfeti saçılır, dondurmacı sevinir.
   private bitir(sonuc: Sonuc) {
     this.bitti = sonuc;
@@ -2968,7 +2969,7 @@ export class Oyun {
     if (sandik === 'bir-can') canEkle(1);
     else if (sandik === 'canlar-dolu') canlariDoldur();
     else if (sandik === 'sinirsiz') sinirsizVer(SINIRSIZ_CAN_DK);
-    // Sandıktan can ödülüyle birlikte bir yardımcı da çıkar (DENEME).
+    // Sandıktan can ödülüyle birlikte bir yardımcı da çıkar (onaylı, Kemal 7 Aralık 2026).
     const sandikYardimci = sandik ? rastgeleYardimci() : null;
     const sandikParasi = sandik ? sandikParaSec() : 0;
     if (sandikParasi > 0) paraEkle(sandikParasi);
@@ -3873,7 +3874,9 @@ export class Oyun {
       secim.appendChild(oyna);
     }
     // Ayın pulu: ay tamamsa resmiyle; değilse soluk (kenar net, resim siluet; 1 Aralık 2026) ve nasıl geldiği.
+    // Pul koleksiyonu 2027 Ocak'tan başlar (Kemal, 7 Aralık 2026); önceki aylarda pul kutusu yok.
     const ayAnahtar = tarihYaz(yil, ay, 1).slice(0, 7);
+    const pulVar = ayAnahtar >= PUL_BASLANGIC;
     const tamam = ayTamamMi(yildizlar, yil, ay);
     const pul = document.createElement('div');
     pul.className = 'takvim-pul';
@@ -3885,7 +3888,8 @@ export class Oyun {
         : t('Ayın pulu kazanıldı.')
       : t('Ayın bütün günlerini kazan, ayın pulu gelsin.');
     pul.appendChild(pulYazi);
-    kutu.append(ust, izgara, secim, pul);
+    kutu.append(ust, izgara, secim);
+    if (pulVar) kutu.appendChild(pul);
     pencereYerlestir(this.kok, ort, eski);
   }
 
