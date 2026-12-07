@@ -454,7 +454,7 @@ export function cozumHamlesi(bolum: Taslak, kilitliSutun = -1, kilitliYer: Kilit
 }
 
 // Kilitli bant yeri bandı fazla daraltmasın: kilitler açılmadan en az bu kadar yer açık kalır
-// (DENEME, Kemal onaylamadı). Dar bantlı bölümde (zor, çok zor) kilit sayısı buna göre azalır.
+// (onaylı, Kemal 7 Aralık 2026). Dar bantlı bölümde (zor, çok zor) kilit sayısı buna göre azalır.
 const KILITSIZ_EN_AZ_YER = 4;
 function kilitSinirla(k: KilitliYer | null, bantYeri: number): KilitliYer | null {
   if (!k) return null;
@@ -512,7 +512,7 @@ function bolumuTamamla(b: Taslak, yol: number, o: Uretec, deneme: number, kilitl
       ust.gizli = false;
     });
   }
-  // Hedef hamle: çözücünün yolu + buz kırma dokunuşları + pay (rahat ayar; DENEME).
+  // Hedef hamle: çözücünün yolu + buz kırma dokunuşları + pay (rahat ayar; onaylı, Kemal 7 Aralık 2026).
   const buzDokunus = [...bolum.sutunOzel.flat(), ...bolum.sakliOzel].reduce((a, t) => a + t.buz, 0);
   bolum.hedefHamle = Math.ceil((yol + buzDokunus) * (1 + HAMLE_PAY_ORANI) * HEDEF_GENISLIGI) + HAMLE_PAY_EN_AZ;
   return bolum;
@@ -648,7 +648,7 @@ export function gunlukBolumKur(tarih: string, acikUrunler: string[], etkinlikUru
 // ---------- Etkinlik bölümleri (tasarım belgesi 0.63; Kemal, 5 Aralık 2026) ----------
 // Ayrı kısa bölüm dizisi, etkinliğin ürünüyle. Günlük bölümün yolu: tohum etkinlikten ve sıradan (herkese
 // aynı), taslak kurulur, çözücü kazanma yolu bulamazsa sıradaki deneme. Zorluk günlük bölümün ayarı,
-// her bölümde ETKINLIK_MUSTERI_ARTIS kadar fazla müşteri (DENEME). Çeşitlerden biri her bölümde etkinliğin
+// her bölümde ETKINLIK_MUSTERI_ARTIS kadar fazla müşteri (onaylı, Kemal 7 Aralık 2026). Çeşitlerden biri her bölümde etkinliğin
 // ürünü, öbürleri oyuncunun açtığı ürünlerden. Yeni öğe yok (günlük bölüm gibi sade bulmaca).
 const etkinlikKurulanlar = new Map<string, Bolum>();
 
