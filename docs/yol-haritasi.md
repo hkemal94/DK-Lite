@@ -13,6 +13,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 8 Aralık (öneri; `ajans/ozel-gunler-2028`; tasarım belgesi 0.63): **dini bayram teyidi ve 2028 takvimi** (Kemal: "hepsini başlat"). 2027'nin Ramazan (9–11 Mart) ve Kurban (16–19 Mayıs) tarihleri Diyanet takvimiyle karşılaştırıldı, doğru; notları "teyit edildi" oldu. 2028'in 19 özel günü eklendi (Sevgililer Günü'nden 1 Ocak 2029 yılbaşına; Ramazan 26–28 Şubat, Kurban 5–8 Mayıs: hesaplama, Diyanet ilanıyla kesinleşir; Anneler Günü 14 Mayıs, Babalar Günü 18 Haziran). Çakışma kuralı aynı: 6 Mayıs 2028'de Hıdırellez Kurban'ın önüne geçer, Kurban 4–5 ve 7–9 Mayıs'ta açık. Ekran denetimine 3 durum (sorun 0). Gerçek telefonda denenmedi.
 - 7 Aralık (öneri; `ajans/surum-1-0`; tasarım belgesi 0.64): **Sürüm 1.0** (Kemal: "Hepsi önerildiği gibi"). 49 DENEME değeri olduğu gibi onaylı (sayılar değişmedi, işaretler "onaylı" oldu). Ayarlar'daki Sürüm satırı "1.0". Sonuç penceresindeki teşekkür satırı yer tutucusu kalktı (ekranda yoktu). Oyun sessiz çıkar; gizli deneme anahtarı kalır. **Pullar Ocak 2027'den başlar:** onaylı 4 pul bir yıl ötelendi (Ekim–Aralık 2027 ve 2027'nin son çeyreğinin büyük pulu); Ocak–Eylül 2027 pulları henüz yok, boş çerçeve. Günlük Bölüm takvimi Ekim 2026'dan sürer; 2026'nın aylarında pul kutusu görünmez. Belge künyeyle uyumlu (dükkân 2020, sahibi Eylül Alimyeri). Bilgisayarda tarayıcıda denendi; **gerçek telefonda denenmedi** (aşağıda "Sürüm 1.0", telefon turu).
 - 5 Aralık gece (öneri; `ajans/etkinlik-tema-adlari`; tasarım belgesi 0.63): **19 etkinlik temasının adları geldi** (Kemal: "Önerilenlerin hepsi girsin"; beğenmediğini sonra değiştirir). Yer tutucuların yerine Oyun Tasarımcısı'nın önerdiği adlar ve İngilizceleri (ör. Yılbaşı "Yıl Dönerken", Sevgililer Günü "İki Kaşık", Deniz şenliği "Liman Akşamı"); etkinlik penceresinde, "Yeni tema!" penceresinde ve Mağaza → Temalar'da. Adların hepsi iki telefon boyunda ve iki dilde sığıyor (bilgisayarda ölçüldü, yazı boyu değişmedi). Oynanış değişmedi. Gerçek telefonda denenmedi.
 - 6 Aralık (öneri; `ajans/keci-sutlu-ikon`): **Keçi sütlü çizimi yenilendi** (Kemal: Kaymak'tan ayrılsın). Topun yanında keçi sütü şişesi ve keçi var; oynanış değişmedi. Gerçek telefonda denenmedi.
@@ -105,7 +106,7 @@ alttaki "Geçmiş notlar" bölümüne taşındı.
   10. Ayarlar: Sürüm "1.0"; titreşim, dil, "Deneme tarihi" ile başka aya geçince tema.
   11. Ana ekrana ekle: ikon ve "DK Lite" adıyla tam ekran (iPhone ve Android ayrı).
 - Takılan olursa yalnız o grubun sayısı değişir.
-- Ayrıca kalan: Ocak–Eylül 2027 pulları (İllüstratör çizer, Kemal onaylar); dini bayram tarihlerinin teyidi ve 2028'in özel günleri.
+- Ayrıca kalan: Ocak–Eylül 2027 pulları (İllüstratör çizer, Kemal onaylar). Dini bayram teyidi ve 2028'in özel günleri geldi (8 Aralık).
 
 ## Bölüm bölüm
 
@@ -414,7 +415,7 @@ KKM dosyasındaki ilk risk "motivasyon düşer". Bunun için:
 
 ## Sonra (ilk sürümde yok; sırası Kemal'le)
 
-- Aylık temalar ve etkinlikler (Kemal, 5 Kasım: "ondan sonra aylık temalar falan yaparız etkinlikler olur"): geldi (5 Aralık, öneri; tasarım belgesi 0.63). 19 etkinlik temasının adları geldi (Kemal, 5 Aralık). Sırada: kostüm ödülü (çizim gelince), 2028'in tarihleri.
+- Aylık temalar ve etkinlikler (Kemal, 5 Kasım: "ondan sonra aylık temalar falan yaparız etkinlikler olur"): geldi (5 Aralık, öneri; tasarım belgesi 0.63). 19 etkinlik temasının adları geldi (Kemal, 5 Aralık). Sırada: kostüm ödülü (çizim gelince). 2028'in tarihleri geldi (8 Aralık); 2029'unkiler sonra.
 
 Not (5 Kasım 2026): sandık, market, altın ve yeni malzeme kazanma artık "Neredeyiz"deki kazanç sırasında (tasarım belgesi 0.25).
 
@@ -468,7 +469,6 @@ Not (5 Kasım 2026): sandık, market, altın ve yeni malzeme kazanma artık "Ner
 7 Aralık 2026'da (sürüm 1.0, tasarım belgesi 0.64) Kemal'in "Hepsi önerildiği gibi" cevabıyla kapandı: bütün DENEME sayıları (bölüm zorluğu, 15–20. lokasyonlar, yeni öğeler, tempo, puan ve yıldız, can ve sandık, para ve mağaza, Sürekli Mod, Günlük Bölüm, aylık tema ve etkinlikler, renkler); yeni öğelerin ve paranın adı (adsız kalır); oyunun adı ("DK Lite"); teşekkür satırı (kalktı); yıldız ölçüsü (puana göre, %70 ve %90); ses (1.0 sessiz).
 
 Açık:
-- Dini bayram tarihlerinin Diyanet takviminden teyidi; 2028'in özel günleri (0.63).
 - Etkinliğin kostüm ödülü için çizim (0.63).
 - Ocak–Eylül 2027 pulları (0.64).
 - Gerçek parayla can satışı: fiyat, paket, mağaza (yayın döneminde).

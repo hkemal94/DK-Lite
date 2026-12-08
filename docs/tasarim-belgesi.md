@@ -40,7 +40,7 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 - **Ses:** oyun **sessiz** çıkar (yalnız titreşim); ses sonra. **Gizli deneme anahtarı** (0.59) mağaza sürümüne kadar kalır.
 - **Pullar** (Kemal: "Pullar Ocak 2027 ile başlasın… çizilenler bir sene sonraya ötelenir, yalnız yıl değişsin"): koleksiyon **Ocak 2027**'den başlar; 2026'nın çeyreği Pullar'da görünmez. Onaylı 4 pul bir yıl ötelendi: Ekim, Kasım, Aralık 2026 ve 2026'nın son çeyreğinin büyük pulu → **Ekim, Kasım, Aralık 2027 ve 2027'nin son çeyreğinin büyük pulu** (resimler aynı, yalnız yıl ve dosya adı değişti). Ocak–Eylül 2027 pulları henüz çizilmedi (İllüstratör çizecek, Kemal onaylayınca girer); o zamana kadar Pullar'da boş çerçeve ve kilitli görünür. **Günlük Bölüm takvimi** yerinde kalır (geri ok en çok Ekim 2026'ya); 2026'nın aylarında takvimin altındaki "ayın pulu" kutusu görünmez ve ay tamamlansa da pul gelmez.
 - **Belge düzeltmeleri:** 5. bölüm künyeyle uyumlu (dükkân 2020'de açıldı; sahibi Eylül Alimyeri). 0.60–0.62'deki "resim yer tutucu" satırları çizimlere göre düzeldi; 0.59'da Sürekli Mod 600 bölümle açılır; 7. bölümde kapanan sorular kapandı.
-- **Kalan:** Kemal'in telefon turu (yol haritası, "1.0"); dini bayram tarihlerinin Diyanet takviminden teyidi ve 2028'in özel günleri; Ocak–Eylül 2027 pulları.
+- **Kalan:** Kemal'in telefon turu (yol haritası, "1.0"); Ocak–Eylül 2027 pulları. Dini bayram teyidi ve 2028 takvimi 8 Aralık'ta geldi (0.63).
 
 ### 0.63 Aylık tema ve etkinlikler (Kemal, 5 Aralık 2026; öneri, `ajans/aylik-etkinlik`)
 
@@ -57,30 +57,30 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
   - Süsler ekibin basit şekilleri (`src/ayTemasi.ts`; kar, sis, çiçek, güneş, yaprak, yıldız, şeker, flama, kalp, üzüm, zeytin, balon); ad, yazı, logo yok.
 - **Özel günler: her biri kısa bir etkinlik** (onaylı, Kemal 7 Aralık 2026; ayar dosyası `takvim.gunler` ve `takvim.etkinlikler`). Süre: özel günün **2 gün öncesinden 2 gün sonrasına** (5 gün); yılbaşı 3 gün önceden; bayramlarda arifeden bayramın ertesi gününe. Künyede günü yazmayan ada dönemleri (deniz şenliği, bağ bozumu, zeytin hasadı, sürek geleneği) **bütün dönem** sürer (gün uydurulmadı).
 
-  | Özel gün | 2026–2027 tarihi | Ürün (onaylı 7 Aralık) | Süs | Kaynak |
-  |---|---|---|---|---|
-  | Zeytin hasadı | Ekim–Kasım (bütün dönem) | Ayva tatlısı | zeytin | künye |
-  | Cumhuriyet Bayramı | 29 Ekim | Gazoz | flama | resmî |
-  | Öğretmenler Günü | 24 Kasım | Küçük kek | yıldız | yaygın |
-  | Sürek geleneği | Aralık (künye "kış başı"; ay onaylı 7 Aralık) | Sıcak tahin helvası | kar | künye |
-  | Yılbaşı | 1 Ocak (29 Aralık – 3 Ocak) | Kakaolu süt | yıldız | resmî |
-  | Sevgililer Günü | 14 Şubat | Çilek | kalp | yaygın |
-  | Dünya Kadınlar Günü | 8 Mart | Profiterol | çiçek | yaygın |
-  | Ramazan Bayramı | 9–11 Mart 2027 (arife 8 Mart; **Diyanet takviminden teyit edilmeli**) | Baklava | şeker | dini |
-  | 23 Nisan (Ulusal Egemenlik ve Çocuk Bayramı) | 23 Nisan | Waffle | balon | resmî |
-  | 1 Mayıs (Emek ve Dayanışma Günü) | 1 Mayıs | Çay | çiçek | resmî |
-  | Hıdırellez | 5–6 Mayıs | Kâsede meyve | çiçek | yaygın |
-  | Anneler Günü | 9 Mayıs 2027 (Mayıs'ın 2. pazarı) | Dilim pasta | kalp | yaygın |
-  | Dirlik kulüp günü | 12 Mayıs | Şeftali suyu | flama | künye |
-  | Kurban Bayramı | 16–19 Mayıs 2027 (arife 15 Mayıs; **Diyanet takviminden teyit edilmeli**) | Sütlaç | şeker | dini |
-  | 19 Mayıs (Atatürk'ü Anma, Gençlik ve Spor Bayramı) | 19 Mayıs | Limonata | flama | resmî |
-  | Babalar Günü | 20 Haziran 2027 (Haziran'ın 3. pazarı) | Türk kahvesi | yıldız | yaygın |
-  | Deniz şenliği | Temmuz (bütün ay) | Kavun | güneş | künye |
-  | Zafer Bayramı | 30 Ağustos | Vişne suyu | flama | resmî |
-  | Bağ bozumu | Eylül (bütün ay) | Üzüm | üzüm | künye |
+  | Özel gün | 2026–2027 tarihi | 2028 tarihi | Ürün (onaylı 7 Aralık) | Süs | Kaynak |
+  |---|---|---|---|---|---|
+  | Zeytin hasadı | Ekim–Kasım (bütün dönem) | Ekim–Kasım (bütün dönem) | Ayva tatlısı | zeytin | künye |
+  | Cumhuriyet Bayramı | 29 Ekim | 29 Ekim | Gazoz | flama | resmî |
+  | Öğretmenler Günü | 24 Kasım | 24 Kasım | Küçük kek | yıldız | yaygın |
+  | Sürek geleneği | Aralık (künye "kış başı"; ay onaylı 7 Aralık) | Aralık | Sıcak tahin helvası | kar | künye |
+  | Yılbaşı | 1 Ocak (29 Aralık – 3 Ocak) | 1 Ocak 2029 (29 Aralık – 3 Ocak) | Kakaolu süt | yıldız | resmî |
+  | Sevgililer Günü | 14 Şubat | 14 Şubat | Çilek | kalp | yaygın |
+  | Dünya Kadınlar Günü | 8 Mart | 8 Mart | Profiterol | çiçek | yaygın |
+  | Ramazan Bayramı | 9–11 Mart 2027 (arife 8 Mart; Diyanet takvimiyle teyit edildi, 8 Aralık 2026) | 26–28 Şubat 2028 (arife 25 Şubat; hesaplama, Diyanet ilanıyla kesinleşir) | Baklava | şeker | dini |
+  | 23 Nisan (Ulusal Egemenlik ve Çocuk Bayramı) | 23 Nisan | 23 Nisan | Waffle | balon | resmî |
+  | 1 Mayıs (Emek ve Dayanışma Günü) | 1 Mayıs | 1 Mayıs | Çay | çiçek | resmî |
+  | Hıdırellez | 5–6 Mayıs | 5–6 Mayıs (Kurban Bayramı'nın içinde) | Kâsede meyve | çiçek | yaygın |
+  | Anneler Günü | 9 Mayıs 2027 (Mayıs'ın 2. pazarı) | 14 Mayıs 2028 (Mayıs'ın 2. pazarı) | Dilim pasta | kalp | yaygın |
+  | Dirlik kulüp günü | 12 Mayıs | 12 Mayıs | Şeftali suyu | flama | künye |
+  | Kurban Bayramı | 16–19 Mayıs 2027 (arife 15 Mayıs; Diyanet takvimiyle teyit edildi, 8 Aralık 2026) | 5–8 Mayıs 2028 (arife 4 Mayıs; hesaplama, Diyanet ilanıyla kesinleşir) | Sütlaç | şeker | dini |
+  | 19 Mayıs (Atatürk'ü Anma, Gençlik ve Spor Bayramı) | 19 Mayıs | 19 Mayıs | Limonata | flama | resmî |
+  | Babalar Günü | 20 Haziran 2027 (Haziran'ın 3. pazarı) | 18 Haziran 2028 (Haziran'ın 3. pazarı) | Türk kahvesi | yıldız | yaygın |
+  | Deniz şenliği | Temmuz (bütün ay) | Temmuz (bütün ay) | Kavun | güneş | künye |
+  | Zafer Bayramı | 30 Ağustos | 30 Ağustos | Vişne suyu | flama | resmî |
+  | Bağ bozumu | Eylül (bütün ay) | Eylül (bütün ay) | Üzüm | üzüm | künye |
 
-  Tablo Ekim 2026'dan (oyunun takviminin başı) Aralık 2027'ye ve 1 Ocak 2028'e kadar yazıldı; 2026'nın dini bayramları ve Anneler / Babalar Günü takvimin başından önce kaldı. Dini bayramların ve Anneler / Babalar Günü'nün tarihi yıldan yıla değişir: 2028 satırları eklenmeli. Anma günleri (10 Kasım, 15 Temmuz) kutlama olmadığı için listeye alınmadı. Pencere başlıklarında kısa adlar ("23 Nisan", "19 Mayıs", "1 Mayıs") kullanıldı; uzun resmî ad küçük telefonda sığmıyor.
-- **Çakışma kuralı (onaylı 7 Aralık):** bir anda tek etkinlik. Belli günü olan etkinlik, mevsimlik ada etkinliğine üstün gelir (ör. 29 Ekim zeytin hasadının içinde). İki belli günlü etkinlik çakışırsa **özel günü o güne yakın olan**; eşitse **özel günü daha sonra olan** (19 Mayıs, Kurban Bayramı'nın son gününe denk gelince 19 Mayıs). 2027'de bu kuralla: 6–8 Mart Kadınlar Günü, 9–12 Mart Ramazan Bayramı; 7–10 Mayıs Anneler Günü, 11–14 Mayıs Dirlik, 15–18 Mayıs Kurban Bayramı, 19–21 Mayıs 19 Mayıs.
+  Tablo Ekim 2026'dan (oyunun takviminin başı) 1 Ocak 2029'a kadar yazıldı; 2026'nın dini bayramları ve Anneler / Babalar Günü takvimin başından önce kaldı. Dini bayramların ve Anneler / Babalar Günü'nün tarihi yıldan yıla değişir: liste yıl yıl yazılır, 2029'un satırları sonra. **Teyit ve 2028 (Kemal, 8 Aralık 2026: "hepsini başlat")**: 2027'nin Ramazan ve Kurban Bayramı tarihleri Diyanet takvimiyle karşılaştırıldı, doğru (kaynak: Diyanet'e dayanan haberler; Milli Gazete, Evrensel, İslam ve İhsan). 2028'in dini bayramları hesaplanmış takvimden (İyilik Öncüleri, Türbe, Vaktime, Tatildeyiz): Ramazan Bayramı 26–28 Şubat (arife 25 Şubat), Kurban Bayramı 5–8 Mayıs (arife 4 Mayıs); Diyanet'in ilanıyla kesinleşir. Anneler Günü 14 Mayıs 2028 ve Babalar Günü 18 Haziran 2028 pazar (kodla doğrulandı). 2028'e 19 satır eklendi (Sevgililer Günü'nden 1 Ocak 2029 yılbaşına; süreler 2027'deki gibi). Anma günleri (10 Kasım, 15 Temmuz) kutlama olmadığı için listeye alınmadı. Pencere başlıklarında kısa adlar ("23 Nisan", "19 Mayıs", "1 Mayıs") kullanıldı; uzun resmî ad küçük telefonda sığmıyor.
+- **Çakışma kuralı (onaylı 7 Aralık):** bir anda tek etkinlik. Belli günü olan etkinlik, mevsimlik ada etkinliğine üstün gelir (ör. 29 Ekim zeytin hasadının içinde). İki belli günlü etkinlik çakışırsa **özel günü o güne yakın olan**; eşitse **özel günü daha sonra olan** (19 Mayıs, Kurban Bayramı'nın son gününe denk gelince 19 Mayıs). 2027'de bu kuralla: 6–8 Mart Kadınlar Günü, 9–12 Mart Ramazan Bayramı; 7–10 Mayıs Anneler Günü, 11–14 Mayıs Dirlik, 15–18 Mayıs Kurban Bayramı, 19–21 Mayıs 19 Mayıs. **2028'de** (kural değişmedi): 25–29 Şubat Ramazan Bayramı; 4–5 Mayıs Kurban Bayramı, **6 Mayıs Hıdırellez** (Hıdırellez'in günü Kurban'ın içinde: ikisinin de uzaklığı 0, eşitlikte özel günü daha sonra olan Hıdırellez öne geçer), 7–9 Mayıs yine Kurban Bayramı (aynı etkinlik, kazanılan bölümler yerinde); 10–12 Mayıs Dirlik, 13–16 Mayıs Anneler Günü, 17–21 Mayıs 19 Mayıs; 29 Aralık 2028 – 3 Ocak 2029 yılbaşı. Etkinlik penceresindeki "… açık" satırı etkinliğin kendi süresini yazar (Hıdırellez "5 Mayıs – 6 Mayıs"; 5 Mayıs'ta açık olan Kurban); 2027'deki çakışmalarda da böyleydi, değiştirilmedi.
 - **Etkinlik bölümleri** (B7): giriş ekranında, yalnız etkinlik günlerinde, "Günlük Bölüm"ün altında **"Etkinlik"** düğmesi (etkinliğin süsüyle; dizi bittiyse önünde küçük yıldız). Pencerenin başlığı özel günün adı; etkinliğin ürünü ve "6 Mart – 10 Mart açık. Her bölümde bu ürün gelir."; **5 bölüm kutusu** (kazanılan mor ve yıldızlı, sıradaki sarı, sonrakiler kilitli); ödül kutusu (sandık, tema örneği ve temanın adı); **Oyna**. Geri sayım ve "kaçırma" dili yok; süre bitince etkinlik kapanır, cezası yok.
   - **Etkinlik bölümünde oyun ekranı etkinliğin temasıyla** görünür (zemin, tente, bant, süs); giriş ekranında ve numaralı bölümlerde ayın teması. ("Dükkân" teması seçiliyken.)
   - Bölümler sırayla açılır; günlük bölümün kurulumu (herkese aynı, kazanma yolu bulunmuş dizilim), tohum etkinlikten ve sıradan. Zorluk günlük bölümün ayarı (`gunluk`) ve **her bölümde 1 fazla müşteri** (15 → 19); hamle sınırı günlük bölümdeki gibi. Çeşitlerden biri **etkinliğin ürünü** (oyuncu açmamış olsa da), öbürleri oyuncunun açtığı ürünler. Yeni öğe yok. Oynamak için günlük bölümdeki gibi 4 ürün açık olmalı.
@@ -92,6 +92,7 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
   - Kayıt telefonda: `dk-lite-etkinlik` (etkinlik başına kazanılan bölüm sayısı; etkinlik her yıl yeniden).
 - **Günlük Bölüm etkinlik günlerinde** (B6): günün bölümü **o günün etkinlik bölümü**: bulmaca aynı (aynı tohum, sütunlar, saklı sıra, istekler, hedef hamle), yalnız çeşitlerden biri etkinliğin ürünü (yeri tarihten); ekran etkinliğin temasıyla. Takvimde etkinlik günlerinin altında sarı çizgi; seçili gün etkinlikse "Etkinlik" rozeti (ürünün küçük resmiyle); sonuçta "Etkinlik" satırı. Takvim, yıldız ve ayın pulu aynı. Geçmişteki etkinlik günleri (Ekim–Kasım 2026) de etkinlik bölümü olarak kurulur; kazanılmış yıldızlar yerinde.
 - **Değişmeyenler:** 0–600 numaralı bölümlerin dizilimi birebir aynı (önce/sonra karşılaştırıldı: 601 bölümün kurulmuş hâli bayt bayt aynı). Etkinliksiz günlerin günlük bölümleri aynı (karşılaştırıldı). Sürekli Mod aynı. Oynanış, sayılar, mağaza temaları aynı.
+- **Deneme (8 Aralık, bilgisayarda; 2028):** deneme tarihiyle 25 Aralık 2027 – 5 Ocak 2029 her gün hangi etkinliğin açık olduğu oyunun kendi koduyla listelendi (yukarıdaki çakışma sonuçları); 26 Şubat 2028 Ramazan Bayramı, 6 Mayıs Hıdırellez, 14 Mayıs Anneler Günü, 1 Ocak 2029 yılbaşı. Ekran denetimine 3 durum (2028 Ramazan penceresi, 6 Mayıs Hıdırellez penceresi, Mayıs 2028 takvimi); bunlar iki telefon boyutu ve iki dilde sorun 0 (tam tur çalıştırılmadı). Görüntüler: `docs/ekran/ozel-gunler-2028/`. Gerçek telefonda denenmedi.
 - **Deneme (5 Aralık, bilgisayarda):** 12 ayın görünüşü, özel günlerin etkinlikleri ve çakışmaları deneme tarihiyle tarayıcıda görüldü (Ekim 2026 – Ocak 2028 her gün hangi etkinliğin açık olduğu listelendi); etkinlik penceresi, etkinlik bölümü, sonuç, sandık ve "Yeni tema!", mağazada etkinlik teması, takvimdeki etkinlik günleri, Ayarlar'daki deneme tarihi. Etkinlik bölümlerinin hepsi ilk denemede kazanma yolu bularak kuruluyor. Ekran denetimine 27 yeni durum (`araclar/ekran-denetimi.cjs`; tarih deneme tarihiyle sabit); bütün denetim iki telefon boyutu ve iki dilde 620 durum: ilk tam turda 6 sorun (uzun özel gün adı etkinlik penceresinin başlığında ✕ düğmesine biniyordu); başlık küçültüldü, İngilizce adlar kısaldı, etkinlikle ilgili 80 durum yeniden denetlendi, **sorun 0** (tam tur yeniden çalıştırılmadı). Tema ödülü görüntüsünde sandık penceresi elle kapatıldı; bölümlerin kazanılması elle tetiklendi (oynanarak bitirilmedi). Telefon boyunda görüntüler: `docs/ekran/aylik-etkinlik/`. **Gerçek telefonda denenmedi.**
 
 ### 0.62 20. lokasyon Sade Meyhane, sıralı sipariş, Sıcak tahin helvası; 600 bölüm (Kemal, 5 Aralık 2026; öneri, `ajans/lokasyon-18-20`)
@@ -1245,10 +1246,9 @@ Oyuncu bölümün nerede olduğunu üst şeritten görür (3. pakette denendi):
 
 ## 7. Açık sorular
 
-7 Aralık 2026'da (0.64, sürüm 1.0) Kemal'in "Hepsi önerildiği gibi" cevabıyla kapananlar: aylık tema ve etkinliklerin sayıları, renkleri ve sürek geleneğinin ayı (Aralık); Günlük Bölüm'ün zorluğu, hamle sınırı, yeni öğelerin gelmemesi, seriye / sandığa / paraya girmemesi ve 4 ürünle açılması; 15–20. lokasyonların sayıları, dilimleri, renkleri ve ürünlerinin bölümleri; 11–30. bölümlerin zorluğu; yeni öğelerin ve paranın adı (adsız kalır); oyunun yayın adı ve son adı ("DK Lite"); "500 bölüme giderken" (600 bölüm geldi); koleksiyon ne toplar (albüm, rozet, lokasyon kartı, pul, temalar). Daha önce kapananlar bölüm 0'da.
+8 Aralık 2026'da kapanan: dini bayram tarihlerinin teyidi ve 2028'in özel günleri (0.63). 7 Aralık 2026'da (0.64, sürüm 1.0) Kemal'in "Hepsi önerildiği gibi" cevabıyla kapananlar: aylık tema ve etkinliklerin sayıları, renkleri ve sürek geleneğinin ayı (Aralık); Günlük Bölüm'ün zorluğu, hamle sınırı, yeni öğelerin gelmemesi, seriye / sandığa / paraya girmemesi ve 4 ürünle açılması; 15–20. lokasyonların sayıları, dilimleri, renkleri ve ürünlerinin bölümleri; 11–30. bölümlerin zorluğu; yeni öğelerin ve paranın adı (adsız kalır); oyunun yayın adı ve son adı ("DK Lite"); "500 bölüme giderken" (600 bölüm geldi); koleksiyon ne toplar (albüm, rozet, lokasyon kartı, pul, temalar). Daha önce kapananlar bölüm 0'da.
 
 Açık:
-- **Dini bayramlar:** Ramazan ve Kurban Bayramı 2027 tarihleri Diyanet takviminden teyit edilmeli; takvim 1 Ocak 2028'e kadar yazılı, 2028'in satırları yok (0.63).
 - **Ocak–Eylül 2027 pulları:** çizilmedi (İllüstratör); Kemal onaylayınca girer (0.64).
 - **Gerçek parayla can satışı** (Kemal, 9 Kasım 2026: "Canı gerçek parayla satabiliriz sonrasında"): yayın döneminde. Kemal'e sorulacaklar: fiyat ve paketler, hangi mağazalar, oyun içi parayla can alma kalsın mı.
 - **Ses ve müzik:** 1.0 sessiz (0.64); ses sonra. Seslendirme hangi satırlarda?
