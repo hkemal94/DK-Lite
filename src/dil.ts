@@ -328,10 +328,8 @@ const EN: Record<string, string> = {
   "Mağaza → Temalar'dan seçebilirsin.": 'Pick it in Shop → Themes.',
   'Deneme tarihi': 'Test date',
   // Ayarlar ve Hakkında (çıkışa hazırlık, 8 Aralık 2026)
-  'Ses': 'Sound',
   'Müzik': 'Music',
-  'Efektler': 'Effects',
-  'Ses seviyesi': 'Volume',
+  'Efekt sesi': 'Sound effects',
   "Web'de iPhone (Safari) titreşimi desteklemez.": "iPhone (Safari) does not support vibration on the web.",
   'Görünüm': 'Display',
   'Yazı boyu': 'Text size',

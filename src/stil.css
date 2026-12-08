@@ -951,8 +951,6 @@ html, body {
 }
 .son.ayarlar { z-index: 30; }
 .ayar-kutu { width: min(320px, calc(100vw - 32px)); }
-.ayar-grup { width: 100%; display: flex; flex-direction: column; gap: 6px; }
-.ayar-etiket { font-weight: 600; }
 .ayar-secenekler { display: flex; gap: 6px; flex-wrap: wrap; }
 .ayar-secenek {
   flex: 1 1 0;
@@ -1341,13 +1339,6 @@ html, body {
   height: 42px;
 }
 .ayar-kutu.pencere { gap: 16px; }
-.ayar-grup {
-  background: #f3e6cf;
-  border-radius: 16px;
-  padding: 10px 10px 12px;
-  box-shadow: inset 0 2px 0 rgba(90, 58, 34, 0.15);
-}
-.ayar-etiket { font-weight: 700; padding-left: 4px; }
 .ayar-secenek {
   border-radius: 999px;
   background: #fffaf0;
@@ -3035,37 +3026,43 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 .etkinlik-kutu > .pencere-baslik { font-size: 17px; padding: 5px 14px 8px; }
 
 /* ---------- Çıkışa hazırlık (8 Aralık 2026; tasarım belgesi 0.65) ----------
-   Ayarlar gruplu ve kompakt: grup başlığı, içinde satırlar (solda ad, sağda seçenekler).
+   Ayarlar sade (8 Aralık 2026 ikinci tur): ilk ekranda üç anahtar ve alt sayfaya giden satırlar.
    Hakkında tek alt sayfa; hukuki metinler ve lisanslar kaydırılan düz metin. */
 .ayar-kutu.pencere { gap: 8px; width: min(340px, calc(100vw - 24px)); max-height: calc(100% - 60px); margin-top: 12px; display: flex; flex-direction: column; }
 .ayar-icerik { align-self: stretch; display: flex; flex-direction: column; gap: 8px; min-height: 0; flex: 1 1 auto; overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; padding: 2px 2px 4px; margin: 0 -2px; }
 .ayar-icerik > * { flex: none; }
 .ayar-kutu.son-kutu { padding: 30px 14px 14px; }
-.ayar-grup { gap: 4px; padding: 6px 10px 8px; border-radius: 14px; }
-.ayar-grup.tek { padding-top: 7px; padding-bottom: 7px; }
-.ayar-grup.tek .ayar-satir-ad { font-size: 15px; font-weight: 800; }
-.ayar-etiket { font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #8b6a44; padding-left: 2px; }
 .ayar-satir { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; }
 .ayar-satir-ad { font-size: 14px; font-weight: 700; flex: 0 1 auto; min-width: 0; }
-.ayar-satir .ayar-secenekler { flex: 0 0 auto; width: 148px; }
-.ayar-satir:not(:has(.ayar-satir-ad)) .ayar-secenekler { width: 100%; }
-.ayar-satir.alta { flex-direction: column; align-items: stretch; gap: 4px; }
+.ayar-satir.alta { flex-direction: column; align-items: stretch; gap: 6px; }
 .ayar-satir.alta .ayar-secenekler { width: 100%; }
 .ayar-secenek { padding-top: 5px; padding-bottom: 8px; }
-.ayar-kaydir { flex: 0 0 148px; width: 148px; accent-color: var(--bant); height: 28px; margin: 0; }
-.ayar-not { font-size: 11.5px; font-weight: 600; color: #8b7a66; line-height: 1.3; padding: 0 2px; }
-.ayar-git {
-  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  font: inherit; font-size: 15px; font-weight: 700; color: var(--mor); text-align: left;
-  background: #fffaf0; border: 2px solid var(--hat); border-radius: 14px; padding: 9px 12px;
-  box-shadow: inset 0 -4px 0 #e3cfae, 0 2px 0 rgba(90, 58, 34, 0.3); cursor: pointer;
-}
-.ayar-git svg { flex: none; color: var(--bant); }
-.ayar-git:active { transform: translateY(2px); box-shadow: inset 0 -2px 0 #e3cfae; }
+.ayar-not { font-size: 11px; font-weight: 600; color: #8b7a66; line-height: 1.25; }
+/* Sade menü (8 Aralık 2026): kutu, kalın çerçeve ve büyük gölge yok; satırlar ince çizgiyle ayrılır.
+   Bir liste bir bölüm; listeler arasında küçük boşluk. */
+.ayar-liste { width: 100%; display: flex; flex-direction: column; }
+.ayar-liste > .ayar-satir { border-bottom: 1px solid rgba(90, 58, 34, 0.14); padding: 9px 4px; min-height: 44px; }
+.ayar-liste > .ayar-satir:last-child { border-bottom: 0; }
+.ayar-liste > .ayar-satir.alta { padding-top: 8px; padding-bottom: 10px; }
+button.ayar-satir { width: 100%; font: inherit; color: var(--mor); text-align: left; background: none; border: 0; border-radius: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
+.ayar-satir-yazi { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.ayar-anahtar .ayar-satir-ad, .ayar-git .ayar-satir-ad, .ayar-tek .ayar-satir-ad { font-size: 15px; }
+/* Aç-kapa anahtarı: kapalıyken krem, açıkken mor; düğme sağa kayar. */
+.anahtar { position: relative; flex: none; width: 44px; height: 26px; border-radius: 999px; background: #e6d9c4; transition: background 0.15s; }
+.anahtar::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(40, 14, 60, 0.3); transition: transform 0.15s; }
+.ayar-anahtar.acik .anahtar { background: var(--bant); }
+.ayar-anahtar.acik .anahtar::after { transform: translateX(18px); }
+.ayar-git .ayar-satir-ad { flex: 1 1 auto; }
+.ayar-deger { font-size: 12.5px; font-weight: 600; color: #8b7a66; white-space: nowrap; }
+.ayar-git svg, .ayar-tek svg { flex: none; color: var(--bant); }
+.ayar-tek.secili .ayar-satir-ad { color: var(--bant); }
+/* Alt sayfadaki seçenekler daha hafif: ince çerçeve, küçük gölge. */
+.ayar-liste .ayar-secenek { border-width: 1.5px; box-shadow: inset 0 -2px 0 #e3cfae; padding-top: 6px; padding-bottom: 7px; }
+.ayar-liste .ayar-secenek.secili { box-shadow: inset 0 -2px 0 var(--mor); }
 .geri-x { position: absolute; top: -16px; left: -12px; width: 42px; height: 42px; }
 .geri-x svg { color: #fff; }
 .hakkinda-sirket { font-size: 17px; font-weight: 800; text-align: center; margin-top: 2px; }
-.hakkinda-liste { width: 100%; display: flex; flex-direction: column; gap: 8px; }
 .destek-satir { width: 100%; display: flex; justify-content: space-between; gap: 8px; font-size: 13px; opacity: 0.9; }
 .yazi-buyuk .destek-satir { font-size: 13.5px; }
 .destek-satir b { text-align: right; overflow-wrap: anywhere; }
@@ -3080,10 +3077,10 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 
 /* Yazı boyu "Büyük": menü ve bilgi yazıları büyür; oyun alanı (sütun, bant, müşteri) aynı kalır. */
 .yazi-buyuk .ayar-satir-ad { font-size: 16px; }
-.yazi-buyuk .ayar-etiket { font-size: 13.5px; }
 .yazi-buyuk .ayar-secenek { font-size: 14.5px; }
 .yazi-buyuk .ayar-not, .yazi-buyuk .surum-satir, .yazi-buyuk .deneme-satir { font-size: 13.5px; }
-.yazi-buyuk .ayar-git { font-size: 17px; }
+.yazi-buyuk .ayar-anahtar .ayar-satir-ad, .yazi-buyuk .ayar-git .ayar-satir-ad, .yazi-buyuk .ayar-tek .ayar-satir-ad { font-size: 17px; }
+.yazi-buyuk .ayar-deger { font-size: 14px; }
 .yazi-buyuk .metin-govde h3 { font-size: 16px; }
 .yazi-buyuk .metin-govde p { font-size: 15.5px; }
 .yazi-buyuk .metin-taslak { font-size: 14px; }
@@ -3104,4 +3101,4 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 .hareket-az .bolum-kutu.siradaki,
 .hareket-az .gunluk-gun.bugun { animation: none; }
 .hareket-az .son:not(.gizli) > .son-kutu { animation: belir 0.2s ease-out; }
-.hareket-az .dugme, .hareket-az .kose-dugme, .hareket-az .ayar-secenek { transition: none; }
+.hareket-az .dugme, .hareket-az .kose-dugme, .hareket-az .ayar-secenek, .hareket-az .anahtar, .hareket-az .anahtar::after { transition: none; }

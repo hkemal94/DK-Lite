@@ -16,7 +16,7 @@
      "id": "ayarlar",
      "ad": "Ayarlar",
      "durum": "var",
-     "not": "Gruplu ve kompakt (tasarım belgesi 0.65, ajans/cikis-hazirligi): Ses (Müzik, Efektler, Ses seviyesi) · Titreşim (iPhone Safari notu) · Görünüm (Yazı boyu, Animasyonları azalt) · Bozulma · Dil · Hakkında; içerik pencerede kayar. Tema ayarı yok, temalar Mağaza'da. docs/ekran/cikis-hazirligi/ayarlar-390x844.png"
+     "not": "Sade (8 Aralık 2026 ikinci tur, ajans/menu-sade; tasarım belgesi 0.65): ilk ekranda Müzik, Efekt sesi, Titreşim birer aç-kapa anahtarı (Titreşim'in altında tek küçük iPhone notu); Görünüm, Bozulma, Dil birer satır, dokununca alt sayfa; en altta Hakkında. Kutu ve kalın çerçeve yok, satırlar ince çizgiyle ayrılır. Ses seviyesi çubuğu kalktı. Tema ayarı yok, temalar Mağaza'da. docs/ekran/menu-sade/sonra-ayarlar-390x844.png"
     },
     {
      "id": "duraklat",
@@ -64,13 +64,13 @@
      "id": "ayarMuzikEfektAyri",
      "ad": "Müzik ve efekt ayrı aç-kapa",
      "durum": "var",
-     "not": "Ayarlar → Ses: Müzik Açık/Kapalı, Efektler Açık/Kapalı (kayit.ts dk-lite-ayarlar: muzik, efekt); kapalı kanal hiçbir şey çalmaz"
+     "not": "Ayarlar ilk ekranı: Müzik ve Efekt sesi ayrı aç-kapa anahtarları (ajans/menu-sade; kayit.ts dk-lite-ayarlar: muzik, efekt); kapalı kanal hiçbir şey çalmaz"
     },
     {
      "id": "sesSeviyesi",
      "ad": "Ses seviyesi",
-     "durum": "var",
-     "not": "Ayarlar → Ses → Ses seviyesi kaydırma çubuğu (0–100, müzik ve efektin ortak seviyesi; dk-lite-ayarlar sesSeviyesi)"
+     "durum": "yarim",
+     "not": "Altyapı var (src/ses.ts ortak seviye; dk-lite-ayarlar sesSeviyesi, varsayılan 100), ama kaydırma çubuğu Ayarlar'dan kalktı (Kemal, 8 Aralık: menü sade; ses dosyası yok). Ses dosyaları gelince geri gelir (tasarım belgesi 0.65)"
     }
    ]
   },
@@ -100,7 +100,7 @@
      "id": "ayardanKapatma",
      "ad": "Ayardan kapatma",
      "durum": "var",
-     "not": "Ayarlar → Titreşim Açık/Kapalı; kapalıyken dokunma, eşleşme, kazanma titreşimi çalmaz (dk-lite-ayarlar titresim)"
+     "not": "Ayarlar → Titreşim anahtarı; kapalıyken dokunma, eşleşme, kazanma titreşimi çalmaz (dk-lite-ayarlar titresim)"
     }
    ]
   },

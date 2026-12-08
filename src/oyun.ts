@@ -253,6 +253,9 @@ const TEKRAR_SVG =
 // Ayarlar → Hakkında: satır sonundaki ok ve alt sayfanın geri oku (8 Aralık 2026).
 const SAG_OK_SVG =
   '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// Tek seçim listesinde seçilinin tiki.
+const TIK_SVG =
+  '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const GERI_OK_SVG =
   '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ILERI_SVG =
@@ -884,7 +887,9 @@ export class Oyun {
     this.kok.appendChild(this.ayarlarEl);
   }
 
-  // Ayarlar: erime seçimi ve titreşim (Kemal, 30 Ekim). Seçimler telefonda saklanır.
+  // Ayarlar (Kemal, 30 Ekim; sadeleşti 8 Aralık 2026, tasarım belgesi 0.65): ilk ekranda üç anahtar
+  // (Müzik, Efekt sesi, Titreşim), sonra Görünüm, Bozulma, Dil birer satır (dokununca alt sayfa),
+  // en altta Hakkında. Alt sayfa en çok bir seviye; Hakkında'nın metin sayfaları onun altında.
   private ayarlarAc() {
     this.ayarlarEl.className = 'son ayarlar';
     this.ayarlarEl.innerHTML = '';
@@ -900,122 +905,32 @@ export class Oyun {
     const icerik = document.createElement('div');
     icerik.className = 'ayar-icerik';
     kutu.appendChild(icerik);
-    // Çıkışa hazırlık (8 Aralık 2026; tasarım belgesi 0.65): gruplu, kompakt ayarlar. Her grubun
-    // başlığı ve içinde satırlar; satırda solda ad, sağda seçenekler (uzun seçenekler alt satıra iner).
-    // Tek ayarlı grupta (Titreşim, Dil) başlık ayrı satır olmaz, satırın adı olur (kompakt).
-    const grup = (ad: string | null, ...satirlar: HTMLElement[]) => {
-      const g = document.createElement('section');
-      g.className = 'ayar-grup' + (ad ? '' : ' tek');
-      if (ad) {
-        const etiket = document.createElement('div');
-        etiket.className = 'ayar-etiket';
-        etiket.textContent = ad;
-        g.appendChild(etiket);
-      }
-      g.append(...satirlar);
-      return g;
-    };
-    // bicim 'alta': seçenekler adın altına iner (üç seçenekli satırlar).
-    const satir = (ad: string | null, secenekler: string[], secili: number, sec: (i: number) => void, bicim: '' | 'alta' = '') => {
-      const r = document.createElement('div');
-      r.className = 'ayar-satir' + (bicim ? ` ${bicim}` : '');
-      if (ad) {
-        const y = document.createElement('span');
-        y.className = 'ayar-satir-ad';
-        y.textContent = ad;
-        r.appendChild(y);
-      }
-      const sira = document.createElement('div');
-      sira.className = 'ayar-secenekler';
-      if (ad) sira.setAttribute('aria-label', ad);
-      secenekler.forEach((yazi, i) => {
-        const d = document.createElement('button');
-        d.className = 'ayar-secenek' + (i === secili ? ' secili' : '');
-        d.textContent = yazi;
-        d.setAttribute('aria-pressed', String(i === secili));
-        d.addEventListener('click', () => {
-          sec(i);
-          this.ayarlarAc(); // seçimi göstermek için yeniden çizilir
-        });
-        sira.appendChild(d);
-      });
-      r.appendChild(sira);
-      return r;
-    };
-    const acikKapali = [t('Açık'), t('Kapalı')];
     const kaydet = () => {
       ayarYaz(this.ayarlar);
       gorunumUygula(this.ayarlar);
       muzikGuncelle();
     };
-    // Ses seviyesi: kaydırma çubuğu; bırakınca saklanır (her adımda yeniden çizilmez).
-    const seviye = document.createElement('div');
-    seviye.className = 'ayar-satir';
-    const seviyeAd = document.createElement('span');
-    seviyeAd.className = 'ayar-satir-ad';
-    seviyeAd.textContent = t('Ses seviyesi');
-    const kaydir = document.createElement('input');
-    kaydir.type = 'range';
-    kaydir.min = '0';
-    kaydir.max = '100';
-    kaydir.step = '5';
-    kaydir.id = 'ayar-ses-seviyesi';
-    kaydir.className = 'ayar-kaydir';
-    kaydir.value = String(this.ayarlar.sesSeviyesi);
-    kaydir.setAttribute('aria-label', t('Ses seviyesi'));
-    kaydir.addEventListener('input', () => {
-      this.ayarlar.sesSeviyesi = Number(kaydir.value);
-      muzikGuncelle();
-    });
-    kaydir.addEventListener('change', kaydet);
-    seviye.append(seviyeAd, kaydir);
-    // Titreşim notu: web'de iPhone Safari titreşimi desteklemez.
-    const titresimNot = document.createElement('div');
-    titresimNot.className = 'ayar-not';
-    titresimNot.textContent = t("Web'de iPhone (Safari) titreşimi desteklemez.");
-    // Hakkında: tek alt sayfa.
-    const hakkinda = document.createElement('button');
-    hakkinda.className = 'ayar-git';
-    hakkinda.id = 'ayarlar-hakkinda';
-    hakkinda.innerHTML = `<span></span>${SAG_OK_SVG}`;
-    hakkinda.querySelector('span')!.textContent = t('Hakkında');
-    hakkinda.addEventListener('click', () => this.hakkindaAc());
-    icerik.append(
-      grup(t('Ses'),
-        satir(t('Müzik'), acikKapali, this.ayarlar.muzik ? 0 : 1, (i) => { this.ayarlar.muzik = i === 0; kaydet(); }),
-        satir(t('Efektler'), acikKapali, this.ayarlar.efekt ? 0 : 1, (i) => { this.ayarlar.efekt = i === 0; kaydet(); }),
-        seviye,
-      ),
-      grup(null,
-        satir(t('Titreşim'), acikKapali, this.ayarlar.titresim ? 0 : 1, (i) => {
-          this.ayarlar.titresim = i === 0;
-          kaydet();
-          if (this.ayarlar.titresim) titret('dokunma'); // açınca küçük bir örnek
-        }),
-        titresimNot,
-      ),
-      grup(t('Görünüm'),
-        satir(t('Yazı boyu'), [t('Normal'), t('Büyük')], this.ayarlar.yaziBoyu === 'buyuk' ? 1 : 0, (i) => {
-          this.ayarlar.yaziBoyu = i === 1 ? 'buyuk' : 'normal';
-          kaydet();
-        }),
-        satir(t('Animasyonları azalt'), [t('Sistem'), t('Açık'), t('Kapalı')], ['sistem', 'azalt', 'normal'].indexOf(this.ayarlar.animasyon), (i) => {
-          this.ayarlar.animasyon = (['sistem', 'azalt', 'normal'] as const)[i];
-          kaydet();
-        }, 'alta'),
-      ),
-      grup(null,
-        satir(t('Bozulma'), ERIME_BICIMLERI.map((b) => b.yazi), this.erimeSirasi, (i) => this.erimeSec(i), 'alta'),
-      ),
-      // Dil (Kemal, 9 Kasım): seçince oyun yeni dilde yeniden açılır.
-      grup(null,
-        satir(t('Dil'), ['Türkçe', 'English'], dilAl() === 'tr' ? 0 : 1, (i) => {
-          const yeni = i === 0 ? 'tr' : 'en';
-          if (yeni !== dilAl()) dilSec(yeni);
-        }),
-      ),
-      hakkinda,
+    // Ses seviyesi çubuğu kalktı (8 Aralık 2026): ses dosyaları gelince geri gelir (tasarım belgesi 0.65).
+    const ust = document.createElement('div');
+    ust.className = 'ayar-liste';
+    ust.append(
+      ayarAnahtari('ayar-muzik', t('Müzik'), this.ayarlar.muzik, (acik) => { this.ayarlar.muzik = acik; kaydet(); }),
+      ayarAnahtari('ayar-efekt', t('Efekt sesi'), this.ayarlar.efekt, (acik) => { this.ayarlar.efekt = acik; kaydet(); }),
+      ayarAnahtari('ayar-titresim', t('Titreşim'), this.ayarlar.titresim, (acik) => {
+        this.ayarlar.titresim = acik;
+        kaydet();
+        if (acik) titret('dokunma'); // açınca küçük bir örnek
+      }, t("Web'de iPhone (Safari) titreşimi desteklemez.")),
     );
+    const orta = document.createElement('div');
+    orta.className = 'ayar-liste';
+    orta.append(
+      ayarGit('ayarlar-gorunum', t('Görünüm'), '', () => this.gorunumAc()),
+      ayarGit('ayarlar-bozulma', t('Bozulma'), ERIME_BICIMLERI[this.erimeSirasi]?.yazi ?? '', () => this.bozulmaAc()),
+      // Dil (Kemal, 9 Kasım): seçince oyun yeni dilde yeniden açılır.
+      ayarGit('ayarlar-dil', t('Dil'), dilAl() === 'tr' ? 'Türkçe' : 'English', () => this.dilAc()),
+    );
+    icerik.append(ust, orta);
     // Gizli deneme anahtarı açıksa küçük satır (Kemal, 5 Aralık 2026; src/deneme.ts).
     if (denemeAcikMi()) {
       const d = document.createElement('div');
@@ -1068,7 +983,53 @@ export class Oyun {
       tr.append(tYazi, giris, bugunD);
       icerik.appendChild(tr);
     }
+    // Hakkında en altta tek satır (hukuki metinler ve lisanslar onun içinde).
+    const alt = document.createElement('div');
+    alt.className = 'ayar-liste';
+    alt.appendChild(ayarGit('ayarlar-hakkinda', t('Hakkında'), '', () => this.hakkindaAc()));
+    icerik.appendChild(alt);
     this.ayarlarEl.appendChild(kutu);
+  }
+
+  // Görünüm alt sayfası: Yazı boyu ve Animasyonları azalt (seçenekler yan yana).
+  private gorunumAc() {
+    const icerik = this.altSayfa(t('Görünüm'), () => this.ayarlarAc(), 'gorunum-kutu');
+    const kaydet = () => {
+      ayarYaz(this.ayarlar);
+      gorunumUygula(this.ayarlar);
+      this.gorunumAc(); // seçimi göstermek için yeniden çizilir
+    };
+    const liste = document.createElement('div');
+    liste.className = 'ayar-liste';
+    liste.append(
+      ayarSecim(t('Yazı boyu'), [t('Normal'), t('Büyük')], this.ayarlar.yaziBoyu === 'buyuk' ? 1 : 0, (i) => {
+        this.ayarlar.yaziBoyu = i === 1 ? 'buyuk' : 'normal';
+        kaydet();
+      }),
+      ayarSecim(t('Animasyonları azalt'), [t('Sistem'), t('Açık'), t('Kapalı')], ['sistem', 'azalt', 'normal'].indexOf(this.ayarlar.animasyon), (i) => {
+        this.ayarlar.animasyon = (['sistem', 'azalt', 'normal'] as const)[i];
+        kaydet();
+      }),
+    );
+    icerik.appendChild(liste);
+  }
+
+  // Bozulma alt sayfası: erime biçimi (oyun ayarı; bugünkü seçenekler aynı).
+  private bozulmaAc() {
+    const icerik = this.altSayfa(t('Bozulma'), () => this.ayarlarAc(), 'bozulma-kutu');
+    icerik.appendChild(ayarTekSecim('bozulma', ERIME_BICIMLERI.map((b) => b.yazi), this.erimeSirasi, (i) => {
+      this.erimeSec(i);
+      this.bozulmaAc();
+    }));
+  }
+
+  // Dil alt sayfası: seçince oyun yeni dilde yeniden açılır.
+  private dilAc() {
+    const icerik = this.altSayfa(t('Dil'), () => this.ayarlarAc(), 'dil-kutu');
+    icerik.appendChild(ayarTekSecim('dil', ['Türkçe', 'English'], dilAl() === 'tr' ? 0 : 1, (i) => {
+      const yeni = i === 0 ? 'tr' : 'en';
+      if (yeni !== dilAl()) dilSec(yeni);
+    }));
   }
 
   // Sürüm satırı; 7 kez art arda dokununca deneme kodu penceresi açılır (src/deneme.ts).
@@ -1117,16 +1078,8 @@ export class Oyun {
     sirket.className = 'hakkinda-sirket';
     sirket.textContent = 'Kems Company'; // özel ad
     const liste = document.createElement('div');
-    liste.className = 'hakkinda-liste';
-    for (const id of HUKUKI_SAYFALAR) {
-      const d = document.createElement('button');
-      d.className = 'ayar-git';
-      d.id = `hakkinda-${id}`;
-      d.innerHTML = `<span></span>${SAG_OK_SVG}`;
-      d.querySelector('span')!.textContent = hukukiSayfa(id).baslik;
-      d.addEventListener('click', () => this.metinSayfasiAc(id));
-      liste.appendChild(d);
-    }
+    liste.className = 'ayar-liste hakkinda-liste';
+    for (const id of HUKUKI_SAYFALAR) liste.appendChild(ayarGit(`hakkinda-${id}`, hukukiSayfa(id).baslik, '', () => this.metinSayfasiAc(id)));
     // Destek e-postası: Kemal verince yazılır (şirket kurulmadı).
     const destek = document.createElement('div');
     destek.className = 'destek-satir';
@@ -3448,6 +3401,11 @@ export class Oyun {
     ort.dataset.gun = String(sira + 1);
     const kutu = ort.firstElementChild as HTMLDivElement;
     kutu.classList.add('gunluk-kutu');
+    // Kapatma (8 Aralık 2026): köşede ✕ ve pencerenin dışına dokunma. Ödül kaybolmaz; bugün alınmadığı
+    // için giriş ekranına bir sonraki dönüşte (ya da oyun yeniden açılınca) pencere yine gelir.
+    const kapat = () => ort.remove();
+    kutu.appendChild(kapatDugme('gunluk-kapat', kapat));
+    ort.addEventListener('click', (e) => { if (e.target === ort) kapat(); });
     const izgara = document.createElement('div');
     izgara.className = 'gunluk-izgara';
     GUNLUK_ODULLER.forEach((o, i) => {
@@ -4500,6 +4458,103 @@ function pencereBaslik(yazi: string): HTMLDivElement {
   b.className = 'pencere-baslik';
   b.textContent = yazi;
   return b;
+}
+
+// Ayarlar satırları (8 Aralık 2026, sade menü): kutu yok, ince çizgiyle ayrılan düz satırlar.
+// Anahtar: bütün satır tek dokunuşla aç-kapa; sağda küçük kaydırmalı anahtar. İsteğe bağlı tek küçük not.
+function ayarAnahtari(id: string, ad: string, acik: boolean, degis: (acik: boolean) => void, not?: string): HTMLButtonElement {
+  const d = document.createElement('button');
+  d.className = 'ayar-satir ayar-anahtar' + (acik ? ' acik' : '');
+  d.id = id;
+  d.setAttribute('role', 'switch');
+  d.setAttribute('aria-checked', String(acik));
+  const yazi = document.createElement('span');
+  yazi.className = 'ayar-satir-yazi';
+  const adEl = document.createElement('span');
+  adEl.className = 'ayar-satir-ad';
+  adEl.textContent = ad;
+  yazi.appendChild(adEl);
+  if (not) {
+    const n = document.createElement('span');
+    n.className = 'ayar-not';
+    n.textContent = not;
+    yazi.appendChild(n);
+  }
+  const anahtar = document.createElement('span');
+  anahtar.className = 'anahtar';
+  anahtar.setAttribute('aria-hidden', 'true');
+  d.append(yazi, anahtar);
+  d.addEventListener('click', () => {
+    const yeni = d.getAttribute('aria-checked') !== 'true';
+    d.setAttribute('aria-checked', String(yeni));
+    d.classList.toggle('acik', yeni);
+    degis(yeni);
+  });
+  return d;
+}
+
+// Alt sayfaya giden satır: solda ad, sağda o anki değer (küçük) ve ok.
+function ayarGit(id: string, ad: string, deger: string, ac: () => void): HTMLButtonElement {
+  const d = document.createElement('button');
+  d.className = 'ayar-satir ayar-git';
+  d.id = id;
+  const adEl = document.createElement('span');
+  adEl.className = 'ayar-satir-ad';
+  adEl.textContent = ad;
+  d.appendChild(adEl);
+  if (deger) {
+    const v = document.createElement('span');
+    v.className = 'ayar-deger';
+    v.textContent = deger;
+    d.appendChild(v);
+  }
+  d.insertAdjacentHTML('beforeend', SAG_OK_SVG);
+  d.addEventListener('click', ac);
+  return d;
+}
+
+// Alt sayfada seçenekli satır: üstte ad, altında yan yana seçenekler.
+function ayarSecim(ad: string, secenekler: string[], secili: number, sec: (i: number) => void): HTMLDivElement {
+  const r = document.createElement('div');
+  r.className = 'ayar-satir alta';
+  const y = document.createElement('span');
+  y.className = 'ayar-satir-ad';
+  y.textContent = ad;
+  const sira = document.createElement('div');
+  sira.className = 'ayar-secenekler';
+  sira.setAttribute('aria-label', ad);
+  secenekler.forEach((yazi, i) => {
+    const d = document.createElement('button');
+    d.className = 'ayar-secenek' + (i === secili ? ' secili' : '');
+    d.textContent = yazi;
+    d.setAttribute('aria-pressed', String(i === secili));
+    d.addEventListener('click', () => sec(i));
+    sira.appendChild(d);
+  });
+  r.append(y, sira);
+  return r;
+}
+
+// Alt sayfada tek seçim listesi (Dil, Bozulma): her seçenek bir satır, seçilide sağda tik.
+function ayarTekSecim(on: string, secenekler: string[], secili: number, sec: (i: number) => void): HTMLDivElement {
+  const liste = document.createElement('div');
+  liste.className = 'ayar-liste';
+  liste.setAttribute('role', 'radiogroup');
+  secenekler.forEach((yazi, i) => {
+    const d = document.createElement('button');
+    d.className = 'ayar-satir ayar-tek' + (i === secili ? ' secili' : '');
+    d.id = `${on}-${i}`;
+    d.setAttribute('role', 'radio');
+    d.setAttribute('aria-checked', String(i === secili));
+    const adEl = document.createElement('span');
+    adEl.className = 'ayar-satir-ad';
+    adEl.textContent = yazi;
+    d.appendChild(adEl);
+    if (i === secili) d.insertAdjacentHTML('beforeend', TIK_SVG);
+    d.addEventListener('click', () => sec(i));
+    liste.appendChild(d);
+  });
+  return liste;
 }
 
 // Pencerenin sağ üst köşesinde kırmızı yuvarlak ✕ (Kemal, 5 Kasım: "Köşede ✕").
