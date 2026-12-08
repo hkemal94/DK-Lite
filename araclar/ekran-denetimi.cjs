@@ -67,6 +67,12 @@ const DURUMLAR = [
   // Çıkışa hazırlık (8 Aralık 2026): Hakkında, hukuki metin, lisanslar; yazı boyu "Büyük".
   ['ayarlar-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.ayarlarAc()', 400],
   ['hakkinda', kayitKur(), 'o.hakkindaAc()', 400],
+  // Sade menü (8 Aralık 2026): Görünüm, Bozulma, Dil alt sayfaları; Günlük Ödül ✕ ile kapanınca giriş ekranı.
+  ['ayarlar-gorunum', kayitKur(), 'o.gorunumAc()', 400],
+  ['ayarlar-gorunum-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.gorunumAc()', 400],
+  ['ayarlar-bozulma', kayitKur(), 'o.bozulmaAc()', 400],
+  ['ayarlar-dil', kayitKur(), 'o.dilAc()', 400],
+  ['gunluk-odul-kapat', kayitKur({ gunlukAlindi: false }), "document.querySelector('#gunluk-kapat').click()", 500],
   ['hakkinda-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.hakkindaAc()', 400],
   ['metin-gizlilik', kayitKur(), "o.metinSayfasiAc('gizlilik')", 400],
   ['metin-lisanslar', kayitKur(), "o.metinSayfasiAc('lisanslar')", 400],
