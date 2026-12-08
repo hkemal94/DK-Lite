@@ -13,6 +13,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 8 Aralık (öneri; `ajans/magaza-hazirligi`; tasarım belgesi 0.66): **Nasıl oynanır ve mağaza hazırlığı** (Mesai Modu; çıkış tablosunun Kemal kararı gerektirmeyen maddeleri). Ayarlar'da Hakkında'nın üstünde **"Nasıl oynanır"** satırı: oyunun kuralları 5 kısa, numaralı maddede, üstte üç dondurma topu (Türkçe ve İngilizce; yazı boyu "Büyük"le büyür). Öğretici bölüm aynı. Oyuna girmeyen mağaza taslakları `docs/magaza/`: veri güvenliği formu ve gizlilik etiketi cevapları ("veri toplanmaz"), yaş anketi cevapları, kısa ve uzun açıklama (TR+EN), mağaza boyutlu ekran görüntüleri (Play 1080×1920, App Store 1290×2796 ve 1242×2688; 5'er, iki dilde). Hepsi "TASLAK · Kemal onaylayacak"; mağazaya girilmedi, Kemal gönderir. Lisanslar karşılaştırıldı (oyundaki listede eksik yok; `dondurmaci-bas.webp` belgeye eklendi). Oynanış değişmedi. Bilgisayarda telefon boyunda denendi; gerçek telefonda denenmedi.
 - 8 Aralık (öneri; `ajans/cikis-hazirligi`; tasarım belgesi 0.65): **çıkışa hazırlık** (Kemal; Ajan Kolu iletti). Ayarlar gruplu ve kompakt: Ses (Müzik, Efektler, Ses seviyesi), Titreşim (iPhone notuyla), Görünüm (Yazı boyu Normal / Büyük, Animasyonları azalt Sistem / Açık / Kapalı), Bozulma, Dil, Hakkında. **Hakkında** sayfası: Kems Company, Gizlilik politikası, Kullanım koşulları, KVKK aydınlatma metni (üçü "TASLAK · hukuki kontrol bekliyor"; veri sorumlusu ve destek e-postası `[Kemal: …]`), Lisanslar ve emeği geçenler, Destek, Sürüm (gizli deneme anahtarı burada). Hukuki metinler herkese açık adreste de: `gizlilik.html`, `kosullar.html`, `kvkk.html` (Türkçe ve İngilizce). Ses altyapısı hazır ama dosya yok (oyun sessiz); titreşim eşleşmede ve kazanmada da (desenler DENEME). Derlemeye eksik İngilizce çeviri denetimi. Renk körlüğü desteği yok (açık soru). Tarayıcı yakınlaştırması oyunda kapalı kaldı (0.42 ile çelişki, açık soru). Durumlar `docs/cikis-hazirlik.json`'da. Oynanış değişmedi. Bilgisayarda telefon boyunda denendi; gerçek telefonda denenmedi.
 - 8 Aralık (öneri; `ajans/kabotaj-tek-gun`; tasarım belgesi 0.63): **Kabotaj Bayramı yalnız 1 Temmuz** (Kemal'in düzeltmesi: Türkiye'de 1 Temmuz, ay boyu değil). Etkinlik artık Temmuz boyu değil, öbür resmî günler gibi **29 Haziran – 3 Temmuz** (2027 ve 2028); "ada dönemi" işareti kalktı. Ürün (Kavun), süs ve tema ("Liman Akşamı") aynı; iç kimlikler değişmedi, kayıtlar bozulmaz. Komşu etkinlikle çakışma yok (Babalar Günü 22 Haziran 2027'de, 20 Haziran 2028'de biter). Ekran denetiminde iki durum: 1 Temmuz 2027 etkinlik penceresi açık, 10 Temmuz 2027 giriş ekranında etkinlik düğmesi yok. Görüntüler: `docs/ekran/kabotaj/`. Gerçek telefonda denenmedi.
 - 8 Aralık (öneri; `ajans/kabotaj-bayrami`; tasarım belgesi 0.63): **"Deniz şenliği" etkinliğinin adı Kabotaj Bayramı oldu** (Kemal; İngilizcesi "Cabotage Day"). Kabotaj Bayramı 1 Temmuz; oyunda etkinlik yine Temmuz boyu (1–31 Temmuz), 2027 ve 2028'de (aynı gün düzeltildi: yalnız 1 Temmuz, bir üstteki madde). Etkinlik penceresinin ve etkinlik bölümünün sonuç penceresinin başlığında yeni ad; ürün (Kavun), süs ve tema ("Liman Akşamı") aynı. Oyuncunun kaydı bozulmasın diye iç kimlikler değişmedi. Künyede "deniz şenliği" yazıyor; künye bu işin dışında. Ekran denetimine 2 durum (1 Temmuz 2027, 31 Temmuz 2028 etkinlik penceresi; iki telefon boyu, iki dil, sorun 0). Görüntüler: `docs/ekran/kabotaj/`. Gerçek telefonda denenmedi.
@@ -89,7 +90,7 @@ alttaki "Geçmiş notlar" bölümüne taşındı.
 - Kemal'in kararları (5 Kasım gecesi; tasarım belgesi 0.28; öneri `ajans/kararlar`): ilk zor bölüm 10. bölüm; sandıkta sınırsız can nadir (%15); sandık Canva'da çizilir; Bölümler ekranı 20'li sayfalar; yıldız puana göre; mevsim şimdilik yaz (sonra aylık temalar, etkinlikler); oyunun yayın adı [Kemal].
 - Müşteri renk çeşitleri (5 Kasım gecesi, öneri; `ajans/musteri-renk`): 10 kişiden 46 görünüş (kıyafetin mavisi kırmızı/mor/yeşil/pembe); sırada parça parça kombinasyon (desenler ve renkler) ve Canva'da yeni kişiler (farklı kökenler, saçlar) (Kemal: "Hepsi"; "Desenler ve renkler ayrıca etnik kökenler ve saçlar falan etkili olabilir"). Tasarım belgesi 0.29. Devir raporu: `docs/devir-raporu-06-11-2026.md`.
 - Sırada (Kemal: hepsi uygun): yeni öğeler (buzlu top 11., gizli top 21., aceleci müşteri 31., kilitli sütun 41. bölümde), sonra yardımcılar, galibiyet serisi, günlük ödül, koleksiyon albümü; her biri ayrı paket.
-- Yayın: tarih yok, acele yok. Ses ve nasıl oynanır gösterimi yayına yakın.
+- Yayın: tarih yok, acele yok. Ses yayına yakın. Nasıl oynanır sayfası geldi (8 Aralık 2026, 0.66).
 
 ## Sürüm 1.0 (7 Aralık 2026; tasarım belgesi 0.64)
 
@@ -466,7 +467,7 @@ Not (5 Kasım 2026): sandık, market, altın ve yeni malzeme kazanma artık "Ner
 - Örnek oyuna benzerlik denetimi: görsel, karakter, ad, ekran düzeni birebir kopya değil.
 - Bütün yazıların ve haritanın kanon ve marka denetimi (kanonda olmayan Düzada bilgisi yok).
 - Mağaza ve dil seçenekleri: [Kemal].
-- Çıkışa hazırlık (8 Aralık 2026; 0.65; durumlar `docs/cikis-hazirlik.json`): hukuki metinlerin kontrolü, veri sorumlusu ve destek e-postası; veri güvenliği formu / gizlilik etiketleri, yaş derecelendirmesi, mağaza açıklaması ve mağaza boyutlu görseller; renk körlüğü; sesler.
+- Çıkışa hazırlık (8 Aralık 2026; 0.65; durumlar `docs/cikis-hazirlik.json`): hukuki metinlerin kontrolü, veri sorumlusu ve destek e-postası; renk körlüğü; sesler. Veri güvenliği formu / gizlilik etiketi, yaş anketi, mağaza açıklaması ve mağaza boyutlu ekran görüntüleri taslak olarak hazır (`docs/magaza/`, 0.66); Kemal onaylayıp mağazaya kendisi girer. Mağaza sürümü paketlenince veri güvenliği cevapları yeniden denetlenir.
 
 ## Kemal'in kararını bekleyenler
 
@@ -477,6 +478,7 @@ Açık:
 - Ocak–Eylül 2027 pulları (0.64).
 - Gerçek parayla can satışı: fiyat, paket, mağaza (yayın döneminde).
 - Açıklama, fikir notları, karakter adları, ürün adları; müzik.
+- Mağaza taslakları (0.66, `docs/magaza/`): açıklamanın onayı ve App Store alt başlık, anahtar kelimeler, kategori; hedef yaş grubu / çocuklar kategorisi; "Sade Meyhane" adının yaş anketinde beyanı; Play öne çıkan görseli.
 - Çıkışa hazırlık (0.65): renk körlüğü (topa şekil ya da desen; Kemal'in); tarayıcı yakınlaştırması açılsın mı (0.42 ile çelişki); veri sorumlusu ve destek e-postası; emeği geçenler; ses dosyalarının kaynağı.
 
 ## Kemal'e sorular

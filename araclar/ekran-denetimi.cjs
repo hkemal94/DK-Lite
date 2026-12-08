@@ -69,6 +69,9 @@ const DURUMLAR = [
   ['hakkinda-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.hakkindaAc()', 400],
   ['metin-gizlilik', kayitKur(), "o.metinSayfasiAc('gizlilik')", 400],
   ['metin-lisanslar', kayitKur(), "o.metinSayfasiAc('lisanslar')", 400],
+  // Nasıl oynanır (mağaza hazırlığı, 8 Aralık 2026; tasarım belgesi 0.66).
+  ['nasil-oynanir', kayitKur(), 'o.nasilOynanirAc()', 500],
+  ['nasil-oynanir-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.nasilOynanirAc()', 500],
   ['album', kayitKur({ acik: 25 }), 'o.albumAc()', 500],
   ['bolumler-liman', kayitKur({ acik: 31, yildiz: 2, kadar: 30 }), "o.listeAc('giris')", 600],
   ['bolumler-ileri-kilit', kayitKur({ acik: 121, yildiz: 2, kadar: 120 }), "o.listeAc('giris')", 600],

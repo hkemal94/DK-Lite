@@ -980,6 +980,13 @@ export class Oyun {
     hakkinda.innerHTML = `<span></span>${SAG_OK_SVG}`;
     hakkinda.querySelector('span')!.textContent = t('Hakkında');
     hakkinda.addEventListener('click', () => this.hakkindaAc());
+    // Nasıl oynanır (mağaza hazırlığı, 8 Aralık 2026; tasarım belgesi 0.66): kısa kurallar sayfası.
+    const nasil = document.createElement('button');
+    nasil.className = 'ayar-git';
+    nasil.id = 'ayarlar-nasil';
+    nasil.innerHTML = `<span></span>${SAG_OK_SVG}`;
+    nasil.querySelector('span')!.textContent = t('Nasıl oynanır');
+    nasil.addEventListener('click', () => this.nasilOynanirAc());
     icerik.append(
       grup(t('Ses'),
         satir(t('Müzik'), acikKapali, this.ayarlar.muzik ? 0 : 1, (i) => { this.ayarlar.muzik = i === 0; kaydet(); }),
@@ -1014,6 +1021,7 @@ export class Oyun {
           if (yeni !== dilAl()) dilSec(yeni);
         }),
       ),
+      nasil,
       hakkinda,
     );
     // Gizli deneme anahtarı açıksa küçük satır (Kemal, 5 Aralık 2026; src/deneme.ts).
@@ -1136,6 +1144,36 @@ export class Oyun {
     dDeger.textContent = DESTEK_EPOSTASI;
     destek.append(dAd, dDeger);
     kutu.append(sirket, liste, destek, this.surumSatiri());
+  }
+
+  // Nasıl oynanır (mağaza hazırlığı, 8 Aralık 2026; tasarım belgesi 0.66): oyunun kuralları 5 kısa
+  // maddede (README ve tasarım belgesi 0.8, 0.9, 0.26, 0.37'deki kurallar; kurgu yok). Üstte bantta
+  // giden üç dondurma topu küçük görsel olarak durur. Öğretici bölüme (0. bölüm) dokunulmadı.
+  private nasilOynanirAc() {
+    const kutu = this.altSayfa(t('Nasıl oynanır'), () => this.ayarlarAc(), 'nasil-kutu');
+    const gorsel = document.createElement('div');
+    gorsel.className = 'nasil-gorsel';
+    gorsel.setAttribute('aria-hidden', 'true');
+    for (const ad of ['cilek', 'vanilya', 'cikolata']) {
+      const k = document.createElement('img');
+      k.src = `gorseller/urunler/${ad}.webp`;
+      k.alt = '';
+      gorsel.appendChild(k);
+    }
+    const liste = document.createElement('ol');
+    liste.className = 'nasil-liste';
+    for (const madde of [
+      t('Üstte müşteriler bekler. Her birinin balonunda istediği ürünler ve kaçar tane istediği görünür.'),
+      t('Bir sütuna dokun: en üstteki top dönen banda gider. Sütuna sıradaki top gelir.'),
+      t('Bant döner; istediği top önünden geçen müşteri onu alır. Kimsenin istemediği top puan götürür.'),
+      t('Bantta uzun kalan top bozulur ve kaybolur; geç alınan top yarım puan getirir. Bozulmayı Ayarlar\'dan değiştirebilirsin.'),
+      t('Bütün müşteriler karşılanınca bölüm biter. Yıldızlar puana, hamleye ve boşa giden topa göre gelir. Bant dolarsa ya da müşteriler beklemekten giderse bölüm kaybedilir ve 1 can gider.'),
+    ]) {
+      const li = document.createElement('li');
+      li.textContent = madde;
+      liste.appendChild(li);
+    }
+    kutu.append(gorsel, liste);
   }
 
   // Hukuki metin ya da lisanslar: kaydırılan düz metin; Geri Hakkında'ya döner.

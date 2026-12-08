@@ -3103,3 +3103,11 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 .hareket-az .gunluk-gun.bugun { animation: none; }
 .hareket-az .son:not(.gizli) > .son-kutu { animation: belir 0.2s ease-out; }
 .hareket-az .dugme, .hareket-az .kose-dugme, .hareket-az .ayar-secenek { transition: none; }
+
+/* Nasıl oynanır (mağaza hazırlığı, 8 Aralık 2026; tasarım belgesi 0.66): ferah, numaralı 5 kısa madde. */
+.nasil-gorsel { display: flex; justify-content: center; gap: 10px; padding: 2px 0 0; }
+.nasil-gorsel img { width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 3px 0 rgba(40, 14, 60, 0.25)); }
+.nasil-liste { list-style: none; counter-reset: nasil; margin: 0; padding: 0 2px; display: flex; flex-direction: column; gap: 10px; }
+.nasil-liste li { counter-increment: nasil; position: relative; padding-left: 34px; font-size: 13.5px; line-height: 1.45; color: #4a3258; min-height: 24px; }
+.nasil-liste li::before { content: counter(nasil); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--mor); color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.yazi-buyuk .nasil-liste li { font-size: 15.5px; }

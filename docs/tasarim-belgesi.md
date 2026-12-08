@@ -30,6 +30,15 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.66 Nasıl oynanır ve mağaza hazırlığı (Mesai Modu, 8 Aralık 2026; öneri, `ajans/magaza-hazirligi`)
+
+- Çıkış tablosunun (`docs/cikis-hazirlik.json`) Kemal kararı gerektirmeyen "yarım / yok" maddeleri. Kemal'in kararı olanlara (ses kaynağı, veri sorumlusu, destek e-postası, emeği geçenler, hukuki kontrol, renk körlüğü, yakınlaştırma) dokunulmadı.
+- **Nasıl oynanır** (0.18 ve 0.19'da "yayına yakın" diye ertelenen gösterim): Ayarlar'da Hakkında'nın üstünde tek satır; açılınca Hakkında gibi alt sayfa (köşede geri ve ✕; telefonun geri tuşu Ayarlar'a döner). Üstte üç dondurma topu (var olan ürün çizimleri), altında numaralı 5 kısa madde: müşteriler ve balon; sütuna dokununca en üstteki top banda gider; bant döner, müşteri istediğini alır, kimsenin istemediği top puan götürür; uzun kalan top bozulur, geç alınan yarım puan, bozulma Ayarlar'dan; bütün müşteriler karşılanınca bölüm biter, yıldızlar puan, hamle ve boşa giden topa göre, bant dolar ya da müşteriler giderse 1 can gider. Kurallar bu belgedeki kararlardan (0.8, 0.9, 0.26, 0.37); kurgu yok. Türkçe ve İngilizce; yazı boyu "Büyük"te büyür. 0. öğretici bölüm aynı.
+- **Mağaza taslakları** (oyuna girmez; `docs/magaza/`, hepsi "TASLAK · Kemal onaylayacak"): `veri-guvenligi.md` (Google Play veri güvenliği ve App Store gizlilik etiketi cevapları: veri toplanmaz, reklam, hesap, satın alma yok; paketleme sonrası yeniden denetim uyarısı), `yas-derecelendirmesi.md` (IARC ve App Store yaş anketi cevapları), `aciklama-taslak.md` (kısa ve uzun açıklama, TR ve EN; alt başlık, anahtar kelimeler, kategori `[Kemal]`), `gorseller/` (oyunun gerçek ekranlarından mağaza boyutlu görüntüler: Play 1080×1920, App Store 6.7" 1290×2796 ve 6.5" 1242×2688; her boyutta 5'er, iki dilde; yazı ve çerçeve yok).
+- **Lisanslar:** oyundaki liste `docs/lisanslar.md` ile karşılaştırıldı, eksik paket ya da yazı tipi yok; belgede kayıtsız kalan `dondurmaci-bas.webp` eklendi.
+- **İngilizce:** derlemedeki çeviri denetimi ve koddaki görünür yazıların taranması: eksik bulunmadı (yeni 6 yazının İngilizcesi eklendi). Ekran denetimine 2 durum (Nasıl oynanır, normal ve büyük yazı).
+- Oynanış değişmedi. Bilgisayarda tarayıcıda telefon boyunda denendi; gerçek telefonda denenmedi. Görüntüler: `docs/ekran/magaza-hazirligi/`.
+
 ### 0.65 Çıkışa hazırlık: ayarlar, Hakkında, hukuki taslaklar, ses altyapısı (Kemal, 8 Aralık 2026; öneri, `ajans/cikis-hazirligi`)
 
 - Kemal (8 Aralık; Ajan Kolu iletti): DK Lite ve Düzada Cards Club çıkışa hazırlanır. Kems Ajans'ın denetimi 31 maddeye baktı; durumlar `docs/cikis-hazirlik.json`'da (KKM oyun sayfası okur).
@@ -1267,6 +1276,7 @@ Oyuncu bölümün nerede olduğunu üst şeritten görür (3. pakette denendi):
 Açık:
 - **Renk körlüğü** (çıkışa hazırlık, 0.65): toplar yalnız renkle ayrılıyor (harfler 0.15'te kalktı). Seçenekler: (a) her çeşide küçük bir şekil ya da desen (her zaman görünür), (b) Ayarlar'da "Renk körlüğü desteği" açılınca görünen şekil/desen, (c) şimdilik yok. Şekil ve desenin kendisi Kemal'in.
 - **Tarayıcı yakınlaştırması** (0.65): çıkış listesi "yakınlaştırma kapalıysa açılsın" diyor; 0.42'de Kemal iPhone'da oyun büyüdüğü için kapattırmıştı. Oyunda kapalı kaldı; açılsın mı, yoksa yalnız "Yazı boyu: Büyük" yeter mi?
+- **Mağaza taslakları** (0.66, `docs/magaza/`): açıklamanın onayı; App Store alt başlık, anahtar kelimeler, kategori; hedef yaş grubu ve "çocuklar için" kategorisi; 20. lokasyonun adı "Sade Meyhane" yaş anketinde "alkole gönderme" sayılsın mı (oyunda alkol gösterilmiyor; taslak "Hayır" diyor); Play öne çıkan görseli (1024×500).
 - **Hukuki metinler** (0.65): veri sorumlusu (ad, adres, iletişim) ve destek e-postası; metinlerin hukuki kontrolü; emeği geçenler listesi.
 - **Ses dosyaları** (0.65): dokunma, eşleşme, kazanma sesleri ve müzik nereden gelecek (altyapı hazır, listeler boş).
 - **Ocak–Eylül 2027 pulları:** çizilmedi (İllüstratör); Kemal onaylayınca girer (0.64).
