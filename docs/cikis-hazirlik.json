@@ -172,19 +172,19 @@
      "id": "gizlilikPolitikasi",
      "ad": "Gizlilik politikası",
      "durum": "yarim",
-     "not": "Taslak (\"TASLAK · hukuki kontrol bekliyor\"): oyunda Ayarlar → Hakkında ve herkese açık public/gizlilik.html (TR+EN; https://hkemal94.github.io/DK-Lite/gizlilik.html, ana dala birleşince). İçerik denetimdeki verilere göre. Eksik: hukuki kontrol, [Kemal: veri sorumlusu], [Kemal: destek e-postası]"
+     "not": "Taslak (\"TASLAK · hukuki kontrol bekliyor\"): oyunda Ayarlar → Hakkında ve herkese açık public/gizlilik.html (TR+EN; https://hkemal94.github.io/DK-Lite/gizlilik.html, ana dala birleşince). İçerik denetimdeki verilere göre. Eksik: hukuki kontrol, [Kemal: veri sorumlusu]"
     },
     {
      "id": "kvkk",
      "ad": "KVKK aydınlatma metni",
      "durum": "yarim",
-     "not": "Taslak: oyunda ve public/kvkk.html (TR+EN). Eksik: hukuki kontrol, [Kemal: veri sorumlusu] (şirket kurulmadı), [Kemal: destek e-postası]"
+     "not": "Taslak: oyunda ve public/kvkk.html (TR+EN). Eksik: hukuki kontrol, [Kemal: veri sorumlusu] (şirket kurulmadı)"
     },
     {
      "id": "kullanimKosullari",
      "ad": "Kullanım koşulları",
      "durum": "yarim",
-     "not": "Taslak: oyunda ve public/kosullar.html (TR+EN). Eksik: hukuki kontrol, [Kemal: veri sorumlusu], [Kemal: destek e-postası]"
+     "not": "Taslak: oyunda ve public/kosullar.html (TR+EN). Eksik: hukuki kontrol, [Kemal: veri sorumlusu]"
     },
     {
      "id": "lisanslarEmegiGecenler",
@@ -231,8 +231,8 @@
     {
      "id": "destekEposta",
      "ad": "Destek e-postası",
-     "durum": "yarim",
-     "not": "Yeri hazır (Hakkında → Destek, hukuki metinler); adres yok: [Kemal: destek e-postası]"
+     "durum": "var",
+     "not": "Hakkında → Destek (dokununca e-posta uygulaması açılır) ve hukuki metinlerde (oyunda ve herkese açık sayfalarda): Kemal'in kişisel adresi (8 Aralık 2026, Kemal: \"Şimdilik benim şahsi mailimi kullan\"); şirket kurulunca değişebilir"
     }
    ]
   }

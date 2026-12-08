@@ -3069,7 +3069,7 @@ button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
 .hakkinda-sirket { font-size: 17px; font-weight: 800; text-align: center; margin-top: 2px; }
 .destek-satir { width: 100%; display: flex; justify-content: space-between; gap: 8px; font-size: 13px; opacity: 0.9; }
 .yazi-buyuk .destek-satir { font-size: 13.5px; }
-.destek-satir b { text-align: right; overflow-wrap: anywhere; }
+.destek-satir a { text-align: right; overflow-wrap: anywhere; font-weight: 700; color: inherit; }
 .metin-kutu.pencere { height: calc(100% - 72px); max-height: none; margin-top: 16px; }
 /* Uzun başlık ("Lisanslar ve emeği geçenler") geri ve ✕ düğmelerine binmesin: küçük yazı, gerekirse iki satır. */
 .metin-kutu > .pencere-baslik { font-size: 16px; line-height: 1.15; padding: 6px 14px 9px; white-space: normal; text-align: center; width: max-content; max-width: calc(100% - 92px); }
