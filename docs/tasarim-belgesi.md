@@ -30,6 +30,12 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.68 Günlük Ödül her girişte; kazanınca sevinen kız kalktı (Kemal, 8 Aralık 2026 soru turu; öneri, `ajans/odul-ve-kutlama`)
+
+- **Günlük Ödül** (0.65'teki ✕ maddesinin tamamlayıcısı): ✕ ya da pencerenin dışına dokunarak kapatılsa da ödül alınana kadar giriş ekranına her dönüşte yeniden açılır. Önceden bölümden girişe dönünce açılıyor, Bölümler açılıp kapanınca açılmıyordu; artık Bölümler'den girişe dönüş de (köşedeki geri düğmesi ya da telefonun geri tuşu) bir giriş sayılır. Oyun yeniden açılınca da açılır (değişmedi). "Al"a basıldıktan sonra o gün bir daha kendiliğinden açılmaz. Albüm, Mağaza, Ayarlar gibi giriş ekranının üstünde açılan pencereler kapanınca açılmaz (giriş ekranından çıkılmadı). Ödülün kendisi, akışı ve 7 günlük sıra aynı.
+- **Kazanınca sevinen kız kalktı:** bölüm kazanma penceresinin sol üstündeki sevinen dondurmacı görseli ve sallanma hareketi çıktı. Kutlama olarak zaten var olan yıldızlar (teker teker parlayarak gelir) ve konfeti kalır; yeni görsel eklenmedi. Kazanma titreşimi ve sesi (0.65, 0.66) aynı. Görsel dosyası (`public/gorseller/tezgah/dondurmaci-seviniyor.webp`) artık kullanılmadığı için silindi; `docs/lisanslar.md`'deki satırı kaldırıldı, kaynağı kostüm satırının notunda duruyor. 2. bölümdeki "fişin üstünde sevinen dondurmacı" satırı bu kararla geçersiz.
+- Bilgisayarda tarayıcıda telefon boyunda (390×844, 360×640) denendi; gerçek telefonda denenmedi. Görüntüler: `docs/ekran/odul-ve-kutlama/`.
+
 ### 0.67 Nasıl oynanır ve mağaza hazırlığı (Mesai Modu, 8 Aralık 2026; öneri, `ajans/magaza-hazirligi`)
 
 - Çıkış tablosunun (`docs/cikis-hazirlik.json`) Kemal kararı gerektirmeyen "yarım / yok" maddeleri. Kemal'in kararı olanlara (ses kaynağı, veri sorumlusu, destek e-postası, emeği geçenler, hukuki kontrol, renk körlüğü, yakınlaştırma) dokunulmadı.
@@ -763,7 +769,7 @@ Müşteri tepkileri ve seri:
 
 Bölüm sonu fişi:
 - Kâğıt fiş: üstte logo ve "Bölüm 3", sonuç yazısı; bölümün ürünleri simgeleriyle ve kaç tane satıldığı; hizmet edilen müşteri (11 / 14 gibi) ve giden müşteri (varsa kırmızı); "TOPLAM PUAN"; kazanınca yıldızlar; en altta teşekkür satırının yeri `[Kemal]`.
-- Kazanınca: yıldızlar teker teker parlayarak gelir, konfeti dökülür, fişin üstünde sevinen dondurmacı (aynı karakter, kollar havada; Canva) sallanır.
+- Kazanınca: yıldızlar teker teker parlayarak gelir, konfeti dökülür. (Fişin üstündeki sevinen dondurmacı 8 Aralık 2026'da kalktı, 0.68.)
 - Kaybedince de fiş çıkar (sonuç: "Bant doldu", "Top kalmadı" ya da "Müşteriler gitti"); yalnız "Tekrar Oyna".
 - Duraklatma, bölüm sonu ve ayarlar kutuları çizgi film tarzında: krem zemin, kalın kahverengi hat, gölgeli düğmeler.
 

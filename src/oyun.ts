@@ -187,7 +187,6 @@ const RAF_ALT = {
   sag: ['bar/surup-sari', 'urunler/kek', 'urunler/limonata'],
 };
 const DONDURMACI_RESMI = 'gorseller/tezgah/dondurmaci.webp';
-const SEVINEN_DONDURMACI_RESMI = 'gorseller/tezgah/dondurmaci-seviniyor.webp';
 const LOGO_RESMI = 'gorseller/logo-yazi.webp';
 // Külahlı logo (Kemal'in logosu; Dondurmacı Kızlar deposundan, 14 Ekim). Kemal, 5 Kasım:
 // "Logoyu da külahlı logo yap". Giriş ekranında ve bölüm sonu fişinde.
@@ -3150,7 +3149,7 @@ export class Oyun {
   // Bölüm sonu: dükkân fişi gibi (Kemal, 30 Ekim: "Bir receipt ekrani olabilir bolum sonu gibi").
   // Üstte logo ve bölüm numarası; satılan ürünler ve adetleri; hizmet edilen ve
   // giden müşteri; en altta toplam puan ve yıldızlar. Teşekkür satırı yok (Kemal, 7 Aralık 2026).
-  // Kazanınca yıldızlar teker teker parlar, konfeti saçılır, dondurmacı sevinir.
+  // Kazanınca yıldızlar teker teker parlar, konfeti saçılır. Sevinen dondurmacı kız kalktı (Kemal, 8 Aralık 2026).
   private bitir(sonuc: Sonuc) {
     this.bitti = sonuc;
     this.sayaclariCiz();
@@ -3262,12 +3261,6 @@ export class Oyun {
     ev.addEventListener('click', () => this.anaSayfayaDon());
     kutu.appendChild(ev);
     if (kazandi) {
-      const sevinen = document.createElement('img');
-      sevinen.className = 'son-dondurmaci';
-      sevinen.src = koleksiyon().kostum === 'klasik' ? SEVINEN_DONDURMACI_RESMI : dondurmaciResmi();
-      sevinen.alt = '';
-      sevinen.draggable = false;
-      kutu.appendChild(sevinen);
       const yildizlar = document.createElement('div');
       yildizlar.className = 'yildizlar sonuc-yildizlar';
       yildizlar.dataset.yildiz = String(yildiz);
@@ -4490,6 +4483,9 @@ export class Oyun {
   private haritaGeri() {
     this.listeKapat();
     if (this.haritaDonus === 'duraklat' && this.duraklatildi) this.duraklatMenuEl.className = 'son';
+    // Bölümler'den giriş ekranına dönüş de bir giriş sayılır (Kemal, 8 Aralık 2026): Günlük Ödül bugün alınmadıysa
+    // (✕ ile kapatılmış olsa da) yeniden açılır; alındıysa gunlukBak bir şey yapmaz.
+    if (this.haritaDonus === 'giris' && this.girisAcik) this.gunlukBak();
   }
 
   private listeKapat() {
