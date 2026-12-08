@@ -26,6 +26,7 @@ yalnız yazılı tarif kullanıldı.
 | `public/gorseller/kulah.webp` | Bantta dondurma topunun altındaki külah | https://www.canva.com/M/MAHZYtoyWcc |
 | `public/gorseller/bar/` | Bar rafındaki kafe eşyaları: kahve makinesi, bardaklar, şeker kavanozu, külah yığını, iki şurup şişesi, saksı, kâse | https://www.canva.com/M/MAHZYp3Zon8 |
 | `public/gorseller/tezgah/dondurmaci-seviniyor.webp` | Bölüm sonunda sevinen dondurmacı (ilk dondurmacı resmi örnek verilerek çizildi) | https://www.canva.com/M/MAHZYtcIINg |
+| `public/gorseller/dondurmaci-bas.webp` | Bölümler ekranında kaldığın bölümün üstündeki dondurmacı başı (5 Kasım 2026, tasarım belgesi 0.31) | Kayıtta kaynağı yazılmamıştı (8 Aralık 2026 lisans karşılaştırmasında bulundu). Çizim `tezgah/dondurmaci.webp` ile aynı (mor kasket, yüz); oradan kesilmiş görünüyor, yani kaynak ve koşullar yukarıdaki Canva çizimiyle aynı. Ekip teyit etmedi |
 
 Resimler beyaz zemini silinip tek tek kesildi ve küçültüldü (ekibin kendi
 işi; Canva'dan başka araç kullanılmadı). Limon topunun rengi vanilyadan
@@ -76,6 +77,15 @@ kaynağı Kemal'e sorulur ve buraya yazılır: dosya, ne, kaynak bağlantısı, 
 ## Ekran görüntüleri
 
 - `docs/ekran-goruntuleri/`: yayındaki oyunun ekran görüntüleri; kendi işimiz.
+- `docs/magaza/gorseller/`: mağaza boyutlu ekran görüntüleri (8 Aralık 2026); oyunun kendi ekranları, kendi işimiz.
+
+## Karşılaştırma (8 Aralık 2026)
+
+Oyunun içindeki liste (`src/veri/hukuki.json` → `lisanslar`) bu dosyayla karşılaştırıldı: yazı tipi (Poppins),
+yazılım (Vite, TypeScript; `package.json`'da başka kütüphane yok), Canva çizimleri, pullar, logolar ve ikon
+oyundaki listede var; eksik paket ya da yazı tipi yok. `public/` altındaki her dosya bu dosyada bir satıra ya da
+klasör satırına bağlandı; yalnız `dondurmaci-bas.webp` kayıtsızdı, yukarıya eklendi. "Nasıl oynanır" sayfasındaki
+üç dondurma topu var olan ürün çizimleri (`urunler/cilek`, `vanilya`, `cikolata`); yeni görsel yok.
 
 ## Dondurmacı Kızlar'dan
 
