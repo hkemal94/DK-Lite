@@ -5,7 +5,8 @@
 //   - ekrandan taşan düğme ve yazılar,
 //   - kesilen yazılar,
 //   - üst üste binen düğme / yazı / başlık,
-//   - ışık halesinin pencere başlığına binmesi.
+//   - ışık halesinin pencere başlığına binmesi,
+//   - görünür ama yazısız (boş) düğme (8 Aralık 2026).
 // Her durumun ekran görüntüsü denetim-ciktisi/<boyut>/ klasörüne kaydedilir.
 //
 // Çalıştırma (oyun derlenmiş ve önizleme açık olmalı):
@@ -297,6 +298,11 @@ function olc() {
       const r = el.getBoundingClientRect();
       if (!kaydirmali(el) && (r.left < -1 || r.right > vw + 1 || r.top < -1 || r.bottom > vh + 1)) {
         sorunlar.push(`ekrandan taşıyor: ${ad(el)} [${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}]`);
+      }
+      // Boş düğme (8 Aralık 2026): görünen bir düğmenin yazısı, simgesi ya da ekran okuyucu adı yoksa sorun
+      // (etkinliksiz günde girişteki etkinlik düğmesi boş görünüyordu).
+      if (el.tagName === 'BUTTON' && !el.innerText.trim() && !el.children.length && !(el.getAttribute('aria-label') || '').trim()) {
+        sorunlar.push(`boş düğme: ${ad(el)} [${Math.round(r.width)}x${Math.round(r.height)}]`);
       }
       // Düğme yazısı iki satıra bölünmesin (tek satırlık düğmeler).
       if (el.tagName === 'BUTTON' && el.innerText.trim() && !el.innerText.includes('\n')) {
