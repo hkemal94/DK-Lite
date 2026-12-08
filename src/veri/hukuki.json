@@ -1,0 +1,383 @@
+{
+ "aciklama": "Hakkında sayfasındaki metinler (çıkışa hazırlık, 8 Aralık 2026; tasarım belgesi 0.65). Oyun içinde src/hukuki.ts okur; herkese açık sayfalar (public/gizlilik.html, kosullar.html, kvkk.html) araclar/hukuki-sayfalari.mjs ile bu dosyadan üretilir, elle düzenlenmez. Hukuki metinler TASLAK: hukuki kontrol bekliyor. {veriSorumlusu} ve {destek} yer tutucuları Kemal verince doldurulur. İçerik yalnız oyunun gerçekten yaptığını anlatır (denetim: Kems Ajans, 8 Aralık 2026).",
+ "destek": "[Kemal: destek e-postası]",
+ "veriSorumlusu": "[Kemal: veri sorumlusu]",
+ "sayfalar": {
+  "gizlilik": {
+   "dosya": "gizlilik.html",
+   "tr": {
+    "baslik": "Gizlilik politikası",
+    "taslak": "TASLAK · hukuki kontrol bekliyor",
+    "bolumler": [
+     {
+      "baslik": "Kısaca",
+      "paragraflar": [
+       "DK Lite kişisel veri toplamaz. Oyunda hesap, analitik, reklam ve gerçek parayla satın alma yoktur; oyun oynarken internete veri göndermez."
+      ]
+     },
+     {
+      "baslik": "Cihazında saklananlar",
+      "paragraflar": [
+       "İlerlemen yalnız kendi cihazında, tarayıcının yerel kayıt alanında saklanır: açılan bölümler ve yıldızlar, ayarlar (bozulma biçimi, titreşim, ses, yazı boyu, animasyon), dil seçimi, canlar, Sürekli Mod serisi, albüm ve mağaza (oyun içi para, temalar, kostümler), Günlük Bölüm ve etkinlik ilerlemesi, yardımcılar ve günlük ödül tarihi, öğretici bölüm, pullar ve geliştiricinin deneme ayarı.",
+       "Bu bilgiler bize gelmez. Tarayıcının site verilerini silersen ya da cihaz değiştirirsen kaybolur."
+      ]
+     },
+     {
+      "baslik": "Cihazdan okunanlar",
+      "paragraflar": [
+       "Telefonun dili (ilk açılışta oyunun dilini seçmek için), titreşim (ayarda açıksa) ve telefonun tarihi (Günlük Bölüm, aylık tema ve etkinlikler için). Bunlar cihazda kalır, hiçbir yere gönderilmez."
+      ]
+     },
+     {
+      "baslik": "Ağ ve üçüncü taraflar",
+      "paragraflar": [
+       "Oyun çalışırken dış bir adrese istek yapmaz; yazı tipi ve görseller oyunla birlikte gelir. Oyunda reklam ya da analitik aracı yoktur. Oyundaki para ve mağaza oyun içidir; gerçek ödeme yoktur."
+      ]
+     },
+     {
+      "baslik": "Barındırma",
+      "paragraflar": [
+       "Oyunun web sürümü GitHub Pages'te durur. GitHub, sayfayı sunarken ziyaretçinin IP adresini ve tarayıcı bilgisini kendi sunucu günlüklerine yazabilir. Bu bilgiyi oyun toplamaz ve bize gelmez; GitHub'ın gizlilik bildirimine bağlıdır: https://docs.github.com/tr/site-policy/privacy-policies/github-general-privacy-statement"
+      ]
+     },
+     {
+      "baslik": "Kişisel veri",
+      "paragraflar": [
+       "Oyun ad, e-posta, telefon numarası, konum, kamera, mikrofon ya da rehber istemez ve bunlara erişmez."
+      ]
+     },
+     {
+      "baslik": "Değişiklikler",
+      "paragraflar": [
+       "Bu metin değişirse oyunun içinde ve bu adreste güncellenir."
+      ]
+     },
+     {
+      "baslik": "İletişim",
+      "paragraflar": [
+       "Veri sorumlusu: {veriSorumlusu}",
+       "E-posta: {destek}"
+      ]
+     }
+    ]
+   },
+   "en": {
+    "baslik": "Privacy policy",
+    "taslak": "DRAFT · awaiting legal review",
+    "bolumler": [
+     {
+      "baslik": "In short",
+      "paragraflar": [
+       "DK Lite does not collect personal data. The game has no account, analytics, ads or real-money purchases, and it sends no data over the internet while you play."
+      ]
+     },
+     {
+      "baslik": "Stored on your device",
+      "paragraflar": [
+       "Your progress is stored only on your own device, in the browser's local storage: unlocked levels and stars, settings (spoiling mode, vibration, sound, text size, animation), language, lives, Endless Mode streak, album and shop (in-game money, themes, outfits), Daily Level and event progress, boosters and daily reward date, the tutorial level, stamps and the developer's test setting.",
+       "This information never reaches us. It is lost if you clear the browser's site data or change devices."
+      ]
+     },
+     {
+      "baslik": "Read from your device",
+      "paragraflar": [
+       "The phone's language (to pick the game's language on first launch), vibration (if turned on in settings) and the phone's date (for the Daily Level, monthly theme and events). These stay on the device and are not sent anywhere."
+      ]
+     },
+     {
+      "baslik": "Network and third parties",
+      "paragraflar": [
+       "The game makes no requests to outside addresses while it runs; the font and images ship with the game. There are no ad or analytics tools. The in-game money and shop are part of the game only; there are no real payments."
+      ]
+     },
+     {
+      "baslik": "Hosting",
+      "paragraflar": [
+       "The web version is hosted on GitHub Pages. While serving the page, GitHub may record the visitor's IP address and browser information in its own server logs. The game does not collect this and it does not reach us; it is covered by GitHub's privacy statement: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+      ]
+     },
+     {
+      "baslik": "Personal data",
+      "paragraflar": [
+       "The game does not ask for or access your name, email, phone number, location, camera, microphone or contacts."
+      ]
+     },
+     {
+      "baslik": "Changes",
+      "paragraflar": [
+       "If this text changes, it is updated in the game and at this address."
+      ]
+     },
+     {
+      "baslik": "Contact",
+      "paragraflar": [
+       "Data controller: {veriSorumlusu}",
+       "Email: {destek}"
+      ]
+     }
+    ]
+   }
+  },
+  "kosullar": {
+   "dosya": "kosullar.html",
+   "tr": {
+    "baslik": "Kullanım koşulları",
+    "taslak": "TASLAK · hukuki kontrol bekliyor",
+    "bolumler": [
+     {
+      "baslik": "Kapsam",
+      "paragraflar": [
+       "Bu koşullar Kems Company'nin DK Lite oyununun kullanımı için geçerlidir. Oyunu oynayan bu koşulları kabul etmiş sayılır."
+      ]
+     },
+     {
+      "baslik": "Oyun içi para ve ürünler",
+      "paragraflar": [
+       "Oyundaki para, temalar, kostümler, yardımcılar ve canlar yalnız oyunun içindir. Gerçek parayla satın alınmaz, gerçek paraya ya da başka bir değere çevrilmez."
+      ]
+     },
+     {
+      "baslik": "Kayıt",
+      "paragraflar": [
+       "İlerleme yalnız cihazında saklanır. Tarayıcının site verileri silinirse ya da cihaz değişirse ilerleme geri getirilemez; bulut yedeği yoktur."
+      ]
+     },
+     {
+      "baslik": "Haklar",
+      "paragraflar": [
+       "Oyunun görselleri, logoları, yazıları ve kodu Kems Company'nin ya da lisansla kullanılan üçüncü kişilerindir (oyunda Ayarlar → Hakkında → Lisanslar ve emeği geçenler). İzinsiz kopyalanamaz, dağıtılamaz, satılamaz."
+      ]
+     },
+     {
+      "baslik": "Sorumluluk",
+      "paragraflar": [
+       "Oyun olduğu gibi sunulur; kesintisiz ya da hatasız çalışacağı garanti edilmez."
+      ]
+     },
+     {
+      "baslik": "Değişiklikler",
+      "paragraflar": [
+       "Oyun ve bu koşullar güncellenebilir; güncel metin oyunun içinde ve bu adreste durur."
+      ]
+     },
+     {
+      "baslik": "İletişim",
+      "paragraflar": [
+       "{veriSorumlusu}",
+       "E-posta: {destek}"
+      ]
+     }
+    ]
+   },
+   "en": {
+    "baslik": "Terms of use",
+    "taslak": "DRAFT · awaiting legal review",
+    "bolumler": [
+     {
+      "baslik": "Scope",
+      "paragraflar": [
+       "These terms apply to the use of DK Lite, a game by Kems Company. By playing the game you accept these terms."
+      ]
+     },
+     {
+      "baslik": "In-game money and items",
+      "paragraflar": [
+       "The money, themes, outfits, boosters and lives in the game exist only inside the game. They cannot be bought with real money or exchanged for real money or any other value."
+      ]
+     },
+     {
+      "baslik": "Saving",
+      "paragraflar": [
+       "Progress is stored only on your device. If the browser's site data is cleared or you change devices, progress cannot be restored; there is no cloud backup."
+      ]
+     },
+     {
+      "baslik": "Rights",
+      "paragraflar": [
+       "The game's images, logos, texts and code belong to Kems Company or to third parties whose work is used under license (in the game: Settings → About → Licenses and credits). They may not be copied, distributed or sold without permission."
+      ]
+     },
+     {
+      "baslik": "Liability",
+      "paragraflar": [
+       "The game is provided as is; it is not guaranteed to run without interruption or errors."
+      ]
+     },
+     {
+      "baslik": "Changes",
+      "paragraflar": [
+       "The game and these terms may be updated; the current text is in the game and at this address."
+      ]
+     },
+     {
+      "baslik": "Contact",
+      "paragraflar": [
+       "{veriSorumlusu}",
+       "Email: {destek}"
+      ]
+     }
+    ]
+   }
+  },
+  "kvkk": {
+   "dosya": "kvkk.html",
+   "tr": {
+    "baslik": "KVKK aydınlatma metni",
+    "taslak": "TASLAK · hukuki kontrol bekliyor",
+    "bolumler": [
+     {
+      "baslik": "Veri sorumlusu",
+      "paragraflar": [
+       "{veriSorumlusu}"
+      ]
+     },
+     {
+      "baslik": "İşlenen kişisel veriler",
+      "paragraflar": [
+       "DK Lite ad, e-posta, telefon numarası, konum gibi kişisel veri istemez ve toplamaz. Oyun ilerlemesi ve ayarlar yalnız oyuncunun cihazında, tarayıcının yerel kayıt alanında saklanır; veri sorumlusuna aktarılmaz ve veri sorumlusu bunlara erişmez."
+      ]
+     },
+     {
+      "baslik": "Amaç",
+      "paragraflar": [
+       "Cihazdaki kayıt yalnız oyunun çalışması, yani ilerlemenin ve ayarların hatırlanması içindir."
+      ]
+     },
+     {
+      "baslik": "Aktarım",
+      "paragraflar": [
+       "Oyun kişisel veriyi üçüncü kişilere ya da yurt dışına aktarmaz. Oyunun web sürümünü barındıran GitHub Pages (GitHub), sayfayı sunarken IP adresi ve tarayıcı bilgisini kendi sunucu günlüklerine yazabilir; bu, barındırma hizmetinin kendi işlemesidir."
+      ]
+     },
+     {
+      "baslik": "Haklarınız",
+      "paragraflar": [
+       "6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 11. maddesindeki haklarınızla ilgili başvurularınızı {destek} adresine iletebilirsiniz."
+      ]
+     }
+    ]
+   },
+   "en": {
+    "baslik": "KVKK privacy notice",
+    "taslak": "DRAFT · awaiting legal review",
+    "bolumler": [
+     {
+      "baslik": "Data controller",
+      "paragraflar": [
+       "{veriSorumlusu}"
+      ]
+     },
+     {
+      "baslik": "Personal data processed",
+      "paragraflar": [
+       "DK Lite does not ask for or collect personal data such as your name, email, phone number or location. Game progress and settings are stored only on the player's device, in the browser's local storage; they are not transferred to the data controller and the data controller has no access to them."
+      ]
+     },
+     {
+      "baslik": "Purpose",
+      "paragraflar": [
+       "The data on the device is used only to run the game, that is, to remember progress and settings."
+      ]
+     },
+     {
+      "baslik": "Transfers",
+      "paragraflar": [
+       "The game does not transfer personal data to third parties or abroad. GitHub Pages (GitHub), which hosts the web version, may record the IP address and browser information in its own server logs while serving the page; this is the hosting service's own processing."
+      ]
+     },
+     {
+      "baslik": "Your rights",
+      "paragraflar": [
+       "You can send requests about your rights under Article 11 of the Turkish Personal Data Protection Law No. 6698 (KVKK) to {destek}."
+      ]
+     }
+    ]
+   }
+  },
+  "lisanslar": {
+   "dosya": null,
+   "tr": {
+    "baslik": "Lisanslar ve emeği geçenler",
+    "taslak": null,
+    "bolumler": [
+     {
+      "baslik": "Yapım",
+      "paragraflar": [
+       "Kems Company",
+       "[Kemal: emeği geçenler]"
+      ]
+     },
+     {
+      "baslik": "Yazı tipi",
+      "paragraflar": [
+       "Poppins · The Poppins Project Authors · SIL Open Font License 1.1"
+      ]
+     },
+     {
+      "baslik": "Görseller",
+      "paragraflar": [
+       "Ürün, külah, müşteri, dondurmacı, sandık ve bar çizimleri Canva'nın resim üretme aracıyla yapay zekâ ile üretildi (Canva'nın yapay zekâ içerik koşulları).",
+       "Pullar yapay zekâ ile üretilen taslaktan hazırlandı.",
+       "Logolar, uygulama ikonu ve pullar: Kems Company."
+      ]
+     },
+     {
+      "baslik": "Yazılım",
+      "paragraflar": [
+       "Vite · MIT Lisansı",
+       "TypeScript · Apache Lisansı 2.0"
+      ]
+     },
+     {
+      "baslik": "Sesler",
+      "paragraflar": [
+       "Oyunda henüz ses yok. Sesler eklenince buraya yazılır."
+      ]
+     }
+    ],
+    "not": "Ayrıntılı liste: oyunun deposunda docs/lisanslar.md."
+   },
+   "en": {
+    "baslik": "Licenses and credits",
+    "taslak": null,
+    "bolumler": [
+     {
+      "baslik": "Made by",
+      "paragraflar": [
+       "Kems Company",
+       "[Kemal: emeği geçenler]"
+      ]
+     },
+     {
+      "baslik": "Font",
+      "paragraflar": [
+       "Poppins · The Poppins Project Authors · SIL Open Font License 1.1"
+      ]
+     },
+     {
+      "baslik": "Images",
+      "paragraflar": [
+       "The product, cone, customer, ice cream seller, chest and bar drawings were generated with AI using Canva's image tool (Canva's AI content terms).",
+       "The stamps were prepared from AI-generated drafts.",
+       "Logos, app icon and stamps: Kems Company."
+      ]
+     },
+     {
+      "baslik": "Software",
+      "paragraflar": [
+       "Vite · MIT License",
+       "TypeScript · Apache License 2.0"
+      ]
+     },
+     {
+      "baslik": "Sounds",
+      "paragraflar": [
+       "The game has no sounds yet. They will be listed here when added."
+      ]
+     }
+    ],
+    "not": "Full list: docs/lisanslar.md in the game's repository."
+   }
+  }
+ }
+}

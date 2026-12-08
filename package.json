@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "node araclar/ayar-denetimi.mjs && node araclar/etiket-denetimi.mjs && tsc --noEmit && vite build",
+    "build": "node araclar/ayar-denetimi.mjs && node araclar/etiket-denetimi.mjs && node araclar/ceviri-denetimi.mjs && node araclar/hukuki-sayfalari.mjs --denetle && tsc --noEmit && vite build",
     "ayar-denetimi": "node araclar/ayar-denetimi.mjs",
     "etiket-denetimi": "node araclar/etiket-denetimi.mjs",
-    "preview": "vite preview --host"
+    "preview": "vite preview --host",
+    "ceviri-denetimi": "node araclar/ceviri-denetimi.mjs",
+    "hukuki-sayfalari": "node araclar/hukuki-sayfalari.mjs"
   },
   "devDependencies": {
     "typescript": "^5.8.3",

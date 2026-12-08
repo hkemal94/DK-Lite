@@ -2,6 +2,10 @@
 
 Oyunda kullanılan hazır görseller. Her yeni görsel eklenince buraya yazılır.
 
+Oyunun içindeki kısa liste (Ayarlar → Hakkında → Lisanslar ve emeği geçenler; 8 Aralık 2026,
+tasarım belgesi 0.65) bu dosyanın özetidir ve `src/veri/hukuki.json` → `lisanslar`'da durur. Buraya yeni
+bir kaynak türü (yazı tipi, kütüphane, ses) eklenince oradaki liste de güncellenir.
+
 ## 7. paket: parlak çizgi film görselleri (30 Ekim 2026)
 
 Kemal'in seçtiği tarzda (tasarım belgesi 0.16) Canva'nın resim üretme aracıyla
@@ -54,6 +58,20 @@ Kullanılmayan Canva çizimleri (oyunda yok): ilk Türk kahvesi (süslü fincan,
 | Poppins (normal, yarı kalın, kalın, çok kalın; Latin ve Türkçe harfler) | `@fontsource/poppins` paketi (Google Fonts'taki Poppins), oyunun içine gömülü | SIL Open Font License 1.1 (açık lisans; oyunda kullanılabilir) |
 
 5 Kasım 2026'da eklendi (Kemal: arayüz dili soru turu, "ilk adımla").
+
+## Yazılım
+
+| Ne | Nerede | Lisans |
+|---|---|---|
+| Vite | Oyunu derleyen araç; oyunun içine yalnız küçük yükleme kodu girer | MIT |
+| TypeScript | Kodun yazıldığı dil; oyunun içine girmez | Apache 2.0 |
+
+Oyunda başka kütüphane yok (8 Aralık 2026, `package.json`).
+
+## Sesler
+
+Oyun sessiz (tasarım belgesi 0.64). Ses altyapısı hazır (`src/ses.ts`, 0.65); dosya listeleri boş. Ses eklenince
+kaynağı Kemal'e sorulur ve buraya yazılır: dosya, ne, kaynak bağlantısı, lisans.
 
 ## Ekran görüntüleri
 

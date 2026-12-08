@@ -327,6 +327,20 @@ const EN: Record<string, string> = {
   'Yeni tema!': 'New theme!',
   "Mağaza → Temalar'dan seçebilirsin.": 'Pick it in Shop → Themes.',
   'Deneme tarihi': 'Test date',
+  // Ayarlar ve Hakkında (çıkışa hazırlık, 8 Aralık 2026)
+  'Ses': 'Sound',
+  'Müzik': 'Music',
+  'Efektler': 'Effects',
+  'Ses seviyesi': 'Volume',
+  "Web'de iPhone (Safari) titreşimi desteklemez.": "iPhone (Safari) does not support vibration on the web.",
+  'Görünüm': 'Display',
+  'Yazı boyu': 'Text size',
+  'Normal': 'Normal',
+  'Büyük': 'Large',
+  'Animasyonları azalt': 'Reduce animations',
+  'Sistem': 'System',
+  'Hakkında': 'About',
+  'Destek': 'Support',
 };
 
 // Etkinlik temalarının adları (Kemal, 5 Aralık 2026: önerilen adların hepsi; ayar dosyası takvim.etkinlikTemalari).
