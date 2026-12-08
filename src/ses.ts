@@ -17,12 +17,16 @@ export const EFEKT_DOSYALARI: Record<SesOlayi, string[]> = {
 // DENEME: müzik dosyası yok.
 export const MUZIK_DOSYALARI: string[] = [];
 
-// Titreşim süreleri (milisaniye; titreşim, ara, titreşim ...). Dokunma 30 Ekim'den beri 15.
-// DENEME: eşleşme ve kazanma desenleri Kemal telefonda deneyince kesinleşir.
+// Titreşim süreleri (milisaniye; titreşim, ara, titreşim ...).
+// Eşleşme = müşterinin siparişi tamamen dolunca (kalp çıkınca); kısmi teslimde çalmaz.
+// Onaylı (Kemal, 8 Aralık 2026: sipariş dolunca kısa, tatmin edici, abartısız): 18 ms dokunuş,
+// 30 ms ara, 28 ms biraz daha dolgun ikinci dokunuş; toplam 76 ms. İkinci vuruşun biraz uzun olması
+// "tamam" hissi verir; 20 ms'nin altı bazı telefonlarda hissedilmez, 100 ms'yi geçmek abartılı olur.
+// Animasyonları azalt açıkken de çalışır (yalnız Ayarlar → Titreşim'e bağlı).
 const TITRESIM: Record<SesOlayi, number | number[]> = {
-  dokunma: 15,
-  eslesme: [20, 40, 20],
-  kazanma: [40, 60, 40, 60, 80],
+  dokunma: 15, // DENEME: 30 Ekim'den beri; Kemal'e soruldu (kalsın mı?)
+  eslesme: [18, 30, 28],
+  kazanma: [40, 60, 40, 60, 80], // DENEME: Kemal'e soruldu (kalsın mı?)
 };
 
 let ayar: Ayarlar | null = null;

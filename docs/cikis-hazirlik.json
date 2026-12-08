@@ -82,25 +82,25 @@
      "id": "dokunma",
      "ad": "Dokunma titreşimi",
      "durum": "var",
-     "not": "Sütuna dokununca titret('dokunma') 15 ms (src/ses.ts); iPhone Safari web'de desteklemez (Ayarlar'da notu var)"
+     "not": "Sütuna dokununca titret('dokunma') 15 ms (src/ses.ts; DENEME). Kemal'in 8 Aralık titreşim kararında yok: kalsın mı, Kemal'e soruldu. iPhone Safari web'de desteklemez (Ayarlar'da notu var)"
     },
     {
      "id": "eslesme",
      "ad": "Eşleşme titreşimi",
      "durum": "var",
-     "not": "Müşterinin isteği tamamlanınca (kalp) kısa çift titreşim [20,40,20] (src/ses.ts; desen DENEME); tarayıcıda denendi, gerçek telefonda denenmedi"
+     "not": "Onaylı (Kemal, 8 Aralık 2026): müşterinin siparişi tamamen dolunca (kalp) bir kez kısa çift titreşim [18,30,28] ms (src/ses.ts); kısmi teslimde çalmaz. Ayarlar → Titreşim'e bağlı (varsayılan açık), animasyonları azalt açıkken de çalışır. Sahte titreşimle tarayıcıda denendi; gerçek telefonda denenmedi. Web'de iPhone desteklemez; Android'de ve ileride telefon uygulamasında çalışır"
     },
     {
      "id": "kazanma",
      "ad": "Kazanma titreşimi",
      "durum": "var",
-     "not": "Bölüm kazanılınca titreşim [40,60,40,60,80] (src/ses.ts; desen DENEME); tarayıcıda denendi, gerçek telefonda denenmedi"
+     "not": "Bölüm kazanılınca titreşim [40,60,40,60,80] (src/ses.ts; desen DENEME); Kemal'in 8 Aralık titreşim kararında yok: kalsın mı, Kemal'e soruldu. Tarayıcıda denendi, gerçek telefonda denenmedi"
     },
     {
      "id": "ayardanKapatma",
      "ad": "Ayardan kapatma",
      "durum": "var",
-     "not": "Ayarlar → Titreşim Açık/Kapalı; kapalıyken dokunma, eşleşme, kazanma titreşimi çalmaz (dk-lite-ayarlar titresim)"
+     "not": "Ayarlar → Titreşim Açık/Kapalı, varsayılan Açık (src/kayit.ts); kapalıyken dokunma, sipariş, kazanma titreşimi çalmaz (dk-lite-ayarlar titresim)"
     }
    ]
   },

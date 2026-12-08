@@ -2922,7 +2922,8 @@ export class Oyun {
               my.durum = 'bitti';
               my.bittigiAn = an;
               this.karsilanan++;
-              // Eşleşme: isteği tamam; ses (dosya gelince) ve ayarda açıksa kısa titreşim (8 Aralık 2026).
+              // Eşleşme: sipariş tamamen doldu (bütün parçalar 0); ses (dosya gelince) ve ayarda açıksa kısa titreşim.
+              // Kısmi teslimde buraya gelinmez; müşteri 'bitti' olduğu için ikinci kez de çalmaz (Kemal, 8 Aralık 2026).
               geriBildirim('eslesme');
               // İsteği tamam: başının üstünde kalp.
               this.ucanYazi(mp.x, mp.y + 24, KALP_SVG, 'ucan-kalp');
