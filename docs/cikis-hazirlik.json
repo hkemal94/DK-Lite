@@ -22,7 +22,7 @@
      "id": "duraklat",
      "ad": "Duraklat",
      "durum": "var",
-     "not": "Köşede duraklat düğmesi (oyun.ts duraklatEl, aria-label Duraklat); menü: Devam Et, Baştan Başla, Bölümler, Ana Sayfa; oyunun kendi saati durur, geri tuşu da duraklatır"
+     "not": "Köşede duraklat düğmesi (oyun.ts duraklatEl, aria-label Duraklat); menü: Devam Et, Baştan Başla, Bölümler, Ana Sayfa; oyunun kendi saati durur. Geri tuşu bölümden giriş ekranına döner, bölüm bekler, girişte Devam Et; girişte geri tuşu \"Çıkmak istiyor musun?\" sorar (ajans/geri-tusu, 8 Aralık)"
     },
     {
      "id": "nasilOynanir",

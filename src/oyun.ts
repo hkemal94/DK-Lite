@@ -437,6 +437,9 @@ export class Oyun {
   // seçenekleri ya da haritanın açıldığı yer (oyun ya da bölüm sonu).
   private haritaDonus: HaritaDonus = 'yerinde';
   private girisAcik = false;
+  // Geri tuşuyla giriş ekranına dönülen bölüm arkada bekliyor mu (8 Aralık 2026); girişte "Başla" yerine "Devam Et".
+  private askida = false;
+  private girisBaslaEl!: HTMLButtonElement;
   private gunlukDugmeEl!: HTMLButtonElement;
   // Aylık tema ve etkinlik (tasarım belgesi 0.63): giriş ekranındaki etkinlik düğmesi ve küçük süs.
   private etkinlikDugmeEl!: HTMLButtonElement;
@@ -821,7 +824,9 @@ export class Oyun {
     basla.textContent = t('Başla');
     // Kaldığı bölüm (açılan en ileri bölüm) baştan başlar; oynanmamış numaralı bölüm
     // kalmadıysa sonsuz bölümler açılır (tasarım belgesi 0.50; öneri, karar değil).
+    this.girisBaslaEl = basla;
     basla.addEventListener('click', () => {
+      if (this.askida) return this.bekleyeneDon();
       if (hepsiBitti(this.kayit)) this.sonsuzBaslat();
       else this.bolumBaslat(ogreticiBittiMi() ? this.kayit.acik : 0);
     });
@@ -1230,34 +1235,92 @@ export class Oyun {
   }
 
   // Telefonun geri tuşu (Kemal, 9 Kasım: "Geri tuşuna basınca komple sayfada geri gidiyor onu istemiyorum,
-  // bir önceki menüye dönebileyim"). Sayfanın geçmişine bir "bekçi" kaydı konur; geri tuşu sayfadan
-  // çıkmak yerine bu kaydı yer, oyun bir önceki menüye döner, bekçi yeniden konur.
+  // bir önceki menüye dönebileyim"; 8 Aralık 2026: "geri hiçbir zaman oyunu kapatmaz", Cards Club ile aynı düzen).
+  // Geçmişe tek bir ara kayıt konur; geri tuşu bu kaydı alınca oyun içindeki "geri" işi çalışır ve kayıt hemen
+  // yeniden konur (art arda hızlı basışta da oyun kapanmaz). Bütün geri işleri tek dinleyicide, geriTusu()'nda.
+  // Geçmişte bizden en çok bir ara kayıt durur; "Çıkmak istiyor musun?" sorusunda "Evet" bunu bilerek geri alır.
+  private araKayit = false; // geçmişte bizim koyduğumuz ara kayıt duruyor mu
+  private cikiliyor = false; // "Evet"ten sonra gelen geri olayları oyun içinde işlenmez
+
   private geriTusuKur() {
-    const bekci = () => history.pushState({ dkLite: true }, '');
-    bekci();
-    let bekliyor = false;
+    this.araKayitKoy();
     window.addEventListener('popstate', () => {
+      if (this.cikiliyor) return;
+      this.araKayit = false; // geri tuşu ara kaydı tüketti
       this.geriTusu();
-      bekci();
-      bekliyor = true;
+      this.araKayitKoy();
     });
-    // Bazı tarayıcılar dokunuşsuz eklenen kaydı atlar; geri tuşundan sonraki ilk dokunuşta bekçi tazelenir.
+    // Ara kayıt bir sebeple yoksa (ör. "Evet" oyundan çıkamadı) ilk dokunuşta yeniden konur.
     document.addEventListener('pointerdown', () => {
-      if (!bekliyor) return;
-      bekliyor = false;
-      bekci();
+      if (!this.cikiliyor) this.araKayitKoy();
     }, true);
   }
 
-  // Geri tuşu: en üstteki pencere kapanır; yoksa ayarlar, duraklatma, bölümler ekranı, bölüm sonu
-  // sırasıyla bir önceki ekrana döner; oyun sürerken duraklatır. Giriş ekranında bir şey olmaz.
+  private araKayitKoy() {
+    if (this.araKayit) return;
+    history.pushState({ dkLite: true }, '');
+    this.araKayit = true;
+  }
+
+  // "Çıkmak istiyor musun?" → Evet: ara kaydı ve oyunun sayfasını birlikte geri alır; tarayıcı ne yapıyorsa o olur
+  // (önceki sayfa varsa oraya gider). Gidilecek sayfa yoksa oyun açık kalır; ara kayıt geri alınır, telefonun bir
+  // sonraki geri tuşu kendi bildiği gibi davranır (ilk dokunuşta ara kayıt yeniden konur).
+  private oyundanCik() {
+    this.cikiliyor = true;
+    this.araKayit = false;
+    history.go(-2);
+    window.setTimeout(() => {
+      if (document.visibilityState === 'hidden') return;
+      history.back();
+      window.setTimeout(() => (this.cikiliyor = false), 300);
+    }, 400);
+  }
+
+  // Giriş ekranında geri tuşu: oyun kapanmaz, küçük bir soru çıkar (Evet / Hayır). Geri tuşu soruda "Hayır" gibidir.
+  private cikisSor() {
+    const ort = odulOrtusu('cikis-onay', t('Çıkmak istiyor musun?'));
+    const kutu = ort.firstElementChild as HTMLDivElement;
+    kutu.classList.add('cikis-kutu');
+    const sira = document.createElement('div');
+    sira.className = 'son-dugmeler';
+    const hayir = document.createElement('button');
+    hayir.className = 'dugme yesil';
+    hayir.id = 'cikis-hayir';
+    hayir.textContent = t('Hayır');
+    hayir.addEventListener('click', () => ort.remove());
+    const evet = document.createElement('button');
+    evet.className = 'dugme krem';
+    evet.id = 'cikis-evet';
+    evet.textContent = t('Evet');
+    evet.addEventListener('click', () => {
+      ort.remove();
+      this.oyundanCik();
+    });
+    sira.append(hayir, evet);
+    kutu.appendChild(sira);
+    this.kok.appendChild(ort);
+  }
+
+  // Geri tuşu bir önceki ekrana döner, oyunu hiç kapatmaz: en üstteki pencere kapanır (ödül penceresinde "Tamam",
+  // sorularda "Vazgeç" / "Hayır" gibi); Ayarlar'ın alt sayfasından bir üst sayfaya; Bölümler ekranından geldiği yere;
+  // duraklatma menüsü kapanır, oyun sürer; bölüm sonunda ana sayfaya. Bölüm oynanırken giriş ekranına döner: bölüm
+  // olduğu gibi bekler, can ya da seri gitmez; girişte "Devam Et" kaldığı yerden sürdürür (8 Aralık 2026).
+  // Giriş ekranında "Çıkmak istiyor musun?" sorusu çıkar.
   private geriTusu() {
     const pencereler = [...this.kok.querySelectorAll<HTMLElement>('.odul-ortu')];
     const ust = pencereler[pencereler.length - 1];
     if (ust) {
-      const dugme = ust.querySelector<HTMLButtonElement>('.kapat-x, .odul-tamam');
+      if (ust.id === 'birak-onay' || ust.id === 'cikis-onay') {
+        ust.remove();
+        return;
+      }
+      // Pencere geri tuşunun işini kendisi seçebilir: [data-geri] düğmesi (ör. Günlük Ödül'de "Al": ödül kaybolmasın);
+      // yoksa köşedeki ✕, o da yoksa "Tamam".
+      const dugme =
+        ust.querySelector<HTMLButtonElement>('[data-geri]') ??
+        ust.querySelector<HTMLButtonElement>('.kapat-x') ??
+        ust.querySelector<HTMLButtonElement>('.odul-tamam');
       if (dugme) dugme.click();
-      else if (ust.id === 'birak-onay') ust.remove();
       return;
     }
     if (!this.ayarlarEl.classList.contains('gizli')) {
@@ -1269,7 +1332,10 @@ export class Oyun {
       this.haritaGeri();
       return;
     }
-    if (this.girisAcik) return;
+    if (this.girisAcik) {
+      this.cikisSor();
+      return;
+    }
     if (this.duraklatildi) {
       this.devamEt();
       return;
@@ -1278,7 +1344,20 @@ export class Oyun {
       this.anaSayfayaDon();
       return;
     }
-    this.duraklat();
+    this.bolumuBeklet();
+  }
+
+  // Bölüm giriş ekranının arkasında olduğu gibi bekler (oyunun saati giriş ekranında durur); can, seri gitmez.
+  private bolumuBeklet() {
+    this.askida = true;
+    this.girisAc();
+  }
+
+  // Girişte "Devam Et": bekleyen bölüm kaldığı yerden sürer.
+  private bekleyeneDon() {
+    this.askida = false;
+    this.girisKapat();
+    this.temaUygula();
   }
 
   // Oyun sırasında duraklatır; bölüm bittiyse ya da üstte başka ekran varsa bir şey yapmaz.
@@ -1299,6 +1378,7 @@ export class Oyun {
 
   private girisAc() {
     this.girisAcik = true;
+    this.girisBaslaEl.textContent = this.askida ? t('Devam Et') : t('Başla');
     this.girisEl.className = 'giris desenli';
     this.temaUygula();
     this.gunlukDugmesiCiz();
@@ -1803,6 +1883,7 @@ export class Oyun {
   yenidenBasla(no: number, sonsuz = false, gunluk = '', etkinlik: { e: Etkinlik; sira: number } | null = null) {
     if (!sonsuz && !gunluk && !etkinlik && (no < 0 || no > BOLUM_SAYISI || no > this.acikSinir())) return;
     this.listeKapat();
+    this.askida = false;
     this.girisKapat();
     this.duraklatildi = false;
     this.duraklatMenuKapat();
@@ -3477,6 +3558,7 @@ export class Oyun {
     const al = odulTamam();
     al.textContent = t('Al');
     al.classList.add('gunluk-al');
+    al.dataset.geri = ''; // geri tuşu ödülü alarak kapatır (8 Aralık 2026: kapatmak ödülü kaybettirmez)
     al.addEventListener('click', () => {
       ort.remove();
       gunlukAlindi(sira);

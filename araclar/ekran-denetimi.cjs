@@ -162,6 +162,9 @@ const DURUMLAR = [
   ['kart-odul-11', kayitKur({ acik: 420, kadar: 420 }), "o.odulSirasi([() => o.kartPenceresi(10)], false, o.kok)", 900],
   ['duraklat', kayitKur(), 'o.bolumBaslat(1); o.duraklat()', 900],
   ['birak-onay', kayitKur(), 'o.bolumBaslat(1); o.anaSayfayaDonSor()', 900],
+  // Telefonun geri tuşu (8 Aralık 2026): bölümden girişe dönüş ("Devam Et") ve girişte "Çıkmak istiyor musun?".
+  ['geri-bolum-bekliyor', kayitKur(), 'o.bolumBaslat(1); setTimeout(() => o.geriTusu(), 300)', 900],
+  ['geri-cikis-sorusu', kayitKur(), 'o.geriTusu()', 600],
   ['sonuc-kazandi', kayitKur({ seri: 2 }), "o.bolumBaslat(4); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   ['sonuc-kaybetti', kayitKur(), "o.bolumBaslat(4); o.bitir('kacti')", 1800],
   ['sandik', kayitKur({ acik: 10, kadar: 9 }), "o.bolumBaslat(10); o.bitir('kazandin')", 4500],

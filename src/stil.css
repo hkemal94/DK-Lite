@@ -2425,6 +2425,10 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 #birak-evet svg { margin-right: 4px; }
 .odul-ortu > .odul-kutu#x, #birak-onay > .odul-kutu { width: min(320px, calc(100vw - 32px)); }
 #birak-onay .son-dugmeler { align-self: stretch; }
+/* Geri tuşuyla girişte çıkan "Çıkmak istiyor musun?" sorusu (8 Aralık 2026): Bölümü bırak? penceresiyle aynı ölçü. */
+#cikis-onay > .odul-kutu { width: min(320px, calc(100vw - 32px)); }
+#cikis-onay .son-dugmeler { gap: 10px; align-self: stretch; }
+#cikis-onay .son-dugmeler .dugme { min-width: 0; flex: 1; white-space: nowrap; font-size: 16px; padding-left: 8px; padding-right: 8px; }
 
 /* ---------- Hamle (Kemal, 9 Kasım) ---------- */
 #sayac-hamle .sayac-simge svg { color: var(--hat); }
