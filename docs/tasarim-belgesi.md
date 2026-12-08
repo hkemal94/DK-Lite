@@ -30,6 +30,18 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.68 Ana sayfanın arka planı: üç taslak (Kemal, 8 Aralık 2026; öneri, `ajans/ana-sayfa-arka-plan`)
+
+- Kemal (8 Aralık): "Bordo gibi bir renk sanırım o ya da koyu pembe, onunla ilgili bir sorun yok ama filigranlar falan çok kötü, Lite yazısı özensiz." Seçtiği yol: ajans kodla 2–3 taslak hazırlar, Kemal seçer.
+- Zemin rengi dokunulmadı (0.23'teki ışıklı mor). Bugünkü desen (külah, yıldız, nokta) giriş ekranında yalnız bir kez, sol üstte görünüyordu (tekrar etmiyordu); taslaklarda desen düzenli tekrar eder.
+- **A, sade:** çok ince nokta dokusu, şekil yok. "Lite" düz sarı rozet.
+- **B, dondurma ve kepçe:** ince çizgiyle külah ve kepçe, seyrek, çapraz düzenle tekrar eder; çok soluk. "Lite" A'daki gibi.
+- **C, dalga ve çapa:** yatay ince dalga çizgileri, aralarında seyrek çapa (liman). "Lite" koyu mor zeminde ince sarı çizgili etiket, sarı yazı.
+- "Lite" yazısı aynı (yeni logo, yeni ad yok). İşçilik: eğiklik kalktı; yazı rozetin tam ortasında (iç boşluk eşit), harf aralığı düzenli, kalın kahve hat yerine ince mor hat, keskin kenar.
+- Kontrast (WCAG oranı): "Lite" A/B mor yazı sarı rozet 7,5; C sarı yazı koyu etiket en kötü yerde 6,7 (ikisi de 4,5 sınırının üstünde). Desen çizgisinin zemine karşıtlığı 1,09–1,23 (bugünkü desen 1,12–1,26), yani daha soluk. Düğmeler değişmedi: krem düğmede mor yazı 11,2; krem düğme ile çevresindeki en açık zemin 5,5–6,0 (bugün 6,4).
+- Deneme anahtarı: adresin sonuna `?arkaPlan=a|b|c` (`src/arkaPlan.ts`); yazılmazsa bugünkü hâl. Kemal seçince o varsayılan olur, anahtar ve öbür taslaklar silinir. Bölümler ekranı ve oyun ekranının zemini bu işin dışında.
+- Görüntüler (390×844, 360×640) ve yan yana karşılaştırma: `docs/ekran/ana-sayfa-arka-plan/karsilastirma.png`. Bilgisayarda telefon boyunda denendi; gerçek telefonda denenmedi.
+
 ### 0.67 Nasıl oynanır ve mağaza hazırlığı (Mesai Modu, 8 Aralık 2026; öneri, `ajans/magaza-hazirligi`)
 
 - Çıkış tablosunun (`docs/cikis-hazirlik.json`) Kemal kararı gerektirmeyen "yarım / yok" maddeleri. Kemal'in kararı olanlara (ses kaynağı, veri sorumlusu, destek e-postası, emeği geçenler, hukuki kontrol, renk körlüğü, yakınlaştırma) dokunulmadı.

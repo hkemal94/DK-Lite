@@ -3114,3 +3114,54 @@ button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
 .nasil-liste li { counter-increment: nasil; position: relative; padding-left: 34px; font-size: 13.5px; line-height: 1.45; color: #4a3258; min-height: 24px; }
 .nasil-liste li::before { content: counter(nasil); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--mor); color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
 .yazi-buyuk .nasil-liste li { font-size: 15.5px; }
+
+/* ---------- Ana sayfa arka planı: üç taslak (Kemal, 8 Aralık 2026; öneri, ajans/ana-sayfa-arka-plan) ----------
+   Kemal: "filigranlar falan çok kötü, Lite yazısı özensiz". Zemin rengi bugünküyle aynı (.desenli'deki ışıklı mor);
+   değişen yalnız desen ve "Lite" etiketinin işçiliği. Deneme anahtarı ?arkaPlan=a|b|c (src/arkaPlan.ts); anahtar
+   yoksa bugünkü hâl. Desenler ajansın kendi çizimi (docs/lisanslar.md). Bugünkü hâlde desen .giris'teki
+   no-repeat yüzünden yalnız bir kez, sol üstte görünüyor; taslaklarda desen düzenli tekrar eder. */
+/* A: sade. Çok ince nokta dokusu; şekil yok. */
+.giris.desenli[data-arka-plan="a"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Ccircle cx='3.5' cy='3.5' r='0.8' fill='%23ffffff' fill-opacity='0.07'/%3E%3Ccircle cx='10.5' cy='10.5' r='0.8' fill='%23ffffff' fill-opacity='0.07'/%3E%3C/svg%3E"), radial-gradient(ellipse 90% 60% at 50% 34%, #b27fe0 0%, #8a4cbc 38%, #5e2b86 78%, #4e2470 100%);
+  background-size: 14px 14px, 100% 100%;
+  background-position: center top, center;
+  background-repeat: repeat, no-repeat;
+}
+/* B: dondurma külahı ve kepçe; ince çizgi, seyrek, düzenli tekrar, çok düşük görünürlük. */
+.giris.desenli[data-arka-plan="b"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(38 44) rotate(-12)'%3E%3Ccircle cx='0' cy='-9' r='9'/%3E%3Cpath d='M-9 -3 L0 20 L9 -3'/%3E%3Cpath d='M-5 4 L5 4 M-3 10 L3 10'/%3E%3C/g%3E%3Cg transform='translate(112 118) rotate(28)'%3E%3Cpath d='M-8 0 A8 8 0 0 0 8 0 Z'/%3E%3Cpath d='M0 0 L0 -6 M0 -6 L0 -22' /%3E%3Crect x='-2.5' y='-30' width='5' height='9' rx='2.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"), radial-gradient(ellipse 90% 60% at 50% 34%, #b27fe0 0%, #8a4cbc 38%, #5e2b86 78%, #4e2470 100%);
+  background-size: 150px 150px, 100% 100%;
+  background-position: center top, center;
+  background-repeat: repeat, no-repeat;
+}
+/* C: ada teması. Yatay dalga çizgileri ve aralarında seyrek çapa (liman). */
+.giris.desenli[data-arka-plan="c"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='264' viewBox='0 0 240 264'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.07' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(60 44)'%3E%3Ccircle cx='0' cy='-15' r='3.2'/%3E%3Cpath d='M0 -12 L0 13'/%3E%3Cpath d='M-6 -6 L6 -6'/%3E%3Cpath d='M-12 4 Q-10 13 0 13 Q10 13 12 4'/%3E%3Cpath d='M-12 4 L-14 7 M12 4 L14 7'/%3E%3C/g%3E%3Cg transform='translate(180 176)'%3E%3Ccircle cx='0' cy='-15' r='3.2'/%3E%3Cpath d='M0 -12 L0 13'/%3E%3Cpath d='M-6 -6 L6 -6'/%3E%3Cpath d='M-12 4 Q-10 13 0 13 Q10 13 12 4'/%3E%3Cpath d='M-12 4 L-14 7 M12 4 L14 7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='44' viewBox='0 0 120 44'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.07' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M0 22 Q15 16 30 22 T60 22 T90 22 T120 22'/%3E%3C/g%3E%3C/svg%3E"), radial-gradient(ellipse 90% 60% at 50% 34%, #b27fe0 0%, #8a4cbc 38%, #5e2b86 78%, #4e2470 100%);
+  background-size: 240px 264px, 120px 44px, 100% 100%;
+  background-position: center top, center top, center;
+  background-repeat: repeat, repeat, no-repeat;
+}
+/* "Lite" etiketinin işçiliği: yazı aynı; eğiklik, düzensiz iç boşluk ve kalın hat kalktı. Yazı tam ortada,
+   aralığı düzenli, kenarı keskin. A ve B: düz sarı rozet. C: ince sarı çizgili etiket. */
+.giris[data-arka-plan] .giris-lite {
+  right: 3%;
+  bottom: 6%;
+  transform: none;
+  padding: 5px 13px 4px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  -webkit-font-smoothing: antialiased;
+  background: var(--sari);
+  color: var(--mor);
+  border: 2px solid var(--mor);
+  box-shadow: 0 2px 0 rgba(40, 14, 60, 0.35);
+}
+.giris[data-arka-plan="c"] .giris-lite {
+  background: rgba(46, 18, 70, 0.72);
+  color: var(--sari);
+  border: 1.5px solid var(--sari);
+  box-shadow: none;
+}
