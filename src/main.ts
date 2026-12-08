@@ -12,6 +12,7 @@ import '@fontsource/poppins/latin-ext-800.css';
 import './stil.css';
 import { Oyun } from './oyun';
 import { dilAl } from './dil';
+import { muzikGuncelle } from './ses';
 
 document.documentElement.lang = dilAl();
 
@@ -47,3 +48,7 @@ document.addEventListener(
   { passive: false },
 );
 document.addEventListener('dblclick', (e) => e.preventDefault(), { passive: false });
+
+// Müzik (src/ses.ts): tarayıcı ilk dokunuştan önce ses açmaz; ilk dokunuşta bir kez denenir.
+// Bugün müzik dosyası yok, hiçbir şey çalmaz.
+document.addEventListener('pointerdown', () => muzikGuncelle(), { once: true, capture: true });

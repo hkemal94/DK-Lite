@@ -63,6 +63,12 @@ const DURUMLAR = [
   ['giris', kayitKur(), null, 600],
   ['gunluk-odul', kayitKur({ gunlukAlindi: false }), null, 800],
   ['ayarlar', kayitKur(), 'o.ayarlarAc()', 400],
+  // Çıkışa hazırlık (8 Aralık 2026): Hakkında, hukuki metin, lisanslar; yazı boyu "Büyük".
+  ['ayarlar-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.ayarlarAc()', 400],
+  ['hakkinda', kayitKur(), 'o.hakkindaAc()', 400],
+  ['hakkinda-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.hakkindaAc()', 400],
+  ['metin-gizlilik', kayitKur(), "o.metinSayfasiAc('gizlilik')", 400],
+  ['metin-lisanslar', kayitKur(), "o.metinSayfasiAc('lisanslar')", 400],
   ['album', kayitKur({ acik: 25 }), 'o.albumAc()', 500],
   ['bolumler-liman', kayitKur({ acik: 31, yildiz: 2, kadar: 30 }), "o.listeAc('giris')", 600],
   ['bolumler-ileri-kilit', kayitKur({ acik: 121, yildiz: 2, kadar: 120 }), "o.listeAc('giris')", 600],

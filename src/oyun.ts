@@ -111,6 +111,9 @@ import {
 import { etkinlikBittiMi, etkinlikKazanildi, etkinlikKazanilan } from './etkinlik';
 import { taklitTarih, taklitTarihAyarla } from './tarih';
 import { urunSimgesi } from './urunSimgesi';
+import { geriBildirim, muzikGuncelle, sesAyarlariniBagla, titret } from './ses';
+import { gorunumUygula } from './gorunum';
+import { DESTEK_EPOSTASI, hukukiSayfa, HUKUKI_SAYFALAR, type HukukiSayfaId } from './hukuki';
 import { ayarOku, ayarYaz, bolumKazanildi, hepsiBitti, kayitOku, ogreticiBitti, ogreticiBittiMi, sonsuzKazanildi, sonsuzOku, sonsuzSeriBitti, type Ayarlar, type Kayit } from './kayit';
 import { ayAdi, pulSayfasiCiz } from './pul/sayfa';
 import { buAy, kazanilanAylar } from './pul/kazanma';
@@ -247,6 +250,11 @@ const KAPAT_SVG =
   '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg>';
 const TEKRAR_SVG =
   '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M19.5 3.5v5h-5Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+// Ayarlar → Hakkında: satır sonundaki ok ve alt sayfanın geri oku (8 Aralık 2026).
+const SAG_OK_SVG =
+  '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const GERI_OK_SVG =
+  '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ILERI_SVG =
   '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // Aceleci müşterinin şimşeği ve kilitli sütunun kilidi (ekibin basit çizimleri).
@@ -509,6 +517,8 @@ export class Oyun {
   constructor(kok: HTMLElement) {
     this.kok = kok;
     this.ayarlar = ayarOku(ERIME_VARSAYILAN, ERIME_BICIMLERI.length);
+    sesAyarlariniBagla(this.ayarlar);
+    gorunumUygula(this.ayarlar);
     this.erimeSirasi = this.ayarlar.erime;
     // 0. bölüm eklenmeden önce oynamaya başlayanlarda "0. bölüm bitti" kaydı yok; ilerisi
     // açıksa bitmiş sayılır (Kemal, 9 Kasım: "devam et diyince 0. bölümden başlıyor").
@@ -886,39 +896,125 @@ export class Oyun {
     };
     // Başlık şeridi ve köşede kırmızı ✕ (Kemal, 5 Kasım: "Köşede ✕"); alttaki "Kapat" kalktı.
     kutu.append(pencereBaslik(t('Ayarlar')), kapatDugme('ayarlar-kapat', kapat));
-    const grup = (ad: string, secenekler: string[], secili: number, sec: (i: number) => void) => {
-      const g = document.createElement('div');
-      g.className = 'ayar-grup';
-      const etiket = document.createElement('div');
-      etiket.className = 'ayar-etiket';
-      etiket.textContent = ad;
+    // İçerik kendi içinde kayar (küçük telefonda, büyük yazıda); başlık ve ✕ yerinde kalır.
+    const icerik = document.createElement('div');
+    icerik.className = 'ayar-icerik';
+    kutu.appendChild(icerik);
+    // Çıkışa hazırlık (8 Aralık 2026; tasarım belgesi 0.65): gruplu, kompakt ayarlar. Her grubun
+    // başlığı ve içinde satırlar; satırda solda ad, sağda seçenekler (uzun seçenekler alt satıra iner).
+    // Tek ayarlı grupta (Titreşim, Dil) başlık ayrı satır olmaz, satırın adı olur (kompakt).
+    const grup = (ad: string | null, ...satirlar: HTMLElement[]) => {
+      const g = document.createElement('section');
+      g.className = 'ayar-grup' + (ad ? '' : ' tek');
+      if (ad) {
+        const etiket = document.createElement('div');
+        etiket.className = 'ayar-etiket';
+        etiket.textContent = ad;
+        g.appendChild(etiket);
+      }
+      g.append(...satirlar);
+      return g;
+    };
+    // bicim 'alta': seçenekler adın altına iner (üç seçenekli satırlar).
+    const satir = (ad: string | null, secenekler: string[], secili: number, sec: (i: number) => void, bicim: '' | 'alta' = '') => {
+      const r = document.createElement('div');
+      r.className = 'ayar-satir' + (bicim ? ` ${bicim}` : '');
+      if (ad) {
+        const y = document.createElement('span');
+        y.className = 'ayar-satir-ad';
+        y.textContent = ad;
+        r.appendChild(y);
+      }
       const sira = document.createElement('div');
       sira.className = 'ayar-secenekler';
+      if (ad) sira.setAttribute('aria-label', ad);
       secenekler.forEach((yazi, i) => {
         const d = document.createElement('button');
         d.className = 'ayar-secenek' + (i === secili ? ' secili' : '');
         d.textContent = yazi;
+        d.setAttribute('aria-pressed', String(i === secili));
         d.addEventListener('click', () => {
           sec(i);
           this.ayarlarAc(); // seçimi göstermek için yeniden çizilir
         });
         sira.appendChild(d);
       });
-      g.append(etiket, sira);
-      return g;
+      r.appendChild(sira);
+      return r;
     };
-    kutu.append(
-      grup(t('Bozulma'), ERIME_BICIMLERI.map((b) => b.yazi), this.erimeSirasi, (i) => this.erimeSec(i)),
-      grup(t('Titreşim'), [t('Açık'), t('Kapalı')], this.ayarlar.titresim ? 0 : 1, (i) => {
-        this.ayarlar.titresim = i === 0;
-        ayarYaz(this.ayarlar);
-      }),
+    const acikKapali = [t('Açık'), t('Kapalı')];
+    const kaydet = () => {
+      ayarYaz(this.ayarlar);
+      gorunumUygula(this.ayarlar);
+      muzikGuncelle();
+    };
+    // Ses seviyesi: kaydırma çubuğu; bırakınca saklanır (her adımda yeniden çizilmez).
+    const seviye = document.createElement('div');
+    seviye.className = 'ayar-satir';
+    const seviyeAd = document.createElement('span');
+    seviyeAd.className = 'ayar-satir-ad';
+    seviyeAd.textContent = t('Ses seviyesi');
+    const kaydir = document.createElement('input');
+    kaydir.type = 'range';
+    kaydir.min = '0';
+    kaydir.max = '100';
+    kaydir.step = '5';
+    kaydir.id = 'ayar-ses-seviyesi';
+    kaydir.className = 'ayar-kaydir';
+    kaydir.value = String(this.ayarlar.sesSeviyesi);
+    kaydir.setAttribute('aria-label', t('Ses seviyesi'));
+    kaydir.addEventListener('input', () => {
+      this.ayarlar.sesSeviyesi = Number(kaydir.value);
+      muzikGuncelle();
+    });
+    kaydir.addEventListener('change', kaydet);
+    seviye.append(seviyeAd, kaydir);
+    // Titreşim notu: web'de iPhone Safari titreşimi desteklemez.
+    const titresimNot = document.createElement('div');
+    titresimNot.className = 'ayar-not';
+    titresimNot.textContent = t("Web'de iPhone (Safari) titreşimi desteklemez.");
+    // Hakkında: tek alt sayfa.
+    const hakkinda = document.createElement('button');
+    hakkinda.className = 'ayar-git';
+    hakkinda.id = 'ayarlar-hakkinda';
+    hakkinda.innerHTML = `<span></span>${SAG_OK_SVG}`;
+    hakkinda.querySelector('span')!.textContent = t('Hakkında');
+    hakkinda.addEventListener('click', () => this.hakkindaAc());
+    icerik.append(
+      grup(t('Ses'),
+        satir(t('Müzik'), acikKapali, this.ayarlar.muzik ? 0 : 1, (i) => { this.ayarlar.muzik = i === 0; kaydet(); }),
+        satir(t('Efektler'), acikKapali, this.ayarlar.efekt ? 0 : 1, (i) => { this.ayarlar.efekt = i === 0; kaydet(); }),
+        seviye,
+      ),
+      grup(null,
+        satir(t('Titreşim'), acikKapali, this.ayarlar.titresim ? 0 : 1, (i) => {
+          this.ayarlar.titresim = i === 0;
+          kaydet();
+          if (this.ayarlar.titresim) titret('dokunma'); // açınca küçük bir örnek
+        }),
+        titresimNot,
+      ),
+      grup(t('Görünüm'),
+        satir(t('Yazı boyu'), [t('Normal'), t('Büyük')], this.ayarlar.yaziBoyu === 'buyuk' ? 1 : 0, (i) => {
+          this.ayarlar.yaziBoyu = i === 1 ? 'buyuk' : 'normal';
+          kaydet();
+        }),
+        satir(t('Animasyonları azalt'), [t('Sistem'), t('Açık'), t('Kapalı')], ['sistem', 'azalt', 'normal'].indexOf(this.ayarlar.animasyon), (i) => {
+          this.ayarlar.animasyon = (['sistem', 'azalt', 'normal'] as const)[i];
+          kaydet();
+        }, 'alta'),
+      ),
+      grup(null,
+        satir(t('Bozulma'), ERIME_BICIMLERI.map((b) => b.yazi), this.erimeSirasi, (i) => this.erimeSec(i), 'alta'),
+      ),
       // Dil (Kemal, 9 Kasım): seçince oyun yeni dilde yeniden açılır.
-      grup(t('Dil'), ['Türkçe', 'English'], dilAl() === 'tr' ? 0 : 1, (i) => {
-        const yeni = i === 0 ? 'tr' : 'en';
-        if (yeni !== dilAl()) dilSec(yeni);
-      }),
-      this.surumSatiri(),
+      grup(null,
+        satir(t('Dil'), ['Türkçe', 'English'], dilAl() === 'tr' ? 0 : 1, (i) => {
+          const yeni = i === 0 ? 'tr' : 'en';
+          if (yeni !== dilAl()) dilSec(yeni);
+        }),
+      ),
+      hakkinda,
     );
     // Gizli deneme anahtarı açıksa küçük satır (Kemal, 5 Aralık 2026; src/deneme.ts).
     if (denemeAcikMi()) {
@@ -938,7 +1034,7 @@ export class Oyun {
         this.ayarlarAc();
       });
       d.append(yazi, kapatD);
-      kutu.appendChild(d);
+      icerik.appendChild(d);
       // Deneme tarihi (tasarım belgesi 0.63): aylık temayı ve etkinliği başka bir günde görmek için.
       // Yalnız günü değiştirir; "Bugün" telefonun tarihine döner (src/tarih.ts).
       const tr = document.createElement('div');
@@ -970,7 +1066,7 @@ export class Oyun {
         yenile();
       });
       tr.append(tYazi, giris, bugunD);
-      kutu.appendChild(tr);
+      icerik.appendChild(tr);
     }
     this.ayarlarEl.appendChild(kutu);
   }
@@ -988,6 +1084,92 @@ export class Oyun {
       if (surumDokunusu() && !denemeAcikMi()) this.denemeKoduPenceresi();
     });
     return d;
+  }
+
+  // Alt sayfa kabı: Ayarlar'ın yerine açılır; köşede geri (bir üst sayfa) ve ✕ (Ayarlar kapanır).
+  private altSayfa(baslik: string, geri: () => void, ekSinif: string): HTMLDivElement {
+    this.ayarlarEl.className = 'son ayarlar';
+    this.ayarlarEl.innerHTML = '';
+    const kutu = document.createElement('div');
+    kutu.className = `son-kutu ayar-kutu pencere ${ekSinif}`;
+    const geriD = document.createElement('button');
+    geriD.className = 'kose-dugme yuvarlak mor geri-x';
+    geriD.id = 'ayarlar-geri';
+    geriD.setAttribute('aria-label', t('Geri'));
+    geriD.innerHTML = GERI_OK_SVG;
+    geriD.addEventListener('click', geri);
+    kutu.append(pencereBaslik(baslik), geriD, kapatDugme('ayarlar-kapat', () => {
+      this.ayarlarEl.className = 'son ayarlar gizli';
+      this.ayarlarEl.innerHTML = '';
+    }));
+    const icerik = document.createElement('div');
+    icerik.className = 'ayar-icerik';
+    kutu.appendChild(icerik);
+    this.ayarlarEl.appendChild(kutu);
+    return icerik;
+  }
+
+  // Hakkında (çıkışa hazırlık, 8 Aralık 2026; tasarım belgesi 0.65): sürüm, Kems Company, hukuki
+  // metinler, lisanslar, destek e-postası. Sürüm satırının gizli deneme anahtarı burada sürer.
+  private hakkindaAc() {
+    const kutu = this.altSayfa(t('Hakkında'), () => this.ayarlarAc(), 'hakkinda-kutu');
+    const sirket = document.createElement('div');
+    sirket.className = 'hakkinda-sirket';
+    sirket.textContent = 'Kems Company'; // özel ad
+    const liste = document.createElement('div');
+    liste.className = 'hakkinda-liste';
+    for (const id of HUKUKI_SAYFALAR) {
+      const d = document.createElement('button');
+      d.className = 'ayar-git';
+      d.id = `hakkinda-${id}`;
+      d.innerHTML = `<span></span>${SAG_OK_SVG}`;
+      d.querySelector('span')!.textContent = hukukiSayfa(id).baslik;
+      d.addEventListener('click', () => this.metinSayfasiAc(id));
+      liste.appendChild(d);
+    }
+    // Destek e-postası: Kemal verince yazılır (şirket kurulmadı).
+    const destek = document.createElement('div');
+    destek.className = 'destek-satir';
+    const dAd = document.createElement('span');
+    dAd.textContent = t('Destek');
+    const dDeger = document.createElement('b');
+    dDeger.textContent = DESTEK_EPOSTASI;
+    destek.append(dAd, dDeger);
+    kutu.append(sirket, liste, destek, this.surumSatiri());
+  }
+
+  // Hukuki metin ya da lisanslar: kaydırılan düz metin; Geri Hakkında'ya döner.
+  private metinSayfasiAc(id: HukukiSayfaId) {
+    const sayfa = hukukiSayfa(id);
+    const kutu = this.altSayfa(sayfa.baslik, () => this.hakkindaAc(), 'metin-kutu');
+    kutu.parentElement!.dataset.sayfa = id;
+    const govde = document.createElement('div');
+    govde.className = 'metin-govde';
+    if (sayfa.taslak) {
+      const isaret = document.createElement('div');
+      isaret.className = 'metin-taslak';
+      isaret.textContent = sayfa.taslak;
+      govde.appendChild(isaret);
+    }
+    for (const b of sayfa.bolumler) {
+      if (b.baslik) {
+        const h = document.createElement('h3');
+        h.textContent = b.baslik;
+        govde.appendChild(h);
+      }
+      for (const p of b.paragraflar) {
+        const e = document.createElement('p');
+        e.textContent = p;
+        govde.appendChild(e);
+      }
+    }
+    if (sayfa.not) {
+      const n = document.createElement('p');
+      n.className = 'metin-not';
+      n.textContent = sayfa.not;
+      govde.appendChild(n);
+    }
+    kutu.appendChild(govde);
   }
 
   // Küçük kod penceresi: 4 haneli kod; doğruysa bu telefon deneme olur.
@@ -1079,7 +1261,8 @@ export class Oyun {
       return;
     }
     if (!this.ayarlarEl.classList.contains('gizli')) {
-      this.ayarlarEl.querySelector<HTMLButtonElement>('#ayarlar-kapat')?.click();
+      // Alt sayfada (Hakkında, metin sayfası) geri tuşu bir üst sayfaya döner.
+      this.ayarlarEl.querySelector<HTMLButtonElement>('#ayarlar-geri, #ayarlar-kapat')?.click();
       return;
     }
     if (this.listeAcik) {
@@ -2534,13 +2717,7 @@ export class Oyun {
     this.dondurmaciEl.classList.remove('tepki');
     void this.dondurmaciEl.offsetWidth;
     this.dondurmaciEl.classList.add('tepki');
-    if (this.ayarlar.titresim && 'vibrate' in navigator) {
-      try {
-        navigator.vibrate(15);
-      } catch {
-        // Titreşim yoksa sessizce geçilir.
-      }
-    }
+    geriBildirim('dokunma');
     grup.forEach((i, j) => {
       if (gidenler[j] > 0) this.sutundanBanda(i, gidenler[j], bosYuvalar);
     });
@@ -2745,6 +2922,8 @@ export class Oyun {
               my.durum = 'bitti';
               my.bittigiAn = an;
               this.karsilanan++;
+              // Eşleşme: isteği tamam; ses (dosya gelince) ve ayarda açıksa kısa titreşim (8 Aralık 2026).
+              geriBildirim('eslesme');
               // İsteği tamam: başının üstünde kalp.
               this.ucanYazi(mp.x, mp.y + 24, KALP_SVG, 'ucan-kalp');
               // Aceleci müşteri ek puan getirir (yıldız hesabına girmez, seri ek puanı gibi).
@@ -2912,6 +3091,8 @@ export class Oyun {
     this.sonEl.innerHTML = '';
     const kazandi = sonuc === 'kazandin';
     const no = this.bolum.no;
+    // Kazanma: ses (dosya gelince) ve ayarda açıksa titreşim (8 Aralık 2026).
+    if (kazandi) geriBildirim('kazanma');
     // Sonsuz bölüm (tasarım belgesi 0.50): no aşamadır; numaralı kayda, yıldız parasına ve kilide girmez.
     const sonsuz = this.sonsuz;
     // Günlük bölüm (tasarım belgesi 0.55): no -1; numaralı kayda, seriye, sandığa ve paraya girmez.

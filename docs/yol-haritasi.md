@@ -13,6 +13,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 8 Aralık (öneri; `ajans/cikis-hazirligi`; tasarım belgesi 0.65): **çıkışa hazırlık** (Kemal; Ajan Kolu iletti). Ayarlar gruplu ve kompakt: Ses (Müzik, Efektler, Ses seviyesi), Titreşim (iPhone notuyla), Görünüm (Yazı boyu Normal / Büyük, Animasyonları azalt Sistem / Açık / Kapalı), Bozulma, Dil, Hakkında. **Hakkında** sayfası: Kems Company, Gizlilik politikası, Kullanım koşulları, KVKK aydınlatma metni (üçü "TASLAK · hukuki kontrol bekliyor"; veri sorumlusu ve destek e-postası `[Kemal: …]`), Lisanslar ve emeği geçenler, Destek, Sürüm (gizli deneme anahtarı burada). Hukuki metinler herkese açık adreste de: `gizlilik.html`, `kosullar.html`, `kvkk.html` (Türkçe ve İngilizce). Ses altyapısı hazır ama dosya yok (oyun sessiz); titreşim eşleşmede ve kazanmada da (desenler DENEME). Derlemeye eksik İngilizce çeviri denetimi. Renk körlüğü desteği yok (açık soru). Tarayıcı yakınlaştırması oyunda kapalı kaldı (0.42 ile çelişki, açık soru). Durumlar `docs/cikis-hazirlik.json`'da. Oynanış değişmedi. Bilgisayarda telefon boyunda denendi; gerçek telefonda denenmedi.
 - 8 Aralık (öneri; `ajans/ozel-gunler-2028`; tasarım belgesi 0.63): **dini bayram teyidi ve 2028 takvimi** (Kemal: "hepsini başlat"). 2027'nin Ramazan (9–11 Mart) ve Kurban (16–19 Mayıs) tarihleri Diyanet takvimiyle karşılaştırıldı, doğru; notları "teyit edildi" oldu. 2028'in 19 özel günü eklendi (Sevgililer Günü'nden 1 Ocak 2029 yılbaşına; Ramazan 26–28 Şubat, Kurban 5–8 Mayıs: hesaplama, Diyanet ilanıyla kesinleşir; Anneler Günü 14 Mayıs, Babalar Günü 18 Haziran). Çakışma kuralı aynı: 6 Mayıs 2028'de Hıdırellez Kurban'ın önüne geçer, Kurban 4–5 ve 7–9 Mayıs'ta açık. Ekran denetimine 3 durum (sorun 0). Gerçek telefonda denenmedi.
 - 7 Aralık (öneri; `ajans/surum-1-0`; tasarım belgesi 0.64): **Sürüm 1.0** (Kemal: "Hepsi önerildiği gibi"). 49 DENEME değeri olduğu gibi onaylı (sayılar değişmedi, işaretler "onaylı" oldu). Ayarlar'daki Sürüm satırı "1.0". Sonuç penceresindeki teşekkür satırı yer tutucusu kalktı (ekranda yoktu). Oyun sessiz çıkar; gizli deneme anahtarı kalır. **Pullar Ocak 2027'den başlar:** onaylı 4 pul bir yıl ötelendi (Ekim–Aralık 2027 ve 2027'nin son çeyreğinin büyük pulu); Ocak–Eylül 2027 pulları henüz yok, boş çerçeve. Günlük Bölüm takvimi Ekim 2026'dan sürer; 2026'nın aylarında pul kutusu görünmez. Belge künyeyle uyumlu (dükkân 2020, sahibi Eylül Alimyeri). Bilgisayarda tarayıcıda denendi; **gerçek telefonda denenmedi** (aşağıda "Sürüm 1.0", telefon turu).
 - 5 Aralık gece (öneri; `ajans/etkinlik-tema-adlari`; tasarım belgesi 0.63): **19 etkinlik temasının adları geldi** (Kemal: "Önerilenlerin hepsi girsin"; beğenmediğini sonra değiştirir). Yer tutucuların yerine Oyun Tasarımcısı'nın önerdiği adlar ve İngilizceleri (ör. Yılbaşı "Yıl Dönerken", Sevgililer Günü "İki Kaşık", Deniz şenliği "Liman Akşamı"); etkinlik penceresinde, "Yeni tema!" penceresinde ve Mağaza → Temalar'da. Adların hepsi iki telefon boyunda ve iki dilde sığıyor (bilgisayarda ölçüldü, yazı boyu değişmedi). Oynanış değişmedi. Gerçek telefonda denenmedi.
@@ -93,7 +94,7 @@ alttaki "Geçmiş notlar" bölümüne taşındı.
 1.0 = webde bitmiş oyun: yer tutucusuz, sayılar onaylı. Mağaza sürümü sonra.
 
 - Yapıldı (öneri, `ajans/surum-1-0`): sayılar onaylı; Sürüm "1.0"; teşekkür satırı yer tutucusu kalktı; pullar 2027'ye; belge düzeltmeleri.
-- **Kalan: Kemal'in telefon turu** (15–20 dakika; ana daldaki web adresinden; 500'den sonraki bölümler için gizli deneme anahtarı, Ayarlar → Sürüm satırına 7 dokunuş, kodu Kems verir):
+- **Kalan: Kemal'in telefon turu** (15–20 dakika; ana daldaki web adresinden; 500'den sonraki bölümler için gizli deneme anahtarı, Ayarlar → Hakkında → Sürüm satırına 7 dokunuş, kodu Kems verir):
   1. Giriş ekranı: logo, düğmeler ve Aralık'ın süsü sığıyor mu; can ve para okunuyor mu.
   2. 0. ve 1.–3. bölüm: dokunma, bant, müşteri, sonuç penceresi, yıldızlar.
   3. 10. bölüm (çok zor): sandık ve kalp.
@@ -103,7 +104,7 @@ alttaki "Geçmiş notlar" bölümüne taşındı.
   7. Deneme anahtarıyla 511, 541, 571, 591: yön oku, bağlı sütun, oklu sipariş anlaşılıyor mu; 591 çok mu zor.
   8. Albüm: dört sekme; Pullar 2027'den başlıyor mu; 20 lokasyon kartı sığıyor mu.
   9. Mağaza: tema alınca zemin değişiyor, para düşüyor mu.
-  10. Ayarlar: Sürüm "1.0"; titreşim, dil, "Deneme tarihi" ile başka aya geçince tema.
+  10. Ayarlar: titreşim (dokununca, müşteri tamamlanınca, kazanınca), Yazı boyu "Büyük", Animasyonları azalt, dil; Hakkında → Sürüm "1.0", hukuki metinler; "Deneme tarihi" ile başka aya geçince tema.
   11. Ana ekrana ekle: ikon ve "DK Lite" adıyla tam ekran (iPhone ve Android ayrı).
 - Takılan olursa yalnız o grubun sayısı değişir.
 - Ayrıca kalan: Ocak–Eylül 2027 pulları (İllüstratör çizer, Kemal onaylar). Dini bayram teyidi ve 2028'in özel günleri geldi (8 Aralık).
@@ -463,6 +464,7 @@ Not (5 Kasım 2026): sandık, market, altın ve yeni malzeme kazanma artık "Ner
 - Örnek oyuna benzerlik denetimi: görsel, karakter, ad, ekran düzeni birebir kopya değil.
 - Bütün yazıların ve haritanın kanon ve marka denetimi (kanonda olmayan Düzada bilgisi yok).
 - Mağaza ve dil seçenekleri: [Kemal].
+- Çıkışa hazırlık (8 Aralık 2026; 0.65; durumlar `docs/cikis-hazirlik.json`): hukuki metinlerin kontrolü, veri sorumlusu ve destek e-postası; veri güvenliği formu / gizlilik etiketleri, yaş derecelendirmesi, mağaza açıklaması ve mağaza boyutlu görseller; renk körlüğü; sesler.
 
 ## Kemal'in kararını bekleyenler
 
@@ -473,10 +475,13 @@ Açık:
 - Ocak–Eylül 2027 pulları (0.64).
 - Gerçek parayla can satışı: fiyat, paket, mağaza (yayın döneminde).
 - Açıklama, fikir notları, karakter adları, ürün adları; müzik.
+- Çıkışa hazırlık (0.65): renk körlüğü (topa şekil ya da desen; Kemal'in); tarayıcı yakınlaştırması açılsın mı (0.42 ile çelişki); veri sorumlusu ve destek e-postası; emeği geçenler; ses dosyalarının kaynağı.
 
 ## Kemal'e sorular
 
-Açık soru yok. Yol yönü, Merkez, haritanın duruşu ve hızlandırma katı soruları kapandı (Kemal, 22 Ekim akşamı; tasarım belgesi 0.12).
+Çıkışa hazırlıktan (8 Aralık 2026; tasarım belgesi 7. bölüm): renk körlüğü için topa şekil ya da desen konsun mu; oyunda tarayıcı yakınlaştırması açılsın mı (0.42'de kapatılmıştı); veri sorumlusu ve destek e-postası.
+
+Önceki sorular kapandı. Yol yönü, Merkez, haritanın duruşu ve hızlandırma katı soruları kapandı (Kemal, 22 Ekim akşamı; tasarım belgesi 0.12).
 
 Yıldız sorusu 7 Aralık 2026'da kapandı (1.0: puana göre, olduğu gibi).
 
