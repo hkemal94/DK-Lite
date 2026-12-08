@@ -1,0 +1,249 @@
+{
+ "oyun": "DK Lite",
+ "denetim": "2026-12-08",
+ "gruplar": [
+  {
+   "id": "menuler",
+   "ad": "Menüler",
+   "maddeler": [
+    {
+     "id": "anaEkran",
+     "ad": "Ana ekran",
+     "durum": "var",
+     "not": "Giriş ekranı (oyun.ts: Başla, Bölümler, Albüm, Günlük bölüm, Etkinlik, Mağaza); docs/ekran-goruntuleri/telefon-11-11-giris.png"
+    },
+    {
+     "id": "ayarlar",
+     "ad": "Ayarlar",
+     "durum": "var",
+     "not": "Gruplu ve kompakt (tasarım belgesi 0.65, ajans/cikis-hazirligi): Ses (Müzik, Efektler, Ses seviyesi) · Titreşim (iPhone Safari notu) · Görünüm (Yazı boyu, Animasyonları azalt) · Bozulma · Dil · Hakkında; içerik pencerede kayar. Tema ayarı yok, temalar Mağaza'da. docs/ekran/cikis-hazirligi/ayarlar-390x844.png"
+    },
+    {
+     "id": "duraklat",
+     "ad": "Duraklat",
+     "durum": "var",
+     "not": "Köşede duraklat düğmesi (oyun.ts duraklatEl, aria-label Duraklat); menü: Devam Et, Baştan Başla, Bölümler, Ana Sayfa; oyunun kendi saati durur, geri tuşu da duraklatır"
+    },
+    {
+     "id": "nasilOynanir",
+     "ad": "Nasıl oynanır",
+     "durum": "yarim",
+     "not": "Ayrı Nasıl oynanır ekranı yok; 0. öğretici bölüm + el işareti var (oyun.ts ogretici, tasarım belgesi 0.x); belgede \"nasıl oynanır gösterimi yayına yakın yapılacak\" diye ertelenmiş"
+    },
+    {
+     "id": "hakkinda",
+     "ad": "Hakkında / künye",
+     "durum": "var",
+     "not": "Ayarlar → Hakkında (tasarım belgesi 0.65, ajans/cikis-hazirligi): Kems Company, Gizlilik politikası, Kullanım koşulları, KVKK aydınlatma metni, Lisanslar ve emeği geçenler, Destek, Sürüm 1.0 (gizli deneme anahtarı burada). docs/ekran/cikis-hazirligi/hakkinda-390x844.png"
+    }
+   ]
+  },
+  {
+   "id": "sesler",
+   "ad": "Sesler",
+   "maddeler": [
+    {
+     "id": "muzik",
+     "ad": "Müzik",
+     "durum": "yarim",
+     "not": "Altyapı ve ayar var (src/ses.ts, tasarım belgesi 0.65, ajans/cikis-hazirligi): müzik kanalı, aç-kapa, seviye; ilk dokunuşta başlar. Müzik dosyası yok (MUZIK_DOSYALARI boş, DENEME): oyun sessiz (0.64). Kaynak Kemal'in"
+    },
+    {
+     "id": "dokunmaSesi",
+     "ad": "Dokunma / kart sesi",
+     "durum": "yarim",
+     "not": "Olay bağlı (sütuna dokununca efektCal('dokunma')); ses dosyası yok (EFEKT_DOSYALARI.dokunma boş, DENEME). Kaynak Kemal'in, lisanslar.md'ye girer"
+    },
+    {
+     "id": "kazanmaSesi",
+     "ad": "Kazanma / ödül sesi",
+     "durum": "yarim",
+     "not": "Olay bağlı (bölüm kazanılınca efektCal('kazanma')); ses dosyası yok (EFEKT_DOSYALARI.kazanma boş, DENEME). Eşleşme sesi de bağlı (müşteri tamamlanınca)"
+    },
+    {
+     "id": "ayarMuzikEfektAyri",
+     "ad": "Müzik ve efekt ayrı aç-kapa",
+     "durum": "var",
+     "not": "Ayarlar → Ses: Müzik Açık/Kapalı, Efektler Açık/Kapalı (kayit.ts dk-lite-ayarlar: muzik, efekt); kapalı kanal hiçbir şey çalmaz"
+    },
+    {
+     "id": "sesSeviyesi",
+     "ad": "Ses seviyesi",
+     "durum": "var",
+     "not": "Ayarlar → Ses → Ses seviyesi kaydırma çubuğu (0–100, müzik ve efektin ortak seviyesi; dk-lite-ayarlar sesSeviyesi)"
+    }
+   ]
+  },
+  {
+   "id": "titresim",
+   "ad": "Titreşim",
+   "maddeler": [
+    {
+     "id": "dokunma",
+     "ad": "Dokunma titreşimi",
+     "durum": "var",
+     "not": "Sütuna dokununca titret('dokunma') 15 ms (src/ses.ts); iPhone Safari web'de desteklemez (Ayarlar'da notu var)"
+    },
+    {
+     "id": "eslesme",
+     "ad": "Eşleşme titreşimi",
+     "durum": "var",
+     "not": "Müşterinin isteği tamamlanınca (kalp) kısa çift titreşim [20,40,20] (src/ses.ts; desen DENEME); tarayıcıda denendi, gerçek telefonda denenmedi"
+    },
+    {
+     "id": "kazanma",
+     "ad": "Kazanma titreşimi",
+     "durum": "var",
+     "not": "Bölüm kazanılınca titreşim [40,60,40,60,80] (src/ses.ts; desen DENEME); tarayıcıda denendi, gerçek telefonda denenmedi"
+    },
+    {
+     "id": "ayardanKapatma",
+     "ad": "Ayardan kapatma",
+     "durum": "var",
+     "not": "Ayarlar → Titreşim Açık/Kapalı; kapalıyken dokunma, eşleşme, kazanma titreşimi çalmaz (dk-lite-ayarlar titresim)"
+    }
+   ]
+  },
+  {
+   "id": "erisilebilirlik",
+   "ad": "Erişilebilirlik",
+   "maddeler": [
+    {
+     "id": "yaziBoyu",
+     "ad": "Yazı boyu",
+     "durum": "var",
+     "not": "Ayarlar → Görünüm → Yazı boyu Normal / Büyük (tasarım belgesi 0.65, ajans/cikis-hazirligi): menü ve bilgi yazıları büyür, oyun alanı aynı. Tarayıcı yakınlaştırması oyunda kapalı kaldı (0.42, Kemal 9 Kasım: iPhone'da oyun büyüyordu); çıkış listesiyle çelişki, Kemal'e soru (tasarım belgesi 7). Hukuki sayfalarda yakınlaştırma açık"
+    },
+    {
+     "id": "renkKorlugu",
+     "ad": "Renk körlüğüne uygun",
+     "durum": "yok",
+     "not": "Toplar yalnız renkle ayrılıyor (harfler 0.15'te kalktı). Ayarlar'a seçenek konmadı: topa şekil ya da desen Kemal'in kararı (tasarım belgesi 7. bölüm, açık soru)"
+    },
+    {
+     "id": "animasyonAzalt",
+     "ad": "Animasyonları azalt",
+     "durum": "var",
+     "not": "Ayarlar → Görünüm → Animasyonları azalt: Sistem / Açık / Kapalı (tasarım belgesi 0.65, ajans/cikis-hazirligi; src/gorunum.ts, .hareket-az). Süs hareketleri durur, pencereler zıplamadan belirir; oynanışı anlatan hareketler ve ödül akışı aynı"
+    }
+   ]
+  },
+  {
+   "id": "kayit",
+   "ad": "Kayıt",
+   "maddeler": [
+    {
+     "id": "yerel",
+     "ad": "Yerel kayıt",
+     "durum": "var",
+     "not": "localStorage dk-lite-* (kayit, ayarlar, can, sonsuz, koleksiyon, gunluk-bolum, etkinlik, yardim, pul-acilislari, dil)"
+    },
+    {
+     "id": "bulut",
+     "ad": "Bulut kayıt",
+     "durum": "yok",
+     "not": "Hesap/bulut yok"
+    }
+   ]
+  },
+  {
+   "id": "dil",
+   "ad": "Dil",
+   "maddeler": [
+    {
+     "id": "tr",
+     "ad": "Türkçe",
+     "durum": "var",
+     "not": "Kaynak dil Türkçe; metinler oyun.ts içinde t('...') ile"
+    },
+    {
+     "id": "en",
+     "ad": "İngilizce",
+     "durum": "var",
+     "not": "src/dil.ts EN sözlüğü; derlemede araclar/ceviri-denetimi.mjs her t('…') Türkçe metninin, veriden gelen adların ve hukuki metinlerin İngilizcesini denetler, eksikse derleme durur (bugün eksik yok, 296 yazı)"
+    }
+   ]
+  },
+  {
+   "id": "hukuki",
+   "ad": "Hukuki",
+   "maddeler": [
+    {
+     "id": "gizlilikPolitikasi",
+     "ad": "Gizlilik politikası",
+     "durum": "yarim",
+     "not": "Taslak (\"TASLAK · hukuki kontrol bekliyor\"): oyunda Ayarlar → Hakkında ve herkese açık public/gizlilik.html (TR+EN; https://hkemal94.github.io/DK-Lite/gizlilik.html, ana dala birleşince). İçerik denetimdeki verilere göre. Eksik: hukuki kontrol, [Kemal: veri sorumlusu], [Kemal: destek e-postası]"
+    },
+    {
+     "id": "kvkk",
+     "ad": "KVKK aydınlatma metni",
+     "durum": "yarim",
+     "not": "Taslak: oyunda ve public/kvkk.html (TR+EN). Eksik: hukuki kontrol, [Kemal: veri sorumlusu] (şirket kurulmadı), [Kemal: destek e-postası]"
+    },
+    {
+     "id": "kullanimKosullari",
+     "ad": "Kullanım koşulları",
+     "durum": "yarim",
+     "not": "Taslak: oyunda ve public/kosullar.html (TR+EN). Eksik: hukuki kontrol, [Kemal: veri sorumlusu], [Kemal: destek e-postası]"
+    },
+    {
+     "id": "lisanslarEmegiGecenler",
+     "ad": "Lisanslar ve emeği geçenler",
+     "durum": "yarim",
+     "not": "Oyunda Ayarlar → Hakkında → Lisanslar ve emeği geçenler: Poppins OFL, Canva yapay zekâ çizimleri notu, pullar (yapay zekâ taslağı), logolar ve ikon Kems Company, Vite MIT, TypeScript Apache 2.0, ses yok. Eksik: emeği geçen kişiler [Kemal: emeği geçenler]; Canva yapay zekâ içerik koşullarının mağazada geçerliliği doğrulanmadı"
+    }
+   ]
+  },
+  {
+   "id": "magaza",
+   "ad": "Mağaza hazırlığı",
+   "maddeler": [
+    {
+     "id": "veriGuvenligiFormu",
+     "ad": "Veri güvenliği formu / gizlilik etiketleri",
+     "durum": "yok",
+     "not": "Form/taslak yok; mağaza sürümü sonraya bırakılmış"
+    },
+    {
+     "id": "yasDerecelendirme",
+     "ad": "Yaş derecelendirmesi",
+     "durum": "yok",
+     "not": "Yok"
+    },
+    {
+     "id": "magazaGorselleri",
+     "ad": "Mağaza görselleri",
+     "durum": "yarim",
+     "not": "docs/ekran-goruntuleri ve docs/ekran/* altında çok sayıda 390x844 / 360x640 görüntü var; mağaza öne çıkan görseli ve mağaza boyutlu set yok"
+    },
+    {
+     "id": "aciklama",
+     "ad": "Mağaza açıklaması",
+     "durum": "yok",
+     "not": "Mağaza açıklaması yazılmamış"
+    },
+    {
+     "id": "ikon",
+     "ad": "İkon",
+     "durum": "var",
+     "not": "public/ikon/ (1024, 512, 192, apple-touch, 32, 16, favicon.ico), araclar/ikon-boyutlari.py"
+    },
+    {
+     "id": "destekEposta",
+     "ad": "Destek e-postası",
+     "durum": "yarim",
+     "not": "Yeri hazır (Hakkında → Destek, hukuki metinler); adres yok: [Kemal: destek e-postası]"
+    }
+   ]
+  }
+ ],
+ "veriler": [
+  "localStorage (cihazda): dk-lite-kayit (açık bölüm, yıldızlar), dk-lite-ayarlar (bozulma biçimi, titreşim, müzik, efekt, ses seviyesi, yazı boyu, animasyon), dk-lite-can, dk-lite-sonsuz, dk-lite-koleksiyon (albüm, mağaza, para), dk-lite-gunluk-bolum, dk-lite-etkinlik, dk-lite-yardim (yardımcı adetleri, galibiyet serisi, günlük ödül tarihi), dk-lite-ogretici, dk-lite-pul-acilislari, dk-lite-dil, dk-lite-deneme-modu ve dk-lite-deneme-tarih (gizli deneme). Kanıt: src/kayit.ts, can.ts, koleksiyon.ts, yardim.ts, dil.ts, deneme.ts, tarih.ts",
+  "Ağ isteği yok: kodda fetch/XHR/dış adres yok; yazı tipi @fontsource/poppins paketten; görseller public/gorseller altında yerel",
+  "Analitik, reklam SDK'sı, Firebase, hesap: yok. Para ve mağaza oyun içi sanal; gerçek ödeme yok",
+  "Cihazdan okunanlar: navigator.language (ilk dil), navigator.vibrate (titreşim), telefonun tarihi (günlük bölüm, aylık tema, etkinlikler; deneme tarihi geçersiz kılabilir)",
+  "Dolaylı: GitHub Pages barındırması IP/tarayıcı bilgisini sunucu günlüğüne düşürür (oyun toplamaz)",
+  "Kişisel veri alanı (ad, e-posta, konum, kamera, mikrofon) yok",
+  "Hukuki metinler bu listeye göre yazıldı (src/veri/hukuki.json; 8 Aralık 2026)"
+ ]
+}

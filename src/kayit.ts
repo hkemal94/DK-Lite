@@ -76,17 +76,31 @@ export function hepsiBitti(k: Kayit): boolean {
 
 const AYAR_ANAHTARI = 'dk-lite-ayarlar';
 
+// Çıkışa hazırlık (8 Aralık 2026): ses, yazı boyu ve animasyon ayarları da aynı kayıtta.
+export type YaziBoyu = 'normal' | 'buyuk';
+export type AnimasyonAyari = 'sistem' | 'azalt' | 'normal';
+
 export interface Ayarlar {
   erime: number; // ERIME_BICIMLERI içindeki sıra
-  titresim: boolean; // sütuna dokununca telefon hafifçe titresin mi
+  titresim: boolean; // dokununca, eşleşince ve kazanınca telefon hafifçe titresin mi
+  muzik: boolean; // müzik açık mı (ses dosyası yokken hiçbir şey çalmaz)
+  efekt: boolean; // efekt sesleri açık mı
+  sesSeviyesi: number; // 0–100; müzik ve efektlerin ortak seviyesi
+  yaziBoyu: YaziBoyu; // menü ve bilgi yazıları
+  animasyon: AnimasyonAyari; // "Animasyonları azalt": sistem / açık (azalt) / kapalı (normal)
 }
 
 export function ayarOku(varsayilanErime: number, bicimSayisi: number): Ayarlar {
-  const a: Ayarlar = { erime: varsayilanErime, titresim: true };
+  const a: Ayarlar = { erime: varsayilanErime, titresim: true, muzik: true, efekt: true, sesSeviyesi: 100, yaziBoyu: 'normal', animasyon: 'sistem' };
   try {
     const h = JSON.parse(window.localStorage.getItem(AYAR_ANAHTARI) ?? 'null') as Partial<Ayarlar> | null;
     if (h && typeof h.erime === 'number' && h.erime >= 0 && h.erime < bicimSayisi) a.erime = Math.floor(h.erime);
     if (h && typeof h.titresim === 'boolean') a.titresim = h.titresim;
+    if (h && typeof h.muzik === 'boolean') a.muzik = h.muzik;
+    if (h && typeof h.efekt === 'boolean') a.efekt = h.efekt;
+    if (h && typeof h.sesSeviyesi === 'number' && h.sesSeviyesi >= 0 && h.sesSeviyesi <= 100) a.sesSeviyesi = Math.round(h.sesSeviyesi);
+    if (h && (h.yaziBoyu === 'normal' || h.yaziBoyu === 'buyuk')) a.yaziBoyu = h.yaziBoyu;
+    if (h && (h.animasyon === 'sistem' || h.animasyon === 'azalt' || h.animasyon === 'normal')) a.animasyon = h.animasyon;
   } catch {
     // Okunamadı; varsayılanlar.
   }

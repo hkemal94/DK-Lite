@@ -30,6 +30,21 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.65 Çıkışa hazırlık: ayarlar, Hakkında, hukuki taslaklar, ses altyapısı (Kemal, 8 Aralık 2026; öneri, `ajans/cikis-hazirligi`)
+
+- Kemal (8 Aralık; Ajan Kolu iletti): DK Lite ve Düzada Cards Club çıkışa hazırlanır. Kems Ajans'ın denetimi 31 maddeye baktı; durumlar `docs/cikis-hazirlik.json`'da (KKM oyun sayfası okur).
+- **Ayarlar gruplu ve kompakt:** Ses (Müzik aç-kapa, Efektler aç-kapa, Ses seviyesi kaydırma çubuğu) · Titreşim (aç-kapa; altında küçük yazıyla "Web'de iPhone (Safari) titreşimi desteklemez") · Görünüm (Yazı boyu: Normal / Büyük; Animasyonları azalt: Sistem / Açık / Kapalı) · Bozulma (eskisi gibi) · Dil (Türkçe / English) · Hakkında. Tek ayarlı gruplarda başlık satırın adıdır (yer kazanır). İçerik pencerenin içinde kayar; başlık ve ✕ yerinde kalır. Tema ayarı yok: temalar Mağaza'da (0.39). Seçimler telefonda saklanır (`dk-lite-ayarlar`).
+- **Hakkında** (tek alt sayfa; köşede geri oku ve ✕): "Kems Company", Gizlilik politikası, Kullanım koşulları, KVKK aydınlatma metni, Lisanslar ve emeği geçenler, Destek e-postası, Sürüm 1.0. Gizli deneme anahtarı (0.59) Sürüm satırıyla Hakkında'ya geçti: 7 kez art arda dokununca kod penceresi açılır; "Deneme modu açık" ve "Deneme tarihi" satırları Ayarlar'ın altında kalır. Telefonun geri tuşu metin sayfasından Hakkında'ya, oradan Ayarlar'a döner.
+- **Hukuki metinler TASLAK** (her birinin başında "TASLAK · hukuki kontrol bekliyor"): içerik yalnız oyunun gerçekten yaptığını anlatır (denetim: yalnız telefonda yerel kayıt; hesap, analitik, reklam, dış istek yok; GitHub Pages'in sunucu günlüğü notu). Veri sorumlusu ve destek e-postası `[Kemal: veri sorumlusu]`, `[Kemal: destek e-postası]` (şirket kurulmadı). Tek kaynak `src/veri/hukuki.json` (Türkçe ve İngilizce); oyunun içinde seçili dilde açılır, herkese açık sayfalar aynı dosyadan üretilir: `public/gizlilik.html`, `kosullar.html`, `kvkk.html` (yayında https://hkemal94.github.io/DK-Lite/gizlilik.html gibi; tek sayfada TR ve EN). Üretici `araclar/hukuki-sayfalari.mjs`; derleme sayfalar dosyayla aynı değilse durur.
+- **Lisanslar ve emeği geçenler** (oyunun içinde): Poppins (SIL OFL 1.1), Canva ile yapay zekâ ile üretilen çizimler notu, pullar (yapay zekâ taslağından), logolar ve ikon (Kems Company), Vite (MIT), TypeScript (Apache 2.0), "henüz ses yok". Emeği geçen kişi adları `[Kemal: emeği geçenler]`. Ayrıntılı liste `docs/lisanslar.md`'de kalır.
+- **Ses ve titreşim altyapısı** (`src/ses.ts`): müzik ve efekt iki kanal, ortak seviye; kapalıyken hiçbir şey çalmaz, dosya yoksa sessiz. Olaylar bağlandı: dokunma (sütuna dokununca), eşleşme (müşterinin isteği tamamlanınca, başının üstünde kalp çıkınca), kazanma (bölüm kazanılınca). Dosya listeleri boş ve DENEME işaretli: 1.0 sessiz kalır (0.64). Gerçek sesler sonra: kaynağı Kemal'e sorulur, `docs/lisanslar.md`'ye girer. Müzik tarayıcı kuralı gereği ilk dokunuşta başlar.
+- **Titreşim:** dokunmada eskisi gibi (15 ms); **eşleşme** (kısa çift titreşim) ve **kazanma** (uzunca üçlü titreşim) eklendi; desenler DENEME, Kemal telefonda deneyince kesinleşir. Ayardan kapanınca hiçbiri çalmaz. iPhone Safari web'de titreşimi desteklemez.
+- **Yazı boyu "Büyük":** Ayarlar, Hakkında, metin sayfaları ve pencerelerdeki bilgi yazıları (ödül notları, pul notları, takvim gün adları) büyür; oyun alanı (sütun, bant, müşteri, sayaçlar) aynı kalır. **Tarayıcı yakınlaştırması oyunda kapalı kaldı** (0.42, Kemal'in 9 Kasım kararı: iPhone'da oyun büyüyordu); çıkış listesindeki "yakınlaştırma açılsın" maddesiyle çelişiyor, Kemal'e soru (7. bölüm). Herkese açık hukuki sayfalarda yakınlaştırma açık.
+- **Animasyonları azalt:** "Sistem" telefonun "hareketi azalt" ayarına uyar, "Açık" her zaman azaltır, "Kapalı" hiç azaltmaz. Azaltınca süs hareketleri durur (logo sallanması, dondurmacının nefesi, Başla düğmesinin ve sıradaki bölümün nabzı, Günlük Bölüm'de bugünün nabzı), pencereler zıplamadan belirir, pul açılışı yalnız yumuşak geçiş olur. Oynanışı anlatan hareketler (bant, uçan top, erime, yön uyarısı, öğretici eli) ve bölüm sonu ödül akışı aynı.
+- **Eksik çeviri denetimi** (`araclar/ceviri-denetimi.mjs`, derlemede): koddaki her `t('…')` Türkçe metninin, veriden gelen adların (ürün, tema, kostüm, özel gün, rozet, yardımcı, bozulma, gün kısaltmaları; etkinlik temaları ayrı sözlükte) İngilizcesi `src/dil.ts`'te var mı; hukuki metinlerin iki dili aynı yapıda mı. Eksik varsa derleme durur. Bugün eksik yok.
+- **Renk körlüğü:** toplar yalnız renkle ayrılıyor; bu iş Ayarlar'a seçenek koymadı. Topa şekil ya da desen eklemek Kemal'in kararı (7. bölüm).
+- Oynanış, sayılar ve bölümlerin dizilimi değişmedi. Bilgisayarda tarayıcıda telefon boyunda denendi; gerçek telefonda denenmedi.
+
 ### 0.64 Sürüm 1.0 (Kemal, 7 Aralık 2026; öneri, `ajans/surum-1-0`)
 
 - Kemal (7 Aralık): "bazı şeylerin nihayete erip ürün olması lazım." DK Lite 1.0 = webde bitmiş oyun. Mağaza sürümü sonra. Envanter ve sorular: Oyun Tasarımcısı, Kems Ajans Mesai 7 Aralık ("DK Lite 1.0: bitirme envanteri"). Kemal'in cevabı: "Hepsi önerildiği gibi."
@@ -1250,9 +1265,13 @@ Oyuncu bölümün nerede olduğunu üst şeritten görür (3. pakette denendi):
 8 Aralık 2026'da kapanan: dini bayram tarihlerinin teyidi ve 2028'in özel günleri (0.63). 7 Aralık 2026'da (0.64, sürüm 1.0) Kemal'in "Hepsi önerildiği gibi" cevabıyla kapananlar: aylık tema ve etkinliklerin sayıları, renkleri ve sürek geleneğinin ayı (Aralık); Günlük Bölüm'ün zorluğu, hamle sınırı, yeni öğelerin gelmemesi, seriye / sandığa / paraya girmemesi ve 4 ürünle açılması; 15–20. lokasyonların sayıları, dilimleri, renkleri ve ürünlerinin bölümleri; 11–30. bölümlerin zorluğu; yeni öğelerin ve paranın adı (adsız kalır); oyunun yayın adı ve son adı ("DK Lite"); "500 bölüme giderken" (600 bölüm geldi); koleksiyon ne toplar (albüm, rozet, lokasyon kartı, pul, temalar). Daha önce kapananlar bölüm 0'da.
 
 Açık:
+- **Renk körlüğü** (çıkışa hazırlık, 0.65): toplar yalnız renkle ayrılıyor (harfler 0.15'te kalktı). Seçenekler: (a) her çeşide küçük bir şekil ya da desen (her zaman görünür), (b) Ayarlar'da "Renk körlüğü desteği" açılınca görünen şekil/desen, (c) şimdilik yok. Şekil ve desenin kendisi Kemal'in.
+- **Tarayıcı yakınlaştırması** (0.65): çıkış listesi "yakınlaştırma kapalıysa açılsın" diyor; 0.42'de Kemal iPhone'da oyun büyüdüğü için kapattırmıştı. Oyunda kapalı kaldı; açılsın mı, yoksa yalnız "Yazı boyu: Büyük" yeter mi?
+- **Hukuki metinler** (0.65): veri sorumlusu (ad, adres, iletişim) ve destek e-postası; metinlerin hukuki kontrolü; emeği geçenler listesi.
+- **Ses dosyaları** (0.65): dokunma, eşleşme, kazanma sesleri ve müzik nereden gelecek (altyapı hazır, listeler boş).
 - **Ocak–Eylül 2027 pulları:** çizilmedi (İllüstratör); Kemal onaylayınca girer (0.64).
 - **Gerçek parayla can satışı** (Kemal, 9 Kasım 2026: "Canı gerçek parayla satabiliriz sonrasında"): yayın döneminde. Kemal'e sorulacaklar: fiyat ve paketler, hangi mağazalar, oyun içi parayla can alma kalsın mı.
-- **Ses ve müzik:** 1.0 sessiz (0.64); ses sonra. Seslendirme hangi satırlarda?
+- **Seslendirme:** hangi satırlarda? (1.0 sessiz, 0.64.)
 - Hikâye bölümleri kaç bölümde bir açılır; metinleri ne zaman gelir?
 - Çabuk bozulan ürün, kilitli bant yeri gibi öğelerin adı mağaza sürümünde istenirse: [Kemal].
 
