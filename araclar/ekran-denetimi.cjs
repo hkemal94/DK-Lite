@@ -236,6 +236,9 @@ const DURUMLAR = [
   ['etkinlik-pencere-ramazan-2028', tarihli('2028-02-26'), 'o.etkinlikAc()', 600],
   ['etkinlik-pencere-hidirellez-2028', tarihli('2028-05-06'), 'o.etkinlikAc()', 600],
   ['takvim-mayis-2028', tarihli('2028-05-14'), 'o.gunlukTakvimAc()', 600],
+  // Kabotaj Bayramı (Kemal, 8 Aralık 2026; eski adı Deniz şenliği): Temmuz boyu, 2027 ve 2028.
+  ['etkinlik-pencere-kabotaj', tarihli('2027-07-01'), 'o.etkinlikAc()', 600],
+  ['etkinlik-pencere-kabotaj-2028', tarihli('2028-07-31'), 'o.etkinlikAc()', 600],
 ];
 
 // Sayfada çalışan ölçüm: sorunların listesini verir.

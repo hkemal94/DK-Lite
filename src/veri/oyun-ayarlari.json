@@ -1235,7 +1235,7 @@
       },
       {
         "tur": "deniz-senligi",
-        "ad": "Deniz şenliği",
+        "ad": "Kabotaj Bayramı",
         "urun": "kavun",
         "tema": "etk-deniz-senligi"
       },
@@ -1368,7 +1368,7 @@
         "gun": "2027-07-01",
         "mevsimlik": true,
         "bitis": "2027-07-31",
-        "not": "künye: deniz şenliği temmuz; günü yazmıyor, bütün ay"
+        "not": "1 Temmuz Kabotaj Bayramı; Düzada'da Temmuz boyu (Kemal 8 Aralık)"
       },
       {
         "tur": "zafer-bayrami",
@@ -1472,7 +1472,7 @@
         "gun": "2028-07-01",
         "mevsimlik": true,
         "bitis": "2028-07-31",
-        "not": "künye: deniz şenliği temmuz; günü yazmıyor, bütün ay"
+        "not": "1 Temmuz Kabotaj Bayramı; Düzada'da Temmuz boyu (Kemal 8 Aralık)"
       },
       {
         "tur": "zafer-bayrami",

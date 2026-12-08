@@ -313,7 +313,7 @@ const EN: Record<string, string> = {
   "19 Mayıs": "Youth and Sports Day",
   "Kurban Bayramı": "Eid al-Adha",
   "Babalar Günü": "Father's Day",
-  "Deniz şenliği": "Sea festival",
+  "Kabotaj Bayramı": "Cabotage Day",
   "Zafer Bayramı": "Victory Day",
   "Bağ bozumu": "Grape harvest",
   "Cumhuriyet Bayramı": "Republic Day",
