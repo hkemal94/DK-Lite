@@ -76,6 +76,9 @@ const DURUMLAR = [
   ['hakkinda-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.hakkindaAc()', 400],
   ['metin-gizlilik', kayitKur(), "o.metinSayfasiAc('gizlilik')", 400],
   ['metin-lisanslar', kayitKur(), "o.metinSayfasiAc('lisanslar')", 400],
+  // Nasıl oynanır (mağaza hazırlığı, 8 Aralık 2026; tasarım belgesi 0.66).
+  ['nasil-oynanir', kayitKur(), 'o.nasilOynanirAc()', 500],
+  ['nasil-oynanir-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.nasilOynanirAc()', 500],
   ['album', kayitKur({ acik: 25 }), 'o.albumAc()', 500],
   ['bolumler-liman', kayitKur({ acik: 31, yildiz: 2, kadar: 30 }), "o.listeAc('giris')", 600],
   ['bolumler-ileri-kilit', kayitKur({ acik: 121, yildiz: 2, kadar: 120 }), "o.listeAc('giris')", 600],
@@ -169,6 +172,9 @@ const DURUMLAR = [
   ['kart-odul-11', kayitKur({ acik: 420, kadar: 420 }), "o.odulSirasi([() => o.kartPenceresi(10)], false, o.kok)", 900],
   ['duraklat', kayitKur(), 'o.bolumBaslat(1); o.duraklat()', 900],
   ['birak-onay', kayitKur(), 'o.bolumBaslat(1); o.anaSayfayaDonSor()', 900],
+  // Telefonun geri tuşu (8 Aralık 2026): bölümden girişe dönüş ("Devam Et") ve girişte "Çıkmak istiyor musun?".
+  ['geri-bolum-bekliyor', kayitKur(), 'o.bolumBaslat(1); setTimeout(() => o.geriTusu(), 300)', 900],
+  ['geri-cikis-sorusu', kayitKur(), 'o.geriTusu()', 600],
   ['sonuc-kazandi', kayitKur({ seri: 2 }), "o.bolumBaslat(4); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   ['sonuc-kaybetti', kayitKur(), "o.bolumBaslat(4); o.bitir('kacti')", 1800],
   ['sandik', kayitKur({ acik: 10, kadar: 9 }), "o.bolumBaslat(10); o.bitir('kazandin')", 4500],
