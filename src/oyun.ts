@@ -111,7 +111,7 @@ import {
 import { etkinlikBittiMi, etkinlikKazanildi, etkinlikKazanilan } from './etkinlik';
 import { taklitTarih, taklitTarihAyarla } from './tarih';
 import { urunSimgesi } from './urunSimgesi';
-import { geriBildirim, muzikGuncelle, sesAyarlariniBagla, titret } from './ses';
+import { efektCal, geriBildirim, muzikGuncelle, sesAyarlariniBagla, titret } from './ses';
 import { gorunumUygula } from './gorunum';
 import { DESTEK_EPOSTASI, hukukiSayfa, HUKUKI_SAYFALAR, type HukukiSayfaId } from './hukuki';
 import { ayarOku, ayarYaz, bolumKazanildi, hepsiBitti, kayitOku, ogreticiBitti, ogreticiBittiMi, sonsuzKazanildi, sonsuzOku, sonsuzSeriBitti, type Ayarlar, type Kayit } from './kayit';
@@ -990,7 +990,7 @@ export class Oyun {
         satir(t('Titreşim'), acikKapali, this.ayarlar.titresim ? 0 : 1, (i) => {
           this.ayarlar.titresim = i === 0;
           kaydet();
-          if (this.ayarlar.titresim) titret('dokunma'); // açınca küçük bir örnek
+          if (this.ayarlar.titresim) titret('eslesme'); // açınca küçük bir örnek (sipariş titreşimi)
         }),
         titresimNot,
       ),
@@ -2713,11 +2713,11 @@ export class Oyun {
     }
     if (!this.hamleVarMi()) return;
     this.hamle++;
-    // Dondurmacı kısa bir tepki verir; ayarlarda açıksa telefon hafifçe titrer.
+    // Dondurmacı kısa bir tepki verir; dokunma titreşimsiz (Kemal, 8 Aralık 2026), ses dosya gelince çalar.
     this.dondurmaciEl.classList.remove('tepki');
     void this.dondurmaciEl.offsetWidth;
     this.dondurmaciEl.classList.add('tepki');
-    geriBildirim('dokunma');
+    efektCal('dokunma');
     grup.forEach((i, j) => {
       if (gidenler[j] > 0) this.sutundanBanda(i, gidenler[j], bosYuvalar);
     });
@@ -2922,7 +2922,8 @@ export class Oyun {
               my.durum = 'bitti';
               my.bittigiAn = an;
               this.karsilanan++;
-              // Eşleşme: isteği tamam; ses (dosya gelince) ve ayarda açıksa kısa titreşim (8 Aralık 2026).
+              // Eşleşme: sipariş tamamen doldu (bütün parçalar 0); ses (dosya gelince) ve ayarda açıksa kısa titreşim.
+              // Kısmi teslimde buraya gelinmez; müşteri 'bitti' olduğu için ikinci kez de çalmaz (Kemal, 8 Aralık 2026).
               geriBildirim('eslesme');
               // İsteği tamam: başının üstünde kalp.
               this.ucanYazi(mp.x, mp.y + 24, KALP_SVG, 'ucan-kalp');
@@ -3091,7 +3092,7 @@ export class Oyun {
     this.sonEl.innerHTML = '';
     const kazandi = sonuc === 'kazandin';
     const no = this.bolum.no;
-    // Kazanma: ses (dosya gelince) ve ayarda açıksa titreşim (8 Aralık 2026).
+    // Kazanma: ses (dosya gelince) ve ayarda açıksa kutlama titreşimi (onaylı, Kemal 8 Aralık 2026). Kayıpta titreşim yok.
     if (kazandi) geriBildirim('kazanma');
     // Sonsuz bölüm (tasarım belgesi 0.50): no aşamadır; numaralı kayda, yıldız parasına ve kilide girmez.
     const sonsuz = this.sonsuz;

@@ -80,27 +80,27 @@
    "maddeler": [
     {
      "id": "dokunma",
-     "ad": "Dokunma titreşimi",
+     "ad": "Dokunma titreşimsiz",
      "durum": "var",
-     "not": "Sütuna dokununca titret('dokunma') 15 ms (src/ses.ts); iPhone Safari web'de desteklemez (Ayarlar'da notu var)"
+     "not": "Kemal'in kararı (8 Aralık 2026): sütuna dokunma titreşimsiz; eski 15 ms titreşim ve çağrısı kaldırıldı (src/ses.ts, src/oyun.ts). Dokunmada yalnız efekt sesi (dosya gelince)"
     },
     {
      "id": "eslesme",
      "ad": "Eşleşme titreşimi",
      "durum": "var",
-     "not": "Müşterinin isteği tamamlanınca (kalp) kısa çift titreşim [20,40,20] (src/ses.ts; desen DENEME); tarayıcıda denendi, gerçek telefonda denenmedi"
+     "not": "Onaylı (Kemal, 8 Aralık 2026): müşterinin siparişi tamamen dolunca (kalp) bir kez kısa çift titreşim [18,30,28] ms (src/ses.ts); kısmi teslimde çalmaz. Ayarlar → Titreşim'e bağlı (varsayılan açık), animasyonları azalt açıkken de çalışır. Sahte titreşimle tarayıcıda denendi; gerçek telefonda denenmedi. Web'de iPhone desteklemez; Android'de ve ileride telefon uygulamasında çalışır"
     },
     {
      "id": "kazanma",
      "ad": "Kazanma titreşimi",
      "durum": "var",
-     "not": "Bölüm kazanılınca titreşim [40,60,40,60,80] (src/ses.ts; desen DENEME); tarayıcıda denendi, gerçek telefonda denenmedi"
+     "not": "Onaylı (Kemal, 8 Aralık 2026): bölüm kazanılınca bir kez kutlama titreşimi [30,50,30,50,70] ms (src/ses.ts; Cards Club'ın kazanma deseniyle aynı); kayıpta titreşim yok. Ayarlar → Titreşim'e bağlı, animasyonları azalt açıkken de çalışır. Sahte titreşimle tarayıcıda denendi; gerçek telefonda denenmedi. iPhone Safari web'de desteklemez"
     },
     {
      "id": "ayardanKapatma",
      "ad": "Ayardan kapatma",
      "durum": "var",
-     "not": "Ayarlar → Titreşim Açık/Kapalı; kapalıyken dokunma, eşleşme, kazanma titreşimi çalmaz (dk-lite-ayarlar titresim)"
+     "not": "Ayarlar → Titreşim Açık/Kapalı, varsayılan Açık (src/kayit.ts); kapalıyken sipariş ve kazanma titreşimi çalmaz (dokunma zaten titreşimsiz) (dk-lite-ayarlar titresim)"
     }
    ]
   },
