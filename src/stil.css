@@ -3002,6 +3002,8 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 .giris-sus svg { width: 100%; height: 100%; }
 /* Etkinlik ayında Günlük Bölüm'ün altında Etkinlik; ekran kompakt kalsın diye logo biraz küçülür. */
 .giris-etkinlik svg { width: 24px; height: 24px; }
+/* Etkinliksiz günde düğme hiç yer kaplamaz (8 Aralık 2026: boş, yazısız düğme görünüyordu). */
+.giris-etkinlik.gizli { display: none; }
 .giris.etkinlik-ayi .giris-ad { width: min(230px, calc(100vw - 110px), 29vh); margin-bottom: 18px; }
 /* Etkinlik penceresi */
 .etkinlik-kutu { gap: 10px; }
