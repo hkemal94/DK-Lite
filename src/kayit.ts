@@ -82,7 +82,7 @@ export type AnimasyonAyari = 'sistem' | 'azalt' | 'normal';
 
 export interface Ayarlar {
   erime: number; // ERIME_BICIMLERI içindeki sıra
-  titresim: boolean; // dokununca, eşleşince ve kazanınca telefon hafifçe titresin mi
+  titresim: boolean; // sipariş dolunca ve bölüm kazanınca telefon titresin mi (dokunma titreşimsiz)
   muzik: boolean; // müzik açık mı (ses dosyası yokken hiçbir şey çalmaz)
   efekt: boolean; // efekt sesleri açık mı
   sesSeviyesi: number; // 0–100; müzik ve efektlerin ortak seviyesi

@@ -5,7 +5,8 @@
 //   - ekrandan taşan düğme ve yazılar,
 //   - kesilen yazılar,
 //   - üst üste binen düğme / yazı / başlık,
-//   - ışık halesinin pencere başlığına binmesi.
+//   - ışık halesinin pencere başlığına binmesi,
+//   - görünür ama yazısız (boş) düğme (8 Aralık 2026).
 // Her durumun ekran görüntüsü denetim-ciktisi/<boyut>/ klasörüne kaydedilir.
 //
 // Çalıştırma (oyun derlenmiş ve önizleme açık olmalı):
@@ -69,6 +70,9 @@ const DURUMLAR = [
   ['hakkinda-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.hakkindaAc()', 400],
   ['metin-gizlilik', kayitKur(), "o.metinSayfasiAc('gizlilik')", 400],
   ['metin-lisanslar', kayitKur(), "o.metinSayfasiAc('lisanslar')", 400],
+  // Nasıl oynanır (mağaza hazırlığı, 8 Aralık 2026; tasarım belgesi 0.66).
+  ['nasil-oynanir', kayitKur(), 'o.nasilOynanirAc()', 500],
+  ['nasil-oynanir-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.nasilOynanirAc()', 500],
   ['album', kayitKur({ acik: 25 }), 'o.albumAc()', 500],
   ['bolumler-liman', kayitKur({ acik: 31, yildiz: 2, kadar: 30 }), "o.listeAc('giris')", 600],
   ['bolumler-ileri-kilit', kayitKur({ acik: 121, yildiz: 2, kadar: 120 }), "o.listeAc('giris')", 600],
@@ -306,6 +310,11 @@ function olc() {
       const r = el.getBoundingClientRect();
       if (!kaydirmali(el) && (r.left < -1 || r.right > vw + 1 || r.top < -1 || r.bottom > vh + 1)) {
         sorunlar.push(`ekrandan taşıyor: ${ad(el)} [${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}]`);
+      }
+      // Boş düğme (8 Aralık 2026): görünen bir düğmenin yazısı, simgesi ya da ekran okuyucu adı yoksa sorun
+      // (etkinliksiz günde girişteki etkinlik düğmesi boş görünüyordu).
+      if (el.tagName === 'BUTTON' && !el.innerText.trim() && !el.children.length && !(el.getAttribute('aria-label') || '').trim()) {
+        sorunlar.push(`boş düğme: ${ad(el)} [${Math.round(r.width)}x${Math.round(r.height)}]`);
       }
       // Düğme yazısı iki satıra bölünmesin (tek satırlık düğmeler).
       if (el.tagName === 'BUTTON' && el.innerText.trim() && !el.innerText.includes('\n')) {

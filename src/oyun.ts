@@ -111,7 +111,7 @@ import {
 import { etkinlikBittiMi, etkinlikKazanildi, etkinlikKazanilan } from './etkinlik';
 import { taklitTarih, taklitTarihAyarla } from './tarih';
 import { urunSimgesi } from './urunSimgesi';
-import { geriBildirim, muzikGuncelle, sesAyarlariniBagla, titret } from './ses';
+import { efektCal, geriBildirim, muzikGuncelle, sesAyarlariniBagla, titret } from './ses';
 import { gorunumUygula } from './gorunum';
 import { DESTEK_EPOSTASI, hukukiSayfa, HUKUKI_SAYFALAR, type HukukiSayfaId } from './hukuki';
 import { ayarOku, ayarYaz, bolumKazanildi, hepsiBitti, kayitOku, ogreticiBitti, ogreticiBittiMi, sonsuzKazanildi, sonsuzOku, sonsuzSeriBitti, type Ayarlar, type Kayit } from './kayit';
@@ -985,6 +985,13 @@ export class Oyun {
     hakkinda.innerHTML = `<span></span>${SAG_OK_SVG}`;
     hakkinda.querySelector('span')!.textContent = t('Hakkında');
     hakkinda.addEventListener('click', () => this.hakkindaAc());
+    // Nasıl oynanır (mağaza hazırlığı, 8 Aralık 2026; tasarım belgesi 0.66): kısa kurallar sayfası.
+    const nasil = document.createElement('button');
+    nasil.className = 'ayar-git';
+    nasil.id = 'ayarlar-nasil';
+    nasil.innerHTML = `<span></span>${SAG_OK_SVG}`;
+    nasil.querySelector('span')!.textContent = t('Nasıl oynanır');
+    nasil.addEventListener('click', () => this.nasilOynanirAc());
     icerik.append(
       grup(t('Ses'),
         satir(t('Müzik'), acikKapali, this.ayarlar.muzik ? 0 : 1, (i) => { this.ayarlar.muzik = i === 0; kaydet(); }),
@@ -995,7 +1002,7 @@ export class Oyun {
         satir(t('Titreşim'), acikKapali, this.ayarlar.titresim ? 0 : 1, (i) => {
           this.ayarlar.titresim = i === 0;
           kaydet();
-          if (this.ayarlar.titresim) titret('dokunma'); // açınca küçük bir örnek
+          if (this.ayarlar.titresim) titret('eslesme'); // açınca küçük bir örnek (sipariş titreşimi)
         }),
         titresimNot,
       ),
@@ -1019,6 +1026,7 @@ export class Oyun {
           if (yeni !== dilAl()) dilSec(yeni);
         }),
       ),
+      nasil,
       hakkinda,
     );
     // Gizli deneme anahtarı açıksa küçük satır (Kemal, 5 Aralık 2026; src/deneme.ts).
@@ -1141,6 +1149,36 @@ export class Oyun {
     dDeger.textContent = DESTEK_EPOSTASI;
     destek.append(dAd, dDeger);
     kutu.append(sirket, liste, destek, this.surumSatiri());
+  }
+
+  // Nasıl oynanır (mağaza hazırlığı, 8 Aralık 2026; tasarım belgesi 0.66): oyunun kuralları 5 kısa
+  // maddede (README ve tasarım belgesi 0.8, 0.9, 0.26, 0.37'deki kurallar; kurgu yok). Üstte bantta
+  // giden üç dondurma topu küçük görsel olarak durur. Öğretici bölüme (0. bölüm) dokunulmadı.
+  private nasilOynanirAc() {
+    const kutu = this.altSayfa(t('Nasıl oynanır'), () => this.ayarlarAc(), 'nasil-kutu');
+    const gorsel = document.createElement('div');
+    gorsel.className = 'nasil-gorsel';
+    gorsel.setAttribute('aria-hidden', 'true');
+    for (const ad of ['cilek', 'vanilya', 'cikolata']) {
+      const k = document.createElement('img');
+      k.src = `gorseller/urunler/${ad}.webp`;
+      k.alt = '';
+      gorsel.appendChild(k);
+    }
+    const liste = document.createElement('ol');
+    liste.className = 'nasil-liste';
+    for (const madde of [
+      t('Üstte müşteriler bekler. Her birinin balonunda istediği ürünler ve kaçar tane istediği görünür.'),
+      t('Bir sütuna dokun: en üstteki top dönen banda gider. Sütuna sıradaki top gelir.'),
+      t('Bant döner; istediği top önünden geçen müşteri onu alır. Kimsenin istemediği top puan götürür.'),
+      t('Bantta uzun kalan top bozulur ve kaybolur; geç alınan top yarım puan getirir. Bozulmayı Ayarlar\'dan değiştirebilirsin.'),
+      t('Bütün müşteriler karşılanınca bölüm biter. Yıldızlar puana, hamleye ve boşa giden topa göre gelir. Bant dolarsa ya da müşteriler beklemekten giderse bölüm kaybedilir ve 1 can gider.'),
+    ]) {
+      const li = document.createElement('li');
+      li.textContent = madde;
+      liste.appendChild(li);
+    }
+    kutu.append(gorsel, liste);
   }
 
   // Hukuki metin ya da lisanslar: kaydırılan düz metin; Geri Hakkında'ya döner.
@@ -2794,11 +2832,11 @@ export class Oyun {
     }
     if (!this.hamleVarMi()) return;
     this.hamle++;
-    // Dondurmacı kısa bir tepki verir; ayarlarda açıksa telefon hafifçe titrer.
+    // Dondurmacı kısa bir tepki verir; dokunma titreşimsiz (Kemal, 8 Aralık 2026), ses dosya gelince çalar.
     this.dondurmaciEl.classList.remove('tepki');
     void this.dondurmaciEl.offsetWidth;
     this.dondurmaciEl.classList.add('tepki');
-    geriBildirim('dokunma');
+    efektCal('dokunma');
     grup.forEach((i, j) => {
       if (gidenler[j] > 0) this.sutundanBanda(i, gidenler[j], bosYuvalar);
     });
@@ -3003,7 +3041,8 @@ export class Oyun {
               my.durum = 'bitti';
               my.bittigiAn = an;
               this.karsilanan++;
-              // Eşleşme: isteği tamam; ses (dosya gelince) ve ayarda açıksa kısa titreşim (8 Aralık 2026).
+              // Eşleşme: sipariş tamamen doldu (bütün parçalar 0); ses (dosya gelince) ve ayarda açıksa kısa titreşim.
+              // Kısmi teslimde buraya gelinmez; müşteri 'bitti' olduğu için ikinci kez de çalmaz (Kemal, 8 Aralık 2026).
               geriBildirim('eslesme');
               // İsteği tamam: başının üstünde kalp.
               this.ucanYazi(mp.x, mp.y + 24, KALP_SVG, 'ucan-kalp');
@@ -3172,7 +3211,7 @@ export class Oyun {
     this.sonEl.innerHTML = '';
     const kazandi = sonuc === 'kazandin';
     const no = this.bolum.no;
-    // Kazanma: ses (dosya gelince) ve ayarda açıksa titreşim (8 Aralık 2026).
+    // Kazanma: ses (dosya gelince) ve ayarda açıksa kutlama titreşimi (onaylı, Kemal 8 Aralık 2026). Kayıpta titreşim yok.
     if (kazandi) geriBildirim('kazanma');
     // Sonsuz bölüm (tasarım belgesi 0.50): no aşamadır; numaralı kayda, yıldız parasına ve kilide girmez.
     const sonsuz = this.sonsuz;
