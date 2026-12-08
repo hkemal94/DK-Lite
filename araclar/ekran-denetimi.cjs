@@ -232,6 +232,10 @@ const DURUMLAR = [
   ['takvim-mayis-etkinlikler', tarihli('2027-05-12'), 'o.gunlukTakvimAc()', 600],
   ['oyun-ay-ocak-etkinliksiz', tarihli('2027-01-20'), 'o.bolumBaslat(4)', 2500],
   ['ayarlar-deneme-tarihi', tarihli('2027-01-15', { 'dk-lite-deneme-modu': '1' }), 'o.ayarlarAc()', 500],
+  // 2028 takvimi (8 Aralık 2026): Ramazan Bayramı, Kurban içinde Hıdırellez günü (çakışmada Hıdırellez), Mayıs takvimi.
+  ['etkinlik-pencere-ramazan-2028', tarihli('2028-02-26'), 'o.etkinlikAc()', 600],
+  ['etkinlik-pencere-hidirellez-2028', tarihli('2028-05-06'), 'o.etkinlikAc()', 600],
+  ['takvim-mayis-2028', tarihli('2028-05-14'), 'o.gunlukTakvimAc()', 600],
 ];
 
 // Sayfada çalışan ölçüm: sorunların listesini verir.

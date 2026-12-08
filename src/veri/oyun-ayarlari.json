@@ -1319,7 +1319,7 @@
         "gunSayisi": 3,
         "once": 1,
         "sonra": 1,
-        "not": "9–11 Mart 2027, arife 8 Mart; Diyanet takviminden teyit edilmeli"
+        "not": "9–11 Mart 2027, arife 8 Mart; Diyanet takvimiyle teyit edildi (8 Aralık 2026)"
       },
       {
         "tur": "cocuk-bayrami",
@@ -1352,7 +1352,7 @@
         "gunSayisi": 4,
         "once": 1,
         "sonra": 1,
-        "not": "16–19 Mayıs 2027, arife 15 Mayıs; Diyanet takviminden teyit edilmeli"
+        "not": "16–19 Mayıs 2027, arife 15 Mayıs; Diyanet takvimiyle teyit edildi (8 Aralık 2026)"
       },
       {
         "tur": "genclik-bayrami",
@@ -1406,6 +1406,110 @@
       {
         "tur": "yilbasi",
         "gun": "2028-01-01",
+        "once": 3,
+        "not": "31 Aralık gecesi"
+      },
+      {
+        "tur": "sevgililer-gunu",
+        "gun": "2028-02-14"
+      },
+      {
+        "tur": "ramazan-bayrami",
+        "gun": "2028-02-26",
+        "gunSayisi": 3,
+        "once": 1,
+        "sonra": 1,
+        "not": "26–28 Şubat 2028, arife 25 Şubat; hesaplama, Diyanet ilanıyla kesinleşir"
+      },
+      {
+        "tur": "kadinlar-gunu",
+        "gun": "2028-03-08"
+      },
+      {
+        "tur": "cocuk-bayrami",
+        "gun": "2028-04-23"
+      },
+      {
+        "tur": "emek-gunu",
+        "gun": "2028-05-01"
+      },
+      {
+        "tur": "kurban-bayrami",
+        "gun": "2028-05-05",
+        "gunSayisi": 4,
+        "once": 1,
+        "sonra": 1,
+        "not": "5–8 Mayıs 2028, arife 4 Mayıs; hesaplama, Diyanet ilanıyla kesinleşir"
+      },
+      {
+        "tur": "hidirellez",
+        "gun": "2028-05-06",
+        "once": 1,
+        "sonra": 0,
+        "not": "5 Mayıs gecesi"
+      },
+      {
+        "tur": "dirlik-kulup-gunu",
+        "gun": "2028-05-12",
+        "not": "künye: her 12 Mayıs kulüp günü"
+      },
+      {
+        "tur": "anneler-gunu",
+        "gun": "2028-05-14",
+        "not": "Mayıs'ın 2. pazarı"
+      },
+      {
+        "tur": "genclik-bayrami",
+        "gun": "2028-05-19"
+      },
+      {
+        "tur": "babalar-gunu",
+        "gun": "2028-06-18",
+        "not": "Haziran'ın 3. pazarı"
+      },
+      {
+        "tur": "deniz-senligi",
+        "gun": "2028-07-01",
+        "mevsimlik": true,
+        "bitis": "2028-07-31",
+        "not": "künye: deniz şenliği temmuz; günü yazmıyor, bütün ay"
+      },
+      {
+        "tur": "zafer-bayrami",
+        "gun": "2028-08-30"
+      },
+      {
+        "tur": "bag-bozumu",
+        "gun": "2028-09-01",
+        "mevsimlik": true,
+        "bitis": "2028-09-30",
+        "not": "künye: bağ bozumu eylül; günü yazmıyor, bütün ay"
+      },
+      {
+        "tur": "zeytin-hasadi",
+        "gun": "2028-10-01",
+        "mevsimlik": true,
+        "bitis": "2028-11-30",
+        "not": "künye: zeytin hasadı ekim–kasım; günü yazmıyor, bütün dönem"
+      },
+      {
+        "tur": "cumhuriyet-bayrami",
+        "gun": "2028-10-29"
+      },
+      {
+        "tur": "ogretmenler-gunu",
+        "gun": "2028-11-24"
+      },
+      {
+        "tur": "surek-gelenegi",
+        "gun": "2028-12-01",
+        "mevsimlik": true,
+        "bitis": "2028-12-31",
+        "not": "künye: sürek geleneği kış başı; günü yazmıyor, aralık (onaylı, Kemal 7 Aralık 2026)"
+      },
+      {
+        "tur": "yilbasi",
+        "gun": "2029-01-01",
         "once": 3,
         "not": "31 Aralık gecesi"
       }
