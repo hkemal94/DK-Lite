@@ -13,7 +13,7 @@
 //   npm run build && npx vite preview --port 4173 &
 //   node araclar/ekran-denetimi.cjs            (sorun varsa çıkış kodu 1)
 //   DURUM='^giris$|seri-afisi' node araclar/ekran-denetimi.cjs   (yalnız adı bu düzene uyan durumlar; 9 Aralık 2026)
-//   ADRES='http://localhost:4173/?denetim&arkaPlan=b' …        (ana sayfa arka plan taslağıyla)
+//   ADRES='http://localhost:4173/?denetim&arkaPlan=c' …        (ana sayfa yedek arka planıyla; varsayılan A)
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');

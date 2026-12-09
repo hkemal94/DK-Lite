@@ -1,6 +1,5 @@
 360x640 a: desen çizgisi/zemin 1.88 (desen pikseli %2.3); krem düğme/zemin 8.60; krem düğme/desen çizgisi 3.96
-360x640 b: desen çizgisi/zemin 1.89 (desen pikseli %1.5); krem düğme/zemin 7.98; krem düğme/desen çizgisi 3.45
 360x640 c: desen çizgisi/zemin 1.79 (desen pikseli %2.8); krem düğme/zemin 9.70; krem düğme/desen çizgisi 4.31
 390x844 a: desen çizgisi/zemin 1.88 (desen pikseli %3.3); krem düğme/zemin 8.70; krem düğme/desen çizgisi 3.46
-390x844 b: desen çizgisi/zemin 1.89 (desen pikseli %2.7); krem düğme/zemin 8.58; krem düğme/desen çizgisi 3.16
 390x844 c: desen çizgisi/zemin 1.72 (desen pikseli %4.0); krem düğme/zemin 8.70; krem düğme/desen çizgisi 3.72
+(9 Aralık 2026: B kalktı; C'nin ölçümü çapalı hâliyle, çapasız C'nin dalgaları aynı renk ve kalınlıkta.)
