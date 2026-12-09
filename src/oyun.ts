@@ -6,6 +6,7 @@
 // dondurmacı, ürünler ve arka plan parlak çizgi film tarzında el çizimi (Canva).
 // Tente, bant ve tezgâh aynı tarzda: canlı renkler, koyu kahverengi kalın hat.
 
+import { arkaPlanOku } from './arkaPlan';
 import { t, dilAl, dilSec } from './dil';
 import {
   ACELECI_EK_PUAN_ORANI,
@@ -803,6 +804,9 @@ export class Oyun {
     this.girisEl = document.createElement('div');
     this.girisEl.className = 'giris desenli gizli';
     this.girisEl.id = 'giris';
+    // Arka plan taslağı (deneme anahtarı ?arkaPlan=a|b|c; yoksa bugünkü hâl). src/arkaPlan.ts
+    const arkaPlan = arkaPlanOku();
+    if (arkaPlan) this.girisEl.dataset.arkaPlan = arkaPlan;
     const girisKutu = document.createElement('div');
     girisKutu.className = 'giris-kutu';
     const ad = document.createElement('div');

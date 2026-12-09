@@ -30,11 +30,23 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
-### 0.68 Günlük Ödül her girişte; kazanınca sevinen kız kalktı (Kemal, 8 Aralık 2026 soru turu; öneri, `ajans/odul-ve-kutlama`)
+### 0.69 Günlük Ödül her girişte; kazanınca sevinen kız kalktı (Kemal, 8 Aralık 2026 soru turu; öneri, `ajans/odul-ve-kutlama`)
 
 - **Günlük Ödül** (0.65'teki ✕ maddesinin tamamlayıcısı): ✕ ya da pencerenin dışına dokunarak kapatılsa da ödül alınana kadar giriş ekranına her dönüşte yeniden açılır. Önceden bölümden girişe dönünce açılıyor, Bölümler açılıp kapanınca açılmıyordu; artık Bölümler'den girişe dönüş de (köşedeki geri düğmesi ya da telefonun geri tuşu) bir giriş sayılır. Oyun yeniden açılınca da açılır (değişmedi). "Al"a basıldıktan sonra o gün bir daha kendiliğinden açılmaz. Albüm, Mağaza, Ayarlar gibi giriş ekranının üstünde açılan pencereler kapanınca açılmaz (giriş ekranından çıkılmadı). Ödülün kendisi, akışı ve 7 günlük sıra aynı.
 - **Kazanınca sevinen kız kalktı:** bölüm kazanma penceresinin sol üstündeki sevinen dondurmacı görseli ve sallanma hareketi çıktı. Kutlama olarak zaten var olan yıldızlar (teker teker parlayarak gelir) ve konfeti kalır; yeni görsel eklenmedi. Kazanma titreşimi ve sesi (0.65, 0.66) aynı. Görsel dosyası (`public/gorseller/tezgah/dondurmaci-seviniyor.webp`) artık kullanılmadığı için silindi; `docs/lisanslar.md`'deki satırı kaldırıldı, kaynağı kostüm satırının notunda duruyor. 2. bölümdeki "fişin üstünde sevinen dondurmacı" satırı bu kararla geçersiz.
 - Bilgisayarda tarayıcıda telefon boyunda (390×844, 360×640) denendi; gerçek telefonda denenmedi. Görüntüler: `docs/ekran/odul-ve-kutlama/`.
+
+### 0.68 Ana sayfanın arka planı: üç taslak (Kemal, 8 Aralık 2026; öneri, `ajans/ana-sayfa-arka-plan`)
+
+- Kemal (8 Aralık): "Bordo gibi bir renk sanırım o ya da koyu pembe, onunla ilgili bir sorun yok ama filigranlar falan çok kötü, Lite yazısı özensiz." Seçtiği yol: ajans kodla 2–3 taslak hazırlar, Kemal seçer.
+- Zemin rengi dokunulmadı (0.23'teki ışıklı mor). Bugünkü desen (külah, yıldız, nokta) giriş ekranında yalnız bir kez, sol üstte görünüyordu (tekrar etmiyordu); taslaklarda desen düzenli tekrar eder.
+- **A, sade:** çok ince nokta dokusu, şekil yok. "Lite" düz sarı rozet.
+- **B, dondurma ve kepçe:** ince çizgiyle külah ve kepçe, seyrek, çapraz düzenle tekrar eder; çok soluk. "Lite" A'daki gibi.
+- **C, dalga ve çapa:** yatay ince dalga çizgileri, aralarında seyrek çapa (liman). "Lite" koyu mor zeminde ince sarı çizgili etiket, sarı yazı.
+- "Lite" yazısı aynı (yeni logo, yeni ad yok). İşçilik: eğiklik kalktı; yazı rozetin tam ortasında (iç boşluk eşit), harf aralığı düzenli, kalın kahve hat yerine ince mor hat, keskin kenar.
+- Kontrast (WCAG oranı): "Lite" A/B mor yazı sarı rozet 7,5; C sarı yazı koyu etiket en kötü yerde 6,7 (ikisi de 4,5 sınırının üstünde). Desen çizgisinin zemine karşıtlığı 1,09–1,23 (bugünkü desen 1,12–1,26), yani daha soluk. Düğmeler değişmedi: krem düğmede mor yazı 11,2; krem düğme ile çevresindeki en açık zemin 5,5–6,0 (bugün 6,4).
+- Deneme anahtarı: adresin sonuna `?arkaPlan=a|b|c` (`src/arkaPlan.ts`); yazılmazsa bugünkü hâl. Kemal seçince o varsayılan olur, anahtar ve öbür taslaklar silinir. Bölümler ekranı ve oyun ekranının zemini bu işin dışında.
+- Görüntüler (390×844, 360×640) ve yan yana karşılaştırma: `docs/ekran/ana-sayfa-arka-plan/karsilastirma.png`. Bilgisayarda telefon boyunda denendi; gerçek telefonda denenmedi.
 
 ### 0.67 Nasıl oynanır ve mağaza hazırlığı (Mesai Modu, 8 Aralık 2026; öneri, `ajans/magaza-hazirligi`)
 
@@ -769,7 +781,7 @@ Müşteri tepkileri ve seri:
 
 Bölüm sonu fişi:
 - Kâğıt fiş: üstte logo ve "Bölüm 3", sonuç yazısı; bölümün ürünleri simgeleriyle ve kaç tane satıldığı; hizmet edilen müşteri (11 / 14 gibi) ve giden müşteri (varsa kırmızı); "TOPLAM PUAN"; kazanınca yıldızlar; en altta teşekkür satırının yeri `[Kemal]`.
-- Kazanınca: yıldızlar teker teker parlayarak gelir, konfeti dökülür. (Fişin üstündeki sevinen dondurmacı 8 Aralık 2026'da kalktı, 0.68.)
+- Kazanınca: yıldızlar teker teker parlayarak gelir, konfeti dökülür. (Fişin üstündeki sevinen dondurmacı 8 Aralık 2026'da kalktı, 0.69.)
 - Kaybedince de fiş çıkar (sonuç: "Bant doldu", "Top kalmadı" ya da "Müşteriler gitti"); yalnız "Tekrar Oyna".
 - Duraklatma, bölüm sonu ve ayarlar kutuları çizgi film tarzında: krem zemin, kalın kahverengi hat, gölgeli düğmeler.
 
