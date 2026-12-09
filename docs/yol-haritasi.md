@@ -13,6 +13,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 9 Aralık (öneri; `ajans/pullar-2027-q1`; tasarım belgesi 0.73): **2027'nin 1. çeyrek pulları oyunda** (Kemal: "beğendi, kullanılsın"). Albüm → Pullar'da Ocak, Şubat, Mart 2027 ve çeyreğin büyük pulu artık boş çerçeve değil, gerçek pul (kazanılınca resimli, kazanılmamışken siluet); Günlük Bölüm takviminin altındaki ayın pulu ve "Ayın pulu!" / "Büyük pul!" pencereleri de bu pulları gösterir. Görseller Ekim–Aralık pullarıyla aynı işlemden geçti (kenardaki bej zemin saydam, kırpma, küçültme; çizim aynı); lisans satırı eklendi. Nisan–Eylül 2027 boş kalır. Ekran denetimine 3 durum. Görüntüler (deneme modunda Ayarlar → Deneme tarihi ile, 390×844 ve 360×640): `docs/ekran/pullar-2027-q1/`. Gerçek telefonda denenmedi.
 - 9 Aralık (öneri; `ajans/kar-ve-etkinlik-arka-plan`; tasarım belgesi 0.72): **giriş ekranında kar süsü kalktı, arka plan etkinliğe göre** (Kemal). Logonun yanındaki gri kar süsü (Aralık, Ocak, Şubat) artık görünmüyor; öbür ayların süsü ve ay temasının öbür parçaları aynı. Giriş ekranının arka planı Kemal'in kuralıyla: **"Kış ayları D, gerisi A, Kabotaj/Hıdırellez C"** (9 Aralık). Aralık, Ocak, Şubat D (düz); Kabotaj Bayramı ve Hıdırellez etkinlik günleri C (dalga); geri kalan her gün A (öbür etkinlikler dahil). `?arkaPlan=` adres eki yine öncelikli. Etkinlik düğmesindeki kar simgesi Kemal'in "Kalsın" cevabıyla duruyor. Görüntüler: `docs/ekran/kar-ve-etkinlik-arka-plan/`. Gerçek telefonda denenmedi.
 - 9 Aralık (öneri; `ajans/kemal-9-aralik-kararlar`; tasarım belgesi 0.71): **Mağaza adı (taslak, Kemal 9 Aralık).** Türkçe mağaza sayfasında **Dondurmacı Kızlar Lite**, İngilizcede **DK Lite Ice Cream Puzzle** (Play'de her dilin sayfasına ayrı ad yazılır; 30 harf sınırı, bunlar 22 ve 24). Mağaza açıklama taslağındaki (`docs/magaza/aciklama-taslak.md`) iki "Uygulama adı" satırı güncellendi, TASLAK notu duruyor. Play'de aynı ad var mı aranmadı; yayından önce aranır. Oyunun içi aynı: oyundaki ad "DK Lite", giriş ekranındaki logo değişmedi; yalnız belge.
 - 9 Aralık (öneri; `ajans/afis-ve-arka-plan`; tasarım belgesi 0.70): **galibiyet serisi afişi ve ana sayfa arka planı.** Afiş artık bölüm başında daha kısa görünüyor (1,8 sn, DENEME; eskiden 3,2 sn) ve üst şeridin altında değil bandın içindeki boşluğun ortasında çıkıyor; küçük telefonda da sipariş balonlarının üstüne binmiyor (Kemal: "Afiş daha kısa görünsün ve balonların üstüne binmesin"). Ana sayfa arka planı için Kemal'in kararı: "C'den çapayı kaldırsın. A ve D çok güzel. Üçünü de (A, C-çapasız, D) kullanabiliriz, yedekli dursun." Oyun artık adres eki olmadan **A** ile açılıyor (ince nokta dokusu, düz sarı "Lite" rozeti). **C** (çapası çıktı, yalnız düzenli dalga çizgileri) ve **D** (desensiz düz) yedek olarak oyunda: adresin sonuna `?arkaPlan=c` ya da `?arkaPlan=d`. B (dondurma ve kepçe) ve eski filigranlı giriş zemini silindi. Desenler telefonda ayırt edilecek kadar belirgin (Kemal: "Ben bir fark göremiyorum"); düğmeler ve yazılar aynı, kontrast ölçüldü. Arka planların dönüşü (ay ya da etkinliğe göre) kurulmadı, açık soru. Görüntüler: `docs/ekran/seri-afisi/`, `docs/ekran/ana-sayfa-arka-plan-2/karsilastirma.png`. Gerçek telefonda denenmedi.
@@ -120,7 +121,7 @@ alttaki "Geçmiş notlar" bölümüne taşındı.
   10. Ayarlar: titreşim (dokununca, müşteri tamamlanınca, kazanınca), Yazı boyu "Büyük", Animasyonları azalt, dil; Hakkında → Sürüm "1.0", hukuki metinler; "Deneme tarihi" ile başka aya geçince tema.
   11. Ana ekrana ekle: ikon ve "DK Lite" adıyla tam ekran (iPhone ve Android ayrı).
 - Takılan olursa yalnız o grubun sayısı değişir.
-- Ayrıca kalan: Ocak–Eylül 2027 pulları (İllüstratör çizer, Kemal onaylar). Dini bayram teyidi ve 2028'in özel günleri geldi (8 Aralık).
+- Ayrıca kalan: Nisan–Eylül 2027 pulları (İllüstratör çizer, Kemal onaylar; Ocak–Mart 9 Aralık'ta girdi). Dini bayram teyidi ve 2028'in özel günleri geldi (8 Aralık).
 
 ## Bölüm bölüm
 
@@ -488,7 +489,7 @@ Açık:
 - Ana sayfa arka planları nasıl dönsün: hep A (C ve D yedek, şimdiki), her ay sırayla ya da etkinliklere göre (0.70).
 - Galibiyet serisi afişinin süresi: 1,8 sn DENEME (0.70).
 - Etkinliğin kostüm ödülü için çizim (0.63).
-- Ocak–Eylül 2027 pulları (0.64).
+- Nisan–Eylül 2027 pulları (0.64; Ocak–Mart 9 Aralık'ta girdi, 0.73).
 - Gerçek parayla can satışı: fiyat, paket, mağaza (yayın döneminde).
 - Açıklama, fikir notları, karakter adları, ürün adları; müzik.
 - Mağaza taslakları (0.67, `docs/magaza/`): açıklamanın onayı ve App Store alt başlık, anahtar kelimeler, kategori; hedef yaş grubu / çocuklar kategorisi; "Sade Meyhane" adının yaş anketinde beyanı; Play öne çıkan görseli.
