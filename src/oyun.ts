@@ -230,6 +230,9 @@ const SABIR_BOY = 6;
 const YARDIM_SERIDI = 32;
 // Uçan yazıların (puan, seri, kalp) ekranda kalma süresi (ms).
 const UCAN_MS = 900;
+// Galibiyet serisi afişinin ekranda kalma süresi (ms). DENEME: onaysız; Kemal (9 Aralık 2026) "afiş daha
+// kısa görünsün" dedi, kesin süreyi o onaylar. Eskisi 3200.
+const SERI_AFISI_MS = 1800;
 // İsteği tamamlanan müşterinin başında çıkan kalp ve sabrı biten müşterinin
 // üzgün yüzü (çizgi film tarzı, kalın hat).
 // Ayarlar düğmesindeki dişli.
@@ -804,7 +807,7 @@ export class Oyun {
     this.girisEl = document.createElement('div');
     this.girisEl.className = 'giris desenli gizli';
     this.girisEl.id = 'giris';
-    // Arka plan taslağı (deneme anahtarı ?arkaPlan=a|b|c; yoksa bugünkü hâl). src/arkaPlan.ts
+    // Arka plan taslağı (deneme anahtarı ?arkaPlan=a|b|c|d; yoksa bugünkü hâl). src/arkaPlan.ts
     const arkaPlan = arkaPlanOku();
     if (arkaPlan) this.girisEl.dataset.arkaPlan = arkaPlan;
     const girisKutu = document.createElement('div');
@@ -1600,14 +1603,22 @@ export class Oyun {
 
   // Bölüm başında galibiyet serisinin verdiği yardımı gösteren kısa afiş.
   private seriAfisiGoster(seri: number) {
-    const y = seriYardimi(seri);
-    const parcalar = [t('+{0} bant yeri', y.bant)];
-    if (y.sabir) parcalar.push(t('sabır {0} sn durur', SABIR_DURDUR_SN));
+    const yardim = seriYardimi(seri);
+    const parcalar = [t('+{0} bant yeri', yardim.bant)];
+    if (yardim.sabir) parcalar.push(t('sabır {0} sn durur', SABIR_DURDUR_SN));
     const afis = document.createElement('div');
     afis.className = 'seri-afis';
-    afis.innerHTML = `<b>${t('Galibiyet serisi {0}', seri)}</b><span>${parcalar.join(' · ')}</span>`;
+    afis.innerHTML = `<b>${t('Galibiyet serisi {0}', seri)}</b><span>${parcalar.map((p) => `<i>${p}</i>`).join(' · ')}</span>`;
+    // Bandın içindeki boşluğun ortasında durur (Kemal, 9 Aralık 2026: "balonların üstüne binmesin"):
+    // müşteriler ve balonları her ekran boyunda bandın üstünde kaldığı için afiş onlara binmez.
+    const y = this.y;
+    const icEn = y.bantG - y.bantKalinlik - 12;
+    afis.style.left = `${y.bantX + y.bantG / 2}px`;
+    afis.style.top = `${y.bantY + y.bantY2 / 2}px`;
+    afis.style.maxWidth = `${Math.max(160, icEn)}px`;
+    afis.style.animationDuration = `${SERI_AFISI_MS}ms`;
     this.sahne.appendChild(afis);
-    window.setTimeout(() => afis.remove(), 3200);
+    window.setTimeout(() => afis.remove(), SERI_AFISI_MS);
   }
 
   // ---------- yardımcılar ----------
