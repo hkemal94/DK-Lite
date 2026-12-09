@@ -78,6 +78,11 @@ Sırayla `{ "urun": id, "bolum": n }`. Ürün, `bolum` ilk kez kazanılınca aç
   - `istekEnAz`, `istekEnCok`, `sutun`: sabit.
 - `zor` (her 10'luk dilimin 5. bölümü), `cokZor` (10. bölümü, sandıklı): `musteri` fazla, `bantEksik`,
   `ikiCesit` artışı. `rahatGeri`: 6. bölüm kaç bölüm önceki kadar kolay. `bantEnAz`, `ikiCesitEnCok`: sınırlar.
+- `musteriEnCok` (tasarım belgesi 0.74; Kemal, 8 Aralık 2026): hiçbir bölümde müşteri bundan fazla olmaz (`zor`, `cokZor`
+  eklemesinden sonra da; etkinlik bölümleri dahil). Bugün 20 (DENEME). `kural.musteri.enCok` bundan büyük olamaz.
+- `sabir` (tasarım belgesi 0.74): `dilimler`: sırayla `{ bolumden, saniye }`; müşterinin bekleme süresi. İlk dilim
+  1. bölümden başlar (Günlük Bölüm ve etkinlik bölümleri de bunu alır); her dilim sonraki dilime kadar sürer, son dilim
+  Sürekli Mod'da da geçerli. Aceleci müşteri bunun 0,6 katı bekler. İlk dilim (90) onaylı, sonrakiler DENEME.
 - `lokasyonDalgasi` (testere dişi; tasarım belgesi 0.52): `bolumden` (bir lokasyonun ilk bölümü, 391) sonrası
   bu kuralla kurulur. `baslangic` ve `bitis`: lokasyonun 1. ve 30. bölümündeki `musteri`, `cesit` (en çok 6),
   `bantYeri`, `ikiCesitOrani`; aradakiler düz artar. `lokasyonBasiArtis`: sonraki her lokasyonda ikisine eklenen
@@ -87,7 +92,9 @@ Sırayla `{ "urun": id, "bolum": n }`. Ürün, `bolum` ilk kez kazanılınca aç
   lokasyon başı artışı durur, bir önceki lokasyonun sayılarında kalır. Bugün `musteri`: 511 (müşteri sayısı 17'deki gibi;
   onaylı, Kemal 7 Aralık 2026).
 - `yeniOgeler`: `buzluTop`, `gizliTop`, `aceleciMusteri`, `ucCesitMusteri` (`bolum`: ilk geldiği bölüm, o bölümde
-  "Yeni!" penceresiyle tanıtılır; `oran`: 0–1), `kilitliSutun` (`bolum`).
+  "Yeni!" penceresiyle tanıtılır; `oran`: 0–1), `kilitliSutun` (`bolum`). `buzluTop`, `gizliTop`, `aceleciMusteri`'de
+  isteğe bağlı `dilimler` (tasarım belgesi 0.74): sırayla `{ bolumden, oran }`; `oran` öğenin `bolum`'ünden ilk dilime
+  kadar geçerli, her dilim sonraki dilime kadar sürer, son dilim Sürekli Mod'da da geçerli. Dilimler DENEME.
 - `yeniOgeler.kilitliBantYeri` (tasarım belgesi 0.56; Kemal, 5 Aralık 2026): `bolum` (ilk geldiği bölüm, 421; "Yeni!"
   penceresi), `dilimler`: sırayla `{ bolumden, acilis, yer, musteri? }`. Her dilim `bolumden`'den sonraki dilime kadar
   sürer; son dilim sonraki bütün bölümlerde ve Sürekli Mod'da geçerli. `acilis`: `musteri` (kilitlerin hepsi `musteri`

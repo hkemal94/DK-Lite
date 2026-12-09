@@ -30,6 +30,27 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.74 Müşteri sayısı en çok 20; zorluk yeni öğelerden ve hızdan (Kemal, 8 Aralık 2026; öneri, `ajans/musteri-sayisi`)
+
+- Kemal (8 Aralık; 9 Aralık "uygula"; telefon turu beklenmeden): **"İleri bölümlerde 22–28 müşteri fazla; çoğu bölümde daha az, en çok 20 ve nadiren; zorluk yeni öğeler ve hızdan gelsin."**
+- **Ölçüm (önce):** 31. bölümden sonra neredeyse her bölüm 20'nin üstündeydi: 31–390 normal bölüm 22, zor 24, çok zor 25; 391–600'de lokasyon dalgasıyla 19–25, zor ve çok zorda 26–28. 600 bölümün 555'i 20'nin üstünde, ortalama 22,4. Sürekli Mod 24–28, Günlük Bölüm 15, etkinlik bölümleri 15–19 (bunlar zaten 20'nin altında).
+- **Yeni kural (ayar dosyası `bolumler`; sayılar DENEME):**
+  - `musteriEnCok` = **20**: hiçbir bölümde 20 geçilmez (zor ve çok zor eklemesinden sonra da, etkinlik bölümleri dahil).
+  - 11–390: normal bölüm en çok **17** (`kural.musteri.enCok` 22 → 17); zor 19, çok zor (sandıklı) **20**. Rahat bölüm 17.
+  - 391–600 (testere dişi, 0.52): lokasyonun başı **13**, sonu **15** (19 / 22'den); her lokasyonda 1 artış 511'e kadar sürer (0.60), sonra 16 → 18'de durur. Zor ve çok zor üstüne biner, 20'yi geçmez.
+  - **20 seyrek:** 600 bölümün 55'i (%9): 31–390'da yalnız çok zor (sandıklı) bölümler, 451'den sonra çok zor bölümler ve lokasyonun son zor bölümü. Bölümlerin %91'i 20'nin altında, ortalama 17,1. 1–18 aynı.
+- **Zorluk nereden (var olan öğeler; yeni öğe yok; sayılar DENEME):**
+  - **Hız, sabır:** müşterinin bekleme süresi (`bolumler.sabir`) 1–150: 90 sn (değişmedi) · 151–270: 85 · 271–390: 80 · 391–510: 75 · 511'den ve Sürekli Mod: 70. Aceleci müşteri bunun 0,6 katı (değişmedi). Günlük Bölüm ve etkinlik bölümleri 90.
+  - **Yeni öğelerin sıklığı** (`yeniOgeler.*.dilimler`; aynı dilimler: 151, 271, 391, 511): buzlu top 0,12 → 0,14 → 0,16 → 0,18 → 0,20; gizli top 0,15 → 0,17 → 0,19 → 0,21 → 0,23; aceleci müşteri 0,20 → 0,23 → 0,26 → 0,29 → 0,32. 151'den önce oranlar aynı.
+  - **Bant yeri:** 121'den normal bölümde bant 8 → **7** (`kural.bantYeri`); 391–600'de lokasyon başı 9 → **8**, sonu 8 → **7**. Zor ve çok zorun alt sınırı aynı (6).
+  - **Bant hızı değişmedi.** Bu oyunda bant hızlanınca top müşteriye daha çabuk gider, bölüm kolaylaşır; erime ve yön değişimi de turla sayıldığından birlikte hızlanır. Hız isteğini "müşteri daha kısa bekler" olarak uyguladık. Bant hızı ayrıca istenirse Kemal'e soru (7. bölüm).
+- **Dizilim:** müşteri sayısı değişen her bölümün dizilimi (sütunlar, saklı sıra, istekler) değişir; bu kaçınılmaz (top sayısı müşteriden gelir). 600 bölümün **582'si değişti**, **1–18 birebir aynı**. Tohumlar ve kurma yolu aynı; 0. öğretici, Günlük Bölüm, etkinlik bölümleri aynı. Süren Sürekli Mod serisinin sıradaki aşamaları yeni sayılarla kurulur. Kayıt (açılan bölümler, yıldızlar) etkilenmez.
+- **Ölçüm (sonra, bilgisayarda):**
+  - Bölüm kurma: 600 bölümün hepsi kazanma yolu bulunarak kuruluyor (en çok 8 deneme, en uzun 0,9 sn; önce 12 deneme, 1,3 sn). Sürekli Mod 90 aşama (3 seri × 30): hepsi kuruldu, hiçbiri kolaylaşmadı; müşteri 17–20.
+  - **Zaman yok, yalnız dizilim (açgözlü bot):** her bölüm 20 kez, hamlelerin %20'si rastgele; sabır, erime, bant hızı oynamaz. Ölçtüğü: bant ve sütun sırasının zorluğu. 31–600 kazanma önce %26, sonra %35: müşteri azalınca dizilim biraz kolaylaştı; bant 1 yer daralınca farkın bir kısmı kapandı. Testere dişi yerinde: rahat %45 > normal %37 > zor %23 ≈ çok zor %20 (önce 29 / 29 / 16 / 8). 391–600'de lokasyonun 1–10. bölümleri %49, 11–30. bölümleri %37 (önce 33 / 29 / 22). Lokasyon lokasyon tablo PR'da.
+  - **Zamanlı oto-oyuncu (tarayıcıda, sabır ve bozulma dahil):** 40 bölüm (her lokasyonun 10. bölümü, çok zor, ve 18. bölümü, normal), her biri bir kez; oto-oyuncu 0,7 saniyede bir dokunur, istenen topu seçer, bozulma "2 tur". Kazandığı: önce 25 / 40, sonra 21 / 40. Bölgelere göre: 1–150 önce 6 / 10, sonra 9 / 10; 151–390 önce 11 / 16, sonra 8 / 16; 391–600 önce 8 / 14, sonra 4 / 14. Normal bölümler önce 18 / 20, sonra 14 / 20; çok zor bölümler ikisinde de 7 / 20. Yani zorluk baştan alınıp ileriye taşındı: ilk lokasyonlar biraz kolaylaştı, 511'den sonra (sabır 70 sn) bot normal bölümleri de kaybetti. Kaybedilenlerin hepsi müşterilerin sabrı bitip gitmesiyle; "Bant doldu" ve "Top kalmadı" hiç olmadı. Bot kaba ve her bölümü bir kez oynadı; sayılar zorluğun yönünü gösterir, ölçüsü değil. 511'den sonrası telefonda ağır gelirse ilk ayarlanacak sayı sabır (70).
+- Ekran değişmedi; üst şeritteki "Müşteri 0 / 20" sayısı küçüldü. Görüntüler (390×844, önce / sonra): `docs/ekran/musteri-sayisi/`. Ekran denetimi 728 durum, sorun 0. Gerçek telefonda denenmedi.
+
 ### 0.73 2027'nin 1. çeyrek pulları oyunda (Kemal, 9 Aralık 2026; öneri, `ajans/pullar-2027-q1`)
 
 - Kemal 9 Aralık 2026'da İllüstratör'ün 2027 1. çeyrek pullarını onayladı ("beğendi, kullanılsın"): **Ocak, Şubat, Mart 2027 ve 1. çeyreğin büyük pulu.** Çerçeveleri onaylı Ekim pulununkiyle aynı. Pulların adı yok; dosya adlarındaki konu sözcükleri yalnız çalışma etiketi.
@@ -1348,6 +1369,7 @@ Oyuncu bölümün nerede olduğunu üst şeritten görür (3. pakette denendi):
 8 Aralık 2026'da kapanan: dini bayram tarihlerinin teyidi ve 2028'in özel günleri (0.63). 7 Aralık 2026'da (0.64, sürüm 1.0) Kemal'in "Hepsi önerildiği gibi" cevabıyla kapananlar: aylık tema ve etkinliklerin sayıları, renkleri ve sürek geleneğinin ayı (Aralık); Günlük Bölüm'ün zorluğu, hamle sınırı, yeni öğelerin gelmemesi, seriye / sandığa / paraya girmemesi ve 4 ürünle açılması; 15–20. lokasyonların sayıları, dilimleri, renkleri ve ürünlerinin bölümleri; 11–30. bölümlerin zorluğu; yeni öğelerin ve paranın adı (adsız kalır); oyunun yayın adı ve son adı ("DK Lite"); "500 bölüme giderken" (600 bölüm geldi); koleksiyon ne toplar (albüm, rozet, lokasyon kartı, pul, temalar). Daha önce kapananlar bölüm 0'da.
 
 Açık:
+- **Müşteri sayısı ve yerine gelen zorluk** (0.74, DENEME): normal bölüm 17, zor 19, çok zor 20 (391'den sonra lokasyon başı 13–16, sonu 15–18); sabır 151'den 85, 271'den 80, 391'den 75, 511'den 70 sn; buzlu, gizli, aceleci oranları her 4 lokasyonda biraz artar; bant 121'den 1 yer dar. Kemal telefonda dener; değerler kesinleşince DENEME kalkar. Ayrıca: ileri bölümlerde **bant hızı** da değişsin mi? (Bugün değişmedi: hızlı bant topu müşteriye daha çabuk götürür, oyunu kolaylaştırır.)
 - ~~**Dokunma ve kazanma titreşimi** (0.66): sütuna dokunma (15 ms) ve bölüm kazanma titreşimleri kalsın mı?~~ **Cevaplandı** (Kemal, 8 Aralık 2026; 0.66): dokunma titreşimsiz; bölüm kazanınca kutlama titreşimi 30-50-30-50-70 ms; kayıpta yok.
 - ~~**Arka planlar nasıl dönsün?** (0.70)~~ **Cevaplandı** (Kemal, 9 Aralık 2026; 0.72): etkinliklere göre; normalde A.
 - ~~**Etkinlik ve arka plan eşlemesi uygun mu?** (0.72)~~ **Cevaplandı** (Kemal, 9 Aralık 2026; 0.72): "Kış ayları D, gerisi A, Kabotaj/Hıdırellez C"; etkinlik düğmesindeki kar simgesi "Kalsın".

@@ -33,7 +33,6 @@
 
 import {
   ACELECI_BOLUMU,
-  ACELECI_ORANI,
   AYNI_ANDA_MUSTERI,
   BUZ_DOKUNUS,
   HAMLE_PAY_EN_AZ,
@@ -43,9 +42,7 @@ import {
   BOZULAN_FAZLA_ORANI,
   BUZLU_TOP_BOLUMU,
   CABUK_BOZULAN_BOLUMU,
-  BUZLU_TOP_ORANI,
   GIZLI_TOP_BOLUMU,
-  GIZLI_TOP_ORANI,
   KILIT_ACAN_MUSTERI,
   KILITLI_SUTUN_BOLUMU,
   BOLUM_SAYISI,
@@ -60,6 +57,10 @@ import {
   SONSUZ_OGE_NO,
   GUNLUK_CESIT,
   GUNLUK_ZORLUGU,
+  MUSTERI_EN_COK,
+  aceleciOrani,
+  buzluTopOrani,
+  gizliTopOrani,
   bolumZorlugu,
   kilitliBantYeri,
   birlikteAcik,
@@ -480,16 +481,20 @@ const kurulanlar = new Map<number, Bolum>();
 // öğe mutlaka görünür (sonsuz bölümlerde tanıtım yok: -1). `o` öğe üretecidir; sırası değişmez.
 function bolumuTamamla(b: Taslak, yol: number, o: Uretec, deneme: number, kilitliSutun: number, ogeNo: number, tanitimNo: number, kilitliYer: KilitliYer | null = null, bagli: BagliSutun | null = null): Bolum {
   const buzOlur = (c: number) => !BUZSUZ_URUNLER.includes(URUNLER[c].id);
+  // Oranlar bölüme göre (tasarım belgesi 0.74: ileri bölümlerde öğeler daha sık).
+  const buzOrani = buzluTopOrani(ogeNo);
+  const gizliOrani = gizliTopOrani(ogeNo);
+  const aceleOrani = aceleciOrani(ogeNo);
   const ozel = (c: number): TopOzel => ({
-    buz: ogeNo >= BUZLU_TOP_BOLUMU && o() < BUZLU_TOP_ORANI && buzOlur(c) ? BUZ_DOKUNUS : 0,
-    gizli: ogeNo >= GIZLI_TOP_BOLUMU && o() < GIZLI_TOP_ORANI,
+    buz: ogeNo >= BUZLU_TOP_BOLUMU && o() < buzOrani && buzOlur(c) ? BUZ_DOKUNUS : 0,
+    gizli: ogeNo >= GIZLI_TOP_BOLUMU && o() < gizliOrani,
   });
   const bolum: Bolum = {
     ...b,
     deneme,
     sutunOzel: b.sutunlar.map((s) => s.map((c) => ozel(c))),
     sakliOzel: b.sakli.map((c) => ozel(c)),
-    aceleci: b.musteriler.map(() => ogeNo >= ACELECI_BOLUMU && o() < ACELECI_ORANI),
+    aceleci: b.musteriler.map(() => ogeNo >= ACELECI_BOLUMU && o() < aceleOrani),
     kilitliSutun,
     ...(kilitliYer ? { kilitliYer } : {}),
     ...(bagli ? { bagliSutun: bagli } : {}),
@@ -667,7 +672,7 @@ export function etkinlikBolumKur(id: string, sira: number, acikUrunler: string[]
   const o = uretecKur(tohum ^ 0x9e3779b9);
   const z: BolumZorlugu = {
     ...GUNLUK_ZORLUGU,
-    musteri: GUNLUK_ZORLUGU.musteri + (sira - 1) * ETKINLIK_MUSTERI_ARTIS,
+    musteri: Math.min(MUSTERI_EN_COK, GUNLUK_ZORLUGU.musteri + (sira - 1) * ETKINLIK_MUSTERI_ARTIS),
     urunler: URUNLER.slice(0, n).map((u) => u.id),
   };
   for (let deneme = 1; ; deneme++) {
