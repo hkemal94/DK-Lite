@@ -8,7 +8,8 @@ Düzen kart oyunundaki `src/pul/` klasöründen alındı.
   listesi) ve bugün. Saf; ekrana dokunmaz.
 - `pullar.ts`: görsel kaydı ve koleksiyonun ilk ayı (`PUL_BASLANGIC`, 2027-01; Kemal, 7 Aralık 2026). Anahtar `"YYYY-AA"`
   (aylık pul) ya da `"YYYY-Q1"`..`"YYYY-Q4"` (büyük pul). Kemal'in onayladığı 4 pul (1 Aralık 2026) 7 Aralık'ta
-  bir yıl ötelendi: 2027-10, 2027-11, 2027-12, 2027-Q4. Ocak–Eylül 2027 pulları henüz yok (boş çerçeve).
+  bir yıl ötelendi: 2027-10, 2027-11, 2027-12, 2027-Q4. 9 Aralık 2026'da 2027'nin 1. çeyreği girdi: 2027-01, 2027-02,
+  2027-03, 2027-Q1. Nisan–Eylül 2027 pulları henüz yok (boş çerçeve).
   Günlük Bölüm takvimi Ekim 2026'dan başlar; 2027'den önceki aylar pul vermez.
 - `pul.ts`: tek pulun çizimi (tırtıklı çerçeve ya da pulun resmi). Kart oyunundaki `Pul.tsx`'in DOM hâli. Soluk pulda kenar tam, resim siluet.
 - `acilis.ts`: pulun açılışı (1 Aralık 2026). Kazanıldığı an ("Ayın pulu!" penceresi) oynar; orada görülmeyen pul
