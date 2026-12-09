@@ -12,6 +12,8 @@
 // Çalıştırma (oyun derlenmiş ve önizleme açık olmalı):
 //   npm run build && npx vite preview --port 4173 &
 //   node araclar/ekran-denetimi.cjs            (sorun varsa çıkış kodu 1)
+//   DURUM='^giris$|seri-afisi' node araclar/ekran-denetimi.cjs   (yalnız adı bu düzene uyan durumlar; 9 Aralık 2026)
+//   ADRES='http://localhost:4173/?denetim&arkaPlan=c' …        (ana sayfa yedek arka planıyla; varsayılan A)
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -62,6 +64,8 @@ const tarihli = (tarih, ek = {}, k = kayitKur({ acik: 30, kadar: 29 })) => ({ ..
 // Denetlenecek durumlar: [ad, kayıt, yapılacak (sayfada çalışır), bekleme ms]
 const DURUMLAR = [
   ['giris', kayitKur(), null, 600],
+  // Galibiyet serisi afişi bölüm başında bandın içinde; balonlara binmez (9 Aralık 2026, tasarım belgesi 0.70).
+  ['oyun-seri-afisi', kayitKur({ seri: 3 }), 'o.bolumBaslat(4)', 700],
   ['gunluk-odul', kayitKur({ gunlukAlindi: false }), null, 800],
   ['ayarlar', kayitKur(), 'o.ayarlarAc()', 400],
   // Çıkışa hazırlık (8 Aralık 2026): Hakkında, hukuki metin, lisanslar; yazı boyu "Büyük".
@@ -391,7 +395,8 @@ function olc() {
   for (const dil of DILLER) for (const boyut of BOYUTLAR) {
     const klasor = dil === 'tr' ? boyut.ad : `${boyut.ad}-${dil}`;
     fs.mkdirSync(path.join(CIKTI, klasor), { recursive: true });
-    for (const [durum, kayit0, yap, bekle] of DURUMLAR) {
+    const filtre = process.env.DURUM ? new RegExp(process.env.DURUM) : null;
+    for (const [durum, kayit0, yap, bekle] of DURUMLAR.filter(([ad]) => !filtre || filtre.test(ad))) {
       const kayit = { ...kayit0, 'dk-lite-dil': dil };
       const sayfa = await tarayici.newPage({ viewport: { width: boyut.width, height: boyut.height }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
       const hatalar = [];

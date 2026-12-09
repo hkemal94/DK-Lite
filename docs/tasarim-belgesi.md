@@ -30,6 +30,19 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.70 Galibiyet serisi afişi kısaldı ve bandın içine taşındı; ana sayfa arka planı: varsayılan A, C (çapasız) ve D yedek (Kemal, 9 Aralık 2026; öneri, `ajans/afis-ve-arka-plan`)
+
+- **Galibiyet serisi afişi** (0.34): Kemal, "Afiş daha kısa görünsün ve balonların üstüne binmesin." Afiş eskiden bölüm başında 3,2 saniye üst şeridin hemen altında duruyordu; küçük telefonda (360×640) ilk müşterilerin sipariş balonlarını kapatıyordu. Artık bandın içindeki boşluğun (dükkân resminin) ortasında çıkar: müşteriler ve balonları her ekran boyunda bandın üstünde kaldığından afiş onlara binmez. Dar ekranda alt satır " · " işaretinden ikiye bölünür. Süre 1,8 saniye (`SERI_AFISI_MS`, **DENEME**: onaysız; kesin süre Kemal'in). Afişin yazısı ve verdiği yardım aynı. Ölçüm (bilgisayarda): önce iki telefon boyunda da 2–3 balonun üstüne biniyordu (müşterilerin gelişine göre); ekran denetiminin yeni "oyun-seri-afisi" durumu bunu yakalıyor; sonra hiçbir balona binmiyor (320×568, 412×915, 768×1024, yatay 844×390 ve 1280×720'de de). Görüntüler: `docs/ekran/seri-afisi/`.
+- **Ana sayfa arka planı, Kemal'in kararı** (9 Aralık 2026): "C'den çapayı kaldırsın. A ve D çok güzel. Üçünü de (A, C-çapasız, D) kullanabiliriz, yedekli dursun."
+  - **Varsayılan A:** oyun adres eki olmadan açılınca giriş ekranında A (sade, ince nokta dokusu, düz sarı "Lite" rozeti).
+  - **C ve D yedek, oyunda kalır:** adresin sonuna `?arkaPlan=c` ya da `?arkaPlan=d` (A için `?arkaPlan=a`) yazılınca giriş ekranı o arka planla açılır. Üç seçenek kodda tek yerde listelenir (`src/arkaPlan.ts`, `ARKA_PLANLAR`); ileride arka planların dönüşü (ör. aya ya da etkinliğe göre) kararlaşırsa tek satırla bağlanır. Dönüş kurulmadı; açık soru 7. bölümde.
+  - **C çapasız:** çapa motifi tamamen çıktı; yalnız dalga çizgileri kaldı. Boşluk kalmasın diye her ikinci dalga sırası yarım dalga kaydırıldı; dalgalar ekranı düzenli aralıkla doldurur. C'nin ince sarı çizgili "Lite" etiketi aynı.
+  - **B (dondurma ve kepçe) kalktı:** deseni, stili ve görüntüleri silindi.
+  - **Eski filigranlı giriş zemini kalktı:** giriş ekranında artık kullanılmıyor; eski eğik "Lite" stili de silindi. Bölümler ekranının ve oyun ekranının desenli zemini bu işin dışında, aynı.
+- **Desenlerin belirginliği** (0.68'in devamı; Kemal, "Ben bir fark göremiyorum."): taslakların desenleri çok soluktu (desen/zemin kontrastı ~1,2). Saydamlık %7–8'den %18–22'ye, çizgi 1,5 px'ten 2–2,4 px'e çıktı; A'nın noktaları büyüdü. Düğmelerin olduğu bölgede desen/zemin kontrastı A 1,88, C 1,72–1,79 (çapalı hâliyle ölçüldü; çapasız C'nin dalgaları aynı renk ve kalınlıkta). Krem düğme ile çevresindeki zemin 8,0–9,7. Ölçüm: `docs/ekran/ana-sayfa-arka-plan-2/olcum.txt`.
+- **D, desensiz düz:** yalnız aynı ışıklı mor gradyan, filigran yok; "Lite" A'daki düz sarı rozet. Mevsim süsü (ör. Aralık'taki kar tanesi) arka plan değil, ay temasının parçası; üç arka planda da aynı durur.
+- Yan yana karşılaştırma (A, C çapasız, D): `docs/ekran/ana-sayfa-arka-plan-2/karsilastirma.png`; tek tek görüntüler aynı klasörde (390×844, 360×640). Bilgisayarda telefon boyunda denendi; gerçek telefonda denenmedi.
+
 ### 0.69 Günlük Ödül her girişte; kazanınca sevinen kız kalktı (Kemal, 8 Aralık 2026 soru turu; öneri, `ajans/odul-ve-kutlama`)
 
 - **Günlük Ödül** (0.65'teki ✕ maddesinin tamamlayıcısı): ✕ ya da pencerenin dışına dokunarak kapatılsa da ödül alınana kadar giriş ekranına her dönüşte yeniden açılır. Önceden bölümden girişe dönünce açılıyor, Bölümler açılıp kapanınca açılmıyordu; artık Bölümler'den girişe dönüş de (köşedeki geri düğmesi ya da telefonun geri tuşu) bir giriş sayılır. Oyun yeniden açılınca da açılır (değişmedi). "Al"a basıldıktan sonra o gün bir daha kendiliğinden açılmaz. Albüm, Mağaza, Ayarlar gibi giriş ekranının üstünde açılan pencereler kapanınca açılmaz (giriş ekranından çıkılmadı). Ödülün kendisi, akışı ve 7 günlük sıra aynı.
@@ -536,7 +549,7 @@ Kemal'in seçimleri: yardımcılar "Bandı boşalt, Sütunları karıştır, Sab
   - Sabrı durdur: 30 saniye müşterilerin sabrı azalmaz; sabır çubukları maviye döner.
   - Fazla bant yeri: o bölüm için banda 2 yer eklenir.
   - +1 sütun: sıradaki toplardan dolan bir sütun eklenir (sıra bittiyse kullanılamaz).
-- **Galibiyet serisi:** art arda kazanılan bölümler (0. bölüm sayılmaz). Sonraki bölümde: 1 kazanç +1 bant yeri; 2 kazanç +1 bant yeri ve bölüm başında sabır 30 saniye durur; 3 ve üstü +2 bant yeri ve sabır durur. Bölüm başında üstte kısa bir afiş söyler. Kaybedince ya da yarıda bırakınca sıfırlanır. Her 5 art arda kazançta 1 yardımcı ("Seri ödülü!"). Sonuç penceresinde "Galibiyet serisi" satırı.
+- **Galibiyet serisi:** art arda kazanılan bölümler (0. bölüm sayılmaz). Sonraki bölümde: 1 kazanç +1 bant yeri; 2 kazanç +1 bant yeri ve bölüm başında sabır 30 saniye durur; 3 ve üstü +2 bant yeri ve sabır durur. Bölüm başında kısa bir afiş söyler (9 Aralık 2026'dan beri bandın içinde, 1,8 sn DENEME; 0.70). Kaybedince ya da yarıda bırakınca sıfırlanır. Her 5 art arda kazançta 1 yardımcı ("Seri ödülü!"). Sonuç penceresinde "Galibiyet serisi" satırı.
 - **Sandık:** can ödülüne ek olarak 1 yardımcı da verir (rastgele).
 - **Günlük Ödül:** giriş ekranında, o gün alınmadıysa 7 günlük takvim açılır: 1. gün +1 can, 2. yardımcı, 3. +1 can, 4. yardımcı, 5. 30 dakika sınırsız can, 6. yardımcı, 7. sandık. "Al" deyince ödül penceresi. Bir gün atlanırsa 1. güne dönülür; 7. günden sonra yeniden 1. gün. Gün telefonun saatine göre.
 - **Albüm:** giriş ekranında "Albüm" düğmesi. 18 ürün (3 başlangıç + 15 hediye): açılanlar resmi ve adıyla, açılmayanlar "?" ve hangi bölümden sonra geleceği; üstte "6 / 18" gibi sayaç.
@@ -1305,6 +1318,7 @@ Oyuncu bölümün nerede olduğunu üst şeritten görür (3. pakette denendi):
 
 Açık:
 - ~~**Dokunma ve kazanma titreşimi** (0.66): sütuna dokunma (15 ms) ve bölüm kazanma titreşimleri kalsın mı?~~ **Cevaplandı** (Kemal, 8 Aralık 2026; 0.66): dokunma titreşimsiz; bölüm kazanınca kutlama titreşimi 30-50-30-50-70 ms; kayıpta yok.
+- **Arka planlar nasıl dönsün?** (0.70; Kemal, 9 Aralık 2026: A, C çapasız ve D "yedekli dursun"): (a) hep A, C ve D yedek (şimdiki); (b) her ay sırayla; (c) etkinliklere göre.
 - **Renk körlüğü** (çıkışa hazırlık, 0.65): toplar yalnız renkle ayrılıyor (harfler 0.15'te kalktı). Seçenekler: (a) her çeşide küçük bir şekil ya da desen (her zaman görünür), (b) Ayarlar'da "Renk körlüğü desteği" açılınca görünen şekil/desen, (c) şimdilik yok. Şekil ve desenin kendisi Kemal'in.
 - **Tarayıcı yakınlaştırması** (0.65): çıkış listesi "yakınlaştırma kapalıysa açılsın" diyor; 0.42'de Kemal iPhone'da oyun büyüdüğü için kapattırmıştı. Oyunda kapalı kaldı; açılsın mı, yoksa yalnız "Yazı boyu: Büyük" yeter mi?
 - **Mağaza taslakları** (0.67, `docs/magaza/`): açıklamanın onayı; App Store alt başlık, anahtar kelimeler, kategori; hedef yaş grubu ve "çocuklar için" kategorisi; 20. lokasyonun adı "Sade Meyhane" yaş anketinde "alkole gönderme" sayılsın mı (oyunda alkol gösterilmiyor; taslak "Hayır" diyor); Play öne çıkan görseli (1024×500).

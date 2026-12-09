@@ -80,7 +80,7 @@ kaynağı Kemal'e sorulur ve buraya yazılır: dosya, ne, kaynak bağlantısı, 
 
 ## Ana sayfa arka plan taslakları (8 Aralık 2026)
 
-- Taslak A, B, C'nin desenleri (nokta dokusu; külah ve kepçe çizgisi; dalga ve çapa çizgisi): ajansın kendi çizimi, kodla yazılmış basit şekiller (`src/stil.css`, ayrı dosya yok). Hazır görsel, başka oyunun deseni kullanılmadı.
+- Ana sayfa arka planları A ve C'nin desenleri (nokta dokusu; dalga çizgisi; D desensiz): ajansın kendi çizimi, kodla yazılmış basit şekiller (`src/stil.css`, ayrı dosya yok). Hazır görsel, başka oyunun deseni kullanılmadı.
 - `docs/ekran/ana-sayfa-arka-plan/`: oyunun kendi ekran görüntüleri ve karşılaştırma resmi; kendi işimiz.
 
 ## Karşılaştırma (8 Aralık 2026)

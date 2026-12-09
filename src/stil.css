@@ -625,7 +625,7 @@ html, body {
 /* Ana düğme ("Başla") daha büyük; "Bölümler" ondan küçük (arayüz dili, 5 Kasım 2026). */
 .giris-kutu #giris-basla { font-size: 24px; padding: 13px 24px 19px; }
 
-/* Oyunun adı (çalışma adı): dükkânın logosu, sağ altında mor "Lite". */
+/* Oyunun adı (çalışma adı): dükkânın logosu, sağ altında "Lite" (görünüşü aşağıda, arka plan bölümünde). */
 .giris-ad {
   position: relative;
   width: min(300px, calc(100vw - 48px));
@@ -633,18 +633,7 @@ html, body {
   filter: drop-shadow(0 4px 0 rgba(90, 58, 34, 0.35));
 }
 .giris-ad img { display: block; width: 100%; }
-.giris-lite {
-  position: absolute;
-  right: 4%;
-  bottom: -10px;
-  padding: 2px 14px;
-  border-radius: 999px;
-  background: var(--bant);
-  border: 3px solid var(--hat);
-  color: #fff;
-  font-size: 20px;
-  font-weight: 700;
-}
+.giris-lite { position: absolute; }
 
 /* Üst şeridin sağ yanı: sayaçlar ve köşe düğmeleri. */
 .ust-sag {
@@ -1160,7 +1149,6 @@ html, body {
 }
 
 /* ---------- Giriş ekranı ---------- */
-.giris.desenli { background-position: center top, center; }
 .giris-kutu { gap: 14px; }
 .giris-ad {
   width: min(250px, calc(100vw - 96px), 34vh);
@@ -1176,15 +1164,6 @@ html, body {
   z-index: -1;
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(255, 230, 140, 0.55), rgba(255, 230, 140, 0));
-}
-.giris-lite {
-  right: 2%;
-  bottom: 4%;
-  background: var(--sari);
-  color: var(--mor);
-  box-shadow: inset 0 -4px 0 #d99400, 0 3px 0 rgba(40, 14, 60, 0.4);
-  padding: 2px 16px 5px;
-  transform: rotate(-6deg);
 }
 @keyframes logo-gel {
   0% { transform: translateY(-30px) scale(0.6); opacity: 0; }
@@ -2195,29 +2174,32 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 @keyframes karis { 25% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } 75% { transform: rotate(-2deg); } }
 .sahne.sabir-durgun .sabir-dolu { background: #4fb3ef !important; }
 
-/* Galibiyet serisi afişi: bölüm başında üstte kısa süre görünür. */
+/* Galibiyet serisi afişi: bölüm başında kısa süre bandın içindeki boşluğun ortasında görünür
+   (9 Aralık 2026: balonlara binmesin). Yeri ve süresi oyun.ts'ten (seriAfisiGoster, SERI_AFISI_MS). */
 .seri-afis {
   position: absolute;
   left: 50%;
-  top: 92px;
-  transform: translateX(-50%);
+  top: 40%;
+  transform: translate(-50%, -50%);
   z-index: 11;
-  padding: 7px 16px 9px;
+  box-sizing: border-box;
+  padding: 6px 14px 8px;
   border-radius: 16px;
   background: #fff7ea;
   border: 2.5px solid var(--hat);
   box-shadow: 0 4px 0 rgba(40, 14, 60, 0.35);
   text-align: center;
-  white-space: nowrap;
+  width: max-content;
   pointer-events: none;
-  animation: seri-afis 3.2s ease-in-out forwards;
+  animation: seri-afis 1.8s ease-in-out forwards;
 }
-.seri-afis b { display: block; color: var(--mor); font-size: 16px; font-weight: 800; }
-.seri-afis span { font-size: 13px; font-weight: 600; color: #6b4a2a; }
+.seri-afis b { display: block; color: var(--mor); font-size: 16px; font-weight: 800; line-height: 1.25; }
+.seri-afis i { font-style: normal; white-space: nowrap; } /* satır yalnız " · "da kırılır */
+.seri-afis span { display: block; font-size: 13px; font-weight: 600; line-height: 1.3; color: #6b4a2a; }
 @keyframes seri-afis {
-  0% { opacity: 0; transform: translate(-50%, -16px); }
-  10%, 85% { opacity: 1; transform: translate(-50%, 0); }
-  100% { opacity: 0; transform: translate(-50%, -10px); }
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.85); }
+  12%, 82% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -60%) scale(1); }
 }
 .sonuc-bilgi .seri-satir .sonuc-sag { color: #d98a00; }
 .sonuc-bilgi .seri-satir.sifir .sonuc-sag { color: inherit; }
@@ -3089,34 +3071,36 @@ button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
 .nasil-liste li::before { content: counter(nasil); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--mor); color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
 .yazi-buyuk .nasil-liste li { font-size: 15.5px; }
 
-/* ---------- Ana sayfa arka planı: üç taslak (Kemal, 8 Aralık 2026; öneri, ajans/ana-sayfa-arka-plan) ----------
-   Kemal: "filigranlar falan çok kötü, Lite yazısı özensiz". Zemin rengi bugünküyle aynı (.desenli'deki ışıklı mor);
-   değişen yalnız desen ve "Lite" etiketinin işçiliği. Deneme anahtarı ?arkaPlan=a|b|c (src/arkaPlan.ts); anahtar
-   yoksa bugünkü hâl. Desenler ajansın kendi çizimi (docs/lisanslar.md). Bugünkü hâlde desen .giris'teki
-   no-repeat yüzünden yalnız bir kez, sol üstte görünüyor; taslaklarda desen düzenli tekrar eder. */
-/* A: sade. Çok ince nokta dokusu; şekil yok. */
+/* ---------- Ana sayfa arka planı (Kemal, 9 Aralık 2026; tasarım belgesi 0.70) ----------
+   Kemal: "C'den çapayı kaldırsın. A ve D çok güzel. Üçünü de (A, C-çapasız, D) kullanabiliriz, yedekli dursun."
+   Varsayılan A; C ve D yedek (?arkaPlan=a|c|d, src/arkaPlan.ts). Zemin rengi hepsinde aynı ışıklı mor gradyan
+   (.desenli'deki); değişen yalnız desen ve "Lite" etiketinin işçiliği. Desenler ajansın kendi çizimi
+   (docs/lisanslar.md). Desen/zemin kontrastı düğmelerin olduğu orta-alt bölgede ~1,7–1,9
+   (ölçüm docs/ekran/ana-sayfa-arka-plan-2/olcum.txt). */
+/* A (varsayılan): sade. Çok ince nokta dokusu; şekil yok. */
 .giris.desenli[data-arka-plan="a"] {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Ccircle cx='3.5' cy='3.5' r='0.8' fill='%23ffffff' fill-opacity='0.07'/%3E%3Ccircle cx='10.5' cy='10.5' r='0.8' fill='%23ffffff' fill-opacity='0.07'/%3E%3C/svg%3E"), radial-gradient(ellipse 90% 60% at 50% 34%, #b27fe0 0%, #8a4cbc 38%, #5e2b86 78%, #4e2470 100%);
-  background-size: 14px 14px, 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Ccircle cx='4.5' cy='4.5' r='1.5' fill='%23ffffff' fill-opacity='0.22'/%3E%3Ccircle cx='13.5' cy='13.5' r='1.5' fill='%23ffffff' fill-opacity='0.22'/%3E%3C/svg%3E"), radial-gradient(ellipse 90% 60% at 50% 34%, #b27fe0 0%, #8a4cbc 38%, #5e2b86 78%, #4e2470 100%);
+  background-size: 18px 18px, 100% 100%;
   background-position: center top, center;
   background-repeat: repeat, no-repeat;
 }
-/* B: dondurma külahı ve kepçe; ince çizgi, seyrek, düzenli tekrar, çok düşük görünürlük. */
-.giris.desenli[data-arka-plan="b"] {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(38 44) rotate(-12)'%3E%3Ccircle cx='0' cy='-9' r='9'/%3E%3Cpath d='M-9 -3 L0 20 L9 -3'/%3E%3Cpath d='M-5 4 L5 4 M-3 10 L3 10'/%3E%3C/g%3E%3Cg transform='translate(112 118) rotate(28)'%3E%3Cpath d='M-8 0 A8 8 0 0 0 8 0 Z'/%3E%3Cpath d='M0 0 L0 -6 M0 -6 L0 -22' /%3E%3Crect x='-2.5' y='-30' width='5' height='9' rx='2.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"), radial-gradient(ellipse 90% 60% at 50% 34%, #b27fe0 0%, #8a4cbc 38%, #5e2b86 78%, #4e2470 100%);
-  background-size: 150px 150px, 100% 100%;
-  background-position: center top, center;
-  background-repeat: repeat, no-repeat;
-}
-/* C: ada teması. Yatay dalga çizgileri ve aralarında seyrek çapa (liman). */
+/* C (yedek): ada teması, yalnız dalga çizgileri (çapa 9 Aralık'ta kalktı). Her ikinci sıra yarım dalga kaymış;
+   dalgalar ekranı düzenli aralıkla doldurur. */
 .giris.desenli[data-arka-plan="c"] {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='264' viewBox='0 0 240 264'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.07' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(60 44)'%3E%3Ccircle cx='0' cy='-15' r='3.2'/%3E%3Cpath d='M0 -12 L0 13'/%3E%3Cpath d='M-6 -6 L6 -6'/%3E%3Cpath d='M-12 4 Q-10 13 0 13 Q10 13 12 4'/%3E%3Cpath d='M-12 4 L-14 7 M12 4 L14 7'/%3E%3C/g%3E%3Cg transform='translate(180 176)'%3E%3Ccircle cx='0' cy='-15' r='3.2'/%3E%3Cpath d='M0 -12 L0 13'/%3E%3Cpath d='M-6 -6 L6 -6'/%3E%3Cpath d='M-12 4 Q-10 13 0 13 Q10 13 12 4'/%3E%3Cpath d='M-12 4 L-14 7 M12 4 L14 7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='44' viewBox='0 0 120 44'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.07' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M0 22 Q15 16 30 22 T60 22 T90 22 T120 22'/%3E%3C/g%3E%3C/svg%3E"), radial-gradient(ellipse 90% 60% at 50% 34%, #b27fe0 0%, #8a4cbc 38%, #5e2b86 78%, #4e2470 100%);
-  background-size: 240px 264px, 120px 44px, 100% 100%;
-  background-position: center top, center top, center;
-  background-repeat: repeat, repeat, no-repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='88' viewBox='0 0 120 88'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.2' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M0 22 Q15 16 30 22 T60 22 T90 22 T120 22'/%3E%3Cpath d='M-30 66 Q-15 60 0 66 T30 66 T60 66 T90 66 T120 66 T150 66'/%3E%3C/g%3E%3C/svg%3E"), radial-gradient(ellipse 90% 60% at 50% 34%, #b27fe0 0%, #8a4cbc 38%, #5e2b86 78%, #4e2470 100%);
+  background-size: 120px 88px, 100% 100%;
+  background-position: center top, center;
+  background-repeat: repeat, no-repeat;
+}
+/* D (yedek): desensiz düz. Yalnız aynı ışıklı mor gradyan; filigran yok. */
+.giris.desenli[data-arka-plan="d"] {
+  background-image: radial-gradient(ellipse 90% 60% at 50% 34%, #b27fe0 0%, #8a4cbc 38%, #5e2b86 78%, #4e2470 100%);
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 /* "Lite" etiketinin işçiliği: yazı aynı; eğiklik, düzensiz iç boşluk ve kalın hat kalktı. Yazı tam ortada,
-   aralığı düzenli, kenarı keskin. A ve B: düz sarı rozet. C: ince sarı çizgili etiket. */
+   aralığı düzenli, kenarı keskin. A ve D: düz sarı rozet. C: ince sarı çizgili etiket. */
 .giris[data-arka-plan] .giris-lite {
   right: 3%;
   bottom: 6%;
