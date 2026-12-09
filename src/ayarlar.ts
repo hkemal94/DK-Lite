@@ -59,8 +59,9 @@ export const BOLUM_ZORLUKLARI: BolumZorlugu[] = AYAR.bolumler.ilkBolumler.map((z
 // Bu yüzden aşağıdaki artışlar farklı bölümlere düşer (11, 14, 15, 16, 18, 19, 22, 23, 25, 26, 27).
 // Başlangıç 10. bölümün değerleri: sütun 4, çeşit 4, müşteri 15, istek 3–5, bant yeri 10, iki çeşit 0.5.
 
-// Müşteri: her 4 bölümde bir müşteri daha (yavaş uzasın diye); 30. bölümde 20.
-// En çok 22 (bölüm çok uzayıp yormasın diye).
+// Müşteri: her 4 bölümde bir müşteri daha (yavaş uzasın diye); 15. bölümde 17.
+// En çok 17 (8 Aralık 2026'ya kadar 22; Kemal: ileri bölümlerde müşteri fazla, en çok 20 ve nadiren). DENEME.
+// Zor bölüm 19, çok zor bölüm 20 olur (MUSTERI_EN_COK).
 const KURAL = AYAR.bolumler.kural;
 // Basamaklı değer: "şu bölümden itibaren şu" satırlarından bölüme düşeni (satırlar artan sırada).
 function basamak(satirlar: { bolumden: number; deger: number }[], no: number): number {
@@ -183,6 +184,10 @@ const RAHAT_GERI: number = AYAR.bolumler.rahatGeri;
 // Bant hiçbir bölümde bundan dar olmaz; iki çeşit oranı bundan fazla olmaz.
 const BANT_EN_AZ: number = AYAR.bolumler.bantEnAz;
 const IKI_CESIT_EN_COK: number = AYAR.bolumler.ikiCesitEnCok;
+// Müşteri tavanı (Kemal, 8 Aralık 2026: "ileri bölümlerde 22–28 müşteri fazla; çoğu bölümde daha az, en çok 20
+// ve nadiren; zorluk yeni öğeler ve hızdan gelsin"). Zor ve çok zor eklemesinden sonra da hiçbir bölüm bunu geçmez.
+// DENEME (tasarım belgesi 0.74).
+export const MUSTERI_EN_COK: number = AYAR.bolumler.musteriEnCok;
 
 // Bölüm numarasına (1'den) göre zorluk: önce düz artan taban, sonra bölümün türüne göre ayar.
 export function bolumZorlugu(no: number): BolumZorlugu {
@@ -206,7 +211,7 @@ function sayilarlaZorluk(no: number): BolumZorlugu & { cesit?: number } {
     const ek = tur === 'zor' ? ZOR_EK : COK_ZOR_EK;
     return {
       ...t,
-      musteri: t.musteri + ek.musteri,
+      musteri: Math.min(MUSTERI_EN_COK, t.musteri + ek.musteri),
       bantYeri: Math.max(BANT_EN_AZ, t.bantYeri - ek.bantEksik),
       ikiCesitOrani: t.ikiCesitOrani > 0 ? yuvarla(Math.min(IKI_CESIT_EN_COK, t.ikiCesitOrani + ek.ikiCesit)) : 0,
     };
@@ -255,7 +260,7 @@ function dalgaZorlugu(no: number): BolumZorlugu {
     sutun: KURAL.sutun,
     urunler: [],
     cesit: Math.min(6, Math.round(deger('cesit'))),
-    musteri: Math.round(deger('musteri')),
+    musteri: Math.min(MUSTERI_EN_COK, Math.round(deger('musteri'))),
     istekEnAz: KURAL.istekEnAz,
     istekEnCok: KURAL.istekEnCok,
     bantYeri: Math.max(7, Math.round(deger('bantYeri'))),
@@ -352,8 +357,17 @@ export const GUNLUK_HAMLE_SINIRI: boolean = GUNLUK.hamleSiniri;
 // yavaşça azalır (yeşil → sarı → kırmızı). Bitince müşteri gider, onun puanı alınamaz.
 // Kemal, 30 Ekim: "sabirlar biraz daha uzun olsun" (bant ürünü önünden ilk geçen
 // müşteriye verir, bu böyle kalır; sondakiler daha uzun bekleyebilsin): 60'tan 90'a.
-// 90 onaylı (Kemal, 7 Aralık 2026).
-export const SABIR_SN = 90;
+// 90 onaylı (Kemal, 7 Aralık 2026). Günlük Bölüm ve etkinlik bölümleri bunu alır.
+export const SABIR_SN: number = AYAR.bolumler.sabir.dilimler[0]?.saniye ?? 90;
+// Sabır dilimleri (hız; Kemal, 8 Aralık 2026: "zorluk yeni öğeler ve hızdan gelsin"): ileri bölümlerde
+// müşteri daha kısa bekler. Dilimler ayar dosyasında ("sabir"); ilki onaylı, sonrakiler DENEME (tasarım belgesi 0.74).
+// Sürekli Mod son dilimi alır (SONSUZ_OGE_NO ile çağrılır).
+const SABIR_DILIMLERI: { bolumden: number; saniye: number }[] = AYAR.bolumler.sabir.dilimler;
+export function bolumSabri(no: number): number {
+  let sn = SABIR_SN;
+  for (const d of SABIR_DILIMLERI) if (no >= d.bolumden) sn = d.saniye;
+  return sn;
+}
 // Bir bölümde bu kadar müşteri sabrı bitip giderse bölüm kaybedilir
 // (Kemal, 30 Ekim: "Üç kaçırma bölümü bitirir" ve "Yalnız puan gitsin" birlikte).
 export const KACAN_EN_COK = 3;
@@ -540,18 +554,30 @@ export const SAYFADA_BOLUM: number = AYAR.lokasyon.bolumSayisi;
 // Buzlu top (Stadyum, 31. bölümden): buz içindeki top iki dokunuşta çözülür, sonra gider.
 const YENI_OGE = AYAR.bolumler.yeniOgeler;
 export const BUZLU_TOP_BOLUMU: number = YENI_OGE.buzluTop.bolum;
-export const BUZLU_TOP_ORANI: number = YENI_OGE.buzluTop.oran; // onaylı (Kemal, 7 Aralık 2026): topların kabaca bu kadarı buzlu
+// İlk oran onaylı (Kemal, 7 Aralık 2026): topların kabaca bu kadarı buzlu.
+// Öğe sıklığı dilimleri (Kemal, 8 Aralık 2026: müşteri en çok 20, zorluk yeni öğelerden ve hızdan): ilk oran öğenin
+// geldiği bölümden; ayar dosyasındaki "dilimler" ileri bölümlerde oranı artırır (DENEME, tasarım belgesi 0.74).
+// Oran üreteçten çekilen sayıyı değiştirmez, yalnız sonucu: dilimden önceki bölümlerin dizilimi değişmez.
+// Sürekli Mod son dilimi alır (SONSUZ_OGE_NO ile çağrılır).
+function dilimliOran(oge: { oran: number; dilimler?: { bolumden: number; oran: number }[] }, no: number): number {
+  let o = oge.oran;
+  for (const d of oge.dilimler ?? []) if (no >= d.bolumden) o = d.oran;
+  return o;
+}
+export const buzluTopOrani = (no: number): number => dilimliOran(YENI_OGE.buzluTop, no);
 export const BUZ_DOKUNUS = 2;
 // Sıcak içilenler buzlu gelmez (Kemal, 6 Kasım: "sıcak içilen içeceklere buz olmasın çay gibi kahve gibi").
 export const BUZSUZ_URUNLER = ['cay', 'kahve'];
 
 // Gizli top (Çiftlik, 61. bölümden): rengi görünmez ("?"); sütunun en üstüne gelince açılır.
 export const GIZLI_TOP_BOLUMU: number = YENI_OGE.gizliTop.bolum;
-export const GIZLI_TOP_ORANI: number = YENI_OGE.gizliTop.oran; // onaylı (Kemal, 7 Aralık 2026)
+// İlk oran onaylı (Kemal, 7 Aralık 2026).
+export const gizliTopOrani = (no: number): number => dilimliOran(YENI_OGE.gizliTop, no);
 
 // Aceleci müşteri (İskele, 91. bölümden): sabrı kısa; karşılanınca ek puan.
 export const ACELECI_BOLUMU: number = YENI_OGE.aceleciMusteri.bolum;
-export const ACELECI_ORANI: number = YENI_OGE.aceleciMusteri.oran; // onaylı (Kemal, 7 Aralık 2026): müşterilerin kabaca bu kadarı
+// İlk oran onaylı (Kemal, 7 Aralık 2026): müşterilerin kabaca bu kadarı.
+export const aceleciOrani = (no: number): number => dilimliOran(YENI_OGE.aceleciMusteri, no);
 export const ACELECI_SABIR_ORANI = 0.6; // onaylı (Kemal, 7 Aralık 2026): sabrı normalin bu kadarı
 export const ACELECI_EK_PUAN_ORANI = 0.5; // onaylı (Kemal, 7 Aralık 2026): istediği topların puanının bu kadarı ek
 

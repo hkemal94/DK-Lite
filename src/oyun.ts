@@ -84,6 +84,8 @@ import {
   SABIR_KIRMIZI,
   SABIR_SARI,
   SABIR_SN,
+  bolumSabri,
+  SONSUZ_OGE_NO,
   SERI_BASLANGIC,
   SERI_EK_PUAN,
   MUSTERI_GELIS_ARALIGI_SN,
@@ -3059,12 +3061,15 @@ export class Oyun {
 
     // Sabır durduysa çubuklar maviye döner.
     this.sahne.classList.toggle('sabir-durgun', this.sabirDurgun.some(([d0, d1]) => an >= d0 && an < d1));
-    // Sabır (Kemal, 30 Ekim): her bekleyen müşterinin çubuğu SABIR_SN içinde azalır;
+    // Sabır (Kemal, 30 Ekim): her bekleyen müşterinin çubuğu bölümün sabrı içinde azalır;
     // bitince müşteri istediğini alamadan gider (puanı alınamaz), kaçan sayısı artar.
+    // İleri bölümlerde sabır kısalır (tasarım belgesi 0.74): numaralı bölüm kendi dilimini, Sürekli Mod son
+    // dilimi alır; Günlük Bölüm ve etkinlik bölümleri SABIR_SN.
+    const bolumSabirSn = this.bolum.asama ? bolumSabri(SONSUZ_OGE_NO) : this.bolum.no > 0 ? bolumSabri(this.bolum.no) : SABIR_SN;
     for (let m = 0; m < this.musteriYerleri.length; m++) {
       const my = this.musteriYerleri[m];
       if (!my || my.durum !== 'bekliyor') continue;
-      const sabir = SABIR_SN * (my.aceleci ? ACELECI_SABIR_ORANI : 1);
+      const sabir = bolumSabirSn * (my.aceleci ? ACELECI_SABIR_ORANI : 1);
       // Sabrın durduğu süreler sayılmaz (yardımcı ya da galibiyet serisi).
       let durgun = 0;
       for (const [d0, d1] of this.sabirDurgun) durgun += Math.max(0, Math.min(an, d1) - Math.max(my.gelisAn, d0));

@@ -604,7 +604,7 @@
       "musteri": {
         "baslangic": 15,
         "herKacBolumdeBir": 4,
-        "enCok": 22
+        "enCok": 17
       },
       "cesit": [
         {
@@ -632,6 +632,10 @@
         {
           "bolumden": 22,
           "deger": 8
+        },
+        {
+          "bolumden": 121,
+          "deger": 7
         }
       ],
       "ikiCesitOrani": [
@@ -665,19 +669,45 @@
     "rahatGeri": 3,
     "bantEnAz": 6,
     "ikiCesitEnCok": 0.8,
+    "musteriEnCok": 20,
+    "sabir": {
+      "aciklama": "Müşterinin sabrı, saniye (hız; Kemal, 8 Aralık 2026: zorluk yeni öğelerden ve hızdan gelsin). Her dilim 'bolumden' başlar, sonraki dilime kadar sürer; Sürekli Mod son dilimi alır. Günlük Bölüm ve etkinlik bölümleri ilk dilimi alır. Aceleci müşteri bunun 0,6 katı bekler. İlk dilim (90) onaylı (Kemal, 7 Aralık 2026); sonrakiler DENEME (tasarım belgesi 0.74).",
+      "dilimler": [
+        {
+          "bolumden": 1,
+          "saniye": 90
+        },
+        {
+          "bolumden": 151,
+          "saniye": 85
+        },
+        {
+          "bolumden": 271,
+          "saniye": 80
+        },
+        {
+          "bolumden": 391,
+          "saniye": 75
+        },
+        {
+          "bolumden": 511,
+          "saniye": 70
+        }
+      ]
+    },
     "lokasyonDalgasi": {
       "aciklama": "Testere dişi (Kemal, 30 Kasım 2026): bu bölümden sonra her lokasyon başında kolay, 30 bölümde zorlaşır; yeni lokasyonda biraz düşer ama bir öncekinden biraz yüksekten başlar. Sayılar onaylı (Kemal, 7 Aralık 2026).",
       "bolumden": 391,
       "baslangic": {
-        "musteri": 19,
+        "musteri": 13,
         "cesit": 6,
-        "bantYeri": 9,
+        "bantYeri": 8,
         "ikiCesitOrani": 0.6
       },
       "bitis": {
-        "musteri": 22,
+        "musteri": 15,
         "cesit": 6,
-        "bantYeri": 8,
+        "bantYeri": 7,
         "ikiCesitOrani": 0.7
       },
       "lokasyonBasiArtis": {
@@ -693,16 +723,73 @@
     },
     "yeniOgeler": {
       "buzluTop": {
+        "aciklama": "Sıklık dilimleri (Kemal, 8 Aralık 2026: müşteri sayısı en çok 20, zorluk yeni öğelerden ve hızdan gelsin): 'oran' öğenin ilk geldiği bölümden geçerli; her dilim 'bolumden' başlar, sonraki dilime kadar sürer; Sürekli Mod son dilimi alır. Dilimler DENEME (tasarım belgesi 0.74).",
         "bolum": 31,
-        "oran": 0.12
+        "oran": 0.12,
+        "dilimler": [
+          {
+            "bolumden": 151,
+            "oran": 0.14
+          },
+          {
+            "bolumden": 271,
+            "oran": 0.16
+          },
+          {
+            "bolumden": 391,
+            "oran": 0.18
+          },
+          {
+            "bolumden": 511,
+            "oran": 0.2
+          }
+        ]
       },
       "gizliTop": {
+        "aciklama": "Sıklık dilimleri (Kemal, 8 Aralık 2026: müşteri sayısı en çok 20, zorluk yeni öğelerden ve hızdan gelsin): 'oran' öğenin ilk geldiği bölümden geçerli; her dilim 'bolumden' başlar, sonraki dilime kadar sürer; Sürekli Mod son dilimi alır. Dilimler DENEME (tasarım belgesi 0.74).",
         "bolum": 61,
-        "oran": 0.15
+        "oran": 0.15,
+        "dilimler": [
+          {
+            "bolumden": 151,
+            "oran": 0.17
+          },
+          {
+            "bolumden": 271,
+            "oran": 0.19
+          },
+          {
+            "bolumden": 391,
+            "oran": 0.21
+          },
+          {
+            "bolumden": 511,
+            "oran": 0.23
+          }
+        ]
       },
       "aceleciMusteri": {
+        "aciklama": "Sıklık dilimleri (Kemal, 8 Aralık 2026: müşteri sayısı en çok 20, zorluk yeni öğelerden ve hızdan gelsin): 'oran' öğenin ilk geldiği bölümden geçerli; her dilim 'bolumden' başlar, sonraki dilime kadar sürer; Sürekli Mod son dilimi alır. Dilimler DENEME (tasarım belgesi 0.74).",
         "bolum": 91,
-        "oran": 0.2
+        "oran": 0.2,
+        "dilimler": [
+          {
+            "bolumden": 151,
+            "oran": 0.23
+          },
+          {
+            "bolumden": 271,
+            "oran": 0.26
+          },
+          {
+            "bolumden": 391,
+            "oran": 0.29
+          },
+          {
+            "bolumden": 511,
+            "oran": 0.32
+          }
+        ]
       },
       "kilitliSutun": {
         "bolum": 121

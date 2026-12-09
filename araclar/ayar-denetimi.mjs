@@ -125,6 +125,18 @@ for (const ad of ['cesit', 'bantYeri', 'ikiCesitOrani']) {
   });
 }
 for (const ad of ['zor', 'cokZor']) if (!b[ad] || !tamSayi(b[ad].musteri) || !tamSayi(b[ad].bantEksik) || !oran(b[ad].ikiCesit)) sorun(`bolumler.${ad}`, 'musteri, bantEksik tam sayı; ikiCesit 0–1 olmalı');
+// Müşteri tavanı (tasarım belgesi 0.74; Kemal, 8 Aralık 2026: en çok 20)
+if (!pozitif(b.musteriEnCok)) sorun('bolumler.musteriEnCok', 'pozitif tam sayı olmalı');
+else if (pozitif(k.musteri?.enCok) && k.musteri.enCok > b.musteriEnCok) sorun('bolumler.kural.musteri.enCok', `musteriEnCok'tan (${b.musteriEnCok}) büyük olamaz`);
+// Sabır dilimleri (tasarım belgesi 0.74): ilk dilim 1. bölümden; "bolumden" artan sırada; saniye pozitif.
+const sb = b.sabir?.dilimler;
+if (!Array.isArray(sb) || !sb.length) sorun('bolumler.sabir.dilimler', 'en az bir dilim olmalı');
+else sb.forEach((x, i) => {
+  const yer = `bolumler.sabir.dilimler[${i}]`;
+  if (!pozitif(x.bolumden) || (i === 0 && x.bolumden !== 1)) sorun(yer, i === 0 ? 'ilk dilim 1. bölümden başlamalı' : '"bolumden" pozitif tam sayı olmalı');
+  if (i > 0 && x.bolumden <= sb[i - 1].bolumden) sorun(yer, '"bolumden" artan sırada olmalı');
+  if (!(typeof x.saniye === 'number' && x.saniye > 0)) sorun(yer, 'saniye pozitif olmalı');
+});
 // Lokasyon dalgası (testere dişi; tasarım belgesi 0.52)
 const d = b.lokasyonDalgasi;
 if (!d) sorun('bolumler.lokasyonDalgasi', 'eksik');
@@ -153,6 +165,17 @@ const y = b.yeniOgeler ?? {};
 for (const ad of ['buzluTop', 'gizliTop', 'aceleciMusteri', 'kilitliSutun', 'ucCesitMusteri']) {
   if (!y[ad] || !pozitif(y[ad].bolum) || y[ad].bolum > a.bolumSayisi) sorun(`bolumler.yeniOgeler.${ad}`, `bölüm 1 ile ${a.bolumSayisi} arasında olmalı`);
   if (ad !== 'kilitliSutun' && !oran(y[ad]?.oran)) sorun(`bolumler.yeniOgeler.${ad}`, 'oran 0 ile 1 arasında olmalı');
+  // Sıklık dilimleri (isteğe bağlı; tasarım belgesi 0.74): öğenin bölümünden sonra, artan sırada, oran 0–1.
+  const dl = y[ad]?.dilimler;
+  if (dl !== undefined) {
+    if (!Array.isArray(dl)) sorun(`bolumler.yeniOgeler.${ad}.dilimler`, 'liste olmalı');
+    else dl.forEach((x, i) => {
+      const yer = `bolumler.yeniOgeler.${ad}.dilimler[${i}]`;
+      if (!pozitif(x.bolumden) || x.bolumden <= y[ad].bolum) sorun(yer, `"bolumden" ${y[ad].bolum}. bölümden sonra olmalı`);
+      if (i > 0 && x.bolumden <= dl[i - 1].bolumden) sorun(yer, '"bolumden" artan sırada olmalı');
+      if (!oran(x.oran)) sorun(yer, 'oran 0 ile 1 arasında olmalı');
+    });
+  }
 }
 // Kilitli bant yeri (tasarım belgesi 0.56): dilimler artan sırada; açılma biçimi 'musteri' ya da 'tur'.
 const kb = y.kilitliBantYeri;
