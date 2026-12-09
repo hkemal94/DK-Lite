@@ -30,6 +30,16 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.71 Mağaza adı (taslak, Kemal 9 Aralık 2026; öneri, `ajans/kemal-9-aralik-kararlar`)
+
+- Kemal: "Türkçede **Dondurmacı Kızlar Lite**, İngilizcede **DK Lite Ice Cream Puzzle** olabilir mi?" Olabilir: Google
+  Play'de her dilin mağaza sayfasına ayrı uygulama adı yazılır; sınır 30 harf, bu adlar 22 ve 24 harf.
+- **Taslak:** mağaza açıklama taslağındaki (`docs/magaza/aciklama-taslak.md`) Türkçe ve İngilizce "Uygulama adı"
+  satırları bu adlarla güncellendi; "TASLAK · Kemal onaylayacak" notu duruyor. Mağazaya girilmedi.
+- **Play'de aynı ad var mı aranmadı; yayından önce aranır.** App Store'daki ad ayrıca bakılır (yayın döneminde).
+- **Oyunun içi değişmedi:** oyundaki ad "DK Lite" (0.64), giriş ekranındaki logo ve bütün oyun yazıları aynı; kod
+  değişmedi.
+
 ### 0.70 Galibiyet serisi afişi kısaldı ve bandın içine taşındı; ana sayfa arka planı: varsayılan A, C (çapasız) ve D yedek (Kemal, 9 Aralık 2026; öneri, `ajans/afis-ve-arka-plan`)
 
 - **Galibiyet serisi afişi** (0.34): Kemal, "Afiş daha kısa görünsün ve balonların üstüne binmesin." Afiş eskiden bölüm başında 3,2 saniye üst şeridin hemen altında duruyordu; küçük telefonda (360×640) ilk müşterilerin sipariş balonlarını kapatıyordu. Artık bandın içindeki boşluğun (dükkân resminin) ortasında çıkar: müşteriler ve balonları her ekran boyunda bandın üstünde kaldığından afiş onlara binmez. Dar ekranda alt satır " · " işaretinden ikiye bölünür. Süre 1,8 saniye (`SERI_AFISI_MS`, **DENEME**: onaysız; kesin süre Kemal'in). Afişin yazısı ve verdiği yardım aynı. Ölçüm (bilgisayarda): önce iki telefon boyunda da 2–3 balonun üstüne biniyordu (müşterilerin gelişine göre); ekran denetiminin yeni "oyun-seri-afisi" durumu bunu yakalıyor; sonra hiçbir balona binmiyor (320×568, 412×915, 768×1024, yatay 844×390 ve 1280×720'de de). Görüntüler: `docs/ekran/seri-afisi/`.

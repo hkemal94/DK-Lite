@@ -6,6 +6,9 @@ Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 8 Aralık 2026 (`ajans/magaza-hazi
 Yazım kuralı: yalnız oyunun gerçekte yaptığı anlatılır, nesnel; slogan, yeni ad, kurgu, uydurma sayı yok.
 Sayılar oyunun ayar dosyasından ve onaylı kararlardan (600 bölüm, 20 lokasyon, 5 can, 30 dakikada 1 can:
 tasarım belgesi 0.26, 0.62, 0.64). Oyunun adı **DK Lite**; yayıncı **Kems Company**.
+Mağaza adı (taslak, Kemal 9 Aralık 2026; tasarım belgesi 0.71): Türkçe sayfada **Dondurmacı Kızlar Lite**, İngilizce
+sayfada **DK Lite Ice Cream Puzzle**. Play'de her dilin mağaza sayfasına ayrı ad yazılır (en çok 30 harf; bunlar 22 ve
+24). **Play'de aynı ad var mı aranmadı; yayından önce aranır.** Oyunun içindeki ad ve giriş ekranındaki logo değişmez.
 
 Boş bırakılanlar (Kemal'in):
 - App Store **alt başlık** (en çok 30 harf): `[Kemal]` (slogan sayılır).
@@ -17,7 +20,8 @@ Boş bırakılanlar (Kemal'in):
 
 ## Türkçe
 
-**Uygulama adı:** DK Lite
+**Uygulama adı:** Dondurmacı Kızlar Lite (TASLAK, Kemal 9 Aralık; 22 harf, sınır 30; Play'de aynı ad var mı aranmadı,
+yayından önce aranır)
 
 **Kısa açıklama** (Google Play, en çok 80 harf; bu 78):
 
@@ -53,7 +57,8 @@ Kems Company
 
 ## English
 
-**App name:** DK Lite
+**App name:** DK Lite Ice Cream Puzzle (TASLAK, Kemal 9 Aralık; 24 harf, sınır 30; Play'de aynı ad var mı aranmadı,
+yayından önce aranır)
 
 **Short description** (Google Play, max 80 characters; this is 78):
 
@@ -89,7 +94,8 @@ Kems Company
 
 ## Kemal'e notlar
 
-- "Dondurmacı Kızlar" dükkânın adı; açıklamada geçmesi uygun mu: `[Kemal]`. Uygun değilse ilk cümle
+- Türkçe mağaza adı taslağı "Dondurmacı Kızlar Lite" (Kemal, 9 Aralık) dükkânın adını içeriyor; açıklamada da
+  geçmesi buna uyar. Yine de "Dondurmacı Kızlar" dükkânın adı; açıklamada geçmesi uygun mu: `[Kemal]`. Uygun değilse ilk cümle
   "DK Lite, bir dondurma dükkânının tezgâhında geçen…" olur.
 - "Günlük Bölüm" ve "Sürekli Mod" oyundaki adlarıyla yazıldı ("Sürekli Mod" çalışma adı, 0.50).
 - "Sakin" sözcüğü oyunun tasarım ilkesinden (tasarım belgesi 1.2); istenmezse çıkar.
