@@ -4,40 +4,21 @@
 //   a: sade; ince nokta dokusu, düz rozet "Lite" (normal günler)
 //   c: yalnız dalga çizgileri (çapasız), ince çizgili "Lite"
 //   d: desensiz düz; yalnız gradyan, düz rozet "Lite"
-// Dönüş (Kemal, 9 Aralık 2026: "etkinliklere göre"): normalde A; etkinlik günlerinde (src/ayTemasi.ts →
-// etkinlikBul) aşağıdaki tablodan C ya da D. Adreste geçerli ?arkaPlan= varsa o öncelikli (deneme için).
+// Dönüş (Kemal, 9 Aralık 2026: "Kış ayları D, gerisi A, Kabotaj/Hıdırellez C"). Sıra:
+//   1. adreste geçerli ?arkaPlan= varsa o (deneme için),
+//   2. o günün etkinliği (src/ayTemasi.ts → etkinlikBul) Kabotaj Bayramı ya da Hıdırellez ise C,
+//   3. Aralık, Ocak, Şubat ise D,
+//   4. yoksa A (öbür etkinlik günleri dahil).
 
 /** Oyundaki bütün arka planlar; yeni seçenek yalnız buraya (ve stil.css'e) eklenir. */
 export const ARKA_PLANLAR = ['a', 'c', 'd'] as const;
 export type ArkaPlan = (typeof ARKA_PLANLAR)[number];
 export const VARSAYILAN_ARKA_PLAN: ArkaPlan = 'a';
 
-/**
- * Etkinliğin türüne göre arka plan (ayar dosyası takvim.gunler → tur). DENEME: ajansın önerisi, Kemal
- * onaylayınca kesinleşir (tasarım belgesi 0.72). Deniz ve su ile anılan günler C (dalga); kış, bayram,
- * yılbaşı, anma ve kutlama günleri, karadaki hasat ve kulüp günleri D (düz). Tabloda olmayan tür A.
- */
-export const ETKINLIK_ARKA_PLANI: Record<string, ArkaPlan> = {
-  yilbasi: 'd',
-  'sevgililer-gunu': 'd',
-  'kadinlar-gunu': 'd',
-  'ramazan-bayrami': 'd',
-  'cocuk-bayrami': 'd',
-  'emek-gunu': 'd',
-  hidirellez: 'c',
-  'anneler-gunu': 'd',
-  'dirlik-kulup-gunu': 'd',
-  'genclik-bayrami': 'd',
-  'kurban-bayrami': 'd',
-  'babalar-gunu': 'd',
-  'deniz-senligi': 'c', // Kabotaj Bayramı (iç kimlik eski adıyla kaldı)
-  'zafer-bayrami': 'd',
-  'bag-bozumu': 'd',
-  'cumhuriyet-bayrami': 'd',
-  'zeytin-hasadi': 'd',
-  'ogretmenler-gunu': 'd',
-  'surek-gelenegi': 'd',
-};
+/** C (dalga) alan etkinlikler (ayar dosyası takvim.gunler → tur). Kabotaj Bayramı'nın iç kimliği eski adıyla kaldı. */
+const DALGALI_ETKINLIKLER = ['deniz-senligi', 'hidirellez'];
+/** D (düz) alan kış ayları. */
+const KIS_AYLARI = [12, 1, 2];
 
 function adrestekiArkaPlan(): ArkaPlan | null {
   if (typeof location === 'undefined') return null;
@@ -45,7 +26,11 @@ function adrestekiArkaPlan(): ArkaPlan | null {
   return (ARKA_PLANLAR as readonly string[]).includes(deger) ? (deger as ArkaPlan) : null;
 }
 
-/** Giriş ekranının arka planı: adreste geçerli ?arkaPlan= varsa o; yoksa o günün etkinliğine göre; yoksa A. */
-export function arkaPlanSec(etkinlikTuru?: string | null): ArkaPlan {
-  return adrestekiArkaPlan() ?? (etkinlikTuru ? ETKINLIK_ARKA_PLANI[etkinlikTuru] : undefined) ?? VARSAYILAN_ARKA_PLAN;
+/** Giriş ekranının arka planı. tarih "YYYY-AA-GG" (bugün), etkinlikTuru o günün etkinliğinin türü (yoksa boş). */
+export function arkaPlanSec(tarih: string, etkinlikTuru?: string | null): ArkaPlan {
+  const adres = adrestekiArkaPlan();
+  if (adres) return adres;
+  if (etkinlikTuru && DALGALI_ETKINLIKLER.includes(etkinlikTuru)) return 'c';
+  if (KIS_AYLARI.includes(Number(tarih.slice(5, 7)))) return 'd';
+  return VARSAYILAN_ARKA_PLAN;
 }

@@ -262,8 +262,11 @@ const DURUMLAR = [
   // Kabotaj Bayramı (Kemal, 8 Aralık 2026): yalnız 1 Temmuz, pencere 29 Haziran – 3 Temmuz; 10 Temmuz'da etkinlik yok.
   ['etkinlik-pencere-kabotaj', tarihli('2027-07-01'), 'o.etkinlikAc()', 600],
   ['giris-kabotaj-sonrasi', tarihli('2027-07-10'), null, 600],
-  // Giriş ekranının arka planı etkinliğe göre (Kemal, 9 Aralık 2026; tasarım belgesi 0.72): Kabotaj C (dalga).
+  // Giriş ekranının arka planı (Kemal, 9 Aralık 2026; tasarım belgesi 0.72): Kabotaj ve Hıdırellez C (dalga), kış D, gerisi A.
   ['giris-etkinlik-kabotaj', tarihli('2027-07-01'), null, 600],
+  ['giris-etkinlik-hidirellez', tarihli('2027-05-06'), null, 600],
+  ['giris-kis-ocak', tarihli('2027-01-20'), null, 600],
+  ['giris-mart', tarihli('2027-03-10'), null, 600],
 ];
 
 // Sayfada çalışan ölçüm: sorunların listesini verir.

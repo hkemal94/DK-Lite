@@ -807,9 +807,9 @@ export class Oyun {
     this.girisEl = document.createElement('div');
     this.girisEl.className = 'giris desenli gizli';
     this.girisEl.id = 'giris';
-    // Arka plan: normalde A, etkinlik günlerinde tablodan C ya da D; ?arkaPlan=a|c|d öncelikli (src/arkaPlan.ts,
+    // Arka plan: Kabotaj ve Hıdırellez C, kış ayları D, gerisi A; ?arkaPlan=a|c|d öncelikli (src/arkaPlan.ts,
     // tasarım belgesi 0.72). Giriş ekranı her çizildiğinde etkinlikDugmesiCiz yeniden seçer.
-    this.girisEl.dataset.arkaPlan = arkaPlanSec(etkinlikBul(bugunTarih())?.tur);
+    this.girisEl.dataset.arkaPlan = arkaPlanSec(bugunTarih(), etkinlikBul(bugunTarih())?.tur);
     const girisKutu = document.createElement('div');
     girisKutu.className = 'giris-kutu';
     const ad = document.createElement('div');
@@ -3887,10 +3887,11 @@ export class Oyun {
   private etkinlikDugmesiCiz() {
     const el = this.etkinlikDugmeEl;
     if (!el) return;
-    const e = etkinlikBul(bugunTarih());
+    const bugun = bugunTarih();
+    const e = etkinlikBul(bugun);
     el.classList.toggle('gizli', !e);
     this.girisEl.classList.toggle('etkinlik-ayi', !!e);
-    this.girisEl.dataset.arkaPlan = arkaPlanSec(e?.tur);
+    this.girisEl.dataset.arkaPlan = arkaPlanSec(bugun, e?.tur);
     el.textContent = '';
     if (!e) return;
     const g = etkinlikGorunusu(e);

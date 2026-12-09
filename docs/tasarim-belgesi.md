@@ -30,36 +30,19 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
-### 0.72 Giriş ekranında kar süsü kalktı; arka plan etkinliğe göre döner (Kemal, 9 Aralık 2026; öneri, `ajans/kar-ve-etkinlik-arka-plan`)
+### 0.72 Giriş ekranında kar süsü kalktı; arka plan kışa, Kabotaj ve Hıdırellez'e göre döner (Kemal, 9 Aralık 2026; öneri, `ajans/kar-ve-etkinlik-arka-plan`)
 
 - **Kar süsü kalktı:** Kemal, logonun yanındaki gri Aralık süsünün kar tanesine benzemediğini söyledi; kaldırılsın. Giriş ekranında ayın süsü `kar` olan aylarda (Aralık, Ocak, Şubat; ayar dosyası `takvim.aylar`) logonun yanında süs görünmez. Ay temasının öbür parçaları aynı: oyun ekranının zemin deseni ve süs dizisi, tente, etkinlik bölümleri. Kar şekli Sürek geleneği etkinliğinin düğmesinde ve penceresinde (Aralık) ve kış aylarının oyun ekranı deseninde durduğu için kodu silinmedi; yalnız giriş ekranında gösterilmiyor.
 - **Öbür aylarda logonun yanındaki süs (dokunulmadı):** Mart–Nisan sis bantları (`sis`), Mayıs çiçek (`cicek`), Haziran–Ağustos güneş ve dalga (`gunes`), Eylül–Kasım yaprak (`yaprak`). Mağazadan bir etkinlik teması seçilmişse giriş ekranında o temanın süsü görünür (yıldız, kalp, çiçek, şeker, balon, bayrak, güneş, üzüm, zeytin); Sürek geleneği temasında (kar) görünmez.
-- **Arka planın dönüşü, Kemal'in kararı:** "etkinliklere göre". Normal günlerde A; etkinlik günlerinde (`etkinlikBul`, etkinliğin açık olduğu bütün günler) aşağıdaki tablodan C (dalga) ya da D (düz). Adreste `?arkaPlan=a|c|d` varsa o öncelikli (deneme için). Tablo tek yerde: `src/arkaPlan.ts` → `ETKINLIK_ARKA_PLANI`, **DENEME** (ajansın önerisi); Kemal onaylayınca kesinleşir. Ölçüt: deniz ve su ile anılan gün C; kış, bayram, yılbaşı, anma ve kutlama günleri, karadaki hasat ve kulüp günü D.
-
-| Etkinlik | Arka plan | Gerekçe |
-|---|---|---|
-| Yılbaşı | D | kış, yılbaşı |
-| Sevgililer Günü | D | kış, kutlama günü |
-| Dünya Kadınlar Günü | D | anma ve kutlama günü |
-| Ramazan Bayramı | D | dini bayram |
-| 23 Nisan | D | resmî bayram |
-| 1 Mayıs | D | anma günü |
-| Hıdırellez | C | bahar; dilekler suya ve denize bırakılır |
-| Anneler Günü | D | kutlama günü |
-| Dirlik kulüp günü | D | futbol kulübü, kara (stat) |
-| 19 Mayıs | D | resmî bayram |
-| Kurban Bayramı | D | dini bayram |
-| Babalar Günü | D | kutlama günü |
-| Kabotaj Bayramı | C | deniz, denizcilik bayramı (künyede deniz şenliği: yelken ve kayık yarışı) |
-| Zafer Bayramı | D | resmî bayram |
-| Bağ bozumu | D | karadaki hasat |
-| Cumhuriyet Bayramı | D | resmî bayram |
-| Zeytin hasadı | D | karadaki hasat (Ekim–Kasım) |
-| Öğretmenler Günü | D | anma ve kutlama günü |
-| Sürek geleneği | D | kış (Aralık boyu) |
-
-- Sonuç: yılın çoğu günü A; Ekim–Aralık'ın bütünü D (zeytin hasadı ve Sürek geleneği bütün dönem etkinlik), Eylül D (bağ bozumu), C yalnız Hıdırellez (5–6 Mayıs) ve Kabotaj (29 Haziran – 3 Temmuz) çevresinde.
-- Ekran denetimine "giris-etkinlik-kabotaj" (1 Temmuz 2027, C) eklendi; giriş ekranının bütün durumları iki telefon boyunda ve iki dilde temiz. Görüntüler (390×844, önce / sonra): `docs/ekran/kar-ve-etkinlik-arka-plan/`. Bilgisayarda telefon boyunda denendi; gerçek telefonda denenmedi.
+- **Arka planın dönüşü, Kemal'in kararı:** önce "etkinliklere göre"; ajansın etkinlik tablosunu (Hıdırellez ve Kabotaj C, öbür 17 etkinlik D) görünce kesin kural (Kemal, 9 Aralık 2026): **"Kış ayları D, gerisi A, Kabotaj/Hıdırellez C".** Etkinlik tablosu kalktı; yerine sade kural, sırayla:
+  1. adreste `?arkaPlan=a|c|d` varsa o (deneme için),
+  2. o gün Kabotaj Bayramı ya da Hıdırellez etkinliği açıksa (`etkinlikBul`; etkinlik düğmesinin göründüğü günler) **C** (dalga),
+  3. Aralık, Ocak, Şubat ise **D** (düz),
+  4. geri kalan her gün **A** (öbür etkinlik günleri dahil).
+- Kural tek yerde: `src/arkaPlan.ts` → `arkaPlanSec`. DENEME işareti kalktı (Kemal karar verdi).
+- Sonuç: Aralık–Şubat D; Hıdırellez (5–6 Mayıs) ve Kabotaj (29 Haziran – 3 Temmuz) çevresinde C; yılın geri kalanı A.
+- **Etkinlik düğmesindeki kar simgesi** (Sürek geleneği, Aralık): Kemal, 9 Aralık 2026: **"Kalsın".** Düğmede ve penceresinde kar şekli duruyor; giriş ekranında logonun yanında yine görünmez.
+- Ekran denetimine giriş ekranının dört tarihli durumu eklendi: "giris-etkinlik-kabotaj" (1 Temmuz 2027, C), "giris-etkinlik-hidirellez" (6 Mayıs 2027, C), "giris-kis-ocak" (20 Ocak 2027, D), "giris-mart" (10 Mart 2027, A; o gün öbür bir etkinlik açık). Giriş ekranının bütün durumları iki telefon boyunda ve iki dilde temiz. Görüntüler (390×844; önce Aralık, sonra Aralık, 20 Ocak, 10 Mart, Kabotaj, Hıdırellez): `docs/ekran/kar-ve-etkinlik-arka-plan/`. Bilgisayarda telefon boyunda denendi; gerçek telefonda denenmedi.
 
 ### 0.71 Mağaza adı (taslak, Kemal 9 Aralık 2026; öneri, `ajans/kemal-9-aralik-kararlar`)
 
@@ -1360,7 +1343,7 @@ Oyuncu bölümün nerede olduğunu üst şeritten görür (3. pakette denendi):
 Açık:
 - ~~**Dokunma ve kazanma titreşimi** (0.66): sütuna dokunma (15 ms) ve bölüm kazanma titreşimleri kalsın mı?~~ **Cevaplandı** (Kemal, 8 Aralık 2026; 0.66): dokunma titreşimsiz; bölüm kazanınca kutlama titreşimi 30-50-30-50-70 ms; kayıpta yok.
 - ~~**Arka planlar nasıl dönsün?** (0.70)~~ **Cevaplandı** (Kemal, 9 Aralık 2026; 0.72): etkinliklere göre; normalde A.
-- **Etkinlik ve arka plan eşlemesi uygun mu?** (0.72): Hıdırellez ve Kabotaj C (dalga), öbür 17 etkinlik D (düz), normal günler A. Tablo DENEME; değiştirmek istediğin etkinlik var mı?
+- ~~**Etkinlik ve arka plan eşlemesi uygun mu?** (0.72)~~ **Cevaplandı** (Kemal, 9 Aralık 2026; 0.72): "Kış ayları D, gerisi A, Kabotaj/Hıdırellez C"; etkinlik düğmesindeki kar simgesi "Kalsın".
 - **Renk körlüğü** (çıkışa hazırlık, 0.65): toplar yalnız renkle ayrılıyor (harfler 0.15'te kalktı). Seçenekler: (a) her çeşide küçük bir şekil ya da desen (her zaman görünür), (b) Ayarlar'da "Renk körlüğü desteği" açılınca görünen şekil/desen, (c) şimdilik yok. Şekil ve desenin kendisi Kemal'in.
 - **Tarayıcı yakınlaştırması** (0.65): çıkış listesi "yakınlaştırma kapalıysa açılsın" diyor; 0.42'de Kemal iPhone'da oyun büyüdüğü için kapattırmıştı. Oyunda kapalı kaldı; açılsın mı, yoksa yalnız "Yazı boyu: Büyük" yeter mi?
 - **Mağaza taslakları** (0.67, `docs/magaza/`): açıklamanın onayı; App Store alt başlık, anahtar kelimeler, kategori; hedef yaş grubu ve "çocuklar için" kategorisi; 20. lokasyonun adı "Sade Meyhane" yaş anketinde "alkole gönderme" sayılsın mı (oyunda alkol gösterilmiyor; taslak "Hayır" diyor); Play öne çıkan görseli (1024×500).
