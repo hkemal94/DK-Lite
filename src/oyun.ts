@@ -807,8 +807,9 @@ export class Oyun {
     this.girisEl = document.createElement('div');
     this.girisEl.className = 'giris desenli gizli';
     this.girisEl.id = 'giris';
-    // Arka plan: varsayılan A; C ve D yedek, ?arkaPlan=a|c|d ile seçilir (src/arkaPlan.ts, tasarım belgesi 0.70).
-    this.girisEl.dataset.arkaPlan = arkaPlanSec();
+    // Arka plan: normalde A, etkinlik günlerinde tablodan C ya da D; ?arkaPlan=a|c|d öncelikli (src/arkaPlan.ts,
+    // tasarım belgesi 0.72). Giriş ekranı her çizildiğinde etkinlikDugmesiCiz yeniden seçer.
+    this.girisEl.dataset.arkaPlan = arkaPlanSec(etkinlikBul(bugunTarih())?.tur);
     const girisKutu = document.createElement('div');
     girisKutu.className = 'giris-kutu';
     const ad = document.createElement('div');
@@ -3877,7 +3878,9 @@ export class Oyun {
     const ayin = this.girisAcik ? null : this.oyunGorunusu;
     const g: AyGorunusu | null = et ? { anahtar: et.id, sus: et.sus, renk: et.renk } : tema === 'mor' ? ayin ?? ayGorunusu(bugunTarih()) : null;
     gorunusUygula(this.kok, g);
-    if (this.girisSusEl) this.girisSusEl.innerHTML = g ? susSvg(g) : '';
+    // Kar süsü giriş ekranında gösterilmez (Kemal, 9 Aralık 2026: kar tanesine benzemiyordu; tasarım belgesi 0.72).
+    // Oyun ekranının deseninde ve etkinlik düğmesinde kalır.
+    if (this.girisSusEl) this.girisSusEl.innerHTML = g && g.sus !== 'kar' ? susSvg(g) : '';
   }
 
   // Giriş ekranındaki etkinlik düğmesi: yalnız etkinlik ayında. Dizi bittiyse yazının önünde küçük yıldız.
@@ -3887,6 +3890,7 @@ export class Oyun {
     const e = etkinlikBul(bugunTarih());
     el.classList.toggle('gizli', !e);
     this.girisEl.classList.toggle('etkinlik-ayi', !!e);
+    this.girisEl.dataset.arkaPlan = arkaPlanSec(e?.tur);
     el.textContent = '';
     if (!e) return;
     const g = etkinlikGorunusu(e);
