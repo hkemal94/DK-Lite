@@ -43,7 +43,7 @@ Play Console'da ayrıca doldurulacak, **Kemal'in kararı** olan yerler (bu belge
 - **Hedef kitle ve içerik** (hangi yaş grupları): `[Kemal]`. 13 yaş altı seçilirse Aileler politikası
   devreye girer (ek kurallar, öğretmen onaylı program vb.); oyun reklamsız ve verisiz olduğu için engel
   görünmüyor, ama karar ve beyan Kemal'in.
-- **Veri sorumlusu / geliştirici adı, adresi, iletişim e-postası:** `[Kemal: veri sorumlusu]`, hkemal94@gmail.com.
+- **Veri sorumlusu / geliştirici adı, adresi, iletişim e-postası:** `[Kemal: veri sorumlusu]`, contact@kems.company.
 
 ## App Store · "App Privacy" (Gizlilik etiketi)
 
@@ -53,7 +53,7 @@ Play Console'da ayrıca doldurulacak, **Kemal'in kararı** olan yerler (bu belge
 | Sonuç etiketi | **"Data Not Collected" (Veri Toplanmaz)** | — |
 | Takip (App Tracking Transparency) | **Yok**; izin penceresi gerekmez | Reklam ve reklam kimliği yok. |
 | Gizlilik politikası adresi (zorunlu) | `https://hkemal94.github.io/DK-Lite/gizlilik.html` | Yukarıdaki not geçerli. |
-| Destek adresi (zorunlu) | hkemal94@gmail.com | Kemal'in kişisel adresi (8 Aralık 2026, Kemal). |
+| Destek adresi (zorunlu) | contact@kems.company | Kems Company'nin kurumsal adresi (10 Aralık 2026, Kemal; 8 Aralık'taki kişisel adresin yerine). |
 
 ## Kemal'den beklenen
 

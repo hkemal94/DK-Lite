@@ -46,7 +46,7 @@ Kaynak: https://support.google.com/googleplay/android-developer/answer/14151465
    girmiş olmalı. Android telefon gerekir (iPhone ile Play testi olmaz).
 3. **Play Console → oyun → Test → Kapalı test → Kanal oluştur** (varsayılan "Alpha" kanalı da olur).
 4. **Test kullanıcıları sekmesi → Google Grupları** → grubun e-posta adresini yaz, kaydet.
-   Geri bildirim adresi: Hakkında'daki destek e-postası (`[Kemal]`; hukuki metinlerdeki adresle aynı).
+   Geri bildirim adresi: contact@kems.company (Hakkında'daki destek e-postası; hukuki metinlerdeki adresle aynı; 10 Aralık 2026, Kemal).
 5. **Sürüm oluştur:** paketi (`.aab`) yükle, sürüm notu yaz (aşağıda taslak), "İncelemeye gönder".
    İlk incelemenin süresi Google'a bağlı; bilinmiyor.
 6. İnceleme geçince **"Katılım bağlantısı"nı** (Test kullanıcıları sekmesinde) kopyala, gruba gönder.
@@ -60,7 +60,7 @@ Kaynak: https://support.google.com/googleplay/android-developer/answer/14151465
 
 İki yol, ikisi de Kemal'e gelir; **Google Formu yok**:
 
-- **Destek e-postası:** Hakkında'daki adres (`[Kemal]`). Test kullanıcısı hatayı, ekran görüntüsüyle, buraya yazar.
+- **Destek e-postası:** contact@kems.company (Hakkında'daki adres). Test kullanıcısı hatayı, ekran görüntüsüyle, buraya yazar.
 - **Play'in özel geri bildirimi:** test kullanıcısı Play'de oyunun sayfasından "özel geri bildirim" yazar; herkese açık
   yorum olmaz, yalnız geliştirici görür; Play Console'da test geri bildirimleri arasında okunur (menünün yeri
   Play Console'a girilmediği için denenmedi).
@@ -79,7 +79,7 @@ Kaynak: https://support.google.com/googleplay/android-developer/answer/14151465
 >
 > 1. Gruba katıl: `[grup bağlantısı]`
 > 2. Şu bağlantıyı aç, "Test kullanıcısı ol"a bas, oyunu Play'den indir: `[katılım bağlantısı]`
-> 3. 14 gün testten çıkma; vakit buldukça oyna. Hata ya da önerini `[destek e-postası]` adresine ya da Play'deki
+> 3. 14 gün testten çıkma; vakit buldukça oyna. Hata ya da önerini contact@kems.company adresine ya da Play'deki
 >    oyun sayfasından "özel geri bildirim" ile yazabilirsin.
 >
 > Teşekkürler.

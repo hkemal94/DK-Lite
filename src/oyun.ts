@@ -1095,7 +1095,7 @@ export class Oyun {
     // Nasıl oynanır (0.66) sade menüde Hakkında'nın içinde, hukuki sayfaların üstünde.
     liste.appendChild(ayarGit('ayarlar-nasil', t('Nasıl oynanır'), '', () => this.nasilOynanirAc()));
     for (const id of HUKUKI_SAYFALAR) liste.appendChild(ayarGit(`hakkinda-${id}`, hukukiSayfa(id).baslik, '', () => this.metinSayfasiAc(id)));
-    // Destek e-postası (8 Aralık 2026, Kemal: şimdilik kişisel adresi); dokununca e-posta uygulaması açılır.
+    // Destek e-postası Kems Company'nin kurumsal adresi (10 Aralık 2026, Kemal); dokununca e-posta uygulaması açılır.
     const destek = document.createElement('div');
     destek.className = 'destek-satir';
     const dAd = document.createElement('span');
