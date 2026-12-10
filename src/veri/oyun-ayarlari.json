@@ -695,6 +695,27 @@
         }
       ]
     },
+    "bantHizi": {
+      "aciklama": "Bandın hızı bölüme göre (Kemal, 10 Aralık 2026: \"Hız da zorluğa girsin. Kolay bölümlerde hızlı, zorlaştıkça yavaş\"). 'kat' bugünkü hızın katı (1: tur 12 sn; 1,2: %20 hızlı). Noktaların arası düz çizgiyle geçer, bölümden bölüme sıçrama yok; ilk noktadan önce ilk, son noktadan sonra son değer. Sürekli Mod son noktayı alır; Günlük Bölüm, etkinlik bölümleri ve 0. bölüm 1. Hepsi DENEME (tasarım belgesi 0.77).",
+      "noktalar": [
+        {
+          "bolum": 1,
+          "kat": 1.2
+        },
+        {
+          "bolum": 150,
+          "kat": 1.1
+        },
+        {
+          "bolum": 270,
+          "kat": 1
+        },
+        {
+          "bolum": 600,
+          "kat": 0.95
+        }
+      ]
+    },
     "lokasyonDalgasi": {
       "aciklama": "Testere dişi (Kemal, 30 Kasım 2026): bu bölümden sonra her lokasyon başında kolay, 30 bölümde zorlaşır; yeni lokasyonda biraz düşer ama bir öncekinden biraz yüksekten başlar. Sayılar onaylı (Kemal, 7 Aralık 2026).",
       "bolumden": 391,

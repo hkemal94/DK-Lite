@@ -30,6 +30,15 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.77 Bant hızı zorluk eğrisinde: kolay bölümde hızlı, zorlaştıkça yavaş (Kemal, 10 Aralık 2026; öneri, `ajans/bant-hizi-zorluk`)
+
+- **Karar (Kemal, 10 Aralık):** "Hız da zorluğa girsin. Bölüm bölüm bant hızını zorluk eğrisine göre ayarla (kolay bölümlerde hızlı, zorlaştıkça yavaş gibi)." Bu oyunda hızlı bant kolaylaştırır (müşterinin sabrı saniyeyle, bandın yolu turla; 0.75'teki deneme).
+- **Eğri (ayar dosyası `bolumler.bantHizi.noktalar`; hepsi DENEME):** bant bugünkü hızın (tur 12 sn) katı olarak 1. bölümde **%120** (tur 10 sn), 150'de **%110**, 270'te **%100**, 600'de **%95** (tur 12,6 sn). Aradaki bölümler düz çizgiyle geçer; bölümden bölüme sıçrama yok. Noktalar zorluk dilimlerinden (sabır ve yeni öğe dilimleri 151, 271, 391, 511). 10'luk dalganın zor, rahat, çok zor bölümlerine ayrıca hız farkı yok.
+- **Sürekli Mod** son bölümün hızını alır (%95; sabır gibi). **Günlük Bölüm, etkinlik bölümleri, 0. bölüm** değişmedi (%100).
+- **Turla sayılanlar aynı:** erime, yarım puan, çabuk bozulan top, kilitli bant yeri, yön değişimi bantla birlikte hızlanır ya da yavaşlar; tur sayıları değişmedi.
+- **Ölçüm (bot, bilgisayarda; #104'ün 30 bölümü ve tohumları, ayar başına 90 oyun, dört ayar):** bugünkü sabit hız ile seçilen eğri: toplam 66 → 66 / 90; erken 28 → 29 / 30 (kaçan müşteri 1,1 → 0,7; kazanılan bölüm 141 → 124 sn); orta 23 → 25 / 30 (kaçan 1,5 → 1,5); geç 15 → 12 / 30 (kaçan 1,8 → 2,1; 510–598 grubu 5 → 3 / 15). Zorluk baştan alınıp sona kondu, toplam aynı. Ölçümün oynaması büyük (aynı ayar iki ölçümde 61 ve 66 / 90). Denenen öbür eğriler (%120 → %90, %115 → %95) ve tablo: `docs/denemeler/bant-hizi-zorluk-2026-12-10.md`.
+- Ekranın görünüşü değişmedi; yalnız bant ilk bölümlerde biraz hızlı, ileri bölümlerde biraz yavaş döner. Görüntüler (390×844): `docs/ekran/bant-hizi-zorluk/`. Gerçek telefonda denenmedi; 511–600 ağır gelirse ilk ayarlanacak sayı son noktanın katı (0,95).
+
 ### 0.76 Tek tip "Düzada" yazımı ve marka imzası (Kemal, 10 Aralık 2026; öneri, `ajans/duzada-yazim`)
 
 - **Karar (Kemal, 10 Aralık; tescil yerine önceki kullanım kanıtı):** her yerde aynı yazım **Düzada** (ü, D büyük); İngilizce alanlarda da. İmza satırı Kemal'in metni, harfiyen: TR "Düzada, bir Kems Company markasıdır." / EN "Düzada is a Kems Company brand."
@@ -1387,7 +1396,7 @@ Oyuncu bölümün nerede olduğunu üst şeritten görür (3. pakette denendi):
 
 Açık:
 - **Müşteri sayısı ve yerine gelen zorluk** (0.74, DENEME): normal bölüm 17, zor 19, çok zor 20 (391'den sonra lokasyon başı 13–16, sonu 15–18); sabır 151'den 85, 271'den 80, 391'den 75, 511'den 75 sn (10 Aralık'ta 70'ten, 0.75); buzlu, gizli, aceleci oranları her 4 lokasyonda biraz artar; bant 121'den 1 yer dar. Kemal telefonda dener; değerler kesinleşince DENEME kalkar.
-- **Bant hızı:** bant hızının zorluğa etkisi ayrı bir denemede ölçüldü (Kemal 10 Aralık; `docs/denemeler/bant-hizi-2026-12-10.md`): oto-oyuncuda hızlı bant kolaylaştırıyor, yavaş bant zorlaştırıyor. Karar Kemal'in (seçenekler belgede). Bugün değişmedi: hızlı bant topu müşteriye daha çabuk götürür, oyunu kolaylaştırır (0.74).
+- ~~**Bant hızı:** bant hızı zorluğa girsin mi?~~ **Cevaplandı** (Kemal, 10 Aralık 2026; 0.77): girsin; kolay bölümde hızlı, zorlaştıkça yavaş. Eğrinin sayıları DENEME; Kemal telefonda dener.
 - ~~**Dokunma ve kazanma titreşimi** (0.66): sütuna dokunma (15 ms) ve bölüm kazanma titreşimleri kalsın mı?~~ **Cevaplandı** (Kemal, 8 Aralık 2026; 0.66): dokunma titreşimsiz; bölüm kazanınca kutlama titreşimi 30-50-30-50-70 ms; kayıpta yok.
 - ~~**Arka planlar nasıl dönsün?** (0.70)~~ **Cevaplandı** (Kemal, 9 Aralık 2026; 0.72): etkinliklere göre; normalde A.
 - ~~**Etkinlik ve arka plan eşlemesi uygun mu?** (0.72)~~ **Cevaplandı** (Kemal, 9 Aralık 2026; 0.72): "Kış ayları D, gerisi A, Kabotaj/Hıdırellez C"; etkinlik düğmesindeki kar simgesi "Kalsın".

@@ -137,6 +137,15 @@ else sb.forEach((x, i) => {
   if (i > 0 && x.bolumden <= sb[i - 1].bolumden) sorun(yer, '"bolumden" artan sırada olmalı');
   if (!(typeof x.saniye === 'number' && x.saniye > 0)) sorun(yer, 'saniye pozitif olmalı');
 });
+// Bant hızı (tasarım belgesi 0.77): noktalar "bolum" artan sırada; kat 0,5–2 (bant durmasın, uçmasın).
+const bh = b.bantHizi?.noktalar;
+if (!Array.isArray(bh) || !bh.length) sorun('bolumler.bantHizi.noktalar', 'en az bir nokta olmalı');
+else bh.forEach((x, i) => {
+  const yer = `bolumler.bantHizi.noktalar[${i}]`;
+  if (!pozitif(x.bolum)) sorun(yer, '"bolum" pozitif tam sayı olmalı');
+  if (i > 0 && x.bolum <= bh[i - 1].bolum) sorun(yer, '"bolum" artan sırada olmalı');
+  if (!(typeof x.kat === 'number' && x.kat >= 0.5 && x.kat <= 2)) sorun(yer, 'kat 0,5 ile 2 arasında olmalı');
+});
 // Lokasyon dalgası (testere dişi; tasarım belgesi 0.52)
 const d = b.lokasyonDalgasi;
 if (!d) sorun('bolumler.lokasyonDalgasi', 'eksik');
