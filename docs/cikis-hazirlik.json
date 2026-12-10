@@ -1,6 +1,6 @@
 {
  "oyun": "DK Lite",
- "denetim": "2026-12-08",
+ "denetim": "2026-12-10",
  "gruplar": [
   {
    "id": "menuler",
@@ -233,6 +233,12 @@
      "ad": "Destek e-postası",
      "durum": "var",
      "not": "Hakkında → Destek (dokununca e-posta uygulaması açılır) ve hukuki metinlerde (oyunda ve herkese açık sayfalarda): Kemal'in kişisel adresi (8 Aralık 2026, Kemal: \"Şimdilik benim şahsi mailimi kullan\"); şirket kurulunca değişebilir"
+    },
+    {
+     "id": "kapaliTest",
+     "ad": "Google Play kapalı test",
+     "durum": "yarim",
+     "not": "Hazırlık docs/magaza/kapali-test.md (10 Aralık 2026): Google kuralı (13 Kasım 2023 sonrası kişisel hesapta en az 12 kişi, 14 gün kesintisiz; Play Yardım'dan okundu), Google Grubu ile 15 kişi (Kemal), adım adım Play Console, davet mesajı ve sürüm notu taslağı. Açılmadı; önce mağaza sürümü paketlenmeli. Kemal yapar"
     }
    ]
   }
