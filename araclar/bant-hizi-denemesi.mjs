@@ -13,6 +13,11 @@
 //     [--katlar 1,0.8,0.9,1.1,1.25,1.5] [--tekrar 2] [--paralel 3] [--tepki 700] \
 //     [--bolumler 11,25,...] [--cikti /tmp/bant-hizi]
 // Kat: bandın hızı mevcut hızın katı (1.25 = %25 hızlı; tur süresi 12 / 1.25 sn). Hepsi DENEME.
+// Bant hızı eğrisi (tasarım belgesi 0.77; Kemal, 10 Aralık 2026) geldikten sonra:
+//   - sayı (ör. 1): bütün bölümlerde sabit o kat (eğri o derlemede düz çizgi olur; "bugünkü sabit hız" = 1),
+//   - "egri": ayar dosyasındaki eğri olduğu gibi,
+//   - "ad:1=1.2/150=1.1/390=1/600=0.9": denemelik eğri (bölüm=kat noktaları; dosyaya yazılmaz).
+// Örnek: --katlar 1,egri,v2:1=1.15/150=1.08/390=1/600=0.95
 // Çıktı: <cikti>/sonuc.json (her oyun) ve ekrana özet tablo.
 
 import { build } from 'vite';
@@ -40,7 +45,7 @@ const VARSAYILAN_BOLUMLER = [
   ...Array.from({ length: 10 }, (_, i) => 400 + i * 22), // 400 … 598
 ];
 
-const katlar = arg('katlar', '1,0.8,0.9,1.1,1.25,1.5').split(',').map(Number);
+const katlar = arg('katlar', '1,0.8,0.9,1.1,1.25,1.5').split(',');
 const bolumler = arg('bolumler', '') ? arg('bolumler').split(',').map(Number) : VARSAYILAN_BOLUMLER;
 const tekrar = Number(arg('tekrar', '2'));
 const paralel = Number(arg('paralel', '3'));
@@ -49,16 +54,30 @@ const cikti = arg('cikti', path.join(os.tmpdir(), 'dk-lite-bant-hizi'));
 fs.mkdirSync(cikti, { recursive: true });
 
 // --- 1. Her hız için ayrı derleme (oyunun dosyaları değişmez) ---
+const JSON_DOSYASI = path.join(KOK, 'src', 'veri', 'oyun-ayarlari.json');
+// Bir --katlar girdisinden derlemede kullanılacak eğri noktaları (null: dosyadaki eğri).
+function egriNoktalari(girdi) {
+  if (girdi === 'egri') return null;
+  if (/^[0-9.]+$/.test(girdi)) return [{ bolum: 1, kat: Number(girdi) }];
+  const [, tanim] = girdi.split(':');
+  return tanim.split('/').map((p) => { const [b, k] = p.split('='); return { bolum: Number(b), kat: Number(k) }; });
+}
 const AYAR_DOSYASI = path.join(KOK, 'src', 'ayarlar.ts');
 const KALIP = /export const BANT_TUR_SANIYE = (\d+(?:\.\d+)?);/;
 const mevcutTur = Number(fs.readFileSync(AYAR_DOSYASI, 'utf8').match(KALIP)?.[1]);
 if (!mevcutTur) throw new Error('src/ayarlar.ts içinde BANT_TUR_SANIYE bulunamadı');
 
-function bantHiziEklentisi(turSaniye) {
+function bantHiziEklentisi(turSaniye, noktalar) {
   return {
     name: 'bant-hizi-denemesi',
     enforce: 'pre',
     transform(kod, id) {
+      if (noktalar && path.resolve(id.split('?')[0]) === JSON_DOSYASI) {
+        const a = JSON.parse(kod);
+        if (!a.bolumler?.bantHizi) throw new Error('bolumler.bantHizi ayar dosyasında yok');
+        a.bolumler.bantHizi.noktalar = noktalar;
+        return JSON.stringify(a);
+      }
       if (path.resolve(id.split('?')[0]) !== AYAR_DOSYASI) return null;
       if (!KALIP.test(kod)) throw new Error('BANT_TUR_SANIYE derlemede bulunamadı');
       return kod.replace(KALIP, `export const BANT_TUR_SANIYE = ${turSaniye};`);
@@ -67,12 +86,15 @@ function bantHiziEklentisi(turSaniye) {
 }
 
 async function derle(kat) {
-  const klasor = path.join(cikti, `derleme-${kat}`);
+  const klasor = path.join(cikti, `derleme-${kat.replace(/[^a-z0-9.]/gi, '_')}`);
+  // Eğri geldikten sonra hız eğriden ayarlanır; tur süresi hep dosyadaki (12 sn) kalır.
+  const egriVar = /"bantHizi"/.test(fs.readFileSync(JSON_DOSYASI, 'utf8'));
+  const tur = egriVar ? mevcutTur : mevcutTur / Number(kat);
   await build({
     root: KOK,
     configFile: path.join(KOK, 'vite.config.ts'),
     logLevel: 'error',
-    plugins: [bantHiziEklentisi(mevcutTur / kat)],
+    plugins: [bantHiziEklentisi(tur, egriVar ? egriNoktalari(kat) : null)],
     build: { outDir: klasor, emptyOutDir: true },
   });
   return klasor;
@@ -169,7 +191,8 @@ for (const kat of katlar) {
     while (isler.length) {
       const { no, k } = isler.shift();
       const r = await oyna(tarayici, adres, no, k);
-      sonuc.push({ kat, turSaniye: Math.round((mevcutTur / kat) * 100) / 100, no, k, ...r });
+      const nk = egriNoktalari(kat);
+      sonuc.push({ kat, turSaniye: nk && nk.length === 1 ? Math.round((mevcutTur / nk[0].kat) * 100) / 100 : null, no, k, ...r });
       fs.writeFileSync(sonucDosyasi, JSON.stringify(sonuc));
       process.stdout.write(`${kat}:${no}/${k}:${r.bitti} `);
     }
@@ -182,14 +205,17 @@ await tarayici.close();
 
 // --- 5. Özet ---
 const dilim = (no) => (no <= 150 ? 'erken' : no <= 390 ? 'orta' : 'geç');
-console.log('\n| Hız | Tur (sn) | Kazanma | Erken | Orta | Geç | Ort. kaçan | Ort. süre (kazanılan, sn) | Eriyen top (ort.) | Yıldız 1/2/3 |');
-console.log('|---|---|---|---|---|---|---|---|---|---|');
+const DILIMLER = ['erken', 'orta', 'geç'];
+const oran = (X) => `${X.filter((r) => r.bitti === 'kazandin').length}/${X.length}`;
+const ort = (X, f) => (X.length ? (X.reduce((a, r) => a + f(r), 0) / X.length).toFixed(1) : '-');
+const kazanan = (X) => X.filter((r) => r.bitti === 'kazandin');
+console.log('\n| Hız | Kazanma | Erken | Orta | Geç | Ort. kaçan (e/o/g) | Süre, kazanılan (e/o/g, sn) | Eriyen top (ort.) | Yıldız 1/2/3 |');
+console.log('|---|---|---|---|---|---|---|---|---|');
 for (const kat of katlar) {
   const R = sonuc.filter((r) => r.kat === kat && bolumler.includes(r.no));
-  const kaz = R.filter((r) => r.bitti === 'kazandin');
-  const oran = (X) => `${X.filter((r) => r.bitti === 'kazandin').length}/${X.length}`;
-  const ort = (X, f) => (X.length ? (X.reduce((a, r) => a + f(r), 0) / X.length).toFixed(1) : '-');
+  const kaz = kazanan(R);
+  const D = (d) => R.filter((r) => dilim(r.no) === d);
   const y = [1, 2, 3].map((n) => kaz.filter((r) => r.yildiz === n).length).join('/');
-  console.log(`| %${Math.round(kat * 100)} | ${R[0]?.turSaniye ?? '-'} | ${oran(R)} | ${['erken', 'orta', 'geç'].map((d) => oran(R.filter((r) => dilim(r.no) === d))).join(' | ')} | ${ort(R, (r) => r.kacan ?? 0)} | ${ort(kaz, (r) => r.sure)} | ${ort(R, (r) => r.eriyen ?? 0)} | ${y} |`);
+  console.log(`| ${kat} | ${oran(R)} | ${DILIMLER.map((d) => oran(D(d))).join(' | ')} | ${ort(R, (r) => r.kacan ?? 0)} (${DILIMLER.map((d) => ort(D(d), (r) => r.kacan ?? 0)).join(' / ')}) | ${ort(kaz, (r) => r.sure)} (${DILIMLER.map((d) => ort(kazanan(D(d)), (r) => r.sure)).join(' / ')}) | ${ort(R, (r) => r.eriyen ?? 0)} | ${y} |`);
 }
 console.log(`\nSonuç: ${sonucDosyasi}`);

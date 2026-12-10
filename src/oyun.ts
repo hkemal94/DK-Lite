@@ -69,6 +69,8 @@ import {
   type YeniOge,
   AYNI_ANDA_MUSTERI,
   BANT_TUR_SANIYE,
+  bolumBantKati,
+  SONSUZ_BANT_KATI,
   BASTA_MUSTERI,
   BOLUM_SAYISI,
   URUNLER,
@@ -2910,6 +2912,13 @@ export class Oyun {
     window.setTimeout(() => el.remove(), UCAN_MS);
   }
 
+  // Bandın hız katı (tasarım belgesi 0.77): numaralı bölüm kendi noktasını, Sürekli Mod son bölümünkini alır;
+  // Günlük Bölüm, etkinlik bölümleri ve 0. bölüm bugünkü hızda (1).
+  private bantKati(): number {
+    const b = this.bolum;
+    return b.asama ? SONSUZ_BANT_KATI : b.no > 0 ? bolumBantKati(b.no) : 1;
+  }
+
   // Oyun şu an akıyor mu (bölüm bitmedi, üstünde liste ya da giriş ekranı yok).
   private oynuyor(): boolean {
     return !this.bitti && !this.listeAcik && !this.girisAcik && !this.duraklatildi;
@@ -2935,7 +2944,8 @@ export class Oyun {
     const aralik = y.cevre / this.bantYeri;
     const once = this.kayma;
     // Bandın bu karede aldığı yol (hep pozitif); yön değiştiren bantta (0.60) ters dönerken kayma azalır.
-    const adim = (y.cevre / BANT_TUR_SANIYE) * dt;
+    // Bandın hızı bölüme göre (tasarım belgesi 0.77): kolay bölümde hızlı, zorlaştıkça yavaş.
+    const adim = (y.cevre / BANT_TUR_SANIYE) * this.bantKati() * dt;
     this.kayma = (((this.kayma + adim * this.bantYonu) % y.cevre) + y.cevre) % y.cevre;
     if (this.kilitliYuvalar.length > 0) {
       this.bantTuru += adim / y.cevre;

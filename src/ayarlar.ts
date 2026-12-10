@@ -415,6 +415,28 @@ export const ORTAK_SIRA_ART_ARDA_EN_COK = 2;
 // Onaylı (Kemal, 7 Aralık 2026).
 export const BANT_TUR_SANIYE = 12;
 
+// Bandın hızı bölüme göre (Kemal, 10 Aralık 2026: "Hız da zorluğa girsin. Bölüm bölüm bant hızını zorluk
+// eğrisine göre ayarla (kolay bölümlerde hızlı, zorlaştıkça yavaş)"). Bu oyunda hızlı bant kolaylaştırır
+// (müşterinin sabrı saniyeyle, bandın yolu turla; docs/denemeler/bant-hizi-2026-12-10.md). Kat, yukarıdaki
+// tur süresinin hızına çarpılır (1,2: tur 10 sn). Noktalar ayar dosyasında (`bolumler.bantHizi`); aradaki
+// bölümler düz çizgiyle geçer, bölümden bölüme sıçrama yok. Erime, kilitli yer ve yön değişimi turla sayılır;
+// bant hızlanınca onlar da birlikte hızlanır (bugünkü gibi). Bütün sayılar DENEME (tasarım belgesi 0.77).
+const BANT_HIZI_NOKTALARI: { bolum: number; kat: number }[] = AYAR.bolumler.bantHizi.noktalar;
+export function bolumBantKati(no: number): number {
+  const n = BANT_HIZI_NOKTALARI;
+  if (!n.length) return 1;
+  if (no <= n[0].bolum) return n[0].kat;
+  for (let i = 1; i < n.length; i++) {
+    if (no <= n[i].bolum) {
+      const f = (no - n[i - 1].bolum) / (n[i].bolum - n[i - 1].bolum);
+      return n[i - 1].kat + (n[i].kat - n[i - 1].kat) * f;
+    }
+  }
+  return n[n.length - 1].kat;
+}
+// Sürekli Mod numaralı bölümlerin en üst zorluğunu aldığı için bandı da son bölümün hızındadır (sabırdaki gibi).
+export const SONSUZ_BANT_KATI: number = bolumBantKati(BOLUM_SAYISI);
+
 // Hızlandırma düğmesine basınca oyun bu kadar kat hızlı akar (bant, erime,
 // müşteri gelişi, uçuşlar). Tekrar basınca normale döner.
 // Kemal'in kararı (22 Ekim): 2 kat.

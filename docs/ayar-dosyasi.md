@@ -84,6 +84,11 @@ Sırayla `{ "urun": id, "bolum": n }`. Ürün, `bolum` ilk kez kazanılınca aç
   1. bölümden başlar (Günlük Bölüm ve etkinlik bölümleri de bunu alır); her dilim sonraki dilime kadar sürer, son dilim
   Sürekli Mod'da da geçerli. Aceleci müşteri bunun 0,6 katı bekler. İlk dilim (90) onaylı, sonrakiler DENEME. Bugün 90 / 85 / 80 / 75 / 75 (151, 271,
   391, 511'den); 511 dilimi 10 Aralık 2026'da 70'ten 75'e çıktı (Kemal; tasarım belgesi 0.75).
+- `bantHizi` (tasarım belgesi 0.77; Kemal, 10 Aralık 2026: "Hız da zorluğa girsin"): `noktalar`: sırayla `{ bolum, kat }`;
+  `kat` bandın bugünkü hızının (`BANT_TUR_SANIYE`, tur 12 sn) katı, 0,5–2 (1,2: %20 hızlı, tur 10 sn). Noktaların arası düz
+  çizgiyle geçer; ilk noktadan önce ilk, son noktadan sonra son değer. Sürekli Mod son bölümün katını alır; Günlük Bölüm,
+  etkinlik bölümleri ve 0. bölüm 1. Erime, kilitli bant yeri ve yön değişimi turla sayıldığı için bantla birlikte hızlanır.
+  Hepsi DENEME. Ölçüm: `docs/denemeler/bant-hizi-zorluk-2026-12-10.md`.
 - `lokasyonDalgasi` (testere dişi; tasarım belgesi 0.52): `bolumden` (bir lokasyonun ilk bölümü, 391) sonrası
   bu kuralla kurulur. `baslangic` ve `bitis`: lokasyonun 1. ve 30. bölümündeki `musteri`, `cesit` (en çok 6),
   `bantYeri`, `ikiCesitOrani`; aradakiler düz artar. `lokasyonBasiArtis`: sonraki her lokasyonda ikisine eklenen
