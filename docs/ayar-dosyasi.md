@@ -82,7 +82,8 @@ Sırayla `{ "urun": id, "bolum": n }`. Ürün, `bolum` ilk kez kazanılınca aç
   eklemesinden sonra da; etkinlik bölümleri dahil). Bugün 20 (DENEME). `kural.musteri.enCok` bundan büyük olamaz.
 - `sabir` (tasarım belgesi 0.74): `dilimler`: sırayla `{ bolumden, saniye }`; müşterinin bekleme süresi. İlk dilim
   1. bölümden başlar (Günlük Bölüm ve etkinlik bölümleri de bunu alır); her dilim sonraki dilime kadar sürer, son dilim
-  Sürekli Mod'da da geçerli. Aceleci müşteri bunun 0,6 katı bekler. İlk dilim (90) onaylı, sonrakiler DENEME.
+  Sürekli Mod'da da geçerli. Aceleci müşteri bunun 0,6 katı bekler. İlk dilim (90) onaylı, sonrakiler DENEME. Bugün 90 / 85 / 80 / 75 / 75 (151, 271,
+  391, 511'den); 511 dilimi 10 Aralık 2026'da 70'ten 75'e çıktı (Kemal; tasarım belgesi 0.75).
 - `lokasyonDalgasi` (testere dişi; tasarım belgesi 0.52): `bolumden` (bir lokasyonun ilk bölümü, 391) sonrası
   bu kuralla kurulur. `baslangic` ve `bitis`: lokasyonun 1. ve 30. bölümündeki `musteri`, `cesit` (en çok 6),
   `bantYeri`, `ikiCesitOrani`; aradakiler düz artar. `lokasyonBasiArtis`: sonraki her lokasyonda ikisine eklenen
