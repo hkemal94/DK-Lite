@@ -1,6 +1,6 @@
 {
- "aciklama": "Hakkında sayfasındaki metinler (çıkışa hazırlık, 8 Aralık 2026; tasarım belgesi 0.65). Oyun içinde src/hukuki.ts okur; herkese açık sayfalar (public/gizlilik.html, kosullar.html, kvkk.html) araclar/hukuki-sayfalari.mjs ile bu dosyadan üretilir, elle düzenlenmez. Hukuki metinler TASLAK: hukuki kontrol bekliyor. {veriSorumlusu} yer tutucusu Kemal verince doldurulur; {destek} Kemal'in kişisel adresi (8 Aralık 2026, Kemal: \"Şimdilik benim şahsi mailimi kullan\"). İçerik yalnız oyunun gerçekten yaptığını anlatır (denetim: Kems Ajans, 8 Aralık 2026).",
- "destek": "hkemal94@gmail.com",
+ "aciklama": "Hakkında sayfasındaki metinler (çıkışa hazırlık, 8 Aralık 2026; tasarım belgesi 0.65). Oyun içinde src/hukuki.ts okur; herkese açık sayfalar (public/gizlilik.html, kosullar.html, kvkk.html) araclar/hukuki-sayfalari.mjs ile bu dosyadan üretilir, elle düzenlenmez. Hukuki metinler TASLAK: hukuki kontrol bekliyor. {veriSorumlusu} yer tutucusu Kemal verince doldurulur; {destek} Kems Company'nin kurumsal adresi contact@kems.company (10 Aralık 2026, Kemal). İçerik yalnız oyunun gerçekten yaptığını anlatır (denetim: Kems Ajans, 8 Aralık 2026).",
+ "destek": "contact@kems.company",
  "veriSorumlusu": "[Kemal: veri sorumlusu]",
  "sayfalar": {
   "gizlilik": {

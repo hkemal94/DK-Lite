@@ -671,7 +671,7 @@
     "ikiCesitEnCok": 0.8,
     "musteriEnCok": 20,
     "sabir": {
-      "aciklama": "Müşterinin sabrı, saniye (hız; Kemal, 8 Aralık 2026: zorluk yeni öğelerden ve hızdan gelsin). Her dilim 'bolumden' başlar, sonraki dilime kadar sürer; Sürekli Mod son dilimi alır. Günlük Bölüm ve etkinlik bölümleri ilk dilimi alır. Aceleci müşteri bunun 0,6 katı bekler. İlk dilim (90) onaylı (Kemal, 7 Aralık 2026); sonrakiler DENEME (tasarım belgesi 0.74).",
+      "aciklama": "Müşterinin sabrı, saniye (hız; Kemal, 8 Aralık 2026: zorluk yeni öğelerden ve hızdan gelsin). Her dilim 'bolumden' başlar, sonraki dilime kadar sürer; Sürekli Mod son dilimi alır. Günlük Bölüm ve etkinlik bölümleri ilk dilimi alır. Aceleci müşteri bunun 0,6 katı bekler. İlk dilim (90) onaylı (Kemal, 7 Aralık 2026); sonrakiler DENEME (tasarım belgesi 0.74). 511'den sonraki dilim 70'ten 75'e çıktı (Kemal, 10 Aralık 2026); hâlâ DENEME.",
       "dilimler": [
         {
           "bolumden": 1,
@@ -691,7 +691,7 @@
         },
         {
           "bolumden": 511,
-          "saniye": 70
+          "saniye": 75
         }
       ]
     },
