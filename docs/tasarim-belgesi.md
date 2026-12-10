@@ -30,6 +30,13 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.76 Tek tip "Düzada" yazımı ve marka imzası (Kemal, 10 Aralık 2026; öneri, `ajans/duzada-yazim`)
+
+- **Karar (Kemal, 10 Aralık; tescil yerine önceki kullanım kanıtı):** her yerde aynı yazım **Düzada** (ü, D büyük); İngilizce alanlarda da. İmza satırı Kemal'in metni, harfiyen: TR "Düzada, bir Kems Company markasıdır." / EN "Düzada is a Kems Company brand."
+- **Şart (Kemal, 10 Aralık düzeltmesi):** imza yalnız Düzada adının geçtiği ekrana ya da metne konur; Düzada geçmiyorsa eklenmez. Yazım düzeltmesi her yerde geçerli.
+- **Nereye:** mağaza taslağında uzun açıklamaların sonu (ikisinde de "Düzada" geçiyor). Ayarlar → Hakkında ve hukuki metinler (gizlilik, koşullar, KVKK, lisanslar) Düzada'yı anmıyor; imza konmadı. Kısa açıklamada Düzada geçmiyor (ayrıca 78/80 harf); imza konmadı.
+- **Taramada:** depoda farklı yazım yalnız dosya yolu olarak var (`03-duzada-kunyesi.md`, `duzada-duraklari`); yol olduğu için değişmedi. Oyun içi kanon metinlerine dokunulmadı.
+
 ### 0.75 Sabır 511'den sonra 75 sn; kapalı test cevapları; destek e-postası contact@kems.company (Kemal, 10 Aralık 2026; öneri, `ajans/kemal-10-aralik`)
 
 - **Sabır (Kemal, 10 Aralık; KKM Onay bekleyenler):** 511. bölümden sonra ve Sürekli Mod'da müşterinin sabrı **70 → 75 sn** (`bolumler.sabir.dilimler`, 511 dilimi). Öbür dilimler aynı: 1–150: 90 · 151–270: 85 · 271–390: 80 · 391–510: 75 · 511'den ve Sürekli Mod: **75**. 75 DENEME (ilk dilim 90 onaylı). Aceleci müşteri bunun 0,6 katı (45 sn). Günlük Bölüm ve etkinlik bölümleri 90 (aynı).
