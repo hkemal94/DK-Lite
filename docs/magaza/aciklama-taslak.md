@@ -53,6 +53,8 @@ Reklam yok, hesap yok, gerçek parayla satın alma yok. Oyun ilerlemeni yalnız 
 
 Kems Company
 
+Düzada, bir Kems Company markasıdır.
+
 ---
 
 ## English
@@ -90,6 +92,8 @@ No ads, no account, no real-money purchases. The game keeps your progress only o
 
 Kems Company
 
+Düzada is a Kems Company brand.
+
 ---
 
 ## Kemal'e notlar
@@ -102,3 +106,6 @@ Kems Company
 - Pul koleksiyonu Ocak 2027'de başlar (0.64); mağazaya o tarihten önce girilirse pul cümlesi
   "pul koleksiyonu (2027'den)" diye düzeltilmeli.
 - Açıklamada ses/müzik geçmiyor: 1.0 sessiz (0.64).
+- Marka imzası (Kemal, 10 Aralık 2026; harfiyen): uzun açıklamaların sonunda "Düzada, bir Kems Company markasıdır." /
+  "Düzada is a Kems Company brand." (uzun açıklama 1383 / 1429 harf, sınır 4000). İmza yalnız Düzada adının geçtiği metne
+  konur (Kemal, 10 Aralık): uzun açıklamalarda geçiyor, **kısa açıklamada geçmiyor**, oraya konmadı (ayrıca 78 harf, sınır 80).
