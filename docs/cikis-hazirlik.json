@@ -1,6 +1,6 @@
 {
  "oyun": "DK Lite",
- "denetim": "2026-12-10",
+ "denetim": "2026-12-11",
  "gruplar": [
   {
    "id": "menuler",
@@ -202,13 +202,13 @@
      "id": "veriGuvenligiFormu",
      "ad": "Veri güvenliği formu / gizlilik etiketleri",
      "durum": "yarim",
-     "not": "Taslak docs/magaza/veri-guvenligi.md (0.67): Play Data safety \"veri toplanmaz\", App Store \"Data Not Collected\", reklam/hesap/satın alma yok, gizlilik adresi. Mağazaya girilmedi; Kemal gönderir. Mağaza sürümü paketlenince yeniden denetlenmeli; hedef yaş grubu Kemal'in"
+     "not": "Taslak docs/magaza/veri-guvenligi.md (0.67): Play Data safety \"veri toplanmaz\", App Store \"Data Not Collected\", reklam/hesap/satın alma yok, gizlilik adresi. Mağazaya girilmedi; Kemal gönderir. Mağaza sürümü paketlenince yeniden denetlenmeli; hedef yaş grubu Kemal'in. 11 Aralık 2026 (ajans/magaza-play-hazir): iki hâl; A reklamsız (veri toplanmaz), B ödüllü reklamlı (veri toplanır ve paylaşılır; reklam ağı [Kemal seçer], ağın belgesiyle karşılaştırılacak iskelet). Hedef kitle önerisi 13 yaş ve üstü (Kemal, 9 Aralık)"
     },
     {
      "id": "yasDerecelendirme",
      "ad": "Yaş derecelendirmesi",
      "durum": "yarim",
-     "not": "Taslak docs/magaza/yas-derecelendirmesi.md (0.67): IARC ve App Store yaş anketi cevapları (şiddet, korku, cinsellik, kumar, satın alma, iletişim yok). Mağazaya girilmedi; Kemal gönderir. Açık: \"Sade Meyhane\" adının beyanı, çocuklar kategorisi"
+     "not": "Taslak docs/magaza/yas-derecelendirmesi.md (0.67): IARC ve App Store yaş anketi cevapları (şiddet, korku, cinsellik, kumar, satın alma, iletişim yok). Mağazaya girilmedi; Kemal gönderir. Açık: \"Sade Meyhane\" adının beyanı, çocuklar kategorisi. 11 Aralık 2026: B (ödüllü reklamlı) için değişen satırlar eklendi; çocuklar kategorisi önerisi Hayır (13+)"
     },
     {
      "id": "magazaGorselleri",
@@ -220,7 +220,7 @@
      "id": "aciklama",
      "ad": "Mağaza açıklaması",
      "durum": "yarim",
-     "not": "Taslak docs/magaza/aciklama-taslak.md (0.67): kısa ve uzun açıklama TR+EN (\"TASLAK · Kemal onaylayacak\"). Mağazaya girilmedi; Kemal gönderir. Alt başlık, anahtar kelimeler, kategori [Kemal]"
+     "not": "Taslak docs/magaza/aciklama-taslak.md (0.67): kısa ve uzun açıklama TR+EN (\"TASLAK · Kemal onaylayacak\"). Mağazaya girilmedi; Kemal gönderir. Alt başlık, anahtar kelimeler, kategori [Kemal]. 11 Aralık 2026: uzun açıklamanın B (ödüllü reklamlı) sürümü TR+EN tam metin; karakter sayıları her sürüm için (ad 22/24, kısa 78/78, uzun A 1296/1334, B 1427/1501; sınır 30/80/4000). Kategori magaza-ayarlari.md'de"
     },
     {
      "id": "ikon",
@@ -238,7 +238,25 @@
      "id": "kapaliTest",
      "ad": "Google Play kapalı test",
      "durum": "yarim",
-     "not": "Hazırlık docs/magaza/kapali-test.md (10 Aralık 2026): Google kuralı (13 Kasım 2023 sonrası kişisel hesapta en az 12 kişi, 14 gün kesintisiz; Play Yardım'dan okundu), Google Grubu ile 15 kişi (Kemal), adım adım Play Console, davet mesajı ve sürüm notu taslağı. Kemal'in cevapları (10 Aralık 2026): yeni kişisel hesap; deneme anahtarı kapalı test paketinde de kapalı; geri bildirim destek e-postası ve Play'in özel geri bildirimi (Google Formu yok). Açılmadı; önce mağaza sürümü paketlenmeli. Kemal yapar"
+     "not": "Hazırlık docs/magaza/kapali-test.md (10 Aralık 2026): Google kuralı (13 Kasım 2023 sonrası kişisel hesapta en az 12 kişi, 14 gün kesintisiz; Play Yardım'dan okundu), Google Grubu ile 15 kişi (Kemal), adım adım Play Console, davet mesajı ve sürüm notu taslağı. Kemal'in cevapları (10 Aralık 2026): yeni kişisel hesap; deneme anahtarı kapalı test paketinde de kapalı; geri bildirim destek e-postası ve Play'in özel geri bildirimi (Google Formu yok). Açılmadı; önce mağaza sürümü paketlenmeli. Kemal yapar. 11 Aralık 2026: beyan listesi iki hâle göre güncellendi; sıra docs/magaza/BENIOKU.md"
+    },
+    {
+     "id": "playBeyanlar",
+     "ad": "Play uygulama içeriği beyanları",
+     "durum": "yarim",
+     "not": "Taslak docs/magaza/play-console-beyanlari.md (11 Aralık 2026, ajans/magaza-play-hazir): gizlilik adresi, uygulama erişimi, reklam, reklam kimliği, yaş anketi, hedef kitle (13 yaş ve üstü), veri güvenliği, haber, sağlık, devlet, finans; her biri A (reklamsız) ve B (ödüllü reklamlı) yan yana. Kemal'in seçimi bekleniyor (kapalı teste A mı B mi). Play Console'a girilmedi; Kemal girer. Play kuralları denenmedi"
+    },
+    {
+     "id": "magazaAyarlari",
+     "ad": "Play mağaza ayarları",
+     "durum": "yarim",
+     "not": "Taslak docs/magaza/magaza-ayarlari.md (11 Aralık 2026): Oyun; kategori Bulmaca ve Gündelik için ayrı hazır seçim ve etiket adayları (Play listesinde doğrulanacak); iletişim e-postası contact@kems.company; telefon, dış pazarlama, web sitesi [Kemal]; uygulama oluşturma alanları. Kemal'in seçimi bekleniyor (kategori)"
+    },
+    {
+     "id": "kontrolListesi",
+     "ad": "Kemal seçince kontrol listesi",
+     "durum": "var",
+     "not": "docs/magaza/BENIOKU.md (11 Aralık 2026): A / B ve Bulmaca / Gündelik seçimine göre hangi dosya, Play Console'da sırayla hangi ekrana ne yapıştırılır, B'de önce oyun tarafı (reklam ağı, reklam kodu, reklamlı hukuki metin), açık [Kemal] alanları"
     }
    ]
   }
