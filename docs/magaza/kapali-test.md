@@ -31,8 +31,9 @@ Kaynak: https://support.google.com/googleplay/android-developer/answer/14151465
    anahtar kalır; Kemal ve Kems ileri bölümleri orada dener. Bugün kodda paketleme yok, oyun değişmedi; paketleme
    yöntemi seçilince bu ayrım o işle birlikte yapılır ve paket yüklenmeden önce denenir.
 3. **Play Console'un "Uygulamanızı ayarlayın" listesi:** gizlilik politikası adresi, uygulama erişimi (giriş yok),
-   reklam (yok), yaş anketi, hedef kitle, veri güvenliği formu, kategori. Taslak cevaplar hazır:
-   `veri-guvenligi.md`, `yas-derecelendirmesi.md`. Gizlilik metnindeki `[Kemal]` (veri sorumlusu) doldurulmadan
+   reklam (A reklamsız: yok; B ödüllü reklamlı: var), reklam kimliği, yaş anketi, hedef kitle, veri güvenliği formu,
+   haber, sağlık, devlet, finans, kategori. Taslak cevaplar iki hâl için hazır (11 Aralık 2026): sıra ve dosyalar
+   `BENIOKU.md`'de; `play-console-beyanlari.md`, `magaza-ayarlari.md`, `veri-guvenligi.md`, `yas-derecelendirmesi.md`. Gizlilik metnindeki `[Kemal]` (veri sorumlusu) doldurulmadan
    gönderilmez.
 4. **Mağaza girişi:** kısa ve uzun açıklama (`aciklama-taslak.md`), ikon (`public/ikon/` 512), ekran görüntüleri
    (`gorseller/google-play-1080x1920/`), öne çıkan görsel 1024 × 500 (taslağı ayrı onayda). Kapalı testin sayfasını

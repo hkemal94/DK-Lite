@@ -1,0 +1,99 @@
+# DK Lite · Google Play · Kemal seçince ne yapılır
+
+**TASLAK · Kemal onaylayacak.** Play Console'a hiçbir şey girilmedi; her adımı Kemal kendi hesabından yapar.
+Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 11 Aralık 2026 (`ajans/magaza-play-hazir`).
+
+Bu klasörde Google Play'e girilecek her metin hazır. Kemal'in iki seçimi bekleniyor; seçince aşağıdaki listeden
+yalnız o hâlin satırları uygulanır.
+
+1. **Kapalı teste hangi sürüm:** **A = reklamsız 1.0** ya da **B = ödüllü reklamlı sürüm**.
+2. **Kategori:** **Bulmaca** ya da **Gündelik**.
+
+"Kemal Play Console'da doğrulamalı" yazan satırlar Google'ın kuralına dayanır; bilgiden yazıldı, denenmedi.
+
+## Seçime göre hangi dosya, hangi bölüm
+
+| Konu | A seçilirse | B seçilirse |
+|---|---|---|
+| Uygulama içeriği beyanları | `play-console-beyanlari.md` → her tablonun **A** sütunu | Aynı dosya → **B** sütunu |
+| Veri güvenliği | `veri-guvenligi.md` → **"A · Google Play"** | `veri-guvenligi.md` → **"B · ödüllü reklamlı sürüm"** |
+| Yaş anketi | `yas-derecelendirmesi.md` → **"A · Google Play · IARC"** | Aynı tablo + en alttaki **"B"** tablosundaki değişen satırlar |
+| Uzun açıklama | `aciklama-taslak.md` → **"Türkçe"** ve **"English"** | `aciklama-taslak.md` → **"B · ödüllü reklamlı sürüm"** (tam metin) |
+| Ad ve kısa açıklama | `aciklama-taslak.md` → "Türkçe" / "English" | Aynı (A ile aynı) |
+| Gizlilik politikası | Bugünkü metin; `[Kemal: veri sorumlusu]` dolunca | **Yeniden yazılmalı** (reklamlı); ayrı iş |
+
+| Konu | Bulmaca seçilirse | Gündelik seçilirse |
+|---|---|---|
+| Kategori ve etiketler | `magaza-ayarlari.md` → **"2a. Kategori: Bulmaca"** | `magaza-ayarlari.md` → **"2b. Kategori: Gündelik"** |
+
+## B seçilirse önce oyun tarafı (Play Console'dan önce)
+
+B'nin metinleri hazır, oyunu değil. Sırayla:
+
+1. Reklam ağı seçilir: **[Kemal seçer]**. Ağın hesabını Kemal açar.
+2. Ödüllü reklam oyuna konur (hangi ödül: Kemal'in 8 Aralık listesinden DK Lite'a uyanlar; kod değişikliği, ayrı PR).
+3. Gizlilik, koşullar, KVKK metni reklamlı hâle göre yeniden yazılır (ayrı PR).
+4. `veri-guvenligi.md` → B, ağın kendi veri belgesiyle satır satır karşılaştırılır.
+5. Mağaza paketi reklamla birlikte derlenir ve denenir.
+
+A seçilirse bu adımlar yok; yalnız mağaza paketi (aşağıda 0. adım) gerekir.
+
+## Play Console'da sırayla (kopyala, yapıştır)
+
+**0. Önce:** mağaza paketi (`.aab`) hazır olmalı; paketleme yöntemi henüz seçilmedi (`kapali-test.md`). Paket yoksa
+aşağıdaki 1–4 yine girilebilir, ama sürüm yüklenemez.
+
+**1. Uygulama oluştur** (Play Console ana sayfa → "Uygulama oluştur")
+- Ad, varsayılan dil, oyun, ücretsiz: `magaza-ayarlari.md` → 4. İki hâlde aynı.
+
+**2. Uygulama içeriği** (Politika → Uygulama içeriği). Bu sırayla; hedef kitle en son:
+
+| Sıra | Play Console ekranı | Ne yapıştırılır / seçilir |
+|---|---|---|
+| 2.1 | Gizlilik politikası | Adres: `play-console-beyanlari.md` → 1 |
+| 2.2 | Uygulama erişimi | `play-console-beyanlari.md` → 2 |
+| 2.3 | Reklamlar | `play-console-beyanlari.md` → 3 (A: Hayır, B: Evet) |
+| 2.4 | Reklam kimliği | `play-console-beyanlari.md` → 4 (A: Hayır, B: Evet + amaçlar) |
+| 2.5 | İçerik derecelendirmesi | `yas-derecelendirmesi.md` (A ya da A + B) |
+| 2.6 | Veri güvenliği | `veri-guvenligi.md` (A ya da B) |
+| 2.7 | Haber uygulamaları | `play-console-beyanlari.md` → 8 (Hayır) |
+| 2.8 | Sağlık | `play-console-beyanlari.md` → 9 |
+| 2.9 | Devlet uygulamaları | `play-console-beyanlari.md` → 10 (Hayır) |
+| 2.10 | Finansal özellikler | `play-console-beyanlari.md` → 11 |
+| 2.11 | Hedef kitle ve içerik | `play-console-beyanlari.md` → 6 (13–15, 16–17, 18 ve üstü) |
+
+**3. Mağaza ayarları** (Büyüme → Mağaza varlığı → Mağaza ayarları)
+- Kategori ve etiketler: `magaza-ayarlari.md` → 2a ya da 2b.
+- İletişim: `magaza-ayarlari.md` → 3 (e-posta contact@kems.company; telefon ve web sitesi Kemal'in).
+
+**4. Ana mağaza girişi** (Büyüme → Mağaza varlığı → Ana mağaza girişi)
+
+| Alan | Türkçe sayfa | İngilizce sayfa | Sınır | A / B |
+|---|---|---|---|---|
+| Uygulama adı | `aciklama-taslak.md` → Türkçe (22) | → English (24) | 30 | Aynı |
+| Kısa açıklama | → Türkçe (78) | → English (78) | 80 | Aynı |
+| Uzun açıklama | A: → Türkçe (1296); B: → "B" Türkçe (1427) | A: → English (1334); B: → "B" English (1501) | 4000 | Farklı |
+| Simge | `public/ikon/ikon-512.png` | aynı | 512 × 512 | Aynı |
+| Öne çıkan görsel | **yok**, Kemal'in | — | 1024 × 500 | Aynı |
+| Telefon ekran görüntüleri | `gorseller/google-play-1080x1920/tr` (5) | `.../en` (5) | en az 2, en çok 8 | Aynı |
+
+Sayılar satır sonları dahil; ayrıntı `aciklama-taslak.md` → "Karakter sayıları". Sınırlar: Kemal Play Console'da
+doğrulamalı.
+
+**5. Kapalı test**: `kapali-test.md` → "Adımlar (Kemal yapar)".
+
+## Hâlâ Kemal'den beklenen (iki seçimden ayrı)
+
+- `[Kemal: veri sorumlusu]`: gizlilik, koşullar, KVKK metinlerinde (hukuki kontrol de bekliyor).
+- `[Kemal: emeği geçenler]`: Ayarlar → Hakkında → Lisanslar ve emeği geçenler.
+- Öne çıkan görsel (1024 × 500).
+- İletişimde telefon ve dış pazarlama izni: `[Kemal]`; web sitesi girilsin mi.
+- Play'de aynı ad var mı araması ("Dondurmacı Kızlar Lite", "DK Lite Ice Cream Puzzle").
+- "Sade Meyhane" adının yaş anketindeki beyanı (`yas-derecelendirmesi.md`, taslak "Hayır" diyor).
+- Mağaza paketi ve paketleme yöntemi.
+- Yalnız B'de: reklam ağı `[Kemal seçer]`; reklamlı hukuki metinler; mağazada adının ve adresinin görünmesi
+  (`play-console-beyanlari.md` → "Kemal için ek not").
+
+## Ne denenmedi
+
+Play Console'a girilmedi, hiçbir form gönderilmedi. Ekran adları ve sıra bilgiden yazıldı.

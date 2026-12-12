@@ -5,6 +5,8 @@ Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 8 Aralık 2026 (`ajans/magaza-hazi
 
 Google Play yaş derecelendirmesini IARC anketiyle verir; App Store'un kendi yaş anketi var. İkisinde de
 **sonucu anket verir**; aşağıdaki cevaplar oyunun bugünkü içeriğine (sürüm 1.0) göre doldurulmuş taslaktır.
+**İki hâl (11 Aralık 2026, `ajans/magaza-play-hazir`):** **A = reklamsız 1.0** (aşağıdaki tablolar) ve
+**B = ödüllü reklamlı sürüm** (en altta; yalnız reklamla ilgili cevaplar değişir). Hangisinin gireceği Kemal'de.
 Bir cevabın emin olunmayan yeri "Kemal'e not" diye ayrıca yazıldı.
 
 ## Oyunun içeriği (kısaca, gerçeğe göre)
@@ -19,7 +21,7 @@ Bir cevabın emin olunmayan yeri "Kemal'e not" diye ayrıca yazıldı.
 - Oyuncular arası iletişim, sohbet, paylaşım, konum, hesap yok. Oyun internette gezinme açmaz (dış bağlantı yok;
   Hakkında'daki hukuki metinler oyunun içinde açılır).
 
-## Google Play · IARC anketi
+## A · Google Play · IARC anketi
 
 Kategori: **Oyun**.
 
@@ -42,7 +44,7 @@ Kategori: **Oyun**.
 
 Beklenen sonuç (resmî değil; sonucu anket verir): en düşük sınıf (ör. PEGI 3, ESRB "Everyone", USK 0).
 
-## App Store · yaş anketi
+## A · App Store · yaş anketi
 
 | Konu | Cevap |
 |---|---|
@@ -64,6 +66,29 @@ Beklenen sonuç (resmî değil): en düşük yaş sınıfı.
 
 ## Kemal'in kararı olanlar (bu belge seçmez)
 
-- "Çocuklar için" kategorisine (App Store Kids, Play Aileler) girilsin mi: `[Kemal]`.
+- "Çocuklar için" kategorisine (App Store Kids, Play Aileler) girilsin mi: önerilen **Hayır**; hedef kitle 13 yaş ve
+  üstü (Kemal, 9 Aralık 2026; `play-console-beyanlari.md` → 6).
 - "Sade Meyhane" adının ankette nasıl beyan edileceği (yukarıdaki not).
 - Gerçek parayla can satışı gelirse anket yeniden doldurulur.
+
+---
+
+## B · ödüllü reklamlı sürüm (yalnız Kemal B'yi seçerse)
+
+Oyunun içeriği A ile aynı; anketteki şiddet, korku, cinsellik, kumar, iletişim cevapları **değişmez**. Değişen
+yalnız reklamla ilgili sorular. Anket B'ye geçilince **yeniden doldurulur** (yeni sürüm yeni anket ister). Kemal
+Play Console'da doğrulamalı.
+
+| Konu | A | B | Not |
+|---|---|---|---|
+| Anket reklam soruyorsa ("Uygulama reklam içeriyor mu?") | Hayır | **Evet** | Yalnız oyuncunun isteğiyle izlediği ödüllü reklam; zorunlu reklam yok |
+| Dijital satın alma | Hayır | **Hayır** | Reklam satın alma değildir; gerçek parayla satış yok |
+| Rastgele ödüllü satın alma (ganimet kutusu) | Hayır | **Hayır** | Reklamla verilecek ödül rastgele bir satın alma değildir. Ödül sandığı A'daki gibi ücretsiz. Ödüller kodlanınca yeniden bakılır |
+| Kullanıcılar arası iletişim, konum paylaşma, kişisel bilgi paylaşma | Hayır | **Hayır** | Bu sorular oyuncular arası paylaşımı sorar; reklam ağının aldığı bilgi veri güvenliği formunda beyan edilir (`veri-guvenligi.md` → B) |
+| Sınırsız internet erişimi | Hayır | **Hayır** | Reklama dokununca reklamın kendi sayfası açılabilir; oyun tarayıcı sunmaz. Kemal Play Console'da doğrulamalı |
+
+Reklam içeriğinin yaşa uygunluğu ankette değil, reklam ağının panelinde ayarlanır (13 yaş ve üstüne uygun içerik
+sınıfı; ağ `[Kemal seçer]`).
+
+Beklenen sonuç (resmî değil; sonucu anket verir): A ile aynı en düşük sınıf; mağaza sayfasında ayrıca "Reklam içerir".
+

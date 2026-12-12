@@ -1,0 +1,81 @@
+# Google Play · Mağaza ayarları · iki kategori için hazır seçim
+
+**TASLAK · Kemal onaylayacak.** Play Console'a hiçbir şey girilmedi; ayarları Kemal kendi hesabından yapar.
+Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 11 Aralık 2026 (`ajans/magaza-play-hazir`).
+
+Kategori Kemal'de (soru bekliyor): **Bulmaca** ya da **Gündelik**. İkisi için ayrı hazır seçim aşağıda; Kemal
+hangisini seçerse yalnız o bölüm girilir. Gerisi iki hâlde aynı.
+
+Play Console'daki yeri: **Oyun → Büyüme → Mağaza varlığı → Mağaza ayarları**. Menü adları Türkçe arayüzde biraz
+farklı olabilir. Kemal Play Console'da doğrulamalı.
+
+## 1. Uygulama kategorisi (iki hâlde aynı)
+
+| Alan | Seçim |
+|---|---|
+| Uygulama mı, oyun mu | **Oyun** |
+
+## 2a. Kategori: Bulmaca
+
+| Alan | Seçim |
+|---|---|
+| Kategori | **Bulmaca** (İngilizce arayüzde "Puzzle") |
+| Etiketler (en çok 5; Play'in hazır listesinden seçilir) | Adaylar, sırayla: **Bulmaca**, **Tek oyunculu**, **Çevrimdışı**, **Gündelik**, **Stilize** |
+
+Neden: oyun bir sipariş bulmacası (açıklamanın ilk cümlesi, tasarım belgesi). Açıklama taslağındaki öneri de Bulmaca.
+
+## 2b. Kategori: Gündelik
+
+| Alan | Seçim |
+|---|---|
+| Kategori | **Gündelik** (İngilizce arayüzde "Casual") |
+| Etiketler (en çok 5; Play'in hazır listesinden seçilir) | Adaylar, sırayla: **Gündelik**, **Bulmaca**, **Tek oyunculu**, **Çevrimdışı**, **Stilize** |
+
+Neden: kısa bölümler, sakin tempo, kaybetme cezası hafif (5 can, 30 dakikada 1 can).
+
+Etiket notu (iki kategori için de): etiketler serbest yazılmaz, Play'in verdiği listeden seçilir; listede olmayan
+aday atlanır, yerine listeden en yakını seçilir. Listede "yemek" ya da "dondurma" gibi bir tema etiketi varsa
+"Stilize" yerine o seçilebilir. Kategoriye göre liste değişebilir. Kemal Play Console'da doğrulamalı (adların tam
+hâli ve en çok 5 kuralı).
+
+## 3. İletişim bilgileri (iki hâlde aynı)
+
+Yalnız depoda yazılı olan bilgi girildi; yazılı olmayan `[Kemal]`.
+
+| Alan | Değer | Kaynak |
+|---|---|---|
+| E-posta (zorunlu, mağazada görünür) | **contact@kems.company** | Destek e-postası (Kemal, 10 Aralık 2026; `cikis-hazirlik.json` → `destekEposta`) |
+| Web sitesi (isteğe bağlı) | Aday: **https://hkemal94.github.io/DK-Lite/**; boş da bırakılabilir | Oyunun web adresi (README). Kemal'in kararı: girilsin mi |
+| Telefon (isteğe bağlı, mağazada görünebilir) | `[Kemal]` (depoda yok; boş bırakılabilir) | — |
+| Dış pazarlama (Google oyunu Google dışında tanıtabilir mi) | `[Kemal]` | Depoda karar yok |
+
+Zorunlu / isteğe bağlı ayrımı ve mağazada neyin görüneceği: Kemal Play Console'da doğrulamalı.
+
+## 4. Uygulama oluşturulurken sorulanlar (iki hâlde aynı)
+
+Bunlar mağaza ayarı değil, Play Console'da "Uygulama oluştur" penceresinde sorulur; aynı anda hazır olsun diye burada.
+
+| Alan | Değer | Not |
+|---|---|---|
+| Uygulama adı | **Dondurmacı Kızlar Lite** (Türkçe sayfa) | Mağaza adı taslağı (Kemal, 9 Aralık 2026; tasarım belgesi 0.71). Play'de aynı ad var mı **aranmadı**; girmeden önce aranır. |
+| Varsayılan dil | **Türkçe (tr-TR)**; İngilizce sayfa çeviri olarak eklenir (adı "DK Lite Ice Cream Puzzle") | Oyunun kaynak dili Türkçe (`cikis-hazirlik.json` → dil) |
+| Uygulama mı, oyun mu | **Oyun** | |
+| Ücretsiz mi, ücretli mi | **Ücretsiz** | A'da satış yok; B Kemal'in 8 Aralık kararı ("ücretsiz + isteğe bağlı ödüllü reklam"). Ücretsiz yayımlanan uygulama sonra ücretliye çevrilemez. Kemal Play Console'da doğrulamalı. |
+| Beyanlar (geliştirici politikaları, ABD ihracat yasaları) | Kemal okuyup işaretler | Ajans hukuki onay vermez |
+
+## 5. Mağaza girişi (ana mağaza girişi) · hangi dosyadan
+
+| Alan | Sınır | Dosya |
+|---|---|---|
+| Uygulama adı | 30 | `aciklama-taslak.md` (TR 22, EN 24) |
+| Kısa açıklama | 80 | `aciklama-taslak.md` (TR 78, EN 78; A ve B aynı) |
+| Uzun açıklama | 4000 | `aciklama-taslak.md`: A ya da B bölümü (sayılar orada) |
+| Uygulama simgesi 512 × 512 | — | `public/ikon/ikon-512.png` |
+| Öne çıkan görsel 1024 × 500 | — | **Yok**; ayrı onayda, Kemal'in |
+| Telefon ekran görüntüleri | en az 2, en çok 8 | `gorseller/google-play-1080x1920/tr` ve `/en` (5'er) |
+
+Sınırlar: Kemal Play Console'da doğrulamalı (giriş kutusu sayacı da gösterir).
+
+## Ne denenmedi
+
+Play Console'a girilmedi; etiket listesi ve alan adları bilgiden yazıldı. Ad araması yapılmadı.
