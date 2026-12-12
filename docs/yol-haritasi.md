@@ -480,6 +480,7 @@ Not (5 Kasım 2026): sandık, market, altın ve yeni malzeme kazanma artık "Ner
 - Para modeli (canın gerçek parayla alınması) yayın döneminde konuşulacak.
 - Oyunun adı "DK Lite" (Kemal, 7 Aralık 2026; 0.64).
 - Mağaza adı (taslak, Kemal 9 Aralık 2026; 0.71): Türkçe "Dondurmacı Kızlar Lite", İngilizce "DK Lite Ice Cream Puzzle". Yayından önce Play'de (ve App Store'da) aynı ad var mı aranır.
+- Play öne çıkan görseli (12 Aralık 2026, öneri; `ajans/play-one-cikan-gorsel`): Kemal'in 10 Aralık'ta seçtiği mor tenteli yapay zekâ taslağı `docs/magaza/gorseller/google-play-one-cikan-1024x500.jpg` olarak girdi (1024 × 500, yazısız, kırpılmadı); ad ve logo sonra sağdaki boş alana. Kemal Play Console önizlemesinde kenar kırpılmasına bakar. Ayrıntı `docs/magaza/one-cikan-gorsel.md`.
 - Denemeye özel kolaylıklar (erime biçimi düğmesi gibi) kalkar.
 - Gizli deneme anahtarı (tasarım belgesi 0.59; Sürüm satırına 7 dokunuş, `DENEME_KODU`) 1.0'da kalır, mağaza sürümünden önce kalkar (Kemal, 7 Aralık 2026).
 - **Mağaza paketinde deneme anahtarı kapalı, kapalı test sürümü dahil** (Kemal, 10 Aralık 2026; 0.75): Play'e giden her paket anahtarsız derlenir; web deneme sürümünde kalır. Paketleme işiyle birlikte yapılır ve paket yüklenmeden önce denenir.
