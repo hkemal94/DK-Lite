@@ -299,7 +299,6 @@ const EN: Record<string, string> = {
   'Deneme kodu': 'Test code',
   'Kodu girince bu telefonda bütün bölümler açılır.': 'Enter the code to unlock every level on this phone.',
   'Aç': 'Unlock',
-  'Kod yanlış.': 'Wrong code.',
   'Deneme modu açık': 'Test mode on',
   // Aylık tema ve etkinlik (Kemal, 5 Aralık 2026; tasarım belgesi 0.63). Özel günlerin adları gerçek takvimden ve künyeden.
   'Etkinlik': 'Event',

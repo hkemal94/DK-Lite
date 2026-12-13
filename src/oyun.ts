@@ -147,7 +147,7 @@ import { DESENLI_MUSTERILER } from './musteriCesitleri';
 import { kaydet as koleksiyonKaydet, koleksiyon, paraEkle, paraHarca } from './koleksiyon';
 import { gunlukAlindi, gunlukBugun, rastgeleYardimci, seriGuncelle, seriOku, yardimciAdet, yardimciEkle, yardimciHarca } from './yardim';
 import { BASLANGIC_URUNLERI, DENEME_KODU, HEDIYE_SIRASI, hediyeBolumu, urunSirasi } from './ayarlar';
-import { denemeAcikMi, denemeAyarla, surumDokunusu } from './deneme';
+import { DENEME_GIRISI, denemeAcikMi, denemeAyarla, denemeKoduDogruMu } from './deneme';
 import { bolumdeYeniUrunler, CAN_DOLUM_DK, CAN_EN_COK, GUNLUK_CESIT, GUNLUK_HAMLE_SINIRI, SANDIK_ARALIGI, sandikOdulSec, SINIRSIZ_CAN_DK, SONSUZ_SANDIK_ARALIGI, sonsuzKatsayi, type SandikOdulu } from './ayarlar';
 import {
   canDurumu,
@@ -1047,19 +1047,113 @@ export class Oyun {
     }));
   }
 
-  // Sürüm satırı; 7 kez art arda dokununca deneme kodu penceresi açılır (src/deneme.ts).
-  private surumSatiri(): HTMLDivElement {
-    const d = document.createElement('div');
+  // Sürüm satırı. Web deneme sürümünde dokununca Sürüm sayfası açılır (gizli deneme girişinin ilk
+  // aşaması; src/deneme.ts); mağaza derlemesinde düz yazıdır, dokunulmaz.
+  private surumSatiri(): HTMLElement {
+    const d = document.createElement(DENEME_GIRISI ? 'button' : 'div');
     d.className = 'surum-satir';
+    d.id = 'hakkinda-surum';
     const ad = document.createElement('span');
     ad.textContent = t('Sürüm');
     const deger = document.createElement('b');
     deger.textContent = t('1.0'); // 1.0 (Kemal, 7 Aralık 2026)
     d.append(ad, deger);
-    d.addEventListener('click', () => {
-      if (surumDokunusu() && !denemeAcikMi()) this.denemeKoduPenceresi();
-    });
+    if (DENEME_GIRISI) {
+      d.classList.add('surum-git');
+      d.insertAdjacentHTML('beforeend', SAG_OK_SVG);
+      d.addEventListener('click', () => this.surumAc());
+    }
     return d;
+  }
+
+  // Sürüm sayfası (yalnız web deneme sürümünde; Kemal, 13 Aralık 2026): sürüm ve "Deneme kodu" düğmesi.
+  // Düğmeye basınca kod alanı açılır; doğru kodla bu telefon deneme olur, yanlış kodda alan sessizce
+  // kapanır (hata yazısı yok). Deneme modu zaten açıksa düğme yerine "Deneme modu açık · Kapat".
+  private surumAc() {
+    if (!DENEME_GIRISI) return;
+    const icerik = this.altSayfa(t('Sürüm'), () => this.hakkindaAc(), 'surum-kutu');
+    const liste = document.createElement('div');
+    liste.className = 'ayar-liste';
+    const satir = document.createElement('div');
+    satir.className = 'ayar-satir';
+    const ad = document.createElement('span');
+    ad.className = 'ayar-satir-ad';
+    ad.textContent = t('Sürüm');
+    const deger = document.createElement('span');
+    deger.className = 'ayar-deger';
+    deger.textContent = t('1.0');
+    satir.append(ad, deger);
+    liste.appendChild(satir);
+    icerik.appendChild(liste);
+    const yenile = () => {
+      this.temaUygula();
+      this.gunlukDugmesiCiz();
+      this.etkinlikDugmesiCiz();
+    };
+    if (denemeAcikMi()) {
+      const d = document.createElement('div');
+      d.className = 'deneme-satir';
+      const yazi = document.createElement('span');
+      yazi.textContent = t('Deneme modu açık');
+      const kapatD = document.createElement('button');
+      kapatD.className = 'deneme-kapat';
+      kapatD.textContent = t('Kapat');
+      kapatD.addEventListener('click', () => {
+        denemeAyarla(false);
+        yenile();
+        this.surumAc();
+      });
+      d.append(yazi, kapatD);
+      icerik.appendChild(d);
+      return;
+    }
+    const alan = document.createElement('div');
+    alan.className = 'deneme-alan';
+    const dugme = document.createElement('button');
+    dugme.className = 'deneme-dugme';
+    dugme.id = 'deneme-kodu-dugme';
+    dugme.textContent = t('Deneme kodu');
+    const koduSor = () => {
+      alan.innerHTML = '';
+      const not = document.createElement('div');
+      not.className = 'deneme-not';
+      not.textContent = t('Kodu girince bu telefonda bütün bölümler açılır.');
+      const sira = document.createElement('div');
+      sira.className = 'deneme-sira';
+      const giris = document.createElement('input');
+      giris.className = 'deneme-giris';
+      giris.id = 'deneme-kodu';
+      giris.type = 'password';
+      giris.autocomplete = 'off';
+      giris.autocapitalize = 'off';
+      giris.spellcheck = false;
+      giris.setAttribute('aria-label', t('Deneme kodu'));
+      const ac = document.createElement('button');
+      ac.className = 'dugme yesil deneme-ac';
+      ac.id = 'deneme-kodu-ac';
+      ac.textContent = t('Aç');
+      const dene = () => {
+        if (denemeKoduDogruMu(giris.value, DENEME_KODU)) {
+          denemeAyarla(true);
+          yenile();
+          this.ayarlarAc(); // Ayarlar'da "Deneme modu açık" ve "Deneme tarihi" satırları görünür
+        } else {
+          // Yanlış kod: alan sessizce kapanır, düğme geri gelir.
+          alan.innerHTML = '';
+          alan.appendChild(dugme);
+        }
+      };
+      ac.addEventListener('click', dene);
+      giris.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') dene();
+      });
+      sira.append(giris, ac);
+      alan.append(not, sira);
+      giris.focus();
+    };
+    dugme.addEventListener('click', koduSor);
+    alan.appendChild(dugme);
+    icerik.appendChild(alan);
   }
 
   // Alt sayfa kabı: Ayarlar'ın yerine açılır; köşede geri (bir üst sayfa) ve ✕ (Ayarlar kapanır).
@@ -1086,7 +1180,7 @@ export class Oyun {
   }
 
   // Hakkında (çıkışa hazırlık, 8 Aralık 2026; tasarım belgesi 0.65): sürüm, Kems Company, hukuki
-  // metinler, lisanslar, destek e-postası. Sürüm satırının gizli deneme anahtarı burada sürer.
+  // metinler, lisanslar, destek e-postası. Sürüm satırı gizli deneme girişinin ilk aşaması (yalnız web sürümünde).
   private hakkindaAc() {
     const kutu = this.altSayfa(t('Hakkında'), () => this.ayarlarAc(), 'hakkinda-kutu');
     const sirket = document.createElement('div');
@@ -1171,51 +1265,6 @@ export class Oyun {
       govde.appendChild(n);
     }
     kutu.appendChild(govde);
-  }
-
-  // Küçük kod penceresi: 4 haneli kod; doğruysa bu telefon deneme olur.
-  private denemeKoduPenceresi() {
-    this.kok.querySelector('#deneme-kodu')?.remove();
-    const ort = odulOrtusu('deneme-kodu', t('Deneme kodu'));
-    const kutu = ort.querySelector('.odul-kutu') as HTMLDivElement;
-    kutu.classList.add('deneme-kutu');
-    const kapat = () => ort.remove();
-    kutu.appendChild(kapatDugme('deneme-kodu-kapat', kapat));
-    const not = document.createElement('div');
-    not.className = 'odul-not';
-    not.textContent = t('Kodu girince bu telefonda bütün bölümler açılır.');
-    const giris = document.createElement('input');
-    giris.className = 'deneme-giris';
-    giris.type = 'password';
-    giris.inputMode = 'numeric';
-    giris.maxLength = 4;
-    giris.autocomplete = 'off';
-    giris.setAttribute('aria-label', t('Deneme kodu'));
-    const hata = document.createElement('div');
-    hata.className = 'deneme-hata';
-    const ac = document.createElement('button');
-    ac.className = 'dugme yesil';
-    ac.textContent = t('Aç');
-    const dene = () => {
-      if (giris.value.trim() === DENEME_KODU) {
-        denemeAyarla(true);
-        kapat();
-        this.temaUygula();
-        this.gunlukDugmesiCiz();
-        this.etkinlikDugmesiCiz();
-        this.ayarlarAc();
-      } else {
-        hata.textContent = t('Kod yanlış.');
-        giris.value = '';
-      }
-    };
-    ac.addEventListener('click', dene);
-    giris.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') dene();
-    });
-    kutu.append(not, giris, hata, ac);
-    this.kok.appendChild(ort);
-    giris.focus();
   }
 
   // Kilitsiz son bölüm: deneme modunda hepsi, değilse kayıttaki açılan en ileri bölüm.
