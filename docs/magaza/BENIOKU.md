@@ -25,7 +25,7 @@ tabloları olduğu gibi duruyor.
 | Yaş anketi | `yas-derecelendirmesi.md` → **"A · Google Play · IARC"** | Aynı tablo + en alttaki **"B"** tablosundaki değişen satırlar |
 | Uzun açıklama | `aciklama-taslak.md` → **"Türkçe"** ve **"English"** | `aciklama-taslak.md` → **"B · ödüllü reklamlı sürüm"** (tam metin) |
 | Ad ve kısa açıklama | `aciklama-taslak.md` → "Türkçe" / "English" | Aynı (A ile aynı) |
-| Gizlilik politikası | Bugünkü metin (veri sorumlusu dolu: Kems Company · contact@kems.company; hukuki kontrol bekliyor) | **Yeniden yazılmalı** (reklamlı); ayrı iş |
+| Gizlilik politikası | Bugünkü metin (veri sorumlusu dolu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company; hukuki kontrol bekliyor) | **Yeniden yazılmalı** (reklamlı); ayrı iş |
 
 | Konu | Bulmaca seçilirse | Gündelik seçilirse |
 |---|---|---|
@@ -90,7 +90,7 @@ doğrulamalı.
 
 ## Hâlâ Kemal'den beklenen (iki seçimden ayrı)
 
-- Hukuki kontrol: gizlilik, koşullar, KVKK metinleri (veri sorumlusu 14 Aralık'ta doldu: Kems Company · contact@kems.company).
+- Hukuki kontrol: gizlilik, koşullar, KVKK metinleri (veri sorumlusu 14 Aralık'ta doldu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company).
 - `[Kemal: emeği geçenler]`: Ayarlar → Hakkında → Lisanslar ve emeği geçenler.
 - Öne çıkan görsel (1024 × 500).
 - İletişimde telefon ve dış pazarlama izni: `[Kemal]` (web sitesi: kems.company, 14 Aralık).

@@ -96,7 +96,7 @@ Bu metin değişirse oyunun içinde ve bu adreste güncellenir.
 
 **İletişim**
 
-Veri sorumlusu: Kems Company · contact@kems.company
+Veri sorumlusu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company
 E-posta: contact@kems.company
 
 ---
@@ -181,7 +181,7 @@ If this text changes, it is updated in the game and at this address.
 
 **Contact**
 
-Data controller: Kems Company · contact@kems.company
+Data controller: H. Kemal Gündoğdu (Kems Company) · contact@kems.company
 Email: contact@kems.company
 
 ---

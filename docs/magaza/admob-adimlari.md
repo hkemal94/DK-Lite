@@ -19,7 +19,7 @@ onayı (5. adım) hukuki kontrolde.
 | Reklam ağı | **AdMob** (Google). Hesabı Kemal açar. |
 | Yaş | **13 yaş ve üstü** |
 | Web sürümü | Web'de reklam yok; ödül reklamsız. |
-| Veri sorumlusu | **Kems Company · contact@kems.company** (destek e-postası da contact@kems.company); hukuki metinlere işlendi |
+| Veri sorumlusu | **H. Kemal Gündoğdu (Kems Company) · contact@kems.company** (destek e-postası da contact@kems.company); hukuki metinlere işlendi |
 | Kapalı test | Ödüllü reklamlı sürüm girer (`BENIOKU.md`'deki **B**). |
 | Play kategorisi | **Bulmaca** (`magaza-ayarlari.md` → 2a) |
 

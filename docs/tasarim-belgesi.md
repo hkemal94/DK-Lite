@@ -36,7 +36,7 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 - **Dört ödül, dört ayrı reklam** (Kemal: "hepsini kazanabilsin, hepsi için izleyebilsin"): **1 yardımcı**, **para**, **1 can**, **ikinci şans: hamle bitince +5 hamle** (5 onaylı). Oyuncu dördünü de ayrı ayrı alabilir. İlk taslaktaki "günlük ödülü ikiye katla" ve "ek ipucu / geri al" kalktı; Günlük Ödül penceresi aynı.
 - **Sınırlar DENEME** (ajansın önerisi; Kemal onaylayınca kesinleşir; gerekçeler `docs/magaza/admob-adimlari.md` → "Ödüller"): yardımcı günde 3, arada 5 dk; para 25 (günlük ödülün parası kadar), günde 3, arada 5 dk; can günde 3, arada 15 dk (can dolum süresi), yalnız can 5'in altındayken; +5 hamle bölümde 1 kez, günde 5, bekleme yok.
 - **Reklam içerik sınıfı PG**; **app-ads.txt** kems.company'nin kökünde (Kems-Ajans deposunda `site/kems-company/`, AdMob kimliği gelince).
-- **Veri sorumlusu:** "Kems Company · contact@kems.company" (destek e-postası da aynı). Oyundaki gizlilik, koşullar ve KVKK metinlerinde (`src/veri/hukuki.json`) ve herkese açık sayfalarda yer tutucunun yerine geçti; reklamlı taslaklarda da. Hukuki kontrol hâlâ bekliyor.
+- **Veri sorumlusu:** "H. Kemal Gündoğdu (Kems Company) · contact@kems.company" (destek e-postası da aynı; Kems Company kayıtlı şirket değil, Kemal bireysel geliştirici: düzeltme, 14 Aralık). Oyundaki gizlilik, koşullar ve KVKK metinlerinde (`src/veri/hukuki.json`) ve herkese açık sayfalarda yer tutucunun yerine geçti; reklamlı taslaklarda da. Hukuki kontrol hâlâ bekliyor.
 - Oyunda reklam kodu yok; bu adım yalnız belge ve hukuki metindeki tek satır. Reklam kodu ayrı PR (paketleme yönteminden sonra).
 
 ### 0.78 Gizli deneme girişi iki aşamalı; mağaza derlemesinde yok (Kemal, 13 Aralık 2026; öneri, `ajans/deneme-kodu-iki-asama`)

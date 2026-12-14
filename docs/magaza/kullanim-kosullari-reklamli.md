@@ -54,7 +54,7 @@ Oyun ve bu koşullar güncellenebilir; güncel metin oyunun içinde ve bu adrest
 
 **İletişim**
 
-Kems Company · contact@kems.company
+H. Kemal Gündoğdu (Kems Company) · contact@kems.company
 E-posta: contact@kems.company
 
 ---
@@ -104,5 +104,5 @@ The game and these terms may be updated; the current text is in the game and at 
 
 **Contact**
 
-Kems Company · contact@kems.company
+H. Kemal Gündoğdu (Kems Company) · contact@kems.company
 Email: contact@kems.company

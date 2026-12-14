@@ -16,7 +16,7 @@ export interface HukukiSayfa {
   not?: string;
 }
 
-// {veriSorumlusu} ve {destek} yerine dosyadaki değer (veri sorumlusu Kems Company, 14 Aralık 2026, Kemal).
+// {veriSorumlusu} ve {destek} yerine dosyadaki değer (veri sorumlusu H. Kemal Gündoğdu (Kems Company), 14 Aralık 2026, Kemal).
 const doldur = (s: string) => s.split('{veriSorumlusu}').join(VERI.veriSorumlusu).split('{destek}').join(VERI.destek);
 
 export const DESTEK_EPOSTASI: string = VERI.destek;

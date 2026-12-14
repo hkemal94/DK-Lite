@@ -18,7 +18,7 @@ TASLAK · hukuki kontrol bekliyor
 
 **Veri sorumlusu**
 
-Kems Company · contact@kems.company
+H. Kemal Gündoğdu (Kems Company) · contact@kems.company
 
 **İşlenen kişisel veriler**
 
@@ -75,7 +75,7 @@ DRAFT · awaiting legal review
 
 **Data controller**
 
-Kems Company · contact@kems.company
+H. Kemal Gündoğdu (Kems Company) · contact@kems.company
 
 **Personal data processed**
 
