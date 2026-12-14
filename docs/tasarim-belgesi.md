@@ -30,6 +30,12 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.80 Android paketi: Capacitor (14 Aralık 2026; öneri, `ajans/play-paketi`)
+
+- **Yöntem Capacitor** (TWA değil): ödüllü reklam AdMob ile (0.79) yerel reklam kütüphanesi ister, TWA'da çalışmaz. Oyunun mağaza derlemesi (`npm run build:magaza`; deneme girişi ve `?denetim` kapısı yok) paketin içine girer, internetsiz açılır. Capacitor 9 (reklam eklentisi `@capacitor-community/admob` 9.x onu istiyor).
+- Paket adı `company.kems.dklite`, sürüm 1.0.0 (1); dikey, tam ekran (durum ve gezinme çubuğu gizli), ikon ve mor açılış ekranı web bildirgesinden. Telefondaki ad "DK Lite", mağaza adı "Dondurmacı Kızlar Lite" (0.71).
+- Paket GitHub'daki "Android paketi" iş akışıyla üretilir; Play App Signing, yükleme anahtarı GitHub Secrets'ta (ajans görmez). Reklam kodu ve manifestteki AdMob kimliği ayrı PR. Ayrıntı `docs/magaza/android-paketi.md`.
+
 ### 0.78 Gizli deneme girişi iki aşamalı; mağaza derlemesinde yok (Kemal, 13 Aralık 2026; öneri, `ajans/deneme-kodu-iki-asama`)
 
 - Kemal'in isteği (13 Aralık soru turu): "7 kere falan basmak istemiyorum. Bulması 2 aşamalı olsun: ayarlardan bir yere girelim, onun içinde bir butona basınca şifre alanı gelsin, orada da basit bir şifre olsun." Kod **komuta** (Kemal; önceki 4 haneli kodun yerine). 0.59'daki 7 dokunuş kalktı.

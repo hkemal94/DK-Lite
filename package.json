@@ -14,10 +14,13 @@
     "hukuki-sayfalari": "node araclar/hukuki-sayfalari.mjs"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
     "typescript": "^5.8.3",
     "vite": "^6.3.5"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
     "@fontsource/poppins": "^5.3.0"
   }
 }

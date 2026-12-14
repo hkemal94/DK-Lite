@@ -1,0 +1,10 @@
+{
+  "appId": "company.kems.dklite",
+  "appName": "DK Lite",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

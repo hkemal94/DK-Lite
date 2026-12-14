@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Oyunun web bildirgesindeki renkler (public/manifest.webmanifest). -->
+    <color name="colorPrimary">#7A3FA8</color>
+    <color name="colorPrimaryDark">#4E2470</color>
+    <color name="colorAccent">#7A3FA8</color>
+    <color name="dkAcilisZemini">#4E2470</color>
+</resources>

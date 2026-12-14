@@ -18,7 +18,11 @@ iki mağaza da kabul eder). Türkçe ve İngilizce ayrı klasörde: her dil kend
 Not: mağazaların istediği ölçüler zamanla değişebilir; yüklemeden önce mağazanın o günkü listesine bakılır
 (App Store bazen 6.9" 1320 × 2868 de ister; gerekirse aynı yolla çekilir).
 
-## Her klasördeki 5 görüntü (sıra önerisi)
+**14 Aralık 2026:** `google-play-1080x1920` güncel oyunla yeniden çekildi, 6 görüntü (giriş, oyun, bölümler, Günlük
+Bölüm, Mağaza, Albüm); liste `../magaza-girisi.md` → "Ekran görüntüleri". Play ikonu (512, kenarsız):
+`google-play-ikon-512/ikon-512.png`. App Store klasörleri değişmedi.
+
+## Her klasördeki 5 görüntü (sıra önerisi) · App Store klasörleri
 
 | Dosya | Ekran | Kayıt |
 |---|---|---|
