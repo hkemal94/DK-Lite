@@ -7,6 +7,7 @@
 // Tente, bant ve tezgâh aynı tarzda: canlı renkler, koyu kahverengi kalın hat.
 
 import { arkaPlanSec } from './arkaPlan';
+import { EK_HAMLE_BOLUMDE, gizlilikSecenegiGerekli, gizlilikSecenekleriAc, odulAlinabilir, odulIste, REKLAM_PARASI, reklamDinle, TELEFONDA, type OdulTuru } from './reklam';
 import { t, dilAl, dilSec } from './dil';
 import {
   ACELECI_EK_PUAN_ORANI,
@@ -154,6 +155,7 @@ import {
   canEkle,
   canKaybet,
   canlariDoldur,
+  canReklamla,
   canVar,
   sinirsizMi,
   sinirsizVer,
@@ -526,6 +528,8 @@ export class Oyun {
   // bırakınca 1 can gider). Açılışta arkada hazır duran bölüm sayılmaz.
   private basladi = false;
   private ipucuEl!: HTMLDivElement;
+  // Bu bölümde ödüllü reklamla alınan "+5 hamle" (bölümde en çok EK_HAMLE_BOLUMDE; DENEME).
+  private ekHamleReklam = 0;
 
   constructor(kok: HTMLElement) {
     this.kok = kok;
@@ -565,6 +569,10 @@ export class Oyun {
     this.ipucuEl.innerHTML = EL_SVG;
     this.sahne.appendChild(this.ipucuEl);
     window.setInterval(() => this.ipucuGuncelle(), 300);
+    // Ödüllü reklam hazır olunca (telefonda) yardımcı şeridindeki reklam işaretleri yenilenir.
+    reklamDinle(() => {
+      if (this.bolum) this.yardimCiz();
+    });
   }
 
   // 0. bölüm (Kemal: "İpuçlu kolay bölüm"): bir müşterinin istediği ürün hangi sütunun
@@ -1191,6 +1199,9 @@ export class Oyun {
     // Nasıl oynanır (0.66) sade menüde Hakkında'nın içinde, hukuki sayfaların üstünde.
     liste.appendChild(ayarGit('ayarlar-nasil', t('Nasıl oynanır'), '', () => this.nasilOynanirAc()));
     for (const id of HUKUKI_SAYFALAR) liste.appendChild(ayarGit(`hakkinda-${id}`, hukukiSayfa(id).baslik, '', () => this.metinSayfasiAc(id)));
+    // Reklam onayını değiştirme (yalnız Play paketinde ve gerektiğinde, ör. AB'de; tasarım belgesi 0.81).
+    if (gizlilikSecenegiGerekli())
+      liste.appendChild(ayarGit('hakkinda-gizlilik-secenekleri', t('Gizlilik seçenekleri'), '', () => void gizlilikSecenekleriAc()));
     // Destek e-postası Kems Company'nin kurumsal adresi (10 Aralık 2026, Kemal); dokununca e-posta uygulaması açılır.
     const destek = document.createElement('div');
     destek.className = 'destek-satir';
@@ -1687,17 +1698,36 @@ export class Oyun {
       const adet = yardimciAdet(y);
       const kullanildi = (this.kullanilan.get(y) ?? 0) >= BOLUMDE_YARDIMCI_EN_COK;
       const olmaz = y === 'ek-sutun' && this.sakliSira >= this.sakli.length;
-      d.className = 'yardim-dugme' + (adet <= 0 || kullanildi || olmaz ? ' kapali' : '');
+      // Sayısı 0 olan yardımcı ödüllü reklamla alınabilir (tasarım belgesi 0.81; web'de reklamsız).
+      const reklamli = adet <= 0 && !kullanildi && !olmaz && odulAlinabilir('yardimci');
+      d.className = 'yardim-dugme' + (reklamli ? ' reklamli' : adet <= 0 || kullanildi || olmaz ? ' kapali' : '');
       d.dataset.yardim = y;
-      d.setAttribute('aria-label', YARDIMCI_ADLARI[y]);
-      d.title = YARDIMCI_ADLARI[y];
-      d.innerHTML = `${YARDIMCI_SVG[y]}<span class="yardim-adet">${adet}</span>`;
+      const ad = reklamli && TELEFONDA ? t('Reklam izle: {0}', YARDIMCI_ADLARI[y]) : YARDIMCI_ADLARI[y];
+      d.setAttribute('aria-label', ad);
+      d.title = ad;
+      d.innerHTML = reklamli
+        ? `${YARDIMCI_SVG[y]}<span class="yardim-adet yardim-odul">${TELEFONDA ? REKLAM_SVG : '+1'}</span>`
+        : `${YARDIMCI_SVG[y]}<span class="yardim-adet">${adet}</span>`;
       d.addEventListener('pointerdown', (e) => {
         e.preventDefault();
-        this.yardimKullan(y);
+        if (reklamli) void this.yardimciReklamla(y);
+        else this.yardimKullan(y);
       });
       el.appendChild(d);
     }
+  }
+
+  // Ödüllü reklamla 1 yardımcı: reklam süresince oyun durur; ödül gelince yardımcı hemen kullanılır.
+  private async yardimciReklamla(y: Yardimci) {
+    if (!this.oynuyor() || this.bolum.no === 0) return;
+    this.duraklatildi = true;
+    const tamam = await odulIste('yardimci');
+    this.duraklatildi = false;
+    if (tamam) {
+      yardimciEkle(y, 1);
+      this.yardimKullan(y);
+    }
+    this.yardimCiz();
   }
 
   private yardimKullan(y: Yardimci) {
@@ -1971,6 +2001,7 @@ export class Oyun {
     this.sakli = this.bolum.sakli.slice();
     this.sakliOzel = this.bolum.sakliOzel.map((t) => ({ ...t }));
     this.kullanilan.clear();
+    this.ekHamleReklam = 0;
     this.sabirDurgun = [];
     // Galibiyet serisi (0. bölüm hariç): sonraki bölümde fazla bant yeri ve sabrın durması.
     const seri = no > 0 ? seriYardimi(seriOku()) : { bant: 0, sabir: false };
@@ -2109,6 +2140,8 @@ export class Oyun {
     const adet = yardimciAdet('ek-hamle');
     const not = document.createElement('div');
     not.className = 'odul-not hamle-not';
+    // Elinde "+5 hamle" yoksa ikinci şans ödüllü reklamla (bölümde bir kez; tasarım belgesi 0.81).
+    const reklamla = adet <= 0 && this.ekHamleReklam < EK_HAMLE_BOLUMDE && odulAlinabilir('ekHamle');
     not.textContent = adet > 0
       ? t('"+{0} hamle" yardımcısıyla devam edebilirsin (elinde {1}).', EK_HAMLE, adet)
       : t('Hamlen kalmadı. Bölümü bitirirsen 1 can gider.');
@@ -2118,7 +2151,7 @@ export class Oyun {
     const sira = document.createElement('div');
     sira.className = 'son-dugmeler';
     const bitir = document.createElement('button');
-    bitir.className = 'dugme ' + (adet > 0 ? 'krem' : 'kirmizi');
+    bitir.className = 'dugme ' + (adet > 0 || reklamla ? 'krem' : 'kirmizi');
     bitir.id = 'hamle-bitir';
     bitir.textContent = t('Bitir');
     bitir.addEventListener('click', () => {
@@ -2134,6 +2167,15 @@ export class Oyun {
       ek.textContent = t('+{0} hamle', EK_HAMLE);
       ek.addEventListener('click', () => {
         if (!yardimciHarca('ek-hamle')) return;
+        this.hamleSiniri += EK_HAMLE;
+        ort.remove();
+        this.duraklatildi = false;
+        this.hamleCiz();
+      });
+      sira.appendChild(ek);
+    } else if (reklamla) {
+      const ek = odulDugmesi('hamle-reklam', t('+{0} hamle', EK_HAMLE), 'ekHamle', () => {
+        this.ekHamleReklam++;
         this.hamleSiniri += EK_HAMLE;
         ort.remove();
         this.duraklatildi = false;
@@ -4268,8 +4310,20 @@ export class Oyun {
       return d;
     };
     sekmeler.append(sekmeDugme(t('Temalar'), 'tema'), sekmeDugme(t('Kostüm'), 'kostum'), sekmeDugme(t('Yardım'), 'yardim'));
-    const para = paraGostergesi();
-    para.classList.add('magaza-para');
+    const paraG = paraGostergesi();
+    // Paranın yanında ödüllü reklamla para (tasarım belgesi 0.81; DENEME miktar).
+    const para = document.createElement('div');
+    para.className = 'magaza-para';
+    para.appendChild(paraG);
+    if (odulAlinabilir('para')) {
+      const d = odulDugmesi('para-reklam', `+${REKLAM_PARASI}`, 'para', () => {
+        paraEkle(REKLAM_PARASI);
+        yenile();
+      });
+      d.classList.add('para-reklam');
+      d.insertAdjacentHTML('beforeend', PARA_SVG);
+      para.appendChild(d);
+    }
     const izgara = document.createElement('div');
     izgara.className = 'album-izgara magaza-izgara';
     const k = koleksiyon();
@@ -4452,7 +4506,19 @@ export class Oyun {
     not.textContent = t('Her {0} dakikada 1 can dolar', CAN_DOLUM_DK_YAZI);
     const tamam = odulTamam();
     tamam.addEventListener('click', () => ort.remove());
-    kutu.append(g, not, tamam);
+    kutu.append(g, not);
+    // Ödüllü reklamla 1 can (yalnız can 5'in altındayken; tasarım belgesi 0.81).
+    if (canDurumu().can < CAN_EN_COK && odulAlinabilir('can')) {
+      const sira = document.createElement('div');
+      sira.className = 'son-dugmeler can-yok-dugmeler';
+      tamam.classList.replace('yesil', 'krem');
+      sira.append(tamam, odulDugmesi('can-reklam', t('+1 can'), 'can', () => {
+        canReklamla();
+        ort.remove();
+        this.canCiz();
+      }));
+      kutu.appendChild(sira);
+    } else kutu.appendChild(tamam);
     this.kok.appendChild(ort);
     this.canCiz();
   }
@@ -4788,6 +4854,27 @@ function odulOrtusu(id: string, baslik: string): HTMLDivElement {
   return ort;
 }
 
+// Ödüllü reklam düğmesi (tasarım belgesi 0.81): telefonda yanında küçük reklam işareti, basınca reklam
+// açılır, sonuna kadar izlenince "ver" çalışır. Web'de reklam yok: düğme ödülü hemen verir.
+// Reklam gelmezse düğme kapanır ve "Reklam şu an yok." yazar.
+function odulDugmesi(id: string, yazi: string, tur: OdulTuru, ver: () => void): HTMLButtonElement {
+  const d = document.createElement('button');
+  d.className = 'dugme yesil odul-reklam';
+  d.id = id;
+  d.innerHTML = (TELEFONDA ? REKLAM_SVG : '') + `<span>${yazi}</span>`;
+  if (TELEFONDA) d.setAttribute('aria-label', t('Reklam izle: {0}', yazi));
+  d.addEventListener('click', async () => {
+    if (d.disabled) return;
+    d.disabled = true;
+    if (await odulIste(tur)) ver();
+    else {
+      d.classList.add('kapali');
+      d.textContent = t('Reklam şu an yok.');
+    }
+  });
+  return d;
+}
+
 function odulTamam(): HTMLButtonElement {
   const d = document.createElement('button');
   d.className = 'dugme yesil odul-tamam';
@@ -4837,6 +4924,9 @@ function gunlukSimgesi(o: GunlukOdul): string {
 function dondurmaciResmi(ks: Kostum = koleksiyon().kostum): string {
   return ks === 'klasik' ? DONDURMACI_RESMI : `gorseller/tezgah/dondurmaci-${ks}.webp`;
 }
+// Ödüllü reklam işareti: küçük oynat üçgeni (telefonda reklam düğmelerinde).
+const REKLAM_SVG =
+  '<svg class="reklam-simge" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4" fill="currentColor" opacity="0.25"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>';
 const PARA_SVG =
   '<svg class="para-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffd23f" stroke="#4a2a12" stroke-width="1.8"/><circle cx="12" cy="12" r="7" fill="none" stroke="#e0a800" stroke-width="1.4"/><path d="M9 10.5a3 3 0 0 1 6 0z" fill="#ff9fb8" stroke="#4a2a12" stroke-width="1.1"/><path d="M9.3 11l2.7 5 2.7-5z" fill="#d99a52" stroke="#4a2a12" stroke-width="1.1" stroke-linejoin="round"/></svg>';
 

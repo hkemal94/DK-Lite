@@ -106,23 +106,21 @@ ve yalnız GitHub'a girer. Anahtar dosyasının bir kopyası Kemal'in kendi güv
 
 Sonraki her sürümde `versionCode` bir artar (`android/app/build.gradle`); aynı numara iki kez yüklenemez.
 
-## AdMob kimliği (reklam kodu PR'ında)
+## AdMob kimliği (14 Aralık 2026; `ajans/odullu-reklam-kod`, tasarım belgesi 0.81)
 
-Reklam kütüphanesi yokken manifestte AdMob kimliği gerekmez; bu PR'da eklenmedi. Reklam PR'ında:
-
-1. `npm install @capacitor-community/admob` (9.x; Capacitor 9 ile uyumlu), `npx cap sync android`.
-2. `android/app/src/main/AndroidManifest.xml`'de `<application>` içine (yeri işaretli):
-
-   ```xml
-   <meta-data
-       android:name="com.google.android.gms.ads.APPLICATION_ID"
-       android:value="ca-app-pub-7268362769237824~9717517305"/>
-   ```
-
-   Bu uygulama kimliği gizli değildir (her pakette açık durur). Reklam birimi kimlikleri `admob-adimlari.md`'de.
-   Geliştirmede Google'ın test birimleri, gerçek birimler yalnız mağaza paketinde (0.79).
-3. Reklam gelince Play'deki "Reklam içeriyor" ve "Reklam kimliği" beyanları ve veri güvenliği formu güncellenir
-   (`veri-guvenligi-reklamli.md`). Reklam kimliği izni (`AD_ID`) eklentiyle gelir.
+1. Eklenti `@capacitor-community/admob` 9.x `package.json`'da. "Android paketi" iş akışı `npx cap sync android` ile
+   eklentiyi Android projesine bağlar (`capacitor.settings.gradle`, `capacitor.build.gradle` o adımda yeniden yazılır;
+   depodaki kopyaları bu PR'da güncellenmedi, çünkü Capacitor aracı Node 24 istiyor, ajansın bilgisayarında Node 22 var).
+2. Manifestte `com.google.android.gms.ads.APPLICATION_ID` var; değeri `android/app/build.gradle`'dan gelir:
+   **mağaza paketi (`bundleRelease`) gerçek kimlik** `ca-app-pub-7268362769237824~9717517305`, geliştirme (debug)
+   Google'ın test uygulama kimliği. Kimlik gizli değildir.
+3. Reklam birimleri oyunun kendi kodunda: mağaza derlemesi (`npm run build:magaza`, `.env.magaza`) gerçek dört birim,
+   öbür her derleme Google'ın test birimi; `araclar/reklam-denetimi.mjs` denetler. İş akışı mağaza derlemesini
+   paketlediği için Play'e giden pakette gerçek kimlikler olur. Kendi telefonunda gerçek kimlikle denerken AdMob'da
+   telefonu test cihazı olarak ekle (`admob-adimlari.md` → 8).
+4. Play'deki "Reklam içeriyor" ve "Reklam kimliği" beyanları ve veri güvenliği formu reklamlı hâle göre
+   (`veri-guvenligi-reklamli.md`). Reklam kimliği izni (`AD_ID`) eklentiyle gelir; paketlemede bakılır.
+5. **Denenmedi:** bu dalla Android paketi üretilmedi, telefonda reklam ve onay formu açılmadı.
 
 ## Ne denendi, ne denenmedi
 

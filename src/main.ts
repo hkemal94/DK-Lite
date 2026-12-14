@@ -14,6 +14,7 @@ import { Oyun } from './oyun';
 import { dilAl } from './dil';
 import { muzikGuncelle } from './ses';
 import { denetimAdresi } from './denetim';
+import { reklamBaslat } from './reklam';
 
 document.documentElement.lang = dilAl();
 
@@ -23,6 +24,9 @@ if (kok) {
   // Ekran denetimi (araclar/ekran-denetimi.cjs) yalnız "?denetim" adresinde oyuna erişir;
   // mağaza derlemesinde bu satır paketten çıkar (src/denetim.ts).
   if (denetimAdresi()) (window as unknown as { dkLite: Oyun }).dkLite = oyun;
+  // Ödüllü reklam (tasarım belgesi 0.81): yalnız Play paketinde; önce onay formu (AB), sonra reklam.
+  // İlk ekran çizildikten sonra başlar, açılış görüntüsünün üstünde takılı kalmaz. Web'de hiçbir şey yapmaz.
+  requestAnimationFrame(() => void reklamBaslat());
 }
 // iPhone'da düğmenin basılı görünümü (:active) ancak sayfada bir dokunma dinleyicisi
 // varsa çalışır; bu boş dinleyici yalnız onu açar, hiçbir şey yapmaz.

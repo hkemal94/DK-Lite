@@ -2151,6 +2151,15 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 .yardim-dugme svg { width: 20px; height: 20px; }
 .yardim-dugme:active { transform: translateY(2px); box-shadow: 0 1px 0 #b88f5c; }
 .yardim-dugme.kapali { filter: grayscale(0.9); opacity: 0.5; }
+/* Sayısı 0, ödüllü reklamla alınabilen yardımcı: rengi açık, köşede reklam işareti (web'de "+1"). */
+.yardim-adet.yardim-odul { background: var(--sari); color: var(--mor); padding: 0 2px; display: flex; align-items: center; justify-content: center; }
+.yardim-adet.yardim-odul .reklam-simge { width: 12px; height: 12px; }
+/* Ödüllü reklam düğmelerindeki işaret. */
+.odul-reklam { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+.reklam-simge { width: 18px; height: 18px; flex: none; }
+/* "Can yok" penceresinde "Tamam" ve "+1 can" yan yana, pencereden taşmadan. */
+.son-dugmeler.can-yok-dugmeler { flex-wrap: nowrap; align-self: stretch; padding: 0 4px; }
+.odul-kutu .can-yok-dugmeler .dugme { min-width: 0; flex: 1 1 0; padding-left: 8px; padding-right: 8px; }
 .yardim-adet {
   position: absolute;
   top: -8px;
@@ -2457,7 +2466,10 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 
 
 
-.magaza-para { align-self: center; margin-top: -4px; }
+.magaza-para { align-self: center; margin-top: -4px; display: flex; align-items: center; gap: 6px; }
+/* Ödüllü reklam (tasarım belgesi 0.81): paranın yanındaki küçük "+25" düğmesi. */
+.odul-kutu .dugme.para-reklam { min-width: 0; flex: none; padding: 2px 12px 7px; font-size: 15px; gap: 3px; display: inline-flex; align-items: center; box-shadow: inset 0 -4px 0 var(--taban), 0 2px 0 rgba(90, 58, 34, 0.35); }
+.dugme.para-reklam .para-svg { width: 18px; height: 18px; }
 .magaza-urun { gap: 4px; }
 .magaza-al { font: inherit; display: inline-flex; align-items: center; gap: 3px; font-weight: 800; font-size: 13px; border-radius: 99px; border: 2px solid var(--hat); background: #7fd36b; color: #fff; padding: 1px 8px 1px 3px; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3); cursor: pointer; }
 .magaza-al span:only-child { padding-left: 5px; }

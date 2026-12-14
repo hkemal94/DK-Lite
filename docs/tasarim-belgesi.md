@@ -30,6 +30,15 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.81 Ödüllü reklam oyunda: dört ödül düğmesi, onay formu (14 Aralık 2026; öneri, `ajans/odullu-reklam-kod`)
+
+- **Dört ödül düğmesi** (0.79): (1) **yardımcı**: alttaki şeritte sayısı 0 olan yardımcının köşesinde küçük reklam işareti; basınca reklam, sonuna kadar izlenince o yardımcıdan 1 gelir ve hemen kullanılır (bölümde her yardımcıdan en çok 1 kuralı aynı); (2) **para**: Mağaza'da paranın yanında "+25" düğmesi; (3) **can**: "Can yok" penceresinde "Tamam"ın yanında "+1 can" (yalnız can 5'in altındayken; reklamla gelen can en çok 5'e çıkar, hediye sayılmaz); (4) **ikinci şans**: "Hamle bitti" penceresinde elinde "+5 hamle" yoksa "+5 hamle" düğmesi (bölümde bir kez).
+- **Sınırlar ayar dosyasında, DENEME** (`src/veri/oyun-ayarlari.json` → `reklam`; 0.79'daki tablo): yardımcı ve para günde 3, arada 5 dk; can günde 3, arada 15 dk; +5 hamle günde 5, bölümde 1, bekleme yok; para 25. Gün telefonun gününe göre gece yarısı yenilenir. Sınır dolunca ya da beklerken düğme görünmez (uyarı yazısı yok).
+- **Play paketinde (telefonda):** reklam AdMob'dan (`@capacitor-community/admob` 9). Açılışta önce Google'ın onay aracı (UMP): AB'deki oyuncuya onay formu çıkar; onay bilgisi izin vermeden reklam kütüphanesi başlatılmaz. Reklam hazır değilse, internet yoksa ya da onay izin vermiyorsa düğme görünmez; reklam yarıda kapanırsa ödül yok, gösterilemezse düğme "Reklam şu an yok." der. Gerektiğinde (AB) Ayarlar → Hakkında'da **"Gizlilik seçenekleri"** satırı onayı değiştirmeyi açar. Reklam içerik sınıfı PG kodda da verilir. Düğmelerde küçük "oynat" işareti reklam açılacağını gösterir.
+- **Web sürümünde reklam yok** (Kemal, 9 Aralık): aynı düğmeler reklamsız, hemen ödül verir; sınırlar aynı. Yardımcı köşesinde işaret yerine "+1". Onay formu ve "Gizlilik seçenekleri" yok.
+- **Kimlikler:** geliştirmede ve web'de Google'ın test reklam birimi ve test uygulama kimliği; gerçek dört birim yalnız mağaza derlemesinde (`.env.magaza`, `npm run build:magaza`), gerçek uygulama kimliği yalnız Android mağaza paketinde (`bundleRelease`). `araclar/reklam-denetimi.mjs` iki derlemenin sonunda denetler (web'de gerçek kimlik yok; mağazada dört gerçek birim var, test kimliği ve onay deneme ayarı yok).
+- **Açık (Kemal):** AB onayını reddeden oyuncuda düğmenin davranışı (öneri: reklam gelmezse düğme görünmez, ödül reklamsız verilmez); `tagForUnderAgeOfConsent` hukuki kontrolde, kodda verilmedi. Gerçek telefonda denenmedi.
+
 ### 0.80 Android paketi: Capacitor (14 Aralık 2026; öneri, `ajans/play-paketi`)
 
 - **Yöntem Capacitor** (TWA değil): ödüllü reklam AdMob ile (0.79) yerel reklam kütüphanesi ister, TWA'da çalışmaz. Oyunun mağaza derlemesi (`npm run build:magaza`; deneme girişi ve `?denetim` kapısı yok) paketin içine girer, internetsiz açılır. Capacitor 9 (reklam eklentisi `@capacitor-community/admob` 9.x onu istiyor).

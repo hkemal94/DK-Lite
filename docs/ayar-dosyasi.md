@@ -180,3 +180,9 @@ temasıyla. Sayılar, renkler ve takvim onaylı (Kemal, 7 Aralık 2026).
 - Bütün bölümlerin kazanılabilir kurulduğu ve ekranların bozulmadığı ekip araçlarıyla denenir
   (`araclar/ekran-denetimi.cjs`); panelden gelen büyük değişikliklerde (bölüm sayısı, hediye düzeni) ekip PR'ı
   birleşmeden önce dener.
+
+### `reklam` (14 Aralık 2026; tasarım belgesi 0.81)
+Ödüllü reklamın dört ödülü: `yardimci`, `para`, `can`, `ekHamle`. Her birinde `gundeEnCok` (bir günde en çok kaç kez;
+pozitif tam sayı) ve `aradaDk` (iki ödül arası en az dakika; 0 bekleme yok). `para.miktar` reklam başına para (pozitif),
+`ekHamle.bolumdeEnCok` bir bölümde en çok kaç kez (pozitif). Bütün sayılar **DENEME** (`durum`); Kemal onaylayınca kesinleşir.
+Web sürümünde aynı sınırlar reklamsız ödüle uygulanır.
