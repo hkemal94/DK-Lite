@@ -30,6 +30,13 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.83 2027'nin 2. ve 3. çeyrek pulları oyunda (Kemal, 9–14 Aralık 2026; öneri, `ajans/pullar-2027-q2-q3`)
+
+- Kemal'in onayladığı pullar: **2. çeyrek** Nisan, Mayıs, Haziran 2027 (10 Aralık 2026) ve büyük pulu (9 Aralık 2026); **3. çeyrek** Temmuz, Ağustos, Eylül 2027 ve büyük pulu (14 Aralık 2026, Onay bekleyenler'de "Uygula"). Renkli ağaç baskı tarzında, onaylı pul kalıbıyla aynı çerçeve. Pulların adı yok; dosya adlarındaki konu sözcükleri yalnız çalışma etiketi.
+- Görseller `public/pullar/2027-04.webp` … `2027-09.webp`, `2027-Q2.webp`, `2027-Q3.webp`; kayıt `src/pul/pullar.ts`. İşlem 1. çeyrek pullarınınkiyle birebir aynı betik ve ayarlar: kenardaki bej zemin saydam (yalnız kenara değen bej), pul kenarına kırpıldı, küçültüldü (aylık 250×300, büyük 330×400), webp. Çizim değişmedi. Lisans: `docs/lisanslar.md` → Pullar.
+- Ekranda: Albüm → Pullar'da Nisan–Haziran ve Temmuz–Eylül 2027 satırları artık boş çerçeve değil, kazanılınca gerçek pul, kazanılmamışken siluet. Günlük Bölüm takviminin altındaki "ayın pulu" kutusu ve "Ayın pulu!" / "Büyük pul!" pencereleri bu pulları gösterir. **2027'nin 16 pulunun hepsi oyunda.**
+- Ekran denetimine durumlar: "album-pul-yil" (31 Aralık 2027, bütün yıl tam), "pul-odul-buyuk-q2" (30 Haziran 2027), "pul-odul-buyuk-q3" (30 Eylül 2027). Görüntüler (390×844 ve 360×640): `docs/ekran/pullar-2027-q2-q3/`. Bilgisayarda telefon boyunda denendi; gerçek telefonda denenmedi.
+
 ### 0.81 Ödüllü reklam oyunda: dört ödül düğmesi, onay formu (14 Aralık 2026; öneri, `ajans/odullu-reklam-kod`)
 
 - **Dört ödül düğmesi** (0.79): (1) **yardımcı**: alttaki şeritte sayısı 0 olan yardımcının köşesinde küçük reklam işareti; basınca reklam, sonuna kadar izlenince o yardımcıdan 1 gelir ve hemen kullanılır (bölümde her yardımcıdan en çok 1 kuralı aynı); (2) **para**: Mağaza'da paranın yanında "+25" düğmesi; (3) **can**: "Can yok" penceresinde "Tamam"ın yanında "+1 can" (yalnız can 5'in altındayken; reklamla gelen can en çok 5'e çıkar, hediye sayılmaz); (4) **ikinci şans**: "Hamle bitti" penceresinde elinde "+5 hamle" yoksa "+5 hamle" düğmesi (bölümde bir kez).
@@ -214,9 +221,9 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 - **Sonuç penceresi:** teşekkür satırı yer tutucusu kalktı (ekranda hiç yoktu; yalnız kodun planındaydı).
 - **Ayarlar → Sürüm:** "Deneme sürümü" yerine **"1.0"** (İngilizcede de "1.0").
 - **Ses:** oyun **sessiz** çıkar (yalnız titreşim); ses sonra. **Gizli deneme anahtarı** (0.59) mağaza sürümüne kadar kalır.
-- **Pullar** (Kemal: "Pullar Ocak 2027 ile başlasın… çizilenler bir sene sonraya ötelenir, yalnız yıl değişsin"): koleksiyon **Ocak 2027**'den başlar; 2026'nın çeyreği Pullar'da görünmez. Onaylı 4 pul bir yıl ötelendi: Ekim, Kasım, Aralık 2026 ve 2026'nın son çeyreğinin büyük pulu → **Ekim, Kasım, Aralık 2027 ve 2027'nin son çeyreğinin büyük pulu** (resimler aynı, yalnız yıl ve dosya adı değişti). Ocak–Eylül 2027 pulları henüz çizilmedi (İllüstratör çizecek, Kemal onaylayınca girer); o zamana kadar Pullar'da boş çerçeve ve kilitli görünür (9 Aralık 2026: Ocak–Mart girdi, 0.73). **Günlük Bölüm takvimi** yerinde kalır (geri ok en çok Ekim 2026'ya); 2026'nın aylarında takvimin altındaki "ayın pulu" kutusu görünmez ve ay tamamlansa da pul gelmez.
+- **Pullar** (Kemal: "Pullar Ocak 2027 ile başlasın… çizilenler bir sene sonraya ötelenir, yalnız yıl değişsin"): koleksiyon **Ocak 2027**'den başlar; 2026'nın çeyreği Pullar'da görünmez. Onaylı 4 pul bir yıl ötelendi: Ekim, Kasım, Aralık 2026 ve 2026'nın son çeyreğinin büyük pulu → **Ekim, Kasım, Aralık 2027 ve 2027'nin son çeyreğinin büyük pulu** (resimler aynı, yalnız yıl ve dosya adı değişti). Ocak–Eylül 2027 pulları henüz çizilmedi (İllüstratör çizecek, Kemal onaylayınca girer); o zamana kadar Pullar'da boş çerçeve ve kilitli görünür (9 Aralık 2026: Ocak–Mart girdi, 0.73; 14 Aralık 2026: Nisan–Eylül girdi, 0.83). **Günlük Bölüm takvimi** yerinde kalır (geri ok en çok Ekim 2026'ya); 2026'nın aylarında takvimin altındaki "ayın pulu" kutusu görünmez ve ay tamamlansa da pul gelmez.
 - **Belge düzeltmeleri:** 5. bölüm künyeyle uyumlu (dükkân 2020'de açıldı; sahibi Eylül Alimyeri). 0.60–0.62'deki "resim yer tutucu" satırları çizimlere göre düzeldi; 0.59'da Sürekli Mod 600 bölümle açılır; 7. bölümde kapanan sorular kapandı.
-- **Kalan:** Kemal'in telefon turu (yol haritası, "1.0"); Nisan–Eylül 2027 pulları (Ocak–Mart 9 Aralık'ta girdi, 0.73). Dini bayram teyidi ve 2028 takvimi 8 Aralık'ta geldi (0.63).
+- **Kalan:** Kemal'in telefon turu (yol haritası, "1.0"); 2027 pulları tamam (Ocak–Mart 0.73, Nisan–Eylül 0.83). Dini bayram teyidi ve 2028 takvimi 8 Aralık'ta geldi (0.63).
 
 ### 0.63 Aylık tema ve etkinlikler (Kemal, 5 Aralık 2026; öneri, `ajans/aylik-etkinlik`)
 
@@ -1438,7 +1445,6 @@ Açık:
 - **Hukuki metinler** (0.65): metinlerin hukuki kontrolü (veri sorumlusu ve destek e-postası 14 Aralık 2026'da doldu, 0.79); emeği geçenler listesi.
 - **Günlük Ödül'e giriş ekranından erişim** (0.65, sade menü): ✕ ile kapatılan ödül bugün giriş ekranına dönünce ya da oyun yeniden açılınca yine gelir; giriş ekranında onu elle açan bir yer yok. (a) böyle kalsın, (b) giriş ekranına küçük bir rozet ya da düğme (yeri ve görünüşü Kemal'in), (c) dişlinin yanında küçük işaret.
 - **Ses dosyaları** (0.65): dokunma, eşleşme, kazanma sesleri ve müzik nereden gelecek (altyapı hazır, listeler boş).
-- **Nisan–Eylül 2027 pulları:** çizilmedi (İllüstratör); Kemal onaylayınca girer (0.64). Ocak–Mart 2027 pulları 9 Aralık 2026'da girdi (0.73).
 - **Gerçek parayla can satışı** (Kemal, 9 Kasım 2026: "Canı gerçek parayla satabiliriz sonrasında"): yayın döneminde. Kemal'e sorulacaklar: fiyat ve paketler, hangi mağazalar, oyun içi parayla can alma kalsın mı.
 - **Seslendirme:** hangi satırlarda? (1.0 sessiz, 0.64.)
 - Hikâye bölümleri kaç bölümde bir açılır; metinleri ne zaman gelir?
