@@ -135,25 +135,95 @@ Dört ayrı birim, her ödülün izlenme sayısı AdMob'da ayrı görünsün diy
    şeyi söylemeli. Play "mağaza girişi çocukların ilgisini çekebilir" derse reklam ayarı da değişir; o zaman yeniden
    bakılır.
 
-## 5. Onay formu (AB, Birleşik Krallık; Türkiye)
+## 5. Google UMP SDK ile onay formu (AB, Birleşik Krallık; Türkiye)
 
-1. AdMob → **Gizlilik ve mesajlaşma** (Privacy & messaging). Burada Google'ın kendi onay aracı (UMP) için mesaj
-   hazırlanır; oyun ilk açılışta bu pencereyi gösterir (kod PR'ı).
-2. **Avrupa düzenlemeleri (GDPR) mesajı oluştur.** Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'deki
-   oyuncuya kişiselleştirilmiş reklam için onay sorulur. Google bu bölgelerde reklam göstermek için onaylı bir onay
-   aracı ister; Google'ın kendi aracı bunu karşılar. **[Ekrandan doğrulanacak]**
-   - Mesajda gizlilik politikası adresi: `https://hkemal94.github.io/DK-Lite/gizlilik.html` (reklamlı metin
-     yayına girince; `gizlilik-politikasi-reklamli.md`).
-   - Dil: Türkçe ve İngilizce.
-   - "Reddet" düğmesi olsun mu, mesajın görünüşü: ekranın seçenekleri; öneri "Kabul et" ile aynı belirginlikte
-     "Reddet". `[Kemal]`
-3. **Türkiye (KVKK):** AdMob'da Türkiye'ye özel bir mesaj türü olup olmadığı **doğrulanmadı**. Türkiye'deki oyuncu
+Bu bölüm geliştirici için (14 Aralık 2026, Kol'un isteğiyle eklendi). Google'ın onay aracı **UMP** (User Messaging
+Platform): AdMob'da hazırlanan onay mesajını oyunun içinde gösterir ve oyuncunun cevabını saklar. İki parçası var:
+mesajı AdMob'da **Kol** kurar (A); oyunun mesajı gösteren kısmı **reklam kodu PR'ında** yazılır (B). Bu PR'da kod yok.
+
+### A. AdMob tarafı (Kol yapar)
+
+1. AdMob → **Gizlilik ve mesajlaşma** (Privacy & messaging) → **Avrupa düzenlemeleri** (European regulations) →
+   yeni mesaj oluştur. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'deki oyuncuya kişiselleştirilmiş reklam için
+   onay sorulur. Google bu bölgelerde reklam göstermek için onaylı bir onay aracı ister; Google'ın kendi aracı (UMP) bunu
+   karşılar. **[Ekrandan doğrulanacak]**
+2. Mesajın ayarları:
+   - **Gizlilik politikası adresi:** `https://kems.company/dk-lite/gizlilik/` (İngilizcesi
+     `https://kems.company/en/dk-lite/privacy/`). Mesaj başına tek adres soruluyorsa Türkçesi yazılır; dile göre ayrı
+     adres verilebiliyorsa İngilizce mesaja İngilizcesi. **[Ekrandan doğrulanacak]** Sayfalar Kems-Ajans'ta ayrı PR'la
+     yayına giriyor; mesaj yayınlanmadan önce iki adres tarayıcıda açılıp reklamlı metnin
+     (`gizlilik-politikasi-reklamli.md`) göründüğü denetlenir.
+   - **Dil:** Türkçe ve İngilizce.
+   - **"Reddet" düğmesi** ve mesajın görünüşü: ekranın seçenekleri; öneri "Kabul et" ile aynı belirginlikte "Reddet". `[Kemal]`
+   - **Uygulamaya bağla:** mesajın hedef uygulaması "Dondurmacı Kızlar Lite" (Android; kimlik yukarıda "AdMob kimlikleri").
+3. **Yayınla** (Publish). Yayınlanmamış mesaj oyunda görünmez; oyundaki onay formu "yok" der. **[Ekrandan doğrulanacak]**
+4. **ABD eyaletleri** (US state regulations) için ayrı mesaj türü varsa: isteğe bağlı. Oyun ABD'de de dağıtılırsa
+   bakılır; şimdilik öneri yok. Kurulursa oyun tarafında ek kod gerekmez (aynı akış o mesajı da gösterir), ama Ayarlar'daki
+   "Gizlilik seçenekleri" girişi ABD'deki oyuncuya da görünebilir. **[Ekrandan doğrulanacak]**
+5. **Türkiye (KVKK):** AdMob'da Türkiye'ye özel bir mesaj türü olup olmadığı **doğrulanmadı**. Türkiye'deki oyuncu
    için onay penceresi gerekip gerekmediği ve kişiselleştirilmiş reklamın varsayılanı (açık mı kapalı mı) **hukuki
    kontrolde** karar verilir (`kvkk-aydinlatma-reklamli.md`'deki `[hukuki kontrol]` yerleri). Karar gelene kadar
    temkinli seçenek: Türkiye'de de onay sorulur ya da yalnız kişiselleştirilmemiş reklam gösterilir. `[Kemal]`
-4. ABD eyaletleri için ayrı mesaj türü varsa: oyun ABD'de de satılırsa bakılır; şimdilik öneri yok.
-5. Oyunda **"Gizlilik seçenekleri"** düğmesi olur (Ayarlar → Hakkında altında; kod PR'ı): oyuncu verdiği onayı
-   sonradan değiştirebilir. Google bunu ister. **[Ekrandan doğrulanacak]**
+
+### B. Oyun tarafı (reklam kodu PR'ında yapılır)
+
+Paketleme Capacitor (Android). Reklam ve onay için topluluk eklentisi **`@capacitor-community/admob`**: Google Mobile
+Ads SDK'sını ve UMP'yi birlikte içerir; ayrı bir UMP kütüphanesi eklenmez. İşlev adları eklentinin resmî belgesinden
+(GitHub README ve `docs/consent.md`, `docs/testing.md`; https://docs.rdlabo.dev/projects/capacitor-admob) 14 Aralık 2026'da
+okundu; o gün npm'deki son sürüm 9.0.1, `@capacitor/core` 9 ve üstünü istiyor. Kod PR'ında kurulan sürümün belgesiyle
+yeniden karşılaştırılır.
+
+1. **Her açılışta onay bilgisini güncelle:** `AdMob.requestConsentInfo()`. Dönen bilgide `status`
+   (`AdmobConsentStatus`: `REQUIRED`, `OBTAINED`, `NOT_REQUIRED`, `UNKNOWN`), `isConsentFormAvailable`, `canRequestAds`
+   ve `privacyOptionsRequirementStatus` var.
+2. **Gerekiyorsa formu göster:** `isConsentFormAvailable` doğru ve `status === AdmobConsentStatus.REQUIRED` ise
+   `AdMob.showConsentForm()` (yeni onay bilgisini döndürür). Eklentide Google'ın "loadAndShowConsentFormIfRequired"
+   işlevinin karşılığı tek işlev değil; bu iki koşul o işi görür (eklentinin önerdiği sıra). Form oyunun ilk ekranı
+   hazır olunca açılır; açılış görüntüsünün üstünde takılı kalmaz.
+3. **Onay olmadan reklam isteği yok:** karar noktası `canRequestAds`. Doğruysa `AdMob.initialize()` bir kez çağrılır,
+   sonra ödüllü reklamlar yüklenir. Yanlışsa reklam kütüphanesi başlatılmaz, reklam yüklenmez; dört ödül düğmesi
+   "kontrol listesi"ndeki öneriye göre davranır.
+4. **Ayarlar'a "Gizlilik seçenekleri" girişi:** `privacyOptionsRequirementStatus === 'REQUIRED'` ise Ayarlar → Hakkında
+   altında bir satır görünür, basınca `AdMob.showPrivacyOptionsForm()`. AB'deki oyuncu verdiği onayı sonradan buradan
+   değiştirebilir; Google bunu şart koşar. Gerekmeyen oyuncuda (ör. AB dışı) satır görünmez. Formdan dönünce
+   `requestConsentInfo()` yeniden çağrılıp `canRequestAds` güncellenir (onayı geri çeken oyuncuda reklam istenmez).
+   - **Ekran yazısı:** satırın Türkçe adı (`t('Gizlilik seçenekleri')` gibi) kodda `t()` ile, İngilizcesi
+     `src/dil.ts`'teki çeviri listesine girer (bu depoda `tr.json` / `en.json` yok; çeviri denetimi
+     `araclar/ceviri-denetimi.mjs` eksik İngilizcede derlemeyi durdurur). Satırın adı ajansın önerisi; Kemal görür.
+5. **Test (yalnız geliştirme derlemesi):** `requestConsentInfo({ debugGeography: AdmobConsentDebugGeography.EEA,
+   testDeviceIdentifiers: ['<telefonun test kimliği>'] })` telefonu AB'deymiş gibi gösterir. Telefonun test kimliği,
+   eklentinin test belgesine göre ilk reklam isteğinden sonra Android'in kayıt çıktısında (Logcat, genelde `Ads`
+   etiketi; `Use RequestConfiguration.Builder.setTestDeviceIds(...)` satırı) görünür. UMP aynı kimliği mi istiyor:
+   **[Test cihazında doğrulanacak]**. Mağaza paketinde `debugGeography` ve test
+   kimliği **olmaz**.
+6. **Onayı sıfırlama (yalnız test):** `AdMob.resetConsentInfo()`, sonra yeniden `requestConsentInfo()`; form baştan
+   çıkar. Eklenti belgesi: "üretimde oyuncunun seçimini silmek için kullanılmaz". Geliştirme derlemesinde gizli bir
+   test düğmesine bağlanabilir; mağaza paketinde yok.
+7. **Reklam isteği ayarları:** `tagForUnderAgeOfConsent` (AB'de onay yaşının altındaki kullanıcı işareti) eklentide
+   var. Oyun 13 yaş ve üstü; AB'de onay yaşı ülkeye göre değiştiği için bu işaretin açılıp açılmayacağı **hukuki
+   kontrolde** `[Kemal]`. Karar gelmeden kodda açılmaz, kapalı da sabitlenmez: kod PR'ında soru olarak durur.
+
+### C. Web sürümü
+
+Web'de reklam yok, UMP yok (Kemal'in kararı: ödül reklamsız). Eklenti yalnız telefon paketinde çağrılır
+(`Capacitor.isNativePlatform()` gibi bir denetimle); web'de onay formu, "Gizlilik seçenekleri" satırı ve reklam isteği
+olmaz.
+
+### D. Kontrol listesi (reklam kodu PR'ında denenir)
+
+- [ ] AB'den (debug geography EEA + test cihazı) ilk açılışta onay formu çıkıyor; Türkçe telefonda Türkçe, İngilizcede İngilizce.
+- [ ] Formdaki gizlilik politikası bağlantısı `https://kems.company/dk-lite/gizlilik/` (ya da İngilizcesi) açılıyor.
+- [ ] Kabul edince ödüllü test reklamı geliyor; `NOT_EEA` ile form çıkmıyor, reklam geliyor.
+- [ ] Reddedince ödüllü reklam düğmesi ne yapar: **ÖNERİ (karar Kemal'in):** ödül reklamsız verilmez; düğme "reklam
+      şu an yok" der (yazı `t()` ve `src/dil.ts`'e girer). Not: reddeden AB oyuncusuna Google kişiselleştirilmemiş ya da
+      sınırlı reklam gösterebilir (`canRequestAds` reddedince de doğru olabilir); düğme o zaman normal çalışır. Eklentinin test belgesi: test formunda
+      reddedince reklam yüklenmeyebilir, bu gerçek kullanımı göstermez. Hangi durumda ne döndüğü test cihazında görülür. **[Test cihazında doğrulanacak]** `[Kemal]`
+- [ ] Ayarlar → Hakkında → "Gizlilik seçenekleri" AB'de görünüyor, formu açıyor; onay değiştirilince sonraki reklam isteği ona uyuyor.
+- [ ] AB dışında satır görünmüyor.
+- [ ] `resetConsentInfo()` sonrası form yeniden çıkıyor.
+- [ ] İnternet yokken açılış takılmıyor; onay bilgisi gelmezse reklam istenmiyor, oyun oynanıyor.
+- [ ] Web sürümünde form, satır ve reklam yok.
+- [ ] Mağaza paketinde `debugGeography`, test cihazı kimliği ve sıfırlama düğmesi yok.
 
 ## 6. Play'e çıkınca: mağaza bağlantısı ve app-ads.txt
 
@@ -208,9 +278,11 @@ satır satır karşılaştırılır. **[Ekrandan doğrulanacak]**
 4. Denenecekler (kod PR'ında yazılır): dört düğme yalnız reklam hazırsa görünür; reklam yarıda kapatılırsa ödül
    verilmez; günlük sınır ve bekleme süresi doğru sayılır; "+5 hamle" bölümde bir kez; internet yokken oyun takılmaz, düğme görünmez; web sürümünde reklam yok.
 
-## 9. Kemal'den beklenen
+## 9. Kemal'den beklenen / Kol'un yapacakları
 
 - **Ödeme profilini gir** (AdMob → Ödemeler; 1. adım, 4). Sonra Google hesabı inceler.
+- **AB onay mesajı** (Kol; 5. adım → A): AdMob → Gizlilik ve mesajlaşma → Avrupa düzenlemeleri'nde mesajı oluştur,
+  gizlilik politikası adresi `https://kems.company/dk-lite/gizlilik/`, uygulamaya bağla, yayınla. ABD eyalet mesajı isteğe bağlı.
 
 İletilenler (14 Aralık, tamam): uygulama kimliği, dört reklam birimi kimliği, yayıncı kimliği ve app-ads.txt satırı
 (yukarıda "AdMob kimlikleri").
@@ -222,7 +294,7 @@ hesabı ve kart bilgisi, vergi kimlik numarası. Ajans AdMob'a girmez; hesaba ki
 
 1. Paketleme yöntemi seçilir (`kapali-test.md`; ajansın önerisi Capacitor, doğrulanmadı). AdMob yalnız telefon
    uygulamasında çalışır; web'de reklam olmadığı için bu kararla uyumlu.
-2. Kod PR'ı: AdMob kütüphanesi, onay penceresi, "Gizlilik seçenekleri" düğmesi, dört ödül düğmesi (1 yardımcı, para,
+2. Kod PR'ı: AdMob kütüphanesi (`@capacitor-community/admob`), onay penceresi (5. adım → B, C, D), "Gizlilik seçenekleri" düğmesi, dört ödül düğmesi (1 yardımcı, para,
    1 can, +5 hamle) ve DENEME sınırlar; önce test kimlikleriyle; web sürümünde reklamsız ödül.
 3. Hukuki metinlerin reklamlı hâli oyuna ve herkese açık sayfalara girer (bugün yalnız belge:
    `gizlilik-politikasi-reklamli.md`, `kullanim-kosullari-reklamli.md`, `kvkk-aydinlatma-reklamli.md`).
