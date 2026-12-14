@@ -1,0 +1,119 @@
+# KVKK aydınlatma metni · ödüllü reklamlı sürüm (taslak)
+
+**TASLAK · hukuki kontrol bekliyor · Kemal onaylayacak.** Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026
+(`ajans/admob-hazirlik`).
+
+Bugünkü reklamsız metin (`src/veri/hukuki.json` → `kvkk`; `public/kvkk.html`) değişmedi. Reklamlı sürümde kişisel veri
+(reklam kimliği, IP adresi) reklam ağına gittiği için bu metin reklamsız metinden en çok değişen metindir ve
+**hukuki kontrol olmadan yayına girmemeli**. `[hukuki kontrol: …]` yazan yerler bir hukukçunun kararıdır; ajans
+hukuki sebep seçmedi. Ajans hukukçu değildir.
+
+---
+
+## Türkçe
+
+### KVKK aydınlatma metni
+
+TASLAK · hukuki kontrol bekliyor
+
+**Veri sorumlusu**
+
+[Kemal: veri sorumlusu]
+
+**İşlenen kişisel veriler**
+
+DK Lite ad, e-posta, telefon numarası, kesin konum gibi kişisel veri istemez. Oyun ilerlemesi ve ayarlar yalnız
+oyuncunun cihazında saklanır; veri sorumlusuna aktarılmaz ve veri sorumlusu bunlara erişmez.
+
+Google Play sürümünde oyuncu isteğe bağlı ödüllü reklam izlemeyi seçebilir. Reklamları Google AdMob gösterir ve bunun
+için cihazdan şu verileri alabilir: reklam kimliği ve benzeri cihaz kimlikleri, IP adresi ve ondan çıkarılan yaklaşık
+konum, cihaz ve uygulama bilgileri, reklamla etkileşim bilgileri, hata bilgileri. Web sürümünde reklam yoktur.
+
+**Amaç**
+
+Cihazdaki kayıt yalnız oyunun çalışması, yani ilerlemenin ve ayarların hatırlanması içindir. Reklam ağının aldığı
+veriler reklam göstermek, reklamın görüldüğünü ölçmek, sahtekârlığı önlemek ve oyuncu onay verdiyse reklamı
+kişiselleştirmek içindir.
+
+**Hukuki sebep**
+
+`[hukuki kontrol: reklam için işlenen verilerde hukuki sebep (açık rıza, sözleşmenin ifası, meşru menfaat ya da
+bunların birlikte kullanımı) ve kişiselleştirilmiş reklamın açık rızaya bağlanıp bağlanmayacağı.]`
+
+**Aktarım**
+
+Reklam verileri, reklam hizmetini veren Google'a (AdMob) aktarılır; Google bu verileri Türkiye dışındaki sunucularda
+işleyebilir. `[hukuki kontrol: KVKK 9. madde kapsamında yurt dışı aktarımın dayanağı ve Google ile yapılacak işlemler.]`
+Oyunun web sürümünü barındıran GitHub Pages (GitHub), sayfayı sunarken IP adresi ve tarayıcı bilgisini kendi sunucu
+günlüklerine yazabilir; bu, barındırma hizmetinin kendi işlemesidir.
+
+**Toplama yöntemi**
+
+Reklam verileri, oyuncu bir ödül düğmesine dokunup reklam izlediğinde ve reklam yüklenirken, Google'ın reklam yazılımı
+aracılığıyla otomatik yolla toplanır. `[hukuki kontrol: reklam hazırlanırken, oyuncu düğmeye dokunmadan önce de
+bağlantı kurulabilir; kod PR'ında nasıl çalıştığı yazılır, cümle ona göre düzeltilir.]`
+
+**Seçimleriniz**
+
+Kişiselleştirilmiş reklam için verdiğiniz onayı oyunda Ayarlar → Hakkında → `[Gizlilik seçenekleri]` yolundan
+değiştirebilirsiniz. Reklam kimliğinizi Android ayarlarından sıfırlayabilir ya da silebilirsiniz.
+
+**Haklarınız**
+
+6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 11. maddesindeki haklarınızla ilgili başvurularınızı
+contact@kems.company adresine iletebilirsiniz. Google'ın işlediği veriler için Google'ın gizlilik araçları:
+https://policies.google.com/privacy
+
+---
+
+## English
+
+### KVKK privacy notice
+
+DRAFT · awaiting legal review
+
+**Data controller**
+
+[Kemal: data controller]
+
+**Personal data processed**
+
+DK Lite does not ask for personal data such as name, email, phone number or precise location. Game progress and settings
+are stored only on the player's device; they are not transferred to the data controller and the data controller has no
+access to them.
+
+In the Google Play version the player may choose to watch optional rewarded ads. Ads are shown by Google AdMob, which may
+receive the following from the device: the advertising ID and similar device identifiers, the IP address and the
+approximate location derived from it, device and app information, ad interaction information and error information.
+The web version has no ads.
+
+**Purpose**
+
+The record on the device exists only so the game can work, that is, to remember progress and settings. Data received by
+the ad network is used to show ads, measure that they were seen, prevent fraud and, if the player consented, personalise
+ads.
+
+**Legal basis**
+
+`[legal review]`
+
+**Transfers**
+
+Ad data is transferred to Google (AdMob), which provides the ad service; Google may process it on servers outside
+Türkiye. `[legal review]` GitHub Pages (GitHub), which hosts the web version, may record the IP address and browser
+information in its own server logs while serving the page; this is the hosting service's own processing.
+
+**How it is collected**
+
+Ad data is collected automatically through Google's ad software when an ad is loaded and when the player taps a reward
+button and watches an ad. `[legal review]`
+
+**Your choices**
+
+You can change your consent to personalised ads in the game under Settings → About → `[Privacy options]`. You can reset
+or delete your advertising ID in Android settings.
+
+**Your rights**
+
+You can send requests concerning your rights under Article 11 of Turkish Personal Data Protection Law No. 6698 to
+contact@kems.company. For data processed by Google, see Google's privacy tools: https://policies.google.com/privacy

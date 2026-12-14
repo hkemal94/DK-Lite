@@ -9,6 +9,11 @@ yalnız o hâlin satırları uygulanır.
 1. **Kapalı teste hangi sürüm:** **A = reklamsız 1.0** ya da **B = ödüllü reklamlı sürüm**.
 2. **Kategori:** **Bulmaca** ya da **Gündelik**.
 
+**Kemal seçti (14 Aralık 2026):** kapalı teste **B** (ödüllü reklamlı), kategori **Bulmaca**, reklam ağı **AdMob**.
+AdMob rehberi ve AdMob'a göre hazırlanan reklamlı metinler: `admob-adimlari.md`, `veri-guvenligi-reklamli.md`,
+`gizlilik-politikasi-reklamli.md`, `kullanim-kosullari-reklamli.md`, `kvkk-aydinlatma-reklamli.md`. Aşağıdaki A / B
+tabloları olduğu gibi duruyor.
+
 "Kemal Play Console'da doğrulamalı" yazan satırlar Google'ın kuralına dayanır; bilgiden yazıldı, denenmedi.
 
 ## Seçime göre hangi dosya, hangi bölüm
