@@ -12,6 +12,9 @@ https://developers.google.com/admob/android/privacy/play-data-disclosure. Aşağ
 içeriğine göre bilgiden yazıldı; **sayfa satır satır açılıp karşılaştırılmadı**. Formu doldururken sayfa açık tutulur;
 sayfa ile bu belge farklıysa **sayfa geçerlidir**. Kütüphanenin sürümü değişince sayfa da değişebilir.
 
+Ödüllü reklam dört yerde (Kemal, 14 Aralık 2026): 1 yardımcı, para, 1 can, hamle bitince +5 hamle; dört ayrı
+reklam birimi, hepsi aynı AdMob kütüphanesiyle. Formun cevabı ödül sayısıyla değişmez.
+
 Oyunun kendisi yine hiçbir veriyi dışarı göndermez (ilerleme ve ayarlar telefonda). Formda beyan edilen veri
 yalnız AdMob'un aldığıdır; Google bunu bildirmekten uygulama sahibini sorumlu tutar.
 

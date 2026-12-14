@@ -45,7 +45,7 @@ Yalnız depoda yazılı olan bilgi girildi; yazılı olmayan `[Kemal]`.
 | Alan | Değer | Kaynak |
 |---|---|---|
 | E-posta (zorunlu, mağazada görünür) | **contact@kems.company** | Destek e-postası (Kemal, 10 Aralık 2026; `cikis-hazirlik.json` → `destekEposta`) |
-| Web sitesi (isteğe bağlı) | Aday: **https://hkemal94.github.io/DK-Lite/**; boş da bırakılabilir | Oyunun web adresi (README). Kemal'in kararı: girilsin mi |
+| Web sitesi (isteğe bağlı) | **https://kems.company** (Kemal, 14 Aralık 2026: app-ads.txt bu sitenin kökünde; `admob-adimlari.md` → 6) | Reklamlı sürümde boş kalamaz: AdMob app-ads.txt'yi buradaki sitenin kökünde arar |
 | Telefon (isteğe bağlı, mağazada görünebilir) | `[Kemal]` (depoda yok; boş bırakılabilir) | — |
 | Dış pazarlama (Google oyunu Google dışında tanıtabilir mi) | `[Kemal]` | Depoda karar yok |
 

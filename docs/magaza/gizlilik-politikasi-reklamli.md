@@ -27,8 +27,8 @@ reklam göstermek için cihazından bazı bilgileri alır. Web sürümünde rekl
 
 **Ödüllü reklamlar (yalnız Google Play sürümü)**
 
-Reklam kendiliğinden açılmaz. Bir ödül düğmesine (ör. günlük ödülü ikiye katlama, ek yardım, bölümde ikinci şans)
-dokunursan bir reklam izlersin; izlemezsen oyun aynı şekilde sürer. Reklamlar Google'ın reklam hizmeti AdMob
+Reklam kendiliğinden açılmaz. Bir ödül düğmesine (1 yardımcı, oyun içi para, 1 can ya da hamlen bitince
++5 hamle) dokunursan bir reklam izlersin; izlemezsen oyun aynı şekilde sürer. Reklamlar Google'ın reklam hizmeti AdMob
 tarafından gösterilir; reklamın içeriği bizden değil, reklam verenden gelir.
 
 **AdMob'un aldığı bilgiler**
@@ -96,7 +96,7 @@ Bu metin değişirse oyunun içinde ve bu adreste güncellenir.
 
 **İletişim**
 
-Veri sorumlusu: [Kemal: veri sorumlusu]
+Veri sorumlusu: Kems Company · contact@kems.company
 E-posta: contact@kems.company
 
 ---
@@ -115,8 +115,8 @@ some information from your device in order to show them. The web version has no 
 
 **Rewarded ads (Google Play version only)**
 
-Ads never open on their own. If you tap a reward button (for example doubling the daily reward, an extra boost, or a
-second chance in a level) you watch an ad; if you don't, the game continues the same way. Ads are served by Google's
+Ads never open on their own. If you tap a reward button (1 booster, in-game money, 1 life, or +5 moves when you run out
+of moves) you watch an ad; if you don't, the game continues the same way. Ads are served by Google's
 AdMob; their content comes from the advertiser, not from us.
 
 **Information AdMob receives**
@@ -181,7 +181,7 @@ If this text changes, it is updated in the game and at this address.
 
 **Contact**
 
-Data controller: [Kemal: data controller]
+Data controller: Kems Company · contact@kems.company
 Email: contact@kems.company
 
 ---
@@ -193,6 +193,6 @@ Email: contact@kems.company
 - "Tarayıcının yerel kayıt alanı" → "oyunun yerel kayıt alanı" (telefon uygulamasında tarayıcı yok); saklananlara
   "reklam onayı seçimin" eklendi.
 - "Konum" → "kesin konum" (AdMob IP adresinden yaklaşık konum çıkarabilir).
-- Ödül örnekleri Kemal'in üç yeridir; DK Lite'taki karşılıkları (`admob-adimlari.md` → "Kemal'e iki soru")
-  kesinleşince cümle ona göre düzeltilir.
+- Ödül listesi Kemal'in 14 Aralık kararıdır (dört ödül: 1 yardımcı, para, 1 can, +5 hamle;
+  `admob-adimlari.md` → "Ödüller"). Günlük sınırlar metne yazılmadı (DENEME; değişirse metin değişmesin diye).
 - `[Gizlilik seçenekleri]` düğmesi oyunda henüz yok; kod PR'ında gelir, adı o PR'da Kemal'e sorulur.

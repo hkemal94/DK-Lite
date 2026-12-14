@@ -26,7 +26,8 @@ paraya ya da başka bir değere çevrilmez. Reklam izleyerek kazanılan ödülle
 
 **Ödüllü reklamlar**
 
-Google Play sürümünde bazı ödüller isteğe bağlı bir reklam izleyerek alınabilir. Reklam izlemek zorunlu değildir;
+Google Play sürümünde bazı ödüller (1 yardımcı, oyun içi para, 1 can, hamle bitince +5 hamle) isteğe bağlı bir
+reklam izleyerek alınabilir; her ödülün günlük bir sınırı vardır. Reklam izlemek zorunlu değildir;
 izlemeyen oyuncu oyunu aynı şekilde oynar. Ödül, reklam sonuna kadar izlenince verilir; reklam yarıda kapatılırsa,
 yüklenemezse ya da internet yoksa ödül verilmeyebilir. Reklamların içeriği reklam verenlere aittir; Kems Company
 reklamı yapılan ürün ya da hizmetten sorumlu değildir. Reklama dokunulunca açılan sayfalar reklam verenin kendi
@@ -53,7 +54,7 @@ Oyun ve bu koşullar güncellenebilir; güncel metin oyunun içinde ve bu adrest
 
 **İletişim**
 
-[Kemal: veri sorumlusu]
+Kems Company · contact@kems.company
 E-posta: contact@kems.company
 
 ---
@@ -75,7 +76,8 @@ money or exchanged for real money or any other value. The same applies to reward
 
 **Rewarded ads**
 
-In the Google Play version some rewards can be earned by watching an optional ad. Watching ads is never required;
+In the Google Play version some rewards (1 booster, in-game money, 1 life, +5 moves when you run out of moves) can be
+earned by watching an optional ad; each reward has a daily limit. Watching ads is never required;
 players who don't watch them play the game the same way. The reward is given when the ad has been watched to the end;
 if the ad is closed early, fails to load or there is no internet connection, the reward may not be given. Ad content
 belongs to the advertisers; Kems Company is not responsible for the advertised products or services. Pages opened by
@@ -102,5 +104,5 @@ The game and these terms may be updated; the current text is in the game and at 
 
 **Contact**
 
-[Kemal: data controller]
+Kems Company · contact@kems.company
 Email: contact@kems.company

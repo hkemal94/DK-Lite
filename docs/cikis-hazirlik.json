@@ -172,19 +172,19 @@
      "id": "gizlilikPolitikasi",
      "ad": "Gizlilik politikası",
      "durum": "yarim",
-     "not": "Taslak (\"TASLAK · hukuki kontrol bekliyor\"): oyunda Ayarlar → Hakkında ve herkese açık public/gizlilik.html (TR+EN; https://hkemal94.github.io/DK-Lite/gizlilik.html, ana dala birleşince). İçerik denetimdeki verilere göre. Eksik: hukuki kontrol, [Kemal: veri sorumlusu]"
+     "not": "Taslak (\"TASLAK · hukuki kontrol bekliyor\"): oyunda Ayarlar → Hakkında ve herkese açık public/gizlilik.html (TR+EN; https://hkemal94.github.io/DK-Lite/gizlilik.html, ana dala birleşince). İçerik denetimdeki verilere göre. Eksik: hukuki kontrol. Veri sorumlusu: Kems Company · contact@kems.company (Kemal, 14 Aralık 2026)"
     },
     {
      "id": "kvkk",
      "ad": "KVKK aydınlatma metni",
      "durum": "yarim",
-     "not": "Taslak: oyunda ve public/kvkk.html (TR+EN). Eksik: hukuki kontrol, [Kemal: veri sorumlusu] (şirket kurulmadı)"
+     "not": "Taslak: oyunda ve public/kvkk.html (TR+EN). Eksik: hukuki kontrol. Veri sorumlusu: Kems Company · contact@kems.company (Kemal, 14 Aralık 2026)"
     },
     {
      "id": "kullanimKosullari",
      "ad": "Kullanım koşulları",
      "durum": "yarim",
-     "not": "Taslak: oyunda ve public/kosullar.html (TR+EN). Eksik: hukuki kontrol, [Kemal: veri sorumlusu]"
+     "not": "Taslak: oyunda ve public/kosullar.html (TR+EN). Eksik: hukuki kontrol. Veri sorumlusu: Kems Company · contact@kems.company (Kemal, 14 Aralık 2026)"
     },
     {
      "id": "lisanslarEmegiGecenler",

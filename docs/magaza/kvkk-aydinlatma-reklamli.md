@@ -18,14 +18,15 @@ TASLAK · hukuki kontrol bekliyor
 
 **Veri sorumlusu**
 
-[Kemal: veri sorumlusu]
+Kems Company · contact@kems.company
 
 **İşlenen kişisel veriler**
 
 DK Lite ad, e-posta, telefon numarası, kesin konum gibi kişisel veri istemez. Oyun ilerlemesi ve ayarlar yalnız
 oyuncunun cihazında saklanır; veri sorumlusuna aktarılmaz ve veri sorumlusu bunlara erişmez.
 
-Google Play sürümünde oyuncu isteğe bağlı ödüllü reklam izlemeyi seçebilir. Reklamları Google AdMob gösterir ve bunun
+Google Play sürümünde oyuncu isteğe bağlı ödüllü reklam izlemeyi seçebilir (ödül: 1 yardımcı, oyun içi para, 1 can
+ya da hamle bitince +5 hamle). Reklamları Google AdMob gösterir ve bunun
 için cihazdan şu verileri alabilir: reklam kimliği ve benzeri cihaz kimlikleri, IP adresi ve ondan çıkarılan yaklaşık
 konum, cihaz ve uygulama bilgileri, reklamla etkileşim bilgileri, hata bilgileri. Web sürümünde reklam yoktur.
 
@@ -74,7 +75,7 @@ DRAFT · awaiting legal review
 
 **Data controller**
 
-[Kemal: data controller]
+Kems Company · contact@kems.company
 
 **Personal data processed**
 
@@ -82,7 +83,8 @@ DK Lite does not ask for personal data such as name, email, phone number or prec
 are stored only on the player's device; they are not transferred to the data controller and the data controller has no
 access to them.
 
-In the Google Play version the player may choose to watch optional rewarded ads. Ads are shown by Google AdMob, which may
+In the Google Play version the player may choose to watch optional rewarded ads (reward: 1 booster, in-game money,
+1 life or +5 moves when out of moves). Ads are shown by Google AdMob, which may
 receive the following from the device: the advertising ID and similar device identifiers, the IP address and the
 approximate location derived from it, device and app information, ad interaction information and error information.
 The web version has no ads.

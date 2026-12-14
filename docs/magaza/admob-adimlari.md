@@ -6,13 +6,20 @@ belge yalnız hazırlık. Reklamı oyuna koyan iş ayrı bir PR olacak (paketlem
 
 ## Kemal'in kararları (14 Aralık 2026; bu belge bunlara göre yazıldı)
 
+İki tur: ilk turda para modeli, ağ ve yaş; ikinci turda ajansın soruları (ödüller, ikinci şans, app-ads.txt, reklam
+içerik sınıfı) ve veri sorumlusu. Bu belgede açık soru kalmadı; hukuki metinlerin hukuki kontrolü ve Türkiye'de reklam
+onayı (5. adım) hukuki kontrolde.
+
 | Konu | Karar |
 |---|---|
 | Para modeli | Oyun ücretsiz; **yalnız isteğe bağlı ödüllü reklam**. Zorunlu (kendiliğinden açılan) reklam yok. |
-| Reklamın üç yeri | 1) ek ipucu / geri al, 2) günlük ödülü ikiye katla, 3) bölümde ikinci şans |
+| Ödüllü reklamın dört yeri | 1) **1 yardımcı**, 2) **para**, 3) **1 can**, 4) **ikinci şans: hamle bitince +5 hamle**. Kemal: "hepsini kazanabilsin, hepsi için izleyebilsin": oyuncu dördünü de ayrı ayrı reklamla alabilir; her biri ayrı reklam birimi. "+5 hamle" onaylı (5). "Günlük ödülü ikiye katla" ve "ek ipucu / geri al" bu dört ödülle değişti. |
+| Reklam içerik sınıfı | **PG** (en yüksek sınıf; 4. adım) |
+| app-ads.txt | **kems.company** sitesinin kökünde (`https://kems.company/app-ads.txt`; 6. adım) |
 | Reklam ağı | **AdMob** (Google). Hesabı Kemal açar. |
 | Yaş | **13 yaş ve üstü** |
 | Web sürümü | Web'de reklam yok; ödül reklamsız. |
+| Veri sorumlusu | **Kems Company · contact@kems.company** (destek e-postası da contact@kems.company); hukuki metinlere işlendi |
 | Kapalı test | Ödüllü reklamlı sürüm girer (`BENIOKU.md`'deki **B**). |
 | Play kategorisi | **Bulmaca** (`magaza-ayarlari.md` → 2a) |
 
@@ -21,18 +28,28 @@ belge yalnız hazırlık. Reklamı oyuna koyan iş ayrı bir PR olacak (paketlem
   farklıysa ekrandaki geçerlidir. AdMob'a girilmedi, hiçbir adım denenmedi.
 - `[Kemal]`: Kemal'in kararı ya da bilgisi.
 
-## Kemal'e iki soru (cevap gelince kod PR'ı ona göre yazılır)
+## Ödüller: dört nokta ve önerilen sınırlar (DENEME)
 
-1. **"Ek ipucu / geri al" DK Lite'ta neye denk gelir?** Oyunda ipucu ya da geri al düğmesi yok (0. bölümdeki el
-   işareti dışında). En yakın karşılığı alttaki **yardımcılar** (Bandı boşalt, Sütunları karıştır, Sabrı durdur,
-   Fazla bant yeri, +1 sütun). Seçenekler: (a) reklam izleyince 1 yardımcı (önerilen; oyunda zaten var),
-   (b) gerçekten yeni bir "geri al" düğmesi yapılır (oyuna yeni özellik, tasarım işi), (c) bu yer DK Lite'ta yok.
-2. **"Bölümde ikinci şans" ne zaman sunulsun?** Oyunda hamle bitince "+5 hamle" yardımcısı zaten sunuluyor. Seçenekler:
-   (a) hamle bitince "+5 hamle" yardımcısı yoksa reklamla verilir (önerilen), (b) bölüm kaybedilince (müşteriler
-   gitti ya da top kalmadı) bir kez devam, (c) ikisi de. Kaç hamle, kaç kez: sayı Kemal'in; ajans uydurmaz.
+Adlar oyunun kendi adları (`src/ayarlar.ts`, tasarım belgesi 0.34, 0.39): **yardımcı** (alttaki şeritteki beş
+yardımcı: Bandı boşalt, Sütunları karıştır, Sabrı durdur, Fazla bant yeri, +1 sütun), **para** (oyunun parası; adı
+`[Kemal]`, ekranda ad yok), **can**, **+5 hamle** (altıncı yardımcı; yalnız hamle bitince sunulur).
 
-"Günlük ödülü ikiye katla" Günlük Ödül penceresine oturur ("Al"ın yanında ikinci bir düğme); sorusu yok. Bir ödül
-günü "sandık" ya da "30 dakika sınırsız can" olduğunda "ikiye katla"nın ne vereceği kod PR'ında Kemal'e sorulur.
+Sınırlar ve para miktarı **DENEME**: ajansın önerisi, Kemal onaylayınca kesinleşir. Kod PR'ında öbür sayılar gibi ayar
+dosyasına (`src/veri/oyun-ayarlari.json`) tek yerde girer.
+
+| # | Ödül (reklam başına) | Nerede (öneri) | Günde en çok (DENEME) | İki reklam arası en az (DENEME) | Gerekçe |
+|---|---|---|---|---|---|
+| 1 | **1 yardımcı** (oyuncunun seçtiği; şeritteki beşten biri) | Sayısı 0 olan yardımcı düğmesinde küçük reklam işareti | **3** | **5 dakika** | Yardımcı mağazada 100 para; günde 3 bedava yardımcı oyunu kolaylaştırır ama bölüm başına "her yardımcıdan en çok 1" kuralı (onaylı) yine geçerli. 5 dakika, aynı bölümün içinde art arda izleyip zorluğu kırmayı yavaşlatır. |
+| 2 | **Para: 25** (DENEME) | Mağaza'da, paranın yanında | **3** | **5 dakika** | 25, günlük ödülün her günkü parasıyla aynı (onaylı 25) ve sandığın 20–50'sinin ortasında. Günde en çok 75 para: bir yardımcı (100) ya da bir can (90) için birkaç gün; tema (500) ve kostüm (800) reklamla değil oynayarak gelir. |
+| 3 | **1 can** | "Can yok" penceresi ve can göstergesi; yalnız can 5'in altındayken | **3** | **15 dakika** | Can kendiliğinden 15 dakikada bir doluyor (onaylı); reklam bu süreyi bir kez kısaltır, daha sık olursa can sistemi anlamını yitirir. Reklamla gelen can zamanla dolan gibi en çok 5'e çıkar (hediye can 6'ya çıkar; reklam hediye sayılmaz). |
+| 4 | **+5 hamle** (onaylı 5) | "Hamle bitti" penceresi: elinde "+5 hamle" yoksa "Reklam izle, +5 hamle" | **5** | **yok** (bölüm başına **1 kez**) | Ödül bölümün içinde ve tek seferlik; arada bekleme kaybedilen bölümü boşa çıkarır. Bölüm başına 1 kez, oyuncu elindeki "+5 hamle"yi kullandıktan sonra ikinci kez reklamla uzatmasın diye. Günde 5, zor bölümlerde ikinci şansı kısmadan sınırsız uzatmayı keser. |
+
+Ortak kurallar (öneri): reklam yalnız oyuncu düğmeye basınca açılır; reklam hazır değilse ya da internet yoksa düğme
+görünmez; reklam yarıda kapanırsa ödül yok; günlük sınır telefonun gününe göre gece yarısı yenilenir; sınır dolunca
+düğme o gün görünmez (uyarı ya da baskı dili yok). Web sürümünde reklam yok, ödül reklamsız (Kemal'in kararı): web'de
+aynı dört düğme reklam açmadan ödülü verir; günlük sınır ve bekleme süresi web'de de aynı (öneri).
+
+"Günlük ödülü ikiye katla" kalktı: Günlük Ödül penceresi bugünkü gibi yalnız "Al".
 
 ---
 
@@ -61,28 +78,31 @@ günü "sandık" ya da "30 dakika sınırsız can" olduğunda "ikiye katla"nın 
    sade kalır). **[Ekrandan doğrulanacak]**
 6. Ekle'ye bas. AdMob bir **uygulama kimliği** verir. Biçimi: `ca-app-pub-` + rakamlar + `~` + rakamlar.
 
-## 3. Üç ödüllü reklam birimi oluştur
+## 3. Dört ödüllü reklam birimi oluştur
 
 Her biri için: AdMob → uygulama → **Reklam birimleri → Reklam birimi ekle → Ödüllü** (Rewarded).
 "Ödüllü geçiş" (Rewarded interstitial) **seçilmez**: o tür reklam oyuncu istemeden açılır; karar "zorunlu reklam yok".
 
 | # | Yer | Reklam birimi adı (yalnız sen görürsün; öneri) |
 |---|---|---|
-| 1 | Ek ipucu / geri al (yukarıdaki 1. soru) | `odul-yardimci` |
-| 2 | Günlük ödülü ikiye katla | `odul-gunluk-iki-kat` |
-| 3 | Bölümde ikinci şans (yukarıdaki 2. soru) | `odul-ikinci-sans` |
+| 1 | 1 yardımcı | `odul-yardimci` |
+| 2 | Para | `odul-para` |
+| 3 | 1 can | `odul-can` |
+| 4 | İkinci şans: +5 hamle | `odul-ek-hamle` |
+
+Dört ayrı birim, her ödülün izlenme sayısı AdMob'da ayrı görünsün diye (Kemal: "hepsi için izleyebilsin").
 
 - **Ödül ayarı** (miktar ve ödül adı) sorulursa: AdMob'a yazılan değer yalnız bilgi olur, ödülü oyunun kendisi verir.
-  Öneri: oyunun o yerde verdiği ödül yazılır (ödülün miktarı Kemal onaylayınca belli olur). Bunun oyunu etkileyip etkilemediği kod PR'ında denenir. **[Ekrandan doğrulanacak]**
+  Öneri: yardımcı 1, para 25 (DENEME), can 1, hamle 5; ödül adı `yardimci`, `para`, `can`, `hamle`. Bunun oyunu etkileyip etkilemediği kod PR'ında denenir. **[Ekrandan doğrulanacak]**
 - Her birim bir **reklam birimi kimliği** verir. Biçimi: `ca-app-pub-` + rakamlar + `/` + rakamlar.
-- Gelişmiş ayarlarda "sıklık sınırı" gibi bir seçenek varsa şimdilik boş bırak; sayı Kemal onaylayınca girer.
+- Gelişmiş ayarlarda "sıklık sınırı" gibi bir seçenek varsa boş bırak: günlük sınırı ve bekleme süresini oyun
+  kendisi sayar (yukarıdaki DENEME tablosu); AdMob'a ikinci bir sınır yazılırsa ikisi karışır.
 
 ## 4. Reklam içeriğini 13 yaş ve üstüne göre ayarla
 
 1. AdMob → **Engelleme kontrolleri** → içerik ayarlarında **en yüksek reklam içerik sınıfı**. Seçenekler genelde
    G (her yaş), PG (ebeveyn rehberliği), T (gençler), MA (yetişkin). **[Ekrandan doğrulanacak]**
-   - Önerilen: **PG** (marka tonu sakin; 13 yaş ve üstüne uyar, temkinli). Seçenek: **T** (13+ için izin verilen en
-     üst sınıf olabilir, reklam havuzu daha geniş). **MA seçilmez.** Karar `[Kemal]`.
+   - **Kemal'in kararı (14 Aralık): PG.** En yüksek sınıf PG seçilir (G ve PG reklamlar gelir; T ve MA gelmez).
 2. Aynı ekranda hassas kategoriler (ör. kumar, alkol, flört) kapatılabiliyorsa kapatılması önerilir: oyun dondurma
    dükkânı, yaş anketinde bu konular yok. Hangilerinin varsayılan kapalı olduğu: **[Ekrandan doğrulanacak]**.
 3. **Çocuklara yönelik değil.** 13 yaş ve üstü seçildiği için uygulama "çocuklara yönelik" işaretlenmez; Google'ın
@@ -122,10 +142,12 @@ Her biri için: AdMob → uygulama → **Reklam birimleri → Reklam birimi ekle
    - Dosya, Play sayfasındaki **"Web sitesi"** alanında yazan sitenin **kök adresinde** durmalı:
      `<web sitesi>/app-ads.txt`. Bu yüzden Play'deki web sitesi alanı boş kalamaz (`magaza-ayarlari.md` → 3; bugün
      "`[Kemal]`").
-   - Seçenekler: (a) **kems.company** (önerilen; kurumsal adres zaten bu alan adında; site kurulu mu `[Kemal]`),
-     (b) `hkemal94.github.io`: oyunun web sürümü `hkemal94.github.io/DK-Lite/` altında, kök değil; kök için ayrı bir
-     `hkemal94.github.io` deposu açılması gerekir (doğrulanmadı).
-   - Dosyayı siteye ajans koyar (ayrı PR), sen sitenin yerini söylersin. AdMob dosyayı kendisi tarar; süresi
+   - **Kemal'in kararı (14 Aralık): kems.company.** Dosyanın adresi `https://kems.company/app-ads.txt` olur; Play'deki
+     "Web sitesi" alanına `https://kems.company` yazılır (`magaza-ayarlari.md` → 3).
+   - Dosyayı ajans hazırlar: AdMob'un verdiği satır gelince Kems-Ajans deposunda `site/kems-company/app-ads.txt` olarak
+     eklenir (ayrı öneri PR'ı, Kemal birleştirir). Satır gelmeden dosya açılmaz; boş ya da uydurma satırlı dosya
+     konmaz. Sitenin o dosyayı kök adreste gerçekten gösterdiği yayından sonra tarayıcıda açılarak denenir.
+   - AdMob dosyayı kendisi tarar; süresi
      **[Ekrandan doğrulanacak]**.
    - app-ads.txt olmadan da reklam çıkabilir, ama Google gelirin düşebileceğini söyler. **[Ekrandan doğrulanacak]**
 
@@ -159,8 +181,8 @@ satır satır karşılaştırılır. **[Ekrandan doğrulanacak]**
 3. Kendi telefonunu **test cihazı** olarak eklemek: AdMob → **Ayarlar → Test cihazları → Test cihazı ekle**
    (telefonun reklam kimliği istenir: Android Ayarlar → Gizlilik ya da Google → Reklamlar; yeri telefona göre değişir).
    Test cihazında gerçek kimlikle bile test reklamı çıkar. **[Ekrandan doğrulanacak]**
-4. Denenecekler (kod PR'ında yazılır): üç düğme yalnız reklam hazırsa görünür; reklam yarıda kapatılırsa ödül
-   verilmez; internet yokken oyun takılmaz, düğme görünmez; web sürümünde reklam yok.
+4. Denenecekler (kod PR'ında yazılır): dört düğme yalnız reklam hazırsa görünür; reklam yarıda kapatılırsa ödül
+   verilmez; günlük sınır ve bekleme süresi doğru sayılır; "+5 hamle" bölümde bir kez; internet yokken oyun takılmaz, düğme görünmez; web sürümünde reklam yok.
 
 ## 9. Bize neyi, nasıl iletirsin
 
@@ -169,11 +191,10 @@ satır satır karşılaştırılır. **[Ekrandan doğrulanacak]**
 | Bilgi | Biçimi | Gizli mi |
 |---|---|---|
 | AdMob uygulama kimliği | `ca-app-pub-…~…` | Gizli anahtar değil; oyunun paketinde zaten görünür |
-| 3 reklam birimi kimliği (hangisi hangi yer) | `ca-app-pub-…/…` | Aynı |
+| 4 reklam birimi kimliği (hangisi hangi ödül) | `ca-app-pub-…/…` | Aynı |
 | app-ads.txt satırı (ya da yayıncı kimliği `pub-…`) | Tek satır | Aynı |
-| Seçtiğin en yüksek reklam içerik sınıfı | PG / T | Hayır |
+| AdMob'da PG'yi seçtiğin | Evet / Hayır | Hayır |
 | Onay mesajı yayınlandı mı (AB; Türkiye kararı) | Evet / Hayır | Hayır |
-| app-ads.txt hangi sitede duracak | kems.company ya da başka | Hayır |
 
 **Asla iletme, sohbete ve KKM'ye yazma:** Google hesap şifresi, iki adımlı doğrulama kodu, posta ile gelen PIN, banka
 hesabı ve kart bilgisi, vergi kimlik numarası. Ajans AdMob'a girmez; hesaba kimseyi ekleme gereği yok.
@@ -182,11 +203,11 @@ hesabı ve kart bilgisi, vergi kimlik numarası. Ajans AdMob'a girmez; hesaba ki
 
 1. Paketleme yöntemi seçilir (`kapali-test.md`; ajansın önerisi Capacitor, doğrulanmadı). AdMob yalnız telefon
    uygulamasında çalışır; web'de reklam olmadığı için bu kararla uyumlu.
-2. Kod PR'ı: AdMob kütüphanesi, onay penceresi, "Gizlilik seçenekleri" düğmesi, üç ödül düğmesi; önce test
-   kimlikleriyle; web sürümünde reklamsız ödül. Kemal'in yukarıdaki iki sorusu cevaplanmış olmalı.
+2. Kod PR'ı: AdMob kütüphanesi, onay penceresi, "Gizlilik seçenekleri" düğmesi, dört ödül düğmesi (1 yardımcı, para,
+   1 can, +5 hamle) ve DENEME sınırlar; önce test kimlikleriyle; web sürümünde reklamsız ödül.
 3. Hukuki metinlerin reklamlı hâli oyuna ve herkese açık sayfalara girer (bugün yalnız belge:
    `gizlilik-politikasi-reklamli.md`, `kullanim-kosullari-reklamli.md`, `kvkk-aydinlatma-reklamli.md`).
-4. app-ads.txt siteye konur.
+4. app-ads.txt, AdMob satırı gelince Kems-Ajans deposunda `site/kems-company/app-ads.txt` olarak eklenir (öneri PR'ı).
 5. Veri güvenliği formu, AdMob'un sayfası ve paketin gerçek izinleriyle son kez karşılaştırılır.
 
 ## Ne denenmedi
