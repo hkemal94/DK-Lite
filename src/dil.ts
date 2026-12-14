@@ -114,6 +114,10 @@ const EN: Record<string, string> = {
   'Sandık!': 'Chest!',
   'Sandık': 'Chest',
   '+1 can': '+1 life',
+  // Ödüllü reklam (tasarım belgesi 0.81)
+  'Reklam izle: {0}': 'Watch an ad: {0}',
+  'Reklam şu an yok.': 'No ad available right now.',
+  'Gizlilik seçenekleri': 'Privacy options',
   'Canlar doldu': 'Lives refilled',
   '{0} saat sınırsız can': '{0} hour(s) of unlimited lives',
   '{0} dakika sınırsız can': '{0} minutes of unlimited lives',

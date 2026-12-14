@@ -190,6 +190,10 @@ const DURUMLAR = [
   ['seri-odulu', kayitKur(), "o.odulSirasi([() => o.yardimciPenceresi('Seri ödülü!', 'karistir')], false, o.kok)", 900],
   ['gunluk-can', kayitKur(), "o.odulSirasi([() => o.canOdulPenceresi('+1 can', '+1')], false, o.kok)", 900],
   ['can-yok', kayitKur(), 'o.canYokGoster()', 500],
+  // Ödüllü reklam (tasarım belgesi 0.81; web'de reklamsız ödül düğmeleri): can yokken "+1 can",
+  // "+5 hamle" yardımcısı yokken "Hamle bitti"de ikinci şans, sayısı 0 olan yardımcıda "+1", Mağaza'da "+25".
+  ['can-yok-odul', { ...kayitKur(), 'dk-lite-can': JSON.stringify({ can: 0, sonDolum: Date.now(), sinirsizBitis: 0 }) }, 'o.canYokGoster()', 500],
+  ['hamle-bitti-odul', { ...kayitKur({ acik: 12, kadar: 11 }), 'dk-lite-yardim': JSON.stringify({ adet: { 'bant-bosalt': 0, karistir: 1, 'sabir-durdur': 0, 'fazla-bant': 1, 'ek-sutun': 1, 'ek-hamle': 0 }, seri: 0, gunlukSira: 2, gunlukTarih: bugun() }) }, 'o.bolumBaslat(12); o.hamleBittiGoster()', 700],
   ['album-rozet', { ...kayitKur({ acik: 40, kadar: 39 }), 'dk-lite-koleksiyon': JSON.stringify({ para: 640, rozetler: ['ilk-adim', 'seri-5', 'urun-10'] }) }, "o.albumAc('rozet')", 500],
   ['rozet-bilgi', { ...kayitKur({ acik: 40, kadar: 39 }), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, "o.albumAc('rozet'); document.querySelector('[data-rozet=\"musteri-1000\"]').click()", 600],
   ['album-kart', kayitKur({ acik: 70, kadar: 69 }), "o.albumAc('kart')", 500],

@@ -507,6 +507,28 @@
       }
     ]
   },
+  "reklam": {
+    "aciklama": "Ödüllü reklam (tasarım belgesi 0.79, 0.81; docs/magaza/admob-adimlari.md → \"Ödüller\"). Reklam yalnız oyuncu düğmeye basınca açılır; Play paketinde AdMob, web'de reklam yok ve ödül reklamsız verilir (sınırlar aynı). Bütün sayılar DENEME: ajansın önerisi, Kemal onaylayınca kesinleşir. gundeEnCok: bir günde (telefonun günü, gece yarısı yenilenir) en çok kaç kez; aradaDk: iki ödül arası en az kaç dakika (0: bekleme yok); bolumdeEnCok: bir bölümde en çok kaç kez.",
+    "durum": "DENEME",
+    "yardimci": {
+      "gundeEnCok": 3,
+      "aradaDk": 5
+    },
+    "para": {
+      "miktar": 25,
+      "gundeEnCok": 3,
+      "aradaDk": 5
+    },
+    "can": {
+      "gundeEnCok": 3,
+      "aradaDk": 15
+    },
+    "ekHamle": {
+      "gundeEnCok": 5,
+      "aradaDk": 0,
+      "bolumdeEnCok": 1
+    }
+  },
   "bolumler": {
     "ilkBolumler": [
       {
