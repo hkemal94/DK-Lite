@@ -3924,6 +3924,8 @@ export class Oyun {
     sayac.textContent = `${acikSayi} / ${toplam}`;
     kutu.append(sekmeler, sayac, izgara);
     pencereYerlestir(this.kok, ort, eskiAlbum);
+    // Kartlar sığmıyorsa (küçük telefon) ızgaranın alt kenarı solar: devamı olduğu görünür (stil.css).
+    if (sekme === 'kart') izgara.classList.toggle('kayiyor', izgara.scrollHeight > izgara.clientHeight + 1);
   }
 
   // ---------- Günlük bölüm (tasarım belgesi 0.55; Kemal, 1 Aralık 2026) ----------

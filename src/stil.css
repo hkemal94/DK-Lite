@@ -11,6 +11,12 @@
   --deniz: #7cc4e4; /* dükkândan dışarısı: deniz */
   --tezgah: #fbefdf; /* tezgâhın üstü */
   --hat: #5a3a22; /* çizgi film tarzının koyu kahverengi kalın hattı (7. paket) */
+  /* Çentikli ve kenarı kavisli telefonlar (14 Aralık 2026): ekranın kamera / çentik ve alttaki çubuk payı.
+     index.html'de viewport-fit=cover var; oyun bu payların içinde kalır. Çentiksiz telefonda hepsi 0. */
+  --guvenli-ust: env(safe-area-inset-top, 0px);
+  --guvenli-alt: env(safe-area-inset-bottom, 0px);
+  --guvenli-sol: env(safe-area-inset-left, 0px);
+  --guvenli-sag: env(safe-area-inset-right, 0px);
 }
 
 * { box-sizing: border-box; }
@@ -28,6 +34,13 @@ html, body {
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Oyun çentiğin ve alttaki çubuğun payı kadar içeride durur; çentiğin arkasındaki şerit koyu mor
+   (üst şerit ve giriş ekranıyla aynı ton), alttaki pay zeminin rengi. */
+body {
+  padding: var(--guvenli-ust) var(--guvenli-sag) var(--guvenli-alt) var(--guvenli-sol);
+  background: linear-gradient(var(--mor) 0 var(--guvenli-ust), var(--zemin) 0);
 }
 
 #kok {
@@ -2459,6 +2472,8 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 
 .magaza-para { align-self: center; margin-top: -4px; }
 .magaza-urun { gap: 4px; }
+/* Uzun kostüm adı ("Maraş dondurmacısı") kartın kenarına dayanmasın (14 Aralık 2026). */
+.magaza-urun .album-ad { font-size: 10.5px; letter-spacing: -0.2px; max-width: 100%; }
 .magaza-al { font: inherit; display: inline-flex; align-items: center; gap: 3px; font-weight: 800; font-size: 13px; border-radius: 99px; border: 2px solid var(--hat); background: #7fd36b; color: #fff; padding: 1px 8px 1px 3px; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3); cursor: pointer; }
 .magaza-al span:only-child { padding-left: 5px; }
 .magaza-al svg { width: 18px; height: 18px; }
@@ -2546,7 +2561,11 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 #kok[data-tema="kis"] .sutun:not(.basili) { background: linear-gradient(90deg, #d6e7f3, #f1f8fc 50%, #d6e7f3); }
 #kok[data-tema="kis"] .bar { --duvar-1: #f1f8fc; --duvar-2: #dcebf6; }
 .tema-ornek[data-tema="kis"] { background: linear-gradient(180deg, var(--bant) 0 22%, var(--sari) 22% 30%, #dcecf7 30%); }
-.kart-izgara .kartpostal { height: 90px; }
+/* Albüm → Kartlar (14 Aralık 2026: ızgara alttan kesiliyordu): kartın boyu ekranın boyuna göre; 20 kart
+   (7 sıra) boyu yeten telefonda (390×844) kaydırmadan sığar. Küçük telefonda kart 74 px'in altına inmez, ızgara
+   kayar; alt kenar hafifçe solar (kesik görünmesin, aşağıda devamı olduğu anlaşılsın). */
+.kart-izgara .kartpostal { height: clamp(74px, calc((100dvh - var(--guvenli-ust) - var(--guvenli-alt) - 280px) / 7), 90px); min-height: 0; }
+.kart-izgara.kayiyor { -webkit-mask-image: linear-gradient(#000 calc(100% - 22px), transparent); mask-image: linear-gradient(#000 calc(100% - 22px), transparent); padding-bottom: 20px; }
 .kart-buyuk.kartpostal { height: 150px; }
 
 /* ---------- Dolu ama derli toplu (Kemal, 9 Kasım: "Ekranlarda boşluk kalmaması ve dolu olması benim
@@ -2583,6 +2602,14 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 .kart-izgara .kartpostal:not(.kapali) { gap: 1px; }
 .kart-izgara .kartpostal-ad { font-size: 11.5px; line-height: 1.02; text-wrap: balance; }
 @media (max-height: 700px) { .kart-izgara .kartpostal-urunler { height: 20px; } .kart-izgara .kartpostal-urunler .kartpostal-urun { width: 19px; height: 20px; } .kart-izgara .kartpostal-ad { font-size: 11px; line-height: 1; } .kart-izgara .kartpostal-yildiz { font-size: 10.5px; padding: 0 6px; } }
+/* Kart kısaldıkça içindekiler de küçülür (küçük telefondaki gibi; aşağıdaki max-height: 700px kuralları). */
+.kart-izgara .kartpostal { container: kart / size; }
+@container kart (max-height: 86px) {
+  .kart-izgara .kartpostal-urunler { height: 20px; }
+  .kart-izgara .kartpostal-urunler .kartpostal-urun { width: 19px; height: 20px; }
+  .kart-izgara .kartpostal-ad { font-size: 11px; line-height: 1; }
+  .kart-izgara .kartpostal-yildiz { font-size: 10.5px; padding: 0 6px; }
+}
 
 /* Lokasyon zemini ve kart rengi ayar dosyasından (--durak; KKM panelinden değişir). Açık ve koyu tonlar
    ana renkten türetilir; lokasyonun resmi varsa (--durak-resim) zemine o konur. */

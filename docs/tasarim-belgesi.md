@@ -30,6 +30,13 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.82 Küçük ekran düzeltmeleri: çentik payı, Albüm kartları, uzun kostüm adı (14 Aralık 2026; öneri, `ajans/kucuk-ekran`)
+
+- **Çentikli telefon:** oyun artık ekranın kamera / çentik payının ve alttaki çubuk payının içinde durur (sayfada `viewport-fit=cover` zaten vardı; payları kullanan kural eksikti). Çentiğin arkasındaki şerit koyu mor, alttaki pay zeminin rengi. Çentiksiz telefonda hiçbir şey değişmez.
+- **Albüm → Kartlar:** kartın boyu ekranın boyuna göre; 390×844'te 20 kart kaydırmadan sığar, kart kısalınca içindeki yazı ve simgeler küçük telefondaki gibi küçülür. Sığmayan telefonda ızgara kayar, alt kenarı hafifçe solar (kart yarıda kesik görünmez).
+- **Mağaza → Kostüm:** ad yazısı biraz küçüldü (10,5 px); "Maraş dondurmacısı" kartın kenarına dayanmıyor (360×640'ta iki yanda 6 px).
+- Önce / sonra görüntüleri `docs/ekran/kucuk-ekran/` (çentik tarayıcıda taklit edildi: 390×844'te 47 px, 360×640'ta 24 px). Gerçek çentikli telefonda denenmedi.
+
 ### 0.80 Android paketi: Capacitor (14 Aralık 2026; öneri, `ajans/play-paketi`)
 
 - **Yöntem Capacitor** (TWA değil): ödüllü reklam AdMob ile (0.79) yerel reklam kütüphanesi ister, TWA'da çalışmaz. Oyunun mağaza derlemesi (`npm run build:magaza`; deneme girişi ve `?denetim` kapısı yok) paketin içine girer, internetsiz açılır. Capacitor 9 (reklam eklentisi `@capacitor-community/admob` 9.x onu istiyor).
