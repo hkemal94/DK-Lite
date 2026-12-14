@@ -1,6 +1,8 @@
 # AdMob · Kemal için adım adım rehber (ödüllü reklam)
 
-**TASLAK · Kemal onaylayacak.** AdMob'da hiçbir şey açılmadı; hesabı ve her adımı Kemal kendi Google hesabından yapar.
+**TASLAK · Kemal onaylayacak.** **AdMob kuruldu (Kemal, 14 Aralık 2026):** bireysel hesap, uygulama ve dört ödüllü reklam
+birimi açıldı; kimlikler aşağıda ("AdMob kimlikleri"). Kalan tek adım Kemal'in: **ödeme profilini girmek**; sonra Google
+hesabı inceler (Kemal'in aktardığına göre yaklaşık 24 saat). Ajans AdMob'a girmedi; adımları Kemal kendi Google hesabından yaptı.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026 (`ajans/admob-hazirlik`). Oyunda reklam kodu **yok**; bu
 belge yalnız hazırlık. Reklamı oyuna koyan iş ayrı bir PR olacak (paketleme yöntemi seçildikten sonra).
 
@@ -16,12 +18,32 @@ onayı (5. adım) hukuki kontrolde.
 | Ödüllü reklamın dört yeri | 1) **1 yardımcı**, 2) **para**, 3) **1 can**, 4) **ikinci şans: hamle bitince +5 hamle**. Kemal: "hepsini kazanabilsin, hepsi için izleyebilsin": oyuncu dördünü de ayrı ayrı reklamla alabilir; her biri ayrı reklam birimi. "+5 hamle" onaylı (5). "Günlük ödülü ikiye katla" ve "ek ipucu / geri al" bu dört ödülle değişti. |
 | Reklam içerik sınıfı | **PG** (en yüksek sınıf; 4. adım) |
 | app-ads.txt | **kems.company** sitesinin kökünde (`https://kems.company/app-ads.txt`; 6. adım) |
-| Reklam ağı | **AdMob** (Google). Hesabı Kemal açar. |
+| Reklam ağı | **AdMob** (Google). Hesap açıldı (14 Aralık; bireysel hesap, Kemal). |
 | Yaş | **13 yaş ve üstü** |
 | Web sürümü | Web'de reklam yok; ödül reklamsız. |
 | Veri sorumlusu | **H. Kemal Gündoğdu (Kems Company) · contact@kems.company** (destek e-postası da contact@kems.company); hukuki metinlere işlendi |
 | Kapalı test | Ödüllü reklamlı sürüm girer (`BENIOKU.md`'deki **B**). |
 | Play kategorisi | **Bulmaca** (`magaza-ayarlari.md` → 2a) |
+
+## AdMob kimlikleri (Kemal kurdu, 14 Aralık 2026)
+
+Bunlar gizli değil (oyunun paketinde zaten görünür). Uygulama AdMob'da **"Dondurmacı Kızlar Lite"** adıyla, **Android**,
+"mağazada henüz yok" olarak eklendi.
+
+| Ne | AdMob'daki adı | Bizdeki adı | Ödül (AdMob'a yazılan) | Kimlik |
+|---|---|---|---|---|
+| Uygulama | Dondurmacı Kızlar Lite | | | `ca-app-pub-7268362769237824~9717517305` |
+| Ödüllü reklam birimi 1 | Ödüllü - Yardımcı | `odul-yardimci` | 1 Yardimci | `ca-app-pub-7268362769237824/7331027113` |
+| Ödüllü reklam birimi 2 | Ödüllü - Para | `odul-para` | 1 Para (miktarı oyun kodu belirler; DENEME 25) | `ca-app-pub-7268362769237824/5990200293` |
+| Ödüllü reklam birimi 3 | Ödüllü - Can | `odul-can` | 1 Can | `ca-app-pub-7268362769237824/7115258909` |
+| Ödüllü reklam birimi 4 | Ödüllü - İkinci şans | `odul-ek-hamle` | 5 Hamle | `ca-app-pub-7268362769237824/1879244099` |
+| Yayıncı kimliği | | | | `pub-7268362769237824` |
+
+**app-ads.txt satırı:** `google.com, pub-7268362769237824, DIRECT, f08c47fec0942fa0`. `https://kems.company/app-ads.txt`
+olarak kems.company'nin köküne girer (Kems-Ajans deposunda `site/kems-company/app-ads.txt`; ayrı PR'ı Kems açıyor).
+
+**Kural:** geliştirmede ve web'de **Google'ın test reklam birimleri** kullanılır (8. adım); yukarıdaki gerçek kimlikler
+yalnız **mağaza paketine** girer (ileride `.env.magaza` ya da mağaza derleme ayarı; reklam kodu ayrı PR). Bu PR'da kod yok.
 
 İşaretlerin anlamı:
 - **[Ekrandan doğrulanacak]**: Google'ın ekranı ya da kuralı bilgiden yazıldı; Kemal hesabı açınca ekranda görür,
@@ -83,12 +105,14 @@ aynı dört düğme reklam açmadan ödülü verir; günlük sınır ve bekleme 
 Her biri için: AdMob → uygulama → **Reklam birimleri → Reklam birimi ekle → Ödüllü** (Rewarded).
 "Ödüllü geçiş" (Rewarded interstitial) **seçilmez**: o tür reklam oyuncu istemeden açılır; karar "zorunlu reklam yok".
 
-| # | Yer | Reklam birimi adı (yalnız sen görürsün; öneri) |
-|---|---|---|
-| 1 | 1 yardımcı | `odul-yardimci` |
-| 2 | Para | `odul-para` |
-| 3 | 1 can | `odul-can` |
-| 4 | İkinci şans: +5 hamle | `odul-ek-hamle` |
+**Yapıldı (Kemal, 14 Aralık).** Bizdeki ad ile AdMob'daki ad eşleşmesi:
+
+| # | Yer | Bizdeki ad (kodda) | AdMob'daki adı | Kimlik |
+|---|---|---|---|---|
+| 1 | 1 yardımcı | `odul-yardimci` | Ödüllü - Yardımcı | `ca-app-pub-7268362769237824/7331027113` |
+| 2 | Para | `odul-para` | Ödüllü - Para | `ca-app-pub-7268362769237824/5990200293` |
+| 3 | 1 can | `odul-can` | Ödüllü - Can | `ca-app-pub-7268362769237824/7115258909` |
+| 4 | İkinci şans: +5 hamle | `odul-ek-hamle` | Ödüllü - İkinci şans | `ca-app-pub-7268362769237824/1879244099` |
 
 Dört ayrı birim, her ödülün izlenme sayısı AdMob'da ayrı görünsün diye (Kemal: "hepsi için izleyebilsin").
 
@@ -144,9 +168,8 @@ Dört ayrı birim, her ödülün izlenme sayısı AdMob'da ayrı görünsün diy
      "`[Kemal]`").
    - **Kemal'in kararı (14 Aralık): kems.company.** Dosyanın adresi `https://kems.company/app-ads.txt` olur; Play'deki
      "Web sitesi" alanına `https://kems.company` yazılır (`magaza-ayarlari.md` → 3).
-   - Dosyayı ajans hazırlar: AdMob'un verdiği satır gelince Kems-Ajans deposunda `site/kems-company/app-ads.txt` olarak
-     eklenir (ayrı öneri PR'ı, Kemal birleştirir). Satır gelmeden dosya açılmaz; boş ya da uydurma satırlı dosya
-     konmaz. Sitenin o dosyayı kök adreste gerçekten gösterdiği yayından sonra tarayıcıda açılarak denenir.
+   - **Satır geldi (14 Aralık):** `google.com, pub-7268362769237824, DIRECT, f08c47fec0942fa0`. Kems-Ajans deposunda
+     `site/kems-company/app-ads.txt` olarak eklenir (ayrı öneri PR'ı Kems açıyor, Kemal birleştirir). Sitenin o dosyayı kök adreste gerçekten gösterdiği yayından sonra tarayıcıda açılarak denenir.
    - AdMob dosyayı kendisi tarar; süresi
      **[Ekrandan doğrulanacak]**.
    - app-ads.txt olmadan da reklam çıkabilir, ama Google gelirin düşebileceğini söyler. **[Ekrandan doğrulanacak]**
@@ -176,7 +199,8 @@ satır satır karşılaştırılır. **[Ekrandan doğrulanacak]**
    yazılmaz, hesaba zarar gelmez. Google'ın Android test kimlikleri (Google'ın belgesinden; kod PR'ında yeniden bakılır):
    - Test uygulama kimliği: `ca-app-pub-3940256099942544~3347511713`
    - Test ödüllü reklam birimi: `ca-app-pub-3940256099942544/5224354917`
-2. Senin gerçek kimliklerin yalnız mağaza paketine girer. Kapalı testte 15 kişi gerçek reklam görür; hepsi çevren
+2. Senin gerçek kimliklerin (yukarıda "AdMob kimlikleri") yalnız mağaza paketine girer (ileride `.env.magaza` ya da
+   mağaza derleme ayarı); geliştirmede ve web'de hep test kimlikleri. Kapalı testte 15 kişi gerçek reklam görür; hepsi çevren
    olduğu için onlara "reklama dokunmak zorunda değilsiniz, ödül için izlemek yeter" denmesi önerilir.
 3. Kendi telefonunu **test cihazı** olarak eklemek: AdMob → **Ayarlar → Test cihazları → Test cihazı ekle**
    (telefonun reklam kimliği istenir: Android Ayarlar → Gizlilik ya da Google → Reklamlar; yeri telefona göre değişir).
@@ -184,17 +208,12 @@ satır satır karşılaştırılır. **[Ekrandan doğrulanacak]**
 4. Denenecekler (kod PR'ında yazılır): dört düğme yalnız reklam hazırsa görünür; reklam yarıda kapatılırsa ödül
    verilmez; günlük sınır ve bekleme süresi doğru sayılır; "+5 hamle" bölümde bir kez; internet yokken oyun takılmaz, düğme görünmez; web sürümünde reklam yok.
 
-## 9. Bize neyi, nasıl iletirsin
+## 9. Kemal'den beklenen
 
-İletilecekler (Kems'e KKM'den not ya da sohbetten):
+- **Ödeme profilini gir** (AdMob → Ödemeler; 1. adım, 4). Sonra Google hesabı inceler.
 
-| Bilgi | Biçimi | Gizli mi |
-|---|---|---|
-| AdMob uygulama kimliği | `ca-app-pub-…~…` | Gizli anahtar değil; oyunun paketinde zaten görünür |
-| 4 reklam birimi kimliği (hangisi hangi ödül) | `ca-app-pub-…/…` | Aynı |
-| app-ads.txt satırı (ya da yayıncı kimliği `pub-…`) | Tek satır | Aynı |
-| AdMob'da PG'yi seçtiğin | Evet / Hayır | Hayır |
-| Onay mesajı yayınlandı mı (AB; Türkiye kararı) | Evet / Hayır | Hayır |
+İletilenler (14 Aralık, tamam): uygulama kimliği, dört reklam birimi kimliği, yayıncı kimliği ve app-ads.txt satırı
+(yukarıda "AdMob kimlikleri").
 
 **Asla iletme, sohbete ve KKM'ye yazma:** Google hesap şifresi, iki adımlı doğrulama kodu, posta ile gelen PIN, banka
 hesabı ve kart bilgisi, vergi kimlik numarası. Ajans AdMob'a girmez; hesaba kimseyi ekleme gereği yok.
@@ -207,10 +226,11 @@ hesabı ve kart bilgisi, vergi kimlik numarası. Ajans AdMob'a girmez; hesaba ki
    1 can, +5 hamle) ve DENEME sınırlar; önce test kimlikleriyle; web sürümünde reklamsız ödül.
 3. Hukuki metinlerin reklamlı hâli oyuna ve herkese açık sayfalara girer (bugün yalnız belge:
    `gizlilik-politikasi-reklamli.md`, `kullanim-kosullari-reklamli.md`, `kvkk-aydinlatma-reklamli.md`).
-4. app-ads.txt, AdMob satırı gelince Kems-Ajans deposunda `site/kems-company/app-ads.txt` olarak eklenir (öneri PR'ı).
+4. app-ads.txt: satır geldi (14 Aralık); Kems-Ajans deposunda `site/kems-company/app-ads.txt` olarak eklenir (öneri PR'ı Kems açıyor).
 5. Veri güvenliği formu, AdMob'un sayfası ve paketin gerçek izinleriyle son kez karşılaştırılır.
 
 ## Ne denenmedi
 
-AdMob'a ve Play Console'a girilmedi; hesap yok, reklam kodu yok. Ekran adları, menü yolları ve kurallar bilgiden
+Ajans AdMob'a ve Play Console'a girmedi; AdMob hesabını ve birimleri Kemal kurdu (14 Aralık), kimlikleri Kemal iletti.
+Reklam kodu yok. Ekran adları, menü yolları ve kurallar bilgiden
 yazıldı; Google bunları değiştirebilir. **[Ekrandan doğrulanacak]** yazan her yerde ekrandaki geçerlidir.
