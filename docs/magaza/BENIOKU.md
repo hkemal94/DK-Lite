@@ -10,6 +10,7 @@ yalnız o hâlin satırları uygulanır.
 2. **Kategori:** **Bulmaca** ya da **Gündelik**.
 
 **14 Aralık 2026 (`ajans/play-paketi`):** Android paketi (Capacitor) `android-paketi.md`; Play'e girilecek ad, açıklama ve görseller tek yerde `magaza-girisi.md`; hesap onayından sonraki sıra `kapali-test.md` → "Sıra (14 Aralık)".
+
 **Kemal seçti (14 Aralık 2026):** kapalı teste **B** (ödüllü reklamlı), kategori **Bulmaca**, reklam ağı **AdMob**.
 AdMob rehberi ve AdMob'a göre hazırlanan reklamlı metinler: `admob-adimlari.md`, `veri-guvenligi-reklamli.md`,
 `gizlilik-politikasi-reklamli.md`, `kullanim-kosullari-reklamli.md`, `kvkk-aydinlatma-reklamli.md`. **AdMob kuruldu (14 Aralık;
