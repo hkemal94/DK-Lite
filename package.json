@@ -5,13 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "node araclar/ayar-denetimi.mjs && node araclar/etiket-denetimi.mjs && node araclar/ceviri-denetimi.mjs && node araclar/hukuki-sayfalari.mjs --denetle && tsc --noEmit && vite build",
-    "build:magaza": "npm run build -- --mode magaza && node araclar/deneme-denetimi.mjs",
+    "denetimler": "node araclar/ayar-denetimi.mjs && node araclar/etiket-denetimi.mjs && node araclar/ceviri-denetimi.mjs && node araclar/hukuki-sayfalari.mjs --denetle && tsc --noEmit",
+    "build": "npm run denetimler && vite build && node araclar/reklam-denetimi.mjs web",
+    "build:magaza": "npm run denetimler && vite build --mode magaza && node araclar/deneme-denetimi.mjs && node araclar/reklam-denetimi.mjs magaza",
     "ayar-denetimi": "node araclar/ayar-denetimi.mjs",
     "etiket-denetimi": "node araclar/etiket-denetimi.mjs",
     "preview": "vite preview --host",
     "ceviri-denetimi": "node araclar/ceviri-denetimi.mjs",
-    "hukuki-sayfalari": "node araclar/hukuki-sayfalari.mjs"
+    "hukuki-sayfalari": "node araclar/hukuki-sayfalari.mjs",
+    "reklam-denetimi": "node araclar/reklam-denetimi.mjs"
   },
   "devDependencies": {
     "@capacitor/cli": "^9.2.0",
@@ -19,6 +21,7 @@
     "vite": "^6.3.5"
   },
   "dependencies": {
+    "@capacitor-community/admob": "^9.0.1",
     "@capacitor/android": "^9.2.0",
     "@capacitor/core": "^9.2.0",
     "@fontsource/poppins": "^5.3.0"

@@ -6,6 +6,15 @@ interface ImportMetaEnv {
   readonly VITE_DENEME_GIRISI?: string;
   // "kapali": mağaza derlemesi, "?denetim" kapısı yok (src/denetim.ts). Boş: web sürümü, kapı açık.
   readonly VITE_DENETIM_KAPISI?: string;
+  // "gercek": mağaza derlemesi, gerçek AdMob reklam birimleri (aşağıdaki dördü). Boş: Google'ın test birimi (src/reklam.ts).
+  readonly VITE_REKLAM?: string;
+  readonly VITE_ADMOB_ODUL_YARDIMCI?: string;
+  readonly VITE_ADMOB_ODUL_PARA?: string;
+  readonly VITE_ADMOB_ODUL_CAN?: string;
+  readonly VITE_ADMOB_ODUL_EK_HAMLE?: string;
+  // Yalnız geliştirme derlemesinde: "ab" telefonu AB'deymiş gibi gösterir (onay formu denemesi), test cihazı kimliğiyle.
+  readonly VITE_UMP_DENEME?: string;
+  readonly VITE_UMP_TEST_CIHAZI?: string;
 }
 interface ImportMeta {
   readonly env: ImportMetaEnv;

@@ -92,6 +92,15 @@ const tekId = (liste, yer) => {
   });
   if (!liste?.length) sorun(yer, 'en az bir tane olmalı');
 };
+// Ödüllü reklam (tasarım belgesi 0.81): dört ödülün günlük sınırı ve bekleme süresi.
+const rk = a.reklam ?? {};
+for (const ad of ['yardimci', 'para', 'can', 'ekHamle']) {
+  const x = rk[ad] ?? {};
+  if (!pozitif(x.gundeEnCok)) sorun(`reklam.${ad}.gundeEnCok`, 'pozitif tam sayı olmalı');
+  if (!tamSayi(x.aradaDk) || x.aradaDk < 0) sorun(`reklam.${ad}.aradaDk`, '0 ya da pozitif tam sayı olmalı');
+}
+if (!pozitif(rk.para?.miktar)) sorun('reklam.para.miktar', 'pozitif tam sayı olmalı');
+if (!pozitif(rk.ekHamle?.bolumdeEnCok)) sorun('reklam.ekHamle.bolumdeEnCok', 'pozitif tam sayı olmalı');
 tekId(m.temalar, 'magaza.temalar');
 tekId(m.kostumler, 'magaza.kostumler');
 (m.temalar ?? []).slice(1).forEach((x) => {

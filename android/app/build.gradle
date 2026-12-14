@@ -17,6 +17,9 @@ android {
         versionCode 1
         versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        // AdMob uygulama kimliği (AndroidManifest.xml). Geliştirmede Google'ın test uygulama kimliği;
+        // gerçek kimlik yalnız mağaza paketinde (aşağıda release). docs/magaza/admob-adimlari.md
+        manifestPlaceholders = [admobUygulamaKimligi: "ca-app-pub-3940256099942544~3347511713"]
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
              // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
@@ -40,6 +43,8 @@ android {
     }
     buildTypes {
         release {
+            // Mağaza paketi: Kemal'in AdMob uygulaması "Dondurmacı Kızlar Lite" (14 Aralık 2026).
+            manifestPlaceholders = [admobUygulamaKimligi: "ca-app-pub-7268362769237824~9717517305"]
             if (imzaVar) {
                 signingConfig signingConfigs.yukleme
             }

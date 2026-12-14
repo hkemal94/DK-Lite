@@ -34,8 +34,11 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
-        <!-- AdMob uygulama kimliği reklam kodu PR'ıyla buraya gelir (docs/magaza/android-paketi.md → "AdMob kimliği").
-             Reklam kütüphanesi yokken bu satır gerekmez; şimdi eklenmedi. -->
+        <!-- AdMob uygulama kimliği (ödüllü reklam; tasarım belgesi 0.81). Değer app/build.gradle'dan gelir:
+             mağaza paketi (bundleRelease) gerçek kimlik, geliştirme (debug) Google'ın test uygulama kimliği. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobUygulamaKimligi}" />
     </application>
 
     <!-- Permissions -->

@@ -3,8 +3,10 @@
 **TASLAK · Kemal onaylayacak.** **AdMob kuruldu (Kemal, 14 Aralık 2026):** bireysel hesap, uygulama ve dört ödüllü reklam
 birimi açıldı; kimlikler aşağıda ("AdMob kimlikleri"). Kalan tek adım Kemal'in: **ödeme profilini girmek**; sonra Google
 hesabı inceler (Kemal'in aktardığına göre yaklaşık 24 saat). Ajans AdMob'a girmedi; adımları Kemal kendi Google hesabından yaptı.
-Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026 (`ajans/admob-hazirlik`). Oyunda reklam kodu **yok**; bu
-belge yalnız hazırlık. Reklamı oyuna koyan iş ayrı bir PR olacak (paketleme yöntemi seçildikten sonra).
+Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026 (`ajans/admob-hazirlik`). **Reklam kodu oyuna girdi**
+(14 Aralık 2026, öneri PR'ı `ajans/odullu-reklam-kod`; tasarım belgesi 0.81): dört ödül düğmesi, onay formu (5B),
+"Gizlilik seçenekleri", sınırlar ayar dosyasında (`src/veri/oyun-ayarlari.json` → `reklam`, DENEME), kimlik kuralı (8. adım)
+`araclar/reklam-denetimi.mjs` ile denetleniyor. Gerçek telefonda denenmedi; 5D ve 8.4'teki kontrol listesi telefonda yapılacak.
 
 ## Kemal'in kararları (14 Aralık 2026; bu belge bunlara göre yazıldı)
 
@@ -190,7 +192,8 @@ yeniden karşılaştırılır.
    - **Ekran yazısı:** satırın Türkçe adı (`t('Gizlilik seçenekleri')` gibi) kodda `t()` ile, İngilizcesi
      `src/dil.ts`'teki çeviri listesine girer (bu depoda `tr.json` / `en.json` yok; çeviri denetimi
      `araclar/ceviri-denetimi.mjs` eksik İngilizcede derlemeyi durdurur). Satırın adı ajansın önerisi; Kemal görür.
-5. **Test (yalnız geliştirme derlemesi):** `requestConsentInfo({ debugGeography: AdmobConsentDebugGeography.EEA,
+5. **Test (yalnız geliştirme derlemesi; kodda: `.env.development.local` gibi bir yerel dosyaya `VITE_UMP_DENEME=ab` ve
+   `VITE_UMP_TEST_CIHAZI=<kimlik>` yazılır, mağaza derlemesinde okunmaz):** `requestConsentInfo({ debugGeography: AdmobConsentDebugGeography.EEA,
    testDeviceIdentifiers: ['<telefonun test kimliği>'] })` telefonu AB'deymiş gibi gösterir. Telefonun test kimliği,
    eklentinin test belgesine göre ilk reklam isteğinden sonra Android'in kayıt çıktısında (Logcat, genelde `Ads`
    etiketi; `Use RequestConfiguration.Builder.setTestDeviceIds(...)` satırı) görünür. UMP aynı kimliği mi istiyor:
