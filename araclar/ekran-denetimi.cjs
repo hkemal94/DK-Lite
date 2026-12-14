@@ -78,6 +78,10 @@ const DURUMLAR = [
   ['ayarlar-dil', kayitKur(), 'o.dilAc()', 400],
   ['gunluk-odul-kapat', kayitKur({ gunlukAlindi: false }), "document.querySelector('#gunluk-kapat').click()", 500],
   ['hakkinda-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.hakkindaAc()', 400],
+  // İki aşamalı deneme girişi (13 Aralık 2026; yalnız web sürümünde): Sürüm sayfası, kod alanı açık, deneme açıkken.
+  ['surum', kayitKur(), 'o.surumAc()', 400],
+  ['surum-kod', kayitKur(), "o.surumAc(); document.querySelector('#deneme-kodu-dugme').click()", 400],
+  ['surum-deneme-acik', { ...kayitKur(), 'dk-lite-deneme-modu': '1' }, 'o.surumAc()', 400],
   ['metin-gizlilik', kayitKur(), "o.metinSayfasiAc('gizlilik')", 400],
   ['metin-lisanslar', kayitKur(), "o.metinSayfasiAc('lisanslar')", 400],
   // Nasıl oynanır (mağaza hazırlığı, 8 Aralık 2026; tasarım belgesi 0.66).

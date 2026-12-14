@@ -51,6 +51,12 @@ ayrılsın diye biraz daha sarı yapıldı.
 
 Kullanılmayan Canva çizimleri (oyunda yok): ilk Türk kahvesi (süslü fincan, MAHaFWP1cNI), ayran (MAHaFfeQJow), Düzada durak manzaraları (16. sayfa; Kemal beğenmedi).
 
+## Mağaza öne çıkan görseli (12 Aralık 2026)
+
+| Dosya | Ne | Kaynak |
+|---|---|---|
+| `docs/magaza/gorseller/google-play-one-cikan-1024x500.jpg` | Google Play öne çıkan görseli (1024 × 500): mor-sarı tente altında dondurma tezgâhı; yazısız, logosuz. Oyunun içinde yok, yalnız mağaza için | Yapay zekâ taslağı: Antigravity (Kems Ajans'ın görsel aracı), 10 Aralık 2026; iki adaydan mor tenteli olanı Kemal seçti. Kems Ajans `gece-turu-gorseller` dalı, `gorseller/2026-12-10/antigravity-is2-dk-lite-afis-2.jpg`; değiştirilmeden alındı. Başka bir oyunun görseli kullanılmadı |
+
 ## Yazı tipi
 
 | Ne | Kaynak | Lisans |

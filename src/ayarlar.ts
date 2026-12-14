@@ -788,9 +788,10 @@ export const YAS_SEVDIKLERI: Record<YasGrubu, string[]> = {
 export const YAS_EGILIM_KATI = 2; // onaylı (Kemal, 7 Aralık 2026)
 
 // ---------- Gizli deneme anahtarı (Kemal, 5 Aralık 2026) ----------
-// Ayarlar'daki sürüm satırına 7 kez dokununca sorulan kod (src/deneme.ts). Dört oyunda aynı.
-// 1.0'da kalır (Kemal, 7 Aralık 2026: gizli deneme anahtarı mağaza sürümüne kadar durur).
-export const DENEME_KODU = '4815'; // kod onaylı (Kemal, 7 Aralık 2026)
+// Ayarlar → Hakkında → Sürüm → "Deneme kodu" düğmesiyle sorulan kod (src/deneme.ts). Dört oyunda aynı.
+// Kod Kemal'in (13 Aralık 2026; önceden 4 haneli sayıydı). Kaynakta düz yazıyla durur: gerçek bir kilit
+// değil. Mağaza derlemesinde (VITE_DENEME_GIRISI=kapali) kullanılmadığı için pakete girmez.
+export const DENEME_KODU = 'komuta';
 
 // ---------- Mahalle kilidi (Kemal, 6 Kasım 2026) ----------
 // "Diğer mahalleye gitme butonuna kilit koy, toplam bir yıldız sayısını geçmeden

@@ -29,8 +29,8 @@ Not: mağazaların istediği ölçüler zamanla değişebilir; yüklemeden önce
 | `05-album.jpg` | Albüm → Lokasyon kartları | 300 bölüm geçilmiş (10 kart) |
 
 Ekranlardaki sayılar (para, yıldız, bölüm) çekim için kurulmuş deneme kaydından gelir; oyunun kendi kurallarıyla
-mümkün değerlerdir. Mağaza öne çıkan görseli (Play "feature graphic", 1024 × 500) yazı ve logo düzeni
-gerektirdiği için hazırlanmadı: Kemal'in kararı.
+mümkün değerlerdir. Mağaza öne çıkan görseli (Play "feature graphic", 1024 × 500): `google-play-one-cikan-1024x500.jpg`
+(yazısız yapay zekâ taslağı, Kemal 10 Aralık'ta seçti; ayrıntı `docs/magaza/one-cikan-gorsel.md`).
 
 ## Yeniden çekmek
 

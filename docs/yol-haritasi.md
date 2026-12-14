@@ -13,6 +13,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 13 Aralık (öneri; `ajans/deneme-kodu-iki-asama`; tasarım belgesi 0.78): **Gizli deneme girişi iki aşamalı** (Kemal: "7 kere falan basmak istemiyorum"). Sürüm satırına 7 dokunuş kalktı. Yeni yol: Ayarlar → Hakkında → **Sürüm 1.0** satırı → **Sürüm** sayfası → **Deneme kodu** düğmesi → kod alanı ve **Aç**. Kod `komuta`; yanlış kodda alan sessizce kapanır. **Mağaza paketinde giriş yok:** `npm run build:magaza` (`VITE_DENEME_GIRISI=kapali`) Sürüm satırını düz yazı yapar, kodu ve girişi pakete koymaz, sonunda denetler; web sürümü aynı. Gerçek bir kilit değil (kod kaynakta okunur). Ayrıntı `docs/deneme-girisi.md`; görüntüler `docs/ekran/deneme-girisi/`. Bilgisayarda telefon boyunda denendi; gerçek telefonda denenmedi.
 - 11 Aralık (öneri; `ajans/magaza-play-hazir`): **Google Play mağaza hazırlığı, iki hâl.** Oyun değişmedi. `docs/magaza/` altına `BENIOKU.md` (Kemal seçince ne yapılır, Play Console'da sırayla hangi ekrana ne yapıştırılır), `play-console-beyanlari.md` (uygulama erişimi, reklam, reklam kimliği, hedef kitle, haber, sağlık, devlet, finans; A reklamsız ve B ödüllü reklamlı yan yana) ve `magaza-ayarlari.md` (kategori Bulmaca ve Gündelik için ayrı hazır seçim, etiket adayları, iletişim) eklendi; veri güvenliği, yaş anketi ve açıklamaya B bölümü (uzun açıklamanın reklamlı tam metni) ve her sürüm için karakter sayıları. Kemal'in iki seçimi bekleniyor: kapalı teste A mı B mi; kategori Bulmaca mı Gündelik mi. B'de reklam ağı `[Kemal seçer]`; B'nin oyun tarafı (reklam kodu, reklamlı hukuki metin) yok. Play Console'a girilmedi, denenmedi.
 - 10 Aralık (öneri; `ajans/bant-hizi-zorluk`; tasarım belgesi 0.77): **Bant hızı zorluk eğrisinde** (Kemal: "Hız da zorluğa girsin"). Bant 1. bölümde bugünkünden %20 hızlı (tur 10 sn), 150'de %10, 270'te bugünkü hızda (12 sn), 600'de %5 yavaş (12,6 sn); arası yumuşak geçer. Sürekli Mod son bölümün hızında; Günlük Bölüm, etkinlik bölümleri, 0. bölüm aynı. Sayılar DENEME, ayar dosyasında (`bolumler.bantHizi`). Bot ölçümü (90 oyun × 4 ayar): toplam aynı (66 / 90); erken kolaylaştı (kaçan müşteri 1,1 → 0,7), geç biraz zorlaştı (15 → 12 / 30). Tablo: `docs/denemeler/bant-hizi-zorluk-2026-12-10.md`. Gerçek telefonda denenmedi.
 - 10 Aralık (öneri; `ajans/bant-hizi-denemesi`): **Bant hızı denemesi** (Kemal'in 10 Aralık sorusu). Oyun değişmedi. Oto-oyuncu 30 bölümü (erken, orta, geç dilimden 10'ar) her biri 3 kez, aynı rastgelelikle, altı bant hızında oynadı (hepsi DENEME): kazanma %80 hızda 50 / 90, %90 59, bugünkü hız 61, %110 69, %125 72, %150 74. Bant hızlanınca bu oyunda bölüm kolaylaşıyor (müşteri sabrı saniyeyle, bandın yolu turla sayılıyor; top müşteriye daha çabuk varıyor, kaçan müşteri azalıyor). Kemal'e üç seçenek; önerilen: bant hızı sabit kalsın. Tablo ve yorum: `docs/denemeler/bant-hizi-2026-12-10.md`; betik `araclar/bant-hizi-denemesi.mjs`. Gerçek telefonda denenmedi.
@@ -115,7 +116,7 @@ alttaki "Geçmiş notlar" bölümüne taşındı.
 1.0 = webde bitmiş oyun: yer tutucusuz, sayılar onaylı. Mağaza sürümü sonra.
 
 - Yapıldı (öneri, `ajans/surum-1-0`): sayılar onaylı; Sürüm "1.0"; teşekkür satırı yer tutucusu kalktı; pullar 2027'ye; belge düzeltmeleri.
-- **Kalan: Kemal'in telefon turu** (15–20 dakika; ana daldaki web adresinden; 500'den sonraki bölümler için gizli deneme anahtarı, Ayarlar → Hakkında → Sürüm satırına 7 dokunuş, kodu Kems verir):
+- **Kalan: Kemal'in telefon turu** (15–20 dakika; ana daldaki web adresinden; 500'den sonraki bölümler için gizli deneme anahtarı, Ayarlar → Hakkında → Sürüm → Deneme kodu, kod `komuta`; 0.78):
   1. Giriş ekranı: logo, düğmeler ve Aralık'ın süsü sığıyor mu; can ve para okunuyor mu.
   2. 0. ve 1.–3. bölüm: dokunma, bant, müşteri, sonuç penceresi, yıldızlar.
   3. 10. bölüm (çok zor): sandık ve kalp.
@@ -481,9 +482,10 @@ Not (5 Kasım 2026): sandık, market, altın ve yeni malzeme kazanma artık "Ner
 - Para modeli (canın gerçek parayla alınması) yayın döneminde konuşulacak.
 - Oyunun adı "DK Lite" (Kemal, 7 Aralık 2026; 0.64).
 - Mağaza adı (taslak, Kemal 9 Aralık 2026; 0.71): Türkçe "Dondurmacı Kızlar Lite", İngilizce "DK Lite Ice Cream Puzzle". Yayından önce Play'de (ve App Store'da) aynı ad var mı aranır.
+- Play öne çıkan görseli (12 Aralık 2026, öneri; `ajans/play-one-cikan-gorsel`): Kemal'in 10 Aralık'ta seçtiği mor tenteli yapay zekâ taslağı `docs/magaza/gorseller/google-play-one-cikan-1024x500.jpg` olarak girdi (1024 × 500, yazısız, kırpılmadı); ad ve logo sonra sağdaki boş alana. Kemal Play Console önizlemesinde kenar kırpılmasına bakar. Ayrıntı `docs/magaza/one-cikan-gorsel.md`.
 - Denemeye özel kolaylıklar (erime biçimi düğmesi gibi) kalkar.
-- Gizli deneme anahtarı (tasarım belgesi 0.59; Sürüm satırına 7 dokunuş, `DENEME_KODU`) 1.0'da kalır, mağaza sürümünden önce kalkar (Kemal, 7 Aralık 2026).
-- **Mağaza paketinde deneme anahtarı kapalı, kapalı test sürümü dahil** (Kemal, 10 Aralık 2026; 0.75): Play'e giden her paket anahtarsız derlenir; web deneme sürümünde kalır. Paketleme işiyle birlikte yapılır ve paket yüklenmeden önce denenir.
+- Gizli deneme anahtarı (tasarım belgesi 0.59, 0.78; Hakkında → Sürüm → Deneme kodu, `DENEME_KODU`) web deneme sürümünde kalır.
+- **Mağaza paketinde deneme anahtarı kapalı, kapalı test sürümü dahil** (Kemal, 10 Aralık 2026; 0.75): Play'e giden her paket anahtarsız derlenir; web deneme sürümünde kalır. 13 Aralık'tan beri hazır: `npm run build:magaza` anahtarsız derler ve denetler (0.78, `docs/deneme-girisi.md`); paketleme yöntemi seçilince bu komutun çıktısı kullanılır, paket yüklenmeden önce telefonda denenir.
 - Örnek oyuna benzerlik denetimi: görsel, karakter, ad, ekran düzeni birebir kopya değil.
 - Bütün yazıların ve haritanın kanon ve marka denetimi (kanonda olmayan Düzada bilgisi yok).
 - Mağaza ve dil seçenekleri: [Kemal].

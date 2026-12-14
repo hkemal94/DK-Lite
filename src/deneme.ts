@@ -1,9 +1,17 @@
 // Gizli deneme anahtarı (Kemal, 5 Aralık 2026: "deneme sürecinde bana tüm bölümler açık olsun,
-// ben olduğumu anla"; seçim "gizli deneme anahtarı"). Ayarlar'daki sürüm satırına 7 kez art arda
-// dokununca kod penceresi açılır; doğru kod girilince bu telefon "deneme" olur ve bu telefonda
-// hatırlanır. Deneme modunda bütün bölümler ve lokasyonlar kilitsiz; kazanma, yıldız, pul
-// normal işler (kilit açmak ilerlemeyi doldurmaz). Kod: src/ayarlar.ts → DENEME_KODU.
-// Mağaza sürümünden önce kalkar (yol haritası, "yayından önce").
+// ben olduğumu anla"). İki aşamalı giriş (Kemal, 13 Aralık 2026: "7 kere falan basmak istemiyorum;
+// ayarlardan bir yere girelim, onun içinde bir butona basınca şifre alanı gelsin"):
+// Ayarlar → Hakkında → Sürüm satırı → Sürüm sayfası → "Deneme kodu" düğmesi → kod alanı.
+// Doğru kod girilince bu telefon "deneme" olur ve bu telefonda hatırlanır. Deneme modunda bütün
+// bölümler ve lokasyonlar kilitsiz; kazanma, yıldız, pul normal işler. Kod: src/ayarlar.ts → DENEME_KODU.
+//
+// Mağaza sürümünde (kapalı test dahil; Kemal, 10 Aralık 2026) giriş hiç yok: derleme ayarı
+// VITE_DENEME_GIRISI=kapali (.env.magaza, `npm run build:magaza`). O derlemede Sürüm satırı düz yazıdır,
+// deneme modu telefonda kayıtlı olsa bile açılmaz; kod ve giriş paketten tamamen çıkar
+// (docs/deneme-girisi.md). Web deneme sürümünde (GitHub Pages, `npm run build`) giriş açık.
+
+// Derleme anında sabitlenir: mağaza derlemesinde false, girişin kodu pakete hiç girmez.
+export const DENEME_GIRISI: boolean = import.meta.env.VITE_DENEME_GIRISI !== 'kapali';
 
 const ANAHTAR = 'dk-lite-deneme-modu';
 
@@ -15,13 +23,14 @@ function oku(): boolean {
   }
 }
 
-let acik = typeof window !== 'undefined' ? oku() : false;
+let acik = DENEME_GIRISI && typeof window !== 'undefined' ? oku() : false;
 
 export function denemeAcikMi(): boolean {
-  return acik;
+  return DENEME_GIRISI && acik;
 }
 
 export function denemeAyarla(ac: boolean): void {
+  if (!DENEME_GIRISI) return;
   acik = ac;
   try {
     if (ac) window.localStorage.setItem(ANAHTAR, '1');
@@ -31,18 +40,7 @@ export function denemeAyarla(ac: boolean): void {
   }
 }
 
-// Sürüm satırına art arda dokunuş sayacı: dokunuşlar arası en çok DOKUNUS_ARASI ms.
-export const GEREKEN_DOKUNUS = 7;
-const DOKUNUS_ARASI = 1500;
-let sayac = 0;
-let son = 0;
-// Yedinci dokunuşta true döner (sayaç sıfırlanır).
-export function surumDokunusu(simdi = Date.now()): boolean {
-  sayac = simdi - son <= DOKUNUS_ARASI ? sayac + 1 : 1;
-  son = simdi;
-  if (sayac >= GEREKEN_DOKUNUS) {
-    sayac = 0;
-    return true;
-  }
-  return false;
+// Girilen kod doğru mu: büyük-küçük harf ve baştaki, sondaki boşluk önemsiz.
+export function denemeKoduDogruMu(girilen: string, kod: string): boolean {
+  return DENEME_GIRISI && girilen.trim().toLocaleLowerCase('tr-TR') === kod.toLocaleLowerCase('tr-TR');
 }
