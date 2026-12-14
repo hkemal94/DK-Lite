@@ -13,14 +13,16 @@ import './stil.css';
 import { Oyun } from './oyun';
 import { dilAl } from './dil';
 import { muzikGuncelle } from './ses';
+import { denetimAdresi } from './denetim';
 
 document.documentElement.lang = dilAl();
 
 const kok = document.getElementById('kok');
 if (kok) {
   const oyun = new Oyun(kok);
-  // Ekran denetimi (araclar/ekran-denetimi.cjs) yalnız "?denetim" adresinde oyuna erişir.
-  if (location.search.includes('denetim')) (window as unknown as { dkLite: Oyun }).dkLite = oyun;
+  // Ekran denetimi (araclar/ekran-denetimi.cjs) yalnız "?denetim" adresinde oyuna erişir;
+  // mağaza derlemesinde bu satır paketten çıkar (src/denetim.ts).
+  if (denetimAdresi()) (window as unknown as { dkLite: Oyun }).dkLite = oyun;
 }
 // iPhone'da düğmenin basılı görünümü (:active) ancak sayfada bir dokunma dinleyicisi
 // varsa çalışır; bu boş dinleyici yalnız onu açar, hiçbir şey yapmaz.
