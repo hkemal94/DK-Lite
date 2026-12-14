@@ -30,6 +30,13 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.82 Küçük ekran düzeltmeleri: çentik payı, Albüm kartları, uzun kostüm adı (14 Aralık 2026; öneri, `ajans/kucuk-ekran`)
+
+- **Çentikli telefon:** oyun artık ekranın kamera / çentik payının ve alttaki çubuk payının içinde durur (sayfada `viewport-fit=cover` zaten vardı; payları kullanan kural eksikti). Çentiğin arkasındaki şerit koyu mor, alttaki pay zeminin rengi. Çentiksiz telefonda hiçbir şey değişmez.
+- **Albüm → Kartlar:** kartın boyu ekranın boyuna göre; 390×844'te 20 kart kaydırmadan sığar, kart kısalınca içindeki yazı ve simgeler küçük telefondaki gibi küçülür. Sığmayan telefonda ızgara kayar, alt kenarı hafifçe solar (kart yarıda kesik görünmez).
+- **Mağaza → Kostüm:** ad yazısı biraz küçüldü (10,5 px); "Maraş dondurmacısı" kartın kenarına dayanmıyor (360×640'ta iki yanda 6 px).
+- Önce / sonra görüntüleri `docs/ekran/kucuk-ekran/` (çentik tarayıcıda taklit edildi: 390×844'te 47 px, 360×640'ta 24 px). Gerçek çentikli telefonda denenmedi.
+
 ### 0.81 Ödüllü reklam oyunda: dört ödül düğmesi, onay formu (14 Aralık 2026; öneri, `ajans/odullu-reklam-kod`)
 
 - **Dört ödül düğmesi** (0.79): (1) **yardımcı**: alttaki şeritte sayısı 0 olan yardımcının köşesinde küçük reklam işareti; basınca reklam, sonuna kadar izlenince o yardımcıdan 1 gelir ve hemen kullanılır (bölümde her yardımcıdan en çok 1 kuralı aynı); (2) **para**: Mağaza'da paranın yanında "+25" düğmesi; (3) **can**: "Can yok" penceresinde "Tamam"ın yanında "+1 can" (yalnız can 5'in altındayken; reklamla gelen can en çok 5'e çıkar, hediye sayılmaz); (4) **ikinci şans**: "Hamle bitti" penceresinde elinde "+5 hamle" yoksa "+5 hamle" düğmesi (bölümde bir kez).
