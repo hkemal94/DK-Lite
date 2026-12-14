@@ -13,6 +13,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 14 Aralık (öneri; `ajans/pullar-2027-q2-q3`; tasarım belgesi 0.83): **2027'nin 2. ve 3. çeyrek pulları oyunda.** Albüm → Pullar'da Nisan, Mayıs, Haziran ve Temmuz, Ağustos, Eylül 2027 ile iki çeyreğin büyük pulu artık boş çerçeve değil, gerçek pul (kazanılınca resimli, kazanılmamışken siluet); Günlük Bölüm takviminin altındaki ayın pulu ve "Ayın pulu!" / "Büyük pul!" pencereleri de bu pulları gösterir. 2027'nin 16 pulunun hepsi oyunda. Görseller 1. çeyrek pullarıyla aynı işlemden geçti; lisans satırı eklendi. Ekran denetimine 3 durum. Görüntüler: `docs/ekran/pullar-2027-q2-q3/`. Gerçek telefonda denenmedi.
 - 14 Aralık (öneri; `ajans/kucuk-ekran`; tasarım belgesi 0.82): **Küçük ekran hataları.** Çentikli telefonda oyun çentiğin altında başlar (üst şerit, ayar düğmesi, pencere başlıkları çentiğe girmez); Albüm → Kartlar 390×844'te kaydırmadan sığar, küçük telefonda alt kenar solarak kayar; Mağaza'da "Maraş dondurmacısı" kartın kenarına dayanmıyor. Önce / sonra görüntüleri `docs/ekran/kucuk-ekran/` (390×844, 360×640; çentik tarayıcıda taklit). Gerçek çentikli telefonda denenmedi.
 - 14 Aralık (öneri; `ajans/odullu-reklam-kod`; tasarım belgesi 0.81): **Ödüllü reklam oyunda.** Dört ödül düğmesi: alttaki şeritte sayısı 0 olan yardımcının köşesinde reklam işareti (1 yardımcı, hemen kullanılır), Mağaza'da paranın yanında "+25", "Can yok" penceresinde "+1 can", "Hamle bitti"de elinde "+5 hamle" yoksa "+5 hamle" (bölümde bir kez). Sınırlar ayar dosyasında DENEME (`reklam`; günde 3/3/3/5, arada 5/5/15/0 dk). Play paketinde AdMob, açılışta AB onay formu (UMP), gerektiğinde Ayarlar → Hakkında → "Gizlilik seçenekleri"; web'de reklam yok, aynı düğmeler reklamsız ödül verir. Geliştirmede ve web'de Google'ın test kimlikleri; gerçek kimlikler yalnız mağaza paketinde (`.env.magaza`, Android `bundleRelease`), iki derlemenin sonunda `araclar/reklam-denetimi.mjs` denetler. Web sürümünde ekranlar denendi (390×844, 360×640); **gerçek telefonda reklam ve onay formu denenmedi**, Android paketi bu dalla üretilmedi.
 - 14 Aralık (öneri; `ajans/play-paketi`; tasarım belgesi 0.80): **Google Play paketi ve mağaza girişi.** Oyun ekranı değişmedi. Android paketi **Capacitor 9** ile (AdMob ödüllü reklam yerel kütüphane ister, TWA'da çalışmaz): paket adı `company.kems.dklite`, sürüm 1.0.0 (1), dikey, tam ekran, ikon ve mor açılış ekranı; pakete mağaza derlemesi girer (deneme girişi ve `?denetim` yok). GitHub'da elle çalışan "Android paketi" iş akışı `.aab` üretir; yükleme anahtarı GitHub Secrets'ta (Kol bir kez koyar), yoksa paket imzasız çıkar ve özet söyler. Bilgisayarda `.aab` üretildi (6,96 MB; deneme anahtarıyla imza da denendi); telefonda açılmadı, GitHub'daki iş akışı çalıştırılmadı. Play'e girilecek her şey tek yerde `docs/magaza/magaza-girisi.md` (ad, kısa ve uzun açıklama TR/EN reklamlı hâliyle, kontrol tablosu, gizlilik adresi kems.company); Play ekran görüntüleri yeniden çekildi (6 TR, 6 EN, 1080 × 1920); Play ikonu 512 kenarsız. `kapali-test.md` "Düzada Games" hesabına ve pakete göre sıralandı; "Sağlayıcı hakkında" notu. Reklam kodu ayrı PR.
@@ -134,7 +135,7 @@ alttaki "Geçmiş notlar" bölümüne taşındı.
   10. Ayarlar: titreşim (dokununca, müşteri tamamlanınca, kazanınca), Yazı boyu "Büyük", Animasyonları azalt, dil; Hakkında → Sürüm "1.0", hukuki metinler; "Deneme tarihi" ile başka aya geçince tema.
   11. Ana ekrana ekle: ikon ve "DK Lite" adıyla tam ekran (iPhone ve Android ayrı).
 - Takılan olursa yalnız o grubun sayısı değişir.
-- Ayrıca kalan: Nisan–Eylül 2027 pulları (İllüstratör çizer, Kemal onaylar; Ocak–Mart 9 Aralık'ta girdi). Dini bayram teyidi ve 2028'in özel günleri geldi (8 Aralık).
+- Ayrıca kalan: 2027 pulları tamam (Nisan–Eylül 14 Aralık'ta girdi). Dini bayram teyidi ve 2028'in özel günleri geldi (8 Aralık).
 
 ## Bölüm bölüm
 
@@ -506,7 +507,6 @@ Açık:
 - Ana sayfa arka planları nasıl dönsün: hep A (C ve D yedek, şimdiki), her ay sırayla ya da etkinliklere göre (0.70).
 - Galibiyet serisi afişinin süresi: 1,8 sn DENEME (0.70).
 - Etkinliğin kostüm ödülü için çizim (0.63).
-- Nisan–Eylül 2027 pulları (0.64; Ocak–Mart 9 Aralık'ta girdi, 0.73).
 - Gerçek parayla can satışı: fiyat, paket, mağaza (yayın döneminde).
 - Açıklama, fikir notları, karakter adları, ürün adları; müzik.
 - Google Play (14 Aralık'ta kapandı: kapalı teste ödüllü reklamlı sürüm, kategori Bulmaca, ağ AdMob, dört ödül, PG, app-ads.txt kems.company'de, veri sorumlusu H. Kemal Gündoğdu (Kems Company)). AdMob kuruldu (14 Aralık; bireysel hesap, uygulama ve dört ödüllü birim; kimlikler `docs/magaza/admob-adimlari.md`). Açık: Kemal AdMob ödeme profilini girer; DENEME sınırların onayı; Türkiye'de reklam onayı ve metinlerin hukuki kontrolü; reklam kodu 14 Aralık'ta öneri PR'ında (0.81); telefonda test reklamlarıyla deneme; AB onayını reddeden oyuncuda düğmenin davranışı.
