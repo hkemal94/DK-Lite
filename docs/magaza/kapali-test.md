@@ -4,6 +4,11 @@
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 10 Aralık 2026 (`ajans/magaza-kapali-test`); Kemal'in cevapları aynı gün işlendi
 (`ajans/kemal-10-aralik`).
 
+**14 Aralık 2026 güncellemesi** (`ajans/play-paketi`): Play hesabı **"Düzada Games"** (kişisel hesap). Kimlik ve adres
+incelemesi sürüyor, sonra telefon doğrulaması; **hesap onaylanmadan uygulama oluşturulamıyor**. Paketleme yöntemi
+seçildi: **Capacitor** (`android-paketi.md`). Tacir (satıcı) beyanı yapıldı (aşağıda "Sağlayıcı hakkında"). Tam sıra:
+aşağıda "Sıra (14 Aralık)".
+
 Bilinen (Kemal): kapalı test çevreden **15 kişiyle**, davet **Google Grubu** ile. Play hesabı **yeni kişisel hesap**;
 gizli deneme anahtarı kapalı test sürümünde **yok**; geri bildirim **destek e-postası ve Play'in özel geri bildirimi**
 (10 Aralık 2026; aşağıda "Kemal'in cevapları").
@@ -23,13 +28,14 @@ Kaynak: https://support.google.com/googleplay/android-developer/answer/14151465
 
 ## Önce bitmesi gerekenler (sırayla)
 
-1. **Mağaza sürümü paketlenmeli.** Oyun bugün yalnız web'de çalışıyor; Play bir uygulama paketi (`.aab`) ister.
-   Paketleme yöntemi henüz seçilmedi (yol haritası, "Yayından önce"). Bu adım bitmeden kapalı test açılamaz.
+1. **Mağaza sürümü paketlenmeli.** Play bir uygulama paketi (`.aab`) ister. 14 Aralık'tan beri hazır: Capacitor,
+   GitHub'daki "Android paketi" iş akışı paketi üretir (`android-paketi.md`); Play'e yüklemek için yükleme anahtarı
+   bir kez GitHub Secrets'a konur (Kol yapar).
 2. **Gizli deneme anahtarı mağaza paketinde kapalı, kapalı test sürümü dahil** (Kemal, 10 Aralık 2026; 7 Aralık'ta
    "mağaza sürümünden önce kalkar" demişti). Play'e giden her paket (kapalı test, üretim) anahtarsız derlenir: Sürüm
    satırına 7 dokunuş kod penceresini açmaz, bütün bölümler kilitsiz olmaz. Web deneme sürümünde (GitHub Pages adresi)
-   anahtar kalır; Kemal ve Kems ileri bölümleri orada dener. Bugün kodda paketleme yok, oyun değişmedi; paketleme
-   yöntemi seçilince bu ayrım o işle birlikte yapılır ve paket yüklenmeden önce denenir.
+   anahtar kalır; Kemal ve Kems ileri bölümleri orada dener. Android paketine `npm run build:magaza` çıktısı girer (14 Aralık, `android-paketi.md`); paket yüklenmeden önce
+   telefonda denenir.
 3. **Play Console'un "Uygulamanızı ayarlayın" listesi:** gizlilik politikası adresi, uygulama erişimi (giriş yok),
    reklam (A reklamsız: yok; B ödüllü reklamlı: var), reklam kimliği, yaş anketi, hedef kitle, veri güvenliği formu,
    haber, sağlık, devlet, finans, kategori. Taslak cevaplar iki hâl için hazır (11 Aralık 2026): sıra ve dosyalar
@@ -38,6 +44,29 @@ Kaynak: https://support.google.com/googleplay/android-developer/answer/14151465
 4. **Mağaza girişi:** kısa ve uzun açıklama (`aciklama-taslak.md`), ikon (`public/ikon/` 512), ekran görüntüleri
    (`gorseller/google-play-1080x1920/`), öne çıkan görsel 1024 × 500 (taslağı ayrı onayda). Kapalı testin sayfasını
    yalnız test kullanıcıları görür; yine de Play bu alanları ister.
+
+## Sıra (14 Aralık; Kol ya da Kemal yapar)
+
+1. **Play hesabı onayı:** "Düzada Games" kimlik ve adres incelemesi → telefon doğrulaması. Onay gelmeden aşağıdakiler yapılamaz.
+2. **Yükleme anahtarı** (onayı beklemeden yapılabilir): `android-paketi.md` → "Yükleme anahtarı"; GitHub → Actions →
+   "Android paketi" → özette "İmzalı" yazmalı.
+3. **Uygulama oluştur:** `magaza-ayarlari.md` → 4 (ad "Dondurmacı Kızlar Lite", Türkçe, oyun, ücretsiz).
+4. **Uygulama içeriği ve mağaza girişi:** `BENIOKU.md` → 2–4 (B sütunu); metin ve görseller `magaza-girisi.md`.
+5. **Kapalı test kanalı → Sürüm oluştur → Play App Signing:** "Google tarafından oluşturulan anahtar" seçilir, `.aab`
+   yüklenir (`android-paketi.md` → "Play App Signing ve ilk yükleme").
+6. **Google Grubu → 15 kişi → katılım bağlantısı → 14 gün:** aşağıdaki "Adımlar" 1–8.
+7. **Üretim erişimi başvurusu:** 14 günden sonra (aşağıda 9).
+
+Not: ödüllü reklam kodu henüz oyunda yok (ayrı PR). Kapalı teste reklamlı sürüm girecek (0.79); reklam PR'ı birleşip
+paket yeniden üretilmeden yüklenen paket reklamsız olur. Reklamsız bir ilk paketle test başlarsa, reklamlı sürüm aynı
+kanala yeni sürüm olarak yüklenir; test kullanıcıları yeniden katılmaz, 14 gün sürer.
+
+## Sağlayıcı hakkında (tacir beyanı)
+
+Tacir beyanı yapıldığı için mağaza sayfasında **"Sağlayıcı hakkında"** bölümünde hesaptaki **ad, adres ve telefon**
+herkese görünür (kapalı testte sayfayı yalnız test kullanıcıları görür; herkese açılınca herkes görür). Kemal ileride
+**sanal ofis adresi ve ayrı bir telefon hattı** düşünüyor; değişiklik Play Console'un hesap ayarlarından yapılır,
+Google yeniden doğrulama isteyebilir. Bu bilgiler depoya yazılmaz.
 
 ## Adımlar (Kemal yapar)
 
@@ -90,5 +119,5 @@ e-postasına yazabilirsin." İngilizcesi: "First closed test build. Please send 
 
 ## Ne denenmedi
 
-Play Console'a girilmedi, grup açılmadı, paket yok; adımlar Google'ın yardım sayfasından ve Play Console'un bilinen
+Play Console'a girilmedi, grup açılmadı; paket iş akışı hazır ama GitHub'da çalıştırılmadı; adımlar Google'ın yardım sayfasından ve Play Console'un bilinen
 menülerinden yazıldı. Menü adları Türkçe arayüzde biraz farklı görünebilir.

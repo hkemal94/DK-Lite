@@ -9,6 +9,8 @@ yalnız o hâlin satırları uygulanır.
 1. **Kapalı teste hangi sürüm:** **A = reklamsız 1.0** ya da **B = ödüllü reklamlı sürüm**.
 2. **Kategori:** **Bulmaca** ya da **Gündelik**.
 
+**14 Aralık 2026 (`ajans/play-paketi`):** Android paketi (Capacitor) `android-paketi.md`; Play'e girilecek ad, açıklama ve görseller tek yerde `magaza-girisi.md`; hesap onayından sonraki sıra `kapali-test.md` → "Sıra (14 Aralık)".
+
 **Kemal seçti (14 Aralık 2026):** kapalı teste **B** (ödüllü reklamlı), kategori **Bulmaca**, reklam ağı **AdMob**.
 AdMob rehberi ve AdMob'a göre hazırlanan reklamlı metinler: `admob-adimlari.md`, `veri-guvenligi-reklamli.md`,
 `gizlilik-politikasi-reklamli.md`, `kullanim-kosullari-reklamli.md`, `kvkk-aydinlatma-reklamli.md`. **AdMob kuruldu (14 Aralık;
@@ -48,7 +50,7 @@ A seçilirse bu adımlar yok; yalnız mağaza paketi (aşağıda 0. adım) gerek
 
 ## Play Console'da sırayla (kopyala, yapıştır)
 
-**0. Önce:** mağaza paketi (`.aab`) hazır olmalı; paketleme yöntemi henüz seçilmedi (`kapali-test.md`). Paket yoksa
+**0. Önce:** mağaza paketi (`.aab`) hazır olmalı; yöntem Capacitor, üretimi `android-paketi.md` (14 Aralık). Paket yoksa
 aşağıdaki 1–4 yine girilebilir, ama sürüm yüklenemez.
 
 **1. Uygulama oluştur** (Play Console ana sayfa → "Uygulama oluştur")

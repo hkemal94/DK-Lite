@@ -30,6 +30,12 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.80 Android paketi: Capacitor (14 Aralık 2026; öneri, `ajans/play-paketi`)
+
+- **Yöntem Capacitor** (TWA değil): ödüllü reklam AdMob ile (0.79) yerel reklam kütüphanesi ister, TWA'da çalışmaz. Oyunun mağaza derlemesi (`npm run build:magaza`; deneme girişi ve `?denetim` kapısı yok) paketin içine girer, internetsiz açılır. Capacitor 9 (reklam eklentisi `@capacitor-community/admob` 9.x onu istiyor).
+- Paket adı `company.kems.dklite`, sürüm 1.0.0 (1); dikey, tam ekran (durum ve gezinme çubuğu gizli), ikon ve mor açılış ekranı web bildirgesinden. Telefondaki ad "DK Lite", mağaza adı "Dondurmacı Kızlar Lite" (0.71).
+- Paket GitHub'daki "Android paketi" iş akışıyla üretilir; Play App Signing, yükleme anahtarı GitHub Secrets'ta (ajans görmez). Reklam kodu ve manifestteki AdMob kimliği ayrı PR. Ayrıntı `docs/magaza/android-paketi.md`.
+
 ### 0.79 Para modeli: ödüllü reklam, dört ödül; veri sorumlusu (Kemal, 14 Aralık 2026; öneri, `ajans/admob-hazirlik`)
 
 - **Para modeli** (önceden "yayın döneminde" diye açıktı): oyun ücretsiz; **yalnız isteğe bağlı ödüllü reklam**, zorunlu reklam yok; ağ AdMob (hesap kuruldu, 14 Aralık: bireysel hesap, uygulama "Dondurmacı Kızlar Lite" ve dört ödüllü reklam birimi; kimlikler `docs/magaza/admob-adimlari.md` → "AdMob kimlikleri"; Kemal ödeme profilini girecek; geliştirmede ve web'de Google'ın test birimleri, gerçek kimlikler yalnız mağaza paketinde); 13 yaş ve üstü; web'de reklam yok, ödül reklamsız; kapalı teste ödüllü reklamlı sürüm.

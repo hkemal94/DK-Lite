@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">DK Lite</string>
+    <string name="title_activity_main">DK Lite</string>
+    <string name="package_name">company.kems.dklite</string>
+    <string name="custom_url_scheme">company.kems.dklite</string>
+</resources>
