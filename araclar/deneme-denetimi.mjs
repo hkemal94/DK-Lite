@@ -19,6 +19,8 @@ if (!kod) {
 }
 // Pakette bulunmaması gerekenler: kodun kendisi ve girişin ekrandaki parçalarının kimlikleri.
 const ARANANLAR = [`"${kod}"`, `'${kod}'`, `\`${kod}\``, 'deneme-kodu-dugme', 'deneme-kodu-ac', 'surum-kutu'];
+// Ekran denetimi kapısı ("?denetim" adresi, src/denetim.ts; 14 Aralık 2026): mağaza paketinde olmamalı.
+const KAPI_ARANANLAR = ['"denetim"', "'denetim'", '`denetim`', '.dkLite='];
 
 function dosyalar(klasor) {
   const liste = [];
@@ -31,12 +33,13 @@ function dosyalar(klasor) {
 }
 
 const bulunan = [];
+const kapi = [];
 for (const yol of dosyalar(DIST)) {
   const ic = readFileSync(yol, 'utf8');
   for (const a of ARANANLAR) if (ic.includes(a)) bulunan.push(`${yol.slice(KOK.length + 1)}: ${a}`);
+  for (const a of KAPI_ARANANLAR) if (ic.includes(a)) kapi.push(`${yol.slice(KOK.length + 1)}: ${a}`);
 }
-if (bulunan.length) {
-  console.error('deneme-denetimi: mağaza paketinde gizli deneme girişi kalmış:\n  ' + bulunan.join('\n  '));
-  process.exit(1);
-}
-console.log('Mağaza paketinde deneme girişi yok');
+if (bulunan.length) console.error('deneme-denetimi: mağaza paketinde gizli deneme girişi kalmış:\n  ' + bulunan.join('\n  '));
+if (kapi.length) console.error('deneme-denetimi: mağaza paketinde ekran denetimi kapısı kalmış:\n  ' + kapi.join('\n  '));
+if (bulunan.length || kapi.length) process.exit(1);
+console.log('Mağaza paketinde deneme girişi ve ekran denetimi kapısı yok');

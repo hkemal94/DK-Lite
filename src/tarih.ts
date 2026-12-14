@@ -5,15 +5,13 @@
 // - Deneme modu açıkken (gizli deneme anahtarı, src/deneme.ts): Ayarlar'daki "Deneme tarihi" satırı
 //   tarihi bu telefonda saklar; "Bugün" düğmesi taklidi kaldırır.
 // - Ekran denetimi adresinde ("?denetim"): adresteki "tarih=YYYY-AA-GG" ya da aynı saklı tarih.
+//   Mağaza derlemesinde bu kapı yok (src/denetim.ts).
 // Taklit yalnız günü değiştirir; saat, can dolumu ve süreler gerçek saatle işler.
 import { denemeAcikMi } from './deneme';
+import { denetimAdresi } from './denetim';
 
 const ANAHTAR = 'dk-lite-deneme-tarih';
 const BICIM = /^\d{4}-\d{2}-\d{2}$/;
-
-function denetimAdresi(): boolean {
-  return typeof location !== 'undefined' && location.search.includes('denetim');
-}
 
 // Taklit edilen tarih ("YYYY-AA-GG") ya da yoksa ''.
 export function taklitTarih(): string {
