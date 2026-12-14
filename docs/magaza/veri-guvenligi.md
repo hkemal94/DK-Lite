@@ -38,7 +38,7 @@ Mağaza sürümünde oyun dosyaları uygulamanın içinde gelirse bu not kalkar;
 | (Hayır denince) Veri türleri, amaç, paylaşım soruları | Sorulmaz | — |
 | Veriler aktarım sırasında şifreleniyor mu? | Sorulmaz (veri toplanmıyor) | Web sürümü HTTPS ile açılıyor; bilgi olarak. |
 | Kullanıcı verilerinin silinmesini isteyebilir mi? | Sorulmaz (veri toplanmıyor) | Kayıtlar telefonda; uygulama silinince ya da uygulamanın verisi temizlenince gider. |
-| Gizlilik politikası adresi (zorunlu) | `https://hkemal94.github.io/DK-Lite/gizlilik.html` | Taslak hâliyle yayında (ana dala birleşince). Hukuki kontrol ve `[Kemal: veri sorumlusu]` doldurulmadan mağazaya gönderilmemeli. |
+| Gizlilik politikası adresi (zorunlu) | `https://hkemal94.github.io/DK-Lite/gizlilik.html` | Taslak hâliyle yayında (ana dala birleşince). Hukuki kontrol bitmeden mağazaya gönderilmemeli (veri sorumlusu doldu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company, 14 Aralık 2026). |
 | Hesap oluşturma var mı? | **Hayır** | Hesap yok. |
 | Reklam içeriyor mu? (Uygulama içeriği → Reklamlar) | **Hayır** | Reklam kodu yok. |
 | Uygulama içi satın alma | **Yok** | Mağaza ve para oyun içi, yalnız oynayarak kazanılır; gerçek ödeme yok. Gerçek parayla can satışı ileride düşünülüyor (tasarım belgesi 7. bölüm); gelirse bu cevap değişir. |
@@ -47,7 +47,7 @@ Play Console'da ayrıca doldurulacak, **Kemal'in kararı** olan yerler (bu belge
 - **Hedef kitle ve içerik** (hangi yaş grupları): önerilen **13 yaş ve üstü** (Kemal, 9 Aralık 2026: ödüllü reklam
   raporu önerildiği gibi onaylandı; ayrıntı `play-console-beyanlari.md` → 6). 13 yaş altı seçilirse Aileler politikası
   devreye girer (ek kurallar); beyanı Kemal yapar.
-- **Veri sorumlusu / geliştirici adı, adresi, iletişim e-postası:** `[Kemal: veri sorumlusu]`, contact@kems.company.
+- **Veri sorumlusu / geliştirici adı, adresi, iletişim e-postası:** H. Kemal Gündoğdu (Kems Company) · contact@kems.company (Kemal, 14 Aralık 2026).
 
 ## A · App Store · "App Privacy" (Gizlilik etiketi)
 
@@ -63,7 +63,7 @@ Play Console'da ayrıca doldurulacak, **Kemal'in kararı** olan yerler (bu belge
 
 1. Paketleme yöntemi seçilince bu belgenin yeniden denetlenmesi (yukarıdaki uyarı).
 2. Hedef yaş grubu (Play) ve "Çocuklar için" kategorisi (App Store) kararı.
-3. Veri sorumlusu ve destek e-postası; hukuki metinlerin kontrolü.
+3. Hukuki metinlerin kontrolü (veri sorumlusu ve destek e-postası 14 Aralık'ta doldu).
 4. Formu kendi hesabından doldurmak (ajans mağaza hesabına girmez, göndermez).
 
 ---
@@ -106,9 +106,9 @@ Uygulama içi satın alma B'de de **yok** (yalnız reklam).
 ### B · Gizlilik politikası ve hukuki metinler
 
 Bugünkü gizlilik, koşullar ve KVKK metni "reklam yok, veri dışarı gitmez" diyor; B'de **yeniden yazılmalı**: reklam
-ağının adı ve gizlilik bağlantısı, reklam kimliği, kişiselleştirilmiş reklamı kapatma yolu. `[Kemal: veri sorumlusu]`
-yine Kemal'in. Bu iş ayrı (ajansın iş listesinde: mağaza sürümü hukuki metinleri reklamlı, veri sorumlusu adı gelince);
-bu dalda metinlere dokunulmadı.
+ağının adı ve gizlilik bağlantısı, reklam kimliği, kişiselleştirilmiş reklamı kapatma yolu. Veri sorumlusu:
+H. Kemal Gündoğdu (Kems Company) · contact@kems.company (Kemal, 14 Aralık 2026). Reklamlı taslaklar hazır (14 Aralık 2026):
+`gizlilik-politikasi-reklamli.md`, `kullanim-kosullari-reklamli.md`, `kvkk-aydinlatma-reklamli.md`; oyuna reklam koduyla girer.
 
 ### B · App Store
 

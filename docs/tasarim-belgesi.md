@@ -30,6 +30,15 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.79 Para modeli: ödüllü reklam, dört ödül; veri sorumlusu (Kemal, 14 Aralık 2026; öneri, `ajans/admob-hazirlik`)
+
+- **Para modeli** (önceden "yayın döneminde" diye açıktı): oyun ücretsiz; **yalnız isteğe bağlı ödüllü reklam**, zorunlu reklam yok; ağ AdMob (hesap kuruldu, 14 Aralık: bireysel hesap, uygulama "Dondurmacı Kızlar Lite" ve dört ödüllü reklam birimi; kimlikler `docs/magaza/admob-adimlari.md` → "AdMob kimlikleri"; Kemal ödeme profilini girecek; geliştirmede ve web'de Google'ın test birimleri, gerçek kimlikler yalnız mağaza paketinde); 13 yaş ve üstü; web'de reklam yok, ödül reklamsız; kapalı teste ödüllü reklamlı sürüm.
+- **Dört ödül, dört ayrı reklam** (Kemal: "hepsini kazanabilsin, hepsi için izleyebilsin"): **1 yardımcı**, **para**, **1 can**, **ikinci şans: hamle bitince +5 hamle** (5 onaylı). Oyuncu dördünü de ayrı ayrı alabilir. İlk taslaktaki "günlük ödülü ikiye katla" ve "ek ipucu / geri al" kalktı; Günlük Ödül penceresi aynı.
+- **Sınırlar DENEME** (ajansın önerisi; Kemal onaylayınca kesinleşir; gerekçeler `docs/magaza/admob-adimlari.md` → "Ödüller"): yardımcı günde 3, arada 5 dk; para 25 (günlük ödülün parası kadar), günde 3, arada 5 dk; can günde 3, arada 15 dk (can dolum süresi), yalnız can 5'in altındayken; +5 hamle bölümde 1 kez, günde 5, bekleme yok.
+- **Reklam içerik sınıfı PG**; **app-ads.txt** kems.company'nin kökünde (Kems-Ajans deposunda `site/kems-company/app-ads.txt`; satır geldi, 14 Aralık: `google.com, pub-7268362769237824, DIRECT, f08c47fec0942fa0`).
+- **Veri sorumlusu:** "H. Kemal Gündoğdu (Kems Company) · contact@kems.company" (destek e-postası da aynı; Kems Company kayıtlı şirket değil, Kemal bireysel geliştirici: düzeltme, 14 Aralık). Oyundaki gizlilik, koşullar ve KVKK metinlerinde (`src/veri/hukuki.json`) ve herkese açık sayfalarda yer tutucunun yerine geçti; reklamlı taslaklarda da. Hukuki kontrol hâlâ bekliyor.
+- Oyunda reklam kodu yok; bu adım yalnız belge ve hukuki metindeki tek satır. Reklam kodu ayrı PR (paketleme yönteminden sonra).
+
 ### 0.78 Gizli deneme girişi iki aşamalı; mağaza derlemesinde yok (Kemal, 13 Aralık 2026; öneri, `ajans/deneme-kodu-iki-asama`)
 
 - Kemal'in isteği (13 Aralık soru turu): "7 kere falan basmak istemiyorum. Bulması 2 aşamalı olsun: ayarlardan bir yere girelim, onun içinde bir butona basınca şifre alanı gelsin, orada da basit bir şifre olsun." Kod **komuta** (Kemal; önceki 4 haneli kodun yerine). 0.59'daki 7 dokunuş kalktı.
@@ -1354,7 +1363,7 @@ Oyuncu bölümün nerede olduğunu üst şeritten görür (3. pakette denendi):
 
 ### 4.1 Sonra (ilk sürümde yok; sırası Kemal'le)
 
-- Can sistemi: geldi (0.26). Para modeli (canın parayla alınması gibi) yayın döneminde.
+- Can sistemi: geldi (0.26). Para modeli: ödüllü reklam, dört ödül (14 Aralık 2026, 0.79).
 - Lig.
 - Festival.
 - Sandık.
@@ -1411,7 +1420,7 @@ Açık:
 - **Renk körlüğü** (çıkışa hazırlık, 0.65): toplar yalnız renkle ayrılıyor (harfler 0.15'te kalktı). Seçenekler: (a) her çeşide küçük bir şekil ya da desen (her zaman görünür), (b) Ayarlar'da "Renk körlüğü desteği" açılınca görünen şekil/desen, (c) şimdilik yok. Şekil ve desenin kendisi Kemal'in.
 - **Tarayıcı yakınlaştırması** (0.65): çıkış listesi "yakınlaştırma kapalıysa açılsın" diyor; 0.42'de Kemal iPhone'da oyun büyüdüğü için kapattırmıştı. Oyunda kapalı kaldı; açılsın mı, yoksa yalnız "Yazı boyu: Büyük" yeter mi?
 - **Mağaza taslakları** (0.67, `docs/magaza/`): açıklamanın onayı; App Store alt başlık, anahtar kelimeler, kategori; hedef yaş grubu ve "çocuklar için" kategorisi; 20. lokasyonun adı "Sade Meyhane" yaş anketinde "alkole gönderme" sayılsın mı (oyunda alkol gösterilmiyor; taslak "Hayır" diyor); Play öne çıkan görseli (1024×500).
-- **Hukuki metinler** (0.65): veri sorumlusu (ad, adres, iletişim) ve destek e-postası; metinlerin hukuki kontrolü; emeği geçenler listesi.
+- **Hukuki metinler** (0.65): metinlerin hukuki kontrolü (veri sorumlusu ve destek e-postası 14 Aralık 2026'da doldu, 0.79); emeği geçenler listesi.
 - **Günlük Ödül'e giriş ekranından erişim** (0.65, sade menü): ✕ ile kapatılan ödül bugün giriş ekranına dönünce ya da oyun yeniden açılınca yine gelir; giriş ekranında onu elle açan bir yer yok. (a) böyle kalsın, (b) giriş ekranına küçük bir rozet ya da düğme (yeri ve görünüşü Kemal'in), (c) dişlinin yanında küçük işaret.
 - **Ses dosyaları** (0.65): dokunma, eşleşme, kazanma sesleri ve müzik nereden gelecek (altyapı hazır, listeler boş).
 - **Nisan–Eylül 2027 pulları:** çizilmedi (İllüstratör); Kemal onaylayınca girer (0.64). Ocak–Mart 2027 pulları 9 Aralık 2026'da girdi (0.73).
