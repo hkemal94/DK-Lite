@@ -69,7 +69,8 @@
    "ekran-goruntuleri": {
     "durum": "taslak",
     "kanit": "docs/magaza/gorseller/README.md",
-    "not": "TR ve EN taslak; mağazaya yüklenmedi."
+    "not": "TR ve EN taslak; App Store görüntüleri 15 Aralık'ta tek tip Lite rozetiyle yeniden çekildi (#116). Mağazaya yüklenmedi.",
+    "tarih": "2026-12-15"
    },
    "one-cikan-gorsel": {
     "durum": "taslak",
