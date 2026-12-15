@@ -14,6 +14,7 @@
 //   node araclar/ekran-denetimi.cjs            (sorun varsa çıkış kodu 1)
 //   DURUM='^giris$|seri-afisi' node araclar/ekran-denetimi.cjs   (yalnız adı bu düzene uyan durumlar; 9 Aralık 2026)
 //   ADRES='http://localhost:4173/?denetim&arkaPlan=c' …        (ana sayfa yedek arka planıyla; varsayılan A)
+//   DIL='pt' node araclar/ekran-denetimi.cjs                     (yalnız Portekizce; 15 Aralık 2026)
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -22,12 +23,14 @@ const path = require('path');
 const SON = require('../src/veri/oyun-ayarlari.json').bolumSayisi;
 const ADRES = process.env.ADRES || 'http://localhost:4173/?denetim';
 const CIKTI = path.join(__dirname, '..', 'denetim-ciktisi');
-// Her durum iki dilde de denetlenir (Türkçe, İngilizce; 9 Kasım).
-const DILLER = ['tr', 'en'];
+// Her durum üç dilde denetlenir (Türkçe, İngilizce; 9 Kasım; Portekizce · Brezilya, 15 Aralık 2026).
+// Yalnız bazı diller: DIL='pt' ya da DIL='en,pt' (klasör: denetim-ciktisi/<boyut>-<dil>).
+const DILLER = process.env.DIL ? process.env.DIL.split(',') : ['tr', 'en', 'pt'];
+// Yalnız bir boy: BOYUT='360x640' (15 Aralık 2026; iki boy ayrı ayrı, aynı anda çalıştırılabilsin diye).
 const BOYUTLAR = [
   { ad: '360x640', width: 360, height: 640 },
   { ad: '390x844', width: 390, height: 844 },
-];
+].filter((b) => !process.env.BOYUT || b.ad === process.env.BOYUT);
 
 function bugun(fark = 0) {
   const d = new Date();

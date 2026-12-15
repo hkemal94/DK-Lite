@@ -115,7 +115,7 @@ Google yeniden doğrulama isteyebilir. Bu bilgiler depoya yazılmaz.
 > Teşekkürler.
 
 Sürüm notu taslağı (kapalı test, en çok 500 harf): "İlk kapalı test sürümü. Gördüğün hata ve önerileri destek
-e-postasına yazabilirsin." İngilizcesi: "First closed test build. Please send any bugs or suggestions to the support email."
+e-postasına yazabilirsin." İngilizcesi: "First closed test build. Please send any bugs or suggestions to the support email." Portekizcesi (Brezilya; 15 Aralık 2026, taslak; 83 harf): "Primeira versão de teste fechado. Envie erros e sugestões para o e-mail de suporte."
 
 ## Ne denenmedi
 

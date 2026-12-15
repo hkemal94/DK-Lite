@@ -160,7 +160,13 @@
      "id": "en",
      "ad": "İngilizce",
      "durum": "var",
-     "not": "src/dil.ts EN sözlüğü; derlemede araclar/ceviri-denetimi.mjs her t('…') Türkçe metninin, veriden gelen adların ve hukuki metinlerin İngilizcesini denetler, eksikse derleme durur (bugün eksik yok); 8 Aralık (0.66) koddaki görünür yazılar ayrıca tarandı, çevrilmemiş yazı bulunmadı (özel adlar hariç: Kems Company, Dondurmacı Kızlar, Lite)"
+     "not": "src/ceviri/en.ts (15 Aralık 2026'ya kadar src/dil.ts) EN sözlüğü; derlemede araclar/ceviri-denetimi.mjs her t('…') Türkçe metninin, veriden gelen adların ve hukuki metinlerin İngilizcesini denetler, eksikse derleme durur (bugün eksik yok); 8 Aralık (0.66) koddaki görünür yazılar ayrıca tarandı, çevrilmemiş yazı bulunmadı (özel adlar hariç: Kems Company, Dondurmacı Kızlar, Lite)"
+    },
+    {
+     "id": "pt",
+     "ad": "Portekizce (Brezilya)",
+     "durum": "var",
+     "not": "15 Aralık 2026 (ajans/dil-portekizce; tasarım belgesi 0.84): src/ceviri/pt.ts PT sözlüğü, hukuki metinlerin pt sürümü, mağaza metni docs/magaza/magaza-girisi.md. Çeviri denetimi Portekizceyi de denetler, eksikse derleme durur. Taslak: anadili Portekizce olan biri okumadı; mağaza adı [Kemal]"
     }
    ]
   },

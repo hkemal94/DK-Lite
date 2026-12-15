@@ -891,7 +891,7 @@ export const ROZETLER: { id: string; ad: string; odul: RozetOdulu }[] = [
   { id: 'kusursuz', ad: 'Boşa top göndermeden bitir', odul: { para: 100 } },
 ];
 
-// Seçili dile çeviri (dil.ts): ürün, yardımcı, tema, rozet adları ve bozulma yazıları.
+// Seçili dile çeviri (dil.ts; çeviriler src/ceviri/): ürün, yardımcı, tema, rozet adları ve bozulma yazıları.
 for (const u of URUNLER) u.ad = t(u.ad);
 for (const y of YARDIMCI_IDLERI) YARDIMCI_ADLARI[y] = t(YARDIMCI_ADLARI[y]);
 for (const tm of TEMALAR) TEMA_ADLARI[tm] = t(TEMA_ADLARI[tm]);

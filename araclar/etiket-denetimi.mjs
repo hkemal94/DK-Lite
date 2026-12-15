@@ -4,7 +4,7 @@
 // altındaki kodda bu yazılara doğrudan yazılmış metin arar; metin t('...') ile dil.ts'ten
 // gelmeli. npm run build bunu önce çalıştırır; bulursa derleme durur.
 // Özel adlar (dükkânın, oyunun adı) çevrilmez: o satırın sonuna "// özel ad" yazılır.
-// Ayrıca (Kemal, 1 Aralık 2026): src/dil.ts'teki ekran yazılarında "[YER TUTUCU" ya da
+// Ayrıca (Kemal, 1 Aralık 2026): src/dil.ts ve çevirilerdeki (src/ceviri/*.ts; 15 Aralık 2026) ekran yazılarında "[YER TUTUCU" ya da
 // "[PLACEHOLDER" kalmışsa açık bir uyarı yazar; bu uyarı derlemeyi durdurmaz.
 // Çalıştırma: node araclar/etiket-denetimi.mjs   (sorun yoksa "Etiketler temiz" yazar)
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -54,9 +54,11 @@ for (const yol of dosyalar(join(KOK, 'src'))) {
 }
 
 // Yer tutucu uyarısı: ekrana yer tutucu sızmasın (yorum satırlarına bakılmaz).
-const DIL = process.env.DIL_DOSYASI || join(KOK, 'src/dil.ts');
+const DIL_DOSYALARI = process.env.DIL_DOSYASI
+  ? [process.env.DIL_DOSYASI]
+  : [join(KOK, 'src/dil.ts'), ...readdirSync(join(KOK, 'src/ceviri')).filter((ad) => ad.endsWith('.ts')).map((ad) => join(KOK, 'src/ceviri', ad))];
 const yerTutucular = [];
-readFileSync(DIL, 'utf8').split('\n').forEach((satir, i) => {
+for (const DIL of DIL_DOSYALARI) readFileSync(DIL, 'utf8').split('\n').forEach((satir, i) => {
   if (/^\s*\/\//.test(satir)) return;
   if (/\[(YER TUTUCU|PLACEHOLDER)/i.test(satir)) yerTutucular.push(`${relative(KOK, DIL)}:${i + 1}: ${satir.trim()}`);
 });

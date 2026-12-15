@@ -14,12 +14,14 @@ güncellendi; eski dosya geçmiş olarak duruyor, **Play'e bu dosyadakiler giril
 |---|---|---|---|
 | Uygulama adı (TR) | 30 | **Dondurmacı Kızlar Lite** (22) | Taslak ad (Kemal, 9 Aralık); Play'de aynı ad aranmadı |
 | Uygulama adı (EN) | 30 | **DK Lite Ice Cream Puzzle** (24) | Aynı |
-| Kısa açıklama TR / EN | 80 | Aşağıda (78 / 78) | Hazır, onay bekliyor |
-| Uzun açıklama TR / EN | 4000 | Aşağıda (sayılar tabloda) | Hazır, onay bekliyor |
+| Uygulama adı (PT-BR) | 30 | `[Kemal]` | Ad Kemal'in; çevrilmedi |
+| Kısa açıklama TR / EN / PT-BR | 80 | Aşağıda (78 / 78 / 72) | Hazır, onay bekliyor (PT-BR 15 Aralık) |
+| Uzun açıklama TR / EN / PT-BR | 4000 | Aşağıda (sayılar tabloda) | Hazır, onay bekliyor (PT-BR 15 Aralık) |
 | Uygulama simgesi | 512 × 512, 32-bit PNG, kenarsız | `gorseller/google-play-ikon-512/ikon-512.png` | Hazır (köşeler mor dolduruldu; Play kendi yuvarlar) |
 | Öne çıkan görsel | 1024 × 500, JPEG ya da 24-bit PNG | `gorseller/google-play-one-cikan-1024x500.jpg` | Hazır (Kemal 10 Aralık'ta seçti; yazısız) |
 | Telefon ekran görüntüleri TR | 2–8, 9:16 | `gorseller/google-play-1080x1920/tr/` (6) | Hazır (14 Aralık'ta yeniden çekildi) |
 | Telefon ekran görüntüleri EN | 2–8, 9:16 | `gorseller/google-play-1080x1920/en/` (6) | Hazır |
+| Telefon ekran görüntüleri PT-BR | 2–8, 9:16 | Yok | Çekilmedi (ayrı iş); Play çevirisiz sayfada varsayılan dilin görüntülerini gösterir (Kemal Play Console'da doğrulamalı) |
 | Tablet ekran görüntüleri | isteğe bağlı | Yok | Gerekmez (yalnız telefon) |
 | Tanıtım videosu (YouTube) | isteğe bağlı | Yok | `[Kemal]` |
 | Uygulama mı, oyun mu / kategori | — | Oyun · **Bulmaca** | Karar (14 Aralık); etiketler `magaza-ayarlari.md` → 2a |
@@ -64,7 +66,7 @@ Oyunda neler var
 • Mağaza: oyunda kazanılan parayla temalar, dondurmacının kostümleri ve yardımcılar.
 • Aylara göre değişen tema ve özel günlerde kısa etkinlikler.
 • 5 can; can bitince her 30 dakikada 1 can dolar.
-• Türkçe ve İngilizce.
+• Türkçe, İngilizce ve Portekizce (Brezilya).
 
 Reklam yalnız isteğe bağlıdır: istersen kısa bir reklam izleyip yardımcı, para, can ya da hamlen bitince ek hamle alırsın; zorunlu reklam yok. Hesap yok, gerçek parayla satın alma yok. Oyun ilerlemeni telefonunda saklar; reklam izlediğinde reklam ağı bazı cihaz bilgilerini alır, ayrıntısı gizlilik politikasında.
 
@@ -102,7 +104,7 @@ What's inside
 • Shop: themes, outfits for the shop assistant and helpers, bought with coins earned in play.
 • A theme that changes with the month, and short events on special days.
 • 5 lives; when they run out, 1 life refills every 30 minutes.
-• Turkish and English.
+• Turkish, English and Portuguese (Brazil).
 
 Ads are optional: if you like, watch a short ad for a helper, coins, a life or extra moves when you run out; there are no forced ads. No account, no real-money purchases. The game keeps your progress on your phone; when you watch an ad, the ad network receives some device information, as explained in the privacy policy.
 
@@ -111,16 +113,59 @@ Kems Company
 Düzada is a Kems Company brand.
 ```
 
-## Karakter sayıları (14 Aralık 2026)
+## Português (Brasil)
 
-Bilgisayarla sayıldı (her harf, boşluk, işaret, "•" bir karakter).
+Eklendi: 15 Aralık 2026 (`ajans/dil-portekizce`). **TASLAK · Kemal onaylayacak**; anadili Portekizce olan biri okumadı.
+Play'de "Çeviri ekle → Portekizce (Brezilya) pt-BR" ile girilir.
 
-| Alan | Sınır | TR | EN |
-|---|---|---|---|
-| Uygulama adı | 30 | 22 | 24 |
-| Kısa açıklama | 80 | 78 | 78 |
-| Uzun açıklama (satır sonları dahil) | 4000 | 1582 | 1647 |
-| Uzun açıklama (satır sonları hariç) | 4000 | 1558 | 1623 |
+**Nome do app:** `[Kemal]` (mağaza adı Kemal'in kararı; TR ve EN adı çevrilmedi. Ad seçilince uzun açıklamanın ilk
+sözcüğü "DK Lite" yerine o ad yazılabilir, TR ve EN'deki gibi.)
+
+**Descrição curta** (72):
+
+Mande sorvete das colunas para a esteira e atenda os pedidos. 600 fases.
+
+**Descrição completa:**
+
+```text
+DK Lite é um quebra-cabeça de pedidos tranquilo, atrás do balcão da sorveteria Dondurmacı Kızlar.
+
+Como jogar
+• Os clientes esperam no alto; o balão de cada um mostra o que querem e quantos.
+• Toque em uma coluna: a bola de sorvete do topo vai para a esteira giratória.
+• A esteira gira; o cliente pega o item que quer quando ele passa.
+• O item que fica muito tempo na esteira derrete. Em Ajustes, você pode desligar o derretimento ou escolher o tempo.
+• Atenda todos os clientes para concluir a fase e ganhe até 3 estrelas pelos pontos, jogadas e precisão.
+
+O que tem no jogo
+• 600 fases em 20 locais da ilha de Düzada. A primeira fase é um tutorial curto.
+• Novos elementos aparecem conforme você avança: colunas bloqueadas, espaços bloqueados na esteira, itens que derretem rápido, esteira que muda de direção, colunas ligadas e clientes que pedem em ordem.
+• Uma Fase Diária nova todo dia, com calendário; completar um mês adiciona um selo à sua coleção.
+• Modo Infinito quando as fases numeradas acabam.
+• Álbum: produtos liberados, emblemas, cartões dos locais e selos.
+• Loja: temas, roupas para a sorveteira e ajudas, comprados com moedas ganhas no jogo.
+• Um tema que muda com o mês e eventos curtos em datas especiais.
+• 5 vidas; quando acabam, 1 vida recarrega a cada 30 minutos.
+• Turco, inglês e português (Brasil).
+
+Os anúncios são opcionais: se quiser, assista a um anúncio curto para ganhar uma ajuda, moedas, uma vida ou jogadas extras quando elas acabarem; não há anúncios obrigatórios. Sem conta, sem compras com dinheiro real. O jogo guarda seu progresso no celular; quando você assiste a um anúncio, a rede de anúncios recebe algumas informações do dispositivo, como explica a política de privacidade.
+
+Kems Company
+
+Düzada é uma marca da Kems Company.
+```
+
+## Karakter sayıları (14 Aralık 2026; 15 Aralık'ta Portekizce eklendi, yeniden sayıldı)
+
+Bilgisayarla sayıldı (her harf, boşluk, işaret, "•" bir karakter). 15 Aralık'ta TR ve EN uzun açıklamada dil satırı
+"Türkçe, İngilizce ve Portekizce (Brezilya)" oldu; sayılar ona göre.
+
+| Alan | Sınır | TR | EN | PT-BR |
+|---|---|---|---|---|
+| Uygulama adı | 30 | 22 | 24 | `[Kemal]` |
+| Kısa açıklama | 80 | 78 | 78 | 72 |
+| Uzun açıklama (satır sonları dahil) | 4000 | 1605 | 1668 | 1774 |
+| Uzun açıklama (satır sonları hariç) | 4000 | 1581 | 1644 | 1750 |
 
 ## Metinde neyi değiştirdim, neden
 
@@ -133,6 +178,10 @@ Bilgisayarla sayıldı (her harf, boşluk, işaret, "•" bir karakter).
   `aciklama-taslak.md` → A metni kullanılır.
 - Gerisi `aciklama-taslak.md` ile aynı; uydurma sayı ya da özellik eklenmedi. Pul koleksiyonu Ocak 2027'de başlar
   (0.64); mağaza sayfası o tarihten önce herkese açılırsa pul cümlesi düzeltilmeli.
+- **Portekizce (15 Aralık 2026):** İngilizce metnin birebir karşılığı; yeni bilgi, sayı ya da özellik eklenmedi. Marka imzası
+  "Düzada é uma marca da Kems Company." Kemal'in harfiyen verdiği TR/EN imzanın çevirisidir, onayı Kemal'in. Oyundaki
+  adlarla aynı terimler: Fase Diária, Modo Infinito (çalışma adı), Ajustes, Loja, Álbum. TR ve EN uzun açıklamada yalnız dil
+  satırı değişti ("Türkçe, İngilizce ve Portekizce (Brezilya)"). İngilizce kontrol edildi: eksik ya da yanlış bulunmadı.
 
 ## Ekran görüntüleri
 
