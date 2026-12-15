@@ -1,6 +1,6 @@
 // Herkese açık hukuki sayfalar (çıkışa hazırlık, 8 Aralık 2026; tasarım belgesi 0.65).
 // src/veri/hukuki.json'dan public/gizlilik.html, public/kosullar.html, public/kvkk.html üretir: tek sayfa düz
-// HTML, Türkçe ve İngilizce aynı sayfada, oyunun renkleri. Oyun yayınlanınca
+// HTML, Türkçe, İngilizce ve Portekizce (Brezilya; 15 Aralık 2026) aynı sayfada, oyunun renkleri. Oyun yayınlanınca
 // https://hkemal94.github.io/DK-Lite/gizlilik.html gibi adreslerde açılır. Sayfalar elle düzenlenmez.
 // Çalıştırma: node araclar/hukuki-sayfalari.mjs            (sayfaları yeniden yazar)
 //             node araclar/hukuki-sayfalari.mjs --denetle  (npm run build: sayfalar JSON'la aynı değilse durur)
@@ -18,7 +18,8 @@ const doldur = (s) => s.split('{veriSorumlusu}').join(VERI.veriSorumlusu).split(
 const metin = (s) => kacir(doldur(s)).replace(/https:\/\/[^\s<]+/g, (u) => `<a href="${u}" rel="noopener">${u}</a>`);
 
 function bolum(dil, s) {
-  const parcalar = [`<section lang="${dil}" id="${dil}">`, `<h1>${kacir(s.baslik)}</h1>`];
+  const etiket = dil === 'pt' ? 'pt-BR' : dil;
+  const parcalar = [`<section lang="${etiket}" id="${dil}">`, `<h1>${kacir(s.baslik)}</h1>`];
   if (s.taslak) parcalar.push(`<p class="taslak">${kacir(s.taslak)}</p>`);
   for (const b of s.bolumler) {
     parcalar.push(`<h2>${kacir(doldur(b.baslik))}</h2>`);
@@ -37,7 +38,7 @@ function sayfa(s) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>${kacir(s.tr.baslik)} · ${kacir(s.en.baslik)} · DK Lite</title>
+<title>${kacir(s.tr.baslik)} · ${kacir(s.en.baslik)} · ${kacir(s.pt.baslik)} · DK Lite</title>
 <link rel="icon" href="ikon/favicon.ico" sizes="48x48">
 <style>
   :root { --mor: #4e2470; --sari: #ffc928; --krem: #f7ead6; --hat: #5a3a22; }
@@ -45,6 +46,7 @@ function sayfa(s) {
   body { margin: 0; background: var(--krem); color: var(--mor); font-family: Poppins, system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.55; }
   main { max-width: 640px; margin: 0 auto; padding: 20px 18px 40px; }
   nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 700; font-size: 14px; }
+  nav .diller { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
   nav a { color: var(--mor); background: #fffaf0; border: 2px solid var(--hat); border-radius: 999px; padding: 4px 12px; text-decoration: none; }
   h1 { font-size: 24px; line-height: 1.25; margin: 22px 0 8px; }
   h2 { font-size: 16px; margin: 20px 0 4px; }
@@ -58,10 +60,12 @@ function sayfa(s) {
 </head>
 <body>
 <main>
-<nav><span>Kems Company</span><a href="#en">English</a></nav>
+<nav><span>Kems Company</span><span class="diller"><a href="#en">English</a><a href="#pt">Português</a></span></nav>
 ${bolum('tr', s.tr)}
 <hr>
 ${bolum('en', s.en)}
+<hr>
+${bolum('pt', s.pt)}
 <footer>Kems Company · DK Lite</footer>
 </main>
 </body>

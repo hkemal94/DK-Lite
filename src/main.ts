@@ -11,12 +11,12 @@ import '@fontsource/poppins/latin-800.css';
 import '@fontsource/poppins/latin-ext-800.css';
 import './stil.css';
 import { Oyun } from './oyun';
-import { dilAl } from './dil';
+import { dilEtiketi } from './dil';
 import { muzikGuncelle } from './ses';
 import { denetimAdresi } from './denetim';
 import { reklamBaslat } from './reklam';
 
-document.documentElement.lang = dilAl();
+document.documentElement.lang = dilEtiketi();
 
 const kok = document.getElementById('kok');
 if (kok) {

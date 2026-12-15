@@ -2387,6 +2387,8 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 @media (max-width: 400px) {
   .pencere-baslik { padding-left: 20px; padding-right: 20px; font-size: 20px; }
 }
+/* Sonuç penceresinde uzun başlık (Portekizcede "15 de Dezembro de 2026", 15 Aralık 2026): ev düğmesine binmesin. */
+.sonuc-kutu > .pencere-baslik.uzun { font-size: 17px; padding-left: 14px; padding-right: 14px; }
 .odul-sahne { margin-top: 10px; }
 .odul-sahne .odul-isik { width: 124px; height: 124px; margin: -62px 0 0 -62px; }
 #birak-onay .son-dugmeler .dugme { white-space: nowrap; font-size: 16px; padding-left: 8px; padding-right: 8px; }
