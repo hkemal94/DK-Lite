@@ -157,7 +157,7 @@ temasıyla. Sayılar, renkler ve takvim onaylı (Kemal, 7 Aralık 2026).
   dizisi); hepsi `#rrggbb`.
 - `etkinlik`: `once`, `sonra` (özel günün kaç gün öncesinden kaç gün sonrasına kadar açık; 2 / 2), `bolumSayisi` (5),
   `musteriArtis` (her bölümde günlük bölüme göre kaç fazla müşteri; 1), `para` (her bölüm ilk kez kazanılınca; 20).
-- `gunler`: özel günlerin türü: `{ tur, ad, urun, tema }`. `ad` takvimdeki adı (ekranda; İngilizcesi `src/dil.ts`),
+- `gunler`: özel günlerin türü: `{ tur, ad, urun, tema }`. `ad` takvimdeki adı (ekranda; İngilizcesi `src/ceviri/en.ts`, Portekizcesi `src/ceviri/pt.ts`),
   `urun` var olan bir ürün, `tema` `etkinlikTemalari`'ndan.
 - `etkinlikler`: tarih sırasıyla `{ tur, gun: "YYYY-AA-GG", gunSayisi?, once?, sonra?, mevsimlik?, bitis?, not? }`.
   `gun` özel günün (ilk) günü; `gunSayisi` bayram gibi birkaç günlükse; `once` / `sonra` varsayılanın yerine.
@@ -165,7 +165,7 @@ temasıyla. Sayılar, renkler ve takvim onaylı (Kemal, 7 Aralık 2026).
   etkinlik mevsimliğe üstün; iki belli günlüden özel günü yakın olan, eşitse daha sonra olan. Dini bayramlar ve Anneler /
   Babalar Günü yıldan yıla değişir: liste yıl yıl yazılır. `not` yalnız okuyan için.
 - `etkinlikTemalari`: `{ id: "etk-…", ad, sus, renk }` (`renk` aylarınki gibi). Etkinlik bölümlerinde görünür; son
-  bölümün ödülü olarak mağazada seçilebilir. `ad` Kemal'in (5 Aralık 2026; tasarım belgesi 0.63); İngilizcesi `src/dil.ts`'te
+  bölümün ödülü olarak mağazada seçilebilir. `ad` Kemal'in (5 Aralık 2026; tasarım belgesi 0.63); İngilizcesi `src/ceviri/en.ts`'te, Portekizcesi `src/ceviri/pt.ts`'te
   `EN_ETKINLIK_TEMASI` listesine (ad değişince orada da değişir).
 
 ## Panelin yapamayacakları (ekip yapar)

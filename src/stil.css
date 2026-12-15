@@ -2387,6 +2387,8 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 @media (max-width: 400px) {
   .pencere-baslik { padding-left: 20px; padding-right: 20px; font-size: 20px; }
 }
+/* Sonuç penceresinde uzun başlık (Portekizcede "15 de Dezembro de 2026", 15 Aralık 2026): ev düğmesine binmesin. */
+.sonuc-kutu > .pencere-baslik.uzun { font-size: 17px; padding-left: 14px; padding-right: 14px; }
 .odul-sahne { margin-top: 10px; }
 .odul-sahne .odul-isik { width: 124px; height: 124px; margin: -62px 0 0 -62px; }
 #birak-onay .son-dugmeler .dugme { white-space: nowrap; font-size: 16px; padding-left: 8px; padding-right: 8px; }
@@ -3184,7 +3186,7 @@ button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
   border: 2px solid var(--mor);
   box-shadow: 0 2px 0 rgba(40, 14, 60, 0.35);
 }
-/* Türkiye'de reklam onayı penceresi (15 Aralık 2026; tasarım belgesi 0.84): Play paketinde, Türkiye'deki oyuncuya ilk
+/* Türkiye'de reklam onayı penceresi (15 Aralık 2026; tasarım belgesi 0.86): Play paketinde, Türkiye'deki oyuncuya ilk
    açılışta. Çıkış sorusuyla aynı ölçü; iki düğme aynı görünüşte (biri öbürüne itilmez). */
 #reklam-onayi-tr > .odul-kutu { width: min(330px, calc(100vw - 28px)); gap: 8px; }
 .reklam-onayi-yazi { margin: 0; font-size: 13.5px; font-weight: 500; line-height: 1.42; text-align: left; align-self: stretch; }

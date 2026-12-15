@@ -166,7 +166,7 @@ mesajı AdMob'da **Kol** kurar (A); oyunun mesajı gösteren kısmı **reklam ko
    özel mesaj türü **yok**. Google'ın "Available user message types" sayfasında (15 Aralık'ta okundu) yalnız üç tür var:
    European regulations (AEA, Birleşik Krallık, İsviçre), US state regulations, IDFA explainer (iOS). Bu yüzden
    **Google tarafında Türkiye için ayrı mesaj kurulmaz**; Türkiye'deki oyuncuya oyunun kendi penceresi çıkar (tasarım
-   belgesi 0.84, `src/reklamOnayiTr.ts`): izin verirse kişiselleştirilmiş, vermezse kişiselleştirilmemiş reklam ("npa").
+   belgesi 0.86, `src/reklamOnayiTr.ts`): izin verirse kişiselleştirilmiş, vermezse kişiselleştirilmemiş reklam ("npa").
    AB mesajı olduğu gibi kalır; hedefi **"Everywhere" (her yerde) seçilmemeli**: seçilirse Türkiye'deki oyuncuya Google'ın
    AB formu çıkar ve oyunun kendi penceresi devreden çıkar. **[Ekrandan doğrulanacak]**
 

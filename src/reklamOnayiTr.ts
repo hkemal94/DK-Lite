@@ -1,5 +1,5 @@
 // Türkiye'de reklam onayı (Kemal, 15 Aralık 2026: "Türkiye'de de reklam onayı sorulsun"; seçenek A;
-// tasarım belgesi 0.83). Kişiselleştirilmiş reklam yalnız açık rızayla; rıza yoksa reklam
+// tasarım belgesi 0.86). Kişiselleştirilmiş reklam yalnız açık rızayla; rıza yoksa reklam
 // kişiselleştirilmemiş istenir (AdMob'a "npa"). Reklamlar yine isteğe bağlı, yalnız ödül için.
 //
 // Neden kendi penceremiz: Google'ın onay aracının (UMP, AdMob → Privacy & messaging) mesaj türleri
@@ -10,8 +10,8 @@
 // Yalnız Play paketinde (telefonda) çalışır; web deneme sürümünde reklam yok, pencere de yok (src/reklam.ts).
 // Cevap telefonda saklanır; Ayarlar → Hakkında → "Gizlilik seçenekleri" pencereyi yeniden açar.
 //
-// Yazılar burada iki dilde (src/dil.ts'e dokunmadan; dil işi ayrı dalda). METIN her dil için dolu olmak
-// zorunda: yeni dil eklenince (Dil türü genişleyince) çevirisi yoksa derleme hata verir.
+// Yazılar burada, oyunun üç dilinde (Türkçe, İngilizce, Portekizce; tasarım belgesi 0.84). METIN her dil için dolu
+// olmak zorunda: yeni dil eklenince (Dil türü genişleyince) çevirisi yoksa derleme hata verir.
 
 import { dilAl, type Dil } from './dil';
 
@@ -44,6 +44,16 @@ const METIN: Record<Dil, Metin> = {
     ],
     izinVer: 'Allow',
     izinVerme: 'Don\'t allow',
+  },
+  pt: {
+    baslik: 'Sua escolha de anúncios',
+    govde: [
+      'Os anúncios no jogo são opcionais; você só assiste para ganhar recompensas. Os anúncios são exibidos pelo Google (AdMob).',
+      'Você permite que os anúncios sejam escolhidos com base nos seus interesses (anúncios personalizados)? Se não permitir, ainda pode assistir a anúncios; eles não serão personalizados.',
+      'Você pode mudar sua escolha em Ajustes → Sobre → Opções de privacidade. Detalhes: Política de privacidade.',
+    ],
+    izinVer: 'Permitir',
+    izinVerme: 'Não permitir',
   },
 };
 

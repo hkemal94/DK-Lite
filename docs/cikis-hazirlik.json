@@ -27,7 +27,7 @@
    "oyun-ici": {
     "durum": "taslak",
     "kanit": "docs/cikis-hazirlik.json",
-    "not": "Menü, titreşim, yazı boyu, dil, yerel kayıt var; müzik ve efekt dosyaları, renk körlüğü ayarı, bulut kaydı yok."
+    "not": "Menü, titreşim, yazı boyu, dil, yerel kayıt var; müzik ve efekt dosyaları, renk körlüğü ayarı, bulut kaydı yok. Dil: Türkçe, İngilizce ve Portekizce (Brezilya) taslak (#117, https://github.com/hkemal94/DK-Lite/pull/117)."
    },
    "reklam-oyunda": {
     "durum": "taslak",
@@ -60,7 +60,7 @@
    "magaza-metni": {
     "durum": "taslak",
     "kanit": "docs/magaza/aciklama-taslak.md",
-    "not": "TR ve EN ad, kısa ve uzun açıklama taslak; Kemal onaylayacak."
+    "not": "TR ve EN ad, kısa ve uzun açıklama taslak; Kemal onaylayacak. Portekizce (Brezilya) kısa ve uzun açıklama taslak, ad [Kemal]: docs/magaza/magaza-girisi.md (#117)."
    },
    "ikon": {
     "durum": "yapildi",
@@ -291,7 +291,13 @@
      "id": "en",
      "ad": "İngilizce",
      "durum": "var",
-     "not": "src/dil.ts EN sözlüğü; derlemede araclar/ceviri-denetimi.mjs her t('…') Türkçe metninin, veriden gelen adların ve hukuki metinlerin İngilizcesini denetler, eksikse derleme durur (bugün eksik yok); 8 Aralık (0.66) koddaki görünür yazılar ayrıca tarandı, çevrilmemiş yazı bulunmadı (özel adlar hariç: Kems Company, Dondurmacı Kızlar, Lite)"
+     "not": "src/ceviri/en.ts (15 Aralık 2026'ya kadar src/dil.ts) EN sözlüğü; derlemede araclar/ceviri-denetimi.mjs her t('…') Türkçe metninin, veriden gelen adların ve hukuki metinlerin İngilizcesini denetler, eksikse derleme durur (bugün eksik yok); 8 Aralık (0.66) koddaki görünür yazılar ayrıca tarandı, çevrilmemiş yazı bulunmadı (özel adlar hariç: Kems Company, Dondurmacı Kızlar, Lite)"
+    },
+    {
+     "id": "pt",
+     "ad": "Portekizce (Brezilya)",
+     "durum": "var",
+     "not": "15 Aralık 2026 (ajans/dil-portekizce; tasarım belgesi 0.84): src/ceviri/pt.ts PT sözlüğü, hukuki metinlerin pt sürümü, mağaza metni docs/magaza/magaza-girisi.md. Çeviri denetimi Portekizceyi de denetler, eksikse derleme durur. Taslak: anadili Portekizce olan biri okumadı; mağaza adı [Kemal]"
     }
    ]
   },

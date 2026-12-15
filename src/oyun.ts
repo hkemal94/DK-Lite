@@ -8,7 +8,7 @@
 
 import { arkaPlanSec } from './arkaPlan';
 import { EK_HAMLE_BOLUMDE, gizlilikSecenegiGerekli, gizlilikSecenekleriAc, odulAlinabilir, odulIste, REKLAM_PARASI, reklamDinle, TELEFONDA, type OdulTuru } from './reklam';
-import { t, dilAl, dilSec } from './dil';
+import { t, dilAl, dilSec, DILLER } from './dil';
 import {
   ACELECI_EK_PUAN_ORANI,
   ACELECI_SABIR_ORANI,
@@ -951,7 +951,7 @@ export class Oyun {
       ayarGit('ayarlar-gorunum', t('Görünüm'), '', () => this.gorunumAc()),
       ayarGit('ayarlar-bozulma', t('Bozulma'), ERIME_BICIMLERI[this.erimeSirasi]?.yazi ?? '', () => this.bozulmaAc()),
       // Dil (Kemal, 9 Kasım): seçince oyun yeni dilde yeniden açılır.
-      ayarGit('ayarlar-dil', t('Dil'), dilAl() === 'tr' ? 'Türkçe' : 'English', () => this.dilAc()),
+      ayarGit('ayarlar-dil', t('Dil'), DILLER.find((x) => x.dil === dilAl())?.ad ?? '', () => this.dilAc()),
     );
     icerik.append(ust, orta);
     // Gizli deneme anahtarı açıksa küçük satır (Kemal, 5 Aralık 2026; src/deneme.ts).
@@ -1049,8 +1049,9 @@ export class Oyun {
   // Dil alt sayfası: seçince oyun yeni dilde yeniden açılır.
   private dilAc() {
     const icerik = this.altSayfa(t('Dil'), () => this.ayarlarAc(), 'dil-kutu');
-    icerik.appendChild(ayarTekSecim('dil', ['Türkçe', 'English'], dilAl() === 'tr' ? 0 : 1, (i) => {
-      const yeni = i === 0 ? 'tr' : 'en';
+    const secili = DILLER.findIndex((x) => x.dil === dilAl());
+    icerik.appendChild(ayarTekSecim('dil', DILLER.map((x) => x.ad), secili, (i) => {
+      const yeni = DILLER[i].dil;
       if (yeni !== dilAl()) dilSec(yeni);
     }));
   }
@@ -3368,11 +3369,12 @@ export class Oyun {
     // sonuç yazısı, puan, satılan ürünler tek sıra, müşteri sayıları, kazanılanlar.
     const kutu = document.createElement('div');
     kutu.className = 'son-kutu pencere sonuc-kutu' + (kazandi ? ' kazandi' : ' kaybetti');
-    kutu.appendChild(
-      pencereBaslik(
-        sonsuz ? t('Aşama {0}', no) : gunluk ? uzunTarih(gunluk) : etk && etkE ? `${etkinlikAdi(etkE)} · ${etk.sira}/${ETKINLIK_BOLUM_SAYISI}` : t('Bölüm {0}', no),
-      ),
+    const sonucBaslik = pencereBaslik(
+      sonsuz ? t('Aşama {0}', no) : gunluk ? uzunTarih(gunluk) : etk && etkE ? `${etkinlikAdi(etkE)} · ${etk.sira}/${ETKINLIK_BOLUM_SAYISI}` : t('Bölüm {0}', no),
     );
+    // Uzun başlık (Portekizcede tarih ve etkinlik adı, 15 Aralık 2026) köşedeki ev düğmesine binmesin: yazı biraz küçülür.
+    if ((sonucBaslik.textContent ?? '').length > 18) sonucBaslik.classList.add('uzun');
+    kutu.appendChild(sonucBaslik);
     // Sol üst köşede ana sayfa (ev) düğmesi.
     const ev = document.createElement('button');
     ev.className = 'kose-dugme yuvarlak mor ev-dugme sonuc-ev';
@@ -3450,7 +3452,7 @@ export class Oyun {
     // Sonsuz: seri puanı (kazanınca eklenen ve aşama katsayısı), en iyi seri ve en iyi puan.
     if (seriOncesi && seriSonrasi) {
       if (kazandi) {
-        bilgiSatir(t('Seri puanı'), `${seriSonrasi.seriPuani} (+${seriEklenen}, ×${dilAl() === 'tr' ? String(sonsuzKatsayi(no)).replace('.', ',') : sonsuzKatsayi(no)})`, 'seri-puan-satir');
+        bilgiSatir(t('Seri puanı'), `${seriSonrasi.seriPuani} (+${seriEklenen}, ×${dilAl() !== 'en' ? String(sonsuzKatsayi(no)).replace('.', ',') : sonsuzKatsayi(no)})`, 'seri-puan-satir');
       } else {
         bilgiSatir(t('Seri puanı'), t('{0} · seri bitti', seriOncesi.seriPuani), 'uyari seri-puan-satir');
       }
