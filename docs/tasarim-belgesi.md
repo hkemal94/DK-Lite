@@ -30,6 +30,14 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.84 Türkiye'de reklam onayı (Kemal, 15 Aralık 2026; öneri, `ajans/turkiye-reklam-onayi`)
+
+- Kemal: "Türkiye'de de reklam onayı sorulsun" (seçenek A): kişiselleştirilmiş reklam yalnız açık rızayla; rıza yoksa reklam kişiselleştirilmemiş istenir (AdMob'a `npa`). Reklam yine isteğe bağlı, yalnız ödül için.
+- Google'ın onay aracında (UMP, AdMob → Privacy & messaging) Türkiye için mesaj türü yok (yalnız Avrupa, ABD eyaletleri, iOS IDFA; 15 Aralık'ta Google'ın sayfasında bakıldı). Bu yüzden **oyunun kendi penceresi**: yalnız Play paketinde, Türkiye'deki oyuncuya (telefonun dili Türkçe, bölgesi Türkiye ya da saat dilimi İstanbul) ve yalnız Google'ın Avrupa formu çıkmıyorsa, ilk açılışta. Başlık "Reklam tercihin", üç kısa paragraf (reklam isteğe bağlı, Google gösterir; kişiselleştirmeye izin verir misin; seçimi nereden değiştirirsin, ayrıntı gizlilik politikasında), iki eş düğme **İzin verme** / **İzin ver**. Geri tuşu pencereyi kapatmaz. Cevap gelmeden reklam istenmez; cevap telefonda saklanır, bir daha sorulmaz.
+- Ayarlar → Hakkında → **"Gizlilik seçenekleri"** Türkiye'deki oyuncuya da görünür, aynı pencereyi açar; izin değişince hazır reklamlar atılır, yenisi yeni izinle istenir. Avrupa akışı (0.81) aynen; internet yoksa ya da reklam hazır değilse düğmeler bugünkü gibi.
+- Yazılar Türkçe ve İngilizce, `src/reklamOnayiTr.ts`'te (dil işi ayrı dalda sürdüğü için `src/dil.ts`'e dokunulmadı; yeni dil eklenince çevirisi yoksa derleme hata verir). Web deneme sürümünde pencere yok. Ekran denetimine 2 durum.
+- Reklamlı gizlilik ve KVKK taslaklarındaki Türkiye onayı ve yurt dışı aktarım boşlukları dolduruldu; hukukçuya sorulacaklar köşeli notta. Gerçek telefonda denenmedi.
+
 ### 0.83 2027'nin 2. ve 3. çeyrek pulları oyunda (Kemal, 9–14 Aralık 2026; öneri, `ajans/pullar-2027-q2-q3`)
 
 - Kemal'in onayladığı pullar: **2. çeyrek** Nisan, Mayıs, Haziran 2027 (10 Aralık 2026) ve büyük pulu (9 Aralık 2026); **3. çeyrek** Temmuz, Ağustos, Eylül 2027 ve büyük pulu (14 Aralık 2026, Onay bekleyenler'de "Uygula"). Renkli ağaç baskı tarzında, onaylı pul kalıbıyla aynı çerçeve. Pulların adı yok; dosya adlarındaki konu sözcükleri yalnız çalışma etiketi.

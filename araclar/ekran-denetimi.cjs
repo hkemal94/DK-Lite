@@ -78,6 +78,9 @@ const DURUMLAR = [
   ['ayarlar-dil', kayitKur(), 'o.dilAc()', 400],
   ['gunluk-odul-kapat', kayitKur({ gunlukAlindi: false }), "document.querySelector('#gunluk-kapat').click()", 500],
   ['hakkinda-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.hakkindaAc()', 400],
+  // Türkiye'de reklam onayı penceresi (15 Aralık 2026, tasarım belgesi 0.83; telefonda ilk açılışta, burada elle açılır).
+  ['reklam-onayi-tr', kayitKur(), 'void window.dkLiteTrOnay()', 500],
+  ['reklam-onayi-tr-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'void window.dkLiteTrOnay()', 500],
   // İki aşamalı deneme girişi (13 Aralık 2026; yalnız web sürümünde): Sürüm sayfası, kod alanı açık, deneme açıkken.
   ['surum', kayitKur(), 'o.surumAc()', 400],
   ['surum-kod', kayitKur(), "o.surumAc(); document.querySelector('#deneme-kodu-dugme').click()", 400],

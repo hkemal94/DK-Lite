@@ -1,7 +1,7 @@
 # Gizlilik politikası · ödüllü reklamlı sürüm (taslak)
 
 **TASLAK · hukuki kontrol bekliyor · Kemal onaylayacak.** Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026
-(`ajans/admob-hazirlik`).
+(`ajans/admob-hazirlik`). 15 Aralık 2026: Türkiye onayı ve yurt dışı aktarım boşlukları dolduruldu (`ajans/turkiye-reklam-onayi`).
 
 Bu metin oyuna ve herkese açık sayfaya **henüz girmedi**. Bugün yayında olan reklamsız metin
 (`src/veri/hukuki.json` → `gizlilik`; `public/gizlilik.html`) değişmedi. Reklam kodu oyuna girdiği PR'da bu metin
@@ -46,8 +46,10 @@ karşılaştırılacak.]`
 **Kişiselleştirilmiş reklam ve seçimin**
 
 Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de oyun ilk açılışta kişiselleştirilmiş reklam için onayını sorar.
-`[hukuki kontrol: Türkiye'de de onay sorulup sorulmayacağı ya da yalnız kişiselleştirilmemiş reklam gösterilip
-gösterilmeyeceği.]` Seçimini oyunda Ayarlar → Hakkında → `[Gizlilik seçenekleri]` yolundan istediğin zaman
+Türkiye'de de kişiselleştirilmiş reklam yalnız açık rızanla gösterilir: oyun ilk açılışta sorar, onay vermezsen yalnız
+kişiselleştirilmemiş reklam görürsün. Kişiselleştirilmemiş reklamda da AdMob, reklamı göstermek, kaç kez görüldüğünü
+ölçmek ve sahtekârlığı önlemek için yukarıdaki bilgilerin bir kısmını işler. `[hukuki kontrol: kişiselleştirilmemiş
+reklamdaki işlemenin KVKK m.5/2'deki bir şarta (ör. meşru menfaat) dayanıp dayanamayacağı.]` Seçimini oyunda Ayarlar → Hakkında → `[Gizlilik seçenekleri]` yolundan istediğin zaman
 değiştirebilirsin. Ayrıca Android ayarlarından reklam kimliğini sıfırlayabilir ya da silebilirsin (yeri telefona
 göre değişir, genelde Ayarlar → Gizlilik ya da Google → Reklamlar).
 
@@ -72,8 +74,16 @@ Bir reklama dokunursan reklam verenin sayfası açılabilir; o sayfa reklam vere
 
 **Yurt dışına aktarım**
 
-AdMob Google'ın hizmetidir; Google bilgileri Türkiye dışındaki sunucularda işleyebilir.
-`[hukuki kontrol: KVKK 9. madde kapsamında yurt dışı aktarımın dayanağı ve bu paragrafın son hâli.]`
+AdMob Google'ın hizmetidir; Google bilgileri Türkiye dışındaki sunucularda işleyebilir. Reklam için AdMob'un aldığı
+bilgiler Google'ın yurt dışındaki sunucularına gider; bu, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) 9.
+maddesi kapsamında yurt dışına aktarımdır. Aktarım, bu maddede sayılan yollardan birine dayanılarak yapılır: `[hukukçu
+seçecek: Kurul'un yeterlilik kararı / Kurul'un ilan ettiği standart sözleşme / arızi aktarım için açık rıza]`. Reklam
+izlemek isteğe bağlıdır; izlemezsen oyun bu bilgileri reklam için göndermez. Sorun ve başvurun için:
+contact@kems.company
+`[hukuki kontrol: oyun reklamı açılışta önceden yükler (düğme hazır olsun diye); bu sırada da AdMob'a bağlanır. "İzlemezsen
+göndermez" cümlesi buna göre düzeltilmeli. Ayrıca: reklam her izlemede tekrar ettiği için "arızi" sayılmayabilir; Google'ın
+Türkiye için standart sözleşme sunup sunmadığı, bildirimin kimde olduğu ve Google'ın AdMob'daki rolü (veri sorumlusu mu,
+veri işleyen mi) netleşmeli.]`
 
 **Yaş**
 
@@ -131,8 +141,10 @@ Google Privacy Policy: https://policies.google.com/privacy
 **Personalised ads and your choice**
 
 In the European Economic Area, the United Kingdom and Switzerland the game asks for your consent to personalised ads on
-first launch. `[legal review: whether consent is also asked in Türkiye, or only non-personalised ads are shown there.]`
-You can change your choice at any time in the game under Settings → About → `[Privacy options]`. You can also reset or
+first launch. In Türkiye, too, personalised ads are shown only with your explicit consent: the game asks on first launch,
+and if you do not consent you see only non-personalised ads. Even for non-personalised ads, AdMob processes some of the
+information above to show ads, measure how often they are seen and prevent fraud. `[legal review: whether processing for
+non-personalised ads can rely on a ground in Article 5(2) KVKK, such as legitimate interest.]` You can change your choice at any time in the game under Settings → About → `[Privacy options]`. You can also reset or
 delete your advertising ID in Android settings (location varies by phone, usually Settings → Privacy or Google → Ads).
 
 **Stored on your device**
@@ -157,8 +169,14 @@ advertiser's own privacy rules.
 
 **International transfers**
 
-AdMob is a Google service; Google may process information on servers outside Türkiye.
-`[legal review: final wording.]`
+AdMob is a Google service; Google may process information on servers outside Türkiye. The information AdMob receives for
+ads goes to Google's servers outside Türkiye; this is a transfer abroad under Article 9 of Turkish Law No. 6698 on the
+Protection of Personal Data (KVKK). The transfer relies on one of the routes listed in that article: `[to be chosen by a
+lawyer: an adequacy decision of the Board / the standard contract announced by the Board / explicit consent for an
+incidental transfer]`. Watching ads is optional; if you do not watch, the game does not send this information for ads.
+Questions and requests: contact@kems.company
+`[legal review: the game preloads ads at launch so a button is ready, and connects to AdMob then too; the "if you do not
+watch" sentence must be corrected accordingly.]`
 
 **Age**
 
@@ -195,4 +213,8 @@ Email: contact@kems.company
 - "Konum" → "kesin konum" (AdMob IP adresinden yaklaşık konum çıkarabilir).
 - Ödül listesi Kemal'in 14 Aralık kararıdır (dört ödül: 1 yardımcı, para, 1 can, +5 hamle;
   `admob-adimlari.md` → "Ödüller"). Günlük sınırlar metne yazılmadı (DENEME; değişirse metin değişmesin diye).
-- `[Gizlilik seçenekleri]` düğmesi oyunda henüz yok; kod PR'ında gelir, adı o PR'da Kemal'e sorulur.
+- `[Gizlilik seçenekleri]` satırı oyunda 0.81'de geldi (Ayarlar → Hakkında, yalnız Play paketinde ve gerektiğinde); adı
+  Kemal'e sorulmadı, köşeli parantez o yüzden duruyor.
+- 15 Aralık (`ajans/turkiye-reklam-onayi`): "Kişiselleştirilmiş reklam ve seçimin" ve "Yurt dışına aktarım"daki iki boşluk
+  Kems Ajans'ın taslağından dolduruldu (Kemal'in kararı: Türkiye'de de sorulsun, seçenek A). Hukukçuya sorulacaklar köşeli
+  notlarda kaldı.
