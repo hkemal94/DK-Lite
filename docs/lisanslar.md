@@ -28,7 +28,7 @@ yalnız yazılı tarif kullanıldı.
 | `public/gorseller/dondurmaci-bas.webp` | Bölümler ekranında kaldığın bölümün üstündeki dondurmacı başı (5 Kasım 2026, tasarım belgesi 0.31) | Kayıtta kaynağı yazılmamıştı (8 Aralık 2026 lisans karşılaştırmasında bulundu). Çizim `tezgah/dondurmaci.webp` ile aynı (mor kasket, yüz); oradan kesilmiş görünüyor, yani kaynak ve koşullar yukarıdaki Canva çizimiyle aynı. Ekip teyit etmedi |
 
 Resimler beyaz zemini silinip tek tek kesildi ve küçültüldü (ekibin kendi
-işi; Canva'dan başka araç kullanılmadı). Limon topunun rengi vanilyadan
+işi; Canva'dan başka araç kullanılmadı). 15 Aralık 2026'da dondurmacı başı, tezgâhtaki dondurmacı ve kostümleri, ürünler, bar eşyaları ve külahtaki beyaz zemin artıkları ekibin aracıyla (`araclar/beyaz_artik_temizle.py`) temizlendi; kaynak ve koşullar aynı. Limon topunun rengi vanilyadan
 ayrılsın diye biraz daha sarı yapıldı.
 
 ## Müşteri renk çeşitleri (5 Kasım 2026)
