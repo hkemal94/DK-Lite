@@ -4,9 +4,10 @@
  "yayin": {
   "maddeler": {
    "play-hesabi": {
-    "durum": "yapilmadi",
+    "durum": "yapildi",
     "kanit": "docs/magaza/kapali-test.md",
-    "not": "Kimlik ve adres incelemesi sürüyor, sonra telefon doğrulaması."
+    "not": "15 Ara: Play Console'da hesap açık; bekleyen kimlik/adres/telefon adımı yok, 'Uygulama oluştur' etkin (Kemal, Kol kontrol etti).",
+    "tarih": "2026-12-15"
    },
    "tacir-beyani": {
     "durum": "yapildi",
@@ -20,9 +21,10 @@
     "tarih": "2026-12-14"
    },
    "reklam-odeme": {
-    "durum": "yapilmadi",
+    "durum": "yapildi",
     "kanit": "docs/magaza/admob-adimlari.md",
-    "not": "Ödeme profilini Kemal girecek."
+    "not": "15 Ara: AdMob'da ödeme profili tamamlandı; hesap onaylandı, reklam sunumu etkin (Kemal, Kol kontrol etti).",
+    "tarih": "2026-12-15"
    },
    "oyun-ici": {
     "durum": "taslak",
@@ -116,7 +118,7 @@
    },
    "play-uygulama": {
     "durum": "yapilmadi",
-    "not": "Hesap onayı bekleniyor."
+    "not": "Hesap onaylandı (15 Aralık); 'Uygulama oluştur' etkin, uygulama henüz oluşturulmadı."
    },
    "kapali-test": {
     "durum": "yapilmadi",
@@ -128,7 +130,7 @@
    },
    "magaza-baglantisi": {
     "durum": "yapilmadi",
-    "not": "Mağaza sayfası yok; app-ads doğrulaması sonra."
+    "not": "Mağaza sayfası yok; app-ads doğrulaması sonra. Kalan: uygulama Play'de yayınlanınca AdMob'da mağaza bağlantısı (AdMob'daki tek açık adım, 15 Aralık)."
    }
   }
  },

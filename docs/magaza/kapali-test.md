@@ -4,8 +4,9 @@
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 10 Aralık 2026 (`ajans/magaza-kapali-test`); Kemal'in cevapları aynı gün işlendi
 (`ajans/kemal-10-aralik`).
 
-**14 Aralık 2026 güncellemesi** (`ajans/play-paketi`): Play hesabı **"Düzada Games"** (kişisel hesap). Kimlik ve adres
-incelemesi sürüyor, sonra telefon doğrulaması; **hesap onaylanmadan uygulama oluşturulamıyor**. Paketleme yöntemi
+**14 Aralık 2026 güncellemesi** (`ajans/play-paketi`): Play hesabı **"Düzada Games"** (kişisel hesap). **15 Aralık 2026:
+hesap onaylandı** (Play Console'da bekleyen kimlik, adres, telefon adımı yok; "Uygulama oluştur" etkin; Kemal, Kol kontrol
+etti). Paketleme yöntemi
 seçildi: **Capacitor** (`android-paketi.md`). Tacir (satıcı) beyanı yapıldı (aşağıda "Sağlayıcı hakkında"). Tam sıra:
 aşağıda "Sıra (14 Aralık)".
 
@@ -47,7 +48,7 @@ Kaynak: https://support.google.com/googleplay/android-developer/answer/14151465
 
 ## Sıra (14 Aralık; Kol ya da Kemal yapar)
 
-1. **Play hesabı onayı:** "Düzada Games" kimlik ve adres incelemesi → telefon doğrulaması. Onay gelmeden aşağıdakiler yapılamaz.
+1. **Play hesabı onayı:** yapıldı (15 Aralık 2026; bekleyen kimlik, adres, telefon adımı yok).
 2. **Yükleme anahtarı** (onayı beklemeden yapılabilir): `android-paketi.md` → "Yükleme anahtarı"; GitHub → Actions →
    "Android paketi" → özette "İmzalı" yazmalı.
 3. **Uygulama oluştur:** `magaza-ayarlari.md` → 4 (ad "Dondurmacı Kızlar Lite", Türkçe, oyun, ücretsiz).
