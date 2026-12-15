@@ -5,6 +5,8 @@
 // - Play paketinde (Capacitor, telefonda) reklam AdMob'dan gelir (@capacitor-community/admob).
 //   Açılışta önce Google'ın onay aracı (UMP) çalışır: AB'deki oyuncuya onay formu çıkar; onay
 //   bilgisi "reklam istenebilir" demeden reklam kütüphanesi başlatılmaz, reklam istenmez.
+// - Türkiye'deki oyuncuya (Avrupa formu çıkmıyorsa) ilk açılışta oyunun kendi onay penceresi çıkar
+//   (Kemal, 15 Aralık 2026; src/reklamOnayiTr.ts): izin yoksa reklam kişiselleştirilmemiş istenir (npa).
 // - Web sürümünde reklam yok (Kemal, 9 Aralık 2026): aynı düğmeler reklam açmadan ödülü verir;
 //   günlük sınır ve bekleme süresi aynı. Web'de onay formu ve "Gizlilik seçenekleri" de yok.
 //
@@ -18,6 +20,7 @@
 import { Capacitor } from '@capacitor/core';
 import AYAR from './veri/oyun-ayarlari.json';
 import { simdi } from './tarih';
+import { trOnayOku, trOnayPenceresi, turkiyede } from './reklamOnayiTr';
 
 export type OdulTuru = 'yardimci' | 'para' | 'can' | 'ekHamle';
 const TURLER: OdulTuru[] = ['yardimci', 'para', 'can', 'ekHamle'];
@@ -105,6 +108,11 @@ type AdMobModulu = typeof import('@capacitor-community/admob');
 let admob: AdMobModulu | null = null;
 let reklamIstenebilir = false;
 let gizlilikGerekli = false;
+// Türkiye akışı (Avrupa formu yokken Türkiye'deki oyuncu): kişiselleştirme izni yoksa reklam "npa" istenir.
+let trAkisi = false;
+let kisisellestirmeYok = false;
+// İzin değişince eski izinle yüklenmiş reklamlar atılır; yüklenmekte olan da sayılmaz.
+let yuklemeSurumu = 0;
 const hazir = new Set<OdulTuru>();
 const yukleniyor = new Set<OdulTuru>();
 let gosteriliyor = false;
@@ -155,8 +163,14 @@ export async function odulIste(tur: OdulTuru): Promise<boolean> {
 async function yukle(tur: OdulTuru): Promise<void> {
   if (!admob || !reklamIstenebilir || hazir.has(tur) || yukleniyor.has(tur)) return;
   yukleniyor.add(tur);
+  const surum = yuklemeSurumu;
   try {
-    await admob.AdMob.prepareRewardVideoAd({ adId: BIRIMLER[tur], isTesting: !GERCEK });
+    await admob.AdMob.prepareRewardVideoAd({ adId: BIRIMLER[tur], isTesting: !GERCEK, npa: kisisellestirmeYok });
+    if (surum !== yuklemeSurumu) {
+      // Bu arada izin değişti: reklam yeni izinle baştan istenir.
+      window.setTimeout(() => void yukle(tur), 0);
+      return;
+    }
     hazir.add(tur);
     haberVer();
   } catch {
@@ -186,6 +200,17 @@ async function onayBilgisi(m: AdMobModulu) {
 function onayIsle(bilgi: { canRequestAds: boolean; privacyOptionsRequirementStatus: string }): void {
   reklamIstenebilir = bilgi.canRequestAds;
   gizlilikGerekli = bilgi.privacyOptionsRequirementStatus === 'REQUIRED';
+  // Avrupa formu (ya da Google'ın başka bir mesajı) yoksa ve oyuncu Türkiye'deyse oyunun kendi onayı geçerli.
+  trAkisi = !gizlilikGerekli && turkiyede();
+}
+
+// Türkiye akışında izin değişince: eski izinle yüklenmiş reklamlar atılır.
+function trOnayUygula(onay: 'izin' | 'yok'): void {
+  const yeni = onay !== 'izin';
+  if (yeni === kisisellestirmeYok) return;
+  kisisellestirmeYok = yeni;
+  yuklemeSurumu++;
+  hazir.clear();
 }
 
 let baslatildi = false;
@@ -214,6 +239,10 @@ export async function reklamBaslat(): Promise<void> {
       bilgi = await m.AdMob.showConsentForm();
     }
     onayIsle(bilgi);
+    if (trAkisi && reklamIstenebilir) {
+      // Türkiye: cevap yoksa ilk açılışta sorulur; cevap gelene kadar reklam istenmez.
+      kisisellestirmeYok = (trOnayOku() ?? (await trOnayPenceresi())) !== 'izin';
+    }
     await reklamKutuphanesiniBaslat(m);
   } catch {
     // Onay bilgisi gelmedi (ör. internet yok): reklam istenmez, oyun oynanır.
@@ -222,15 +251,22 @@ export async function reklamBaslat(): Promise<void> {
   haberVer();
 }
 
-// Ayarlar → Hakkında → "Gizlilik seçenekleri": yalnız gerektiğinde (AB'deki oyuncu) görünür.
+// Ayarlar → Hakkında → "Gizlilik seçenekleri": yalnız gerektiğinde (AB'deki oyuncu; Türkiye'deki oyuncu) görünür.
 export function gizlilikSecenegiGerekli(): boolean {
-  return TELEFONDA && gizlilikGerekli;
+  return TELEFONDA && (gizlilikGerekli || (trAkisi && reklamIstenebilir));
 }
 
 // Oyuncu onayını sonradan değiştirir; dönünce onay bilgisi yenilenir (geri çekilirse reklam istenmez).
 export async function gizlilikSecenekleriAc(): Promise<void> {
   if (!admob) return;
   const m = admob;
+  if (trAkisi) {
+    // Türkiye: oyunun kendi penceresi yeniden açılır; izin değiştiyse reklamlar yeni izinle istenir.
+    trOnayUygula(await trOnayPenceresi());
+    await reklamKutuphanesiniBaslat(m).catch(() => undefined);
+    haberVer();
+    return;
+  }
   try {
     await m.AdMob.showPrivacyOptionsForm();
     onayIsle(await m.AdMob.requestConsentInfo());

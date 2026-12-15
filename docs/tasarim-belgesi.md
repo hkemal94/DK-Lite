@@ -30,12 +30,19 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.86 Türkiye'de reklam onayı (Kemal, 15 Aralık 2026; öneri, `ajans/turkiye-reklam-onayi`)
+
+- Kemal: "Türkiye'de de reklam onayı sorulsun" (seçenek A): kişiselleştirilmiş reklam yalnız açık rızayla; rıza yoksa reklam kişiselleştirilmemiş istenir (AdMob'a `npa`). Reklam yine isteğe bağlı, yalnız ödül için.
+- Google'ın onay aracında (UMP, AdMob → Privacy & messaging) Türkiye için mesaj türü yok (yalnız Avrupa, ABD eyaletleri, iOS IDFA; 15 Aralık'ta Google'ın sayfasında bakıldı). Bu yüzden **oyunun kendi penceresi**: yalnız Play paketinde, Türkiye'deki oyuncuya (telefonun dili Türkçe, bölgesi Türkiye ya da saat dilimi İstanbul) ve yalnız Google'ın Avrupa formu çıkmıyorsa, ilk açılışta. Başlık "Reklam tercihin", üç kısa paragraf (reklam isteğe bağlı, Google gösterir; kişiselleştirmeye izin verir misin; seçimi nereden değiştirirsin, ayrıntı gizlilik politikasında), iki eş düğme **İzin verme** / **İzin ver**. Geri tuşu pencereyi kapatmaz. Cevap gelmeden reklam istenmez; cevap telefonda saklanır, bir daha sorulmaz.
+- Ayarlar → Hakkında → **"Gizlilik seçenekleri"** Türkiye'deki oyuncuya da görünür, aynı pencereyi açar; izin değişince hazır reklamlar atılır, yenisi yeni izinle istenir. Avrupa akışı (0.81) aynen; internet yoksa ya da reklam hazır değilse düğmeler bugünkü gibi.
+- Yazılar Türkçe, İngilizce ve Portekizce (0.84), `src/reklamOnayiTr.ts`'te; oyunun dili hangisiyse pencere o dilde. Yeni dil eklenince çevirisi yoksa derleme hata verir. Web deneme sürümünde pencere yok. Ekran denetimine 2 durum.
+- Reklamlı gizlilik ve KVKK taslaklarındaki Türkiye onayı ve yurt dışı aktarım boşlukları dolduruldu; hukukçuya sorulacaklar köşeli notta. Gerçek telefonda denenmedi.
+
 ### 0.85 "Lite" rozeti tek tip (Kemal, 15 Aralık 2026; öneri, `ajans/lite-rozeti-tek-tip`)
 
 - Kemal: C arka planındaki "Lite" etiketi de A ve D'deki sarı rozetin aynısı (sarı `#FFC928` zemin, koyu mor `#4E2470` yazı ve 2 px kenar, Poppins Bold, aynı gölge ve yer). 0.68'den kalan koyu mor, sarı çizgili ayrı hâl kalktı; oyunda tek "Lite" rozeti var.
 - **Boyut logoyla orantılı** (Kems iletti; marka kiti tarifi, `marka-kiti/dk-lite/logo/dk-lite_lite-rozeti.svg`): rozetin genişliği logonun ~%22,8'i, yeri sağdan %3, alttan %6. Logo 280 px iken görünüş öncekiyle piksel piksel aynı (yazı 16 px). Logo küçülünce rozet de küçülür: etkinlik ayında (230 px) yazı ~13 px, önceden 16 px sabit kalıp logonun ~%28'ini kaplıyordu. Kenar en yakın tam piksele yuvarlanır (280'de ve 230'da 2 px, en küçük logoda 1 px).
 - App Store ekran görüntüleri (6.7" ve 6.5", TR ve EN, 5'er) güncel oyunla yeniden çekildi (eski, eğik ve kabartmalı etiket gitti). Google Play görselleri ve uygulama ikonu değişmedi (ikonu Kemal çizecek). Gerçek telefonda denenmedi.
-
 ### 0.84 Portekizce (Brezilya) ve dil seçimi üç dilli (Kemal, 15 Aralık 2026; öneri, `ajans/dil-portekizce`)
 
 - Kemal: yayından önce İngilizce ve Portekizce (Brezilya, pt-BR) hazır olsun.
