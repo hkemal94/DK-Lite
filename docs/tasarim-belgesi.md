@@ -30,6 +30,11 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.85 "Lite" rozeti tek tip (Kemal, 15 Aralık 2026; öneri, `ajans/lite-rozeti-tek-tip`)
+
+- Kemal: C arka planındaki "Lite" etiketi de A ve D'deki sarı rozetin aynısı (sarı `#FFC928` zemin, koyu mor `#4E2470` yazı ve 2 px kenar, Poppins Bold, aynı gölge ve yer). 0.68'den kalan koyu mor, sarı çizgili ayrı hâl kalktı; oyunda tek "Lite" rozeti var.
+- App Store ekran görüntüleri (6.7" ve 6.5", TR ve EN, 5'er) güncel oyunla yeniden çekildi (eski, eğik ve kabartmalı etiket gitti). Google Play görselleri ve uygulama ikonu değişmedi (ikonu Kemal çizecek). Gerçek telefonda denenmedi.
+
 ### 0.84 Portekizce (Brezilya) ve dil seçimi üç dilli (Kemal, 15 Aralık 2026; öneri, `ajans/dil-portekizce`)
 
 - Kemal: yayından önce İngilizce ve Portekizce (Brezilya, pt-BR) hazır olsun.
@@ -41,7 +46,6 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 - **Mağaza:** `docs/magaza/magaza-girisi.md`'ye Portekizce (Brezilya) kısa ve uzun açıklama; `kapali-test.md`'ye Portekizce sürüm notu. Mağaza adı `[Kemal]` (çevrilmedi). TR ve EN uzun açıklamada yalnız dil satırı değişti. Sayılar dosyada.
 - Ekran denetimi (`araclar/ekran-denetimi.cjs`) artık üç dilde çalışır (`DIL='pt'` ile yalnız Portekizce, `BOYUT='360x640'` ile tek boy). **Deneme (15 Aralık, bilgisayarda):** Portekizcede bütün durumlar iki telefon boyunda (360×640, 390×844; 190 × 2 = 380): ilk turda 4 sorun, hepsi aynı: sonuç penceresinin uzun başlığı ("15 de Dezembro de 2026", "Tradição do Sürek · 1/5") sol köşedeki ev düğmesine biniyordu. Düzeltme: sonuç penceresinde 18 harften uzun başlığın yazısı biraz küçülür (22/20 → 17 px; dilden bağımsız, İngilizcede uzun etkinlik başlıklarında da küçülür). Sonuç pencereleri üç dilde, iki boyda yeniden denetlendi: sorun 0; tam tur yeniden çalıştırılmadı. Türkçe ve İngilizcenin tam turu bu işte yeniden çalıştırılmadı (yazıları değişmedi). Telefon dili denemesi (tarayıcı dili taklidiyle): pt-BR ve pt-PT → Portekizce, tr-TR → Türkçe, de-DE ve en-US → İngilizce; Portekizce telefonda English seçilince yeniden açılışta English kalıyor. Görüntüler: `docs/ekran/portekizce/`. **Gerçek telefonda denenmedi.**
 - Çeviriler ekibin taslağı; anadili Portekizce olan biri okumadı. Emin olunmayanlar PR'da listelendi.
-
 ### 0.83 2027'nin 2. ve 3. çeyrek pulları oyunda (Kemal, 9–14 Aralık 2026; öneri, `ajans/pullar-2027-q2-q3`)
 
 - Kemal'in onayladığı pullar: **2. çeyrek** Nisan, Mayıs, Haziran 2027 (10 Aralık 2026) ve büyük pulu (9 Aralık 2026); **3. çeyrek** Temmuz, Ağustos, Eylül 2027 ve büyük pulu (14 Aralık 2026, Onay bekleyenler'de "Uygula"). Renkli ağaç baskı tarzında, onaylı pul kalıbıyla aynı çerçeve. Pulların adı yok; dosya adlarındaki konu sözcükleri yalnız çalışma etiketi.
