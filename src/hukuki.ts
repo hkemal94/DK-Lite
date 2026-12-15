@@ -2,6 +2,12 @@
 // kullanım koşulları, KVKK aydınlatma metni, lisanslar ve emeği geçenler. Metnin tek kaynağı
 // src/veri/hukuki.json (Türkçe, İngilizce ve Portekizce birlikte); herkese açık sayfalar da oradan üretilir
 // (araclar/hukuki-sayfalari.mjs). Hukuki metinler TASLAK: hukuki kontrol bekliyor.
+//
+// İki sürüm (15 Aralık 2026; tasarım belgesi 0.87): gizlilik, koşullar ve KVKK'nın web deneme sürümü için reklamsız
+// metni ve Google Play sürümü için ödüllü reklamlı metni ("magaza"). Mağaza derlemesi (.env.magaza → VITE_REKLAM=gercek,
+// `npm run build:magaza`) ve telefon paketi reklamlıyı gösterir; web sürümünde reklam olmadığı için reklamsız kalır.
+// Lisanslar tek sürüm.
+import { Capacitor } from '@capacitor/core';
 import VERI from './veri/hukuki.json';
 import { dilAl } from './dil';
 
@@ -21,8 +27,14 @@ const doldur = (s: string) => s.split('{veriSorumlusu}').join(VERI.veriSorumlusu
 
 export const DESTEK_EPOSTASI: string = VERI.destek;
 
+// Reklamlı (Play) metin mi: mağaza derlemesinde ya da telefon paketinde (reklam yalnız orada açılır).
+export const REKLAMLI_METIN: boolean = import.meta.env.VITE_REKLAM === 'gercek' || Capacitor.isNativePlatform();
+
+type Diller = Record<'tr' | 'en' | 'pt', HukukiSayfa>;
+
 export function hukukiSayfa(id: HukukiSayfaId): HukukiSayfa {
-  const s = (VERI.sayfalar[id] as unknown as Record<'tr' | 'en' | 'pt', HukukiSayfa>)[dilAl()];
+  const kayit = VERI.sayfalar[id] as unknown as Diller & { magaza?: Diller };
+  const s = (REKLAMLI_METIN && kayit.magaza ? kayit.magaza : kayit)[dilAl()];
   return {
     baslik: s.baslik,
     taslak: s.taslak,

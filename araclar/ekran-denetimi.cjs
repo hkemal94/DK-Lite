@@ -89,6 +89,11 @@ const DURUMLAR = [
   ['surum-kod', kayitKur(), "o.surumAc(); document.querySelector('#deneme-kodu-dugme').click()", 400],
   ['surum-deneme-acik', { ...kayitKur(), 'dk-lite-deneme-modu': '1' }, 'o.surumAc()', 400],
   ['metin-gizlilik', kayitKur(), "o.metinSayfasiAc('gizlilik')", 400],
+  // Koşullar ve KVKK (15 Aralık 2026, tasarım belgesi 0.87). Google Play sürümünün reklamlı metinleri mağaza derlemesinde
+  // görünür; denetim için `VITE_DENETIM_KAPISI=acik npx vite build --mode magaza` ile derlenen pakette aynı durumlar çalışır.
+  ['metin-kosullar', kayitKur(), "o.metinSayfasiAc('kosullar')", 400],
+  ['metin-kvkk', kayitKur(), "o.metinSayfasiAc('kvkk')", 400],
+  ['metin-gizlilik-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.metinSayfasiAc('gizlilik')", 400],
   ['metin-lisanslar', kayitKur(), "o.metinSayfasiAc('lisanslar')", 400],
   // Nasıl oynanır (mağaza hazırlığı, 8 Aralık 2026; tasarım belgesi 0.66).
   ['nasil-oynanir', kayitKur(), 'o.nasilOynanirAc()', 500],

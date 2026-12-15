@@ -28,7 +28,7 @@ güncellendi; eski dosya geçmiş olarak duruyor, **Play'e bu dosyadakiler giril
 | İletişim e-postası | zorunlu | **contact@kems.company** | Karar (10 Aralık) |
 | Web sitesi | isteğe bağlı | kems.company (14 Aralık, #109) | Kol/Kemal girer |
 | Telefon | isteğe bağlı | `[Kemal]` | Açık |
-| Gizlilik politikası adresi | zorunlu | **https://kems.company/dk-lite/gizlilik/** (EN: https://kems.company/en/dk-lite/privacy/) | Kems-Ajans PR'ıyla yayına giriyor; TR adresi 14 Aralık'ta açılıyordu (içeriği bu PR'da denetlenmedi) |
+| Gizlilik politikası adresi | zorunlu | **https://kems.company/dk-lite/gizlilik/** (EN: https://kems.company/en/dk-lite/privacy/) | Asıl adres. Kems-Ajans PR'ıyla yayına girdi; içerik reklamlı taslak (TASLAK, hukuki kontrol bekliyor). 15 Aralık'ta bakıldı: sayfa 14 Aralık metni, Türkiye onayı ve yurt dışı aktarım boşlukları (0.86) sayfada henüz dolmadı; oyunun içindeki ve `gizlilik-play.html`'deki metin günceli (0.87). Yedek adres: https://hkemal94.github.io/DK-Lite/gizlilik-play.html (üç dil) |
 | Reklam içeriyor mu | zorunlu | **Evet** (ödüllü, isteğe bağlı) | `play-console-beyanlari.md` → 3, B |
 | Uygulama içeriği beyanları | zorunlu | `BENIOKU.md` → 2. tablo, B sütunu | Hazır |
 | Ücretsiz / ücretli | — | Ücretsiz | Karar (8 Aralık) |
@@ -173,9 +173,10 @@ Bilgisayarla sayıldı (her harf, boşluk, işaret, "•" bir karakter). 15 Aral
   ad ve dükkân adı arka arkaya geliyor; istenmezse ilk cümle "Dondurmacı Kızlar Lite, bir dondurma dükkânının
   tezgâhında geçen sakin bir sipariş bulmacasıdır." olur (`[Kemal]`).
 - Reklam paragrafı: `aciklama-taslak.md` → B paragrafına Kemal'in 14 Aralık'ta seçtiği dört ödül eklendi (1 yardımcı,
-  para, 1 can, hamle bitince ek hamle; 0.79). "+5" sayısı yazılmadı (ödül sınırları DENEME). **Ödüllü reklam kodu
-  henüz oyunda yok** (ayrı PR); bu açıklama reklamlı paketle birlikte yayına girmeli. Reklamsız paket yüklenirse
-  `aciklama-taslak.md` → A metni kullanılır.
+  para, 1 can, hamle bitince ek hamle; 0.79). "+5" sayısı yazılmadı (ödül sınırları DENEME). Ödüllü reklam oyunda
+  (0.81, 14 Aralık) ve mağaza paketinin Hakkında'daki gizlilik, koşullar, KVKK metinleri reklamlı (0.87, 15 Aralık); bu
+  açıklama reklamlı paketle (`npm run build:magaza`) yayına girer. Reklamsız paket yüklenirse `aciklama-taslak.md` → A
+  metni kullanılır.
 - Gerisi `aciklama-taslak.md` ile aynı; uydurma sayı ya da özellik eklenmedi. Pul koleksiyonu Ocak 2027'de başlar
   (0.64); mağaza sayfası o tarihten önce herkese açılırsa pul cümlesi düzeltilmeli.
 - **Portekizce (15 Aralık 2026):** İngilizce metnin birebir karşılığı; yeni bilgi, sayı ya da özellik eklenmedi. Marka imzası
@@ -210,4 +211,4 @@ doğrulama isteyebilir. Bu bilgiler depoya yazılmaz.
 
 ## Ne denenmedi
 
-Play Console'a girilmedi, hiçbir alan doldurulmadı; gizlilik sayfasının içeriği (reklamlı metin mi) denetlenmedi, yalnız TR adresinin açıldığına bakıldı.
+Play Console'a girilmedi, hiçbir alan doldurulmadı. Gizlilik sayfası (kems.company) 15 Aralık'ta okundu: reklamlı metin, ama 0.86'daki Türkiye onayı ve yurt dışı aktarım boşlukları sayfada henüz eski hâlinde (Kems-Ajans'ta güncellenmeli).

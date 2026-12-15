@@ -3,9 +3,9 @@
 **TASLAK · hukuki kontrol bekliyor · Kemal onaylayacak.** Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026
 (`ajans/admob-hazirlik`). 15 Aralık 2026: Türkiye onayı ve yurt dışı aktarım boşlukları dolduruldu (`ajans/turkiye-reklam-onayi`).
 
-Bu metin oyuna ve herkese açık sayfaya **henüz girmedi**. Bugün yayında olan reklamsız metin
-(`src/veri/hukuki.json` → `gizlilik`; `public/gizlilik.html`) değişmedi. Reklam kodu oyuna girdiği PR'da bu metin
-`hukuki.json`'a taşınır ve sayfa ondan üretilir; o zamana kadar yalnız belge.
+**15 Aralık 2026 (`ajans/hukuki-reklamli`, tasarım belgesi 0.87): bu metin oyuna girdi.** Mağaza paketinin Hakkında'sı ve
+herkese açık `public/gizlilik-play.html` artık `src/veri/hukuki.json` → `gizlilik` → `magaza`'dan (Türkçe, İngilizce, Portekizce) okur;
+bundan sonra değişiklik önce oraya yazılır, bu dosya ilk taslak olarak durur. Web deneme sürümü reklamsız metni gösterir.
 
 Tek adres hem web hem Google Play sürümünü anlatır: web'de reklam yok, Play sürümünde isteğe bağlı ödüllü reklam var.
 Köşeli parantezli yerler dolmadan yayına girmez. Metin yalnız oyunun yapacağını anlatır; AdMob'un aldığı bilgiler

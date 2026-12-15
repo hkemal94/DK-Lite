@@ -29,7 +29,7 @@ tabloları olduğu gibi duruyor.
 | Yaş anketi | `yas-derecelendirmesi.md` → **"A · Google Play · IARC"** | Aynı tablo + en alttaki **"B"** tablosundaki değişen satırlar |
 | Uzun açıklama | `aciklama-taslak.md` → **"Türkçe"** ve **"English"** | `aciklama-taslak.md` → **"B · ödüllü reklamlı sürüm"** (tam metin) |
 | Ad ve kısa açıklama | `aciklama-taslak.md` → "Türkçe" / "English" | Aynı (A ile aynı) |
-| Gizlilik politikası | Bugünkü metin (veri sorumlusu dolu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company; hukuki kontrol bekliyor) | **Yeniden yazılmalı** (reklamlı); ayrı iş |
+| Gizlilik politikası | Bugünkü metin (veri sorumlusu dolu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company; hukuki kontrol bekliyor) | Reklamlı metin oyunda (15 Aralık, 0.87): mağaza paketinin Hakkında'sı ve `gizlilik-play.html`, `kosullar-play.html`, `kvkk-play.html` (TR, EN, PT); Play'e girilecek adres kems.company'deki sayfa (`magaza-girisi.md`). Hukuki kontrol bekliyor |
 
 | Konu | Bulmaca seçilirse | Gündelik seçilirse |
 |---|---|---|
@@ -42,7 +42,7 @@ B'nin metinleri hazır, oyunu değil. Sırayla:
 1. Reklam ağı seçilir: **[Kemal seçer]**. Ağın hesabını Kemal açar.
 2. Ödüllü reklam oyuna konur (Kemal, 14 Aralık: dört ödül, 1 yardımcı, para, 1 can, hamle bitince +5 hamle;
    `admob-adimlari.md` → "Ödüller"; kod değişikliği, ayrı PR).
-3. Gizlilik, koşullar, KVKK metni reklamlı hâle göre yeniden yazılır (ayrı PR).
+3. Gizlilik, koşullar, KVKK metni reklamlı hâle göre yeniden yazılır (ayrı PR). **Yapıldı (15 Aralık, 0.87);** hukuki kontrol bekliyor.
 4. `veri-guvenligi.md` → B, ağın kendi veri belgesiyle satır satır karşılaştırılır.
 5. Mağaza paketi reklamla birlikte derlenir ve denenir.
 

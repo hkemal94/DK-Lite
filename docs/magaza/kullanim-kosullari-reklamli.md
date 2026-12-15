@@ -3,8 +3,9 @@
 **TASLAK · hukuki kontrol bekliyor · Kemal onaylayacak.** Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026
 (`ajans/admob-hazirlik`).
 
-Bugünkü reklamsız metin (`src/veri/hukuki.json` → `kosullar`; `public/kosullar.html`) değişmedi. Bu metin reklam
-kodunun girdiği PR'da oraya taşınır. Değişen yalnız "Ödüllü reklamlar" bölümü ve "Oyun içi para" bölümündeki bir
+**15 Aralık 2026 (`ajans/hukuki-reklamli`, tasarım belgesi 0.87): bu metin oyuna girdi.** Mağaza paketinin Hakkında'sı ve
+herkese açık `public/kosullar-play.html` artık `src/veri/hukuki.json` → `kosullar` → `magaza`'dan (Türkçe, İngilizce, Portekizce) okur;
+bundan sonra değişiklik önce oraya yazılır, bu dosya ilk taslak olarak durur. Web deneme sürümü reklamsız metni gösterir. Değişen yalnız "Ödüllü reklamlar" bölümü ve "Oyun içi para" bölümündeki bir
 cümle; öbür bölümler reklamsız metinle aynı.
 
 ---
