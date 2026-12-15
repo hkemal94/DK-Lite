@@ -3,9 +3,9 @@
 **TASLAK · hukuki kontrol bekliyor · Kemal onaylayacak.** Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026
 (`ajans/admob-hazirlik`). 15 Aralık 2026: Türkiye onayı ve yurt dışı aktarım boşlukları dolduruldu (`ajans/turkiye-reklam-onayi`).
 
-Bu metin oyuna ve herkese açık sayfaya **henüz girmedi**. Bugün yayında olan reklamsız metin
-(`src/veri/hukuki.json` → `gizlilik`; `public/gizlilik.html`) değişmedi. Reklam kodu oyuna girdiği PR'da bu metin
-`hukuki.json`'a taşınır ve sayfa ondan üretilir; o zamana kadar yalnız belge.
+**15 Aralık 2026 (`ajans/hukuki-reklamli`, tasarım belgesi 0.87): bu metin oyuna girdi.** Mağaza paketinin Hakkında'sı ve
+herkese açık `public/gizlilik-play.html` artık `src/veri/hukuki.json` → `gizlilik` → `magaza`'dan (Türkçe, İngilizce, Portekizce) okur;
+bundan sonra değişiklik önce oraya yazılır, bu dosya ilk taslak olarak durur. Web deneme sürümü reklamsız metni gösterir.
 
 Tek adres hem web hem Google Play sürümünü anlatır: web'de reklam yok, Play sürümünde isteğe bağlı ödüllü reklam var.
 Köşeli parantezli yerler dolmadan yayına girmez. Metin yalnız oyunun yapacağını anlatır; AdMob'un aldığı bilgiler
@@ -78,10 +78,11 @@ AdMob Google'ın hizmetidir; Google bilgileri Türkiye dışındaki sunucularda 
 bilgiler Google'ın yurt dışındaki sunucularına gider; bu, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) 9.
 maddesi kapsamında yurt dışına aktarımdır. Aktarım, bu maddede sayılan yollardan birine dayanılarak yapılır: `[hukukçu
 seçecek: Kurul'un yeterlilik kararı / Kurul'un ilan ettiği standart sözleşme / arızi aktarım için açık rıza]`. Reklam
-izlemek isteğe bağlıdır; izlemezsen oyun bu bilgileri reklam için göndermez. Sorun ve başvurun için:
+izlemek isteğe bağlıdır. Oyun, reklam düğmesi hazır olsun diye reklamı açılışta önceden yükler; bu yüzden reklam
+izlemesen de reklam ağına (AdMob) bir miktar cihaz ve kullanım bilgisi gidebilir. Türkiye'de ve Avrupa'da bu bilgiler
+kişiselleştirilmiş reklam için yalnız onay verirsen kullanılır. Sorun ve başvurun için:
 contact@kems.company
-`[hukuki kontrol: oyun reklamı açılışta önceden yükler (düğme hazır olsun diye); bu sırada da AdMob'a bağlanır. "İzlemezsen
-göndermez" cümlesi buna göre düzeltilmeli. Ayrıca: reklam her izlemede tekrar ettiği için "arızi" sayılmayabilir; Google'ın
+`[hukuki kontrol: önceden yükleme cümlesi. Ayrıca: reklam her izlemede tekrar ettiği için "arızi" sayılmayabilir; Google'ın
 Türkiye için standart sözleşme sunup sunmadığı, bildirimin kimde olduğu ve Google'ın AdMob'daki rolü (veri sorumlusu mu,
 veri işleyen mi) netleşmeli.]`
 
@@ -173,10 +174,11 @@ AdMob is a Google service; Google may process information on servers outside Tü
 ads goes to Google's servers outside Türkiye; this is a transfer abroad under Article 9 of Turkish Law No. 6698 on the
 Protection of Personal Data (KVKK). The transfer relies on one of the routes listed in that article: `[to be chosen by a
 lawyer: an adequacy decision of the Board / the standard contract announced by the Board / explicit consent for an
-incidental transfer]`. Watching ads is optional; if you do not watch, the game does not send this information for ads.
+incidental transfer]`. Watching ads is optional. The game preloads an ad at launch so the ad button is ready; so even if
+you do not watch an ad, some device and usage information may reach the ad network (AdMob). In Türkiye and Europe this
+information is used for personalised ads only if you consent.
 Questions and requests: contact@kems.company
-`[legal review: the game preloads ads at launch so a button is ready, and connects to AdMob then too; the "if you do not
-watch" sentence must be corrected accordingly.]`
+`[legal review: the preloading sentence.]`
 
 **Age**
 
@@ -218,3 +220,6 @@ Email: contact@kems.company
 - 15 Aralık (`ajans/turkiye-reklam-onayi`): "Kişiselleştirilmiş reklam ve seçimin" ve "Yurt dışına aktarım"daki iki boşluk
   Kems Ajans'ın taslağından dolduruldu (Kemal'in kararı: Türkiye'de de sorulsun, seçenek A). Hukukçuya sorulacaklar köşeli
   notlarda kaldı.
+- 15 Aralık (Kemal'in kararı, `ajans/hukuki-reklamli`): "Yurt dışına aktarım"daki "izlemezsen oyun bu bilgileri reklam
+  için göndermez" cümlesi doğru değildi (oyun reklamı açılışta önceden yükler); Kemal'in verdiği anlamla değişti, önceden
+  yükleme notu "önceden yükleme cümlesi" diye kısaldı. Oyundaki metin (`hukuki.json` → `gizlilik` → `magaza`) aynı.

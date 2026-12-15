@@ -106,8 +106,9 @@ Düzada is a Kems Company brand.
 
 Yalnız Kemal B'yi seçerse kullanılır. Ad ve kısa açıklama A ile aynı (yukarıda). Uzun açıklamada yalnız son paragraf
 değişti; "Reklam yok" ve "hiçbir bilgiyi dışarı göndermez" B'de doğru olmaz (reklam ağı cihaz bilgisi alır,
-`veri-guvenligi.md` → B). Reklamın oyunda hangi ödülü verdiği yazılmadı:
-DK Lite'ta reklamla verilecek ödüller henüz kodda yok; açıklama yalnız oyunun gerçekte yaptığını anlatır. Ödüller gelince bir cümle eklenebilir.
+`veri-guvenligi.md` → B). Reklamın oyunda hangi ödülü verdiği yazılmadı (11 Aralık'ta ödüller kodda yoktu).
+**15 Aralık 2026:** bu dosya geçmiş olarak duruyor; Play'e girilecek güncel metin (dört ödül, üç dil)
+`magaza-girisi.md`'de. Aşağıdaki iki tam metnin eksik ilk cümlesi A'dakiyle tamamlandı.
 
 Değişen paragraf, Türkçe:
 
@@ -120,6 +121,7 @@ Değişen paragraf, İngilizce:
 ### Türkçe uzun açıklama (B, tam metin)
 
 ```text
+DK Lite, Dondurmacı Kızlar dükkânının tezgâhında geçen sakin bir sipariş bulmacasıdır.
 
 Nasıl oynanır
 • Üstte müşteriler bekler; her birinin balonunda ne istediği ve kaç tane istediği görünür.
@@ -149,6 +151,7 @@ Düzada, bir Kems Company markasıdır.
 ### English full description (B, full text)
 
 ```text
+DK Lite is a calm order puzzle set behind the counter of the Dondurmacı Kızlar ice cream shop.
 
 How to play
 • Customers wait at the top; each speech bubble shows what they want and how many.
@@ -187,11 +190,13 @@ iki sayı var; Play'in satır sonunu sayıp saymadığı doğrulanmadı, ikisi d
 |---|---|---|---|---|---|
 | Uygulama adı | 30 | 22 | 24 | 22 | 24 |
 | Kısa açıklama | 80 | 78 | 78 | 78 | 78 |
-| Uzun açıklama (satır sonları dahil) | 4000 | 1296 | 1334 | 1427 | 1501 |
-| Uzun açıklama (satır sonları hariç) | 4000 | 1273 | 1311 | 1404 | 1478 |
+| Uzun açıklama (satır sonları dahil) | 4000 | 1383 | 1429 | 1514 | 1596 |
+| Uzun açıklama (satır sonları hariç) | 4000 | 1359 | 1405 | 1490 | 1572 |
 | Son paragraf | — | 129 | 120 | 260 | 287 |
 
 Kısa açıklamada 2 karakter pay var; bir kelime eklenirse taşar.
+
+15 Aralık 2026 düzeltmesi: 11 Aralık sayımı uzun açıklamanın ilk cümlesini ("DK Lite, Dondurmacı Kızlar dükkânının…" / "DK Lite is a calm order puzzle…") saymamıştı; B'nin tam metninde de bu cümle eksikti. Cümle B'ye eklendi, dört sayı ilk cümleyle yeniden sayıldı (aynı yöntem). Hepsi sınırın çok altında. Güncel mağaza metninin sayıları `magaza-girisi.md`'de.
 
 ---
 

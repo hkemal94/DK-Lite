@@ -2,6 +2,9 @@
 // src/veri/hukuki.json'dan public/gizlilik.html, public/kosullar.html, public/kvkk.html üretir: tek sayfa düz
 // HTML, Türkçe, İngilizce ve Portekizce (Brezilya; 15 Aralık 2026) aynı sayfada, oyunun renkleri. Oyun yayınlanınca
 // https://hkemal94.github.io/DK-Lite/gizlilik.html gibi adreslerde açılır. Sayfalar elle düzenlenmez.
+// Google Play sürümünün ödüllü reklamlı metni (15 Aralık 2026; tasarım belgesi 0.87) ayrı adreste: JSON'daki
+// "magaza" bölümünden public/gizlilik-play.html, kosullar-play.html, kvkk-play.html. İki sayfa üstteki
+// "Google Play" / "Web" bağlantısıyla birbirine gider.
 // Çalıştırma: node araclar/hukuki-sayfalari.mjs            (sayfaları yeniden yazar)
 //             node araclar/hukuki-sayfalari.mjs --denetle  (npm run build: sayfalar JSON'la aynı değilse durur)
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -30,7 +33,10 @@ function bolum(dil, s) {
   return parcalar.join('\n');
 }
 
-function sayfa(s) {
+// s: sayfanın üç dili; sürüm: 'web' ya da 'play'; obur: öbür sürümün dosya adı (yoksa bağlantı yok).
+function sayfa(s, surum, obur) {
+  const ek = surum === 'play' ? ' · Google Play' : '';
+  const gecis = obur ? `<a href="${obur}">${surum === 'play' ? 'Web' : 'Google Play'}</a>` : '';
   return `<!doctype html>
 <!-- Bu sayfa src/veri/hukuki.json'dan üretildi (araclar/hukuki-sayfalari.mjs); elle düzenlemeyin. -->
 <html lang="tr">
@@ -38,7 +44,7 @@ function sayfa(s) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>${kacir(s.tr.baslik)} · ${kacir(s.en.baslik)} · ${kacir(s.pt.baslik)} · DK Lite</title>
+<title>${kacir(s.tr.baslik)} · ${kacir(s.en.baslik)} · ${kacir(s.pt.baslik)} · DK Lite${ek}</title>
 <link rel="icon" href="ikon/favicon.ico" sizes="48x48">
 <style>
   :root { --mor: #4e2470; --sari: #ffc928; --krem: #f7ead6; --hat: #5a3a22; }
@@ -60,13 +66,13 @@ function sayfa(s) {
 </head>
 <body>
 <main>
-<nav><span>Kems Company</span><span class="diller"><a href="#en">English</a><a href="#pt">Português</a></span></nav>
+<nav><span>Kems Company${ek}</span><span class="diller"><a href="#en">English</a><a href="#pt">Português</a>${gecis}</span></nav>
 ${bolum('tr', s.tr)}
 <hr>
 ${bolum('en', s.en)}
 <hr>
 ${bolum('pt', s.pt)}
-<footer>Kems Company · DK Lite</footer>
+<footer>Kems Company · DK Lite${ek}</footer>
 </main>
 </body>
 </html>
@@ -76,13 +82,16 @@ ${bolum('pt', s.pt)}
 let farkli = [];
 for (const [id, s] of Object.entries(VERI.sayfalar)) {
   if (!s.dosya) continue; // lisanslar yalnız oyunun içinde
-  const yol = join(KOK, 'public', s.dosya);
-  const yeni = sayfa(s);
-  if (denetle) {
-    if (!existsSync(yol) || readFileSync(yol, 'utf8') !== yeni) farkli.push(`public/${s.dosya} (${id})`);
-  } else {
-    writeFileSync(yol, yeni);
-    console.log(`yazıldı: public/${s.dosya}`);
+  const surumler = [[s.dosya, sayfa(s, 'web', s.magaza?.dosya)]];
+  if (s.magaza) surumler.push([s.magaza.dosya, sayfa(s.magaza, 'play', s.dosya)]);
+  for (const [dosya, yeni] of surumler) {
+    const yol = join(KOK, 'public', dosya);
+    if (denetle) {
+      if (!existsSync(yol) || readFileSync(yol, 'utf8') !== yeni) farkli.push(`public/${dosya} (${id})`);
+    } else {
+      writeFileSync(yol, yeni);
+      console.log(`yazıldı: public/${dosya}`);
+    }
   }
 }
 if (denetle) {

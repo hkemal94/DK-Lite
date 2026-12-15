@@ -9,7 +9,8 @@
 //      (oyun-ayarlari.json), özel günlerin adları, rozet adları, yardımcı adları, bozulma
 //      yazıları, takvimdeki gün kısaltmaları; etkinlik temalarının adları ayrı sözlükte,
 //   3. Hakkında metinleri (src/veri/hukuki.json): her sayfanın Türkçesi, İngilizcesi ve Portekizcesi aynı
-//      yapıda mı (başlık, bölüm ve paragraf sayısı), boş metin var mı,
+//      yapıda mı (başlık, bölüm ve paragraf sayısı), boş metin var mı; Google Play sürümünün reklamlı metni
+//      ("magaza" bölümü, 15 Aralık 2026) de üç dilde aynı denetimden geçer,
 //   4. her çeviride {0}, {1} yer tutucuları Türkçedekiyle aynı mı (eksik ya da fazla yer tutucu yanlış sayı gösterir).
 // Çalıştırma: node araclar/ceviri-denetimi.mjs   (sorun yoksa "Çeviriler tamam" yazar)
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -120,7 +121,9 @@ for (const [bas, alan] of [
 const yapiSorunlari = [];
 const hukuki = JSON.parse(oku('src/veri/hukuki.json'));
 const HUKUKI_DILLER = [['en', 'İngilizcesi'], ['pt', 'Portekizcesi']];
-for (const [id, s] of Object.entries(hukuki.sayfalar)) {
+// Google Play sürümünün reklamlı metni (sayfanın "magaza" bölümü, 15 Aralık 2026) aynı kurallarla ayrı sayfa gibi denetlenir.
+const hukukiSayfalar = Object.entries(hukuki.sayfalar).flatMap(([id, s]) => (s.magaza ? [[id, s], [`${id}/magaza`, s.magaza]] : [[id, s]]));
+for (const [id, s] of hukukiSayfalar) {
   const tr = s.tr;
   if (!tr) { yapiSorunlari.push(`${id}: Türkçesi yok`); continue; }
   if (!tr.baslik) yapiSorunlari.push(`${id}: Türkçe başlık boş`);

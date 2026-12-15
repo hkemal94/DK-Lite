@@ -43,8 +43,8 @@
    },
    "hukuki-sayfalar": {
     "durum": "taslak",
-    "kanit": "docs/magaza/gizlilik-politikasi-reklamli.md",
-    "not": "Reklamlı gizlilik, koşullar, KVKK taslak; gizlilik kems.company'de taslak. Hukuki kontrol yok."
+    "kanit": "src/veri/hukuki.json",
+    "not": "Reklamlı gizlilik, koşullar, KVKK taslak (TR, EN, PT). 15 Aralık 2026 (ajans/hukuki-reklamli, 0.87): oyunda mağaza paketinin Hakkında'sı reklamlı metni, web deneme sürümü reklamsızı gösterir; herkese açık gizlilik-play.html, kosullar-play.html, kvkk-play.html. Gizlilik kems.company'de taslak (Türkiye onayı boşlukları orada henüz eski). Hukuki kontrol yok."
    },
    "lisanslar": {
     "durum": "taslak",
@@ -309,19 +309,19 @@
      "id": "gizlilikPolitikasi",
      "ad": "Gizlilik politikası",
      "durum": "yarim",
-     "not": "Taslak (\"TASLAK · hukuki kontrol bekliyor\"): oyunda Ayarlar → Hakkında ve herkese açık public/gizlilik.html (TR+EN; https://hkemal94.github.io/DK-Lite/gizlilik.html, ana dala birleşince). İçerik denetimdeki verilere göre. Eksik: hukuki kontrol. Veri sorumlusu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company (Kemal, 14 Aralık 2026)"
+     "not": "Taslak (\"TASLAK · hukuki kontrol bekliyor\"): oyunda Ayarlar → Hakkında ve herkese açık public/gizlilik.html (TR+EN; https://hkemal94.github.io/DK-Lite/gizlilik.html, ana dala birleşince). İçerik denetimdeki verilere göre. Eksik: hukuki kontrol. Veri sorumlusu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company (Kemal, 14 Aralık 2026). 15 Aralık 2026 (0.87): iki sürüm; mağaza paketinde Hakkında ödüllü reklamlı metni (TR, EN, PT; kaynak docs/magaza/gizlilik-politikasi-reklamli.md) gösterir, web reklamsızı; herkese açık reklamlı sayfa public/gizlilik-play.html, asıl adres https://kems.company/dk-lite/gizlilik/"
     },
     {
      "id": "kvkk",
      "ad": "KVKK aydınlatma metni",
      "durum": "yarim",
-     "not": "Taslak: oyunda ve public/kvkk.html (TR+EN). Eksik: hukuki kontrol. Veri sorumlusu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company (Kemal, 14 Aralık 2026)"
+     "not": "Taslak: oyunda ve public/kvkk.html (TR+EN). Eksik: hukuki kontrol. Veri sorumlusu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company (Kemal, 14 Aralık 2026). 15 Aralık 2026 (0.87): mağaza paketinde reklamlı metin (TR, EN, PT), public/kvkk-play.html; web reklamsız"
     },
     {
      "id": "kullanimKosullari",
      "ad": "Kullanım koşulları",
      "durum": "yarim",
-     "not": "Taslak: oyunda ve public/kosullar.html (TR+EN). Eksik: hukuki kontrol. Veri sorumlusu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company (Kemal, 14 Aralık 2026)"
+     "not": "Taslak: oyunda ve public/kosullar.html (TR+EN). Eksik: hukuki kontrol. Veri sorumlusu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company (Kemal, 14 Aralık 2026). 15 Aralık 2026 (0.87): mağaza paketinde reklamlı metin (TR, EN, PT), public/kosullar-play.html; web reklamsız"
     },
     {
      "id": "lisanslarEmegiGecenler",

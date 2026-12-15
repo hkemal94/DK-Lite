@@ -3,7 +3,11 @@
 **TASLAK · hukuki kontrol bekliyor · Kemal onaylayacak.** Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026
 (`ajans/admob-hazirlik`). 15 Aralık 2026: açık rıza (Türkiye onayı) ve yurt dışı aktarım cümleleri eklendi (`ajans/turkiye-reklam-onayi`).
 
-Bugünkü reklamsız metin (`src/veri/hukuki.json` → `kvkk`; `public/kvkk.html`) değişmedi. Reklamlı sürümde kişisel veri
+**15 Aralık 2026 (`ajans/hukuki-reklamli`, tasarım belgesi 0.87): bu metin oyuna girdi.** Mağaza paketinin Hakkında'sı ve
+herkese açık `public/kvkk-play.html` artık `src/veri/hukuki.json` → `kvkk` → `magaza`'dan (Türkçe, İngilizce, Portekizce) okur;
+bundan sonra değişiklik önce oraya yazılır, bu dosya ilk taslak olarak durur. Web deneme sürümü reklamsız metni gösterir.
+
+Reklamlı sürümde kişisel veri
 (reklam kimliği, IP adresi) reklam ağına gittiği için bu metin reklamsız metinden en çok değişen metindir ve
 **hukuki kontrol olmadan yayına girmemeli**. `[hukuki kontrol: …]` yazan yerler bir hukukçunun kararıdır; ajans
 hukuki sebep seçmedi. Ajans hukukçu değildir.
