@@ -30,6 +30,10 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.85 "Lite" rozeti tek tip (Kemal, 15 Aralık 2026; öneri, `ajans/lite-rozeti-tek-tip`)
+
+- Kemal: C arka planındaki "Lite" etiketi de A ve D'deki sarı rozetin aynısı (sarı `#FFC928` zemin, koyu mor `#4E2470` yazı ve 2 px kenar, Poppins Bold, aynı gölge ve yer). 0.68'den kalan koyu mor, sarı çizgili ayrı hâl kalktı; oyunda tek "Lite" rozeti var.
+- App Store ekran görüntüleri (6.7" ve 6.5", TR ve EN, 5'er) güncel oyunla yeniden çekildi (eski, eğik ve kabartmalı etiket gitti). Google Play görselleri ve uygulama ikonu değişmedi (ikonu Kemal çizecek). Gerçek telefonda denenmedi.
 ### 0.84 Türkiye'de reklam onayı (Kemal, 15 Aralık 2026; öneri, `ajans/turkiye-reklam-onayi`)
 
 - Kemal: "Türkiye'de de reklam onayı sorulsun" (seçenek A): kişiselleştirilmiş reklam yalnız açık rızayla; rıza yoksa reklam kişiselleştirilmemiş istenir (AdMob'a `npa`). Reklam yine isteğe bağlı, yalnız ödül için.

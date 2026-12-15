@@ -3167,7 +3167,7 @@ button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
   background-repeat: no-repeat;
 }
 /* "Lite" etiketinin işçiliği: yazı aynı; eğiklik, düzensiz iç boşluk ve kalın hat kalktı. Yazı tam ortada,
-   aralığı düzenli, kenarı keskin. A ve D: düz sarı rozet. C: ince sarı çizgili etiket. */
+   aralığı düzenli, kenarı keskin. Tek tip (Kemal, 15 Aralık 2026): A, C ve D'de aynı düz sarı rozet; ayrı hâl yok. */
 .giris[data-arka-plan] .giris-lite {
   right: 3%;
   bottom: 6%;
@@ -3184,14 +3184,7 @@ button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
   border: 2px solid var(--mor);
   box-shadow: 0 2px 0 rgba(40, 14, 60, 0.35);
 }
-.giris[data-arka-plan="c"] .giris-lite {
-  background: rgba(46, 18, 70, 0.72);
-  color: var(--sari);
-  border: 1.5px solid var(--sari);
-  box-shadow: none;
-}
-
-/* Türkiye'de reklam onayı penceresi (15 Aralık 2026; tasarım belgesi 0.83): Play paketinde, Türkiye'deki oyuncuya ilk
+/* Türkiye'de reklam onayı penceresi (15 Aralık 2026; tasarım belgesi 0.84): Play paketinde, Türkiye'deki oyuncuya ilk
    açılışta. Çıkış sorusuyla aynı ölçü; iki düğme aynı görünüşte (biri öbürüne itilmez). */
 #reklam-onayi-tr > .odul-kutu { width: min(330px, calc(100vw - 28px)); gap: 8px; }
 .reklam-onayi-yazi { margin: 0; font-size: 13.5px; font-weight: 500; line-height: 1.42; text-align: left; align-self: stretch; }
