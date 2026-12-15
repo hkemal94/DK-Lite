@@ -162,10 +162,13 @@ mesajı AdMob'da **Kol** kurar (A); oyunun mesajı gösteren kısmı **reklam ko
 4. **ABD eyaletleri** (US state regulations) için ayrı mesaj türü varsa: isteğe bağlı. Oyun ABD'de de dağıtılırsa
    bakılır; şimdilik öneri yok. Kurulursa oyun tarafında ek kod gerekmez (aynı akış o mesajı da gösterir), ama Ayarlar'daki
    "Gizlilik seçenekleri" girişi ABD'deki oyuncuya da görünebilir. **[Ekrandan doğrulanacak]**
-5. **Türkiye (KVKK):** AdMob'da Türkiye'ye özel bir mesaj türü olup olmadığı **doğrulanmadı**. Türkiye'deki oyuncu
-   için onay penceresi gerekip gerekmediği ve kişiselleştirilmiş reklamın varsayılanı (açık mı kapalı mı) **hukuki
-   kontrolde** karar verilir (`kvkk-aydinlatma-reklamli.md`'deki `[hukuki kontrol]` yerleri). Karar gelene kadar
-   temkinli seçenek: Türkiye'de de onay sorulur ya da yalnız kişiselleştirilmemiş reklam gösterilir. `[Kemal]`
+5. **Türkiye (KVKK; Kemal, 15 Aralık 2026: "Türkiye'de de reklam onayı sorulsun", seçenek A):** AdMob'da Türkiye'ye
+   özel mesaj türü **yok**. Google'ın "Available user message types" sayfasında (15 Aralık'ta okundu) yalnız üç tür var:
+   European regulations (AEA, Birleşik Krallık, İsviçre), US state regulations, IDFA explainer (iOS). Bu yüzden
+   **Google tarafında Türkiye için ayrı mesaj kurulmaz**; Türkiye'deki oyuncuya oyunun kendi penceresi çıkar (tasarım
+   belgesi 0.86, `src/reklamOnayiTr.ts`): izin verirse kişiselleştirilmiş, vermezse kişiselleştirilmemiş reklam ("npa").
+   AB mesajı olduğu gibi kalır; hedefi **"Everywhere" (her yerde) seçilmemeli**: seçilirse Türkiye'deki oyuncuya Google'ın
+   AB formu çıkar ve oyunun kendi penceresi devreden çıkar. **[Ekrandan doğrulanacak]**
 
 ### B. Oyun tarafı (reklam kodu PR'ında yapılır)
 

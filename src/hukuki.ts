@@ -1,6 +1,6 @@
 // Hakkında'daki metinler (çıkışa hazırlık, 8 Aralık 2026; tasarım belgesi 0.65): gizlilik politikası,
 // kullanım koşulları, KVKK aydınlatma metni, lisanslar ve emeği geçenler. Metnin tek kaynağı
-// src/veri/hukuki.json (Türkçe ve İngilizce birlikte); herkese açık sayfalar da oradan üretilir
+// src/veri/hukuki.json (Türkçe, İngilizce ve Portekizce birlikte); herkese açık sayfalar da oradan üretilir
 // (araclar/hukuki-sayfalari.mjs). Hukuki metinler TASLAK: hukuki kontrol bekliyor.
 import VERI from './veri/hukuki.json';
 import { dilAl } from './dil';
@@ -22,7 +22,7 @@ const doldur = (s: string) => s.split('{veriSorumlusu}').join(VERI.veriSorumlusu
 export const DESTEK_EPOSTASI: string = VERI.destek;
 
 export function hukukiSayfa(id: HukukiSayfaId): HukukiSayfa {
-  const s = (VERI.sayfalar[id] as unknown as Record<'tr' | 'en', HukukiSayfa>)[dilAl()];
+  const s = (VERI.sayfalar[id] as unknown as Record<'tr' | 'en' | 'pt', HukukiSayfa>)[dilAl()];
   return {
     baslik: s.baslik,
     taslak: s.taslak,

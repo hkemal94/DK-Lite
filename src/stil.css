@@ -2387,6 +2387,8 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 @media (max-width: 400px) {
   .pencere-baslik { padding-left: 20px; padding-right: 20px; font-size: 20px; }
 }
+/* Sonuç penceresinde uzun başlık (Portekizcede "15 de Dezembro de 2026", 15 Aralık 2026): ev düğmesine binmesin. */
+.sonuc-kutu > .pencere-baslik.uzun { font-size: 17px; padding-left: 14px; padding-right: 14px; }
 .odul-sahne { margin-top: 10px; }
 .odul-sahne .odul-isik { width: 124px; height: 124px; margin: -62px 0 0 -62px; }
 #birak-onay .son-dugmeler .dugme { white-space: nowrap; font-size: 16px; padding-left: 8px; padding-right: 8px; }
@@ -3168,19 +3170,35 @@ button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
 }
 /* "Lite" etiketinin işçiliği: yazı aynı; eğiklik, düzensiz iç boşluk ve kalın hat kalktı. Yazı tam ortada,
    aralığı düzenli, kenarı keskin. Tek tip (Kemal, 15 Aralık 2026): A, C ve D'de aynı düz sarı rozet; ayrı hâl yok. */
+/* Boyut logoyla orantılı (Kemal, 15 Aralık 2026; marka kiti tarifi): rozet logonun genişliğinin ~%22,8'i, sağdan %3,
+   alttan %6. Logo 280 px iken yazı 16 px, iç boşluk 5/13/4 px, kenar ve gölge 2 px (bugünkü görünüş birebir);
+   logo küçülünce (küçük telefon, etkinlik ayında 230 px) hepsi aynı oranda küçülür. Ölçü logonun kutusundan
+   (container, cqw) gelir; desteklemeyen eski tarayıcıda 16 px sabit kalır. */
+.giris-ad { container-type: inline-size; }
 .giris[data-arka-plan] .giris-lite {
   right: 3%;
   bottom: 6%;
   transform: none;
-  padding: 5px 13px 4px;
+  padding: 0.3125em 0.8125em 0.25em;
   border-radius: 999px;
   font-size: 16px;
+  font-size: calc(100cqw * 16 / 280);
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.08em;
   -webkit-font-smoothing: antialiased;
   background: var(--sari);
   color: var(--mor);
-  border: 2px solid var(--mor);
-  box-shadow: 0 2px 0 rgba(40, 14, 60, 0.35);
+  /* Kenar 280 px'te 2 px. Tarayıcı kenarı tam piksele aşağı yuvarladığı için (230 px'te 1,64 → 1 px, incecik kalırdı)
+     en yakın tam piksele yuvarlanır: 280'de 2, etkinlik ayında 2, en küçük logoda 1 px. */
+  border: 0.125em solid var(--mor);
+  border-width: round(0.125em, 1px);
+  box-shadow: 0 0.125em 0 rgba(40, 14, 60, 0.35);
 }
+/* Türkiye'de reklam onayı penceresi (15 Aralık 2026; tasarım belgesi 0.86): Play paketinde, Türkiye'deki oyuncuya ilk
+   açılışta. Çıkış sorusuyla aynı ölçü; iki düğme aynı görünüşte (biri öbürüne itilmez). */
+#reklam-onayi-tr > .odul-kutu { width: min(330px, calc(100vw - 28px)); gap: 8px; }
+.reklam-onayi-yazi { margin: 0; font-size: 13.5px; font-weight: 500; line-height: 1.42; text-align: left; align-self: stretch; }
+.yazi-buyuk .reklam-onayi-yazi { font-size: 15.5px; }
+#reklam-onayi-tr .son-dugmeler { gap: 10px; align-self: stretch; margin-top: 4px; }
+#reklam-onayi-tr .son-dugmeler .dugme { min-width: 0; flex: 1; white-space: nowrap; font-size: 16px; padding-left: 8px; padding-right: 8px; }

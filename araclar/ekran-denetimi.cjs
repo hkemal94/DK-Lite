@@ -14,6 +14,7 @@
 //   node araclar/ekran-denetimi.cjs            (sorun varsa çıkış kodu 1)
 //   DURUM='^giris$|seri-afisi' node araclar/ekran-denetimi.cjs   (yalnız adı bu düzene uyan durumlar; 9 Aralık 2026)
 //   ADRES='http://localhost:4173/?denetim&arkaPlan=c' …        (ana sayfa yedek arka planıyla; varsayılan A)
+//   DIL='pt' node araclar/ekran-denetimi.cjs                     (yalnız Portekizce; 15 Aralık 2026)
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -22,12 +23,14 @@ const path = require('path');
 const SON = require('../src/veri/oyun-ayarlari.json').bolumSayisi;
 const ADRES = process.env.ADRES || 'http://localhost:4173/?denetim';
 const CIKTI = path.join(__dirname, '..', 'denetim-ciktisi');
-// Her durum iki dilde de denetlenir (Türkçe, İngilizce; 9 Kasım).
-const DILLER = ['tr', 'en'];
+// Her durum üç dilde denetlenir (Türkçe, İngilizce; 9 Kasım; Portekizce · Brezilya, 15 Aralık 2026).
+// Yalnız bazı diller: DIL='pt' ya da DIL='en,pt' (klasör: denetim-ciktisi/<boyut>-<dil>).
+const DILLER = process.env.DIL ? process.env.DIL.split(',') : ['tr', 'en', 'pt'];
+// Yalnız bir boy: BOYUT='360x640' (15 Aralık 2026; iki boy ayrı ayrı, aynı anda çalıştırılabilsin diye).
 const BOYUTLAR = [
   { ad: '360x640', width: 360, height: 640 },
   { ad: '390x844', width: 390, height: 844 },
-];
+].filter((b) => !process.env.BOYUT || b.ad === process.env.BOYUT);
 
 function bugun(fark = 0) {
   const d = new Date();
@@ -78,6 +81,9 @@ const DURUMLAR = [
   ['ayarlar-dil', kayitKur(), 'o.dilAc()', 400],
   ['gunluk-odul-kapat', kayitKur({ gunlukAlindi: false }), "document.querySelector('#gunluk-kapat').click()", 500],
   ['hakkinda-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.hakkindaAc()', 400],
+  // Türkiye'de reklam onayı penceresi (15 Aralık 2026, tasarım belgesi 0.83; telefonda ilk açılışta, burada elle açılır).
+  ['reklam-onayi-tr', kayitKur(), 'void window.dkLiteTrOnay()', 500],
+  ['reklam-onayi-tr-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'void window.dkLiteTrOnay()', 500],
   // İki aşamalı deneme girişi (13 Aralık 2026; yalnız web sürümünde): Sürüm sayfası, kod alanı açık, deneme açıkken.
   ['surum', kayitKur(), 'o.surumAc()', 400],
   ['surum-kod', kayitKur(), "o.surumAc(); document.querySelector('#deneme-kodu-dugme').click()", 400],

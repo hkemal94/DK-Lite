@@ -1,7 +1,7 @@
 # KVKK aydınlatma metni · ödüllü reklamlı sürüm (taslak)
 
 **TASLAK · hukuki kontrol bekliyor · Kemal onaylayacak.** Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026
-(`ajans/admob-hazirlik`).
+(`ajans/admob-hazirlik`). 15 Aralık 2026: açık rıza (Türkiye onayı) ve yurt dışı aktarım cümleleri eklendi (`ajans/turkiye-reklam-onayi`).
 
 Bugünkü reklamsız metin (`src/veri/hukuki.json` → `kvkk`; `public/kvkk.html`) değişmedi. Reklamlı sürümde kişisel veri
 (reklam kimliği, IP adresi) reklam ağına gittiği için bu metin reklamsız metinden en çok değişen metindir ve
@@ -38,13 +38,17 @@ kişiselleştirmek içindir.
 
 **Hukuki sebep**
 
-`[hukuki kontrol: reklam için işlenen verilerde hukuki sebep (açık rıza, sözleşmenin ifası, meşru menfaat ya da
-bunların birlikte kullanımı) ve kişiselleştirilmiş reklamın açık rızaya bağlanıp bağlanmayacağı.]`
+Kişiselleştirilmiş reklam için veriler yalnız açık rızanıza dayanılarak işlenir (KVKK m.5/1): oyun Türkiye'de ilk
+açılışta sorar; onay vermezseniz yalnız kişiselleştirilmemiş reklam istenir. `[hukuki kontrol: kişiselleştirilmemiş
+reklamda işlenen verilerde hukuki sebep (m.5/2'deki şartlardan biri, ör. meşru menfaat ya da sözleşmenin ifası).]`
 
 **Aktarım**
 
 Reklam verileri, reklam hizmetini veren Google'a (AdMob) aktarılır; Google bu verileri Türkiye dışındaki sunucularda
-işleyebilir. `[hukuki kontrol: KVKK 9. madde kapsamında yurt dışı aktarımın dayanağı ve Google ile yapılacak işlemler.]`
+işleyebilir; bu, KVKK'nın 9. maddesi kapsamında yurt dışına aktarımdır. Aktarım, bu maddede sayılan yollardan birine
+dayanılarak yapılır: `[hukukçu seçecek: Kurul'un yeterlilik kararı / Kurul'un ilan ettiği standart sözleşme / arızi aktarım
+için açık rıza]`. `[hukuki kontrol: reklam her izlemede tekrar ettiği için "arızi" sayılmayabilir; Google'ın Türkiye için
+standart sözleşme sunup sunmadığı, bildirimin kimde olduğu ve Google'ın AdMob'daki rolü netleşmeli.]`
 Oyunun web sürümünü barındıran GitHub Pages (GitHub), sayfayı sunarken IP adresi ve tarayıcı bilgisini kendi sunucu
 günlüklerine yazabilir; bu, barındırma hizmetinin kendi işlemesidir.
 
@@ -97,12 +101,17 @@ ads.
 
 **Legal basis**
 
-`[legal review]`
+For personalised ads, data is processed only on the basis of your explicit consent (Article 5(1) KVKK): in Türkiye the
+game asks on first launch; if you do not consent, only non-personalised ads are requested. `[legal review: legal basis
+for data processed for non-personalised ads (a ground in Article 5(2), such as legitimate interest or performance of a
+contract).]`
 
 **Transfers**
 
 Ad data is transferred to Google (AdMob), which provides the ad service; Google may process it on servers outside
-Türkiye. `[legal review]` GitHub Pages (GitHub), which hosts the web version, may record the IP address and browser
+Türkiye; this is a transfer abroad under Article 9 KVKK. The transfer relies on one of the routes listed in that article:
+`[to be chosen by a lawyer: an adequacy decision of the Board / the standard contract announced by the Board / explicit
+consent for an incidental transfer]`. GitHub Pages (GitHub), which hosts the web version, may record the IP address and browser
 information in its own server logs while serving the page; this is the hosting service's own processing.
 
 **How it is collected**

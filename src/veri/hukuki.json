@@ -1,5 +1,5 @@
 {
- "aciklama": "Hakkında sayfasındaki metinler (çıkışa hazırlık, 8 Aralık 2026; tasarım belgesi 0.65). Oyun içinde src/hukuki.ts okur; herkese açık sayfalar (public/gizlilik.html, kosullar.html, kvkk.html) araclar/hukuki-sayfalari.mjs ile bu dosyadan üretilir, elle düzenlenmez. Hukuki metinler TASLAK: hukuki kontrol bekliyor. {veriSorumlusu}: H. Kemal Gündoğdu (Kems Company) · contact@kems.company (14 Aralık 2026, Kemal); {destek} Kems Company'nin kurumsal adresi contact@kems.company (10 Aralık 2026, Kemal). İçerik yalnız oyunun gerçekten yaptığını anlatır (denetim: Kems Ajans, 8 Aralık 2026).",
+ "aciklama": "Hakkında sayfasındaki metinler (çıkışa hazırlık, 8 Aralık 2026; tasarım belgesi 0.65): Türkçe, İngilizce ve Portekizce (Brezilya; 15 Aralık 2026). Oyun içinde src/hukuki.ts okur; herkese açık sayfalar (public/gizlilik.html, kosullar.html, kvkk.html) araclar/hukuki-sayfalari.mjs ile bu dosyadan üretilir, elle düzenlenmez. Hukuki metinler TASLAK: hukuki kontrol bekliyor. {veriSorumlusu}: H. Kemal Gündoğdu (Kems Company) · contact@kems.company (14 Aralık 2026, Kemal); {destek} Kems Company'nin kurumsal adresi contact@kems.company (10 Aralık 2026, Kemal). İçerik yalnız oyunun gerçekten yaptığını anlatır (denetim: Kems Ajans, 8 Aralık 2026).",
  "destek": "contact@kems.company",
  "veriSorumlusu": "H. Kemal Gündoğdu (Kems Company) · contact@kems.company",
  "sayfalar": {
@@ -74,7 +74,7 @@
      {
       "baslik": "Stored on your device",
       "paragraflar": [
-       "Your progress is stored only on your own device, in the browser's local storage: unlocked levels and stars, settings (spoiling mode, vibration, sound, text size, animation), language, lives, Endless Mode streak, album and shop (in-game money, themes, outfits), Daily Level and event progress, boosters and daily reward date, the tutorial level, stamps and the developer's test setting.",
+       "Your progress is stored only on your own device, in the browser's local storage: unlocked levels and stars, settings (spoiling mode, vibration, sound, text size, animation), language choice, lives, Endless Mode run, album and shop (in-game money, themes, outfits), Daily Level and event progress, helpers and daily reward date, the tutorial level, stamps and the developer's test setting.",
        "This information never reaches us. It is lost if you clear the browser's site data or change devices."
       ]
      },
@@ -113,6 +113,62 @@
       "paragraflar": [
        "Data controller: {veriSorumlusu}",
        "Email: {destek}"
+      ]
+     }
+    ]
+   },
+   "pt": {
+    "baslik": "Política de privacidade",
+    "taslak": "RASCUNHO · aguardando revisão jurídica",
+    "bolumler": [
+     {
+      "baslik": "Em resumo",
+      "paragraflar": [
+       "O DK Lite não coleta dados pessoais. O jogo não tem conta, análise de uso, anúncios nem compras com dinheiro real, e não envia dados pela internet enquanto você joga."
+      ]
+     },
+     {
+      "baslik": "O que fica no seu dispositivo",
+      "paragraflar": [
+       "Seu progresso fica salvo só no seu próprio dispositivo, no armazenamento local do navegador: fases liberadas e estrelas, ajustes (modo de derretimento, vibração, som, tamanho do texto, animação), idioma escolhido, vidas, sequência do Modo Infinito, álbum e loja (moedas do jogo, temas, roupas), progresso da Fase Diária e dos eventos, ajudas e data do prêmio diário, a fase tutorial, selos e a configuração de teste do desenvolvedor.",
+       "Essas informações nunca chegam até nós. Elas se perdem se você apagar os dados de sites do navegador ou trocar de dispositivo."
+      ]
+     },
+     {
+      "baslik": "O que é lido do seu dispositivo",
+      "paragraflar": [
+       "O idioma do celular (para escolher o idioma do jogo na primeira abertura), a vibração (se estiver ligada nos ajustes) e a data do celular (para a Fase Diária, o tema do mês e os eventos). Isso fica no dispositivo e não é enviado a lugar nenhum."
+      ]
+     },
+     {
+      "baslik": "Rede e terceiros",
+      "paragraflar": [
+       "O jogo não faz pedidos a endereços externos enquanto funciona; a fonte e as imagens vêm junto com o jogo. Não há ferramentas de anúncio nem de análise. As moedas e a loja existem só dentro do jogo; não há pagamentos reais."
+      ]
+     },
+     {
+      "baslik": "Hospedagem",
+      "paragraflar": [
+       "A versão web do jogo fica no GitHub Pages. Ao entregar a página, o GitHub pode registrar o endereço IP e as informações do navegador do visitante nos próprios registros do servidor. O jogo não coleta isso e essas informações não chegam até nós; elas seguem a declaração de privacidade do GitHub: https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement"
+      ]
+     },
+     {
+      "baslik": "Dados pessoais",
+      "paragraflar": [
+       "O jogo não pede nem acessa seu nome, e-mail, número de telefone, localização, câmera, microfone ou contatos."
+      ]
+     },
+     {
+      "baslik": "Alterações",
+      "paragraflar": [
+       "Se este texto mudar, ele será atualizado no jogo e neste endereço."
+      ]
+     },
+     {
+      "baslik": "Contato",
+      "paragraflar": [
+       "Controlador dos dados: {veriSorumlusu}",
+       "E-mail: {destek}"
       ]
      }
     ]
@@ -182,7 +238,7 @@
      {
       "baslik": "In-game money and items",
       "paragraflar": [
-       "The money, themes, outfits, boosters and lives in the game exist only inside the game. They cannot be bought with real money or exchanged for real money or any other value."
+       "The money, themes, outfits, helpers and lives in the game exist only inside the game. They cannot be bought with real money or exchanged for real money or any other value."
       ]
      },
      {
@@ -214,6 +270,55 @@
       "paragraflar": [
        "{veriSorumlusu}",
        "Email: {destek}"
+      ]
+     }
+    ]
+   },
+   "pt": {
+    "baslik": "Termos de uso",
+    "taslak": "RASCUNHO · aguardando revisão jurídica",
+    "bolumler": [
+     {
+      "baslik": "Abrangência",
+      "paragraflar": [
+       "Estes termos valem para o uso do DK Lite, um jogo da Kems Company. Ao jogar, você aceita estes termos."
+      ]
+     },
+     {
+      "baslik": "Moedas e itens do jogo",
+      "paragraflar": [
+       "As moedas, os temas, as roupas, as ajudas e as vidas do jogo existem só dentro do jogo. Não podem ser comprados com dinheiro real nem trocados por dinheiro real ou qualquer outro valor."
+      ]
+     },
+     {
+      "baslik": "Progresso salvo",
+      "paragraflar": [
+       "O progresso fica salvo só no seu dispositivo. Se os dados de sites do navegador forem apagados ou você trocar de dispositivo, o progresso não pode ser recuperado; não há backup na nuvem."
+      ]
+     },
+     {
+      "baslik": "Direitos",
+      "paragraflar": [
+       "As imagens, os logotipos, os textos e o código do jogo pertencem à Kems Company ou a terceiros cujo trabalho é usado sob licença (no jogo: Ajustes → Sobre → Licenças e créditos). Não podem ser copiados, distribuídos ou vendidos sem permissão."
+      ]
+     },
+     {
+      "baslik": "Responsabilidade",
+      "paragraflar": [
+       "O jogo é oferecido no estado em que se encontra; não há garantia de que funcione sem interrupções ou erros."
+      ]
+     },
+     {
+      "baslik": "Alterações",
+      "paragraflar": [
+       "O jogo e estes termos podem ser atualizados; o texto em vigor está no jogo e neste endereço."
+      ]
+     },
+     {
+      "baslik": "Contato",
+      "paragraflar": [
+       "{veriSorumlusu}",
+       "E-mail: {destek}"
       ]
      }
     ]
@@ -289,6 +394,42 @@
       "baslik": "Your rights",
       "paragraflar": [
        "You can send requests about your rights under Article 11 of the Turkish Personal Data Protection Law No. 6698 (KVKK) to {destek}."
+      ]
+     }
+    ]
+   },
+   "pt": {
+    "baslik": "Aviso de privacidade KVKK",
+    "taslak": "RASCUNHO · aguardando revisão jurídica",
+    "bolumler": [
+     {
+      "baslik": "Controlador dos dados",
+      "paragraflar": [
+       "{veriSorumlusu}"
+      ]
+     },
+     {
+      "baslik": "Dados pessoais tratados",
+      "paragraflar": [
+       "O DK Lite não pede nem coleta dados pessoais como nome, e-mail, número de telefone ou localização. O progresso e os ajustes do jogo ficam salvos só no dispositivo do jogador, no armazenamento local do navegador; não são transferidos ao controlador dos dados, e o controlador dos dados não tem acesso a eles."
+      ]
+     },
+     {
+      "baslik": "Finalidade",
+      "paragraflar": [
+       "Os dados no dispositivo servem só para o funcionamento do jogo, ou seja, para lembrar o progresso e os ajustes."
+      ]
+     },
+     {
+      "baslik": "Transferências",
+      "paragraflar": [
+       "O jogo não transfere dados pessoais a terceiros nem ao exterior. O GitHub Pages (GitHub), que hospeda a versão web, pode registrar o endereço IP e as informações do navegador nos próprios registros do servidor ao entregar a página; esse é um tratamento do próprio serviço de hospedagem."
+      ]
+     },
+     {
+      "baslik": "Seus direitos",
+      "paragraflar": [
+       "Você pode enviar pedidos sobre os seus direitos previstos no artigo 11 da Lei turca de Proteção de Dados Pessoais nº 6698 (KVKK) para {destek}."
       ]
      }
     ]
@@ -377,6 +518,47 @@
      }
     ],
     "not": "Full list: docs/lisanslar.md in the game's repository."
+   },
+   "pt": {
+    "baslik": "Licenças e créditos",
+    "taslak": null,
+    "bolumler": [
+     {
+      "baslik": "Produção",
+      "paragraflar": [
+       "Kems Company",
+       "[Kemal: emeği geçenler]"
+      ]
+     },
+     {
+      "baslik": "Fonte",
+      "paragraflar": [
+       "Poppins · The Poppins Project Authors · SIL Open Font License 1.1"
+      ]
+     },
+     {
+      "baslik": "Imagens",
+      "paragraflar": [
+       "Os desenhos de produtos, casquinhas, clientes, sorveteira, baú e balcão foram gerados com IA pela ferramenta de imagens do Canva (termos de conteúdo de IA do Canva).",
+       "Os selos foram preparados a partir de rascunhos gerados por IA.",
+       "Logotipos, ícone do app e selos: Kems Company."
+      ]
+     },
+     {
+      "baslik": "Software",
+      "paragraflar": [
+       "Vite · Licença MIT",
+       "TypeScript · Licença Apache 2.0"
+      ]
+     },
+     {
+      "baslik": "Sons",
+      "paragraflar": [
+       "O jogo ainda não tem sons. Eles serão listados aqui quando forem adicionados."
+      ]
+     }
+    ],
+    "not": "Lista completa: docs/lisanslar.md no repositório do jogo."
    }
   }
  }

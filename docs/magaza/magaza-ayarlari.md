@@ -58,7 +58,7 @@ Bunlar mağaza ayarı değil, Play Console'da "Uygulama oluştur" penceresinde s
 | Alan | Değer | Not |
 |---|---|---|
 | Uygulama adı | **Dondurmacı Kızlar Lite** (Türkçe sayfa) | Mağaza adı taslağı (Kemal, 9 Aralık 2026; tasarım belgesi 0.71). Play'de aynı ad var mı **aranmadı**; girmeden önce aranır. |
-| Varsayılan dil | **Türkçe (tr-TR)**; İngilizce sayfa çeviri olarak eklenir (adı "DK Lite Ice Cream Puzzle") | Oyunun kaynak dili Türkçe (`cikis-hazirlik.json` → dil) |
+| Varsayılan dil | **Türkçe (tr-TR)**; İngilizce sayfa çeviri olarak eklenir (adı "DK Lite Ice Cream Puzzle"); Portekizce (Brezilya, pt-BR) sayfa da çeviri olarak eklenir (adı `[Kemal]`; metni `magaza-girisi.md`, 15 Aralık 2026) | Oyunun kaynak dili Türkçe (`cikis-hazirlik.json` → dil) |
 | Uygulama mı, oyun mu | **Oyun** | |
 | Ücretsiz mi, ücretli mi | **Ücretsiz** | A'da satış yok; B Kemal'in 8 Aralık kararı ("ücretsiz + isteğe bağlı ödüllü reklam"). Ücretsiz yayımlanan uygulama sonra ücretliye çevrilemez. Kemal Play Console'da doğrulamalı. |
 | Beyanlar (geliştirici politikaları, ABD ihracat yasaları) | Kemal okuyup işaretler | Ajans hukuki onay vermez |
