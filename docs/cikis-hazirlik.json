@@ -1,6 +1,136 @@
 {
  "oyun": "DK Lite",
  "denetim": "2026-12-11",
+ "yayin": {
+  "maddeler": {
+   "play-hesabi": {
+    "durum": "yapilmadi",
+    "kanit": "docs/magaza/kapali-test.md",
+    "not": "Kimlik ve adres incelemesi sürüyor, sonra telefon doğrulaması."
+   },
+   "tacir-beyani": {
+    "durum": "yapildi",
+    "kanit": "docs/magaza/kapali-test.md",
+    "tarih": "2026-12-14"
+   },
+   "reklam-hesabi": {
+    "durum": "yapildi",
+    "kanit": "docs/magaza/admob-adimlari.md",
+    "not": "Bireysel AdMob hesabı, uygulama ve dört ödüllü reklam birimi.",
+    "tarih": "2026-12-14"
+   },
+   "reklam-odeme": {
+    "durum": "yapilmadi",
+    "kanit": "docs/magaza/admob-adimlari.md",
+    "not": "Ödeme profilini Kemal girecek."
+   },
+   "oyun-ici": {
+    "durum": "taslak",
+    "kanit": "docs/cikis-hazirlik.json",
+    "not": "Menü, titreşim, yazı boyu, dil, yerel kayıt var; müzik ve efekt dosyaları, renk körlüğü ayarı, bulut kaydı yok."
+   },
+   "reklam-oyunda": {
+    "durum": "taslak",
+    "kanit": "https://github.com/hkemal94/DK-Lite/pull/112",
+    "not": "Ödüllü reklam kodu birleşti; gerçek telefonda denenmedi.",
+    "tarih": "2026-12-14"
+   },
+   "reklam-onay-formu": {
+    "durum": "taslak",
+    "kanit": "https://github.com/hkemal94/DK-Lite/pull/112",
+    "not": "Açılışta AB onay formu kodda; gerçek telefonda denenmedi.",
+    "tarih": "2026-12-14"
+   },
+   "hukuki-sayfalar": {
+    "durum": "taslak",
+    "kanit": "docs/magaza/gizlilik-politikasi-reklamli.md",
+    "not": "Reklamlı gizlilik, koşullar, KVKK taslak; gizlilik kems.company'de taslak. Hukuki kontrol yok."
+   },
+   "lisanslar": {
+    "durum": "taslak",
+    "kanit": "docs/lisanslar.md",
+    "not": "Oyunda Hakkında'da lisanslar var; emeği geçenler boş [Kemal]."
+   },
+   "app-ads": {
+    "durum": "yapildi",
+    "kanit": "https://kems.company/app-ads.txt",
+    "not": "Yayında (Kems denetledi).",
+    "tarih": "2026-12-15"
+   },
+   "magaza-metni": {
+    "durum": "taslak",
+    "kanit": "docs/magaza/aciklama-taslak.md",
+    "not": "TR ve EN ad, kısa ve uzun açıklama taslak; Kemal onaylayacak."
+   },
+   "ikon": {
+    "durum": "yapildi",
+    "kanit": "docs/magaza/gorseller/google-play-ikon-512/ikon-512.png"
+   },
+   "ekran-goruntuleri": {
+    "durum": "taslak",
+    "kanit": "docs/magaza/gorseller/README.md",
+    "not": "TR ve EN taslak; mağazaya yüklenmedi."
+   },
+   "one-cikan-gorsel": {
+    "durum": "taslak",
+    "kanit": "docs/magaza/one-cikan-gorsel.md",
+    "not": "Yapay zekâ taslağı; son onay Kemal'in.",
+    "tarih": "2026-12-12"
+   },
+   "kategori-iletisim": {
+    "durum": "taslak",
+    "kanit": "docs/magaza/magaza-ayarlari.md",
+    "not": "Kategori Bulmaca seçildi, e-posta hazır; telefon boş, Play'e girilmedi."
+   },
+   "ad-aramasi": {
+    "durum": "yapilmadi",
+    "kanit": "docs/magaza/aciklama-taslak.md",
+    "not": "Depodaki belgelere göre Play'de aynı ad aranmadı."
+   },
+   "veri-guvenligi": {
+    "durum": "taslak",
+    "kanit": "docs/magaza/veri-guvenligi-reklamli.md",
+    "not": "Reklamlı sürüm için taslak; Play'e girilmedi."
+   },
+   "yas-derecelendirmesi": {
+    "durum": "taslak",
+    "kanit": "docs/magaza/yas-derecelendirmesi.md",
+    "not": "Anket cevapları taslak; Play'e girilmedi."
+   },
+   "icerik-beyanlari": {
+    "durum": "taslak",
+    "kanit": "docs/magaza/play-console-beyanlari.md",
+    "not": "Beyanlar taslak; Play'e girilmedi."
+   },
+   "android-paketi": {
+    "durum": "taslak",
+    "kanit": "docs/magaza/android-paketi.md",
+    "not": "Paket iş akışı var (#111); imzalı paket denenmedi.",
+    "tarih": "2026-12-14"
+   },
+   "yukleme-anahtari": {
+    "durum": "yapilmadi",
+    "kanit": "docs/magaza/android-paketi.md",
+    "not": "Yükleme anahtarı ve GitHub sırları girilmedi."
+   },
+   "play-uygulama": {
+    "durum": "yapilmadi",
+    "not": "Hesap onayı bekleniyor."
+   },
+   "kapali-test": {
+    "durum": "yapilmadi",
+    "kanit": "docs/magaza/kapali-test.md",
+    "not": "Hazırlık belgesi var; test başlamadı."
+   },
+   "acik-yayin": {
+    "durum": "yapilmadi"
+   },
+   "magaza-baglantisi": {
+    "durum": "yapilmadi",
+    "not": "Mağaza sayfası yok; app-ads doğrulaması sonra."
+   }
+  }
+ },
  "gruplar": [
   {
    "id": "menuler",
