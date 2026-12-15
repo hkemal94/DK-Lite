@@ -1,8 +1,9 @@
 # AdMob · Kemal için adım adım rehber (ödüllü reklam)
 
 **TASLAK · Kemal onaylayacak.** **AdMob kuruldu (Kemal, 14 Aralık 2026):** bireysel hesap, uygulama ve dört ödüllü reklam
-birimi açıldı; kimlikler aşağıda ("AdMob kimlikleri"). Kalan tek adım Kemal'in: **ödeme profilini girmek**; sonra Google
-hesabı inceler (Kemal'in aktardığına göre yaklaşık 24 saat). Ajans AdMob'a girmedi; adımları Kemal kendi Google hesabından yaptı.
+birimi açıldı; kimlikler aşağıda ("AdMob kimlikleri"). **15 Aralık 2026:** ödeme profili
+tamamlandı; hesap onaylandı, reklam sunumu etkin (Kemal, Kol kontrol etti). Kalan: uygulama Play'de yayınlanınca AdMob'da
+mağaza bağlantısı. Ajans AdMob'a girmedi; adımları Kemal kendi Google hesabından yaptı.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026 (`ajans/admob-hazirlik`). **Reklam kodu oyuna girdi**
 (14 Aralık 2026, öneri PR'ı `ajans/odullu-reklam-kod`; tasarım belgesi 0.81): dört ödül düğmesi, onay formu (5B),
 "Gizlilik seçenekleri", sınırlar ayar dosyasında (`src/veri/oyun-ayarlari.json` → `reklam`, DENEME), kimlik kuralı (8. adım)

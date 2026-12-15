@@ -15,7 +15,7 @@ yalnız o hâlin satırları uygulanır.
 AdMob rehberi ve AdMob'a göre hazırlanan reklamlı metinler: `admob-adimlari.md`, `veri-guvenligi-reklamli.md`,
 `gizlilik-politikasi-reklamli.md`, `kullanim-kosullari-reklamli.md`, `kvkk-aydinlatma-reklamli.md`. **AdMob kuruldu (14 Aralık;
 bireysel hesap):** uygulama "Dondurmacı Kızlar Lite" ve dört ödüllü reklam birimi; kimlikler `admob-adimlari.md` → "AdMob
-kimlikleri"; Kemal ödeme profilini girecek. Aşağıdaki A / B
+kimlikleri"; ödeme profili tamamlandı, hesap onaylandı (15 Aralık). Aşağıdaki A / B
 tabloları olduğu gibi duruyor.
 
 "Kemal Play Console'da doğrulamalı" yazan satırlar Google'ın kuralına dayanır; bilgiden yazıldı, denenmedi.
@@ -101,7 +101,7 @@ doğrulamalı.
 - Play'de aynı ad var mı araması ("Dondurmacı Kızlar Lite", "DK Lite Ice Cream Puzzle").
 - "Sade Meyhane" adının yaş anketindeki beyanı (`yas-derecelendirmesi.md`, taslak "Hayır" diyor).
 - Mağaza paketi ve paketleme yöntemi.
-- Yalnız B'de: AdMob ödeme profili (hesap ve birimler kuruldu, 14 Aralık); reklamlı hukuki metinler; mağazada adının ve adresinin görünmesi
+- Yalnız B'de: AdMob mağaza bağlantısı (uygulama Play'de yayınlanınca; ödeme profili ve hesap onayı 15 Aralık'ta tamam); reklamlı hukuki metinler; mağazada adının ve adresinin görünmesi
   (`play-console-beyanlari.md` → "Kemal için ek not").
 
 ## Ne denenmedi
