@@ -78,6 +78,8 @@ export const PT: Record<string, string> = {
   'Sandık': 'Baú',
   '+1 can': '+1 vida',
   // Mağaza: para yetmeyince kısa uyarı (tasarım belgesi 0.92)
+  'Alındı.': 'Comprado.',
+  'Canların dolu: bugün can yerine 1 yardımcı.': 'Suas vidas estão cheias: hoje você ganha 1 ajuda no lugar de uma vida.',
   'Yeterli para yok.': 'Moedas insuficientes.',
   // Ödüllü reklam (tasarım belgesi 0.81)
   'Reklam izle: {0}': 'Ver anúncio: {0}',

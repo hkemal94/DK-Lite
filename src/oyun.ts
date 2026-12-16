@@ -808,7 +808,8 @@ export class Oyun {
         this.listeAc('duraklat');
       }),
     );
-    // Ana sayfa (Kemal, 6 Kasım): bölüm yarıda kalır; 1 can gider, seri bozulur (önce sorar).
+    // Ana sayfa (Kemal, 16 Aralık 2026; 6 Kasım'daki "1 can gider" kuralının yerine): geri tuşu gibi, bölüm giriş
+    // ekranının arkasında bekler, girişte "Devam Et" ile sürer; can ve seri gitmez, soru sorulmaz.
     const evDugme = menuDugme(t('Ana Sayfa'), 'krem ikonlu', 'menu-ana-sayfa', () => this.anaSayfayaDonSor());
     evDugme.insertAdjacentHTML('afterbegin', EV_SVG);
     menuKutu.appendChild(evDugme);
@@ -1527,17 +1528,23 @@ export class Oyun {
     this.kok.appendChild(ort);
   }
 
-  // Ana sayfaya dönüş. Bölüm sürüyorsa (yarıda bırakma) önce sorar: 1 can gider, seri bozulur.
+  // Ana sayfaya dönüş (duraklatma menüsü ve Bölümler ekranındaki ev düğmesi). Bölüm sürüyorsa geri tuşundaki gibi
+  // bekler: giriş ekranında "Devam Et" kaldığı yerden sürdürür; can ve seri gitmez (Kemal, 16 Aralık 2026;
+  // önceden "Bölümü bırak?" sorusu ve 1 can).
   private anaSayfayaDonSor() {
     const suruyor = this.basladi && !this.bitti;
     if (!suruyor) {
       this.anaSayfayaDon();
       return;
     }
-    this.birakSor(t('Ana Sayfa'), () => this.anaSayfayaDon());
+    this.listeKapat();
+    this.duraklatildi = false;
+    this.duraklatMenuKapat();
+    this.bolumuBeklet();
   }
 
-  // Bölümü yarıda bırakmadan önce sorar. Sonsuz bölümde yarıda bırakmak kaybetmektir: seri biter.
+  // Bölümü yarıda bırakmadan önce sorar (sonsuz bölümden başka bölüme geçerken, bölüm sürerken Sürekli Mod'a geçerken).
+  // Sonsuz bölümde yarıda bırakmak kaybetmektir: seri biter. Ana Sayfa artık sormaz, bölüm bekler (16 Aralık 2026).
   private birakSor(evetYazisi: string, evet: () => void) {
     const ort = odulOrtusu('birak-onay', t('Bölümü bırak?'));
     const kutu = ort.firstElementChild as HTMLDivElement;
@@ -3669,7 +3676,11 @@ export class Oyun {
     ort.addEventListener('click', (e) => { if (e.target === ort) kapat(); });
     const izgara = document.createElement('div');
     izgara.className = 'gunluk-izgara';
-    GUNLUK_ODULLER.forEach((o, i) => {
+    // Can hediye sınırındayken (6) bugünün "+1 can"ı yerine 1 yardımcı (Kemal, 16 Aralık 2026); takvimde bugünün
+    // kutusu da yardımcı görünür, altında kısa not.
+    const canYerineYardimci = GUNLUK_ODULLER[sira] === 'bir-can' && canDurumu().can >= HEDIYE_CAN_EN_COK;
+    GUNLUK_ODULLER.forEach((o0, i) => {
+      const o: GunlukOdul = i === sira && canYerineYardimci ? 'yardimci' : o0;
       const g = document.createElement('div');
       g.className = 'gunluk-gun' + (i < sira ? ' alindi' : i === sira ? ' bugun' : '') + (o === 'sandik' ? ' sandikli' : '');
       const ust = document.createElement('div');
@@ -3693,6 +3704,7 @@ export class Oyun {
     const not = document.createElement('div');
     not.className = 'odul-not';
     not.textContent = t('Her gün gir, ödül büyüsün. Bir gün atlarsan 1. güne dönülür.');
+    if (canYerineYardimci) not.textContent = t('Canların dolu: bugün can yerine 1 yardımcı.') + ' ' + not.textContent;
     const al = odulTamam();
     al.textContent = t('Al');
     al.classList.add('gunluk-al');
@@ -3704,7 +3716,9 @@ export class Oyun {
       koleksiyonKaydet();
       const para = GUNLUK_PARA + (sira === GUNLUK_ODULLER.length - 1 ? GUNLUK_7_PARA : 0);
       paraEkle(para);
-      const pencere = this.gunlukOdulVer(GUNLUK_ODULLER[sira]);
+      // Can bu arada sınırın altına indiyse can verilir; hâlâ sınırdaysa yardımcı (pencerede yazdığı gibi).
+      const o = GUNLUK_ODULLER[sira] === 'bir-can' && canDurumu().can >= HEDIYE_CAN_EN_COK ? 'yardimci' : GUNLUK_ODULLER[sira];
+      const pencere = this.gunlukOdulVer(o);
       const adimlar = [() => paraSatiri(pencere(), para), ...this.rozetBak(false).map((r) => () => this.rozetPenceresi(r))];
       this.odulSirasi(adimlar, false, this.kok);
       this.canCiz();
@@ -4323,7 +4337,8 @@ export class Oyun {
 
   // Mağaza (Kemal, 9 Kasım): arka plan temaları, kızın kostümleri, yardımcılar, can.
   // Kaplamalar (ürün, müşteri, oyun teması) sonraya; oyuncu görmez (Kemal: "yalnızca biz bilelim").
-  private magazaAc(sekme: 'tema' | 'kostum' | 'yardim' = 'tema') {
+  // `uyari`: pencere açılınca altında kısa uyarı (satın alınca "Alındı."; Kemal, 16 Aralık 2026).
+  private magazaAc(sekme: 'tema' | 'kostum' | 'yardim' = 'tema', uyari = '') {
     const eskiMagaza = this.kok.querySelector('#magaza');
     const ort = odulOrtusu('magaza', t('Mağaza'));
     ort.classList.add('album-ortu');
@@ -4379,6 +4394,11 @@ export class Oyun {
       this.canCiz();
       this.magazaAc(sekme);
     };
+    // Satın alma onay sormaz (Kemal, 16 Aralık 2026); alınınca "Yeterli para yok." ile aynı yerde kısa "Alındı." çıkar.
+    const alindi = () => {
+      this.canCiz();
+      this.magazaAc(sekme, t('Alındı.'));
+    };
     if (sekme === 'tema') {
       for (const tm of TEMALAR) {
         const ornek = document.createElement('div');
@@ -4393,7 +4413,7 @@ export class Oyun {
             ? () => {
                 if (!paraHarca(TEMA_FIYATI)) return;
                 k.temalar.push(tm);
-                this.temaSec(tm, yenile);
+                this.temaSec(tm, alindi);
               }
             : null);
       }
@@ -4421,7 +4441,7 @@ export class Oyun {
             ? () => {
                 if (!paraHarca(KOSTUM_FIYATI)) return;
                 k.kostumler.push(ks);
-                this.kostumSec(ks, yenile);
+                this.kostumSec(ks, alindi);
               }
             : null);
       }
@@ -4434,7 +4454,7 @@ export class Oyun {
           ? () => {
               if (!paraHarca(YARDIMCI_FIYATI)) return;
               yardimciEkle(y);
-              yenile();
+              alindi();
             }
           : null);
       }
@@ -4447,12 +4467,13 @@ export class Oyun {
         ? () => {
             if (!paraHarca(CAN_FIYATI)) return;
             canEkle(1);
-            yenile();
+            alindi();
           }
         : null);
     }
     kutu.append(sekmeler, para, izgara);
     pencereYerlestir(this.kok, ort, eskiMagaza);
+    if (uyari) magazaUyari(kutu, uyari);
     this.canCiz();
   }
 
@@ -4909,7 +4930,7 @@ function odulDugmesi(id: string, yazi: string, tur: OdulTuru, ver: () => void): 
   return d;
 }
 
-// Mağazada kısa uyarı (ör. "Yeterli para yok."): pencerenin altında belirir, biraz sonra kendiliğinden kaybolur.
+// Mağazada kısa uyarı ("Yeterli para yok.", satın alınca "Alındı."): pencerenin altında belirir, biraz sonra kendiliğinden kaybolur.
 // Aynı anda tek uyarı; yeniden dokununca süresi baştan başlar.
 function magazaUyari(kutu: HTMLElement, yazi: string): void {
   let u = kutu.querySelector<HTMLDivElement>('.magaza-uyari');

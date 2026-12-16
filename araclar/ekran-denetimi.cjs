@@ -70,6 +70,9 @@ const DURUMLAR = [
   // Galibiyet serisi afişi bölüm başında bandın içinde; balonlara binmez (9 Aralık 2026, tasarım belgesi 0.70).
   ['oyun-seri-afisi', kayitKur({ seri: 3 }), 'o.bolumBaslat(4)', 700],
   ['gunluk-odul', kayitKur({ gunlukAlindi: false }), null, 800],
+  // Can 6'dayken bugünün "+1 can"ı yerine 1 yardımcı (Kemal, 16 Aralık 2026).
+  ['gunluk-odul-can-dolu', { ...kayitKur({ gunlukAlindi: false }), 'dk-lite-can': JSON.stringify({ can: 6, sonDolum: Date.now(), sinirsizBitis: 0 }) }, null, 800],
+  ['gunluk-odul-can-dolu-al', { ...kayitKur({ gunlukAlindi: false }), 'dk-lite-can': JSON.stringify({ can: 6, sonDolum: Date.now(), sinirsizBitis: 0 }) }, "document.querySelector('#gunluk .gunluk-al').click()", 900],
   ['ayarlar', kayitKur(), 'o.ayarlarAc()', 400],
   // Çıkışa hazırlık (8 Aralık 2026): Hakkında, hukuki metin, lisanslar; yazı boyu "Büyük".
   ['ayarlar-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.ayarlarAc()', 400],
@@ -184,13 +187,21 @@ const DURUMLAR = [
   ['oyun-576-tahin-helvasi', kayitKur({ acik: 576, kadar: 575 }), 'o.bolumBaslat(576)', 3000],
   ['oyun-581-dort-oge', kayitKur({ acik: 581, kadar: 580 }), 'o.bolumBaslat(581)', 3000],
   ['oyun-591-hepsi', kayitKur({ acik: 591, kadar: 590 }), 'o.bolumBaslat(591)', 3000],
+  // Yazı boyu Büyük'te bölüm içi üst bilgiler (Kemal, 16 Aralık 2026): numaralı, günlük, sonsuz, etkinlik.
+  ['oyun-571-buyuk', { ...kayitKur({ acik: 571, kadar: 570 }), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.bolumBaslat(571); document.querySelector('#tanitim .odul-tamam')?.click()", 2500],
+  ['oyun-590-buyuk', { ...kayitKur({ acik: 590, kadar: 589 }), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.bolumBaslat(590)', 3000],
+  ['oyun-gunluk-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, `o.gunlukBaslat('${bugun()}')`, 2500],
+  ['oyun-sonsuz-buyuk', { ...kayitKur({ acik: SON, kadar: SON }), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "document.querySelector('#giris-basla').click()", 2500],
   ['oyun-600-final', kayitKur({ acik: 600, kadar: 599 }), 'o.bolumBaslat(600)', 3000],
   ['sonuc-600-kazandi', kayitKur({ acik: 600, kadar: 599 }), "o.bolumBaslat(600); o.bitir('kazandin')", 2500],
   ['kart-odul-20', kayitKur({ acik: 600, kadar: 600 }), "o.odulSirasi([() => o.kartPenceresi(19)], false, o.kok)", 900],
   ['album-kart-20', kayitKur({ acik: 600, kadar: 600 }), "o.albumAc('kart')", 500],
   ['kart-odul-11', kayitKur({ acik: 420, kadar: 420 }), "o.odulSirasi([() => o.kartPenceresi(10)], false, o.kok)", 900],
   ['duraklat', kayitKur(), 'o.bolumBaslat(1); o.duraklat()', 900],
-  ['birak-onay', kayitKur(), 'o.bolumBaslat(1); o.anaSayfayaDonSor()', 900],
+  // Duraklatmada "Ana Sayfa" (Kemal, 16 Aralık 2026): soru yok, bölüm bekler, girişte "Devam Et"; can gitmez.
+  ['ana-sayfa-bekliyor', kayitKur(), "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-ana-sayfa').click()", 900],
+  // "Bölümü bırak?" yalnız bölüm sürerken Sürekli Mod'a ya da sonsuz bölümden başka bölüme geçerken.
+  ['birak-onay', kayitKur({ acik: SON, kadar: SON }), 'o.bolumBaslat(1); o.sonsuzBaslat()', 900],
   // Telefonun geri tuşu (8 Aralık 2026): bölümden girişe dönüş ("Devam Et") ve girişte "Çıkmak istiyor musun?".
   ['geri-bolum-bekliyor', kayitKur(), 'o.bolumBaslat(1); setTimeout(() => o.geriTusu(), 300)', 900],
   ['geri-cikis-sorusu', kayitKur(), 'o.geriTusu()', 600],
@@ -226,7 +237,7 @@ const DURUMLAR = [
   ['takvim-ilk-ay', gunlukKayit(ayinGunleri(2026, 10, '2026-10-14')), "o.gunlukTakvimAc(2026, 10, '2026-10-14')", 600],
   ['takvim-yeni-oyuncu', (() => { const k = kayitKur({ acik: 1, kadar: 0 }); delete k['dk-lite-ogretici']; return k; })(), 'o.gunlukTakvimAc()', 600],
   ['oyun-gunluk', kayitKur(), `o.gunlukBaslat('${bugun()}')`, 2500],
-  ['birak-onay-gunluk', kayitKur(), `o.gunlukBaslat('${bugun()}'); o.anaSayfayaDonSor()`, 900],
+  ['ana-sayfa-bekliyor-gunluk', kayitKur(), `o.gunlukBaslat('${bugun()}'); o.duraklat(); document.querySelector('#menu-ana-sayfa').click()`, 900],
   ['sonuc-gunluk-kazandi', kayitKur(), `o.gunlukBaslat('${bugun()}'); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())`, 2500],
   ['sonuc-gunluk-kaybetti', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, `o.gunlukBaslat('${bugun()}'); o.bitir('kacti')`, 1800],
   // Pul penceresi: koleksiyon 2027'den (1.0), tarih taklitle 2027'ye alınır.
@@ -244,13 +255,16 @@ const DURUMLAR = [
   ['magaza-kostum', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 900, kostumler: ['klasik', 'maras'], kostum: 'maras' }) }, "o.magazaAc('kostum')", 500],
   ['oyun-kostum-maras', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ kostumler: ['klasik', 'maras'], kostum: 'maras' }) }, 'o.bolumBaslat(1)', 2500],
   ['magaza-yardim', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 640 }) }, "o.magazaAc('yardim')", 500],
+  // Satın alınca onay yok, kısa "Alındı." (Kemal, 16 Aralık 2026).
+  ['magaza-alindi', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 640 }) }, "o.magazaAc('yardim'); document.querySelector('#magaza .magaza-al').click()", 400],
+  ['magaza-alindi-tema', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 640 }) }, "o.magazaAc('tema'); document.querySelector('#magaza .magaza-al:not(.kapali)').click()", 400],
   ['rozet-odul', kayitKur(), "o.odulSirasi([() => o.rozetPenceresi('musteri-1000')], false, o.kok)", 900],
   ['oyun-tema-gece', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ temalar: ['mor', 'gece'], tema: 'gece' }) }, 'o.bolumBaslat(1)', 2500],
   ['hamle-bitti', kayitKur({ acik: 12, kadar: 11 }), 'o.bolumBaslat(12); o.hamleBittiGoster()', 700],
   // Sonsuz bölümler (tasarım belgesi 0.50): bütün numaralı bölümler bitmiş kayıt.
   ['bolumler-sonsuz', kayitKur({ acik: SON, kadar: SON }), "o.listeAc('giris')", 600],
   ['oyun-sonsuz', kayitKur({ acik: SON, kadar: SON }), "document.querySelector('#giris-basla').click()", 2500],
-  ['birak-onay-sonsuz', kayitKur({ acik: SON, kadar: SON }), 'o.sonsuzBaslat(); o.anaSayfayaDonSor()', 900],
+  ['birak-onay-sonsuz', kayitKur({ acik: SON, kadar: SON }), 'o.sonsuzBaslat(); o.bolumBaslat(1)', 900],
   ['sonuc-sonsuz-kazandi', kayitKur({ acik: SON, kadar: SON }), "o.sonsuzBaslat(); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   ['sonuc-sonsuz-kaybetti', kayitKur({ acik: SON, kadar: SON }), "o.sonsuzBaslat(); o.bitir('kacti')", 1800],
   // Aylık tema ve etkinlik (5 Aralık 2026; tasarım belgesi 0.63). Tarih deneme tarihiyle sabit (src/tarih.ts).
@@ -259,6 +273,7 @@ const DURUMLAR = [
   ['etkinlik-pencere-yarim', tarihli('2026-12-10', { 'dk-lite-etkinlik': JSON.stringify({ 'surek-gelenegi-2026-12-01': 3 }) }), 'o.etkinlikAc()', 600],
   ['etkinlik-pencere-tamam', tarihli('2026-12-10', { 'dk-lite-etkinlik': JSON.stringify({ 'surek-gelenegi-2026-12-01': 5 }) }), 'o.etkinlikAc()', 600],
   ['oyun-etkinlik', tarihli('2026-12-10'), 'o.etkinlikBaslat(1)', 2500],
+  ['oyun-etkinlik-buyuk', tarihli('2026-12-10', { 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }), 'o.etkinlikBaslat(1)', 2500],
   ['sonuc-etkinlik', tarihli('2026-12-10'), "o.etkinlikBaslat(1); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   ['sonuc-etkinlik-kaybetti', tarihli('2026-12-10', { 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }), "o.etkinlikBaslat(1); o.bitir('kacti')", 1800],
   ['tema-odul', tarihli('2026-12-10', { 'dk-lite-etkinlik': JSON.stringify({ 'surek-gelenegi-2026-12-01': 4 }) }), "o.etkinlikBaslat(5); o.bitir('kazandin'); document.querySelector('#sandik')?.remove()", 2500],

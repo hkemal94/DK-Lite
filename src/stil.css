@@ -3240,3 +3240,29 @@ button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
 .yazi-buyuk .reklam-onayi-yazi { font-size: 15.5px; }
 #reklam-onayi-tr .son-dugmeler { gap: 10px; align-self: stretch; margin-top: 4px; }
 #reklam-onayi-tr .son-dugmeler .dugme { min-width: 0; flex: 1; white-space: nowrap; font-size: 16px; padding-left: 8px; padding-right: 8px; }
+
+/* Yazı boyu "Büyük": bölüm içi üst bilgiler biraz büyür (Kemal, 16 Aralık 2026; 0.65'teki "sayaçlar aynı kalır"ın
+   yerine). Bölüm no, Bozulma ve sayaç hapları; köşe düğmeleri ve oyun alanı aynı. Şeridin boyu değişmesin (balonlara
+   binmesin) diye satır arası ve iç pay biraz daralır. */
+.yazi-buyuk .ust { padding-top: 21px; padding-bottom: 5px; }
+.yazi-buyuk .ust .sayaclar { row-gap: 2px; }
+.yazi-buyuk .bolum-no { font-size: 17px; }
+.yazi-buyuk .erime-dugme { font-size: 12.5px; }
+.yazi-buyuk .sayac { height: 25px; }
+.yazi-buyuk .sayac-deger { font-size: 15px; }
+
+/* Üç çeşitli balon (Kemal, 16 Aralık 2026): ×N rozeti simgenin köşesinde değil altında; simgeyi örtmez, rozetler
+   yan yana binmez. Balonun boyu aynı; iç pay daralır, rozet çerçevesiz ve ince. Simgeler aynı. */
+.musteri .istek.kalabalik { padding-top: 1px; padding-bottom: 1px; }
+.istek.kalabalik .istek-satir { flex-direction: column; align-items: center; gap: 0; }
+.istek.kalabalik .adet.adet-kose { position: relative; right: auto; bottom: auto; z-index: 1; min-width: 0; padding: 0 3px; border: 0; font-size: 9px; line-height: 10px; }
+.istek.sirali.kalabalik .istek-satir + .istek-satir::before { top: 30%; }
+/* Yeniden çizilen Mağaza penceresi (sekme değişince, satın alınca) hareketsiz açılır; kısa uyarı yine görünsün. */
+.odul-ortu.hareketsiz .magaza-uyari.gorunur { animation: magaza-uyari 1.8s ease-out both !important; }
+.hareket-az .odul-ortu.hareketsiz .magaza-uyari.gorunur { animation: magaza-uyari-az 1.8s linear both !important; }
+/* Günlük bölümün tarihi ("30 de Novembro", "September 30") Büyük'te büyümez, Normal'deki boyda kalır: büyüyünce
+   can kalbi sayaçlara biniyordu. Bozulma ve sayaçlar günlük bölümde de büyür. */
+.yazi-buyuk .bolum-no:not([data-gunluk=""]) { font-size: 15px; }
+@media (max-width: 380px) {
+  .yazi-buyuk .bolum-no:not([data-gunluk=""]) { font-size: 14px; }
+}
