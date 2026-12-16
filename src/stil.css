@@ -3269,3 +3269,20 @@ button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
   .yazi-buyuk .bolum-no:not([data-gunluk=""]) { font-size: 14px; }
 }
 .nasil-kutu #nasil-tamam { align-self: center; margin-top: 2px; }
+
+/* Giden müşteri sayacı (Kemal, 16 Aralık 2026; tasarım belgesi 0.95): üst şeridin solunda, Bozulma düğmesinin
+   yanında üzgün yüz ve "giden / sınır". Şeridin boyu ve sağdaki sayaçlar aynı. 1 giden sarı, sınıra bir kala kırmızı.
+   Büyük yazıda büyümez ve Bozulma düğmesinin yan payı biraz daralır: Portekizcede ("Derrete: 2 voltas") 360 px'te sığsın. */
+.ust-sol-alt { display: flex; align-items: center; gap: 3px; max-width: 100%; min-width: 0; }
+.ust-sol-alt .erime-dugme { flex: 0 1 auto; min-width: 0; }
+.giden-sayac { flex: none; display: inline-flex; align-items: center; gap: 1px; color: #fff; font-size: 12px; font-weight: 700; line-height: 1; white-space: nowrap; letter-spacing: -0.2px; }
+.giden-sayac svg { width: 13px; height: 13px; flex: none; }
+.giden-sayac.uyari span { color: var(--sari); }
+.giden-sayac.tehlike span { color: #ff8a84; }
+.yazi-buyuk .ust-sol-alt .erime-dugme { padding-left: 6px; padding-right: 6px; }
+@media (max-width: 380px) {
+  .ust-sol-alt { gap: 2px; }
+  .yazi-buyuk .ust-sol-alt .erime-dugme { padding-left: 5px; padding-right: 5px; }
+  .giden-sayac { font-size: 11px; }
+  .giden-sayac svg { width: 12px; height: 12px; }
+}

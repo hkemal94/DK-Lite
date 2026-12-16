@@ -58,6 +58,8 @@ export const EN: Record<string, string> = {
   'Bant doldu': 'Belt full',
   'Top kalmadı': 'Out of scoops',
   'Müşteriler gitti': 'Customers left',
+  'Yıldız kalmadı': 'No stars left',
+  'Giden müşteri: {0}': 'Customers lost: {0}',
   'Hamle bitti': 'Out of moves',
   'Hizmet edilen müşteri': 'Customers served',
   'Giden müşteri': 'Customers lost',
@@ -314,7 +316,7 @@ export const EN: Record<string, string> = {
   'Bir sütuna dokun: en üstteki top banda gider.': 'Tap a column: its top scoop goes onto the belt.',
   'Bant döner; müşteri istediği topu önünden geçerken alır.': 'The belt turns; a customer takes the scoop they want as it passes.',
   'Üstteki "Bozulma: 2 tur": bantta kimsenin almadığı top, bant iki tur dönünce erir ve gider. "Bozulma yok"ta hiç erimez. Ayarlar\'dan değiştirebilirsin.': '"Spoil: 2 laps" at the top: a scoop nobody takes melts away after the belt turns twice. With "No spoiling" it never melts. You can change it in Settings.',
-  'Bütün müşteriler karşılanınca bölüm biter. Yıldızlar puana, hamleye ve boşa giden topa göre gelir. Bant dolarsa ya da müşteriler beklemekten giderse bölüm kaybedilir ve 1 can gider.': 'Serve every customer to finish the level. Stars depend on score, moves and wasted scoops. If the belt fills up or customers leave after waiting too long, the level is lost and costs 1 life.',
+  'Müşteriler bitince bölüm biter. Yıldızlar puana, hamleye ve boşa giden topa göre gelir; sabrı bitip giden her müşteri 1 yıldız götürür. Yıldız kalmazsa, {0} müşteri giderse ya da bant dolarsa bölüm kaybedilir ve 1 can gider.': 'The level ends when all customers are done. Stars depend on score, moves and wasted scoops; every customer who runs out of patience and leaves takes away 1 star. If no stars are left, {0} customers leave or the belt fills up, the level is lost and costs 1 life.',
 };
 
 // Etkinlik temalarının adları (Kemal, 5 Aralık 2026: önerilen adların hepsi; ayar dosyası takvim.etkinlikTemalari).

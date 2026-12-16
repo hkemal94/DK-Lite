@@ -71,6 +71,7 @@ Kullanılmayan Canva çizimleri (oyunda yok): ilk Türk kahvesi (süslü fincan,
 |---|---|---|
 | Vite | Oyunu derleyen araç; oyunun içine yalnız küçük yükleme kodu girer | MIT |
 | TypeScript | Kodun yazıldığı dil; oyunun içine girmez | Apache 2.0 |
+| `@capacitor/app` 9.0.2 | Yalnız Play paketinde: telefonun geri tuşu ve girişte "Evet" ile uygulamayı kapatma (16 Aralık 2026, tasarım belgesi 0.94) | MIT |
 
 Oyunda başka kütüphane yok (8 Aralık 2026, `package.json`).
 

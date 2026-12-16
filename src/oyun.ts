@@ -423,7 +423,8 @@ interface Yerlesim {
   istekBoy: number; // istek balonundaki topun boyu
 }
 
-type Sonuc = 'kazandin' | 'doldu' | 'kalmadi' | 'kacti' | 'hamle';
+// 'yildizsiz': bütün müşteriler bitti ama giden müşteriler yıldızı 0'a indirdi (tasarım belgesi 0.95).
+type Sonuc = 'kazandin' | 'doldu' | 'kalmadi' | 'kacti' | 'hamle' | 'yildizsiz';
 // Haritada "Geri" nereye döner.
 type HaritaDonus = 'giris' | 'duraklat' | 'yerinde';
 
@@ -441,6 +442,7 @@ const SONUC_YAZISI: Record<Sonuc, string> = {
   doldu: t('Bant doldu'),
   kalmadi: t('Top kalmadı'),
   kacti: t('Müşteriler gitti'),
+  yildizsiz: t('Yıldız kalmadı'),
 };
 
 function rastgeleArasi(enAz: number, enCok: number): number {
@@ -466,6 +468,7 @@ export class Oyun {
   private doluKutuEl!: HTMLDivElement;
   private sonEl!: HTMLDivElement;
   private erimeEl!: HTMLButtonElement;
+  private gidenEl!: HTMLDivElement; // üst şeritte giden müşteri sayacı (tasarım belgesi 0.95)
   private bolumNoEl!: HTMLButtonElement; // üst şeritte "Bölüm 3"; dokununca bölüm haritası
   private listeEl!: HTMLDivElement; // bölüm haritası ("Bölümler"; 5. paket)
   private girisEl!: HTMLDivElement; // giriş ekranı (oyun açılınca ilk o gelir)
@@ -783,7 +786,17 @@ export class Oyun {
     const solUst = document.createElement('div');
     solUst.className = 'ust-sol-ust';
     solUst.append(this.bolumNoEl, canGostergesi(true));
-    sol.append(solUst, this.erimeEl);
+    // Bozulma düğmesinin yanında giden müşteri sayacı (Kemal, 16 Aralık 2026; tasarım belgesi 0.95):
+    // üzgün yüz ve "giden / sınır". Her giden müşteri 1 yıldız götürür.
+    this.gidenEl = document.createElement('div');
+    this.gidenEl.className = 'giden-sayac';
+    this.gidenEl.id = 'giden';
+    this.gidenEl.innerHTML = UZGUN_SVG;
+    this.gidenEl.appendChild(document.createElement('span'));
+    const solAlt = document.createElement('div');
+    solAlt.className = 'ust-sol-alt';
+    solAlt.append(this.erimeEl, this.gidenEl);
+    sol.append(solUst, solAlt);
     // Sayaçlar 2 üstte, 2 altta (Kemal, 9 Kasım: "2 2 yap altlı üstlü"):
     // üstte müşteri ve puan, altta hamle ve bant.
     // Sağ köşede duraklatma düğmesi (iki dik çizgi). Basınca oyun durur, seçenekler çıkar.
@@ -1290,7 +1303,7 @@ export class Oyun {
       t('Bir sütuna dokun: en üstteki top banda gider.'),
       t('Bant döner; müşteri istediği topu önünden geçerken alır.'),
       t('Üstteki "Bozulma: 2 tur": bantta kimsenin almadığı top, bant iki tur dönünce erir ve gider. "Bozulma yok"ta hiç erimez. Ayarlar\'dan değiştirebilirsin.'),
-      t('Bütün müşteriler karşılanınca bölüm biter. Yıldızlar puana, hamleye ve boşa giden topa göre gelir. Bant dolarsa ya da müşteriler beklemekten giderse bölüm kaybedilir ve 1 can gider.'),
+      t('Müşteriler bitince bölüm biter. Yıldızlar puana, hamleye ve boşa giden topa göre gelir; sabrı bitip giden her müşteri 1 yıldız götürür. Yıldız kalmazsa, {0} müşteri giderse ya da bant dolarsa bölüm kaybedilir ve 1 can gider.', KACAN_EN_COK),
     ]) {
       const li = document.createElement('li');
       li.textContent = madde;
@@ -1362,13 +1375,23 @@ export class Oyun {
   // kaydın altındaki sayfayı geri tuşunda atlar; bu yüzden ikinci geri (ör. bölüm → giriş → soru) oyunun sayfasını
   // atlayıp önceki siteye gidiyordu. Artık kayıt yeniden konmaz, var olan ara kayda ileri gidilir; ileri gitmek
   // sayfayı "atlanacak" yapmaz. Yeni kayıt yalnız ara kayıt yoksa konur, mümkünse oyuncunun dokunuşunda.
+  //
+  // 16 Aralık 2026 (Kemal, telefon denemesi 7. madde: "Play'de gerçekten kapansın, web'de soru çıkmasın"; tasarım
+  // belgesi 0.94): Play paketinde (Capacitor) geçmiş kaydı kullanılmaz; telefonun geri tuşu doğrudan geriTusu()'na
+  // gelir (@capacitor/app, "backButton"), girişte "Çıkmak istiyor musun?" → Evet uygulamayı kapatır. Web'de girişte
+  // soru çıkmaz: geri tuşu tarayıcıya bırakılır (önceki sayfa varsa oraya gider, yoksa tarayıcı ne yapıyorsa o).
   private araKayit = false; // şu an geçmişte bizim koyduğumuz ara kayıttayız (ya da oraya dönülüyor)
-  private cikiliyor = false; // "Evet"ten sonra gelen geri olayları oyun içinde işlenmez
+  private cikiliyor = false; // web'de geri tarayıcıya bırakıldıktan sonra gelen geri olayları oyun içinde işlenmez
   // Bu açılışın ara kaydının işareti: dil değişince sayfa yeniden yüklenir, eski açılışın kaydı geçmişte kalır;
   // o kayda geri gelmek "geri" sayılır, yalnız bu açılışın kaydına gelmek "ileri dönüş"tür.
   private readonly araKayitIsareti = `${Date.now()}-${Math.random()}`;
 
   private geriTusuKur() {
+    if (TELEFONDA) {
+      // Play paketi: telefonun geri tuşu oyunun kendi geri işine gelir; uygulama kendiliğinden kapanmaz.
+      void import('@capacitor/app').then(({ App }) => App.addListener('backButton', () => this.geriTusu()));
+      return;
+    }
     this.araKayitKoy();
     window.addEventListener('popstate', (e) => {
       if (this.cikiliyor) return;
@@ -1377,17 +1400,21 @@ export class Oyun {
         this.araKayit = true;
         return;
       }
-      // Geri tuşu ara kaydı geçti: oyunun "geri" işi çalışır, sonra ara kayda ileri dönülür.
+      // Geri tuşu ara kaydı geçti: oyunun "geri" işi çalışır, sonra ara kayda ileri dönülür. Girişte (üstte pencere
+      // yokken) geri tarayıcıya bırakılır; ara kayda dönülmez.
       this.araKayit = false;
-      this.geriTusu();
-      this.araKaydaDon();
+      if (this.geriTusu()) this.araKaydaDon();
     });
-    // Ara kayıt bir sebeple yoksa (ör. "Evet" oyundan çıkamadı) ilk dokunuşta ya da tuşta yeniden konur.
-    // Dokunuşla konan kayıt Chrome'da atlanmaz.
+    // Ara kayıt yoksa (ör. girişte geri tarayıcıya bırakıldı ama gidilecek sayfa yoktu) ilk dokunuşta ya da tuşta
+    // yeniden konur. Dokunuşla konan kayıt Chrome'da atlanmaz.
     const dokunus = () => {
       if (!this.cikiliyor) this.araKayitKoy();
     };
     for (const olay of ['pointerdown', 'pointerup', 'keydown']) document.addEventListener(olay, dokunus, true);
+    // Önceki sayfaya gidip tarayıcının ileri tuşuyla oyuna dönülürse (sayfa bellekten gelir) geri tuşu yeniden işler.
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) this.cikiliyor = false;
+    });
   }
 
   private araKayitKoy() {
@@ -1406,21 +1433,22 @@ export class Oyun {
     }, 500);
   }
 
-  // "Çıkmak istiyor musun?" → Evet: ara kaydı ve oyunun sayfasını birlikte geri alır; tarayıcı ne yapıyorsa o olur
-  // (önceki sayfa varsa oraya gider). Gidilecek sayfa yoksa oyun açık kalır; ara kayıt geri alınır, telefonun bir
-  // sonraki geri tuşu kendi bildiği gibi davranır (ilk dokunuşta ara kayıt yeniden konur).
-  private oyundanCik() {
+  // Web, girişte geri tuşu: soru çıkmaz, tarayıcının kendi geri davranışı olur. Ara kayıt geri tuşuyla zaten
+  // geçildi; bir adım daha geri gidilir: önceki sayfa varsa oraya. Yoksa oyun açık kalır (ara kayıt yok); telefonun bir
+  // sonraki geri tuşu tarayıcının bildiği gibi davranır, oyuncu dokununca ara kayıt yeniden konur.
+  private tarayiciyaBirak() {
+    if (TELEFONDA) return;
     this.cikiliyor = true;
     this.araKayit = false;
-    history.go(-2);
+    history.back();
     window.setTimeout(() => {
       if (document.visibilityState === 'hidden') return;
-      history.back();
-      window.setTimeout(() => (this.cikiliyor = false), 300);
+      this.cikiliyor = false;
     }, 400);
   }
 
-  // Giriş ekranında geri tuşu: oyun kapanmaz, küçük bir soru çıkar (Evet / Hayır). Geri tuşu soruda "Hayır" gibidir.
+  // Play paketinde giriş ekranında geri tuşu: küçük bir soru çıkar (Evet / Hayır); Evet uygulamayı kapatır
+  // (tasarım belgesi 0.94). Geri tuşu soruda "Hayır" gibidir. Web'de bu soru çıkmaz.
   private cikisSor() {
     const ort = odulOrtusu('cikis-onay', t('Çıkmak istiyor musun?'));
     const kutu = ort.firstElementChild as HTMLDivElement;
@@ -1438,7 +1466,7 @@ export class Oyun {
     evet.textContent = t('Evet');
     evet.addEventListener('click', () => {
       ort.remove();
-      this.oyundanCik();
+      if (TELEFONDA) void import('@capacitor/app').then(({ App }) => App.exitApp());
     });
     sira.append(hayir, evet);
     kutu.appendChild(sira);
@@ -1449,14 +1477,15 @@ export class Oyun {
   // sorularda "Vazgeç" / "Hayır" gibi); Ayarlar'ın alt sayfasından bir üst sayfaya; Bölümler ekranından geldiği yere;
   // duraklatma menüsü kapanır, oyun sürer; bölüm sonunda ana sayfaya. Bölüm oynanırken giriş ekranına döner: bölüm
   // olduğu gibi bekler, can ya da seri gitmez; girişte "Devam Et" kaldığı yerden sürdürür (8 Aralık 2026).
-  // Giriş ekranında "Çıkmak istiyor musun?" sorusu çıkar.
-  private geriTusu() {
+  // Giriş ekranında: Play paketinde "Çıkmak istiyor musun?" sorusu çıkar; web'de geri tarayıcıya bırakılır (0.94).
+  // Dönen değer: geri oyunun içinde işlendiyse true; tarayıcıya bırakıldıysa false.
+  private geriTusu(): boolean {
     const pencereler = [...this.kok.querySelectorAll<HTMLElement>('.odul-ortu')];
     const ust = pencereler[pencereler.length - 1];
     if (ust) {
       if (ust.id === 'birak-onay' || ust.id === 'cikis-onay') {
         ust.remove();
-        return;
+        return true;
       }
       // Pencere geri tuşunun işini kendisi seçebilir: [data-geri] düğmesi (ör. Günlük Ödül'de "Al": ödül kaybolmasın);
       // yoksa köşedeki ✕, o da yoksa "Tamam".
@@ -1465,30 +1494,35 @@ export class Oyun {
         ust.querySelector<HTMLButtonElement>('.kapat-x') ??
         ust.querySelector<HTMLButtonElement>('.odul-tamam');
       if (dugme) dugme.click();
-      return;
+      return true;
     }
     if (!this.ayarlarEl.classList.contains('gizli')) {
       // Alt sayfada (Hakkında, metin sayfası) geri tuşu bir üst sayfaya döner.
       this.ayarlarEl.querySelector<HTMLButtonElement>('#ayarlar-geri, #ayarlar-kapat')?.click();
-      return;
+      return true;
     }
     if (this.listeAcik) {
       this.haritaGeri();
-      return;
+      return true;
     }
     if (this.girisAcik) {
+      if (!TELEFONDA) {
+        this.tarayiciyaBirak();
+        return false;
+      }
       this.cikisSor();
-      return;
+      return true;
     }
     if (this.duraklatildi) {
       this.devamEt();
-      return;
+      return true;
     }
     if (this.bitti) {
       this.anaSayfayaDon();
-      return;
+      return true;
     }
     this.bolumuBeklet();
+    return true;
   }
 
   // Bölüm giriş ekranının arkasında olduğu gibi bekler (oyunun saati giriş ekranında durur); can, seri gitmez.
@@ -2185,7 +2219,22 @@ export class Oyun {
     const oran = (this.puan - this.seriPuani) / Math.max(1, this.enYuksekPuan());
     const puanYildizi = YILDIZ_ESIKLERI.filter((e) => oran >= e - 1e-9).length;
     // Alınan yıldız: hamle yıldızı ile puan yıldızının düşük olanı (Kemal, 9 Kasım).
-    return Math.min(puanYildizi, this.hamleYildizi(), this.isabetYildizi());
+    // Her giden müşteri 1 yıldız götürür; 0'a inerse bölüm kaybedilir (Kemal, 16 Aralık 2026; tasarım belgesi 0.95).
+    // 0. bölüm (öğretici) bu kurala girmez.
+    const giden = this.bolum.no === 0 ? 0 : this.kacan;
+    return Math.max(0, Math.min(puanYildizi, this.hamleYildizi(), this.isabetYildizi()) - giden);
+  }
+
+  // Üst şeritteki giden müşteri sayacı: "1/3"; 1 giden sarı, sınıra bir kala kırmızı.
+  private gidenCiz() {
+    if (!this.gidenEl) return;
+    const yazi = `${this.kacan}/${KACAN_EN_COK}`;
+    this.gidenEl.lastElementChild!.textContent = yazi;
+    this.gidenEl.dataset.giden = String(this.kacan);
+    this.gidenEl.setAttribute('aria-label', t('Giden müşteri: {0}', yazi));
+    this.gidenEl.title = t('Giden müşteri: {0}', yazi);
+    this.gidenEl.classList.toggle('uyari', this.kacan > 0 && this.kacan < KACAN_EN_COK - 1);
+    this.gidenEl.classList.toggle('tehlike', this.kacan >= KACAN_EN_COK - 1);
   }
 
   // İsabet yıldızı: boşa giden topun hamleye oranına göre (ISABET_ESIKLERI).
@@ -2283,6 +2332,7 @@ export class Oyun {
 
   private sayaclariCiz() {
     this.hamleCiz();
+    this.gidenCiz();
     const toplam = this.bolum.musteriler.length;
     this.karsilananEl.textContent = `${this.karsilanan} / ${toplam}`;
     this.karsilananEl.dataset.karsilanan = String(this.karsilanan);
@@ -3338,16 +3388,18 @@ export class Oyun {
 
   private sonucBak(eridi: boolean) {
     // Kazanma: bütün müşteriler karşılandı; bantta ya da sütunda artan top kalabilir.
-    const herkesGitti = this.musteriYerleri.every((m) => m === null) &&
-      this.siradaki >= this.bolum.musteriler.length;
-    if (herkesGitti && !this.toplar.some((t) => t.durum === 'aliniyor')) {
-      this.bitir('kazandin');
+    // Bir bölümde KACAN_EN_COK müşteri sabrı bitip giderse bölüm hemen kaybedilir (son müşteri de olsa).
+    if (this.kacan >= KACAN_EN_COK) {
+      this.bitir('kacti');
       return;
     }
 
-    // Bir bölümde KACAN_EN_COK müşteri sabrı bitip giderse bölüm kaybedilir.
-    if (this.kacan >= KACAN_EN_COK) {
-      this.bitir('kacti');
+    const herkesGitti = this.musteriYerleri.every((m) => m === null) &&
+      this.siradaki >= this.bolum.musteriler.length;
+    if (herkesGitti && !this.toplar.some((t) => t.durum === 'aliniyor')) {
+      // Giden müşteriler yıldızı 0'a indirdiyse bölüm kazanılmış sayılmaz (tasarım belgesi 0.95).
+      // 0. bölüm (öğretici) bu kurala girmez: orada kayıp sessizce baştan başlatır.
+      this.bitir(this.bolum.no !== 0 && this.yildizSayisi() <= 0 ? 'yildizsiz' : 'kazandin');
       return;
     }
 
@@ -3551,7 +3603,9 @@ export class Oyun {
       bilgi.appendChild(d);
     };
     bilgiSatir(t('Hizmet edilen müşteri'), `${this.karsilanan} / ${this.bolum.musteriler.length}`);
-    bilgiSatir(t('Giden müşteri'), String(this.kacan), this.kacan > 0 ? 'uyari' : '');
+    // Bütün müşteriler bittiyse giden her müşterinin götürdüğü yıldız da yazar: "2 (−2 ★)" (tasarım belgesi 0.95).
+    const yildizGitti = this.kacan > 0 && (kazandi || sonuc === 'yildizsiz') && no !== 0;
+    bilgiSatir(t('Giden müşteri'), yildizGitti ? `${this.kacan} (−${this.kacan} ★)` : String(this.kacan), this.kacan > 0 ? 'uyari giden-satir' : 'giden-satir');
     if (no > 0 || this.hamle > 0) {
       bilgiSatir(t('Hamle'), `${this.hamle} / ${this.bolum.hedefHamle}`, this.hamle > this.bolum.hedefHamle ? 'uyari hamle-satir' : 'hamle-satir');
       bilgiSatir(t('Boşa giden top'), this.hamle > 0 ? `${this.bosaTop} (%${Math.round((100 * this.bosaTop) / this.hamle)})` : '0', this.bosaTop > 0 ? 'uyari bosa-satir' : 'bosa-satir');
