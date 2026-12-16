@@ -73,6 +73,8 @@ export const EN: Record<string, string> = {
   'Sandık!': 'Chest!',
   'Sandık': 'Chest',
   '+1 can': '+1 life',
+  // Mağaza: para yetmeyince kısa uyarı (tasarım belgesi 0.92)
+  'Yeterli para yok.': 'Not enough coins.',
   // Ödüllü reklam (tasarım belgesi 0.81)
   'Reklam izle: {0}': 'Watch an ad: {0}',
   'Reklam şu an yok.': 'No ad available right now.',
