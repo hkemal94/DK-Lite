@@ -4368,6 +4368,9 @@ export class Oyun {
       d.className = 'magaza-al' + (is ? '' : ' kapali');
       d.innerHTML = fiyat !== null ? `${PARA_SVG}<span>${fiyat}</span>` : `<span>${dugmeYazi}</span>`;
       if (is) d.addEventListener('click', is);
+      // Para yetmiyorsa düğme soluk kalır ama dokununca kısa uyarı çıkar (Ajan Kolu'nun 16 Aralık web denemesi:
+      // önceden hiçbir şey olmuyordu; tasarım belgesi 0.92).
+      else if (fiyat !== null && k.para < fiyat) d.addEventListener('click', () => magazaUyari(kutu, t('Yeterli para yok.')));
       else d.disabled = true;
       kart.append(gorsel, a, d);
       izgara.appendChild(kart);
@@ -4905,6 +4908,26 @@ function odulDugmesi(id: string, yazi: string, tur: OdulTuru, ver: () => void): 
   });
   return d;
 }
+
+// Mağazada kısa uyarı (ör. "Yeterli para yok."): pencerenin altında belirir, biraz sonra kendiliğinden kaybolur.
+// Aynı anda tek uyarı; yeniden dokununca süresi baştan başlar.
+function magazaUyari(kutu: HTMLElement, yazi: string): void {
+  let u = kutu.querySelector<HTMLDivElement>('.magaza-uyari');
+  if (!u) {
+    u = document.createElement('div');
+    u.className = 'magaza-uyari';
+    u.setAttribute('role', 'status');
+    kutu.appendChild(u);
+  }
+  u.textContent = yazi;
+  u.classList.remove('gorunur');
+  void u.offsetWidth; // animasyon yeniden başlasın
+  u.classList.add('gorunur');
+  window.clearTimeout(Number(u.dataset.zaman ?? 0));
+  const el = u;
+  el.dataset.zaman = String(window.setTimeout(() => el.remove(), MAGAZA_UYARI_MS));
+}
+const MAGAZA_UYARI_MS = 1800;
 
 function odulTamam(): HTMLButtonElement {
   const d = document.createElement('button');
