@@ -17,11 +17,23 @@
 #        rozet kesilmesin diye; Android'in her maskede kesmediği orta daire 108 dp'lik katmanda 66 dp).
 #   Eski Android açılış ekranı (drawable*/splash.png) da yeni simgeyle, aynı yer ve boyda yeniden yazılır.
 #
+# 16 Aralık 2026 (Kemal; tasarım belgesi 0.90):
+#   - 16 ve 32 px sekme simgelerinde (ikon-16, ikon-32 ve favicon.ico'nun 16 ve 32'si) rozet kaybolmasın: o boylarda
+#     küçültülmüş rozet yerine sade bir sarı şerit konur, külaha biraz daha yakın ve büyük. Şerit kitteki rozetin
+#     sadeleştirilmiş hâli: zemin #FFC928, yazı kitteki "Lite" yolunun aynısı (koyu mor #4E2470); 32'de ince koyu mor
+#     kenar var, 16'da yok (kenar o boyda yazıyı yer). Doğrudan hedef boyda çizilir, büyükten küçültülmez.
+#   - Android uyarlanabilir simgenin ön katmanında (ve yuvarlak simgede) altın çerçeve çizgisi yok: maske çerçeveyi
+#     yamuk kesiyordu. Çerçeve, simgenin kenar bandındaki sarı noktalardan bulunup çevresindeki zeminle doldurulur.
+#     Kare Android simgesinde, web simgelerinde, Play ve App Store ikonunda çerçeve kalır.
+#
 # Kullanım: python3 araclar/ikon-uret.py   (depo kökünden; çıktılar yerine yazılır, sonra ikon-boyutlari.py çalışır)
+import io
 import os
+import re
 import subprocess
 import sys
 
+import cairosvg
 import numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -41,6 +53,14 @@ ESKI_KUTU = (1160, 1480, 1905, 1885)  # x0, y0, x1, y1
 YER_NORMAL = (0.918, 0.903)
 # Yuvarlak: rozetin ortası (0.69, 0.745); en uzak noktası merkezden simgenin ~0.45'i kadar uzakta
 YER_YUVARLAK_ORTA = (0.69, 0.745)
+
+# Küçük boylardaki sarı şerit (simge genişliğine oranla x0, y0, x1, y1; piksele oturur) ve kenarı olsun mu
+SERIT_KUCUK = {
+    16: ((0.0625, 0.5625, 0.9375, 0.9375), False),  # 14 × 6 px
+    32: ((0.22, 0.60, 0.88, 0.90), True),           # 21 × 10 px
+}
+SARI = '#FFC928'
+KOYU_MOR = '#4E2470'
 
 
 def oku(ad):
@@ -117,6 +137,57 @@ def rozet_koy(temel, yer):
     return sonuc, uzak
 
 
+def cerceveyi_sil(a):
+    """Altın çerçeve çizgilerini siler (Android ön katmanı için): kenar bandındaki sarı noktalar ve çevresi,
+    yakınındaki zeminin yumuşatılmış rengiyle dolar. Logo ve külah bandın dışında kalır."""
+    S = a.shape[0]
+    yy, xx = np.mgrid[0:S, 0:S]
+    dx = np.minimum(xx, S - 1 - xx)
+    dy = np.minimum(yy, S - 1 - yy)
+    kenar = np.minimum(dx, dy)
+    # Bant: kenarlardan ~%2–%10 içerisi; köşelerde çerçeve içeri kıvrıldığı için köşe kareleri de (~%17,5)
+    bant = (kenar > 40 * S / 2048) & ((kenar < 200 * S / 2048) | ((dx < 360 * S / 2048) & (dy < 360 * S / 2048)))
+    r, b = a[..., 0], a[..., 2]
+    m = bant & (b < 0.85 * r) & (a[..., 3] > 0)
+    m = ndimage.binary_dilation(m, iterations=6) & (kenar > 30 * S / 2048)
+    asil = a[..., :3].copy()
+    _, (iy, ix) = ndimage.distance_transform_edt(m, return_indices=True)
+    dolgu = asil[iy, ix]
+    dolgu = np.stack([ndimage.gaussian_filter(dolgu[..., i], 8) for i in range(3)], -1)
+    a[..., :3] = np.where(m[..., None], dolgu, asil)
+    return a
+
+
+def serit(genislik, yukseklik, kenar):
+    """Küçük boylar için sade sarı şerit: kitteki rozetin zemin rengi ve "Lite" yazısının yolu, hedef boyda çizilir."""
+    svg = open(os.path.join(KAYNAK, 'dk-lite_lite-rozeti.svg'), encoding='utf-8').read()
+    yol = re.search(r'id="yazi"[^>]* d="([^"]+)"', svg).group(1)
+    yx0, yx1, yy0, yy1 = 16.36, 47.464, 8.028, 20.972  # yazının kitteki kutusu
+    tw, th = yx1 - yx0, yy1 - yy0
+    olcek = min(yukseklik * 0.68 / th, (genislik - 0.6 * yukseklik) / tw)
+    tx = (genislik - tw * olcek) / 2 - yx0 * olcek
+    ty = (yukseklik - th * olcek) / 2 - yy0 * olcek
+    rx = yukseklik * 0.275
+    if kenar:
+        zemin = (f'<rect x="0.5" y="0.5" width="{genislik - 1}" height="{yukseklik - 1}" rx="{rx}" fill="{SARI}" '
+                 f'stroke="{KOYU_MOR}" stroke-width="1"/>')
+    else:
+        zemin = f'<rect width="{genislik}" height="{yukseklik}" rx="{rx}" fill="{SARI}"/>'
+    cizim = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{genislik}" height="{yukseklik}">{zemin}'
+             f'<path fill="{KOYU_MOR}" transform="translate({tx},{ty}) scale({olcek})" d="{yol}"/></svg>')
+    png = cairosvg.svg2png(bytestring=cizim.encode(), output_width=genislik, output_height=yukseklik)
+    return Image.open(io.BytesIO(png)).convert('RGBA')
+
+
+def kucuk_simge(temel, boy):
+    """16 ve 32 px: rozetsiz simge küçültülür, üstüne o boya göre çizilmiş sarı şerit konur."""
+    im = temel.resize((boy, boy), Image.LANCZOS)
+    (x0, y0, x1, y1), kenar = SERIT_KUCUK[boy]
+    X0, Y0, X1, Y1 = (round(v * boy) for v in (x0, y0, x1, y1))
+    im.alpha_composite(serit(X1 - X0, Y1 - Y0, kenar), (X0, Y0))
+    return im
+
+
 def kaydet(im, yol, boy=None):
     if boy:
         im = im.resize((boy, boy), Image.LANCZOS)
@@ -148,7 +219,9 @@ def main():
     temel = Image.fromarray(np.clip(a.round(), 0, 255).astype('uint8'), 'RGBA')
 
     normal, uzak_n = rozet_koy(temel, 'normal')
-    yuvarlak, uzak_y = rozet_koy(temel, 'yuvarlak')
+    # Yuvarlak simge ve ön katman çerçevesiz (16 Aralık)
+    cercevesiz = Image.fromarray(np.clip(cerceveyi_sil(a.copy()).round(), 0, 255).astype('uint8'), 'RGBA')
+    yuvarlak, uzak_y = rozet_koy(cercevesiz, 'yuvarlak')
     print(f'rozet en uzak nokta / simge: normal {uzak_n:.3f}, yuvarlak {uzak_y:.3f}')
     assert uzak_y < 0.5, 'yuvarlak simgede rozet daireye taşıyor'
 
@@ -156,6 +229,13 @@ def main():
     kaydet(normal, os.path.join(KOK, 'public', 'ikon', 'ikon-1024.png'), 1024)
     subprocess.run([sys.executable, os.path.join(KOK, 'araclar', 'ikon-boyutlari.py'),
                     os.path.join(KOK, 'public', 'ikon', 'ikon-1024.png'), os.path.join(KOK, 'public', 'ikon')], check=True)
+    # 16 ve 32 px: sarı şeritli küçük simge (ikon-boyutlari.py'nin küçülttüğünün üstüne yazar); favicon'un 48'i normal
+    kucukler = {n: kucuk_simge(temel, n) for n in (16, 32)}
+    for n, im in kucukler.items():
+        im.save(os.path.join(KOK, 'public', 'ikon', f'ikon-{n}.png'), optimize=True)
+    normal.resize((48, 48), Image.LANCZOS).save(os.path.join(KOK, 'public', 'ikon', 'favicon.ico'),
+                                                sizes=[(16, 16), (32, 32), (48, 48)],
+                                                append_images=[kucukler[16], kucukler[32]])
 
     # Google Play ikonu: 512, kare, köşeler zemin rengiyle dolu (saydam köşe yok; eskisi de böyleydi)
     kaydet(zemine_koy(normal, YENI_MOR), os.path.join(KOK, 'docs', 'magaza', 'gorseller', 'google-play-ikon-512', 'ikon-512.png'), 512)

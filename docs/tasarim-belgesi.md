@@ -30,6 +30,12 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.90 Küçük sekme simgesinde "Lite" şeridi; Android ön katmanında çerçeve yok (Kemal, 16 Aralık 2026; öneri, `ajans/lite-rozeti-kucuk-boy-android`)
+
+- Kemal (16 Aralık): 16 ve 32 px sekme simgelerinde rozet kaybolmasın; külaha biraz daha yaklaşsın, gerekirse sarı şerit gibi olsun, o boyda "Lite" olduğu belli olsun. **Uygulandı:** `ikon-16`, `ikon-32` ve `favicon.ico`'nun 16 ve 32'lik hâllerinde küçültülmüş rozet yerine sade sarı şerit: kitteki rozetin sarısı `#FFC928` ve aynı "Lite" yazı yolu (koyu mor `#4E2470`), doğrudan o boyda çizilir. 32 px'te şerit 21 × 10 px, ince koyu mor kenarlı; 16 px'te 14 × 6 px, kenarsız (kenar o boyda yazıyı yer). İkisinde de şerit eski rozetten büyük ve külahın ucuna daha yakın. `favicon.ico`'nun 48'lik hâli ve 192 px ve üstü boylar değişmedi (normal rozet). 0.89'daki "16 px'ten küçük yazıda rozet konmaz" notu yerine bu geçerli.
+- Kemal (16 Aralık): Android ön katmanında altın çerçeve çizgisi olmasın; kare ve web simgelerinde kalsın. **Uygulandı:** uyarlanabilir simgenin ön katmanında (`mipmap-*/ic_launcher_foreground`, telefonun maskesiyle daire, yuvarlak köşe ya da başka biçimde kesilen simge) çift altın çerçeve yok; çizgilerin yeri çevresindeki mor zeminle dolduruldu, logo, külah, ışık ve rozet aynı. Aynı daire maske sorunu olduğu için eski Android'in yuvarlak simgesinde (`ic_launcher_round`) de çerçeve kalktı. Kare Android simgesi (`ic_launcher`), web simgeleri, Google Play ve App Store ikonu ve eski Android açılış ekranı çerçeveli kaldı. Betik: `araclar/ikon-uret.py`.
+- Önce ve sonra: `docs/ekran/lite-rozeti-sari/kucuk-boylar-v2.png`, `android-telefonda-maske-v2.png`. Bilgisayarda üretildi; gerçek telefonda ve tarayıcı sekmesinde denenmedi.
+
 ### 0.89 "Lite" rozeti her yerde sarı; uygulama simgesi koyu mor, büyük rozetli (Kemal, 15 Aralık 2026; öneri, `ajans/lite-rozeti-sari-simge`)
 
 - Kemal: "DK Lite 'Lite' rozeti her yerde SARI hâliyle olmalı (Android yuvarlak ikondaki kesilme dahil)." Simgede rozet olsun ama büyük (simge genişliğinin yaklaşık üçte biri); simgenin arka rengi paletteki koyu mor `#4E2470` (önceki `#5A2A7F` yerine).
