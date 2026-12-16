@@ -193,6 +193,15 @@ const DURUMLAR = [
   ['oyun-gunluk-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, `o.gunlukBaslat('${bugun()}')`, 2500],
   ['oyun-sonsuz-buyuk', { ...kayitKur({ acik: SON, kadar: SON }), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "document.querySelector('#giris-basla').click()", 2500],
   ['oyun-600-final', kayitKur({ acik: 600, kadar: 599 }), 'o.bolumBaslat(600)', 3000],
+  // Giden müşteri sayacı ve kuralı (Kemal, 16 Aralık 2026; tasarım belgesi 0.95): sayaç 0/3, 2/3, Büyük yazıda;
+  // giden müşteri yüzünden yıldızı 0'a inen bölümün fişi ("Yıldız kalmadı") ve 1 giden ile kazanılan bölümün fişi.
+  ['oyun-giden-0', kayitKur(), 'o.bolumBaslat(4)', 1500],
+  ['oyun-giden-2', kayitKur(), 'o.bolumBaslat(4); setTimeout(() => { o.kacan = 2; o.sayaclariCiz(); }, 200)', 1500],
+  ['oyun-giden-2-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.bolumBaslat(4); setTimeout(() => { o.kacan = 2; o.sayaclariCiz(); }, 200)', 1500],
+  ['oyun-571-giden-buyuk', { ...kayitKur({ acik: 571, kadar: 570 }), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.bolumBaslat(571); document.querySelector('#tanitim .odul-tamam')?.click(); setTimeout(() => { o.kacan = 2; o.sayaclariCiz(); }, 200)", 2500],
+  ['oyun-gunluk-giden-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, `o.gunlukBaslat('${bugun()}'); setTimeout(() => { o.kacan = 1; o.sayaclariCiz(); }, 200)`, 2500],
+  ['sonuc-yildizsiz', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, "o.bolumBaslat(4); o.kacan = 1; o.hamle = 999; o.puan = o.enYuksekPuan(); o.bitir('yildizsiz')", 1800],
+  ['sonuc-kazandi-giden', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, "o.bolumBaslat(4); o.kacan = 1; o.puan = o.enYuksekPuan(); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   ['sonuc-600-kazandi', kayitKur({ acik: 600, kadar: 599 }), "o.bolumBaslat(600); o.bitir('kazandin')", 2500],
   ['kart-odul-20', kayitKur({ acik: 600, kadar: 600 }), "o.odulSirasi([() => o.kartPenceresi(19)], false, o.kok)", 900],
   ['album-kart-20', kayitKur({ acik: 600, kadar: 600 }), "o.albumAc('kart')", 500],
@@ -360,7 +369,7 @@ function olc() {
   let kapsamlar = ortular.length ? [ortular[ortular.length - 1]] : [...document.querySelectorAll('.son:not(.gizli) .pencere, .harita-ekran:not(.gizli), .giris:not(.gizli)')].filter(gorunur);
   if (!kapsamlar.length) kapsamlar = [document.querySelector('.sahne')];
 
-  const SECICI = 'button, .pencere-baslik, .odul-ad, .odul-not, .son-baslik, .sonuc-bilgi > div, .sonuc-puan, .gunluk-gun, .album-urun, .mahalle-cubuk, .istek, .sutun, .yardim-dugme, .can-gosterge, .sayac, .bolum-no, .erime-dugme, .liste-baslik, .durak-ilerleme, .sayfa-yazi, .ok-sayac, .seri-afis';
+  const SECICI = 'button, .giden-sayac, .pencere-baslik, .odul-ad, .odul-not, .son-baslik, .sonuc-bilgi > div, .sonuc-puan, .gunluk-gun, .album-urun, .mahalle-cubuk, .istek, .sutun, .yardim-dugme, .can-gosterge, .sayac, .bolum-no, .erime-dugme, .liste-baslik, .durak-ilerleme, .sayfa-yazi, .ok-sayac, .seri-afis';
   for (const kap of kapsamlar) {
     const els = [...kap.querySelectorAll(SECICI)].filter(gorunur);
     for (const el of els) {

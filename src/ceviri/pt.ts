@@ -62,6 +62,8 @@ export const PT: Record<string, string> = {
   'Bant doldu': 'Esteira cheia',
   'Top kalmadı': 'Acabaram as bolas',
   'Müşteriler gitti': 'Os clientes foram embora',
+  'Yıldız kalmadı': 'Sem estrelas',
+  'Giden müşteri: {0}': 'Clientes perdidos: {0}',
   'Hamle bitti': 'Acabaram as jogadas',
   'Hizmet edilen müşteri': 'Clientes atendidos',
   'Giden müşteri': 'Clientes perdidos',
@@ -319,7 +321,7 @@ export const PT: Record<string, string> = {
   'Bir sütuna dokun: en üstteki top dönen banda gider. Sütuna sıradaki top gelir.': 'Toque em uma coluna: a bola do topo vai para a esteira giratória. A próxima bola entra na coluna.',
   'Bant döner; istediği top önünden geçen müşteri onu alır. Kimsenin istemediği top puan götürür.': 'A esteira gira; o cliente pega a bola que quer quando ela passa. Bola que ninguém quer tira pontos.',
   "Bantta uzun kalan top bozulur ve kaybolur; geç alınan top yarım puan getirir. Bozulmayı Ayarlar'dan değiştirebilirsin.": 'Bola que fica muito tempo na esteira derrete e some; bola pega tarde vale metade dos pontos. Você pode mudar o Derretimento em Ajustes.',
-  'Bütün müşteriler karşılanınca bölüm biter. Yıldızlar puana, hamleye ve boşa giden topa göre gelir. Bant dolarsa ya da müşteriler beklemekten giderse bölüm kaybedilir ve 1 can gider.': 'A fase termina quando todos os clientes forem atendidos. As estrelas dependem dos pontos, das jogadas e das bolas desperdiçadas. Se a esteira encher ou os clientes cansarem de esperar e forem embora, você perde a fase e 1 vida.',
+  'Müşteriler bitince bölüm biter. Yıldızlar puana, hamleye ve boşa giden topa göre gelir; sabrı bitip giden her müşteri 1 yıldız götürür. Yıldız kalmazsa, {0} müşteri giderse ya da bant dolarsa bölüm kaybedilir ve 1 can gider.': 'A fase termina quando acabam os clientes. As estrelas dependem dos pontos, das jogadas e das bolas desperdiçadas; cada cliente que perde a paciência e vai embora leva 1 estrela. Se não sobrar nenhuma estrela, se {0} clientes forem embora ou se a esteira encher, você perde a fase e 1 vida.',
 };
 
 // Etkinlik temalarının adları (ayar dosyası takvim.etkinlikTemalari). Ayrı sözlükte: "19 Mayıs" hem özel günün
