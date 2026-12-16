@@ -39,6 +39,13 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 - Değişen dosyalar: `public/ikon/*` (1024, 512, 192, 32, 16, favicon, apple-touch), `docs/magaza/gorseller/google-play-ikon-512/ikon-512.png` (köşeler `#4E2470` ile dolu), Android `mipmap-*/ic_launcher`, `ic_launcher_round`, `ic_launcher_foreground`, arka katman rengi `values/ic_launcher_background.xml` (`#4E2470`) ve eski Android açılış ekranı `drawable*/splash.png`. Küçük boylarda (16 ve 32 px site simgesi) de rozet var; kitteki "16 px'ten küçük yazıda rozet konmaz" önerisi onaylı olmadığı için uygulanmadı.
 - Önce ve sonra: `docs/ekran/lite-rozeti-sari/`. Gerçek telefonda denenmedi.
 
+### 0.88 Giriş ekranında alt pay da mor (Kemal, 16 Aralık 2026; öneri, `ajans/giris-alt-pay-mor`)
+
+- Kemal'in kararı (15 Aralık bot denemesi): "Çentikli telefonda mor giriş ekranının en altında ince krem şerit kalıyor → Girişte alt pay da mor olsun."
+- Giriş ekranı açıkken telefonun alttaki çubuk payı (0.82'de oyun bu payın içine alındı) zemin rengi değil, giriş ekranının alt kenarıyla aynı koyu mor. Giriş ekranının üstünde Ayarlar, Albüm, Mağaza ya da bir soru (ör. "Çıkmak istiyor musun?") açıksa pay, onların karartmasıyla aynı daha koyu mor.
+- Öbür ekranlar değişmedi: Bölümler ekranı, oyun, duraklatma ve bölüm sonunda alt pay eskisi gibi zemin rengi. Çentiksiz telefonda pay yok, fark görünmez.
+- Önce / sonra görüntüleri `docs/ekran/giris-alt-pay-mor/` (iPhone 14 boyu 390×844, çentik ve alt çubuk tarayıcıda taklit). Gerçek çentikli telefonda denenmedi.
+
 ### 0.87 Hakkında'daki hukuki metinler: Play sürümünde reklamlı, web'de reklamsız (15 Aralık 2026; öneri, `ajans/hukuki-reklamli`)
 
 - Play paketinde ödüllü reklam (0.81) ve Türkiye onay penceresi (0.86) var, ama Ayarlar → Hakkında'daki gizlilik, koşullar ve KVKK hâlâ reklamsız web metnini ("reklam yok") gösteriyordu. Artık **iki sürüm**: `src/veri/hukuki.json`'da her sayfanın bugünkü üç dili web deneme sürümünün reklamsız metni; aynı sayfanın `magaza` bölümü Google Play sürümünün **ödüllü reklamlı** metni (kaynak `docs/magaza/gizlilik-politikasi-reklamli.md`, `kullanim-kosullari-reklamli.md`, `kvkk-aydinlatma-reklamli.md`; hukuki içerik taslaktaki gibi, yeni yükümlülük eklenmedi). Lisanslar tek sürüm.

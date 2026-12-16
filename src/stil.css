@@ -43,6 +43,21 @@ body {
   background: linear-gradient(var(--mor) 0 var(--guvenli-ust), var(--zemin) 0);
 }
 
+/* Giriş ekranında alttaki pay da mor (Kemal, 15 Aralık 2026: "Girişte alt pay da mor olsun"; tasarım belgesi 0.88).
+   Çentikli telefonda mor giriş ekranının altında ince krem şerit kalıyordu. Yalnız giriş ekranı açıkken: renk giriş
+   ekranının alt kenarıyla aynı koyu mor; giriş ekranının üstünde Ayarlar, Albüm, Mağaza ya da bir soru açıksa onların
+   karartmasıyla aynı daha koyu mor. Bölümler ekranı ve oyun açıkken alt pay eskisi gibi zemin rengi. Şerit oyunun
+   genişliği kadar (en çok 480 px). Çentiksiz telefonda pay 0, görünmez. */
+body:has(.giris:not(.gizli)):not(:has(.liste:not(.gizli))) {
+  --giris-alt-pay: var(--mor);
+  background:
+    linear-gradient(var(--giris-alt-pay), var(--giris-alt-pay)) center bottom / min(100%, 480px) var(--guvenli-alt) no-repeat,
+    linear-gradient(var(--mor) 0 var(--guvenli-ust), var(--zemin) 0);
+}
+body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(.liste:not(.gizli))) {
+  --giris-alt-pay: #3c1a58;
+}
+
 #kok {
   position: relative;
   height: 100%;
