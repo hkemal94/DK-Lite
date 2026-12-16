@@ -22,6 +22,9 @@ Not: mağazaların istediği ölçüler zamanla değişebilir; yüklemeden önce
 Bölüm, Mağaza, Albüm); liste `../magaza-girisi.md` → "Ekran görüntüleri". Play ikonu (512, kenarsız):
 `google-play-ikon-512/ikon-512.png`. App Store klasörleri değişmedi.
 
+**16 Aralık 2026** (`ajans/lite-rozeti-sari-simge`): Play ikonu yeniden üretildi: zemin koyu mor `#4E2470`, rozet marka
+kitinin sarı "Lite" rozeti, simgenin 1/3'ü (`araclar/ikon-uret.py`). Ekran görüntüleri değişmedi (rozet zaten sarı).
+
 **15 Aralık 2026** (`ajans/lite-rozeti-tek-tip`): App Store klasörleri (6.7" ve 6.5", TR ve EN) güncel oyunla yeniden
 çekildi; "Lite" rozeti artık oyundaki tek tip sarı rozet. Görüntüler ve kayıtlar aşağıdaki tabloyla aynı (giriş ekranı
 Aralık'ta D arka planıyla). Play klasörleri değişmedi.

@@ -30,6 +30,15 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.88 "Lite" rozeti her yerde sarı; uygulama simgesi koyu mor, büyük rozetli (Kemal, 15 Aralık 2026; öneri, `ajans/lite-rozeti-sari-simge`)
+
+- Kemal: "DK Lite 'Lite' rozeti her yerde SARI hâliyle olmalı (Android yuvarlak ikondaki kesilme dahil)." Simgede rozet olsun ama büyük (simge genişliğinin yaklaşık üçte biri); simgenin arka rengi paletteki koyu mor `#4E2470` (önceki `#5A2A7F` yerine).
+- **Rozet:** simgedeki eski eğik, kabartmalı etiket kalktı; yerine marka kitinin tek kaynağındaki sarı rozet (`dk-lite_lite-rozeti.svg`, sarı `#FFC928`, koyu mor yazı ve kenar, Poppins Bold), simge genişliğinin 1/3'ü. Giriş ekranındaki rozet zaten bu hâldeydi (0.85), değişmedi.
+- **Simge:** çizim yeniden yapılmadı, birleştirildi: 30 Kasım'da onaylanan simgenin mor zemini koyulaştı (kenarı `#4E2470`), ışık, çift sarı çerçeve ve külahlı logo aynı kaldı; eski rozetin yeri çevresindeki zeminle dolduruldu, kit rozeti kondu. Betik: `araclar/ikon-uret.py` (kaynaklar `araclar/ikon-kaynak/`).
+- **Yer:** web, App Store, Google Play ve kare Android simgesinde rozet eski yerinde (sağ alt). Android'in yuvarlak simgesinde ve uyarlanabilir simgenin ön katmanında rozet biraz içeride (ortası simgenin %69'u sağa, %74,5'i aşağı): daire maskede kesilmez. Ön katmanda simge 70 dp (108 dp katmanda); rozetin en uzak noktası merkezden 31,7 dp, Android'in her maskede gösterdiği 66 dp'lik dairenin (yarıçap 33 dp) içinde.
+- Değişen dosyalar: `public/ikon/*` (1024, 512, 192, 32, 16, favicon, apple-touch), `docs/magaza/gorseller/google-play-ikon-512/ikon-512.png` (köşeler `#4E2470` ile dolu), Android `mipmap-*/ic_launcher`, `ic_launcher_round`, `ic_launcher_foreground`, arka katman rengi `values/ic_launcher_background.xml` (`#4E2470`) ve eski Android açılış ekranı `drawable*/splash.png`. Küçük boylarda (16 ve 32 px site simgesi) de rozet var; kitteki "16 px'ten küçük yazıda rozet konmaz" önerisi onaylı olmadığı için uygulanmadı.
+- Önce ve sonra: `docs/ekran/lite-rozeti-sari/`. Gerçek telefonda denenmedi.
+
 ### 0.87 Hakkında'daki hukuki metinler: Play sürümünde reklamlı, web'de reklamsız (15 Aralık 2026; öneri, `ajans/hukuki-reklamli`)
 
 - Play paketinde ödüllü reklam (0.81) ve Türkiye onay penceresi (0.86) var, ama Ayarlar → Hakkında'daki gizlilik, koşullar ve KVKK hâlâ reklamsız web metnini ("reklam yok") gösteriyordu. Artık **iki sürüm**: `src/veri/hukuki.json`'da her sayfanın bugünkü üç dili web deneme sürümünün reklamsız metni; aynı sayfanın `magaza` bölümü Google Play sürümünün **ödüllü reklamlı** metni (kaynak `docs/magaza/gizlilik-politikasi-reklamli.md`, `kullanim-kosullari-reklamli.md`, `kvkk-aydinlatma-reklamli.md`; hukuki içerik taslaktaki gibi, yeni yükümlülük eklenmedi). Lisanslar tek sürüm.

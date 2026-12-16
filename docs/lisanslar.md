@@ -112,7 +112,10 @@ kaldırıldı; yerlerine yukarıdaki çizimler geldi.
 
 | Dosya | Ne | Kaynak | Lisans |
 |---|---|---|---|
-| `public/ikon/ikon-1024.png` ve boyları (`ikon-512`, `ikon-192`, `ikon-32`, `ikon-16`, `favicon.ico`, `apple-touch-icon`) | Uygulama ikonu (30 Kasım 2026) | Kems Ajans hazırladı, Kemal onayladı; ortadaki külahlı logo Kemal'in logosu, değiştirilmedi. Boylar `araclar/ikon-boyutlari.py` ile | Kemal'in (Kems Company) |
+| `public/ikon/ikon-1024.png` ve boyları (`ikon-512`, `ikon-192`, `ikon-32`, `ikon-16`, `favicon.ico`, `apple-touch-icon`) | Uygulama ikonu (30 Kasım 2026; 16 Aralık 2026'da zemini koyu mor `#4E2470`, rozeti marka kitinin sarı "Lite" rozeti, simgenin 1/3'ü: `araclar/ikon-uret.py`) | Kems Ajans hazırladı, Kemal onayladı; ortadaki külahlı logo Kemal'in logosu, değiştirilmedi. Boylar `araclar/ikon-boyutlari.py` ile | Kemal'in (Kems Company) |
+| `araclar/ikon-kaynak/onayli-ikon-30-kasim-2048.png` | 30 Kasım'da onaylanan simgenin 2048 hâli (yeni simgenin kaynağı; değiştirilmedi) | Kems Ajans marka kiti (`marka-kiti/dk-lite/ikon/dk-lite_uygulama-ikonu-2048.png`), Kemal onayladı | Kemal'in (Kems Company) |
+| `araclar/ikon-kaynak/dk-lite_lite-rozeti.svg`, `dk-lite_lite-rozeti-seffaf.png` | "Lite" rozetinin tek kaynağı ve PNG'si | Kems Ajans marka kiti (`marka-kiti/dk-lite/logo/`, 15 Aralık 2026); yazı Poppins Bold yola çevrili (Poppins, SIL OFL 1.1) | Kemal'in (Kems Company) |
+| Android `mipmap-*/ic_launcher*.png`, `drawable*/splash.png`, `docs/magaza/gorseller/google-play-ikon-512/ikon-512.png` | Uygulama ikonunun Android ve Play boyları, eski Android açılış ekranı | `araclar/ikon-uret.py` ile yukarıdaki kaynaklardan | Kemal'in (Kems Company) |
 
 ## Pullar
 
