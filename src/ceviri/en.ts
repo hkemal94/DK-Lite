@@ -74,6 +74,8 @@ export const EN: Record<string, string> = {
   'Sandık': 'Chest',
   '+1 can': '+1 life',
   // Mağaza: para yetmeyince kısa uyarı (tasarım belgesi 0.92)
+  'Alındı.': 'Purchased.',
+  'Canların dolu: bugün can yerine 1 yardımcı.': 'Your lives are full: today you get 1 helper instead of a life.',
   'Yeterli para yok.': 'Not enough coins.',
   // Ödüllü reklam (tasarım belgesi 0.81)
   'Reklam izle: {0}': 'Watch an ad: {0}',
