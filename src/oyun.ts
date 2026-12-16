@@ -1293,30 +1293,57 @@ export class Oyun {
 
   // Telefonun geri tuşu (Kemal, 9 Kasım: "Geri tuşuna basınca komple sayfada geri gidiyor onu istemiyorum,
   // bir önceki menüye dönebileyim"; 8 Aralık 2026: "geri hiçbir zaman oyunu kapatmaz", Cards Club ile aynı düzen).
-  // Geçmişe tek bir ara kayıt konur; geri tuşu bu kaydı alınca oyun içindeki "geri" işi çalışır ve kayıt hemen
-  // yeniden konur (art arda hızlı basışta da oyun kapanmaz). Bütün geri işleri tek dinleyicide, geriTusu()'nda.
+  // Geçmişe tek bir ara kayıt konur; geri tuşu bu kaydı alınca oyun içindeki "geri" işi çalışır ve oyun ara kayda
+  // yeniden ileri gider (art arda hızlı basışta da oyun kapanmaz). Bütün geri işleri tek dinleyicide, geriTusu()'nda.
   // Geçmişte bizden en çok bir ara kayıt durur; "Çıkmak istiyor musun?" sorusunda "Evet" bunu bilerek geri alır.
-  private araKayit = false; // geçmişte bizim koyduğumuz ara kayıt duruyor mu
+  //
+  // 16 Aralık 2026 (Ajan Kolu'nun web denemesi: masaüstü Chrome'da geri oyundan çıkıyordu): ara kayıt eskiden geri
+  // tuşundan sonra yeniden "konuyordu". Chrome (Android'deki oyunun içindeki tarayıcı da) dokunuş olmadan konan
+  // kaydın altındaki sayfayı geri tuşunda atlar; bu yüzden ikinci geri (ör. bölüm → giriş → soru) oyunun sayfasını
+  // atlayıp önceki siteye gidiyordu. Artık kayıt yeniden konmaz, var olan ara kayda ileri gidilir; ileri gitmek
+  // sayfayı "atlanacak" yapmaz. Yeni kayıt yalnız ara kayıt yoksa konur, mümkünse oyuncunun dokunuşunda.
+  private araKayit = false; // şu an geçmişte bizim koyduğumuz ara kayıttayız (ya da oraya dönülüyor)
   private cikiliyor = false; // "Evet"ten sonra gelen geri olayları oyun içinde işlenmez
+  // Bu açılışın ara kaydının işareti: dil değişince sayfa yeniden yüklenir, eski açılışın kaydı geçmişte kalır;
+  // o kayda geri gelmek "geri" sayılır, yalnız bu açılışın kaydına gelmek "ileri dönüş"tür.
+  private readonly araKayitIsareti = `${Date.now()}-${Math.random()}`;
 
   private geriTusuKur() {
     this.araKayitKoy();
-    window.addEventListener('popstate', () => {
+    window.addEventListener('popstate', (e) => {
       if (this.cikiliyor) return;
-      this.araKayit = false; // geri tuşu ara kaydı tüketti
+      // Ara kayda ileri dönüş (ya da tarayıcının ileri tuşu): oyun içinde bir şey olmaz.
+      if ((e.state as { dkLite?: unknown } | null)?.dkLite === this.araKayitIsareti) {
+        this.araKayit = true;
+        return;
+      }
+      // Geri tuşu ara kaydı geçti: oyunun "geri" işi çalışır, sonra ara kayda ileri dönülür.
+      this.araKayit = false;
       this.geriTusu();
-      this.araKayitKoy();
+      this.araKaydaDon();
     });
-    // Ara kayıt bir sebeple yoksa (ör. "Evet" oyundan çıkamadı) ilk dokunuşta yeniden konur.
-    document.addEventListener('pointerdown', () => {
+    // Ara kayıt bir sebeple yoksa (ör. "Evet" oyundan çıkamadı) ilk dokunuşta ya da tuşta yeniden konur.
+    // Dokunuşla konan kayıt Chrome'da atlanmaz.
+    const dokunus = () => {
       if (!this.cikiliyor) this.araKayitKoy();
-    }, true);
+    };
+    for (const olay of ['pointerdown', 'pointerup', 'keydown']) document.addEventListener(olay, dokunus, true);
   }
 
   private araKayitKoy() {
     if (this.araKayit) return;
-    history.pushState({ dkLite: true }, '');
+    history.pushState({ dkLite: this.araKayitIsareti }, '');
     this.araKayit = true;
+  }
+
+  // Geri tuşundan sonra: ara kayıt hâlâ ileride durur, oraya ileri gidilir (yeni kayıt konmaz). İleri gidilemezse
+  // (ara kayıt yoksa) kısa süre sonra yeni kayıt konur.
+  private araKaydaDon() {
+    history.forward();
+    window.setTimeout(() => {
+      if (this.cikiliyor || this.araKayit) return;
+      this.araKayitKoy();
+    }, 500);
   }
 
   // "Çıkmak istiyor musun?" → Evet: ara kaydı ve oyunun sayfasını birlikte geri alır; tarayıcı ne yapıyorsa o olur

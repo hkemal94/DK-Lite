@@ -30,6 +30,14 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.91 Web'de tarayıcının geri tuşu oyundan çıkmaz (16 Aralık 2026; öneri, `ajans/web-geri-tusu`)
+
+- Ajan Kolu'nun web denemesi (16 Aralık, masaüstü Chrome): bölüm ortasında tarayıcının geri tuşu oyundan tamamen çıkıp önceki sayfaya gidiyordu. Yeniden üretildi: dokunuşla bölüme girip geri → giriş ekranı doğru geliyor; **hemen ikinci geri** (girişte, "Çıkmak istiyor musun?" sorusu beklenirken) oyunun sayfasını atlayıp önceki siteye (geçmişsiz sekmede boş sayfaya) gidiyordu. Bölüme oyuncunun gerçek dokunuşu olmadan girilince (ör. betikle tıklanınca) ilk geride de çıkıyordu.
+- Neden: oyun geri tuşu için geçmişe tek bir ara kayıt koyar (8 Aralık düzeni). Geri tuşundan sonra bu kayıt yeniden konuyordu; Chrome, oyuncu dokunmadan konan kaydın altındaki sayfayı geri tuşunda atlar. Android'deki oyunun içindeki tarayıcı da aynı motoru kullanır.
+- Düzeltme: geri tuşundan sonra yeni kayıt konmaz, oyun var olan ara kayda **ileri** gider (ileri gitmek sayfayı "atlanacak" yapmaz). Yeni kayıt yalnız ara kayıt yoksa konur, mümkünse oyuncunun dokunuşunda ya da tuşa basışında. Dil değişince sayfa yeniden yüklenir; eski açılışın kaydı ayrı işaretle tanınır.
+- Davranış aynı: bölümde geri → giriş (bölüm bekler, "Devam Et"); girişte geri → "Çıkmak istiyor musun?"; soruda geri → soru kapanır; duraklatma menüsünde geri → menü kapanır; pencerede geri → pencere kapanır; "Evet" önceki sayfaya gider. Art arda hızlı geri basışta da oyun kapanmaz; geçmiş uzamaz.
+- Denendi: masaüstü Chrome (tarayıcının kendi geri işi, eklentiyle), geçmişli ve geçmişsiz sekme. Android telefonda denenmedi.
+
 ### 0.90 Küçük sekme simgesinde "Lite" şeridi; Android ön katmanında çerçeve yok (Kemal, 16 Aralık 2026; öneri, `ajans/lite-rozeti-kucuk-boy-android`)
 
 - Kemal (16 Aralık): 16 ve 32 px sekme simgelerinde rozet kaybolmasın; külaha biraz daha yaklaşsın, gerekirse sarı şerit gibi olsun, o boyda "Lite" olduğu belli olsun. **Uygulandı:** `ikon-16`, `ikon-32` ve `favicon.ico`'nun 16 ve 32'lik hâllerinde küçültülmüş rozet yerine sade sarı şerit: kitteki rozetin sarısı `#FFC928` ve aynı "Lite" yazı yolu (koyu mor `#4E2470`), doğrudan o boyda çizilir. 32 px'te şerit 21 × 10 px, ince koyu mor kenarlı; 16 px'te 14 × 6 px, kenarsız (kenar o boyda yazıyı yer). İkisinde de şerit eski rozetten büyük ve külahın ucuna daha yakın. `favicon.ico`'nun 48'lik hâli ve 192 px ve üstü boylar değişmedi (normal rozet). 0.89'daki "16 px'ten küçük yazıda rozet konmaz" notu yerine bu geçerli.
