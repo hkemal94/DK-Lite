@@ -392,7 +392,8 @@ interface Yerlesim {
   istekBoy: number; // istek balonundaki topun boyu
 }
 
-type Sonuc = 'kazandin' | 'doldu' | 'kalmadi' | 'kacti' | 'hamle';
+// 'yildizsiz': bütün müşteriler bitti ama giden müşteriler yıldızı 0'a indirdi (tasarım belgesi 0.95).
+type Sonuc = 'kazandin' | 'doldu' | 'kalmadi' | 'kacti' | 'hamle' | 'yildizsiz';
 // Haritada "Geri" nereye döner.
 type HaritaDonus = 'giris' | 'duraklat' | 'yerinde';
 
@@ -410,6 +411,7 @@ const SONUC_YAZISI: Record<Sonuc, string> = {
   doldu: t('Bant doldu'),
   kalmadi: t('Top kalmadı'),
   kacti: t('Müşteriler gitti'),
+  yildizsiz: t('Yıldız kalmadı'),
 };
 
 function rastgeleArasi(enAz: number, enCok: number): number {
@@ -435,6 +437,7 @@ export class Oyun {
   private doluKutuEl!: HTMLDivElement;
   private sonEl!: HTMLDivElement;
   private erimeEl!: HTMLButtonElement;
+  private gidenEl!: HTMLDivElement; // üst şeritte giden müşteri sayacı (tasarım belgesi 0.95)
   private bolumNoEl!: HTMLButtonElement; // üst şeritte "Bölüm 3"; dokununca bölüm haritası
   private listeEl!: HTMLDivElement; // bölüm haritası ("Bölümler"; 5. paket)
   private girisEl!: HTMLDivElement; // giriş ekranı (oyun açılınca ilk o gelir)
@@ -745,7 +748,17 @@ export class Oyun {
     const solUst = document.createElement('div');
     solUst.className = 'ust-sol-ust';
     solUst.append(this.bolumNoEl, canGostergesi(true));
-    sol.append(solUst, this.erimeEl);
+    // Bozulma düğmesinin yanında giden müşteri sayacı (Kemal, 16 Aralık 2026; tasarım belgesi 0.95):
+    // üzgün yüz ve "giden / sınır". Her giden müşteri 1 yıldız götürür.
+    this.gidenEl = document.createElement('div');
+    this.gidenEl.className = 'giden-sayac';
+    this.gidenEl.id = 'giden';
+    this.gidenEl.innerHTML = UZGUN_SVG;
+    this.gidenEl.appendChild(document.createElement('span'));
+    const solAlt = document.createElement('div');
+    solAlt.className = 'ust-sol-alt';
+    solAlt.append(this.erimeEl, this.gidenEl);
+    sol.append(solUst, solAlt);
     // Sayaçlar 2 üstte, 2 altta (Kemal, 9 Kasım: "2 2 yap altlı üstlü"):
     // üstte müşteri ve puan, altta hamle ve bant.
     // Sağ köşede duraklatma düğmesi (iki dik çizgi). Basınca oyun durur, seçenekler çıkar.
@@ -1237,7 +1250,7 @@ export class Oyun {
       t('Bir sütuna dokun: en üstteki top dönen banda gider. Sütuna sıradaki top gelir.'),
       t('Bant döner; istediği top önünden geçen müşteri onu alır. Kimsenin istemediği top puan götürür.'),
       t('Bantta uzun kalan top bozulur ve kaybolur; geç alınan top yarım puan getirir. Bozulmayı Ayarlar\'dan değiştirebilirsin.'),
-      t('Bütün müşteriler karşılanınca bölüm biter. Yıldızlar puana, hamleye ve boşa giden topa göre gelir. Bant dolarsa ya da müşteriler beklemekten giderse bölüm kaybedilir ve 1 can gider.'),
+      t('Müşteriler bitince bölüm biter. Yıldızlar puana, hamleye ve boşa giden topa göre gelir; sabrı bitip giden her müşteri 1 yıldız götürür. Yıldız kalmazsa, {0} müşteri giderse ya da bant dolarsa bölüm kaybedilir ve 1 can gider.', KACAN_EN_COK),
     ]) {
       const li = document.createElement('li');
       li.textContent = madde;
@@ -2147,7 +2160,22 @@ export class Oyun {
     const oran = (this.puan - this.seriPuani) / Math.max(1, this.enYuksekPuan());
     const puanYildizi = YILDIZ_ESIKLERI.filter((e) => oran >= e - 1e-9).length;
     // Alınan yıldız: hamle yıldızı ile puan yıldızının düşük olanı (Kemal, 9 Kasım).
-    return Math.min(puanYildizi, this.hamleYildizi(), this.isabetYildizi());
+    // Her giden müşteri 1 yıldız götürür; 0'a inerse bölüm kaybedilir (Kemal, 16 Aralık 2026; tasarım belgesi 0.95).
+    // 0. bölüm (öğretici) bu kurala girmez.
+    const giden = this.bolum.no === 0 ? 0 : this.kacan;
+    return Math.max(0, Math.min(puanYildizi, this.hamleYildizi(), this.isabetYildizi()) - giden);
+  }
+
+  // Üst şeritteki giden müşteri sayacı: "1/3"; 1 giden sarı, sınıra bir kala kırmızı.
+  private gidenCiz() {
+    if (!this.gidenEl) return;
+    const yazi = `${this.kacan}/${KACAN_EN_COK}`;
+    this.gidenEl.lastElementChild!.textContent = yazi;
+    this.gidenEl.dataset.giden = String(this.kacan);
+    this.gidenEl.setAttribute('aria-label', t('Giden müşteri: {0}', yazi));
+    this.gidenEl.title = t('Giden müşteri: {0}', yazi);
+    this.gidenEl.classList.toggle('uyari', this.kacan > 0 && this.kacan < KACAN_EN_COK - 1);
+    this.gidenEl.classList.toggle('tehlike', this.kacan >= KACAN_EN_COK - 1);
   }
 
   // İsabet yıldızı: boşa giden topun hamleye oranına göre (ISABET_ESIKLERI).
@@ -2245,6 +2273,7 @@ export class Oyun {
 
   private sayaclariCiz() {
     this.hamleCiz();
+    this.gidenCiz();
     const toplam = this.bolum.musteriler.length;
     this.karsilananEl.textContent = `${this.karsilanan} / ${toplam}`;
     this.karsilananEl.dataset.karsilanan = String(this.karsilanan);
@@ -3284,16 +3313,18 @@ export class Oyun {
 
   private sonucBak(eridi: boolean) {
     // Kazanma: bütün müşteriler karşılandı; bantta ya da sütunda artan top kalabilir.
-    const herkesGitti = this.musteriYerleri.every((m) => m === null) &&
-      this.siradaki >= this.bolum.musteriler.length;
-    if (herkesGitti && !this.toplar.some((t) => t.durum === 'aliniyor')) {
-      this.bitir('kazandin');
+    // Bir bölümde KACAN_EN_COK müşteri sabrı bitip giderse bölüm hemen kaybedilir (son müşteri de olsa).
+    if (this.kacan >= KACAN_EN_COK) {
+      this.bitir('kacti');
       return;
     }
 
-    // Bir bölümde KACAN_EN_COK müşteri sabrı bitip giderse bölüm kaybedilir.
-    if (this.kacan >= KACAN_EN_COK) {
-      this.bitir('kacti');
+    const herkesGitti = this.musteriYerleri.every((m) => m === null) &&
+      this.siradaki >= this.bolum.musteriler.length;
+    if (herkesGitti && !this.toplar.some((t) => t.durum === 'aliniyor')) {
+      // Giden müşteriler yıldızı 0'a indirdiyse bölüm kazanılmış sayılmaz (tasarım belgesi 0.95).
+      // 0. bölüm (öğretici) bu kurala girmez: orada kayıp sessizce baştan başlatır.
+      this.bitir(this.bolum.no !== 0 && this.yildizSayisi() <= 0 ? 'yildizsiz' : 'kazandin');
       return;
     }
 
@@ -3497,7 +3528,9 @@ export class Oyun {
       bilgi.appendChild(d);
     };
     bilgiSatir(t('Hizmet edilen müşteri'), `${this.karsilanan} / ${this.bolum.musteriler.length}`);
-    bilgiSatir(t('Giden müşteri'), String(this.kacan), this.kacan > 0 ? 'uyari' : '');
+    // Bütün müşteriler bittiyse giden her müşterinin götürdüğü yıldız da yazar: "2 (−2 ★)" (tasarım belgesi 0.95).
+    const yildizGitti = this.kacan > 0 && (kazandi || sonuc === 'yildizsiz') && no !== 0;
+    bilgiSatir(t('Giden müşteri'), yildizGitti ? `${this.kacan} (−${this.kacan} ★)` : String(this.kacan), this.kacan > 0 ? 'uyari giden-satir' : 'giden-satir');
     if (no > 0 || this.hamle > 0) {
       bilgiSatir(t('Hamle'), `${this.hamle} / ${this.bolum.hedefHamle}`, this.hamle > this.bolum.hedefHamle ? 'uyari hamle-satir' : 'hamle-satir');
       bilgiSatir(t('Boşa giden top'), this.hamle > 0 ? `${this.bosaTop} (%${Math.round((100 * this.bosaTop) / this.hamle)})` : '0', this.bosaTop > 0 ? 'uyari bosa-satir' : 'bosa-satir');
