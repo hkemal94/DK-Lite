@@ -30,7 +30,7 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
-### 0.88 "Lite" rozeti her yerde sarı; uygulama simgesi koyu mor, büyük rozetli (Kemal, 15 Aralık 2026; öneri, `ajans/lite-rozeti-sari-simge`)
+### 0.89 "Lite" rozeti her yerde sarı; uygulama simgesi koyu mor, büyük rozetli (Kemal, 15 Aralık 2026; öneri, `ajans/lite-rozeti-sari-simge`)
 
 - Kemal: "DK Lite 'Lite' rozeti her yerde SARI hâliyle olmalı (Android yuvarlak ikondaki kesilme dahil)." Simgede rozet olsun ama büyük (simge genişliğinin yaklaşık üçte biri); simgenin arka rengi paletteki koyu mor `#4E2470` (önceki `#5A2A7F` yerine).
 - **Rozet:** simgedeki eski eğik, kabartmalı etiket kalktı; yerine marka kitinin tek kaynağındaki sarı rozet (`dk-lite_lite-rozeti.svg`, sarı `#FFC928`, koyu mor yazı ve kenar, Poppins Bold), simge genişliğinin 1/3'ü. Giriş ekranındaki rozet zaten bu hâldeydi (0.85), değişmedi.

@@ -1,4 +1,4 @@
-# Uygulama simgesini kaynak dosyalardan yeniden üretir (Kemal, 15 Aralık 2026; tasarım belgesi 0.88).
+# Uygulama simgesini kaynak dosyalardan yeniden üretir (Kemal, 15 Aralık 2026; tasarım belgesi 0.89).
 # Kemal: "Lite" rozeti her yerde sarı hâliyle; simgede rozet büyük (simge genişliğinin yaklaşık üçte biri);
 # simgenin arka rengi paletteki koyu mor #4E2470.
 #
