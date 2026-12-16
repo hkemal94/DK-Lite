@@ -30,6 +30,15 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 0.94 Girişte geri: Play'de "Evet" uygulamayı kapatır, web'de soru yok (Kemal, 16 Aralık 2026; öneri, `ajans/cikis-play-web`)
+
+- Kemal (16 Aralık, telefon denemesi 7. madde): giriş ekranında geri → "Çıkmak istiyor musun?" → "Evet" deyince oyun kapanmıyor, girişte kalıyordu. Karar: **"Play'de gerçekten kapansın, web'de soru çıkmasın."**
+- **Play paketi (Android):** telefonun geri tuşu artık doğrudan oyunun kendi geri işine gelir (Capacitor'ın `@capacitor/app` eklentisi, 9.0.2, MIT; yalnız Play paketinde yüklenir). Girişte geri → "Çıkmak istiyor musun?" (Hayır / Evet); **"Evet" uygulamayı kapatır**, "Hayır" ya da yeniden geri soruyu kapatır. Öbür ekranlarda geri eskisi gibi (0.45): pencere kapanır, Ayarlar'ın alt sayfasından bir üst sayfaya, Bölümler'den geldiği yere, duraklatma menüsü kapanır, bölüm sonunda ana sayfaya, bölüm ortasında giriş (bölüm bekler, "Devam Et"). Play paketinde geçmişe ara kayıt konmaz (0.91'deki düzen yalnız web'de).
+- Neden kapanmıyordu: Play paketinde de oyun web'deki gibi geçmişe ara kayıt koyuyordu; "Evet" geçmişte geri gitmeye çalışıyordu, uygulamanın içinde gidilecek önceki sayfa olmadığı için hiçbir şey olmuyordu. Oyunda uygulamayı kapatan kod yoktu.
+- **Web:** giriş ekranında (üstünde pencere yokken) geri tuşu soru açmaz; **tarayıcının kendi geri davranışı** olur: önceki sayfa varsa oraya gider; yoksa oyun açık kalır, sonraki geri tarayıcının bildiği gibi davranır. Öbür ekranlarda geri eskisi gibi (pencere kapanır, Bölümler'den geldiği yere, bölüm ortasında giriş + "Devam Et"). Art arda hızlı basışta oyun takılmaz, boş ekran kalmaz; ama artık girişe gelen bir sonraki geri oyundan önceki sayfaya çıkar (soru olmadığı için).
+- Ekran denetimindeki "geri-cikis-sorusu" görüntüsü sorunun kendisini doğrudan açar (soru yalnız Play'de çıkıyor).
+- **Deneme (16 Aralık, bilgisayarda, tarayıcıda telefon boyunda, 390×844):** `npm run build` ve `npm run build:magaza` temiz. Web: girişte geri → önceki sayfa (önceki sayfa varken); önceki sayfa yokken oyun girişte kalır, soru çıkmaz, boş sayfa yok; bölüm → geri → giriş "Devam Et" → Devam Et → bölüm → geri → giriş → geri → önceki sayfa; bölümde art arda 3 hızlı geri (önceki sayfa yokken girişte "Devam Et"te kalır); Bölümler ve Mağaza'da geri pencereyi kapatır; girişte geri tarayıcıya bırakıldıktan sonra Mağaza ve bölüm geri tuşu yine oyunun içinde çalışır. Ekran denetiminin geri durumları üç dilde, iki boyda temiz. **Play uygulamasında (Android telefonda) denenmedi**; Android paketi bu bilgisayarda derlenemedi (Android araçları yok), "Android paketi" iş akışı derler.
+
 ### 0.93 Kemal'in 16 Aralık kararları: Ana Sayfa can götürmez, satın alınca "Alındı.", can doluyken günlük ödülde yardımcı, Büyük yazıda üst bilgiler, üç çeşitli balonda rozet altta (Kemal, 16 Aralık 2026; öneri, `ajans/kemal-16-aralik-kararlari`)
 
 Kemal, 0.92'deki dört soruya ve geç bölümlerdeki balon önerisine cevap verdi (16 Aralık; Ajan Kolu iletti). Beşi de önerilen seçenek.
@@ -60,6 +69,7 @@ Ajan Kolu'nun web denemesi (16 Aralık, masaüstü Chrome, https://hkemal94.gith
 - Düzeltme: geri tuşundan sonra yeni kayıt konmaz, oyun var olan ara kayda **ileri** gider (ileri gitmek sayfayı "atlanacak" yapmaz). Yeni kayıt yalnız ara kayıt yoksa konur, mümkünse oyuncunun dokunuşunda ya da tuşa basışında. Dil değişince sayfa yeniden yüklenir; eski açılışın kaydı ayrı işaretle tanınır.
 - Davranış aynı: bölümde geri → giriş (bölüm bekler, "Devam Et"); girişte geri → "Çıkmak istiyor musun?"; soruda geri → soru kapanır; duraklatma menüsünde geri → menü kapanır; pencerede geri → pencere kapanır; "Evet" önceki sayfaya gider. Art arda hızlı geri basışta da oyun kapanmaz; geçmiş uzamaz.
 - Denendi: masaüstü Chrome (tarayıcının kendi geri işi, eklentiyle), geçmişli ve geçmişsiz sekme. Android telefonda denenmedi.
+- **16 Aralık 2026 güncellemesi** (0.94): girişte geri artık web'de soru açmaz, tarayıcıya bırakılır; Play paketinde bu ara kayıt düzeni kullanılmaz.
 
 ### 0.90 Küçük sekme simgesinde "Lite" şeridi; Android ön katmanında çerçeve yok (Kemal, 16 Aralık 2026; öneri, `ajans/lite-rozeti-kucuk-boy-android`)
 
@@ -639,6 +649,7 @@ Ajan Kolu'nun web denemesi (16 Aralık, masaüstü Chrome, https://hkemal94.gith
 - Telefon benzetimiyle denendi. Gerçek telefonda denenmedi; bazı tarayıcılar art arda çok hızlı basılan geri tuşunu farklı işleyebilir.
 - **8 Aralık 2026 güncellemesi** (Kemal: "geri hiçbir zaman oyunu kapatmaz, bir önceki ekrana döner"; Cards Club ile aynı düzen; öneri, `ajans/geri-tusu`): bölüm oynanırken geri tuşu artık duraklatmaz, **giriş ekranına döner**; bölüm arkada olduğu gibi bekler (oyunun saati durur), can ve seri gitmez. Girişte "Başla" yerine **"Devam Et"** yazar, kaldığı yerden sürer. Girişten başka bir bölüm, günlük ya da etkinlik bölümü başlatılırsa bekleyen bölüm eskisi gibi yarıda kalmış sayılır (1 can, seri). Giriş ekranında geri tuşu küçük bir soru açar: **"Çıkmak istiyor musun?"** (Hayır / Evet); Hayır ya da yeniden geri soruyu kapatır, Evet tarayıcının geri davranışına bırakır (önceki sayfa varsa oraya gider). Günlük Ödül penceresinde geri tuşu "Al" gibidir (ödül kaybolmaz). Pencere geri tuşunun işini `data-geri` işaretli düğmeyle seçebilir; yoksa ✕, o da yoksa "Tamam". Öbür pencereler, Ayarlar → Hakkında → metin sayfası, Bölümler ekranı, duraklatma menüsü ve bölüm sonu eskisi gibi. Bütün geri işleri tek dinleyicide (`oyun.ts` → `geriTusu`), geçmişte en çok bir ara kayıt durur. Bilgisayarda telefon boyunda denendi; gerçek telefonda denenmedi.
 - **16 Aralık 2026 güncellemesi** (Kemal; 0.93): duraklatma menüsündeki "Ana Sayfa" ve Bölümler ekranındaki ev düğmesi de geri tuşu gibi: bölüm bekler, girişte "Devam Et", can ve seri gitmez, soru sorulmaz.
+- **16 Aralık 2026 güncellemesi, çıkış** (Kemal: "Play'de gerçekten kapansın, web'de soru çıkmasın"; 0.94): girişteki "Çıkmak istiyor musun?" sorusu yalnız Play paketinde çıkar ve "Evet" uygulamayı kapatır. Web'de girişte geri soru açmaz, tarayıcının kendi geri davranışına bırakılır. Yukarıdaki "Evet tarayıcının geri davranışına bırakır" kuralı kalktı.
 
 ### 0.44 Kompakt ekranlar, rozet simgeleri, tema simgeleri (Kemal, 9 Kasım 2026; öneri)
 
