@@ -310,10 +310,10 @@ export const EN: Record<string, string> = {
   'Destek': 'Support',
   // Nasıl oynanır (mağaza hazırlığı, 8 Aralık 2026)
   'Nasıl oynanır': 'How to play',
-  'Üstte müşteriler bekler. Her birinin balonunda istediği ürünler ve kaçar tane istediği görünür.': 'Customers wait at the top. Each speech bubble shows what they want and how many.',
-  'Bir sütuna dokun: en üstteki top dönen banda gider. Sütuna sıradaki top gelir.': 'Tap a column: its top scoop goes onto the moving belt. The next scoop moves into the column.',
-  'Bant döner; istediği top önünden geçen müşteri onu alır. Kimsenin istemediği top puan götürür.': 'The belt turns; a customer takes the scoop they want as it passes. A scoop nobody wants costs points.',
-  "Bantta uzun kalan top bozulur ve kaybolur; geç alınan top yarım puan getirir. Bozulmayı Ayarlar'dan değiştirebilirsin.": 'A scoop left on the belt too long spoils and disappears; a late pick-up earns half points. You can change Spoiling in Settings.',
+  'Üstte müşteriler bekler; balonda ne istediği ve kaç tane istediği yazar.': 'Customers wait at the top; each bubble shows what they want and how many.',
+  'Bir sütuna dokun: en üstteki top banda gider.': 'Tap a column: its top scoop goes onto the belt.',
+  'Bant döner; müşteri istediği topu önünden geçerken alır.': 'The belt turns; a customer takes the scoop they want as it passes.',
+  'Üstteki "Bozulma: 2 tur": bantta kimsenin almadığı top, bant iki tur dönünce erir ve gider. "Bozulma yok"ta hiç erimez. Ayarlar\'dan değiştirebilirsin.': '"Spoil: 2 laps" at the top: a scoop nobody takes melts away after the belt turns twice. With "No spoiling" it never melts. You can change it in Settings.',
   'Bütün müşteriler karşılanınca bölüm biter. Yıldızlar puana, hamleye ve boşa giden topa göre gelir. Bant dolarsa ya da müşteriler beklemekten giderse bölüm kaybedilir ve 1 can gider.': 'Serve every customer to finish the level. Stars depend on score, moves and wasted scoops. If the belt fills up or customers leave after waiting too long, the level is lost and costs 1 life.',
 };
 

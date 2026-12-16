@@ -283,6 +283,8 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
 
 .musteri.bos { opacity: 0; }
 .musteri.bitti { opacity: 0.45; }
+/* Resmi henüz yüklenmeyen müşteri: balon ve sabır çubuğu resimle birlikte belirir (16 Aralık 2026; 0.96). */
+.musteri.resim-bekliyor { visibility: hidden; }
 
 .istek {
   display: flex;
@@ -3266,3 +3268,4 @@ button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
 @media (max-width: 380px) {
   .yazi-buyuk .bolum-no:not([data-gunluk=""]) { font-size: 14px; }
 }
+.nasil-kutu #nasil-tamam { align-self: center; margin-top: 2px; }
