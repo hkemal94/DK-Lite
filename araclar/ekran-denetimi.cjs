@@ -211,9 +211,10 @@ const DURUMLAR = [
   ['ana-sayfa-bekliyor', kayitKur(), "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-ana-sayfa').click()", 900],
   // "Bölümü bırak?" yalnız bölüm sürerken Sürekli Mod'a ya da sonsuz bölümden başka bölüme geçerken.
   ['birak-onay', kayitKur({ acik: SON, kadar: SON }), 'o.bolumBaslat(1); o.sonsuzBaslat()', 900],
-  // Telefonun geri tuşu (8 Aralık 2026): bölümden girişe dönüş ("Devam Et") ve girişte "Çıkmak istiyor musun?".
+  // Telefonun geri tuşu (8 Aralık 2026): bölümden girişe dönüş ("Devam Et"). Girişte "Çıkmak istiyor musun?" yalnız
+  // Play paketinde çıkar (16 Aralık 2026, tasarım belgesi 0.94; web'de geri tarayıcıya bırakılır); görüntüsü doğrudan açılır.
   ['geri-bolum-bekliyor', kayitKur(), 'o.bolumBaslat(1); setTimeout(() => o.geriTusu(), 300)', 900],
-  ['geri-cikis-sorusu', kayitKur(), 'o.geriTusu()', 600],
+  ['geri-cikis-sorusu', kayitKur(), 'o.cikisSor()', 600],
   ['sonuc-kazandi', kayitKur({ seri: 2 }), "o.bolumBaslat(4); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   ['sonuc-kaybetti', kayitKur(), "o.bolumBaslat(4); o.bitir('kacti')", 1800],
   ['sandik', kayitKur({ acik: 10, kadar: 9 }), "o.bolumBaslat(10); o.bitir('kazandin')", 4500],

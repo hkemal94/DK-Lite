@@ -1316,13 +1316,23 @@ export class Oyun {
   // kaydın altındaki sayfayı geri tuşunda atlar; bu yüzden ikinci geri (ör. bölüm → giriş → soru) oyunun sayfasını
   // atlayıp önceki siteye gidiyordu. Artık kayıt yeniden konmaz, var olan ara kayda ileri gidilir; ileri gitmek
   // sayfayı "atlanacak" yapmaz. Yeni kayıt yalnız ara kayıt yoksa konur, mümkünse oyuncunun dokunuşunda.
+  //
+  // 16 Aralık 2026 (Kemal, telefon denemesi 7. madde: "Play'de gerçekten kapansın, web'de soru çıkmasın"; tasarım
+  // belgesi 0.94): Play paketinde (Capacitor) geçmiş kaydı kullanılmaz; telefonun geri tuşu doğrudan geriTusu()'na
+  // gelir (@capacitor/app, "backButton"), girişte "Çıkmak istiyor musun?" → Evet uygulamayı kapatır. Web'de girişte
+  // soru çıkmaz: geri tuşu tarayıcıya bırakılır (önceki sayfa varsa oraya gider, yoksa tarayıcı ne yapıyorsa o).
   private araKayit = false; // şu an geçmişte bizim koyduğumuz ara kayıttayız (ya da oraya dönülüyor)
-  private cikiliyor = false; // "Evet"ten sonra gelen geri olayları oyun içinde işlenmez
+  private cikiliyor = false; // web'de geri tarayıcıya bırakıldıktan sonra gelen geri olayları oyun içinde işlenmez
   // Bu açılışın ara kaydının işareti: dil değişince sayfa yeniden yüklenir, eski açılışın kaydı geçmişte kalır;
   // o kayda geri gelmek "geri" sayılır, yalnız bu açılışın kaydına gelmek "ileri dönüş"tür.
   private readonly araKayitIsareti = `${Date.now()}-${Math.random()}`;
 
   private geriTusuKur() {
+    if (TELEFONDA) {
+      // Play paketi: telefonun geri tuşu oyunun kendi geri işine gelir; uygulama kendiliğinden kapanmaz.
+      void import('@capacitor/app').then(({ App }) => App.addListener('backButton', () => this.geriTusu()));
+      return;
+    }
     this.araKayitKoy();
     window.addEventListener('popstate', (e) => {
       if (this.cikiliyor) return;
@@ -1331,17 +1341,21 @@ export class Oyun {
         this.araKayit = true;
         return;
       }
-      // Geri tuşu ara kaydı geçti: oyunun "geri" işi çalışır, sonra ara kayda ileri dönülür.
+      // Geri tuşu ara kaydı geçti: oyunun "geri" işi çalışır, sonra ara kayda ileri dönülür. Girişte (üstte pencere
+      // yokken) geri tarayıcıya bırakılır; ara kayda dönülmez.
       this.araKayit = false;
-      this.geriTusu();
-      this.araKaydaDon();
+      if (this.geriTusu()) this.araKaydaDon();
     });
-    // Ara kayıt bir sebeple yoksa (ör. "Evet" oyundan çıkamadı) ilk dokunuşta ya da tuşta yeniden konur.
-    // Dokunuşla konan kayıt Chrome'da atlanmaz.
+    // Ara kayıt yoksa (ör. girişte geri tarayıcıya bırakıldı ama gidilecek sayfa yoktu) ilk dokunuşta ya da tuşta
+    // yeniden konur. Dokunuşla konan kayıt Chrome'da atlanmaz.
     const dokunus = () => {
       if (!this.cikiliyor) this.araKayitKoy();
     };
     for (const olay of ['pointerdown', 'pointerup', 'keydown']) document.addEventListener(olay, dokunus, true);
+    // Önceki sayfaya gidip tarayıcının ileri tuşuyla oyuna dönülürse (sayfa bellekten gelir) geri tuşu yeniden işler.
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) this.cikiliyor = false;
+    });
   }
 
   private araKayitKoy() {
@@ -1360,21 +1374,22 @@ export class Oyun {
     }, 500);
   }
 
-  // "Çıkmak istiyor musun?" → Evet: ara kaydı ve oyunun sayfasını birlikte geri alır; tarayıcı ne yapıyorsa o olur
-  // (önceki sayfa varsa oraya gider). Gidilecek sayfa yoksa oyun açık kalır; ara kayıt geri alınır, telefonun bir
-  // sonraki geri tuşu kendi bildiği gibi davranır (ilk dokunuşta ara kayıt yeniden konur).
-  private oyundanCik() {
+  // Web, girişte geri tuşu: soru çıkmaz, tarayıcının kendi geri davranışı olur. Ara kayıt geri tuşuyla zaten
+  // geçildi; bir adım daha geri gidilir: önceki sayfa varsa oraya. Yoksa oyun açık kalır (ara kayıt yok); telefonun bir
+  // sonraki geri tuşu tarayıcının bildiği gibi davranır, oyuncu dokununca ara kayıt yeniden konur.
+  private tarayiciyaBirak() {
+    if (TELEFONDA) return;
     this.cikiliyor = true;
     this.araKayit = false;
-    history.go(-2);
+    history.back();
     window.setTimeout(() => {
       if (document.visibilityState === 'hidden') return;
-      history.back();
-      window.setTimeout(() => (this.cikiliyor = false), 300);
+      this.cikiliyor = false;
     }, 400);
   }
 
-  // Giriş ekranında geri tuşu: oyun kapanmaz, küçük bir soru çıkar (Evet / Hayır). Geri tuşu soruda "Hayır" gibidir.
+  // Play paketinde giriş ekranında geri tuşu: küçük bir soru çıkar (Evet / Hayır); Evet uygulamayı kapatır
+  // (tasarım belgesi 0.94). Geri tuşu soruda "Hayır" gibidir. Web'de bu soru çıkmaz.
   private cikisSor() {
     const ort = odulOrtusu('cikis-onay', t('Çıkmak istiyor musun?'));
     const kutu = ort.firstElementChild as HTMLDivElement;
@@ -1392,7 +1407,7 @@ export class Oyun {
     evet.textContent = t('Evet');
     evet.addEventListener('click', () => {
       ort.remove();
-      this.oyundanCik();
+      if (TELEFONDA) void import('@capacitor/app').then(({ App }) => App.exitApp());
     });
     sira.append(hayir, evet);
     kutu.appendChild(sira);
@@ -1403,14 +1418,15 @@ export class Oyun {
   // sorularda "Vazgeç" / "Hayır" gibi); Ayarlar'ın alt sayfasından bir üst sayfaya; Bölümler ekranından geldiği yere;
   // duraklatma menüsü kapanır, oyun sürer; bölüm sonunda ana sayfaya. Bölüm oynanırken giriş ekranına döner: bölüm
   // olduğu gibi bekler, can ya da seri gitmez; girişte "Devam Et" kaldığı yerden sürdürür (8 Aralık 2026).
-  // Giriş ekranında "Çıkmak istiyor musun?" sorusu çıkar.
-  private geriTusu() {
+  // Giriş ekranında: Play paketinde "Çıkmak istiyor musun?" sorusu çıkar; web'de geri tarayıcıya bırakılır (0.94).
+  // Dönen değer: geri oyunun içinde işlendiyse true; tarayıcıya bırakıldıysa false.
+  private geriTusu(): boolean {
     const pencereler = [...this.kok.querySelectorAll<HTMLElement>('.odul-ortu')];
     const ust = pencereler[pencereler.length - 1];
     if (ust) {
       if (ust.id === 'birak-onay' || ust.id === 'cikis-onay') {
         ust.remove();
-        return;
+        return true;
       }
       // Pencere geri tuşunun işini kendisi seçebilir: [data-geri] düğmesi (ör. Günlük Ödül'de "Al": ödül kaybolmasın);
       // yoksa köşedeki ✕, o da yoksa "Tamam".
@@ -1419,30 +1435,35 @@ export class Oyun {
         ust.querySelector<HTMLButtonElement>('.kapat-x') ??
         ust.querySelector<HTMLButtonElement>('.odul-tamam');
       if (dugme) dugme.click();
-      return;
+      return true;
     }
     if (!this.ayarlarEl.classList.contains('gizli')) {
       // Alt sayfada (Hakkında, metin sayfası) geri tuşu bir üst sayfaya döner.
       this.ayarlarEl.querySelector<HTMLButtonElement>('#ayarlar-geri, #ayarlar-kapat')?.click();
-      return;
+      return true;
     }
     if (this.listeAcik) {
       this.haritaGeri();
-      return;
+      return true;
     }
     if (this.girisAcik) {
+      if (!TELEFONDA) {
+        this.tarayiciyaBirak();
+        return false;
+      }
       this.cikisSor();
-      return;
+      return true;
     }
     if (this.duraklatildi) {
       this.devamEt();
-      return;
+      return true;
     }
     if (this.bitti) {
       this.anaSayfayaDon();
-      return;
+      return true;
     }
     this.bolumuBeklet();
+    return true;
   }
 
   // Bölüm giriş ekranının arkasında olduğu gibi bekler (oyunun saati giriş ekranında durur); can, seri gitmez.
