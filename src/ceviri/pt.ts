@@ -317,10 +317,10 @@ export const PT: Record<string, string> = {
   'Destek': 'Suporte',
   // Nasıl oynanır (mağaza hazırlığı, 8 Aralık 2026)
   'Nasıl oynanır': 'Como jogar',
-  'Üstte müşteriler bekler. Her birinin balonunda istediği ürünler ve kaçar tane istediği görünür.': 'Os clientes esperam no alto. O balão de cada um mostra o que querem e quantos.',
-  'Bir sütuna dokun: en üstteki top dönen banda gider. Sütuna sıradaki top gelir.': 'Toque em uma coluna: a bola do topo vai para a esteira giratória. A próxima bola entra na coluna.',
-  'Bant döner; istediği top önünden geçen müşteri onu alır. Kimsenin istemediği top puan götürür.': 'A esteira gira; o cliente pega a bola que quer quando ela passa. Bola que ninguém quer tira pontos.',
-  "Bantta uzun kalan top bozulur ve kaybolur; geç alınan top yarım puan getirir. Bozulmayı Ayarlar'dan değiştirebilirsin.": 'Bola que fica muito tempo na esteira derrete e some; bola pega tarde vale metade dos pontos. Você pode mudar o Derretimento em Ajustes.',
+  'Üstte müşteriler bekler; balonda ne istediği ve kaç tane istediği yazar.': 'Os clientes esperam no alto; o balão mostra o que querem e quantos.',
+  'Bir sütuna dokun: en üstteki top banda gider.': 'Toque em uma coluna: a bola do topo vai para a esteira.',
+  'Bant döner; müşteri istediği topu önünden geçerken alır.': 'A esteira gira; o cliente pega a bola que quer quando ela passa.',
+  'Üstteki "Bozulma: 2 tur": bantta kimsenin almadığı top, bant iki tur dönünce erir ve gider. "Bozulma yok"ta hiç erimez. Ayarlar\'dan değiştirebilirsin.': '"Derrete: 2 voltas" no alto: a bola que ninguém pega derrete e some depois de a esteira dar duas voltas. Com "Sem derreter" ela nunca derrete. Você pode mudar em Ajustes.',
   'Müşteriler bitince bölüm biter. Yıldızlar puana, hamleye ve boşa giden topa göre gelir; sabrı bitip giden her müşteri 1 yıldız götürür. Yıldız kalmazsa, {0} müşteri giderse ya da bant dolarsa bölüm kaybedilir ve 1 can gider.': 'A fase termina quando acabam os clientes. As estrelas dependem dos pontos, das jogadas e das bolas desperdiçadas; cada cliente que perde a paciência e vai embora leva 1 estrela. Se não sobrar nenhuma estrela, se {0} clientes forem embora ou se a esteira encher, você perde a fase e 1 vida.',
 };
 

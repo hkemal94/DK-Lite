@@ -137,6 +137,24 @@ export function ogreticiBitti(): void {
   }
 }
 
+// ---------- Nasıl oynanır ilk açılışta (Kemal, 16 Aralık 2026; tasarım belgesi 0.96) ----------
+// Yeni oyuncuya bir kez kendiliğinden gösterildi mi; telefonda saklanır, bir daha kendiliğinden açılmaz.
+const NASIL_ANAHTAR = 'dk-lite-nasil';
+export function nasilGosterildiMi(): boolean {
+  try {
+    return window.localStorage.getItem(NASIL_ANAHTAR) === '1';
+  } catch {
+    return false;
+  }
+}
+export function nasilGosterildi(): void {
+  try {
+    window.localStorage.setItem(NASIL_ANAHTAR, '1');
+  } catch {
+    // Saklanamadı; bir sonraki açılışta yine gösterilir.
+  }
+}
+
 // ---------- Sonsuz bölümler (tasarım belgesi 0.50; Kemal, 16 Kasım 2026) ----------
 // Numaralı bölümlerin kaydından ayrı anahtarla saklanır; numaralı bölümlerin yıldızları ve kaldığı
 // bölüm değişmez. Uygulamayı kapatmak kaybetmek değildir: seri kaldığı aşamadan sürer (öneri).

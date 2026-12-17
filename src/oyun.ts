@@ -120,7 +120,7 @@ import { urunSimgesi } from './urunSimgesi';
 import { efektCal, geriBildirim, muzikGuncelle, sesAyarlariniBagla, titret } from './ses';
 import { gorunumUygula } from './gorunum';
 import { DESTEK_EPOSTASI, hukukiSayfa, HUKUKI_SAYFALAR, type HukukiSayfaId } from './hukuki';
-import { ayarOku, ayarYaz, bolumKazanildi, hepsiBitti, kayitOku, ogreticiBitti, ogreticiBittiMi, sonsuzKazanildi, sonsuzOku, sonsuzSeriBitti, type Ayarlar, type Kayit } from './kayit';
+import { ayarOku, ayarYaz, bolumKazanildi, hepsiBitti, kayitOku, nasilGosterildi, nasilGosterildiMi, ogreticiBitti, ogreticiBittiMi, sonsuzKazanildi, sonsuzOku, sonsuzSeriBitti, type Ayarlar, type Kayit } from './kayit';
 import { ayAdi, pulSayfasiCiz } from './pul/sayfa';
 import { buAy, kazanilanAylar } from './pul/kazanma';
 import { pulCiz } from './pul/pul';
@@ -180,6 +180,37 @@ const MUSTERI_RESIMLERI = MUSTERI_RENKLERI.flatMap((renk) =>
 );
 // Parça parça renk ve desenler (Kemal: "Desenler ve renkler"; araclar/musteri_desen.py üretir).
 MUSTERI_RESIMLERI.push(...DESENLI_MUSTERILER.map((d) => `gorseller/musteriler/${d}`));
+// Müşteri resimlerinin önceden yüklenmesi (16 Aralık 2026, iPhone denemesi: balon ve sabır çubuğu çıktı, müşteri
+// geç geldi; tasarım belgesi 0.96). Önceden her resim müşteri gelince indiriliyordu; yavaş bağlantıda balon önce,
+// kişi saniyeler sonra görünüyordu. Oyun açılınca resimler arka planda dörder dörder yüklenir; gelen müşteriye
+// mümkünse yüklenmiş bir resim seçilir. Yüklenen resimler bellekte tutulur ki telefon onları atmasın.
+const YUKLU_MUSTERI = new Set<string>();
+const MUSTERI_RESIM_TUTUCU: HTMLImageElement[] = [];
+function musteriResimleriniYukle() {
+  let sira = 0;
+  const sonraki = () => {
+    if (sira >= MUSTERI_RESIMLERI.length) return;
+    const yol = MUSTERI_RESIMLERI[sira++];
+    const r = new Image();
+    r.decoding = 'async';
+    r.onload = () => {
+      // Çözülmüş hâli de hazır olsun (Safari ilk çizimde çözmeyi geciktirebilir).
+      void (r.decode?.() ?? Promise.resolve()).catch(() => {}).then(() => {
+        YUKLU_MUSTERI.add(yol);
+        sonraki();
+      });
+    };
+    r.onerror = sonraki;
+    r.src = yol;
+    MUSTERI_RESIM_TUTUCU.push(r);
+  };
+  // Oyunun kendi açılış dosyaları önce gelsin: sayfa yüklenince başlar.
+  const basla = () => {
+    for (let i = 0; i < 4; i++) sonraki();
+  };
+  if (document.readyState === 'complete') basla();
+  else window.addEventListener('load', basla, { once: true });
+}
 // Tezgâhın üstü: ortada dondurmacı (dükkân renkleri: sarı tişört, mor önlük, mor kasket),
 // iki yanında tezgâhta duran ürünler.
 // Bar (Kemal, 30 Ekim: "bantın ortasını bir bar gibi tasarla"; "Ahşap kafe barı";
@@ -553,10 +584,17 @@ export class Oyun {
     // Lokasyon kartları gelmeden önce bitirilen lokasyonların kartı ve parası (sessizce).
     this.kartBak();
     this.iskeletKur();
+    musteriResimleriniYukle();
     // Oyun açılınca önce giriş ekranı gelir (Kemal, 22 Ekim). Arkada kaldığı
     // bölüm hazır durur ama başlamaz; "Başla" ile başlar.
     this.yenidenBasla(this.kayit.acik);
     this.girisAc();
+    // Yeni oyuncuya ilk açılışta bir kez Nasıl oynanır (Kemal, 16 Aralık 2026; 0.96). Öğretici bölümden önce,
+    // giriş ekranının üstünde; kapanınca giriş ekranı, "Başla" öğretici bölümü açar. Gösterildiği saklanır.
+    if (!ogreticiBittiMi() && !nasilGosterildiMi()) {
+      nasilGosterildi();
+      this.nasilOynanirAc('acilis');
+    }
     this.geriTusuKur();
     window.addEventListener('resize', () => {
       this.yerlesimHesapla();
@@ -819,6 +857,11 @@ export class Oyun {
       menuDugme(t('Bölümler'), 'krem', 'menu-bolumler', () => {
         this.duraklatMenuKapat();
         this.listeAc('duraklat');
+      }),
+      // Nasıl oynanır (Kemal, 16 Aralık 2026; 0.96): oyun duraklı kalır; sayfa kapanınca menü geri gelir.
+      menuDugme(t('Nasıl oynanır'), 'krem', 'menu-nasil', () => {
+        this.duraklatMenuKapat();
+        this.nasilOynanirAc('duraklat');
       }),
     );
     // Ana sayfa (Kemal, 16 Aralık 2026; 6 Kasım'daki "1 can gider" kuralının yerine): geri tuşu gibi, bölüm giriş
@@ -1180,20 +1223,26 @@ export class Oyun {
   }
 
   // Alt sayfa kabı: Ayarlar'ın yerine açılır; köşede geri (bir üst sayfa) ve ✕ (Ayarlar kapanır).
-  private altSayfa(baslik: string, geri: () => void, ekSinif: string): HTMLDivElement {
+  // geri yoksa (Nasıl oynanır ilk açılışta ya da duraklatmadan; 0.96) yalnız ✕ durur; kapanınca sonra() çalışır.
+  private altSayfa(baslik: string, geri: (() => void) | null, ekSinif: string, sonra?: () => void): HTMLDivElement {
     this.ayarlarEl.className = 'son ayarlar';
     this.ayarlarEl.innerHTML = '';
     const kutu = document.createElement('div');
     kutu.className = `son-kutu ayar-kutu pencere ${ekSinif}`;
-    const geriD = document.createElement('button');
-    geriD.className = 'kose-dugme yuvarlak mor geri-x';
-    geriD.id = 'ayarlar-geri';
-    geriD.setAttribute('aria-label', t('Geri'));
-    geriD.innerHTML = GERI_OK_SVG;
-    geriD.addEventListener('click', geri);
-    kutu.append(pencereBaslik(baslik), geriD, kapatDugme('ayarlar-kapat', () => {
+    kutu.appendChild(pencereBaslik(baslik));
+    if (geri) {
+      const geriD = document.createElement('button');
+      geriD.className = 'kose-dugme yuvarlak mor geri-x';
+      geriD.id = 'ayarlar-geri';
+      geriD.setAttribute('aria-label', t('Geri'));
+      geriD.innerHTML = GERI_OK_SVG;
+      geriD.addEventListener('click', geri);
+      kutu.appendChild(geriD);
+    }
+    kutu.appendChild(kapatDugme('ayarlar-kapat', () => {
       this.ayarlarEl.className = 'son ayarlar gizli';
       this.ayarlarEl.innerHTML = '';
+      sonra?.();
     }));
     const icerik = document.createElement('div');
     icerik.className = 'ayar-icerik';
@@ -1232,8 +1281,12 @@ export class Oyun {
   // Nasıl oynanır (mağaza hazırlığı, 8 Aralık 2026; tasarım belgesi 0.66): oyunun kuralları 5 kısa
   // maddede (README ve tasarım belgesi 0.8, 0.9, 0.26, 0.37'deki kurallar; kurgu yok). Üstte bantta
   // giden üç dondurma topu küçük görsel olarak durur. Öğretici bölüme (0. bölüm) dokunulmadı.
-  private nasilOynanirAc() {
-    const kutu = this.altSayfa(t('Nasıl oynanır'), () => this.hakkindaAc(), 'nasil-kutu');
+  // Üç yerden açılır (Kemal, 16 Aralık 2026; 0.96): Hakkında (geri Hakkında'ya), ilk açılışta bir kez kendiliğinden
+  // ve duraklatma menüsünden. Son ikisinde geri düğmesi yok; ✕ ya da altta "Tamam" kapatır, duraklatmadan
+  // açıldıysa menü geri gelir (oyun bu sırada duraklı kalır).
+  private nasilOynanirAc(nereden: 'hakkinda' | 'acilis' | 'duraklat' = 'hakkinda') {
+    const sonra = nereden === 'duraklat' ? () => { if (this.duraklatildi) this.duraklatMenuEl.className = 'son'; } : undefined;
+    const kutu = this.altSayfa(t('Nasıl oynanır'), nereden === 'hakkinda' ? () => this.hakkindaAc() : null, 'nasil-kutu', sonra);
     const gorsel = document.createElement('div');
     gorsel.className = 'nasil-gorsel';
     gorsel.setAttribute('aria-hidden', 'true');
@@ -1246,10 +1299,10 @@ export class Oyun {
     const liste = document.createElement('ol');
     liste.className = 'nasil-liste';
     for (const madde of [
-      t('Üstte müşteriler bekler. Her birinin balonunda istediği ürünler ve kaçar tane istediği görünür.'),
-      t('Bir sütuna dokun: en üstteki top dönen banda gider. Sütuna sıradaki top gelir.'),
-      t('Bant döner; istediği top önünden geçen müşteri onu alır. Kimsenin istemediği top puan götürür.'),
-      t('Bantta uzun kalan top bozulur ve kaybolur; geç alınan top yarım puan getirir. Bozulmayı Ayarlar\'dan değiştirebilirsin.'),
+      t('Üstte müşteriler bekler; balonda ne istediği ve kaç tane istediği yazar.'),
+      t('Bir sütuna dokun: en üstteki top banda gider.'),
+      t('Bant döner; müşteri istediği topu önünden geçerken alır.'),
+      t('Üstteki "Bozulma: 2 tur": bantta kimsenin almadığı top, bant iki tur dönünce erir ve gider. "Bozulma yok"ta hiç erimez. Ayarlar\'dan değiştirebilirsin.'),
       t('Müşteriler bitince bölüm biter. Yıldızlar puana, hamleye ve boşa giden topa göre gelir; sabrı bitip giden her müşteri 1 yıldız götürür. Yıldız kalmazsa, {0} müşteri giderse ya da bant dolarsa bölüm kaybedilir ve 1 can gider.', KACAN_EN_COK),
     ]) {
       const li = document.createElement('li');
@@ -1257,6 +1310,12 @@ export class Oyun {
       liste.appendChild(li);
     }
     kutu.append(gorsel, liste);
+    if (nereden !== 'hakkinda') {
+      const tamam = odulTamam();
+      tamam.id = 'nasil-tamam';
+      tamam.addEventListener('click', () => this.ayarlarEl.querySelector<HTMLButtonElement>('#ayarlar-kapat')?.click());
+      kutu.appendChild(tamam);
+    }
   }
 
   // Hukuki metin ya da lisanslar: kaydırılan düz metin; Geri Hakkında'ya döner.
@@ -2297,7 +2356,10 @@ export class Oyun {
     const ekranda = new Set(this.musteriYerleri.filter((y) => y !== null).map((y) => kisi(y!.resim)));
     if (this.sonResim) ekranda.add(kisi(this.sonResim));
     const adaylar = MUSTERI_RESIMLERI.filter((r) => !ekranda.has(kisi(r)));
-    const havuz = adaylar.length > 0 ? adaylar : MUSTERI_RESIMLERI;
+    const uygun = adaylar.length > 0 ? adaylar : MUSTERI_RESIMLERI;
+    // Resmi yüklenmiş olanlar önce (0.96): balon ile kişi birlikte görünsün.
+    const yuklu = uygun.filter((r) => YUKLU_MUSTERI.has(r));
+    const havuz = yuklu.length > 0 ? yuklu : uygun;
     // Yaşa göre eğilim: istekte bu kişinin yaş grubunun sevdiği ürün varsa daha sık gelir.
     const istenen = m.parcalar.map((p) => URUNLER[p.cesit].id);
     const agirlik = (r: string) => {
@@ -2574,6 +2636,8 @@ export class Oyun {
       el.style.left = `${p.x - kartG / 2}px`;
       el.style.top = `${y.kartUst}px`;
       el.style.width = `${kartG}px`;
+      // Aynı müşterinin resmi yeniden yaratılmaz, yerinde kalır (yeniden çizimde yanıp sönmesin; 0.96).
+      const eskiKisi = el.querySelector<HTMLImageElement>('img.kisi');
       el.innerHTML = '';
       this.sabirEller[i] = null;
       if (!m) {
@@ -2607,11 +2671,22 @@ export class Oyun {
         satir.appendChild(adet);
         istek.appendChild(satir);
       });
-      const kisi = document.createElement('img');
-      kisi.className = 'kisi';
-      kisi.src = m.resim;
-      kisi.alt = '';
-      kisi.draggable = false;
+      const kisi = eskiKisi && eskiKisi.getAttribute('src') === m.resim ? eskiKisi : document.createElement('img');
+      if (kisi !== eskiKisi) {
+        kisi.className = 'kisi';
+        kisi.alt = '';
+        kisi.draggable = false;
+        kisi.src = m.resim;
+      }
+      // Resmi henüz gelmediyse balon ve sabır çubuğu da resimle birlikte görünür (0.96; önyükleme bitmeden gelen müşteri).
+      if (!kisi.complete) {
+        el.classList.add('resim-bekliyor');
+        const goster = () => {
+          if (el.contains(kisi)) el.classList.remove('resim-bekliyor');
+        };
+        kisi.addEventListener('load', goster, { once: true });
+        kisi.addEventListener('error', goster, { once: true });
+      }
       // Tam boy resim: kartta kisiBoy kadar yer kaplar, kalanı aşağı, barın arkasına uzar.
       const tamBoy = Math.round(y.kisiBoy / KISI_GORUNEN_ORAN);
       kisi.style.height = `${tamBoy}px`;

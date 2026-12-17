@@ -54,6 +54,13 @@ function kayitKur({ acik = 5, yildiz = 3, kadar = acik - 1, gunlukAlindi = true,
   };
 }
 
+// Yeni oyuncu: öğretici bölüm oynanmamış, Nasıl oynanır hiç gösterilmemiş (0.96).
+function yeniOyuncu() {
+  const k = kayitKur({ acik: 1, kadar: 0 });
+  delete k['dk-lite-ogretici'];
+  return k;
+}
+
 // Günlük bölüm (tasarım belgesi 0.55): bir ayın bütün günleri ("YYYY-AA-GG"); `haric` o güne yıldız konmaz.
 function ayinGunleri(yil, ay, haric = '') {
   const g = [];
@@ -101,6 +108,14 @@ const DURUMLAR = [
   // Nasıl oynanır (mağaza hazırlığı, 8 Aralık 2026; tasarım belgesi 0.66).
   ['nasil-oynanir', kayitKur(), 'o.nasilOynanirAc()', 500],
   ['nasil-oynanir-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.nasilOynanirAc()', 500],
+  // Nasıl oynanır ilk açılışta (yeni oyuncu, bir kez) ve duraklatmadan (Kemal, 16 Aralık 2026; 0.96).
+  ['nasil-ilk-acilis', yeniOyuncu(), null, 600],
+  ['nasil-ilk-acilis-buyuk', { ...yeniOyuncu(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, null, 600],
+  ['nasil-ilk-acilis-kapat', yeniOyuncu(), "document.querySelector('#nasil-tamam').click()", 500],
+  ['nasil-duraklatma', kayitKur(), "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-nasil').click()", 900],
+  ['nasil-duraklatma-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-nasil').click()", 900],
+  ['nasil-duraklatma-kapat', kayitKur(), "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-nasil').click(); document.querySelector('#ayarlar-kapat').click()", 900],
+  ['duraklat-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.bolumBaslat(1); o.duraklat()', 900],
   ['album', kayitKur({ acik: 25 }), 'o.albumAc()', 500],
   ['bolumler-liman', kayitKur({ acik: 31, yildiz: 2, kadar: 30 }), "o.listeAc('giris')", 600],
   ['bolumler-ileri-kilit', kayitKur({ acik: 121, yildiz: 2, kadar: 120 }), "o.listeAc('giris')", 600],
@@ -245,7 +260,7 @@ const DURUMLAR = [
   ['takvim-kazanildi', gunlukKayit([bugun()]), 'o.gunlukTakvimAc()', 600],
   ['takvim-ay-tamam', gunlukKayit(ayinGunleri(2026, 11)), 'o.gunlukTakvimAc(2026, 11)', 600],
   ['takvim-ilk-ay', gunlukKayit(ayinGunleri(2026, 10, '2026-10-14')), "o.gunlukTakvimAc(2026, 10, '2026-10-14')", 600],
-  ['takvim-yeni-oyuncu', (() => { const k = kayitKur({ acik: 1, kadar: 0 }); delete k['dk-lite-ogretici']; return k; })(), 'o.gunlukTakvimAc()', 600],
+  ['takvim-yeni-oyuncu', { ...yeniOyuncu(), 'dk-lite-nasil': '1' }, 'o.gunlukTakvimAc()', 600],
   ['oyun-gunluk', kayitKur(), `o.gunlukBaslat('${bugun()}')`, 2500],
   ['ana-sayfa-bekliyor-gunluk', kayitKur(), `o.gunlukBaslat('${bugun()}'); o.duraklat(); document.querySelector('#menu-ana-sayfa').click()`, 900],
   ['sonuc-gunluk-kazandi', kayitKur(), `o.gunlukBaslat('${bugun()}'); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())`, 2500],
