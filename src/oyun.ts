@@ -3497,9 +3497,7 @@ export class Oyun {
     // Sonsuzda her SONSUZ_SANDIK_ARALIGI aşamada sandık (Kemal, S6).
     const sandikVar = sonsuz ? kazandi && no % SONSUZ_SANDIK_ARALIGI === 0 : (ilkKazanma && no % SANDIK_ARALIGI === 0) || !!etkSonuc?.sonBolum;
     const sandik: SandikOdulu | null = sandikVar ? sandikOdulSec(Math.random()) : null;
-    if (sandik === 'bir-can') canEkle(1);
-    else if (sandik === 'canlar-dolu') canlariDoldur();
-    else if (sandik === 'sinirsiz') sinirsizVer(SINIRSIZ_CAN_DK);
+    const sandikCanYerine = sandik ? this.sandikCanVer(sandik) : null;
     // Sandıktan can ödülüyle birlikte bir yardımcı da çıkar (onaylı, Kemal 7 Aralık 2026).
     const sandikYardimci = sandik ? rastgeleYardimci() : null;
     const sandikParasi = sandik ? sandikParaSec() : 0;
@@ -3719,7 +3717,7 @@ export class Oyun {
     this.sonEl.appendChild(kutu);
     if (kazandi) this.konfeti();
     const oduller: (() => HTMLDivElement)[] = [];
-    if (sandik) oduller.push(() => paraSatiri(this.sandikPenceresi(sandik, sandikYardimci), sandikParasi));
+    if (sandik) oduller.push(() => paraSatiri(this.sandikPenceresi(sandik, sandikYardimci, sandikCanYerine), sandikParasi));
     if (etkTema) oduller.push(() => this.temaOdulPenceresi(etkTema));
     if (seriOdulu) oduller.push(() => this.yardimciPenceresi(t('Seri ödülü!'), seriOdulu!));
     if (pulAyi) oduller.push(() => this.pulPenceresi(pulAyi, buyukPul));
@@ -3871,14 +3869,27 @@ export class Oyun {
       return () => this.yardimciPenceresi(t('Günlük Ödül'), y);
     }
     const odul = sandikOdulSec(Math.random());
-    if (odul === 'bir-can') canEkle(1);
-    else if (odul === 'canlar-dolu') canlariDoldur();
-    else sinirsizVer(SINIRSIZ_CAN_DK);
+    const canYerine = this.sandikCanVer(odul);
     const y = rastgeleYardimci();
     yardimciEkle(y);
     const sp = sandikParaSec();
     paraEkle(sp);
-    return () => paraSatiri(this.sandikPenceresi(odul, y), sp);
+    return () => paraSatiri(this.sandikPenceresi(odul, y, canYerine), sp);
+  }
+
+  // Sandıktan çıkan can ödülünü verir. Can hediye sınırındayken (6) "+1 can" boşa gitmesin: yerine 1 yardımcı
+  // (Kemal, 17 Aralık 2026; günlük ödüldeki gibi, 0.93). Can yerine verilen yardımcıyı döndürür, yoksa null.
+  private sandikCanVer(odul: SandikOdulu): Yardimci | null {
+    if (odul === 'bir-can') {
+      if (canDurumu().can >= HEDIYE_CAN_EN_COK) {
+        const y = rastgeleYardimci();
+        yardimciEkle(y);
+        return y;
+      }
+      canEkle(1);
+    } else if (odul === 'canlar-dolu') canlariDoldur();
+    else sinirsizVer(SINIRSIZ_CAN_DK);
+    return null;
   }
 
   // Açılmış ürünler (başlangıç ürünleri + kazanılmış hediyeler).
@@ -4623,12 +4634,14 @@ export class Oyun {
   }
 
   // Sandık penceresi: sandık açılır, içinden çıkan ödül görünür (ödül zaten verildi).
-  private sandikPenceresi(odul: SandikOdulu, yardimci: Yardimci | null = null): HTMLDivElement {
+  // `canYerine`: canlar doluyken "+1 can" yerine verilen yardımcı; kalp yerine o yardımcı çıkar, altında kısa not.
+  private sandikPenceresi(odul: SandikOdulu, yardimci: Yardimci | null = null, canYerine: Yardimci | null = null): HTMLDivElement {
     const yazi =
       odul === 'bir-can' ? '+1 can' : odul === 'canlar-dolu' ? 'Canlar doldu' : t('{0} saat sınırsız can', SINIRSIZ_CAN_DK / 60);
     const simge = odul === 'sinirsiz' ? '∞' : odul === 'bir-can' ? '+1' : String(CAN_EN_COK);
     const ort = odulOrtusu('sandik', t('Sandık!'));
     ort.dataset.odul = odul;
+    if (canYerine) ort.dataset.canYerine = canYerine;
     const kutu = ort.firstElementChild as HTMLDivElement;
     const sahne = document.createElement('div');
     sahne.className = 'sandik-sahne';
@@ -4658,16 +4671,27 @@ export class Oyun {
     }
     sahne.append(isik, kapali, acik, parlama, parilti);
     const kalp = document.createElement('div');
-    kalp.className = 'sandik-kalp';
-    kalp.innerHTML = KALP_BUYUK_SVG;
-    const sayi = document.createElement('span');
-    sayi.textContent = simge;
-    kalp.appendChild(sayi);
+    if (canYerine) {
+      kalp.className = 'sandik-kalp sandik-yardim';
+      kalp.innerHTML = YARDIMCI_SVG[canYerine];
+    } else {
+      kalp.className = 'sandik-kalp';
+      kalp.innerHTML = KALP_BUYUK_SVG;
+      const sayi = document.createElement('span');
+      sayi.textContent = simge;
+      kalp.appendChild(sayi);
+    }
     sahne.appendChild(kalp);
     const ad = document.createElement('div');
     ad.className = 'odul-ad';
-    ad.textContent = yazi;
+    ad.textContent = canYerine ? t('Yardımcı: {0}', YARDIMCI_ADLARI[canYerine]) : yazi;
     kutu.append(sahne, ad);
+    if (canYerine) {
+      const not = document.createElement('div');
+      not.className = 'odul-not sandik-not';
+      not.textContent = t('Canların dolu: can yerine 1 yardımcı.');
+      kutu.appendChild(not);
+    }
     if (yardimci) {
       const ek = document.createElement('div');
       ek.className = 'sandik-yardimci';
