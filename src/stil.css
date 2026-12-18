@@ -2264,6 +2264,10 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 .odul-sahne .gunluk-kalp span { font-size: 28px; }
 .sandik-yardimci { display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 700; color: #6b4a2a; margin-top: -6px; }
 .sandik-yardimci svg { width: 28px; height: 28px; }
+/* Canlar doluyken sandıktan "+1 can" yerine çıkan yardımcı (17 Aralık 2026): kalbin yerinde küçük yardımcı kutusu. */
+.sandik-kalp.sandik-yardim { width: 60px; height: 60px; margin-left: -30px; border-radius: 18px; border: 3px solid var(--hat); background: linear-gradient(#fff7ea, #f3e2c4); box-shadow: 0 4px 0 #b88f5c; }
+.sandik-kalp.sandik-yardim svg { inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); filter: none; }
+.sandik-not { margin-top: -4px; text-align: center; }
 
 /* Günlük ödül takvimi: 7 gün; 7. gün geniş (sandık). */
 .odul-ortu > .odul-kutu.gunluk-kutu { width: min(340px, calc(100vw - 32px)); }
