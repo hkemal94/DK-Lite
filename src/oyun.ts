@@ -3643,7 +3643,7 @@ export class Oyun {
         const k = document.createElement('span');
         k.className = 'sonuc-kazanc';
         k.innerHTML = KALP_BUYUK_SVG;
-        k.append(sandik === 'bir-can' ? '+1 can' : sandik === 'canlar-dolu' ? 'Canlar doldu' : t('{0} saat sınırsız can', SINIRSIZ_CAN_DK / 60));
+        k.append(sandik === 'bir-can' ? t('+1 can') : sandik === 'canlar-dolu' ? t('Canlar doldu') : t('{0} saat sınırsız can', SINIRSIZ_CAN_DK / 60));
         kaz.appendChild(k);
       }
       for (const id of yeniUrunler) {
@@ -4625,7 +4625,7 @@ export class Oyun {
   // Sandık penceresi: sandık açılır, içinden çıkan ödül görünür (ödül zaten verildi).
   private sandikPenceresi(odul: SandikOdulu, yardimci: Yardimci | null = null): HTMLDivElement {
     const yazi =
-      odul === 'bir-can' ? '+1 can' : odul === 'canlar-dolu' ? 'Canlar doldu' : t('{0} saat sınırsız can', SINIRSIZ_CAN_DK / 60);
+      odul === 'bir-can' ? t('+1 can') : odul === 'canlar-dolu' ? t('Canlar doldu') : t('{0} saat sınırsız can', SINIRSIZ_CAN_DK / 60);
     const simge = odul === 'sinirsiz' ? '∞' : odul === 'bir-can' ? '+1' : String(CAN_EN_COK);
     const ort = odulOrtusu('sandik', t('Sandık!'));
     ort.dataset.odul = odul;

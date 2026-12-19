@@ -334,6 +334,13 @@ const DURUMLAR = [
   ['giris-etkinlik-hidirellez', tarihli('2027-05-06'), null, 600],
   ['giris-kis-ocak', tarihli('2027-01-20'), null, 600],
   ['giris-mart', tarihli('2027-03-10'), null, 600],
+  // Sandığın üç ödülü ayrı ayrı (19 Aralık 2026): "+1 can" ve "Canlar doldu" İngilizce ve Portekizcede Türkçe kalıyordu.
+  // Şans sabitlenir (0.1 +1 can, 0.6 canlar doldu, 0.9 sınırsız); fişteki "Kazanılanlar" satırı da ayrı durumda.
+  ['sandik-bir-can', kayitKur({ acik: 10, kadar: 9 }), "Math.random = () => 0.1; o.bolumBaslat(10); o.bitir('kazandin')", 4500],
+  ['sandik-canlar-dolu', kayitKur({ acik: 10, kadar: 9 }), "Math.random = () => 0.6; o.bolumBaslat(10); o.bitir('kazandin')", 4500],
+  ['sandik-sinirsiz', kayitKur({ acik: 10, kadar: 9 }), "Math.random = () => 0.9; o.bolumBaslat(10); o.bitir('kazandin')", 4500],
+  ['sonuc-sandik-bir-can', kayitKur({ acik: 10, kadar: 9 }), "Math.random = () => 0.1; o.bolumBaslat(10); o.bitir('kazandin'); setTimeout(() => document.querySelectorAll('.odul-ortu').forEach(e => e.remove()), 3000)", 4500],
+  ['sonuc-sandik-canlar-dolu', kayitKur({ acik: 10, kadar: 9 }), "Math.random = () => 0.6; o.bolumBaslat(10); o.bitir('kazandin'); setTimeout(() => document.querySelectorAll('.odul-ortu').forEach(e => e.remove()), 3000)", 4500],
 ];
 
 // Sayfada çalışan ölçüm: sorunların listesini verir.
