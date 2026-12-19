@@ -233,6 +233,9 @@ const DURUMLAR = [
   ['sonuc-kazandi', kayitKur({ seri: 2 }), "o.bolumBaslat(4); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   ['sonuc-kaybetti', kayitKur(), "o.bolumBaslat(4); o.bitir('kacti')", 1800],
   ['sandik', kayitKur({ acik: 10, kadar: 9 }), "o.bolumBaslat(10); o.bitir('kazandin')", 4500],
+  // Canlar doluyken (6) sandıktan "+1 can" yerine 1 yardımcı (Kemal, 17 Aralık 2026; tasarım belgesi 0.97). Şans sabit: "+1 can".
+  ['sandik-can-dolu', { ...kayitKur({ acik: 10, kadar: 9 }), 'dk-lite-can': JSON.stringify({ can: 6, sonDolum: Date.now(), sinirsizBitis: 0 }) }, "o.bolumBaslat(10); Math.random = () => 0.1; o.bitir('kazandin')", 4500],
+  ['sandik-can-dolu-buyuk', { ...kayitKur({ acik: 10, kadar: 9 }), 'dk-lite-can': JSON.stringify({ can: 6, sonDolum: Date.now(), sinirsizBitis: 0 }), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.bolumBaslat(10); Math.random = () => 0.1; o.bitir('kazandin')", 4500],
   ['yeni-urun', kayitKur({ acik: 10, kadar: 9 }), "o.bolumBaslat(10); o.bitir('kazandin'); setTimeout(() => document.querySelector('#sandik .odul-tamam')?.click(), 100)", 4500],
   ['seri-odulu', kayitKur(), "o.odulSirasi([() => o.yardimciPenceresi('Seri ödülü!', 'karistir')], false, o.kok)", 900],
   ['gunluk-can', kayitKur(), "o.odulSirasi([() => o.canOdulPenceresi('+1 can', '+1')], false, o.kok)", 900],
