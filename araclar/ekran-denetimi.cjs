@@ -217,6 +217,20 @@ const DURUMLAR = [
   ['oyun-gunluk-giden-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, `o.gunlukBaslat('${bugun()}'); setTimeout(() => { o.kacan = 1; o.sayaclariCiz(); }, 200)`, 2500],
   ['sonuc-yildizsiz', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, "o.bolumBaslat(4); o.kacan = 1; o.hamle = 999; o.puan = o.enYuksekPuan(); o.bitir('yildizsiz')", 1800],
   ['sonuc-kazandi-giden', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, "o.bolumBaslat(4); o.kacan = 1; o.puan = o.enYuksekPuan(); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
+  // 3 yıldızın şartları (Kemal, 19 Aralık 2026; tasarım belgesi 0.98): bölüm başında afiş (seri afişi varsa ondan sonra),
+  // duraklatmada kısa hâli, fişte her satırın yanında "3★" sınırı ve ✓ / ✗; Normal ve Büyük yazı.
+  ['uc-yildiz-afis', kayitKur(), 'o.bolumBaslat(3)', 1500],
+  ['uc-yildiz-afis-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.bolumBaslat(3)', 1500],
+  ['uc-yildiz-afis-seri', kayitKur({ seri: 3 }), 'o.bolumBaslat(4)', 2800],
+  ['uc-yildiz-afis-571-buyuk', { ...kayitKur({ acik: 571, kadar: 570 }), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.bolumBaslat(571); document.querySelector('#tanitim .odul-tamam')?.click()", 2000],
+  ['uc-yildiz-afis-gunluk-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, `o.gunlukBaslat('${bugun()}')`, 1500],
+  ['duraklat-uc-yildiz-gunluk-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, `o.gunlukBaslat('${bugun()}'); o.duraklat()`, 900],
+  ['duraklat-uc-yildiz-sonsuz-buyuk', { ...kayitKur({ acik: SON, kadar: SON }), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.sonsuzBaslat(); o.duraklat()', 900],
+  ['sonuc-uc-yildiz', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, "o.bolumBaslat(4); o.hamle = o.bolum.hedefHamle + 4; o.bosaTop = Math.round(o.hamle * 0.35); o.puan = o.enYuksekPuan() - 10; o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
+  ['sonuc-uc-yildiz-buyuk', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.bolumBaslat(4); o.hamle = o.bolum.hedefHamle + 4; o.bosaTop = Math.round(o.hamle * 0.35); o.puan = o.enYuksekPuan() - 10; o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
+  ['sonuc-uc-yildiz-tam-buyuk', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.bolumBaslat(4); o.hamle = o.bolum.hedefHamle - 2; o.bosaTop = 3; o.puan = o.enYuksekPuan(); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
+  ['sonuc-uc-yildiz-sonsuz-buyuk', { ...kayitKur({ acik: SON, kadar: SON }), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.sonsuzBaslat(); o.hamle = 120; o.bosaTop = 20; o.puan = o.enYuksekPuan(); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
+  ['sonuc-uc-yildiz-etkinlik-buyuk', tarihli('2026-12-10', { 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }), "o.etkinlikBaslat(1); o.hamle = 30; o.bosaTop = 4; o.kacan = 1; o.puan = o.enYuksekPuan(); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   ['sonuc-600-kazandi', kayitKur({ acik: 600, kadar: 599 }), "o.bolumBaslat(600); o.bitir('kazandin')", 2500],
   ['kart-odul-20', kayitKur({ acik: 600, kadar: 600 }), "o.odulSirasi([() => o.kartPenceresi(19)], false, o.kok)", 900],
   ['album-kart-20', kayitKur({ acik: 600, kadar: 600 }), "o.albumAc('kart')", 500],
@@ -395,7 +409,7 @@ function olc() {
   let kapsamlar = ortular.length ? [ortular[ortular.length - 1]] : [...document.querySelectorAll('.son:not(.gizli) .pencere, .harita-ekran:not(.gizli), .giris:not(.gizli)')].filter(gorunur);
   if (!kapsamlar.length) kapsamlar = [document.querySelector('.sahne')];
 
-  const SECICI = 'button, .giden-sayac, .pencere-baslik, .odul-ad, .odul-not, .son-baslik, .sonuc-bilgi > div, .sonuc-puan, .gunluk-gun, .album-urun, .mahalle-cubuk, .istek, .sutun, .yardim-dugme, .can-gosterge, .sayac, .bolum-no, .erime-dugme, .liste-baslik, .durak-ilerleme, .sayfa-yazi, .ok-sayac, .seri-afis';
+  const SECICI = 'button, .giden-sayac, .pencere-baslik, .odul-ad, .odul-not, .son-baslik, .sonuc-bilgi > div, .sonuc-puan, .gunluk-gun, .album-urun, .mahalle-cubuk, .istek, .sutun, .yardim-dugme, .can-gosterge, .sayac, .bolum-no, .erime-dugme, .liste-baslik, .durak-ilerleme, .sayfa-yazi, .ok-sayac, .seri-afis, .sonuc-sag, .sonuc-puan-deger, .sonuc-uc, .uc-yildiz-kisa';
   for (const kap of kapsamlar) {
     const els = [...kap.querySelectorAll(SECICI)].filter(gorunur);
     for (const el of els) {

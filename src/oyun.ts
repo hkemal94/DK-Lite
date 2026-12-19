@@ -270,6 +270,8 @@ const UCAN_MS = 900;
 // Galibiyet serisi afişinin ekranda kalma süresi (ms). DENEME: onaysız; Kemal (9 Aralık 2026) "afiş daha
 // kısa görünsün" dedi, kesin süreyi o onaylar. Eskisi 3200.
 const SERI_AFISI_MS = 1800;
+// Bölüm başındaki "3 yıldız için" afişinin ekranda kalma süresi (tasarım belgesi 0.98; yalnız gösterim süresi).
+const UC_YILDIZ_AFISI_MS = 3500;
 // İsteği tamamlanan müşterinin başında çıkan kalp ve sabrı biten müşterinin
 // üzgün yüzü (çizgi film tarzı, kalın hat).
 // Ayarlar düğmesindeki dişli.
@@ -516,6 +518,10 @@ export class Oyun {
   private kullanilan = new Map<Yardimci, number>();
   private sabirDurgun: [number, number][] = [];
   private seriAfisi = 0;
+  // Bölüm başındaki "3 yıldız için" afişinin oyun saatinde çıkacağı an (tasarım belgesi 0.98); Infinity: yok.
+  private ucYildizAfisAn = Infinity;
+  private duraklatUcYildizEl!: HTMLDivElement; // duraklatmadaki 3 yıldız şartları
+  private ucYildizAfisEl: HTMLDivElement | null = null;
   // Hamle (tasarım belgesi 0.37): yapılan hamle, boşa giden top, sınır (yoksa Infinity).
   private hamle = 0;
   private bosaTop = 0;
@@ -839,9 +845,14 @@ export class Oyun {
     this.duraklatMenuEl.id = 'duraklat-menu';
     const menuKutu = document.createElement('div');
     menuKutu.className = 'son-kutu duraklat-kutu pencere';
+    // 3 yıldızın şartları, kısa hâli (Kemal, 19 Aralık 2026; tasarım belgesi 0.98); duraklatınca doldurulur.
+    this.duraklatUcYildizEl = document.createElement('div');
+    this.duraklatUcYildizEl.className = 'uc-yildiz-kisa gizli';
+    this.duraklatUcYildizEl.id = 'menu-uc-yildiz';
     menuKutu.append(
       pencereBaslik(t('Duraklatıldı')),
       kapatDugme('menu-kapat', () => this.devamEt()),
+      this.duraklatUcYildizEl,
     );
     const menuDugme = (yazi: string, sinif: string, id: string, is: () => void) => {
       const d = document.createElement('button');
@@ -1542,6 +1553,7 @@ export class Oyun {
   private duraklat() {
     if (!this.oynuyor()) return;
     this.duraklatildi = true;
+    this.ucYildizKisaDoldur(this.duraklatUcYildizEl);
     this.duraklatMenuEl.className = 'son';
   }
 
@@ -1811,6 +1823,74 @@ export class Oyun {
     afis.style.animationDuration = `${SERI_AFISI_MS}ms`;
     this.sahne.appendChild(afis);
     window.setTimeout(() => afis.remove(), SERI_AFISI_MS);
+  }
+
+  // ---------- 3 yıldızın şartları (Kemal, 19 Aralık 2026; tasarım belgesi 0.98) ----------
+  // Yeni sayı yok: sınırlar bugünkü kuraldan, bölümün kendi sayılarından hesaplanır (YILDIZ_ESIKLERI,
+  // hedef hamle, ISABET_ESIKLERI; 0.95: giden müşteri). Puan şartı ürünlerden gelen puana göredir (seri ek puanı
+  // yıldızı kolaylaştırmaz); ekrandaki puan seri ek puanını da içerdiği için sınıra o ana kadarki seri puanı eklenir.
+  private ucYildizSinirlari() {
+    const enUst = YILDIZ_ESIKLERI[YILDIZ_ESIKLERI.length - 1];
+    return {
+      puan: Math.ceil(enUst * this.enYuksekPuan() - 1e-9) + this.seriPuani,
+      hamle: this.bolum.hedefHamle,
+      bosa: Math.round(ISABET_ESIKLERI[0] * 100),
+    };
+  }
+
+  // Kısa hâl (bölüm başındaki afiş, duraklatma): "3 yıldız için" ve dört şart, " · " ile.
+  private ucYildizKisaDoldur(el: HTMLElement) {
+    el.classList.toggle('gizli', !this.bolum || this.bolum.no === 0);
+    if (!this.bolum || this.bolum.no === 0) return;
+    const s = this.ucYildizSinirlari();
+    const sartlar = [
+      `${t('Puan')} ≥ ${s.puan}`,
+      `${t('Hamle')} ≤ ${s.hamle}`,
+      `${t('Boşa giden top')} ≤ %${s.bosa}`,
+      t('Giden müşteri yok'),
+    ];
+    el.innerHTML = '';
+    const b = document.createElement('b');
+    b.textContent = t('3 yıldız için');
+    const sira = document.createElement('span');
+    // Ayraç önceki şartla aynı parçada: satır " · " ile başlamaz.
+    sartlar.forEach((yazi, i) => {
+      if (i > 0) sira.append(' ');
+      const sart = document.createElement('i');
+      sart.textContent = i < sartlar.length - 1 ? `${yazi} ·` : yazi;
+      sira.appendChild(sart);
+    });
+    el.append(b, sira);
+  }
+
+  // Bölüm başında kısa süre bandın içinde "3 yıldız için" afişi; seri afişi duruyorsa o bitince.
+  private ucYildizAfisiGoster() {
+    if (this.sahne.querySelector('.seri-afis:not(.uc-yildiz-afis)')) {
+      this.ucYildizAfisAn = this.oyunAn + 300;
+      return;
+    }
+    this.ucYildizAfisAn = Infinity;
+    this.ucYildizAfisiKaldir();
+    const afis = document.createElement('div');
+    afis.className = 'seri-afis uc-yildiz-afis';
+    afis.id = 'uc-yildiz-afis';
+    this.ucYildizKisaDoldur(afis);
+    const y = this.y;
+    const icEn = y.bantG - y.bantKalinlik - 12;
+    afis.style.left = `${y.bantX + y.bantG / 2}px`;
+    afis.style.top = `${y.bantY + y.bantY2 / 2}px`;
+    afis.style.maxWidth = `${Math.max(160, icEn)}px`;
+    afis.style.animationDuration = `${UC_YILDIZ_AFISI_MS}ms`;
+    this.sahne.appendChild(afis);
+    this.ucYildizAfisEl = afis;
+    window.setTimeout(() => {
+      if (this.ucYildizAfisEl === afis) this.ucYildizAfisiKaldir();
+    }, UC_YILDIZ_AFISI_MS);
+  }
+
+  private ucYildizAfisiKaldir() {
+    this.ucYildizAfisEl?.remove();
+    this.ucYildizAfisEl = null;
   }
 
   // ---------- yardımcılar ----------
@@ -2136,6 +2216,9 @@ export class Oyun {
     this.bantYeri = this.bolum.bantYeri + seri.bant;
     if (seri.sabir) this.sabirDurgun.push([this.oyunAn, this.oyunAn + SABIR_DURDUR_SN * 1000]);
     this.seriAfisi = no > 0 && seriOku() > 0 ? seriOku() : 0;
+    // "3 yıldız için" afişi (0. bölüm hariç; tasarım belgesi 0.98): bölüm başında, seri afişi varsa ondan sonra.
+    this.ucYildizAfisiKaldir();
+    this.ucYildizAfisAn = this.bolum.no !== 0 ? this.oyunAn + 300 : Infinity;
     this.sakliSira = 0;
     this.siradaki = 0;
     this.karsilanan = 0;
@@ -2215,14 +2298,18 @@ export class Oyun {
 
   // Kazanınca yıldız sayısı (onaylı, Kemal 7 Aralık 2026).
   private yildizSayisi(): number {
-    // Seri ek puanı yıldızı kolaylaştırmasın: yıldız yalnız ürünlerden gelen puana göre.
-    const oran = (this.puan - this.seriPuani) / Math.max(1, this.enYuksekPuan());
-    const puanYildizi = YILDIZ_ESIKLERI.filter((e) => oran >= e - 1e-9).length;
+    const puanYildizi = this.puanYildizi();
     // Alınan yıldız: hamle yıldızı ile puan yıldızının düşük olanı (Kemal, 9 Kasım).
     // Her giden müşteri 1 yıldız götürür; 0'a inerse bölüm kaybedilir (Kemal, 16 Aralık 2026; tasarım belgesi 0.95).
     // 0. bölüm (öğretici) bu kurala girmez.
     const giden = this.bolum.no === 0 ? 0 : this.kacan;
     return Math.max(0, Math.min(puanYildizi, this.hamleYildizi(), this.isabetYildizi()) - giden);
+  }
+
+  // Puana göre yıldız. Seri ek puanı yıldızı kolaylaştırmasın: yıldız yalnız ürünlerden gelen puana göre.
+  private puanYildizi(): number {
+    const oran = (this.puan - this.seriPuani) / Math.max(1, this.enYuksekPuan());
+    return YILDIZ_ESIKLERI.filter((e) => oran >= e - 1e-9).length;
   }
 
   // Üst şeritteki giden müşteri sayacı: "1/3"; 1 giden sarı, sınıra bir kala kırmızı.
@@ -3182,6 +3269,8 @@ export class Oyun {
     const gercekDt = this.sonAn ? Math.min(0.05, (an - this.sonAn) / 1000) : 0;
     this.sonAn = an;
     const durdu = this.duraklatildi || this.girisAcik || this.listeAcik;
+    // Oyun durunca (duraklatma, giriş, bölüm haritası) "3 yıldız için" afişi kalkar; şartlar duraklatmada da yazar.
+    if (durdu && this.ucYildizAfisEl) this.ucYildizAfisiKaldir();
     const dt = durdu ? 0 : gercekDt * (this.hizli ? HIZ_KATI : 1);
     this.oyunAn += dt * 1000;
     this.ilerlet(dt, this.oyunAn);
@@ -3191,6 +3280,7 @@ export class Oyun {
 
   private ilerlet(dt: number, an: number) {
     if (!this.oynuyor()) return;
+    if (an >= this.ucYildizAfisAn) this.ucYildizAfisiGoster();
     const y = this.y;
     const aralik = y.cevre / this.bantYeri;
     const once = this.kayma;
@@ -3570,6 +3660,25 @@ export class Oyun {
     puanDeger.textContent = String(Math.round(this.puan * 10) / 10);
     puanKutu.append(puanEtiket, puanDeger);
     kutu.appendChild(puanKutu);
+    // 3 yıldızın şartları (Kemal, 19 Aralık 2026; tasarım belgesi 0.98): bütün müşteriler bittiyse (kazanınca ya da
+    // "Yıldız kalmadı"da) puan, giden müşteri, hamle ve boşa giden top satırının yanında "3★" sınırı ve ✓ / ✗.
+    const ucYildizGoster = no !== 0 && (kazandi || sonuc === 'yildizsiz');
+    const sinir = this.ucYildizSinirlari();
+    const ucYildiz = (sinirYazi: string, tuttu: boolean, okunan: string) => {
+      if (!ucYildizGoster) return null;
+      const u = document.createElement('span');
+      u.className = 'sonuc-uc ' + (tuttu ? 'tuttu' : 'tutmadi');
+      u.textContent = `3★ ${sinirYazi} ${tuttu ? '✓' : '✗'}`;
+      const aciklama = tuttu ? t('3 yıldız için {0}: tuttu', okunan) : t('3 yıldız için {0}: tutmadı', okunan);
+      u.setAttribute('aria-label', aciklama);
+      u.title = aciklama;
+      return u;
+    };
+    const puanUc = ucYildiz(`≥ ${sinir.puan}`, this.puanYildizi() >= YILDIZ_ESIKLERI.length, `${t('Puan')} ≥ ${sinir.puan}`);
+    if (puanUc) {
+      puanKutu.classList.add('uc-yildizli');
+      puanKutu.appendChild(puanUc);
+    }
     // Satılan ürünler: simge ve adet, tek sıra.
     const urunler = document.createElement('div');
     urunler.className = 'sonuc-urunler';
@@ -3589,24 +3698,29 @@ export class Oyun {
     // Müşteri sayıları ve (kaybedince) can.
     const bilgi = document.createElement('div');
     bilgi.className = 'sonuc-bilgi';
-    const bilgiSatir = (sol: string, sag: string, sinif = '') => {
+    const bilgiSatir = (sol: string, sag: string, sinif = '', uc: HTMLSpanElement | null = null) => {
       const d = document.createElement('div');
       d.className = 'sonuc-satir ' + sinif;
       const a = document.createElement('span');
+      a.className = 'sonuc-sol';
       a.textContent = sol;
       const b = document.createElement('span');
       b.className = 'sonuc-sag';
       b.textContent = sag;
       d.append(a, b);
+      if (uc) d.appendChild(uc);
       bilgi.appendChild(d);
     };
     bilgiSatir(t('Hizmet edilen müşteri'), `${this.karsilanan} / ${this.bolum.musteriler.length}`);
     // Bütün müşteriler bittiyse giden her müşterinin götürdüğü yıldız da yazar: "2 (−2 ★)" (tasarım belgesi 0.95).
     const yildizGitti = this.kacan > 0 && (kazandi || sonuc === 'yildizsiz') && no !== 0;
-    bilgiSatir(t('Giden müşteri'), yildizGitti ? `${this.kacan} (−${this.kacan} ★)` : String(this.kacan), this.kacan > 0 ? 'uyari giden-satir' : 'giden-satir');
+    bilgiSatir(t('Giden müşteri'), yildizGitti ? `${this.kacan} (−${this.kacan} ★)` : String(this.kacan), this.kacan > 0 ? 'uyari giden-satir' : 'giden-satir',
+      ucYildiz('= 0', this.kacan === 0, t('Giden müşteri yok')));
     if (no > 0 || this.hamle > 0) {
-      bilgiSatir(t('Hamle'), `${this.hamle} / ${this.bolum.hedefHamle}`, this.hamle > this.bolum.hedefHamle ? 'uyari hamle-satir' : 'hamle-satir');
-      bilgiSatir(t('Boşa giden top'), this.hamle > 0 ? `${this.bosaTop} (%${Math.round((100 * this.bosaTop) / this.hamle)})` : '0', this.bosaTop > 0 ? 'uyari bosa-satir' : 'bosa-satir');
+      bilgiSatir(t('Hamle'), `${this.hamle} / ${this.bolum.hedefHamle}`, this.hamle > this.bolum.hedefHamle ? 'uyari hamle-satir' : 'hamle-satir',
+        ucYildiz(`≤ ${sinir.hamle}`, this.hamleYildizi() >= 3, `${t('Hamle')} ≤ ${sinir.hamle}`));
+      bilgiSatir(t('Boşa giden top'), this.hamle > 0 ? `${this.bosaTop} (%${Math.round((100 * this.bosaTop) / this.hamle)})` : '0', this.bosaTop > 0 ? 'uyari bosa-satir' : 'bosa-satir',
+        ucYildiz(`≤ %${sinir.bosa}`, this.isabetYildizi() >= 3, `${t('Boşa giden top')} ≤ %${sinir.bosa}`));
     }
     if (kazanilanPara > 0) bilgiSatir(t('Para'), `+${kazanilanPara}`, 'para-satir');
     if (no > 0) bilgiSatir(t('Galibiyet serisi'), String(seri), seri === 0 ? 'seri-satir sifir' : 'seri-satir');
