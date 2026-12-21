@@ -34,6 +34,7 @@
 import {
   ACELECI_BOLUMU,
   AYNI_ANDA_MUSTERI,
+  BASTA_MUSTERI,
   BUZ_DOKUNUS,
   HAMLE_PAY_EN_AZ,
   HEDEF_GENISLIGI,
@@ -523,6 +524,17 @@ function bolumuTamamla(b: Taslak, yol: number, o: Uretec, deneme: number, kilitl
   return bolum;
 }
 
+// İlk bölümlerde açılış (Kemal, 19 Aralık 2026; tasarım belgesi 0.98): 1.–ILK_TEPE_BOLUMU. bölümlerde bölüm başında
+// ilk müşterilerin (bölüm her zaman en az BASTA_MUSTERI.enAz müşteriyle açılır) istediği çeşitlerden biri mutlaka
+// bir sütunun tepesinde (banda gidecek ilk top) durur; tutmayan deneme geçilir, sıradaki kurulur (çözücü yine dener).
+// Her bölümün kendi tohumu olduğu için ILK_TEPE_BOLUMU'ndan sonraki bölümlerin dizilimi değişmez.
+export const ILK_TEPE_BOLUMU = 10;
+export const ILK_TEPE_MUSTERI = BASTA_MUSTERI.enAz;
+export function ilkTepeTutuyorMu(b: Taslak, kilitliSutun = -1): boolean {
+  const istenen = new Set(b.musteriler.slice(0, ILK_TEPE_MUSTERI).flatMap((m) => m.parcalar.map((p) => p.cesit)));
+  return b.sutunlar.some((s, i) => i !== kilitliSutun && s.length > 0 && istenen.has(s[s.length - 1]));
+}
+
 // Bölüm numarasına göre kazanılabilir bölümü kurar. Aynı numara her zaman
 // aynı dizilimi verir: tohum numaradan gelir, geçmeyen denemeden sonra aynı
 // üretecin devamıyla bir sonraki deneme kurulur.
@@ -543,6 +555,8 @@ export function bolumKur(no: number): Bolum {
     // Çabuk bozulan ürünün tanıtım bölümünde (451; Kemal, 5 Aralık 2026) halkalı top baştan açık bir
     // sütunun en üstünde dursun: öyle değilse bu deneme geçilir. Yalnız 451'i etkiler.
     if (b && no === CABUK_BOZULAN_BOLUMU && !b.sutunlar.some((s, i) => i !== kilitliSutun && s.length > 0 && s[s.length - 1] === b!.bozulanCesit)) b = null;
+    // İlk bölümlerde ilk müşterilerin istediği çeşitlerden biri bir sütunun tepesinde olmalı (tasarım belgesi 0.98).
+    if (b && no >= 1 && no <= ILK_TEPE_BOLUMU && !ilkTepeTutuyorMu(b, kilitliSutun)) b = null;
     const yol = b ? cozumHamlesi(b, kilitliSutun, kilitliYer, bagli) : null;
     if (b && yol !== null) {
       const bolum = bolumuTamamla(b, yol, o, deneme, kilitliSutun, no, no, kilitliYer, bagli);
