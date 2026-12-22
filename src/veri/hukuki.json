@@ -37,7 +37,7 @@
      {
       "baslik": "Barındırma",
       "paragraflar": [
-       "Oyunun web sürümü GitHub Pages'te durur. GitHub, sayfayı sunarken ziyaretçinin IP adresini ve tarayıcı bilgisini kendi sunucu günlüklerine yazabilir. Bu bilgiyi oyun toplamaz ve bize gelmez; GitHub'ın gizlilik bildirimine bağlıdır: https://docs.github.com/tr/site-policy/privacy-policies/github-general-privacy-statement"
+       "Oyunun web sürümü GitHub Pages'te durur. GitHub, sayfayı sunarken ziyaretçinin IP adresini ve tarayıcı bilgisini kendi sunucu günlüklerine yazabilir. Bu bilgiyi oyun toplamaz ve bize gelmez; GitHub'ın gizlilik bildirimine bağlıdır: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
       ]
      },
      {
@@ -221,8 +221,8 @@
       {
        "baslik": "Cihazında saklananlar",
        "paragraflar": [
-        "İlerlemen yalnız kendi cihazında, oyunun yerel kayıt alanında saklanır: açılan bölümler ve yıldızlar, ayarlar (bozulma biçimi, titreşim, ses, yazı boyu, animasyon), dil seçimi, canlar, Sürekli Mod serisi, albüm ve mağaza (oyun içi para, temalar, kostümler), Günlük Bölüm ve etkinlik ilerlemesi, yardımcılar ve günlük ödül tarihi, öğretici bölüm, pullar ve reklam onayı seçimin.",
-        "Bu bilgiler bize gelmez. Oyunu silersen, oyunun verisini temizlersen ya da cihaz değiştirirsen kaybolur."
+        "İlerlemen kendi cihazında, oyunun yerel kayıt alanında saklanır: açılan bölümler ve yıldızlar, ayarlar (bozulma biçimi, titreşim, ses, yazı boyu, animasyon), dil seçimi, canlar, Sürekli Mod serisi, albüm ve mağaza (oyun içi para, temalar, kostümler), Günlük Bölüm ve etkinlik ilerlemesi, yardımcılar ve günlük ödül tarihi, öğretici bölüm, pullar ve reklam onayı seçimin.",
+        "Bu bilgiler bize gönderilmez. Telefonunda Google yedeklemesi açıksa Android bunları kendi Google hesabındaki yedeğe alabilir; bu yedeği biz göremeyiz. Oyunu silersen, oyunun verisini temizlersen ya da cihaz değiştirirsen ilerlemen, yedekten geri gelmediyse kaybolur."
        ]
       },
       {
@@ -253,7 +253,7 @@
       {
        "baslik": "Barındırma (web sürümü)",
        "paragraflar": [
-        "Oyunun web sürümü GitHub Pages'te durur. GitHub, sayfayı sunarken ziyaretçinin IP adresini ve tarayıcı bilgisini kendi sunucu günlüklerine yazabilir. Bu bilgiyi oyun toplamaz ve bize gelmez; GitHub'ın gizlilik bildirimine bağlıdır: https://docs.github.com/tr/site-policy/privacy-policies/github-general-privacy-statement"
+        "Oyunun web sürümü GitHub Pages'te durur. GitHub, sayfayı sunarken ziyaretçinin IP adresini ve tarayıcı bilgisini kendi sunucu günlüklerine yazabilir. Bu bilgiyi oyun toplamaz ve bize gelmez; GitHub'ın gizlilik bildirimine bağlıdır: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
        ]
       },
       {
@@ -323,8 +323,8 @@
       {
        "baslik": "Stored on your device",
        "paragraflar": [
-        "Your progress is stored only on your own device, in the game's local storage: unlocked levels and stars, settings (spoiling mode, vibration, sound, text size, animation), language choice, lives, Endless Mode run, album and shop (in-game money, themes, outfits), Daily Level and event progress, helpers and daily reward date, the tutorial level, stamps and your ad consent choice.",
-        "This information never reaches us. It is lost if you delete the game, clear its data or change devices."
+        "Your progress is stored on your own device, in the game's local storage: unlocked levels and stars, settings (spoiling mode, vibration, sound, text size, animation), language choice, lives, Endless Mode run, album and shop (in-game money, themes, outfits), Daily Level and event progress, helpers and daily reward date, the tutorial level, stamps and your ad consent choice.",
+        "This information is not sent to us. If Google backup is turned on on your phone, Android may include it in the backup in your own Google account; we cannot see that backup. If you delete the game, clear its data or change devices, your progress is lost unless it is restored from that backup."
        ]
       },
       {
@@ -425,8 +425,8 @@
       {
        "baslik": "O que fica no seu dispositivo",
        "paragraflar": [
-        "Seu progresso fica salvo só no seu próprio dispositivo, no armazenamento local do jogo: fases liberadas e estrelas, ajustes (modo de derretimento, vibração, som, tamanho do texto, animação), idioma escolhido, vidas, sequência do Modo Infinito, álbum e loja (moedas do jogo, temas, roupas), progresso da Fase Diária e dos eventos, ajudas e data do prêmio diário, a fase tutorial, selos e a sua escolha de consentimento para anúncios.",
-        "Essas informações nunca chegam até nós. Elas se perdem se você apagar o jogo, limpar os dados dele ou trocar de dispositivo."
+        "Seu progresso fica salvo no seu próprio dispositivo, no armazenamento local do jogo: fases liberadas e estrelas, ajustes (modo de derretimento, vibração, som, tamanho do texto, animação), idioma escolhido, vidas, sequência do Modo Infinito, álbum e loja (moedas do jogo, temas, roupas), progresso da Fase Diária e dos eventos, ajudas e data do prêmio diário, a fase tutorial, selos e a sua escolha de consentimento para anúncios.",
+        "Essas informações não são enviadas para nós. Se o backup do Google estiver ativado no seu celular, o Android pode incluí-las no backup da sua própria Conta do Google; nós não temos acesso a esse backup. Se você apagar o jogo, limpar os dados dele ou trocar de dispositivo, seu progresso se perde, a menos que seja restaurado desse backup."
        ]
       },
       {
@@ -660,7 +660,7 @@
       {
        "baslik": "Kayıt",
        "paragraflar": [
-        "İlerleme yalnız cihazında saklanır. Oyun silinirse, oyunun verisi temizlenirse ya da cihaz değişirse ilerleme geri getirilemez; bulut yedeği yoktur."
+        "İlerleme cihazında saklanır; bizde bir kopyası yoktur. Oyun silinirse, oyunun verisi temizlenirse ya da cihaz değişirse biz ilerlemeyi geri getiremeyiz. Telefonunda Google yedeklemesi açıksa Android ilerlemeyi kendi Google yedeğinden geri getirebilir; bu garanti edilmez."
        ]
       },
       {
@@ -716,7 +716,7 @@
       {
        "baslik": "Saving",
        "paragraflar": [
-        "Progress is stored only on your device. If the game is deleted, its data is cleared or you change devices, progress cannot be restored; there is no cloud backup."
+        "Progress is stored on your device; we do not have a copy. If the game is deleted, its data is cleared or you change devices, we cannot restore progress. If Google backup is turned on on your phone, Android may restore it from your own Google backup; this is not guaranteed."
        ]
       },
       {
@@ -772,7 +772,7 @@
       {
        "baslik": "Progresso salvo",
        "paragraflar": [
-        "O progresso fica salvo só no seu dispositivo. Se o jogo for apagado, os dados dele forem limpos ou você trocar de dispositivo, o progresso não pode ser recuperado; não há backup na nuvem."
+        "O progresso fica salvo no seu dispositivo; nós não temos uma cópia. Se o jogo for apagado, os dados dele forem limpos ou você trocar de dispositivo, não podemos recuperar o progresso. Se o backup do Google estiver ativado no seu celular, o Android pode restaurá-lo do seu próprio backup do Google; isso não é garantido."
        ]
       },
       {
@@ -929,7 +929,7 @@
       {
        "baslik": "İşlenen kişisel veriler",
        "paragraflar": [
-        "DK Lite ad, e-posta, telefon numarası, kesin konum gibi kişisel veri istemez. Oyun ilerlemesi ve ayarlar yalnız oyuncunun cihazında saklanır; veri sorumlusuna aktarılmaz ve veri sorumlusu bunlara erişmez.",
+        "DK Lite ad, e-posta, telefon numarası, kesin konum gibi kişisel veri istemez. Oyun ilerlemesi ve ayarlar oyuncunun cihazında saklanır; veri sorumlusuna aktarılmaz ve veri sorumlusu bunlara erişmez. Telefonda Google yedeklemesi açıksa Android bunları oyuncunun kendi Google hesabındaki yedeğe alabilir.",
         "Google Play sürümünde oyuncu isteğe bağlı ödüllü reklam izlemeyi seçebilir (ödül: 1 yardımcı, oyun içi para, 1 can ya da hamle bitince +5 hamle). Reklamları Google AdMob gösterir ve bunun için cihazdan şu verileri alabilir: reklam kimliği ve benzeri cihaz kimlikleri, IP adresi ve ondan çıkarılan yaklaşık konum, cihaz ve uygulama bilgileri, reklamla etkileşim bilgileri, hata bilgileri. Web sürümünde reklam yoktur."
        ]
       },
@@ -987,7 +987,7 @@
       {
        "baslik": "Personal data processed",
        "paragraflar": [
-        "DK Lite does not ask for personal data such as name, email, phone number or precise location. Game progress and settings are stored only on the player's device; they are not transferred to the data controller and the data controller has no access to them.",
+        "DK Lite does not ask for personal data such as name, email, phone number or precise location. Game progress and settings are stored on the player's device; they are not transferred to the data controller and the data controller has no access to them. If Google backup is turned on on the phone, Android may include them in the backup in the player's own Google account.",
         "In the Google Play version the player may choose to watch optional rewarded ads (reward: 1 helper, in-game money, 1 life or +5 moves when out of moves). Ads are shown by Google AdMob, which may receive the following from the device: the advertising ID and similar device identifiers, the IP address and the approximate location derived from it, device and app information, ad interaction information and error information. The web version has no ads."
        ]
       },
@@ -1045,7 +1045,7 @@
       {
        "baslik": "Dados pessoais tratados",
        "paragraflar": [
-        "O DK Lite não pede dados pessoais como nome, e-mail, número de telefone ou localização precisa. O progresso e os ajustes do jogo ficam salvos só no dispositivo do jogador; não são transferidos ao controlador dos dados, e o controlador dos dados não tem acesso a eles.",
+        "O DK Lite não pede dados pessoais como nome, e-mail, número de telefone ou localização precisa. O progresso e os ajustes do jogo ficam salvos no dispositivo do jogador; não são transferidos ao controlador dos dados, e o controlador dos dados não tem acesso a eles. Se o backup do Google estiver ativado no celular, o Android pode incluí-los no backup da Conta do Google do próprio jogador.",
         "Na versão do Google Play, o jogador pode escolher assistir a anúncios premiados opcionais (prêmio: 1 ajuda, moedas do jogo, 1 vida ou +5 jogadas quando as jogadas acabarem). Os anúncios são exibidos pelo Google AdMob, que para isso pode receber do dispositivo: o ID de publicidade e identificadores de dispositivo semelhantes, o endereço IP e a localização aproximada obtida a partir dele, informações do dispositivo e do app, informações de interação com anúncios e informações de erro. A versão web não tem anúncios."
        ]
       },

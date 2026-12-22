@@ -6,7 +6,7 @@
 **15 Aralık 2026 (`ajans/hukuki-reklamli`, tasarım belgesi 0.87): bu metin oyuna girdi.** Mağaza paketinin Hakkında'sı ve
 herkese açık `public/gizlilik-play.html` artık `src/veri/hukuki.json` → `gizlilik` → `magaza`'dan (Türkçe, İngilizce, Portekizce) okur;
 bundan sonra değişiklik önce oraya yazılır, bu dosya ilk taslak olarak durur.
-**22 Aralık 2026 (1.04):** oradaki metin ilerledi (kişiselleştirme kuralı, Brezilya ve Hindistan bölümleri); aşağıdaki eski hâl. Web deneme sürümü reklamsız metni gösterir.
+**22 Aralık 2026 (1.04):** oradaki metin ilerledi (kişiselleştirme kuralı, Brezilya ve Hindistan bölümleri, Android yedeklemesi 1.05); aşağıdaki eski hâl. Web deneme sürümü reklamsız metni gösterir.
 
 Tek adres hem web hem Google Play sürümünü anlatır: web'de reklam yok, Play sürümünde isteğe bağlı ödüllü reklam var.
 Köşeli parantezli yerler dolmadan yayına girmez. Metin yalnız oyunun yapacağını anlatır; AdMob'un aldığı bilgiler
@@ -96,7 +96,7 @@ sınırlanır.
 
 Oyunun web sürümü GitHub Pages'te durur. GitHub, sayfayı sunarken ziyaretçinin IP adresini ve tarayıcı bilgisini kendi
 sunucu günlüklerine yazabilir. Bu bilgiyi oyun toplamaz ve bize gelmez; GitHub'ın gizlilik bildirimine bağlıdır:
-https://docs.github.com/tr/site-policy/privacy-policies/github-general-privacy-statement
+https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
 **Kişisel veri**
 
