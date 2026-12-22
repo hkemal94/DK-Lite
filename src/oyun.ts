@@ -232,6 +232,7 @@ const LOGO_RESMI = 'gorseller/logo-yazi.webp';
 // Külahlı logo (Kemal'in logosu; Dondurmacı Kızlar deposundan, 14 Ekim). Kemal, 5 Kasım:
 // "Logoyu da külahlı logo yap". Giriş ekranında ve bölüm sonu fişinde.
 const LOGO_KULAHLI_RESMI = 'gorseller/logo-kulahli.webp';
+const DUZADA_GAMES_RESMI = 'gorseller/duzada-games-yatay-ters.svg';
 // Arka planlar artık resim değil, desenli mor zemin (Kemal, 5 Kasım: "Desenli mor zemin");
 // desen stil.css'te (.desenli).
 // Bantta dondurma topunun altındaki külah (Canva, parlak çizgi film).
@@ -971,6 +972,15 @@ export class Oyun {
     const girisPara = paraGostergesi();
     girisPara.classList.add('giris-para');
     this.girisEl.appendChild(girisPara);
+    // En altta küçük "Düzada Games" imzası (Kemal, 22 Aralık 2026); yalnız görünür, dokunulmaz.
+    const imza = document.createElement('div');
+    imza.className = 'dg-imza';
+    const imzaResmi = document.createElement('img');
+    imzaResmi.src = DUZADA_GAMES_RESMI;
+    imzaResmi.alt = 'Düzada Games'; // özel ad
+    imzaResmi.draggable = false;
+    imza.appendChild(imzaResmi);
+    this.girisEl.appendChild(imza);
     this.kok.appendChild(this.girisEl);
     // Seçili arka plan teması ya da ayın teması.
     this.temaUygula();
