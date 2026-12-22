@@ -8,8 +8,8 @@ AdMob, kapalı teste ödüllü reklamlı sürüm). Reklamsız "A" cevapları ve 
 değişmedi.
 
 **Doğrulama kaynağı:** Google'ın AdMob kütüphanesi için yazdığı sayfa ("Google Mobile Ads SDK" Play veri açıklaması):
-https://developers.google.com/admob/android/privacy/play-data-disclosure. Aşağıdaki satırlar bu sayfanın genel
-içeriğine göre bilgiden yazıldı; **sayfa satır satır açılıp karşılaştırılmadı**. Formu doldururken sayfa açık tutulur;
+https://developers.google.com/admob/android/privacy/play-data-disclosure. Aşağıdaki satırlar **22 Aralık 2026'da bu
+sayfayla karşılaştırıldı** (sayfa kütüphanenin 25.6.0 sürümünü anlatıyordu). Formu doldururken sayfa açık tutulur;
 sayfa ile bu belge farklıysa **sayfa geçerlidir**. Kütüphanenin sürümü değişince sayfa da değişebilir.
 
 Ödüllü reklam dört yerde (Kemal, 14 Aralık 2026): 1 yardımcı, para, 1 can, hamle bitince +5 hamle; dört ayrı
@@ -23,21 +23,25 @@ yalnız AdMob'un aldığıdır; Google bunu bildirmekten uygulama sahibini sorum
 | Soru | Önerilen cevap | Not |
 |---|---|---|
 | Uygulamanız gerekli kullanıcı verisi türlerinden herhangi birini topluyor ya da paylaşıyor mu? | **Evet** | AdMob reklam için cihazdan bilgi alır. |
-| Toplanan bütün veriler aktarım sırasında şifreleniyor mu? | **Evet** | Google'ın sayfasından doğrulanır. |
-| Kullanıcılar verilerinin silinmesini isteyebilir mi? | Google'ın sayfasına göre | Oyun kendisi veri toplamaz; AdMob'un verisi için Google'ın yolu. Destek: contact@kems.company. |
+| Toplanan bütün veriler aktarım sırasında şifreleniyor mu? | **Evet** | Google'ın sayfası: aktarım TLS ile şifreli. |
+| Kullanıcılar verilerinin silinmesini isteyebilir mi? | `[Kol/Kemal]` | Google'ın sayfası bunu yazmıyor. Oyun kendisi veri toplamaz; oyuncu reklam kimliğini telefonundan sıfırlar ya da siler. Destek: contact@kems.company. |
 | Hesap oluşturma | **Hayır** | |
 
 ## Veri türleri
 
 Her türde Play iki şeyi ayrı sorar: **toplanıyor mu** ve **paylaşılıyor mu**. Play'in tanımında, uygulama adına
-çalışan hizmet sağlayıcıya aktarım "paylaşım" sayılmayabilir; Google'ın sayfası hangi kutunun işaretleneceğini yazar.
+çalışan hizmet sağlayıcıya aktarım "paylaşım" sayılmayabilir; Google'ın sayfası bu veriler için "toplar
+**ve paylaşır**" diyor; ikisi de işaretlenir.
 
-| Veri türü | Toplanıyor | Paylaşılıyor | Amaç | İsteğe bağlı mı |
+**Zorunlu mu, isteğe bağlı mı:** reklam kütüphanesi oyun açılırken başlar ve reklamı önden yükler (`src/reklam.ts`); oyuncu hiç
+reklam izlemese de veri gidebilir. Bu yüzden önerilen cevap **Zorunlu**.
+
+| Veri türü | Toplanıyor | Paylaşılıyor | Amaç | Zorunlu mu |
 |---|---|---|---|---|
-| **Konum → Yaklaşık konum** (IP adresinden) | Evet | Google'ın sayfasına göre | Reklam veya pazarlama; Analiz; Dolandırıcılığı önleme, güvenlik ve uyumluluk | Google'ın sayfasına göre |
-| **Uygulama etkinliği → Uygulama etkileşimleri** (reklamı izleme, dokunma, uygulamanın açılması) | Evet | Google'ın sayfasına göre | Reklam veya pazarlama; Analiz; Dolandırıcılığı önleme | Google'ın sayfasına göre |
-| **Uygulama bilgisi ve performansı → Kilitlenme günlükleri, Tanılama** | Evet | Google'ın sayfasına göre | Analiz; Dolandırıcılığı önleme | Google'ın sayfasına göre |
-| **Cihaz veya diğer kimlikler** (reklam kimliği, uygulama grubu kimliği) | Evet | Google'ın sayfasına göre | Reklam veya pazarlama; Analiz; Dolandırıcılığı önleme | Google'ın sayfasına göre (kullanıcı reklam kimliğini sıfırlayabilir ya da silebilir) |
+| **Konum → Yaklaşık konum** (IP adresinden) | Evet | Evet | Reklam veya pazarlama; Analiz; Dolandırıcılığı önleme, güvenlik ve uyumluluk | Zorunlu |
+| **Uygulama etkinliği → Uygulama etkileşimleri** (reklamı izleme, dokunma, uygulamanın açılması) | Evet | Evet | Reklam veya pazarlama; Analiz; Dolandırıcılığı önleme | Zorunlu |
+| **Uygulama bilgisi ve performansı → Kilitlenme günlükleri, Tanılama** | Evet | Evet | Reklam veya pazarlama; Analiz; Dolandırıcılığı önleme | Zorunlu |
+| **Cihaz veya diğer kimlikler** (reklam kimliği, uygulama grubu kimliği) | Evet | Evet | Reklam veya pazarlama; Analiz; Dolandırıcılığı önleme | Zorunlu; Google'ın sayfası reklam kimliğinin toplanmasını isteğe bağlı sayar (kullanıcı reklam kimliğini sıfırlayabilir ya da silebilir) |
 | Kişisel bilgi (ad, e-posta, telefon), kesin konum, kişiler, fotoğraf ve video, ses, dosyalar, takvim, sağlık, mesajlar, finans, web'de gezinme | **Hayır** | Hayır | — | — |
 
 "Uygulama işlevi" amacı işaretlenmez: reklam olmasa da oyun çalışır.
@@ -64,5 +68,5 @@ Ayrıntı ve sıra: `play-console-beyanlari.md` (B sütunu), `admob-adimlari.md`
 
 ## Ne denenmedi
 
-Play Console'a ve AdMob'a girilmedi; Google'ın sayfası bu iş sırasında açılıp satır satır okunmadı. Oyunda reklam kodu
-yok; paket yok.
+Play Console'a ve AdMob'a girilmedi. Reklam kodu oyunda, ama reklamlı Android paketi üretilmedi: form paketin gerçek
+izinleriyle karşılaştırılmadı, telefonda denenmedi.

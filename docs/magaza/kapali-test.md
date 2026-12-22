@@ -58,8 +58,8 @@ Kaynak: https://support.google.com/googleplay/android-developer/answer/14151465
 6. **Google Grubu → 15 kişi → katılım bağlantısı → 14 gün:** aşağıdaki "Adımlar" 1–8.
 7. **Üretim erişimi başvurusu:** 14 günden sonra (aşağıda 9).
 
-Not: ödüllü reklam kodu henüz oyunda yok (ayrı PR). Kapalı teste reklamlı sürüm girecek (0.79); reklam PR'ı birleşip
-paket yeniden üretilmeden yüklenen paket reklamsız olur. Reklamsız bir ilk paketle test başlarsa, reklamlı sürüm aynı
+Not: ödüllü reklam kodu oyunda (14 Aralık, 0.81). Kapalı teste reklamlı sürüm girecek (0.79); paket bugünkü koddan yeniden
+üretilmeli, reklam kodundan önce üretilen paket reklamsızdır. Reklamsız bir ilk paketle test başlarsa, reklamlı sürüm aynı
 kanala yeni sürüm olarak yüklenir; test kullanıcıları yeniden katılmaz, 14 gün sürer.
 
 ## Sağlayıcı hakkında (tacir beyanı)

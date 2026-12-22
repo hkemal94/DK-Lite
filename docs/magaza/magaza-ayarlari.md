@@ -3,8 +3,7 @@
 **TASLAK · Kemal onaylayacak.** Play Console'a hiçbir şey girilmedi; ayarları Kemal kendi hesabından yapar.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 11 Aralık 2026 (`ajans/magaza-play-hazir`).
 
-Kategori Kemal'de (soru bekliyor): **Bulmaca** ya da **Gündelik**. İkisi için ayrı hazır seçim aşağıda; Kemal
-hangisini seçerse yalnız o bölüm girilir. Gerisi iki hâlde aynı.
+Kategori: **Bulmaca** (Kemal seçti, 14 Aralık 2026); yalnız 2a girilir. Gündelik (2b) geçmiş olarak durur.
 
 Play Console'daki yeri: **Oyun → Büyüme → Mağaza varlığı → Mağaza ayarları**. Menü adları Türkçe arayüzde biraz
 farklı olabilir. Kemal Play Console'da doğrulamalı.
