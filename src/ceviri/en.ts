@@ -1,6 +1,7 @@
 // İngilizce çeviriler (Kemal, 9 Kasım 2026; 15 Aralık 2026'da src/dil.ts'ten bu dosyaya taşındı, içerik aynı).
 // Anahtar Türkçe metnin kendisidir; Türkçe kaynak koddaki t('…') çağrılarında ve ayar dosyasında durur.
 // Eksik çeviri derlemede yakalanır (araclar/ceviri-denetimi.mjs). Yer ve marka adları çevrilmez.
+// Tekil / çoğul: {0|tekil|çoğul} yazılır, {0} 1 ise ilki, değilse ikincisi gelir (src/dil.ts → t).
 
 export const EN: Record<string, string> = {
   // Genel
@@ -90,8 +91,8 @@ export const EN: Record<string, string> = {
   'Reklam şu an yok.': 'No ad available right now.',
   'Gizlilik seçenekleri': 'Privacy options',
   'Canlar doldu': 'Lives refilled',
-  '{0} saat sınırsız can': '{0} hour(s) of unlimited lives',
-  '{0} dakika sınırsız can': '{0} minutes of unlimited lives',
+  '{0} saat sınırsız can': '{0} {0|hour|hours} of unlimited lives',
+  '{0} dakika sınırsız can': '{0} {0|minute|minutes} of unlimited lives',
   '{0} dk ∞': '{0} min ∞',
   'Seri ödülü!': 'Streak reward!',
   'Günlük Ödül': 'Daily Reward',
@@ -100,29 +101,29 @@ export const EN: Record<string, string> = {
   'Yardımcı: {0}': 'Helper: {0}',
   'Her gün gir, ödül büyüsün. Bir gün atlarsan 1. güne dönülür.': 'Come back every day for bigger rewards. Miss a day and you start again from day 1.',
   'Can yok': 'No lives',
-  'Her {0} dakikada 1 can dolar': 'One life refills every {0} minutes',
+  'Her {0} dakikada 1 can dolar': 'One life refills every {0} {0|minute|minutes}',
   'Rozet!': 'Badge!',
   // Yeni öğeler
   'Yeni!': 'New!',
   'Buzlu topa iki kez dokun: buz çözülür, sonra gönderebilirsin.': 'Tap an icy scoop twice: the ice melts, then you can send it.',
   'Bu topun ne olduğu sütunun en üstüne gelince görünür.': 'You will see what this scoop is when it reaches the top of its column.',
   'Şimşekli müşterinin acelesi var: sabrı kısa, ama ek puan verir.': 'Customers with a lightning bolt are in a hurry: less patience, but bonus points.',
-  'Kilitli sütun {0} müşteri karşılanınca açılır.': 'The locked column opens after {0} customer(s) are served.',
+  'Kilitli sütun {0} müşteri karşılanınca açılır.': 'The locked column opens after {0} {0|customer is|customers are} served.',
   'Her şeyden biraz tatmak ister: üç çeşit ister, üçü de tamamlanınca gider.': 'Wants a little taste of everything: asks for three kinds and leaves once all three are done.',
   'Meraklı müşteri': 'Curious customer',
-  'Kilitli bant yerine top konmaz; {0} müşteri karşılanınca açılır.': 'Scoops can\'t go on a locked belt slot; it opens after {0} customer(s) are served.',
+  'Kilitli bant yerine top konmaz; {0} müşteri karşılanınca açılır.': 'Scoops can\'t go on a locked belt slot; it opens after {0} {0|customer is|customers are} served.',
   'Kilitli bant yerine top konmaz; bant her tur döndüğünde bir kilit açılır.': 'Scoops can\'t go on a locked belt slot; each time the belt goes round, one lock opens.',
   'Halkalı top çabuk bozulur: bantta öbürlerinden hızlı erir, sütunun en üstünde beklerken de süresi işler.': 'A ringed scoop spoils fast: it melts quicker on the belt, and its time runs while it waits on top of a column too.',
   'Bant arada yön değiştirir; ok yanıp sönünce bant az sonra öbür yöne döner.': 'Now and then the belt changes direction; when the arrow blinks, the belt is about to turn the other way.',
   'Bandın yönü': 'Belt direction',
   'Oklu siparişi olan müşteri sırayla alır: önce ilk çeşidi, o bitince sonrakini. Sırası gelmeyen top önünden geçer.': 'A customer with an arrowed order takes things in turn: the first kind, then the next once it is done. A scoop out of turn passes by.',
-  'Bağlı sütunlar birlikte gider: birine dokununca ikisinin de en üstteki topu banda gider. Bağ {0} müşteri karşılanınca kopar.': 'Linked columns go together: tap one and the top scoop of both goes to the belt. The link breaks after {0} customer(s) are served.',
+  'Bağlı sütunlar birlikte gider: birine dokununca ikisinin de en üstteki topu banda gider. Bağ {0} müşteri karşılanınca kopar.': 'Linked columns go together: tap one and the top scoop of both goes to the belt. The link breaks after {0} {0|customer is|customers are} served.',
   // Seri, hamle
   'Galibiyet serisi {0}': 'Win streak {0}',
-  '+{0} bant yeri': '+{0} belt slots',
+  '+{0} bant yeri': '+{0} belt {0|slot|slots}',
   'sabır {0} sn durur': 'patience paused {0} s',
-  '+{0} hamle': '+{0} moves',
-  '"+{0} hamle" yardımcısıyla devam edebilirsin (elinde {1}).': 'Continue with the "+{0} moves" helper (you have {1}).',
+  '+{0} hamle': '+{0} {0|move|moves}',
+  '"+{0} hamle" yardımcısıyla devam edebilirsin (elinde {1}).': 'Continue with the "+{0} {0|move|moves}" helper (you have {1}).',
   'Hamlen kalmadı. Bölümü bitirirsen 1 can gider.': 'You are out of moves. Ending the level costs 1 life.',
   // Bırakma, mahalle kilidi
   'Bölümü bırak?': 'Leave level?',
@@ -130,7 +131,7 @@ export const EN: Record<string, string> = {
   'Bölüm yarıda kalır. Sınırsız canın var, can gitmez; galibiyet serisi sıfırlanır.': 'The level ends here. You have unlimited lives, so no life is lost; your win streak resets.',
   'Mahalle kilitli': 'Area locked',
   'Sonraki mahalle: ?': 'Next area: ?',
-  '{0} yıldız daha topla. Yıldızı az olan bölümleri yeniden oyna:': 'Collect {0} more stars. Replay levels with few stars:',
+  '{0} yıldız daha topla. Yıldızı az olan bölümleri yeniden oyna:': 'Collect {0} more {0|star|stars}. Replay levels with few stars:',
   'Lokasyon {0}': 'Location {0}',
   // Albüm, mağaza
   'Ürünler': 'Products',
@@ -150,7 +151,7 @@ export const EN: Record<string, string> = {
   'Bugün': 'Today',
   'Önceki ay': 'Previous month',
   'Sonraki ay': 'Next month',
-  '{0} ürün açılınca oynanır.': 'Playable once {0} products are unlocked.',
+  '{0} ürün açılınca oynanır.': 'Playable once {0} {0|product is|products are} unlocked.',
   'Ayın bütün günlerini kazan, ayın pulu gelsin.': "Win every day of the month to earn the month's stamp.",
   'Ayın pulu kazanıldı.': "Month's stamp earned.",
   'Ayın pulu ve büyük pul kazanıldı.': "Month's stamp and big stamp earned.",
@@ -263,8 +264,8 @@ export const EN: Record<string, string> = {
   '{0} · seri bitti': '{0} · run over',
   'En iyi seri': 'Best run',
   'En iyi puan': 'Best score',
-  '{0} aşama': '{0} stages',
-  '{0} aşama · {1} puan': '{0} stages · {1} pts',
+  '{0} aşama': '{0} {0|stage|stages}',
+  '{0} aşama · {1} puan': '{0} {0|stage|stages} · {1} {1|pt|pts}',
   "Kaybedince seri biter, Aşama 1'den yeniden başlar.": 'If you lose, the run ends and starts again from Stage 1.',
   "Seri biter, yeni seri Aşama 1'den başlar. 1 can gider.": 'The run ends and a new run starts from Stage 1. You lose 1 life.',
   "Seri biter, yeni seri Aşama 1'den başlar. Sınırsız canın var, can gitmez.": 'The run ends and a new run starts from Stage 1. You have unlimited lives, so no life is lost.',
@@ -322,7 +323,7 @@ export const EN: Record<string, string> = {
   'Bir sütuna dokun: en üstteki top banda gider.': 'Tap a column: its top scoop goes onto the belt.',
   'Bant döner; müşteri istediği topu önünden geçerken alır.': 'The belt turns; a customer takes the scoop they want as it passes.',
   'Üstteki "Bozulma: 2 tur": bantta kimsenin almadığı top, bant iki tur dönünce erir ve gider. "Bozulma yok"ta hiç erimez. Ayarlar\'dan değiştirebilirsin.': '"Spoil: 2 laps" at the top: a scoop nobody takes melts away after the belt turns twice. With "No spoiling" it never melts. You can change it in Settings.',
-  'Müşteriler bitince bölüm biter. Yıldızlar puana, hamleye ve boşa giden topa göre gelir; sabrı bitip giden her müşteri 1 yıldız götürür. Yıldız kalmazsa, {0} müşteri giderse ya da bant dolarsa bölüm kaybedilir ve 1 can gider.': 'The level ends when all customers are done. Stars depend on score, moves and wasted scoops; every customer who runs out of patience and leaves takes away 1 star. If no stars are left, {0} customers leave or the belt fills up, the level is lost and costs 1 life.',
+  'Müşteriler bitince bölüm biter. Yıldızlar puana, hamleye ve boşa giden topa göre gelir; sabrı bitip giden her müşteri 1 yıldız götürür. Yıldız kalmazsa, {0} müşteri giderse ya da bant dolarsa bölüm kaybedilir ve 1 can gider.': 'The level ends when all customers are done. Stars depend on score, moves and wasted scoops; every customer who runs out of patience and leaves takes away 1 star. If no stars are left, {0} {0|customer leaves|customers leave} or the belt fills up, the level is lost and costs 1 life.',
 };
 
 // Etkinlik temalarının adları (Kemal, 5 Aralık 2026: önerilen adların hepsi; ayar dosyası takvim.etkinlikTemalari).

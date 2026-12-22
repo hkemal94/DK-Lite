@@ -30,6 +30,10 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.01 İngilizcede tekil / çoğul (22 Aralık 2026; öneri, `ajans/ingilizce-cogul`)
+
+- İngilizcede sayıyla gelen 14 yazı düzeldi: "1 customer(s) are served" yerine "1 customer is served" / "3 customers are served"; "Collect 1 more stars" yerine "Collect 1 more star"; saat, dakika, aşama, puan, hamle, bant yeri ve ürün de öyle. Yöntem 1.00'daki `{0|tekil|çoğul}` (`src/dil.ts`); kod, Türkçe ve Portekizce değişmedi.
+
 ### 1.00 Portekizce ikinci kontrol; Google Play mağaza paketi üç dilde (22 Aralık 2026; öneri, `ajans/portekizce-kontrol`)
 
 - **Kontrol:** `src/ceviri/pt.ts`, hukuki metinlerin Portekizcesi ve mağaza metni Türkçe asıl ve İngilizceyle satır satır karşılaştırıldı. Hukuki metinlerde dil hatası bulunmadı, değişmedi. Anadili Portekizce olan biri okumadı.
