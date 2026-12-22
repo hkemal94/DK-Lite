@@ -3341,3 +3341,11 @@ button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
 .yazi-buyuk .uc-yildiz-afis b { font-size: 17px; }
 .yazi-buyuk .uc-yildiz-afis span { font-size: 14px; }
 .uc-yildiz-kisa.gizli { display: none; }
+
+/* "Düzada Games" imzası (Kemal, 22 Aralık 2026): giriş ekranının en altında. Logo dosyası marka kitinden, değiştirilmedi; dosyanın çevresi
+   boş olduğu için kutu yalnız görünen kısım kadardır (124 × 14), resim boşluğuyla taşar. Dokunmayı engellemez. */
+.dg-imza { position: relative; flex: none; width: 124px; height: 14px; pointer-events: none; }
+.dg-imza img { position: absolute; left: -8.75px; top: -12px; width: 140px; height: 38.5px; max-width: none; }
+.giris .dg-imza { position: absolute; left: 50%; bottom: clamp(6px, calc(100vh - 634px), 14px); margin-left: -62px; }
+/* Kısa ekranda (ör. adres çubuğu açık küçük telefon) son düğmenin altında yer kalmaz: imza düğmeye binmesin diye gizlenir. */
+@media (max-height: 635px) { .giris .dg-imza { display: none; } }

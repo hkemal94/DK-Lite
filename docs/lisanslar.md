@@ -140,6 +140,7 @@ klasör satırına bağlandı; yalnız `dondurmaci-bas.webp` kayıtsızdı, yuka
 |---|---|---|---|
 | `public/gorseller/logo-yazi.webp` | Dükkânın logosu (yazı) | Kemal'in logosu; Dondurmacı Kızlar `public/gorseller/logo-yazi.webp` | Kemal'in (Kems Company) |
 | `public/gorseller/logo-kulahli.webp` | Külahlı logo (5 Kasım 2026; giriş ekranı ve bölüm sonu fişi). Yalnız 600 piksel enine küçültüldü | Kemal'in logosu (14 Ekim'de gönderdi); Dondurmacı Kızlar `public/gorseller/logo-kulahli.webp` | Kemal'in (Kems Company) |
+| `public/gorseller/duzada-games-yatay-ters.svg` | "Düzada Games" yatay logosu, ters renk (22 Aralık 2026; giriş ekranının altı) | Kems Ajans marka kiti (`marka-kiti/duzada-games/logo/duzada-games_logo-yatay-ters.svg`; Kemal 10 Aralık 2026'da onayladı); dosya değiştirilmedi | Kems Company'nin kendi markası; harfler Poppins'ten yola çevrili (SIL OFL 1.1) |
 
 29 Ekim'de Dondurmacı Kızlar'dan alınan geçici 3B resimler (müşteriler, külahlar,
 sundae, krem şanti, yazar kasa, külah figürü, üniformalı çalışan) 7. pakette
