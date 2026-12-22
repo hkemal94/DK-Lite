@@ -94,6 +94,18 @@ for (const [id, s] of Object.entries(VERI.sayfalar)) {
     }
   }
 }
+// Köşeli iç not ("[hukuki kontrol: …]", "[Kemal: …]") oyuncuya görünmesin (22 Aralık 2026): hukukçuya sorulacaklar
+// docs/hukuki-kontrol.md'de durur. Bu metinlerde köşeli parantez hiç kullanılmaz.
+const notlu = [];
+for (const [id, s] of Object.entries(VERI.sayfalar)) {
+  if (!s.dosya) continue;
+  for (const [surum, w] of [['web', s], ['play', s.magaza]])
+    for (const dil of ['tr', 'en', 'pt']) if (w && JSON.stringify([w[dil].baslik, w[dil].taslak, w[dil].bolumler.map((b) => [b.baslik, ...b.paragraflar].join(' ')).join(' '), w[dil].not]).slice(1, -1).includes('[')) notlu.push(`${id} · ${surum} · ${dil}`);
+}
+if (notlu.length) {
+  console.error('Hukuki metinde köşeli not var, oyuncuya görünür (docs/hukuki-kontrol.md\'ye taşıyın): ' + notlu.join(', '));
+  process.exit(1);
+}
 if (denetle) {
   if (farkli.length) {
     console.error('Herkese açık hukuki sayfalar src/veri/hukuki.json ile aynı değil; "node araclar/hukuki-sayfalari.mjs" çalıştırın:');

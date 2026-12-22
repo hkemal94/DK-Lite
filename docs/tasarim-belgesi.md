@@ -30,6 +30,12 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.06 Hukuki metinlerde köşeli iç not yok (22 Aralık 2026; öneri, `ajans/hukuki-ic-notlar`)
+
+- Gizlilik, koşullar ve KVKK'daki hukukçu notları ("[hukuki kontrol: …]") oyuncuya görünüyordu; ekrandan ve herkese açık sayfalardan kalktı. Sorular kaybolmadı: `docs/hukuki-kontrol.md`. **TASLAK işareti ekranda durur**, hukukçu bakmadı.
+- Notu çıkınca kesin söz gibi kalan cümleler dürüst yazıldı (üç dilde): yurt dışına aktarımın dayanağı ve kişiselleştirilmemiş reklamın hukuki sebebi "henüz belirlenmedi". Yeni hukuki söz yok.
+- Bu metinlere köşeli parantez girerse derleme durur (`araclar/hukuki-sayfalari.mjs`). Lisanslar sayfasındaki `[Kemal: emeği geçenler]` bunun dışında; yayına yakın dolacak.
+
 ### 1.05 Gizlilik metninde Android yedeklemesi; çalışan GitHub bağlantısı (22 Aralık 2026; öneri, `ajans/gizlilik-duzeltme`)
 
 - **Yedekleme açık kalır** (oyuncunun yararına). Pakette `allowBackup="true"`, yedeği daraltan kural dosyası (`dataExtractionRules`, `fullBackupContent`) yok; Google'ın belgesine göre önbellek dışındaki uygulama verisi yedeğe girer. Oyunun kaydı (ilerleme, ayarlar, dil, Türkiye'deki reklam izni cevabı) uygulamanın içindeki tarayıcının klasöründe durduğu için o da girer. Koddan ve belgeden okundu, telefonda denenmedi.
