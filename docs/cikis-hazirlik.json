@@ -29,7 +29,7 @@
    "oyun-ici": {
     "durum": "taslak",
     "kanit": "docs/cikis-hazirlik.json",
-    "not": "Menü, titreşim, yazı boyu, dil, yerel kayıt var; müzik ve efekt dosyaları, renk körlüğü ayarı, bulut kaydı yok. Dil: Türkçe, İngilizce ve Portekizce (Brezilya) taslak (#117, https://github.com/hkemal94/DK-Lite/pull/117)."
+    "not": "Menü, titreşim, yazı boyu, dil, yerel kayıt var; efekt sesleri, ses seviyesi ve renk körlüğü desteği de var (22 Aralık 2026); arka müzik eklenecek (Kemal, 22 Aralık; adaylar Kemal'de), bulut kaydı yok. Dil: Türkçe, İngilizce ve Portekizce (Brezilya) taslak (#117, https://github.com/hkemal94/DK-Lite/pull/117)."
    },
    "reklam-oyunda": {
     "durum": "taslak",
@@ -62,7 +62,7 @@
    "magaza-metni": {
     "durum": "taslak",
     "kanit": "docs/magaza/aciklama-taslak.md",
-    "not": "TR ve EN ad, kısa ve uzun açıklama taslak; Kemal onaylayacak. Portekizce (Brezilya) kısa ve uzun açıklama taslak, ad [Kemal]: docs/magaza/magaza-girisi.md (#117)."
+    "not": "TR ve EN ad, kısa ve uzun açıklama taslak; Kemal onaylayacak. Portekizce (Brezilya) kısa ve uzun açıklama taslak, ad \"DK Lite\" (Kemal, 15 Aralık): docs/magaza/magaza-girisi.md (#117)."
    },
    "ikon": {
     "durum": "yapildi",
@@ -202,8 +202,8 @@
     {
      "id": "sesSeviyesi",
      "ad": "Ses seviyesi",
-     "durum": "yarim",
-     "not": "Altyapı var (src/ses.ts ortak seviye; dk-lite-ayarlar sesSeviyesi, varsayılan 100), kaydırma çubuğu Ayarlar'da yok (Kemal, 8 Aralık: menü sade). Ses dosyaları 22 Aralık'ta geldi (0.99); çubuk geri gelsin mi Kemal'e soru"
+     "durum": "var",
+     "not": "Ayarlar'da Efekt sesi'nin altında çubuk (tasarım belgesi 1.03, ajans/ses-cubugu-renk-korlugu); varsayılan 100, bütün seslere uygulanır (src/ses.ts)"
     }
    ]
   },
@@ -245,13 +245,13 @@
      "id": "yaziBoyu",
      "ad": "Yazı boyu",
      "durum": "var",
-     "not": "Ayarlar → Görünüm → Yazı boyu Normal / Büyük (tasarım belgesi 0.65, ajans/cikis-hazirligi): menü ve bilgi yazıları büyür, oyun alanı aynı. Tarayıcı yakınlaştırması oyunda kapalı kaldı (0.42, Kemal 9 Kasım: iPhone'da oyun büyüyordu); çıkış listesiyle çelişki, Kemal'e soru (tasarım belgesi 7). Hukuki sayfalarda yakınlaştırma açık"
+     "not": "Ayarlar → Görünüm → Yazı boyu Normal / Büyük (tasarım belgesi 0.65, ajans/cikis-hazirligi): menü ve bilgi yazıları büyür, oyun alanı aynı. Tarayıcı yakınlaştırması oyunda kapalı kaldı (0.42, Kemal 9 Kasım: iPhone'da oyun büyüyordu); kapalı kalır (Kemal, 0.42; tasarım belgesi 7). Hukuki sayfalarda yakınlaştırma açık"
     },
     {
      "id": "renkKorlugu",
      "ad": "Renk körlüğüne uygun",
-     "durum": "yok",
-     "not": "Toplar yalnız renkle ayrılıyor (harfler 0.15'te kalktı). Ayarlar'a seçenek konmadı: topa şekil ya da desen Kemal'in kararı (tasarım belgesi 7. bölüm, açık soru)"
+     "durum": "var",
+     "not": "Ayarlar → Görünüm → Renk körlüğü desteği, kapalı gelir (tasarım belgesi 1.03, ajans/ses-cubugu-renk-korlugu; src/isaretler.ts): her ürüne ayrı küçük işaret, sütunda, bantta, balonda. Denetim araclar/isaret-denetimi.mjs. Gerçek telefonda denenmedi"
     },
     {
      "id": "animasyonAzalt",
@@ -299,7 +299,7 @@
      "id": "pt",
      "ad": "Portekizce (Brezilya)",
      "durum": "var",
-     "not": "15 Aralık 2026 (ajans/dil-portekizce; tasarım belgesi 0.84): src/ceviri/pt.ts PT sözlüğü, hukuki metinlerin pt sürümü, mağaza metni docs/magaza/magaza-girisi.md. Çeviri denetimi Portekizceyi de denetler, eksikse derleme durur. Taslak: anadili Portekizce olan biri okumadı; mağaza adı [Kemal]. 22 Aralık 2026 (ajans/portekizce-kontrol; 1.00): satır satır ikinci kontrol yapıldı, tekil/çoğul ve tarih yazımı düzeldi"
+     "not": "15 Aralık 2026 (ajans/dil-portekizce; tasarım belgesi 0.84): src/ceviri/pt.ts PT sözlüğü, hukuki metinlerin pt sürümü, mağaza metni docs/magaza/magaza-girisi.md. Çeviri denetimi Portekizceyi de denetler, eksikse derleme durur. Taslak: anadili Portekizce olan biri okumadı; mağaza adı \"DK Lite\" (Kemal, 15 Aralık). 22 Aralık 2026 (ajans/portekizce-kontrol; 1.00): satır satır ikinci kontrol yapıldı, tekil/çoğul ve tarih yazımı düzeldi"
     }
    ]
   },
@@ -401,7 +401,7 @@
   }
  ],
  "veriler": [
-  "localStorage (cihazda): dk-lite-kayit (açık bölüm, yıldızlar), dk-lite-ayarlar (bozulma biçimi, titreşim, müzik, efekt, ses seviyesi, yazı boyu, animasyon), dk-lite-can, dk-lite-sonsuz, dk-lite-koleksiyon (albüm, mağaza, para), dk-lite-gunluk-bolum, dk-lite-etkinlik, dk-lite-yardim (yardımcı adetleri, galibiyet serisi, günlük ödül tarihi), dk-lite-ogretici, dk-lite-pul-acilislari, dk-lite-dil, dk-lite-deneme-modu ve dk-lite-deneme-tarih (gizli deneme). Kanıt: src/kayit.ts, can.ts, koleksiyon.ts, yardim.ts, dil.ts, deneme.ts, tarih.ts",
+  "localStorage (cihazda): dk-lite-kayit (açık bölüm, yıldızlar), dk-lite-ayarlar (bozulma biçimi, titreşim, müzik, efekt, ses seviyesi, yazı boyu, animasyon, renk körlüğü desteği), dk-lite-can, dk-lite-sonsuz, dk-lite-koleksiyon (albüm, mağaza, para), dk-lite-gunluk-bolum, dk-lite-etkinlik, dk-lite-yardim (yardımcı adetleri, galibiyet serisi, günlük ödül tarihi), dk-lite-ogretici, dk-lite-pul-acilislari, dk-lite-dil, dk-lite-deneme-modu ve dk-lite-deneme-tarih (gizli deneme). Kanıt: src/kayit.ts, can.ts, koleksiyon.ts, yardim.ts, dil.ts, deneme.ts, tarih.ts",
   "Ağ isteği yok: kodda fetch/XHR/dış adres yok; yazı tipi @fontsource/poppins paketten; görseller public/gorseller altında yerel",
   "Analitik, reklam SDK'sı, Firebase, hesap: yok. Para ve mağaza oyun içi sanal; gerçek ödeme yok",
   "Cihazdan okunanlar: navigator.language (ilk dil), navigator.vibrate (titreşim), telefonun tarihi (günlük bölüm, aylık tema, etkinlikler; deneme tarihi geçersiz kılabilir)",

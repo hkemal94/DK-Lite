@@ -13,6 +13,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 22 Aralık (öneri; `ajans/ses-cubugu-renk-korlugu`; tasarım belgesi 1.03): **Ses seviyesi çubuğu ve renk körlüğü desteği.** Ayarlar'da Efekt sesi'nin altında ses seviyesi çubuğu (baştan %100). Ayarlar → Görünüm'de "Renk körlüğü desteği" (kapalı gelir): açılınca her ürünün köşesinde ayrı bir küçük işaret; sütunda, bantta ve balonda aynı. Portekizcede dört özel günün adı Brezilya'nın kendi günüyle karışmıyor. Kemal'in önceden cevapladığı sorular belgede kapandı. Kulakla dinlenmedi, gerçek telefonda denenmedi.
 - 22 Aralık (öneri; `ajans/magaza-belgeleri`): **Mağaza belgeleri bugünkü oyuna göre.** "Reklam ağı seçilecek", "reklam kodu yok", "kategori bekleniyor" yazan yerler düzeldi: ağ AdMob, reklam kodu oyunda, sürüm B, kategori Bulmaca. Veri güvenliği cevapları Google'ın AdMob sayfasıyla karşılaştırıldı; ağ seçilmeden yazılmış eski B taslağı kalktı. Oyunda değişen yok; Play Console'a girilmedi. Tasarım belgesi 1.02: maskotun adı **Ada** (Kemal, 22 Aralık); oyun ekranına yazılmaz. Kol / Kemal'den: silme isteği sorusunun cevabı.
 - 22 Aralık (öneri; `ajans/ingilizce-cogul`; tasarım belgesi 1.01): **İngilizcede tekil / çoğul.** Sayıyla gelen yazılar sayıya uyar: "1 customer is served" / "3 customers are served", "Collect 1 more star", "1 stage" / "5 stages". Eskiden "customer(s)", "1 more stars" yazıyordu. Türkçe ve Portekizce aynı. Gerçek telefonda denenmedi.
 - 22 Aralık (öneri; `ajans/portekizce-kontrol`; tasarım belgesi 1.00): **Portekizce ikinci kez satır satır kontrol edildi; Google Play mağaza paketi üç dilde tam.** Portekizcede tekil / çoğul doğru ("1 cliente", "3 clientes"), tarih Brezilya yazımıyla ("1º de janeiro"), can göstergesi "Cheias", karadut "Amora", vişne suyu "Suco de cereja azeda". Mağaza metinlerinde yanlış can süresi düzeltildi (30 değil 15 dakika), giden müşteri ve ses satırı eklendi. Play ekran görüntüleri TR ve EN'de yenilendi, PT'de ilk kez çekildi (6'şar). Kemal'den: Portekizce mağaza adı ve Brezilya'da günü farklı özel günler (tasarım belgesi 7. bölüm). Anadili Portekizce olan biri okumadı; gerçek telefonda denenmedi.
@@ -523,8 +524,8 @@ Not (5 Kasım 2026): sandık, market, altın ve yeni malzeme kazanma artık "Ner
 - Örnek oyuna benzerlik denetimi: görsel, karakter, ad, ekran düzeni birebir kopya değil.
 - Bütün yazıların ve haritanın kanon ve marka denetimi (kanonda olmayan Düzada bilgisi yok).
 - Mağaza ve dil seçenekleri: [Kemal].
-- Diller (15 Aralık 2026; 0.84): Türkçe, İngilizce, Portekizce (Brezilya) hazır. Portekizce mağaza adı `[Kemal]`; Portekizce çevirilere anadili Portekizce olan birinin bakması önerilir; Portekizce mağaza ekran görüntüleri çekilmedi.
-- Çıkışa hazırlık (8 Aralık 2026; 0.65; durumlar `docs/cikis-hazirlik.json`): hukuki metinlerin kontrolü (veri sorumlusu ve destek e-postası doldu, 14 Aralık); renk körlüğü; sesler. Veri güvenliği formu / gizlilik etiketi, yaş anketi, mağaza açıklaması ve mağaza boyutlu ekran görüntüleri taslak olarak hazır (`docs/magaza/`, 0.66); Kapalı test adımları `docs/magaza/kapali-test.md` (10 Aralık). Play beyanları ve mağaza ayarları iki hâl için hazır, sıra `docs/magaza/BENIOKU.md` (11 Aralık). Kemal onaylayıp mağazaya kendisi girer. Mağaza sürümü paketlenince veri güvenliği cevapları yeniden denetlenir.
+- Diller (15 Aralık 2026; 0.84): Türkçe, İngilizce, Portekizce (Brezilya) hazır. Portekizce mağaza adı "DK Lite" (Kemal, 15 Aralık); Portekizcenin ikinci kontrolünü ajans yaptı, yeterli (Kemal, 15 Aralık; 1.00).
+- Çıkışa hazırlık (8 Aralık 2026; 0.65; durumlar `docs/cikis-hazirlik.json`): hukuki metinlerin kontrolü (veri sorumlusu ve destek e-postası doldu, 14 Aralık; hukukçuya gerekirse sonra sorulur, Kemal 15 Aralık); emeği geçenler (yayına yakın). Veri güvenliği formu / gizlilik etiketi, yaş anketi, mağaza açıklaması ve mağaza boyutlu ekran görüntüleri taslak olarak hazır (`docs/magaza/`, 0.66); Kapalı test adımları `docs/magaza/kapali-test.md` (10 Aralık). Play beyanları ve mağaza ayarları iki hâl için hazır, sıra `docs/magaza/BENIOKU.md` (11 Aralık). Kemal onaylayıp mağazaya kendisi girer. Mağaza sürümü paketlenince veri güvenliği cevapları yeniden denetlenir.
 
 ## Kemal'in kararını bekleyenler
 
@@ -537,18 +538,16 @@ Açık:
 - Galibiyet serisi afişinin süresi: 1,8 sn DENEME (0.70).
 - Etkinliğin kostüm ödülü için çizim (0.63).
 - Gerçek parayla can satışı: fiyat, paket, mağaza (yayın döneminde).
-- İlk bölümlerin açılışında daha sıkı kural (0.98): bugün ilk iki müşterinin çeşitlerinden biri tepede; her birininki mi olsun, 3. müşteri de sayılsın mı.
 - "3 yıldız için" afişinin süresi: 3,5 sn (0.98; yalnız gösterim süresi).
-- Ayarlar'daki "Müzik" anahtarı bir şey çalmıyor (0.99): dursun mu, kalksın mı. Ses seviyesi çubuğu geri gelsin mi (0.65: "ses dosyaları gelince").
-- Müşteri 17 erkek, 19 kadın sesiyle (0.99; ekip resme bakarak koydu): uygun mu.
+- Arka müzik: ufak, sakin bir müzik eklenecek, "Müzik" anahtarı kalır (Kemal, 22 Aralık). Üç aday Kemal'de; seçilince ayrı PR.
 - Açıklama, fikir notları, karakter adları, ürün adları; müzik.
 - Google Play (14 Aralık'ta kapandı: kapalı teste ödüllü reklamlı sürüm, kategori Bulmaca, ağ AdMob, dört ödül, PG, app-ads.txt kems.company'de, veri sorumlusu H. Kemal Gündoğdu (Kems Company)). AdMob kuruldu (14 Aralık; bireysel hesap, uygulama ve dört ödüllü birim; kimlikler `docs/magaza/admob-adimlari.md`). AdMob ödeme profili tamamlandı, hesap onaylandı (15 Aralık); kalan: uygulama Play'de yayınlanınca AdMob'da mağaza bağlantısı. Açık: DENEME sınırların onayı; Türkiye'de reklam onayı ve metinlerin hukuki kontrolü; reklam kodu 14 Aralık'ta öneri PR'ında (0.81); telefonda test reklamlarıyla deneme; AB onayını reddeden oyuncuda düğmenin davranışı.
 - Mağaza taslakları (0.67, `docs/magaza/`): açıklamanın onayı ve App Store alt başlık, anahtar kelimeler, kategori; hedef yaş grubu / çocuklar kategorisi; "Sade Meyhane" adının yaş anketinde beyanı; Play öne çıkan görseli.
-- Çıkışa hazırlık (0.65): renk körlüğü (topa şekil ya da desen; Kemal'in); tarayıcı yakınlaştırması açılsın mı (0.42 ile çelişki); emeği geçenler; ses dosyalarının kaynağı.
+- iPhone yan çevrilince; kişiselleştirilmiş reklamın ülke kuralı; Hindistan (tasarım belgesi 7. bölüm).
 
 ## Kemal'e sorular
 
-Çıkışa hazırlıktan (8 Aralık 2026; tasarım belgesi 7. bölüm): renk körlüğü için topa şekil ya da desen konsun mu; oyunda tarayıcı yakınlaştırması açılsın mı (0.42'de kapatılmıştı); veri sorumlusu ve destek e-postası.
+Çıkışa hazırlık soruları (8 Aralık 2026) kapandı: renk körlüğü desteği geldi (1.03), yakınlaştırma kapalı kalır (0.42), veri sorumlusu ve destek adresi doldu (0.79). Emeği geçenler yayına yakın yazılır.
 
 Önceki sorular kapandı. Yol yönü, Merkez, haritanın duruşu ve hızlandırma katı soruları kapandı (Kemal, 22 Ekim akşamı; tasarım belgesi 0.12).
 

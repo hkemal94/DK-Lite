@@ -252,6 +252,15 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
   z-index: 3;
 }
 
+/* Renk körlüğü desteği (tasarım belgesi 1.03): topun sol üstünde küçük yuvarlak işaret; ayar kapalıyken hiç yok.
+   Adet rozeti sağ altta kalır; küçücük balon simgesinde de 11 pikselin altına inmez (araclar/isaret-denetimi.mjs). */
+.isaret { position: absolute; left: -4%; top: -4%; width: 44%; min-width: 11px; aspect-ratio: 1; z-index: 3; pointer-events: none; overflow: visible; }
+.isaret circle { fill: #fff; stroke: #2a1040; stroke-width: 1.6; }
+.isaret path { fill: #2a1040; }
+.isaret.koyu circle { fill: #2a1040; stroke: #fff; }
+.isaret.koyu path { fill: #fff; }
+.istek .top.isaretli { position: relative; }
+
 /* Tatlı ve içecek simgeleri kendi tabağında; dondurma topu kendi şeklinde. */
 .top[data-tur] {
   box-shadow: none;
@@ -3100,7 +3109,8 @@ html[lang|='pt'] .album-sekme { font-size: 12px; padding: 4px 6px; }
 .takvim-etkinlik img { width: 16px; height: 16px; object-fit: contain; }
 .deneme-tarih-giris { font: inherit; font-size: 13px; padding: 3px 6px; border-radius: 8px; border: 2px solid var(--hat); background: #fff; min-width: 0; flex: 1 1 auto; }
 /* Özel günlerin adları uzun olabilir ("Dünya Kadınlar Günü"): etkinlik penceresinin başlığı biraz küçük, ✕'e binmesin. */
-.etkinlik-kutu > .pencere-baslik { font-size: 17px; padding: 5px 14px 8px; }
+/* Portekizcedeki en uzun adlar ("Dia das Crianças na Turquia") iki satıra iner. */
+.etkinlik-kutu > .pencere-baslik { font-size: 17px; line-height: 1.15; padding: 6px 14px 9px; white-space: normal; text-align: center; width: max-content; max-width: calc(100% - 92px); text-wrap: balance; }
 
 /* ---------- Çıkışa hazırlık (8 Aralık 2026; tasarım belgesi 0.65) ----------
    Ayarlar sade (8 Aralık 2026 ikinci tur): ilk ekranda üç anahtar ve alt sayfaya giden satırlar.
@@ -3131,6 +3141,15 @@ button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
 .ayar-anahtar.acik .anahtar { background: var(--bant); }
 .ayar-anahtar.acik .anahtar::after { transform: translateX(18px); }
 .ayar-git .ayar-satir-ad { flex: 1 1 auto; }
+/* Ses seviyesi çubuğu (22 Aralık 2026; tasarım belgesi 1.03): solu dolu mor, sağı krem; top anahtardaki gibi beyaz. */
+.ayar-seviye { cursor: pointer; }
+.ayar-seviye .ayar-satir-ad { font-size: 15px; flex: none; }
+.ayar-seviye .ayar-deger { width: 40px; text-align: right; }
+.ayar-seviye input { -webkit-appearance: none; appearance: none; flex: 1 1 60px; min-width: 60px; width: 60px; height: 30px; margin: 0; background: none; cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.ayar-seviye input::-webkit-slider-runnable-track { height: 8px; border-radius: 99px; background: linear-gradient(90deg, var(--bant) var(--dolu, 100%), #e6d9c4 0); }
+.ayar-seviye input::-moz-range-track { height: 8px; border-radius: 99px; background: linear-gradient(90deg, var(--bant) var(--dolu, 100%), #e6d9c4 0); }
+.ayar-seviye input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; background: #fff; border: 3px solid var(--bant); box-shadow: 0 1px 2px rgba(40, 14, 60, 0.3); }
+.ayar-seviye input::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 3px solid var(--bant); box-shadow: 0 1px 2px rgba(40, 14, 60, 0.3); }
 .ayar-deger { font-size: 12.5px; font-weight: 600; color: #8b7a66; white-space: nowrap; }
 .ayar-git svg, .ayar-tek svg { flex: none; color: var(--bant); }
 .ayar-tek.secili .ayar-satir-ad { color: var(--bant); }
@@ -3156,7 +3175,7 @@ button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
 .yazi-buyuk .ayar-satir-ad { font-size: 16px; }
 .yazi-buyuk .ayar-secenek { font-size: 14.5px; }
 .yazi-buyuk .ayar-not, .yazi-buyuk .surum-satir, .yazi-buyuk .deneme-satir { font-size: 13.5px; }
-.yazi-buyuk .ayar-anahtar .ayar-satir-ad, .yazi-buyuk .ayar-git .ayar-satir-ad, .yazi-buyuk .ayar-tek .ayar-satir-ad { font-size: 17px; }
+.yazi-buyuk .ayar-anahtar .ayar-satir-ad, .yazi-buyuk .ayar-git .ayar-satir-ad, .yazi-buyuk .ayar-tek .ayar-satir-ad, .yazi-buyuk .ayar-seviye .ayar-satir-ad { font-size: 17px; }
 .yazi-buyuk .ayar-deger { font-size: 14px; }
 .yazi-buyuk .metin-govde h3 { font-size: 16px; }
 .yazi-buyuk .metin-govde p { font-size: 15.5px; }

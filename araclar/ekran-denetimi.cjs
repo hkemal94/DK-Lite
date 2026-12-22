@@ -72,6 +72,8 @@ const gunlukKayit = (gunler, k = kayitKur()) => ({ ...k, 'dk-lite-gunluk-bolum':
 // Aylık tema ve etkinlik: deneme tarihi saklı (yalnız ?denetim adresinde ve deneme modunda okunur; src/tarih.ts).
 const tarihli = (tarih, ek = {}, k = kayitKur({ acik: 30, kadar: 29 })) => ({ ...k, 'dk-lite-deneme-tarih': tarih, ...ek });
 
+const isaretli = (no) => ({ ...kayitKur({ acik: no, kadar: no - 1 }), 'dk-lite-ayarlar': JSON.stringify({ isaretler: true }) });
+
 // Denetlenecek durumlar: [ad, kayıt, yapılacak (sayfada çalışır), bekleme ms]
 const DURUMLAR = [
   ['giris', kayitKur(), null, 600],
@@ -342,6 +344,17 @@ const DURUMLAR = [
   ['etkinlik-pencere-bag-bozumu', tarihli('2027-09-10'), 'o.etkinlikAc()', 600],
   ['takvim-mayis-etkinlikler', tarihli('2027-05-12'), 'o.gunlukTakvimAc()', 600],
   ['oyun-ay-ocak-etkinliksiz', tarihli('2027-01-20'), 'o.bolumBaslat(4)', 2500],
+  // Brezilya'da başka günde kutlanan günlerin uzun Portekizce adları (22 Aralık 2026, tasarım belgesi 1.03).
+  ['etkinlik-pencere-sevgililer', tarihli('2027-02-14'), 'o.etkinlikAc()', 600],
+  ['etkinlik-pencere-babalar', tarihli('2027-06-20'), 'o.etkinlikAc()', 600],
+  ['etkinlik-pencere-19-mayis', tarihli('2027-05-19'), 'o.etkinlikAc()', 600],
+  ['etkinlik-pencere-ogretmenler', tarihli('2027-11-24'), 'o.etkinlikAc()', 600],
+  ['takvim-23-nisan', tarihli('2027-04-23'), 'o.gunlukTakvimAc()', 600],
+  // Renk körlüğü desteği açıkken (22 Aralık 2026, tasarım belgesi 1.03): sütun, bant ve balonda işaretler.
+  ['oyun-1-isaret', isaretli(1), 'o.bolumBaslat(1); setTimeout(() => o.gonder(0), 1500)', 2500],
+  ['oyun-23-isaret', isaretli(23), 'o.bolumBaslat(23); setTimeout(() => o.gonder(0), 1500)', 2500],
+  ['oyun-391-isaret', isaretli(391), "o.bolumBaslat(391); document.querySelector('#tanitim .odul-tamam')?.click(); setTimeout(() => o.gonder(0), 1500)", 2500],
+  ['oyun-511-isaret', isaretli(511), "o.bolumBaslat(511); document.querySelector('#tanitim .odul-tamam')?.click(); setTimeout(() => o.gonder(0), 1500)", 2500],
   ['ayarlar-deneme-tarihi', tarihli('2027-01-15', { 'dk-lite-deneme-modu': '1' }), 'o.ayarlarAc()', 500],
   // 2028 takvimi (8 Aralık 2026): Ramazan Bayramı, Kurban içinde Hıdırellez günü (çakışmada Hıdırellez), Mayıs takvimi.
   ['etkinlik-pencere-ramazan-2028', tarihli('2028-02-26'), 'o.etkinlikAc()', 600],
