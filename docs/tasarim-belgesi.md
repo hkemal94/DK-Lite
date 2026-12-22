@@ -30,6 +30,11 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.02 Maskotun adı: Ada (Kemal, 22 Aralık 2026; öneri, `ajans/magaza-belgeleri`)
+
+- Maskotun adı **Ada**. Kişiliği [Kemal]; karakter kartı Kol'da.
+- Oyun ekranına ad yazılmaz. Oyunda değişen yok.
+
 ### 1.01 İngilizcede tekil / çoğul (22 Aralık 2026; öneri, `ajans/ingilizce-cogul`)
 
 - İngilizcede sayıyla gelen 14 yazı düzeldi: "1 customer(s) are served" yerine "1 customer is served" / "3 customers are served"; "Collect 1 more stars" yerine "Collect 1 more star"; saat, dakika, aşama, puan, hamle, bant yeri ve ürün de öyle. Yöntem 1.00'daki `{0|tekil|çoğul}` (`src/dil.ts`); kod, Türkçe ve Portekizce değişmedi.

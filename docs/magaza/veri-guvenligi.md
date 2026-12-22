@@ -3,18 +3,15 @@
 **TASLAK · Kemal onaylayacak.** Mağazaya henüz girilmedi; formu Kemal (geliştirici hesabından) doldurur.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 8 Aralık 2026 (`ajans/magaza-hazirligi`).
 
-**İki hâl (11 Aralık 2026, `ajans/magaza-play-hazir`):** kapalı teste hangi sürümün gireceği Kemal'de.
-**A = reklamsız 1.0** (bu belgenin ilk bölümleri, oyunun bugünkü kodu); **B = ödüllü reklamlı sürüm** (en altta
-"B · ödüllü reklamlı sürüm"; henüz yazılmadı, reklam ağı `[Kemal seçer]`). Öbür beyanlar: `play-console-beyanlari.md`.
+**Play formu bu belgeden doldurulmaz** (22 Aralık 2026). Kemal 14 Aralık'ta ödüllü reklamlı sürümü (B, AdMob) seçti; girilecek
+cevaplar `veri-guvenligi-reklamli.md`'de. Bu belge **A = reklamsız sürümü** (bugün yalnız web) anlatır. Öbür beyanlar: `play-console-beyanlari.md`.
 
-A'nın cevapları oyunun bugünkü koduna göredir (sürüm 1.0, web). Kaynak: `docs/cikis-hazirlik.json` → "veriler"
+A'nın cevapları web sürümüne göredir (sürüm 1.0). Kaynak: `docs/cikis-hazirlik.json` → "veriler"
 ve kodun kendisi (`src/kayit.ts`, `can.ts`, `koleksiyon.ts`, `yardim.ts`, `dil.ts`, `deneme.ts`, `tarih.ts`).
-Kısaca: **oyun hiçbir veriyi telefondan dışarı göndermez.** Kayıtlar yalnız telefonun kendi
+Kısaca: **web sürümü hiçbir veriyi telefondan dışarı göndermez.** Kayıtlar yalnız telefonun kendi
 belleğinde (tarayıcının yerel kaydı) durur; hesap, analitik, reklam, ödeme, dış istek yok.
 
-> **Önemli uyarı:** Mağaza sürümü henüz paketlenmedi (web oyunu uygulama kabına konmadı). Paketleme
-> sırasında eklenecek her araç (ör. kabın kendi kütüphaneleri, çökme raporu, reklam, satın alma) bu
-> cevapları değiştirir. Paketleme bittiğinde bu belge yeniden denetlenir; ancak ondan sonra forma girilir.
+> **Önemli uyarı:** Buradaki "veri toplanmaz" cevapları mağaza paketi için **geçerli değil**: pakette AdMob var.
 
 ## Oyunun gerçekte tuttuğu ve okuduğu bilgiler
 
@@ -40,7 +37,7 @@ Mağaza sürümünde oyun dosyaları uygulamanın içinde gelirse bu not kalkar;
 | Kullanıcı verilerinin silinmesini isteyebilir mi? | Sorulmaz (veri toplanmıyor) | Kayıtlar telefonda; uygulama silinince ya da uygulamanın verisi temizlenince gider. |
 | Gizlilik politikası adresi (zorunlu) | `https://kems.company/dk-lite/gizlilik/` (İngilizcesi `https://kems.company/en/dk-lite/privacy/`) | Taslak hâliyle yayında (sayfadaki metin Google Play'in ödüllü reklamlı sürümünü anlatır). Hukuki kontrol bitmeden mağazaya gönderilmemeli (veri sorumlusu doldu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company, 14 Aralık 2026). |
 | Hesap oluşturma var mı? | **Hayır** | Hesap yok. |
-| Reklam içeriyor mu? (Uygulama içeriği → Reklamlar) | **Hayır** | Reklam kodu yok. |
+| Reklam içeriyor mu? (Uygulama içeriği → Reklamlar) | **Hayır** | Web sürümünde reklam yok. Mağaza sürümünde (B) **Evet**. |
 | Uygulama içi satın alma | **Yok** | Mağaza ve para oyun içi, yalnız oynayarak kazanılır; gerçek ödeme yok. Gerçek parayla can satışı ileride düşünülüyor (tasarım belgesi 7. bölüm); gelirse bu cevap değişir. |
 
 Play Console'da ayrıca doldurulacak, **Kemal'in kararı** olan yerler (bu belge seçmez):
@@ -61,57 +58,19 @@ Play Console'da ayrıca doldurulacak, **Kemal'in kararı** olan yerler (bu belge
 
 ## Kemal'den beklenen
 
-1. Paketleme yöntemi seçilince bu belgenin yeniden denetlenmesi (yukarıdaki uyarı).
-2. Hedef yaş grubu (Play) ve "Çocuklar için" kategorisi (App Store) kararı.
+1. Reklamlı paket üretilince `veri-guvenligi-reklamli.md`'nin paketteki izinlerle karşılaştırılması.
+2. "Çocuklar için" kategorisi (App Store) kararı. Play'de hedef yaş 13 ve üstü (Kemal, 9 Aralık).
 3. Hukuki metinlerin kontrolü (veri sorumlusu ve destek e-postası 14 Aralık'ta doldu).
 4. Formu kendi hesabından doldurmak (ajans mağaza hesabına girmez, göndermez).
 
 ---
 
-## B · ödüllü reklamlı sürüm (yalnız Kemal B'yi seçerse)
+## B · ödüllü reklamlı sürüm
 
-**Bu sürüm henüz yok.** Oyunda reklam kodu yok, reklam ağı seçilmedi (`[Kemal seçer]`). Aşağıdaki cevaplar ödüllü
-reklam ağlarının genelde beyan ettiği veri türlerine göre hazırlanmış **iskelettir**: ağ seçilince ağın kendi
-"Play veri güvenliği" belgesiyle satır satır karşılaştırılır, fazlası silinir, eksiği eklenir. Google, reklam
-kütüphanesinin topladığı veriyi bildirmekten uygulama sahibini sorumlu tutar (ajansın Play hesabı araştırması).
-Bütün satırlar: Kemal Play Console'da ve ağın belgesinde doğrulamalı.
+Kemal 14 Aralık 2026'da B'yi ve AdMob'u seçti; reklam kodu oyunda (0.81). Forma girilecek cevaplar ayrı belgede:
+**`veri-guvenligi-reklamli.md`**. Buradaki eski B taslağı ağ seçilmeden önceydi, 22 Aralık'ta kalktı (git geçmişinde).
 
-Oyunun kendi tuttuğu bilgiler A ile aynı kalır (telefonda yerel kayıt); değişen tek şey reklam ağının cihazdan
-aldığı bilgidir.
-
-### B · Google Play · "Data safety"
-
-| Soru | Önerilen cevap | Gerekçe |
-|---|---|---|
-| Uygulamanız gerekli kullanıcı verisi türlerinden herhangi birini topluyor ya da paylaşıyor mu? | **Evet** | Reklam ağı reklam göstermek için cihazdan bilgi alır. |
-| Toplanan bütün veriler aktarım sırasında şifreleniyor mu? | **Evet**, ağın belgesi öyle diyorsa | Yaygın reklam ağları şifreli bağlantı kullanır; ağın belgesinden doğrulanır. |
-| Kullanıcı verilerinin silinmesini isteme yolu | Ağın belgesine göre; oyunun kendisi veri toplamadığı için ağın silme yolu ve contact@kems.company yazılır | Ağın belgesinden doğrulanır. |
-| Hesap oluşturma var mı? | **Hayır** | Hesap yok. |
-
-Veri türleri (ağın belgesine göre işaretlenecek adaylar; her biri için "toplanıyor" ve "paylaşılıyor" ayrı sorulur):
-
-| Veri türü | Toplanıyor / paylaşılıyor | Amaç | Zorunlu mu |
-|---|---|---|---|
-| Cihaz veya diğer kimlikler (reklam kimliği) | Ağın belgesine göre | Reklam veya pazarlama; ağ yazıyorsa Analiz, Dolandırıcılığı önleme | Ağın belgesine göre (kullanıcı reklam kimliğini sıfırlayabilir ya da silebilir) |
-| Uygulama etkinliği (uygulama etkileşimleri: reklama dokunma, izleme) | Ağın belgesine göre | Reklam veya pazarlama, Analiz | Ağın belgesine göre |
-| Uygulama bilgisi ve performans (kilitlenme günlüğü, tanılama) | Ağın belgesine göre | Analiz, Uygulama işlevi | Ağın belgesine göre |
-| Konum (yaklaşık; bağlantı adresinden çıkarılan) | Ağın belgesine göre | Reklam veya pazarlama | Ağın belgesine göre |
-| Kişisel bilgi (ad, e-posta, telefon), kesin konum, kişiler, fotoğraf, mikrofon, ödeme | **Hayır** | — | — |
-
-Reklam ağı: `[Kemal seçer]`. Ağın panelinde yaş ayarı ve kişiselleştirilmiş reklam ayarı da bu beyanla uyumlu olmalı
-(`play-console-beyanlari.md` → 4 ve 6).
-
-Uygulama içi satın alma B'de de **yok** (yalnız reklam).
-
-### B · Gizlilik politikası ve hukuki metinler
-
-Bugünkü gizlilik, koşullar ve KVKK metni "reklam yok, veri dışarı gitmez" diyor; B'de **yeniden yazılmalı**: reklam
-ağının adı ve gizlilik bağlantısı, reklam kimliği, kişiselleştirilmiş reklamı kapatma yolu. Veri sorumlusu:
-H. Kemal Gündoğdu (Kems Company) · contact@kems.company (Kemal, 14 Aralık 2026). Reklamlı taslaklar hazır (14 Aralık 2026):
-`gizlilik-politikasi-reklamli.md`, `kullanim-kosullari-reklamli.md`, `kvkk-aydinlatma-reklamli.md`; oyuna reklam koduyla girer.
-
-### B · App Store
-
-App Store şimdilik sırada değil. B'ye geçilirse orada da "Data Not Collected" geçersiz olur ve takip izni
-(App Tracking Transparency) sorusu yeniden cevaplanır.
-
+- Reklamlı gizlilik, koşullar ve KVKK metinleri oyunda ve herkese açık sayfalarda (15 Aralık, 0.87); hukuki kontrol bekliyor.
+- Uygulama içi satın alma B'de de **yok** (yalnız reklam).
+- App Store şimdilik sırada değil. Reklamlı sürüm oraya giderse "Data Not Collected" geçersiz olur ve takip izni (App Tracking
+  Transparency) sorusu yeniden cevaplanır.

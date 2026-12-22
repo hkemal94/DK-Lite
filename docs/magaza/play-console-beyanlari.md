@@ -3,13 +3,14 @@
 **TASLAK · Kemal onaylayacak.** Play Console'a hiçbir şey girilmedi; beyanları Kemal kendi hesabından yapar.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 11 Aralık 2026 (`ajans/magaza-play-hazir`). Gece taslağı: Oyun Tasarımcısı.
 
-Kapalı teste hangi sürüm gireceği Kemal'de (soru bekliyor). Her beyan iki hâl için yan yana yazıldı:
+Kemal seçti (14 Aralık 2026): kapalı teste **B** girer,
+ reklam ağı **AdMob**. Reklam kodu oyunda (14 Aralık, 0.81); reklamlı Android paketi henüz üretilmedi, gerçek telefonda denenmedi.
+Forma **B sütunu** girilir; A sütunu geçmiş olarak durur (22 Aralık 2026'da güncellendi):
 
-- **A = reklamsız 1.0.** Oyunun bugünkü kodu. Reklam, hesap, analitik, dış istek yok.
+- **A = reklamsız sürüm.** Web sürümü böyledir: reklam, hesap, analitik, dış istek yok.
 - **B = ödüllü reklamlı sürüm.** Kemal'in 8 Aralık 2026 kararı: ücretsiz, yalnız isteğe bağlı ödüllü reklam,
-  zorunlu reklam yok. **Bu sürüm henüz yazılmadı**: oyunda reklam kodu yok, reklam ağı seçilmedi. B'nin metinleri
-  hazır, ama B seçilirse önce reklamın oyuna konması ve paketlenmesi gerekir (`BENIOKU.md`).
-- Reklam ağı: **[Kemal seçer]**. B'deki ağa bağlı cevaplar ağın kendi belgesine göre son hâlini alır.
+  zorunlu reklam yok. Mağaza paketi (`npm run build:magaza`) böyledir.
+- Reklam ağı: **AdMob** (Google). B'deki cevaplar AdMob'a göredir.
 
 Kural: **"Kemal Play Console'da doğrulamalı"** yazan satır Google'ın kuralından ya da Play Console'un
 sorusundan söz eder; bilgiden yazıldı, Play Console'a girilip denenmedi. Google listeyi ve soruları değiştirebilir.
@@ -27,7 +28,7 @@ Google, hedef kitle beyanından önce **reklam beyanı, uygulama erişimi ve giz
 | | A · reklamsız | B · ödüllü reklamlı |
 |---|---|---|
 | Adres | `https://kems.company/dk-lite/gizlilik/` (İngilizcesi `https://kems.company/en/dk-lite/privacy/`) | Aynı adres; sayfadaki metin reklamlı taslak (hukuki kontrol bekliyor). 22 Aralık'ta açıldı. |
-| Göndermeden önce | Hukuki kontrol (veri sorumlusu doldu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company) | Aynısı, artı reklamlı metin ve `[Kemal seçer]` reklam ağının adı |
+| Göndermeden önce | Hukuki kontrol (veri sorumlusu doldu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company) | Aynısı, artı reklamlı metnin hukuki kontrolü (AdMob metinde yazıyor; 15 Aralık, 0.87) |
 
 ## 2. Uygulama erişimi
 
@@ -51,9 +52,9 @@ Android 13 ve sonrasını hedefleyen uygulamada sorulur. Kemal Play Console'da d
 
 | | A · reklamsız | B · ödüllü reklamlı |
 |---|---|---|
-| "Uygulamanız reklam kimliğini kullanıyor mu?" | **Hayır** | **Evet** (ödüllü reklam ağları genelde kullanır; kesin cevap `[Kemal seçer]` ağın belgesine göre) |
-| Amaç (Evet denince) | Sorulmaz | **Reklam veya pazarlama**; ağ belgesinde yazıyorsa ayrıca **Analiz** ve **Dolandırıcılığı önleme, güvenlik**. Ağın belgesinden işaretlenir. Kemal Play Console'da doğrulamalı. |
-| Pakette | Reklam kimliği izni olmamalı (paketlemede bakılır) | Paket reklam kimliği iznini taşır (ağın kütüphanesi ekler; paketlemede bakılır) |
+| "Uygulamanız reklam kimliğini kullanıyor mu?" | **Hayır** | **Evet** (AdMob kullanır; Google'ın sayfası, 22 Aralık 2026'da okundu) |
+| Amaç (Evet denince) | Sorulmaz | **Reklam veya pazarlama**, **Analiz**, **Dolandırıcılığı önleme, güvenlik** (Google'ın sayfası üçünü de yazar). Kemal Play Console'da doğrulamalı. |
+| Pakette | Reklam kimliği izni olmamalı (paketlemede bakılır) | Paket reklam kimliği iznini taşır (AdMob kütüphanesi ekler; paketlemede bakılır) |
 
 ## 5. İçerik derecelendirmesi (yaş anketi)
 
@@ -72,13 +73,13 @@ Kaynak: Kemal 9 Aralık 2026'da ödüllü reklam raporunu önerildiği gibi onay
 | Hedef yaş grupları | **13–15, 16–17, 18 ve üstü** | **13–15, 16–17, 18 ve üstü** |
 | 12 ve altı | İşaretlenmez | İşaretlenmez. İşaretlenirse reklam yalnız Google'ın Aileler için onayladığı ağlardan gelebilir ve ek kurallar gelir. Kemal Play Console'da doğrulamalı. |
 | "Mağaza girişi çocukların ilgisini istemeden çekebilir mi?" | Önerilen: **Hayır**. Not: çizgi film tarzı dondurma dükkânı. Google aksini düşünürse Aileler kurallarını isteyebilir. Kemal Play Console'da doğrulamalı. | Aynı öneri ve aynı not; reklamlı hâlde Google'ın kararı daha önemli, çünkü reklam ağının ayarı ona göre değişir |
-| Reklam ağının yaş ayarı | Yok | Ağın panelinde içerik sınıfı 13+ uygun seviyeye ayarlanır (`[Kemal seçer]` ağ). Kemal Play Console'da ve ağın panelinde doğrulamalı. |
+| Reklam ağının yaş ayarı | Yok | En yüksek reklam içerik sınıfı **PG** (Kemal, 14 Aralık); oyunun kodunda da PG istenir. AdMob panelindeki hâli orada doğrulanmalı. |
 
 ## 7. Veri güvenliği
 
 | | A · reklamsız | B · ödüllü reklamlı |
 |---|---|---|
-| Cevaplar | `veri-guvenligi.md` → "A": **veri toplanmaz** | `veri-guvenligi.md` → "B": **veri toplanır ve paylaşılır** (reklam ağı üzerinden) |
+| Cevaplar | `veri-guvenligi.md` → "A": **veri toplanmaz** | `veri-guvenligi-reklamli.md`: **veri toplanır ve paylaşılır** (AdMob üzerinden) |
 
 ## 8. Haber uygulaması mı
 
@@ -124,4 +125,4 @@ ve adresi mağazada herkese açık görünür**; posta kutusu adresi kabul edilm
 
 ## Ne denenmedi
 
-Play Console'a girilmedi. Seçeneklerin Türkçe adları ve sırası bilgiden yazıldı. B'nin oyun tarafı yok.
+Play Console'a girilmedi. Seçeneklerin Türkçe adları ve sırası bilgiden yazıldı. Reklamlı Android paketi üretilmedi, telefonda denenmedi.
