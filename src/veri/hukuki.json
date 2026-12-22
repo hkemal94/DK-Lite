@@ -1081,7 +1081,9 @@
       "baslik": "Yazılım",
       "paragraflar": [
        "Vite · MIT Lisansı",
-       "TypeScript · Apache Lisansı 2.0"
+       "TypeScript · Apache Lisansı 2.0",
+       "Capacitor (@capacitor/core, @capacitor/android, @capacitor/app) · MIT Lisansı",
+       "Capacitor AdMob eklentisi (@capacitor-community/admob; yalnız Google Play sürümünde) · MIT Lisansı"
       ]
      },
      {
@@ -1122,7 +1124,9 @@
       "baslik": "Software",
       "paragraflar": [
        "Vite · MIT License",
-       "TypeScript · Apache License 2.0"
+       "TypeScript · Apache License 2.0",
+       "Capacitor (@capacitor/core, @capacitor/android, @capacitor/app) · MIT License",
+       "Capacitor AdMob plugin (@capacitor-community/admob; Google Play version only) · MIT License"
       ]
      },
      {
@@ -1163,7 +1167,9 @@
       "baslik": "Software",
       "paragraflar": [
        "Vite · Licença MIT",
-       "TypeScript · Licença Apache 2.0"
+       "TypeScript · Licença Apache 2.0",
+       "Capacitor (@capacitor/core, @capacitor/android, @capacitor/app) · Licença MIT",
+       "Plugin AdMob do Capacitor (@capacitor-community/admob; somente na versão do Google Play) · Licença MIT"
       ]
      },
      {

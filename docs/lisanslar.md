@@ -71,9 +71,23 @@ Kullanılmayan Canva çizimleri (oyunda yok): ilk Türk kahvesi (süslü fincan,
 |---|---|---|
 | Vite | Oyunu derleyen araç; oyunun içine yalnız küçük yükleme kodu girer | MIT |
 | TypeScript | Kodun yazıldığı dil; oyunun içine girmez | Apache 2.0 |
+| `@capacitor/core` 9.2.0 | Capacitor'ın çekirdeği: oyunun web kodunu Android uygulamasına bağlar (14 Aralık 2026, tasarım belgesi 0.80) | MIT |
+| `@capacitor/android` 9.2.0 | Play paketinin Android kabuğu (`android/` klasörü) | MIT |
 | `@capacitor/app` 9.0.2 | Yalnız Play paketinde: telefonun geri tuşu ve girişte "Evet" ile uygulamayı kapatma (16 Aralık 2026, tasarım belgesi 0.94) | MIT |
+| `@capacitor-community/admob` 9.0.1 | Yalnız Play paketinde: ödüllü reklam ve Google'ın onay aracı (UMP) (14 Aralık 2026, tasarım belgesi 0.81) | MIT |
+| `@capacitor/cli` 9.2.0 | Android paketini hazırlayan araç; oyunun içine girmez | MIT |
 
-Oyunda başka kütüphane yok (8 Aralık 2026, `package.json`).
+Lisans türleri paketlerin kendi `package.json` ve `LICENSE` dosyalarından (22 Aralık 2026). Capacitor paketlerinin
+telif sahibi Ionic (Drifty Co.), AdMob eklentisininki Capacitor Community.
+
+AdMob eklentisi Play paketine Google'ın iki Android kütüphanesini de getirir: Google Mobile Ads SDK
+(`com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk`) ve User Messaging Platform
+(`com.google.android.ump:user-messaging-platform`). Bunlar açık kaynak değil, Google'ın kendi koşullarıyla
+kullanılır; koşulların tam adı ve oyundaki listeye girip girmeyeceği hukuki kontrolde bakılacak (oyundaki listede yok).
+
+Oyunda başka kütüphane yok (22 Aralık 2026, `package.json`: yukarıdakiler ve yazı tipi paketi `@fontsource/poppins`).
+Oyundaki liste (Ayarlar → Hakkında → Lisanslar ve emeği geçenler → Yazılım) Capacitor ve AdMob eklentisi satırlarıyla
+güncel (TR, EN, PT).
 
 ## Sesler
 
