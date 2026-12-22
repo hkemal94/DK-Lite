@@ -1,5 +1,8 @@
 # DK Lite · Yol haritası
 
+**Kısaca:** Oyun web'de baştan sona oynanıyor; Google Play'e çıkış için son hazırlıklar yapılıyor.  
+**Sırada:** Arka müzik seçilecek; sonra oyun Google Play'de önce küçük bir grupla denenecek.
+
 Yazan: Oyun Şefi (Kems Ajans). Onay Kemal'in. KKM'nin oyun sayfası bu
 dosyayı okur. Kararların ayrıntısı tasarım belgesinde: `docs/tasarim-belgesi.md`.
 
