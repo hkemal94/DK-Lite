@@ -30,6 +30,11 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.08 Bekleyen bölüm varken dil; duraklatınca seri afişi (22 Aralık 2026; öneri, `ajans/dil-devam-afis`)
+
+- **Dil:** ana sayfada "Devam Et" ile bekleyen bölüm varken dil değişirse önce sorulur: "Yarım kalan bölümün silinir. Can ve seri gitmez." Vazgeç / Değiştir. Dil için oyun yeniden açılıyor; süren bölümün kaydedilip geri kurulması bölüm kurallarının hepsine dokunurdu, bu yüzden soru seçildi. Bekleyen bölüm yoksa eskisi gibi hemen değişir.
+- **Galibiyet serisi afişi:** bölümün ilk iki saniyesinde duraklatınca menünün üstünde kalıyordu; artık duraklatınca kalkar.
+
 ### 1.07 Duraklatmada Ayarlar (Kemal, 22 Aralık 2026; öneri, `ajans/duraklat-ayarlar`)
 
 - Kemal (telefon denemesi): "oyunun pause menüsünde ayarlar yok." Duraklatma menüsüne **Ayarlar** düğmesi geldi; giriş ekranındaki aynı ekranı açar. Oyun duraklı kalır, saat ilerlemez; ✕ ya da telefonun geri tuşu duraklatma menüsüne döner, oradan geri tuşu eskisi gibi oyunu sürdürür. Bölüm, can, seri ve Sürekli Mod etkilenmez.

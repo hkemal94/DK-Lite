@@ -16,6 +16,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 22 Aralık (öneri; `ajans/dil-devam-afis`; tasarım belgesi 1.08): **İki eski hata.** Ana sayfada bekleyen bölüm varken dil değişince önce "Yarım kalan bölümün silinir" diye sorar. Bölümün başında duraklatınca galibiyet serisi afişi menünün üstünde kalmaz. Gerçek telefonda denenmedi.
 - 22 Aralık (öneri; `ajans/duraklat-ayarlar`; tasarım belgesi 1.07): **Duraklatma menüsünde Ayarlar** (Kemal). Giriş ekranındaki aynı ekran; oyun duraklı kalır, kapanınca menüye dönülür. Dil duraklatmada görünmez (bölüm silinirdi). Gerçek telefonda denenmedi.
 - 22 Aralık: **Android telefonda denendi (Kemal, 22 Aralık):** titreşim çalışıyor; müzik uygulamasındaki şarkı oyuna dönünce durmuyor.
 - 22 Aralık (öneri; `ajans/hukuki-ic-notlar`; tasarım belgesi 1.06): **Hukuki metinlerdeki iç notlar oyuncuya görünmüyor.** Köşeli hukukçu notları ekrandan çıktı, sorular `docs/hukuki-kontrol.md`'de. Belli olmayan yerlerde metin açıkça "henüz belirlenmedi" der; TASLAK işareti durur. Köşeli not yeniden girerse derleme durur.
