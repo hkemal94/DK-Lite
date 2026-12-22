@@ -91,8 +91,25 @@ güncel (TR, EN, PT).
 
 ## Sesler
 
-Oyun sessiz (tasarım belgesi 0.64). Ses altyapısı hazır (`src/ses.ts`, 0.65); dosya listeleri boş. Ses eklenince
-kaynağı Kemal'e sorulur ve buraya yazılır: dosya, ne, kaynak bağlantısı, lisans.
+Dokuz ses (22 Aralık 2026, Kemal seçti; tasarım belgesi 0.99). Hepsi Freesound'dan; kırpıldı, tizi ve gürültüsü
+yumuşatıldı, hafif oda yankısı eklendi (değiştirilmiş kopya). Lisanslar 22 Aralık 2026'da Freesound sayfalarından
+okundu. Atıf gereken üç ses oyunda Hakkında → Lisanslar → Sesler'de yazar, eser, bağlantı ve lisansla yazılı (TR, EN, PT).
+Kadın memnun ve iki çocuk sesi Freesound'daki eserin stendhal oyununun deposundaki (`arianne/stendhal`) kopyasından alındı;
+çocuk sesleri orada CC BY 3.0, Freesound'da bugün CC BY 4.0 görünüyor, atıfta 4.0 yazıldı.
+
+| Dosya | Ne | Eser · yazar | Kaynak | Lisans |
+|---|---|---|---|---|
+| `public/sesler/dokunma.mp3` | Sütuna dokununca | Pop 4 · quatricise | https://freesound.org/people/quatricise/sounds/789793/ | CC0 1.0 |
+| `public/sesler/siparis.mp3` | Sipariş tamamlanınca | Soft-Notifications - Bell - LowDing.mp3 · LegitCheese | https://freesound.org/people/LegitCheese/sounds/571511/ | CC0 1.0 |
+| `public/sesler/kazanma.mp3` | Bölüm kazanılınca | Congrats · Fupicat | https://freesound.org/people/Fupicat/sounds/607207/ | CC0 1.0 |
+| `public/sesler/kadin-memnun.mp3` | Kadın müşteri memnun ayrılırken | FEMALE GIGGLE.wav · Ch0cchi | https://freesound.org/people/Ch0cchi/sounds/15288/ | **CC BY 3.0** (atıf gerekir) |
+| `public/sesler/kadin-gitti.mp3` | Kadın müşteri sıkılıp giderken | defeated sigh.wav · Reitanna | https://freesound.org/people/Reitanna/sounds/252224/ | CC0 1.0 |
+| `public/sesler/erkek-memnun.mp3` | Erkek müşteri memnun ayrılırken | approving hm.wav · trimono | https://freesound.org/people/trimono/sounds/519112/ | CC0 1.0 |
+| `public/sesler/erkek-gitti.mp3` | Erkek müşteri sıkılıp giderken; baştaki 70 ms kısık giriş ayrıca kırpıldı | male_sigh_ML_1 · MLaudio | https://freesound.org/people/MLaudio/sounds/732803/ | CC0 1.0 |
+| `public/sesler/cocuk-memnun.mp3` | Çocuk müşteri memnun ayrılırken | Girl humming.wav · Hawkeye_Sprout | https://freesound.org/people/Hawkeye_Sprout/sounds/469071/ | **CC BY 4.0** (atıf gerekir) |
+| `public/sesler/cocuk-gitti.mp3` | Çocuk müşteri sıkılıp giderken | Child sigh of resgnation.wav · Hawkeye_Sprout | https://freesound.org/people/Hawkeye_Sprout/sounds/469058/ | **CC BY 4.0** (atıf gerekir) |
+
+Müzik yok. Yeni ses eklenince kaynağı Kemal'e sorulur ve buraya yazılır.
 
 ## Ekran görüntüleri
 

@@ -179,19 +179,19 @@
      "id": "muzik",
      "ad": "Müzik",
      "durum": "yarim",
-     "not": "Altyapı ve ayar var (src/ses.ts, tasarım belgesi 0.65, ajans/cikis-hazirligi): müzik kanalı, aç-kapa, seviye; ilk dokunuşta başlar. Müzik dosyası yok (MUZIK_DOSYALARI boş, DENEME): oyun sessiz (0.64). Kaynak Kemal'in"
+     "not": "Müzik yok: Kemal arka müzik istemedi (22 Aralık 2026, tasarım belgesi 0.99). Altyapı ve \"Müzik\" ayarı duruyor (src/ses.ts), bir şey çalmıyor; anahtar kalsın mı Kemal'e soru"
     },
     {
      "id": "dokunmaSesi",
      "ad": "Dokunma / kart sesi",
-     "durum": "yarim",
-     "not": "Olay bağlı (sütuna dokununca efektCal('dokunma')); ses dosyası yok (EFEKT_DOSYALARI.dokunma boş, DENEME). Kaynak Kemal'in, lisanslar.md'ye girer"
+     "durum": "var",
+     "not": "Sütuna dokununca public/sesler/dokunma.mp3 (Kemal seçti, 22 Aralık 2026; tasarım belgesi 0.99, ajans/sesler-ve-fis-notu). Kaynak docs/lisanslar.md. Gerçek telefonda denenmedi"
     },
     {
      "id": "kazanmaSesi",
      "ad": "Kazanma / ödül sesi",
-     "durum": "yarim",
-     "not": "Olay bağlı (bölüm kazanılınca efektCal('kazanma')); ses dosyası yok (EFEKT_DOSYALARI.kazanma boş, DENEME). Eşleşme sesi de bağlı (müşteri tamamlanınca)"
+     "durum": "var",
+     "not": "Bölüm kazanılınca kazanma.mp3, sipariş dolunca siparis.mp3; kadın, erkek, çocuk müşteri memnun ayrılırken ve sıkılıp giderken kendi sesi (Kemal seçti, 22 Aralık 2026; tasarım belgesi 0.99). Gerçek telefonda denenmedi"
     },
     {
      "id": "ayarMuzikEfektAyri",
@@ -203,7 +203,7 @@
      "id": "sesSeviyesi",
      "ad": "Ses seviyesi",
      "durum": "yarim",
-     "not": "Altyapı var (src/ses.ts ortak seviye; dk-lite-ayarlar sesSeviyesi, varsayılan 100), ama kaydırma çubuğu Ayarlar'dan kalktı (Kemal, 8 Aralık: menü sade; ses dosyası yok). Ses dosyaları gelince geri gelir (tasarım belgesi 0.65)"
+     "not": "Altyapı var (src/ses.ts ortak seviye; dk-lite-ayarlar sesSeviyesi, varsayılan 100), kaydırma çubuğu Ayarlar'da yok (Kemal, 8 Aralık: menü sade). Ses dosyaları 22 Aralık'ta geldi (0.99); çubuk geri gelsin mi Kemal'e soru"
     }
    ]
   },
@@ -329,7 +329,7 @@
      "id": "lisanslarEmegiGecenler",
      "ad": "Lisanslar ve emeği geçenler",
      "durum": "yarim",
-     "not": "Oyunda Ayarlar → Hakkında → Lisanslar ve emeği geçenler: Poppins OFL, Canva yapay zekâ çizimleri notu, pullar (yapay zekâ taslağı), logolar ve ikon Kems Company, Vite MIT, TypeScript Apache 2.0, ses yok. Eksik: emeği geçen kişiler [Kemal: emeği geçenler]; Canva yapay zekâ içerik koşullarının mağazada geçerliliği doğrulanmadı. 8 Aralık karşılaştırması (0.66): oyundaki liste docs/lisanslar.md ile aynı, eksik paket ya da yazı tipi yok; belgede kayıtsız dondurmaci-bas.webp eklendi"
+     "not": "Oyunda Ayarlar → Hakkında → Lisanslar ve emeği geçenler: Poppins OFL, Canva yapay zekâ çizimleri notu, pullar (yapay zekâ taslağı), logolar ve ikon Kems Company, Vite MIT, TypeScript Apache 2.0, sesler (Freesound, CC BY ve CC0). Eksik: emeği geçen kişiler [Kemal: emeği geçenler]; Canva yapay zekâ içerik koşullarının mağazada geçerliliği doğrulanmadı. 8 Aralık karşılaştırması (0.66): oyundaki liste docs/lisanslar.md ile aynı, eksik paket ya da yazı tipi yok; belgede kayıtsız dondurmaci-bas.webp eklendi"
     }
    ]
   },

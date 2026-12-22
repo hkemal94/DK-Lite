@@ -3314,6 +3314,10 @@ button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
 .sonuc-uc.tutmadi { background: #f8dcd8; color: #a92e28; }
 .sonuc-puan.uc-yildizli { flex-wrap: wrap; row-gap: 2px; }
 .sonuc-puan.uc-yildizli .sonuc-uc { min-width: 0; }
+/* Sınırın hemen altında "seri puanı dahil" (Kemal, 22 Aralık 2026; tasarım belgesi 0.99). */
+.sonuc-uc-grup { display: flex; flex-direction: column; align-items: center; gap: 1px; align-self: center; min-width: 0; }
+.sonuc-uc-not { font-size: 11px; font-weight: 600; line-height: 1.25; color: #6b4a2a; text-align: center; }
+.yazi-buyuk .sonuc-uc-not { font-size: 12.5px; }
 .yazi-buyuk .sonuc-uc { font-size: 13px; line-height: 21px; }
 .uc-yildiz-kisa {
   width: 100%;

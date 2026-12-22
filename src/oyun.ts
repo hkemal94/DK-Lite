@@ -20,6 +20,7 @@ import {
   bagliSutunMusteri,
   BAGLI_SUTUN_BOLUMU,
   kilitliBantYeri,
+  KISI_SESI,
   KISI_YAS,
   CAN_FIYATI,
   KOSTUMLER,
@@ -117,7 +118,7 @@ import {
 import { etkinlikBittiMi, etkinlikKazanildi, etkinlikKazanilan } from './etkinlik';
 import { taklitTarih, taklitTarihAyarla } from './tarih';
 import { urunSimgesi } from './urunSimgesi';
-import { efektCal, geriBildirim, muzikGuncelle, sesAyarlariniBagla, titret } from './ses';
+import { efektCal, geriBildirim, musteriSesi, muzikGuncelle, sesAyarlariniBagla, titret } from './ses';
 import { gorunumUygula } from './gorunum';
 import { DESTEK_EPOSTASI, hukukiSayfa, HUKUKI_SAYFALAR, type HukukiSayfaId } from './hukuki';
 import { ayarOku, ayarYaz, bolumKazanildi, hepsiBitti, kayitOku, nasilGosterildi, nasilGosterildiMi, ogreticiBitti, ogreticiBittiMi, sonsuzKazanildi, sonsuzOku, sonsuzSeriBitti, type Ayarlar, type Kayit } from './kayit';
@@ -180,6 +181,8 @@ const MUSTERI_RESIMLERI = MUSTERI_RENKLERI.flatMap((renk) =>
 );
 // Parça parça renk ve desenler (Kemal: "Desenler ve renkler"; araclar/musteri_desen.py üretir).
 MUSTERI_RESIMLERI.push(...DESENLI_MUSTERILER.map((d) => `gorseller/musteriler/${d}`));
+// Resimdeki kişinin sesi (dosya adındaki numaradan; renk ve desen çeşitleri aynı kişi).
+const kisiSesi = (yol: string) => KISI_SESI[Number(yol.match(/musteri-(\d+)/)?.[1])];
 // Müşteri resimlerinin önceden yüklenmesi (16 Aralık 2026, iPhone denemesi: balon ve sabır çubuğu çıktı, müşteri
 // geç geldi; tasarım belgesi 0.96). Önceden her resim müşteri gelince indiriliyordu; yavaş bağlantıda balon önce,
 // kişi saniyeler sonra görünüyordu. Oyun açılınca resimler arka planda dörder dörder yüklenir; gelen müşteriye
@@ -3136,7 +3139,7 @@ export class Oyun {
     }
     if (!this.hamleVarMi()) return;
     this.hamle++;
-    // Dondurmacı kısa bir tepki verir; dokunma titreşimsiz (Kemal, 8 Aralık 2026), ses dosya gelince çalar.
+    // Dondurmacı kısa bir tepki verir; dokunma titreşimsiz (Kemal, 8 Aralık 2026), yalnız ses.
     this.dondurmaciEl.classList.remove('tepki');
     void this.dondurmaciEl.offsetWidth;
     this.dondurmaciEl.classList.add('tepki');
@@ -3356,7 +3359,7 @@ export class Oyun {
               my.durum = 'bitti';
               my.bittigiAn = an;
               this.karsilanan++;
-              // Eşleşme: sipariş tamamen doldu (bütün parçalar 0); ses (dosya gelince) ve ayarda açıksa kısa titreşim.
+              // Eşleşme: sipariş tamamen doldu (bütün parçalar 0); ses ve ayarda açıksa kısa titreşim.
               // Kısmi teslimde buraya gelinmez; müşteri 'bitti' olduğu için ikinci kez de çalmaz (Kemal, 8 Aralık 2026).
               geriBildirim('eslesme');
               // İsteği tamam: başının üstünde kalp.
@@ -3433,6 +3436,7 @@ export class Oyun {
       if (oran <= 0) {
         my.durum = 'gitti';
         my.bittigiAn = an;
+        musteriSesi(kisiSesi(my.resim), 'gitti');
         this.kacan++;
         const mp = y.musteriNoktalari[m];
         this.ucanYazi(mp.x, mp.y + 24, UZGUN_SVG, 'ucan-uzgun');
@@ -3444,6 +3448,8 @@ export class Oyun {
     for (let m = 0; m < this.musteriYerleri.length; m++) {
       const my = this.musteriYerleri[m];
       if (my && (my.durum === 'bitti' || my.durum === 'gitti') && an - my.bittigiAn >= GIDIS_MS) {
+        // Memnun ayrılan müşterinin sesi (son müşteride kazanma sesi onun yerine geçer).
+        if (my.durum === 'bitti') musteriSesi(kisiSesi(my.resim), 'memnun');
         this.musteriYerleri[m] = null;
         this.gelisAnlari[m] = an + gelisBeklemesi();
         musteriDegisti = true;
@@ -3531,7 +3537,7 @@ export class Oyun {
     this.sonEl.innerHTML = '';
     const kazandi = sonuc === 'kazandin';
     const no = this.bolum.no;
-    // Kazanma: ses (dosya gelince) ve ayarda açıksa kutlama titreşimi (onaylı, Kemal 8 Aralık 2026). Kayıpta titreşim yok.
+    // Kazanma: ses ve ayarda açıksa kutlama titreşimi (onaylı, Kemal 8 Aralık 2026). Kayıpta titreşim yok.
     if (kazandi) geriBildirim('kazanma');
     // Sonsuz bölüm (tasarım belgesi 0.50): no aşamadır; numaralı kayda, yıldız parasına ve kilide girmez.
     const sonsuz = this.sonsuz;
@@ -3677,7 +3683,17 @@ export class Oyun {
     const puanUc = ucYildiz(`≥ ${sinir.puan}`, this.puanYildizi() >= YILDIZ_ESIKLERI.length, `${t('Puan')} ≥ ${sinir.puan}`);
     if (puanUc) {
       puanKutu.classList.add('uc-yildizli');
-      puanKutu.appendChild(puanUc);
+      const grup = document.createElement('span');
+      grup.className = 'sonuc-uc-grup';
+      grup.appendChild(puanUc);
+      // Sınır kazanılan seri puanını da içerir, bölüm başındakinden büyük çıkar: kısa not (Kemal, 22 Aralık 2026; 0.99).
+      if (this.seriPuani > 0) {
+        const not = document.createElement('span');
+        not.className = 'sonuc-uc-not';
+        not.textContent = t('seri puanı dahil');
+        grup.appendChild(not);
+      }
+      puanKutu.appendChild(grup);
     }
     // Satılan ürünler: simge ve adet, tek sıra.
     const urunler = document.createElement('div');
