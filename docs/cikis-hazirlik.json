@@ -29,7 +29,7 @@
    "oyun-ici": {
     "durum": "taslak",
     "kanit": "docs/cikis-hazirlik.json",
-    "not": "Menü, titreşim, yazı boyu, dil, yerel kayıt var; efekt sesleri, ses seviyesi ve renk körlüğü desteği de var (22 Aralık 2026); müzik yok (Kemal istemedi), bulut kaydı yok. Dil: Türkçe, İngilizce ve Portekizce (Brezilya) taslak (#117, https://github.com/hkemal94/DK-Lite/pull/117)."
+    "not": "Menü, titreşim, yazı boyu, dil, yerel kayıt var; efekt sesleri, ses seviyesi ve renk körlüğü desteği de var (22 Aralık 2026); arka müzik eklenecek (Kemal, 22 Aralık; adaylar Kemal'de), bulut kaydı yok. Dil: Türkçe, İngilizce ve Portekizce (Brezilya) taslak (#117, https://github.com/hkemal94/DK-Lite/pull/117)."
    },
    "reklam-oyunda": {
     "durum": "taslak",

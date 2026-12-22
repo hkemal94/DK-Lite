@@ -539,8 +539,7 @@ Açık:
 - Etkinliğin kostüm ödülü için çizim (0.63).
 - Gerçek parayla can satışı: fiyat, paket, mağaza (yayın döneminde).
 - "3 yıldız için" afişinin süresi: 3,5 sn (0.98; yalnız gösterim süresi).
-- Ayarlar'daki "Müzik" anahtarı bir şey çalmıyor (0.99): dursun mu, kalksın mı.
-- Müşteri 17 erkek, 19 kadın sesiyle (0.99; ekip resme bakarak koydu): uygun mu.
+- Arka müzik: ufak, sakin bir müzik eklenecek, "Müzik" anahtarı kalır (Kemal, 22 Aralık). Üç aday Kemal'de; seçilince ayrı PR.
 - Açıklama, fikir notları, karakter adları, ürün adları; müzik.
 - Google Play (14 Aralık'ta kapandı: kapalı teste ödüllü reklamlı sürüm, kategori Bulmaca, ağ AdMob, dört ödül, PG, app-ads.txt kems.company'de, veri sorumlusu H. Kemal Gündoğdu (Kems Company)). AdMob kuruldu (14 Aralık; bireysel hesap, uygulama ve dört ödüllü birim; kimlikler `docs/magaza/admob-adimlari.md`). AdMob ödeme profili tamamlandı, hesap onaylandı (15 Aralık); kalan: uygulama Play'de yayınlanınca AdMob'da mağaza bağlantısı. Açık: DENEME sınırların onayı; Türkiye'de reklam onayı ve metinlerin hukuki kontrolü; reklam kodu 14 Aralık'ta öneri PR'ında (0.81); telefonda test reklamlarıyla deneme; AB onayını reddeden oyuncuda düğmenin davranışı.
 - Mağaza taslakları (0.67, `docs/magaza/`): açıklamanın onayı ve App Store alt başlık, anahtar kelimeler, kategori; hedef yaş grubu / çocuklar kategorisi; "Sade Meyhane" adının yaş anketinde beyanı; Play öne çıkan görseli.
