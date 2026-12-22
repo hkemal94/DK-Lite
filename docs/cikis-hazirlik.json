@@ -179,7 +179,7 @@
      "id": "muzik",
      "ad": "Müzik",
      "durum": "var",
-     "not": "İki parça sırayla (Kemal seçti, 22 Aralık 2026; tasarım belgesi 1.09, ajans/arka-muzik; src/muzik.ts). CC0, kaynak docs/lisanslar.md. Kulakla dinlenmedi, gerçek telefonda denenmedi"
+     "not": "İki parça sırayla (Kemal seçti, 22 Aralık 2026; tasarım belgesi 1.09, ajans/arka-muzik; src/muzik.ts). CC0, kaynak docs/lisanslar.md. Kemal dinledi (22 Aralık 2026): biraz daha kısık istedi, 6 dB indi (ajans/muzik-kisik)"
     },
     {
      "id": "dokunmaSesi",
