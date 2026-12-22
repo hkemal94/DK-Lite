@@ -34,7 +34,7 @@ istiyor; bu yüzden 9 seçildi (8'de kalınsaydı eklentinin eski 8.x sürümü 
 | Açılış ekranı | Mor zemin (`#4E2470`, web bildirgesindeki renk) ve ortada ikon | `res/values/styles.xml`, `res/drawable*/splash.png` |
 | En düşük Android | 8.0 (API 26; Capacitor 9'un alt sınırı) | `android/variables.gradle` |
 | Hedef Android | API 37 | `android/variables.gradle` |
-| İzin | Yalnız internet (Capacitor'ın varsayılanı; reklam için de gerekecek) | `AndroidManifest.xml` |
+| İzin | İnternet ve titreşim (`VIBRATE`; 22 Aralık 2026). İkisi de oyuncuya sormadan verilir. Reklam eklentisi kendi izinlerini ayrıca ekler (reklam kimliği gibi) | `AndroidManifest.xml` |
 
 Not: oyunun sayfası `viewport-fit=cover` kullanıyor; çentikli (kameralı) telefonlarda üst şeridin bir kısmı çentiğin
 altına gelebilir. Telefonda denenince bakılır; gerekirse ayrı küçük iş.
