@@ -779,6 +779,15 @@ export const KISI_YAS: Record<number, YasGrubu> = {
   4: 'yetiskin', 5: 'yetiskin', 8: 'yetiskin', 9: 'yetiskin', 12: 'yetiskin',
   2: 'yasli', 6: 'yasli', 15: 'yasli', 18: 'yasli', 21: 'yasli',
 };
+// Müşterinin sesi (Kemal, 22 Aralık 2026; tasarım belgesi 0.99): ayrılırken hangi ses çalar. Kişi numarası resim
+// dosyasındaki numara; renk ve desen çeşitleri aynı kişi. KISI_YAS'tan ayrı: 10 ve 13 isteklerde genç, seste çocuk.
+// 17 ve 19 resme bakılarak kondu (ekip). Listede olmayan kişide yalnız sipariş sesi çalar.
+export type KisiSesi = 'kadin' | 'erkek' | 'cocuk';
+export const KISI_SESI: Record<number, KisiSesi> = {
+  3: 'cocuk', 7: 'cocuk', 10: 'cocuk', 13: 'cocuk', 14: 'cocuk', 20: 'cocuk',
+  1: 'kadin', 4: 'kadin', 6: 'kadin', 9: 'kadin', 11: 'kadin', 12: 'kadin', 16: 'kadin', 18: 'kadin', 19: 'kadin', 21: 'kadin',
+  2: 'erkek', 5: 'erkek', 8: 'erkek', 15: 'erkek', 17: 'erkek',
+};
 export const YAS_SEVDIKLERI: Record<YasGrubu, string[]> = {
   cocuk: ['muzlu-sut', 'pasta', 'kek', 'profiterol'],
   genc: ['gazoz', 'limonata'],

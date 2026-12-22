@@ -72,6 +72,7 @@ export const PT: Record<string, string> = {
   'Giden müşteri yok': 'Nenhum cliente perdido',
   '3 yıldız için {0}: tuttu': 'Para 3 estrelas {0}: cumprido',
   '3 yıldız için {0}: tutmadı': 'Para 3 estrelas {0}: não cumprido',
+  'seri puanı dahil': 'inclui pontos de sequência',
   'Galibiyet serisi': 'Sequência de vitórias',
   '−1 (kalan {0})': '−1 (restam {0})',
   'gitmedi (sınırsız)': 'não perdeu (ilimitado)',

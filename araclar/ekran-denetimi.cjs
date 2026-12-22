@@ -216,6 +216,9 @@ const DURUMLAR = [
   ['oyun-571-giden-buyuk', { ...kayitKur({ acik: 571, kadar: 570 }), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.bolumBaslat(571); document.querySelector('#tanitim .odul-tamam')?.click(); setTimeout(() => { o.kacan = 2; o.sayaclariCiz(); }, 200)", 2500],
   ['oyun-gunluk-giden-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, `o.gunlukBaslat('${bugun()}'); setTimeout(() => { o.kacan = 1; o.sayaclariCiz(); }, 200)`, 2500],
   ['sonuc-yildizsiz', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, "o.bolumBaslat(4); o.kacan = 1; o.hamle = 999; o.puan = o.enYuksekPuan(); o.bitir('yildizsiz')", 1800],
+  // Fişte sınırın altında "seri puanı dahil" (Kemal, 22 Aralık 2026; tasarım belgesi 0.99).
+  ['sonuc-seri-notu', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, "o.bolumBaslat(4); o.seriPuani = 44; o.puan = o.enYuksekPuan() + 44; o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
+  ['sonuc-seri-notu-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, "o.bolumBaslat(4); o.seriPuani = 44; o.puan = o.enYuksekPuan() + 44; o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   ['sonuc-kazandi-giden', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, "o.bolumBaslat(4); o.kacan = 1; o.puan = o.enYuksekPuan(); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   // 3 yıldızın şartları (Kemal, 19 Aralık 2026; tasarım belgesi 0.98): bölüm başında afiş (seri afişi varsa ondan sonra),
   // duraklatmada kısa hâli, fişte her satırın yanında "3★" sınırı ve ✓ / ✗; Normal ve Büyük yazı.
