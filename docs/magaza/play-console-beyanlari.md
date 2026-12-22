@@ -26,7 +26,7 @@ Google, hedef kitle beyanından önce **reklam beyanı, uygulama erişimi ve giz
 
 | | A · reklamsız | B · ödüllü reklamlı |
 |---|---|---|
-| Adres | `https://hkemal94.github.io/DK-Lite/gizlilik.html` | Aynı adres, ama **metin reklamlı hâle göre yeniden yazılmalı** (reklam ağı, reklam kimliği, ağın gizlilik bağlantısı). Bugünkü metin "reklam yok" diyor. |
+| Adres | `https://kems.company/dk-lite/gizlilik/` (İngilizcesi `https://kems.company/en/dk-lite/privacy/`) | Aynı adres; sayfadaki metin reklamlı taslak (hukuki kontrol bekliyor). 22 Aralık'ta açıldı. |
 | Göndermeden önce | Hukuki kontrol (veri sorumlusu doldu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company) | Aynısı, artı reklamlı metin ve `[Kemal seçer]` reklam ağının adı |
 
 ## 2. Uygulama erişimi

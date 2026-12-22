@@ -58,7 +58,7 @@ Her türde Play iki şeyi ayrı sorar: **toplanıyor mu** ve **paylaşılıyor m
 |---|---|
 | Reklamlar | **Evet, uygulamam reklam içeriyor** |
 | Reklam kimliği | **Evet**; amaç Reklam veya pazarlama, Analiz, Dolandırıcılığı önleme ve güvenlik |
-| Gizlilik politikası | `https://hkemal94.github.io/DK-Lite/gizlilik.html`, metin `gizlilik-politikasi-reklamli.md` yayına girdikten sonra |
+| Gizlilik politikası | `https://kems.company/dk-lite/gizlilik/` (İngilizcesi `https://kems.company/en/dk-lite/privacy/`); reklamlı taslak metin orada, hukuki kontrol bekliyor |
 
 Ayrıntı ve sıra: `play-console-beyanlari.md` (B sütunu), `admob-adimlari.md` → 7.
 
