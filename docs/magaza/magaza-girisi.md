@@ -14,14 +14,14 @@ güncellendi; eski dosya geçmiş olarak duruyor, **Play'e bu dosyadakiler giril
 |---|---|---|---|
 | Uygulama adı (TR) | 30 | **Dondurmacı Kızlar Lite** (22) | Taslak ad (Kemal, 9 Aralık); Play'de aynı ad aranmadı |
 | Uygulama adı (EN) | 30 | **DK Lite Ice Cream Puzzle** (24) | Aynı |
-| Uygulama adı (PT-BR) | 30 | `[Kemal]` | Ad Kemal'in; çevrilmedi |
-| Kısa açıklama TR / EN / PT-BR | 80 | Aşağıda (78 / 78 / 72) | Hazır, onay bekliyor (PT-BR 15 Aralık) |
-| Uzun açıklama TR / EN / PT-BR | 4000 | Aşağıda (sayılar tabloda) | Hazır, onay bekliyor (PT-BR 15 Aralık) |
+| Uygulama adı (PT-BR) | 30 | `[Kemal]` | Üç aday aşağıda, "Português (Brasil)"; seçen Kemal |
+| Kısa açıklama TR / EN / PT-BR | 80 | Aşağıda (78 / 78 / 72) | Hazır, onay bekliyor (22 Aralık'ta oyunla karşılaştırıldı) |
+| Uzun açıklama TR / EN / PT-BR | 4000 | Aşağıda (sayılar tabloda) | Hazır, onay bekliyor (22 Aralık'ta oyunla karşılaştırıldı, düzeltildi) |
 | Uygulama simgesi | 512 × 512, 32-bit PNG, kenarsız | `gorseller/google-play-ikon-512/ikon-512.png` | Hazır (köşeler mor dolduruldu; Play kendi yuvarlar) |
 | Öne çıkan görsel | 1024 × 500, JPEG ya da 24-bit PNG | `gorseller/google-play-one-cikan-1024x500.jpg` | Hazır (Kemal 10 Aralık'ta seçti; yazısız) |
-| Telefon ekran görüntüleri TR | 2–8, 9:16 | `gorseller/google-play-1080x1920/tr/` (6) | Hazır (14 Aralık'ta yeniden çekildi) |
-| Telefon ekran görüntüleri EN | 2–8, 9:16 | `gorseller/google-play-1080x1920/en/` (6) | Hazır |
-| Telefon ekran görüntüleri PT-BR | 2–8, 9:16 | Yok | Çekilmedi (ayrı iş); Play çevirisiz sayfada varsayılan dilin görüntülerini gösterir (Kemal Play Console'da doğrulamalı) |
+| Telefon ekran görüntüleri TR | 2–8, 9:16 | `gorseller/google-play-1080x1920/tr/` (6) | Hazır (22 Aralık'ta bugünkü oyunla yeniden çekildi) |
+| Telefon ekran görüntüleri EN | 2–8, 9:16 | `gorseller/google-play-1080x1920/en/` (6) | Hazır (22 Aralık'ta yeniden çekildi) |
+| Telefon ekran görüntüleri PT-BR | 2–8, 9:16 | `gorseller/google-play-1080x1920/pt/` (6) | Hazır (22 Aralık'ta çekildi; TR ve EN ile aynı sahneler) |
 | Tablet ekran görüntüleri | isteğe bağlı | Yok | Gerekmez (yalnız telefon) |
 | Tanıtım videosu (YouTube) | isteğe bağlı | Yok | `[Kemal]` |
 | Uygulama mı, oyun mu / kategori | — | Oyun · **Bulmaca** | Karar (14 Aralık); etiketler `magaza-ayarlari.md` → 2a |
@@ -55,7 +55,7 @@ Nasıl oynanır
 • Bir sütuna dokun: en üstteki dondurma dönen banda gider.
 • Bant döner; istediği ürün önünden geçen müşteri onu alır.
 • Bantta uzun kalan ürün bozulur. Bozulmayı Ayarlar'dan kapatabilir ya da süresini seçebilirsin.
-• Bütün müşterileri karşılayınca bölüm biter; puana, hamleye ve isabete göre en çok 3 yıldız alırsın.
+• Bütün müşterileri karşılayınca bölüm biter; puana, hamleye ve isabete göre en çok 3 yıldız alırsın. Sabrı bitip giden her müşteri 1 yıldız götürür.
 
 Oyunda neler var
 • 600 bölüm, Düzada adasının 20 lokasyonunda. İlk bölüm kısa bir öğreticidir.
@@ -65,7 +65,8 @@ Oyunda neler var
 • Albüm: açılan ürünler, rozetler, lokasyon kartları ve pullar.
 • Mağaza: oyunda kazanılan parayla temalar, dondurmacının kostümleri ve yardımcılar.
 • Aylara göre değişen tema ve özel günlerde kısa etkinlikler.
-• 5 can; can bitince her 30 dakikada 1 can dolar.
+• 5 can; eksilince her 15 dakikada 1 can dolar.
+• Kısa ses efektleri; Ayarlar'dan kapatılabilir.
 • Türkçe, İngilizce ve Portekizce (Brezilya).
 
 Reklam yalnız isteğe bağlıdır: istersen kısa bir reklam izleyip yardımcı, para, can ya da hamlen bitince ek hamle alırsın; zorunlu reklam yok. Hesap yok, gerçek parayla satın alma yok. Oyun ilerlemeni telefonunda saklar; reklam izlediğinde reklam ağı bazı cihaz bilgilerini alır, ayrıntısı gizlilik politikasında.
@@ -93,7 +94,7 @@ How to play
 • Tap a column: its top scoop goes onto the moving belt.
 • The belt turns; a customer takes the item they want as it passes.
 • Items left on the belt too long spoil. You can turn spoiling off or choose its timing in Settings.
-• Serve every customer to finish the level and earn up to 3 stars for score, moves and accuracy.
+• Serve every customer to finish the level and earn up to 3 stars for score, moves and accuracy. Every customer who runs out of patience and leaves takes away 1 star.
 
 What's inside
 • 600 levels across 20 locations on the island of Düzada. The first level is a short tutorial.
@@ -103,7 +104,8 @@ What's inside
 • Album: unlocked products, badges, location cards and stamps.
 • Shop: themes, outfits for the shop assistant and helpers, bought with coins earned in play.
 • A theme that changes with the month, and short events on special days.
-• 5 lives; when they run out, 1 life refills every 30 minutes.
+• 5 lives; when you lose some, 1 life refills every 15 minutes.
+• Short sound effects; you can turn them off in Settings.
 • Turkish, English and Portuguese (Brazil).
 
 Ads are optional: if you like, watch a short ad for a helper, coins, a life or extra moves when you run out; there are no forced ads. No account, no real-money purchases. The game keeps your progress on your phone; when you watch an ad, the ad network receives some device information, as explained in the privacy policy.
@@ -121,6 +123,14 @@ Play'de "Çeviri ekle → Portekizce (Brezilya) pt-BR" ile girilir.
 **Nome do app:** `[Kemal]` (mağaza adı Kemal'in kararı; TR ve EN adı çevrilmedi. Ad seçilince uzun açıklamanın ilk
 sözcüğü "DK Lite" yerine o ad yazılabilir, TR ve EN'deki gibi.)
 
+Adaylar (22 Aralık; seçen Kemal, Play'de aynı ad **aranmadı**):
+
+| Aday | Harf (sınır 30) | Türkçesi |
+|---|---|---|
+| DK Lite Ice Cream Puzzle | 24 | İngilizce ad aynen kalır, iki sayfada tek ad |
+| DK Lite: Puzzle de Sorvete | 26 | "DK Lite: Dondurma Bulmacası" (İngilizce adın Portekizcesi) |
+| Dondurmacı Kızlar Lite | 22 | Türkçe ad aynen kalır (ı, ğ gibi harfler Brezilya'da aranması zor) |
+
 **Descrição curta** (72):
 
 Mande sorvete das colunas para a esteira e atenda os pedidos. 600 fases.
@@ -128,24 +138,25 @@ Mande sorvete das colunas para a esteira e atenda os pedidos. 600 fases.
 **Descrição completa:**
 
 ```text
-DK Lite é um quebra-cabeça de pedidos tranquilo, atrás do balcão da sorveteria Dondurmacı Kızlar.
+DK Lite é um quebra-cabeça tranquilo de pedidos, atrás do balcão da sorveteria Dondurmacı Kızlar.
 
 Como jogar
-• Os clientes esperam no alto; o balão de cada um mostra o que querem e quantos.
+• Os clientes esperam no alto; o balão de cada um mostra o que ele quer e a quantidade.
 • Toque em uma coluna: a bola de sorvete do topo vai para a esteira giratória.
 • A esteira gira; o cliente pega o item que quer quando ele passa.
 • O item que fica muito tempo na esteira derrete. Em Ajustes, você pode desligar o derretimento ou escolher o tempo.
-• Atenda todos os clientes para concluir a fase e ganhe até 3 estrelas pelos pontos, jogadas e precisão.
+• Atenda todos os clientes para concluir a fase e ganhar até 3 estrelas pelos pontos, jogadas e precisão. Cada cliente que perde a paciência e vai embora leva 1 estrela.
 
 O que tem no jogo
 • 600 fases em 20 locais da ilha de Düzada. A primeira fase é um tutorial curto.
 • Novos elementos aparecem conforme você avança: colunas bloqueadas, espaços bloqueados na esteira, itens que derretem rápido, esteira que muda de direção, colunas ligadas e clientes que pedem em ordem.
 • Uma Fase Diária nova todo dia, com calendário; completar um mês adiciona um selo à sua coleção.
 • Modo Infinito quando as fases numeradas acabam.
-• Álbum: produtos liberados, emblemas, cartões dos locais e selos.
+• Álbum: produtos desbloqueados, emblemas, cartões dos locais e selos.
 • Loja: temas, roupas para a sorveteira e ajudas, comprados com moedas ganhas no jogo.
 • Um tema que muda com o mês e eventos curtos em datas especiais.
-• 5 vidas; quando acabam, 1 vida recarrega a cada 30 minutos.
+• 5 vidas; quando você perde alguma, 1 vida recarrega a cada 15 minutos.
+• Efeitos sonoros curtos; você pode desligá-los em Ajustes.
 • Turco, inglês e português (Brasil).
 
 Os anúncios são opcionais: se quiser, assista a um anúncio curto para ganhar uma ajuda, moedas, uma vida ou jogadas extras quando elas acabarem; não há anúncios obrigatórios. Sem conta, sem compras com dinheiro real. O jogo guarda seu progresso no celular; quando você assiste a um anúncio, a rede de anúncios recebe algumas informações do dispositivo, como explica a política de privacidade.
@@ -155,17 +166,16 @@ Kems Company
 Düzada é uma marca da Kems Company.
 ```
 
-## Karakter sayıları (14 Aralık 2026; 15 Aralık'ta Portekizce eklendi, yeniden sayıldı)
+## Karakter sayıları (22 Aralık 2026'da yeniden sayıldı)
 
-Bilgisayarla sayıldı (her harf, boşluk, işaret, "•" bir karakter). 15 Aralık'ta TR ve EN uzun açıklamada dil satırı
-"Türkçe, İngilizce ve Portekizce (Brezilya)" oldu; sayılar ona göre.
+Bilgisayarla sayıldı (her harf, boşluk, işaret, "•" bir karakter).
 
 | Alan | Sınır | TR | EN | PT-BR |
 |---|---|---|---|---|
 | Uygulama adı | 30 | 22 | 24 | `[Kemal]` |
 | Kısa açıklama | 80 | 78 | 78 | 72 |
-| Uzun açıklama (satır sonları dahil) | 4000 | 1605 | 1668 | 1774 |
-| Uzun açıklama (satır sonları hariç) | 4000 | 1581 | 1644 | 1750 |
+| Uzun açıklama (satır sonları dahil) | 4000 | 1700 | 1797 | 1921 |
+| Uzun açıklama (satır sonları hariç) | 4000 | 1675 | 1772 | 1896 |
 
 ## Metinde neyi değiştirdim, neden
 
@@ -184,10 +194,17 @@ Bilgisayarla sayıldı (her harf, boşluk, işaret, "•" bir karakter). 15 Aral
   adlarla aynı terimler: Fase Diária, Modo Infinito (çalışma adı), Ajustes, Loja, Álbum. TR ve EN uzun açıklamada yalnız dil
   satırı değişti ("Türkçe, İngilizce ve Portekizce (Brezilya)"). İngilizce kontrol edildi: eksik ya da yanlış bulunmadı.
 
+- **22 Aralık 2026 (`ajans/portekizce-kontrol`), üç dilde:** can satırı yanlıştı ("her 30 dakikada"; oyunda can 15 dakikada bir
+  dolar ve beşin altına inince dolmaya başlar), düzeltildi. "Sabrı bitip giden her müşteri 1 yıldız götürür" (0.95) ve
+  "Kısa ses efektleri; Ayarlar'dan kapatılabilir" (0.99) eklendi. Portekizcede "liberados" yerine oyundaki "desbloqueados",
+  balon cümlesi düzgün kuruldu. 600 bölüm, 20 lokasyon, 5 can, 3 yıldız ayar dosyasıyla karşılaştırıldı, doğru.
+
 ## Ekran görüntüleri
 
 Oyunun gerçek ekranları; üstüne yazı, çerçeve eklenmedi. 360 × 640 telefon görünümünde, 3 kat yoğunlukla çekildi
-(1080 × 1920, JPEG). Web derlemesinden çekildi; ekranda deneme girişi ya da deneme yazısı yok. Sayılar (para,
+(1080 × 1920, JPEG). Web derlemesinden `araclar/magaza-goruntuleri.cjs`
+ile çekildi (22 Aralık; üç dil aynı sahne, aynı kayıt); ekranda deneme girişi ya da deneme yazısı yok. Mağaza'daki reklamla para
+düğmesi ("+25") görüntüde yok (günlük hakkı kullanılmış kayıt). Sayılar (para,
 yıldız, bölüm) çekim için kurulmuş kayıttan, oyunun kurallarıyla mümkün değerler.
 
 | Dosya | Ekran |
@@ -199,8 +216,7 @@ yıldız, bölüm) çekim için kurulmuş kayıttan, oyunun kurallarıyla mümk�
 | `05-magaza.jpg` | Mağaza → Kostüm |
 | `06-album.jpg` | Albüm → Lokasyon kartları |
 
-Görülen küçük kusurlar (oyunda, bu PR'da düzeltilmedi): Mağaza'da "Maraş dondurmacısı" kart adı TR'de kartın
-kenarına dayanıyor; Albüm'de kart ızgarası pencerenin altında kesiliyor (kaydırılınca görünür).
+14 Aralık'ta görülen küçük kusurlar (Maraş kartının adı, Albüm'ün alt kenarı) oyunda 0.82'de düzeldi; yeni görüntülerde yok.
 
 ## Sağlayıcı hakkında (tacir beyanı)
 

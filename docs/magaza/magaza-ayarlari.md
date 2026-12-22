@@ -31,7 +31,7 @@ Neden: oyun bir sipariş bulmacası (açıklamanın ilk cümlesi, tasarım belge
 | Kategori | **Gündelik** (İngilizce arayüzde "Casual") |
 | Etiketler (en çok 5; Play'in hazır listesinden seçilir) | Adaylar, sırayla: **Gündelik**, **Bulmaca**, **Tek oyunculu**, **Çevrimdışı**, **Stilize** |
 
-Neden: kısa bölümler, sakin tempo, kaybetme cezası hafif (5 can, 30 dakikada 1 can).
+Neden: kısa bölümler, sakin tempo, kaybetme cezası hafif (5 can, 15 dakikada 1 can).
 
 Etiket notu (iki kategori için de): etiketler serbest yazılmaz, Play'in verdiği listeden seçilir; listede olmayan
 aday atlanır, yerine listeden en yakını seçilir. Listede "yemek" ya da "dondurma" gibi bir tema etiketi varsa
@@ -64,6 +64,8 @@ Bunlar mağaza ayarı değil, Play Console'da "Uygulama oluştur" penceresinde s
 | Beyanlar (geliştirici politikaları, ABD ihracat yasaları) | Kemal okuyup işaretler | Ajans hukuki onay vermez |
 
 ## 5. Mağaza girişi (ana mağaza girişi) · hangi dosyadan
+
+**22 Aralık 2026: güncel ad, açıklama ve görüntü listesi (TR, EN, PT) `magaza-girisi.md`'de.** Aşağıdaki tablo eski hâl.
 
 | Alan | Sınır | Dosya |
 |---|---|---|

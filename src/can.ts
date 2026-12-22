@@ -3,7 +3,7 @@
 // - en çok 5 can ("5 can");
 // - can yalnız kaybedince gider: bölüm kaybedilince ya da yarıda bırakılınca 1 can
 //   ("Yalnız kaybedince"); kazanınca gitmez;
-// - can bitince zamanla dolar: her 30 dakikada 1 can, oyun kapalıyken de
+// - can bitince zamanla dolar: her 15 dakikada 1 can, oyun kapalıyken de
 //   ("Zamanla dolar, 30 dk"); can yokken bölüm başlamaz;
 // - sınırsız can (sandıktan, 1 saat): bu sürede can gitmez.
 // Canlar telefonda saklanır (kayıttan ayrı). Saklama çalışmazsa canlar bu açılış

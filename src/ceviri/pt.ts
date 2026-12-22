@@ -4,7 +4,10 @@
 // Yer ve marka adları (Dondurmacı Kızlar, DK Lite, Düzada, Kemsköy, Liman, Dirlik, Maraş, Hıdırellez, Sürek ...) çevrilmez.
 // Sözlük: bölüm = fase, top = bola, bant = esteira, sütun = coluna, hamle = jogada, can = vida, para = moedas,
 // yardımcı = ajuda, sandık = baú, pul = selo, rozet = emblema, mahalle = bairro, lokasyon = local, seri = sequência.
-// Çeviriler ekibin taslağı; anadili Portekizce olan biri görmedi (PR'da emin olunmayanlar listelendi).
+// Tekil / çoğul: {0|tekil|çoğul} yazılır, {0} 1 ise ilki, değilse ikincisi gelir (src/dil.ts → t).
+// Tarihte ay küçük harfle, ayın ilk günü "1º" ("1º de janeiro"; src/dil.ts → tarihDegerleri).
+// Çeviriler ekibin taslağı; 22 Aralık 2026'da satır satır ikinci kez bakıldı (tasarım belgesi 1.00), anadili
+// Portekizce olan biri görmedi.
 
 export const PT: Record<string, string> = {
   // Genel
@@ -55,8 +58,8 @@ export const PT: Record<string, string> = {
   'Bant': 'Esteira',
   'Can': 'Vidas',
   'Para': 'Moedas',
-  'Dolu': 'Cheio',
-  'Son {0}': 'Últimas {0}',
+  'Dolu': 'Cheias',
+  'Son {0}': '{0|Última|Últimas} {0}',
   // Bölüm sonu
   'Bölüm tamamlandı': 'Fase concluída',
   'Bant doldu': 'Esteira cheia',
@@ -74,8 +77,8 @@ export const PT: Record<string, string> = {
   '3 yıldız için {0}: tutmadı': 'Para 3 estrelas {0}: não cumprido',
   'seri puanı dahil': 'inclui pontos de sequência',
   'Galibiyet serisi': 'Sequência de vitórias',
-  '−1 (kalan {0})': '−1 (restam {0})',
-  'gitmedi (sınırsız)': 'não perdeu (ilimitado)',
+  '−1 (kalan {0})': '−1 ({0|resta|restam} {0})',
+  'gitmedi (sınırsız)': 'não perdeu (ilimitadas)',
   'Yeni: {0}': 'Novo: {0}',
   'Seri ×{0} +{1}': 'Sequência ×{0} +{1}',
   // Ödüller
@@ -111,16 +114,16 @@ export const PT: Record<string, string> = {
   'Buzlu topa iki kez dokun: buz çözülür, sonra gönderebilirsin.': 'Toque duas vezes na bola congelada: o gelo derrete e depois você pode enviá-la.',
   'Bu topun ne olduğu sütunun en üstüne gelince görünür.': 'Você verá que bola é esta quando ela chegar ao topo da coluna.',
   'Şimşekli müşterinin acelesi var: sabrı kısa, ama ek puan verir.': 'O cliente com raio está com pressa: tem menos paciência, mas dá pontos extras.',
-  'Kilitli sütun {0} müşteri karşılanınca açılır.': 'A coluna bloqueada abre depois de atender {0} cliente(s).',
+  'Kilitli sütun {0} müşteri karşılanınca açılır.': 'A coluna bloqueada abre depois de atender {0} {0|cliente|clientes}.',
   'Her şeyden biraz tatmak ister: üç çeşit ister, üçü de tamamlanınca gider.': 'Quer provar um pouco de tudo: pede três tipos e só vai embora quando os três estiverem completos.',
   'Meraklı müşteri': 'Cliente curioso',
-  'Kilitli bant yerine top konmaz; {0} müşteri karşılanınca açılır.': 'Não dá para pôr bola em um espaço bloqueado da esteira; ele abre depois de atender {0} cliente(s).',
-  'Kilitli bant yerine top konmaz; bant her tur döndüğünde bir kilit açılır.': 'Não dá para pôr bola em um espaço bloqueado da esteira; a cada volta da esteira, um bloqueio se abre.',
+  'Kilitli bant yerine top konmaz; {0} müşteri karşılanınca açılır.': 'Não dá para pôr bola em um espaço bloqueado da esteira; ele abre depois de atender {0} {0|cliente|clientes}.',
+  'Kilitli bant yerine top konmaz; bant her tur döndüğünde bir kilit açılır.': 'Não dá para pôr bola em um espaço bloqueado da esteira; a cada volta da esteira, um deles é liberado.',
   'Halkalı top çabuk bozulur: bantta öbürlerinden hızlı erir, sütunun en üstünde beklerken de süresi işler.': 'A bola com anel derrete rápido: na esteira derrete antes das outras, e o tempo dela corre mesmo esperando no topo da coluna.',
   'Bant arada yön değiştirir; ok yanıp sönünce bant az sonra öbür yöne döner.': 'De vez em quando a esteira muda de direção; quando a seta pisca, ela logo vai girar para o outro lado.',
   'Bandın yönü': 'Direção da esteira',
-  'Oklu siparişi olan müşteri sırayla alır: önce ilk çeşidi, o bitince sonrakini. Sırası gelmeyen top önünden geçer.': 'O cliente com pedido de setas pega na ordem: primeiro o primeiro tipo, depois o seguinte. A bola fora da vez passa direto.',
-  'Bağlı sütunlar birlikte gider: birine dokununca ikisinin de en üstteki topu banda gider. Bağ {0} müşteri karşılanınca kopar.': 'Colunas ligadas andam juntas: toque em uma e a bola do topo das duas vai para a esteira. A ligação se desfaz depois de atender {0} cliente(s).',
+  'Oklu siparişi olan müşteri sırayla alır: önce ilk çeşidi, o bitince sonrakini. Sırası gelmeyen top önünden geçer.': 'O cliente com setas no pedido pega tudo na ordem: o primeiro tipo e, quando ele se completa, o próximo. A bola fora da vez passa direto.',
+  'Bağlı sütunlar birlikte gider: birine dokununca ikisinin de en üstteki topu banda gider. Bağ {0} müşteri karşılanınca kopar.': 'Colunas ligadas andam juntas: toque em uma e a bola do topo das duas vai para a esteira. A ligação se desfaz depois de atender {0} {0|cliente|clientes}.',
   // Seri, hamle
   'Galibiyet serisi {0}': 'Sequência de vitórias {0}',
   '+{0} bant yeri': '+{0} espaços na esteira',
@@ -134,7 +137,7 @@ export const PT: Record<string, string> = {
   'Bölüm yarıda kalır. Sınırsız canın var, can gitmez; galibiyet serisi sıfırlanır.': 'A fase termina aqui. Você tem vidas ilimitadas, então não perde vida; a sequência de vitórias zera.',
   'Mahalle kilitli': 'Bairro bloqueado',
   'Sonraki mahalle: ?': 'Próximo bairro: ?',
-  '{0} yıldız daha topla. Yıldızı az olan bölümleri yeniden oyna:': 'Junte mais {0} estrelas. Jogue de novo as fases com poucas estrelas:',
+  '{0} yıldız daha topla. Yıldızı az olan bölümleri yeniden oyna:': 'Junte mais {0} {0|estrela|estrelas}. Jogue de novo as fases com poucas estrelas:',
   'Lokasyon {0}': 'Local {0}',
   // Albüm, mağaza
   'Ürünler': 'Produtos',
@@ -210,9 +213,9 @@ export const PT: Record<string, string> = {
   'Sütlaç': 'Arroz-doce',
   'Lokma': 'Lokma',
   'Profiterol': 'Profiterole',
-  'Karadut': 'Amora-preta',
+  'Karadut': 'Amora',
   'Kavun': 'Melão',
-  'Vişne suyu': 'Suco de ginja',
+  'Vişne suyu': 'Suco de cereja azeda',
   'Buzlu kahve': 'Café gelado',
   'Kazandibi': 'Kazandibi',
   'Künefe': 'Künefe',
@@ -226,7 +229,7 @@ export const PT: Record<string, string> = {
   'Çam balı': 'Mel de pinheiro',
   'Kola': 'Cola',
   'Keçi sütlü': 'Leite de cabra',
-  'Sıcak tahin helvası': 'Halva de tahine quente',
+  'Sıcak tahin helvası': 'Halva quente de tahine',
   // Yardımcılar
   'Bandı boşalt': 'Limpar esteira',
   'Sütunları karıştır': 'Embaralhar colunas',
@@ -267,8 +270,8 @@ export const PT: Record<string, string> = {
   '{0} · seri bitti': '{0} · sequência encerrada',
   'En iyi seri': 'Melhor sequência',
   'En iyi puan': 'Melhor pontuação',
-  '{0} aşama': '{0} etapas',
-  '{0} aşama · {1} puan': '{0} etapas · {1} pts',
+  '{0} aşama': '{0} {0|etapa|etapas}',
+  '{0} aşama · {1} puan': '{0} {0|etapa|etapas} · {1} pts',
   "Kaybedince seri biter, Aşama 1'den yeniden başlar.": 'Se perder, a sequência acaba e recomeça na Etapa 1.',
   "Seri biter, yeni seri Aşama 1'den başlar. 1 can gider.": 'A sequência acaba e uma nova começa na Etapa 1. Você perde 1 vida.',
   "Seri biter, yeni seri Aşama 1'den başlar. Sınırsız canın var, can gitmez.": 'A sequência acaba e uma nova começa na Etapa 1. Você tem vidas ilimitadas, então não perde vida.',
@@ -323,7 +326,7 @@ export const PT: Record<string, string> = {
   'Destek': 'Suporte',
   // Nasıl oynanır (mağaza hazırlığı, 8 Aralık 2026)
   'Nasıl oynanır': 'Como jogar',
-  'Üstte müşteriler bekler; balonda ne istediği ve kaç tane istediği yazar.': 'Os clientes esperam no alto; o balão mostra o que querem e quantos.',
+  'Üstte müşteriler bekler; balonda ne istediği ve kaç tane istediği yazar.': 'Os clientes esperam no alto; o balão mostra o que cada um quer e a quantidade.',
   'Bir sütuna dokun: en üstteki top banda gider.': 'Toque em uma coluna: a bola do topo vai para a esteira.',
   'Bant döner; müşteri istediği topu önünden geçerken alır.': 'A esteira gira; o cliente pega a bola que quer quando ela passa.',
   'Üstteki "Bozulma: 2 tur": bantta kimsenin almadığı top, bant iki tur dönünce erir ve gider. "Bozulma yok"ta hiç erimez. Ayarlar\'dan değiştirebilirsin.': '"Derrete: 2 voltas" no alto: a bola que ninguém pega derrete e some depois de a esteira dar duas voltas. Com "Sem derreter" ela nunca derrete. Você pode mudar em Ajustes.',

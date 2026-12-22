@@ -30,6 +30,17 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.00 Portekizce ikinci kontrol; Google Play mağaza paketi üç dilde (22 Aralık 2026; öneri, `ajans/portekizce-kontrol`)
+
+- **Kontrol:** `src/ceviri/pt.ts`, hukuki metinlerin Portekizcesi ve mağaza metni Türkçe asıl ve İngilizceyle satır satır karşılaştırıldı. Hukuki metinlerde dil hatası bulunmadı, değişmedi. Anadili Portekizce olan biri okumadı.
+- **Tekil / çoğul:** çeviride `{0|tekil|çoğul}` yazılabilir (`src/dil.ts`): "1 cliente" / "3 clientes", "resta 1" / "restam 2", "1 etapa" / "5 etapas", "Última 1", "1 estrela". Çeviri denetimi yazımı da denetler.
+- **Tarih:** Portekizcede ay küçük harfle, ayın ilk günü "1º": "1º de janeiro de 2027", "14 de dezembro" (Türkçe ve İngilizce aynı). Yüzde işareti İngilizce ve Portekizcede sayının arkasında ("30%"); Türkçede "%30".
+- **Albüm sekmeleri:** Portekizcede 360 px genişlikte sekme adları düğmenin kenarına dayanıyordu; Portekizcede yazı ve iç pay biraz küçük. Ekran denetimi artık buna da bakar.
+- **Sözler:** can dolu "Cheias", sınırsız can "ilimitadas"; Karadut "Amora" ("amora-preta" böğürtlendir); Vişne suyu "Suco de cereja azeda" ("ginja" Portekiz'de kullanılır); Sıcak tahin helvası "Halva quente de tahine"; sıralı sipariş, bandın kilidi ve Nasıl oynanır'daki balon cümlesi düzeldi; Türkiye reklam penceresinde ödül her yerdeki gibi "prêmios".
+- **Mağaza metni (TR, EN, PT):** can satırı 30 → 15 dakika (oyundaki değer); giden müşteri ve ses efekti birer kısa cümle.
+- **Ekran görüntüleri:** Play için üç dilde altışar, tek betikle (`araclar/magaza-goruntuleri.cjs`).
+- **Ekran denetimi:** `YAZI='buyuk'` ile her durum "Büyük" yazıyla da denetlenir. **Deneme (22 Aralık, bilgisayarda):** Portekizcede bütün durumlar (240), iki telefon boyunda (360×640, 390×844), hem Normal hem "Büyük" yazıyla: 960 görüntü. Yazılarda taşma yok. Araç iki şey işaretledi, ikisi de pencere açılırken yakalanan ara an: 390×844'te "Álbum" başlığı 1–2 piksel yukarıda (yerine oturunca ekranın içinde, 8 pikselde; İngilizcede de aynı), 360×640'ta bir kart penceresinde ad ile yıldız (yeniden denenince temiz). Sekme ve yüzde düzeltmesinden sonra bölüm sonu ve Albüm ekranları İngilizce ve Portekizcede yeniden denetlendi. `npm run build` ve `npm run build:magaza` temiz. **Gerçek telefonda denenmedi.**
+
 ### 0.99 Oyunda ses var; fişte "seri puanı dahil" notu (Kemal, 22 Aralık 2026; öneri, `ajans/sesler-ve-fis-notu`)
 
 - **Dokuz ses** (Kemal seçti; 0.64'teki "oyun sessiz çıkar" kararının yerine geçer): sütuna dokunma, sipariş tamamlanınca, bölüm kazanılınca; kadın, erkek ve çocuk müşteri için memnun ayrılırken ve sıkılıp giderken birer ses. Dosyalar `public/sesler/` (toplam 161 KB), kaynak ve lisanslar `docs/lisanslar.md`. Arka müzik yok (Kemal istemedi).
@@ -1598,6 +1609,8 @@ Oyuncu bölümün nerede olduğunu üst şeritten görür (3. pakette denendi):
 19 Aralık 2026'da kapanan (0.98): 3 yıldızın şartları nerede yazsın (Cevaplandı, Kemal, 19 Aralık 2026: fişte, bölüm başında ve duraklatmada) ve ilk bölümlerin açılışı (Cevaplandı, Kemal, 19 Aralık 2026: ilk 10 bölümde ilk müşterilerin çeşidi tepede; eski yıldızlar kalır). 17 Aralık 2026'da kapanan (0.97): can 6'dayken sandıktan çıkan +1 can (Cevaplandı, Kemal, 17 Aralık 2026: 1 yardımcı olur). 16 Aralık 2026'da kapanan (0.93): bölümden çıkış ve can, satın alma onayı, can 6'dayken günlük ödül, Büyük yazıda üst bilgiler. 8 Aralık 2026'da kapanan: dini bayram tarihlerinin teyidi ve 2028'in özel günleri (0.63). 7 Aralık 2026'da (0.64, sürüm 1.0) Kemal'in "Hepsi önerildiği gibi" cevabıyla kapananlar: aylık tema ve etkinliklerin sayıları, renkleri ve sürek geleneğinin ayı (Aralık); Günlük Bölüm'ün zorluğu, hamle sınırı, yeni öğelerin gelmemesi, seriye / sandığa / paraya girmemesi ve 4 ürünle açılması; 15–20. lokasyonların sayıları, dilimleri, renkleri ve ürünlerinin bölümleri; 11–30. bölümlerin zorluğu; yeni öğelerin ve paranın adı (adsız kalır); oyunun yayın adı ve son adı ("DK Lite"); "500 bölüme giderken" (600 bölüm geldi); koleksiyon ne toplar (albüm, rozet, lokasyon kartı, pul, temalar). Daha önce kapananlar bölüm 0'da.
 
 Açık:
+- **Portekizce mağaza adı** (1.00): (a) "DK Lite Ice Cream Puzzle", İngilizcedeki ad aynen (öneri), (b) "DK Lite: Puzzle de Sorvete", (c) "Dondurmacı Kızlar Lite".
+- **Brezilya'da günü başka olan özel günler** (1.00): oyunda etkinlik Türkiye'deki günde açılıyor, adı Brezilya'daki günü çağrıştırıyor (Sevgililer Günü 14 Şubat, Brezilya'da 12 Haziran; 23 Nisan "Dia das Crianças", Brezilya'da 12 Ekim; Öğretmenler Günü 24 Kasım, Brezilya'da 15 Ekim; Babalar Günü Haziran, Brezilya'da Ağustos'un ikinci pazarı). Seçenekler: (a) günler aynı kalsın, yalnız Portekizce ad karışmayacak biçimde yazılsın, ör. "Dia de São Valentim", "23 de Abril" (öneri), (b) Portekizcede bu dördü Brezilya'nın gününde açılsın, (c) böyle kalsın.
 - **"Müzik" anahtarı** (0.99): bugün bir şey çalmıyor. Seçenekler: (a) kalksın (öneri), (b) dursun.
 - **Ses seviyesi çubuğu** (0.65, 0.99): "ses dosyaları gelince geri gelir" denmişti. Seçenekler: (a) gelmesin, telefonun ses tuşu yeter (öneri), (b) gelsin.
 - **Müşteri 17 ve 19'un sesi** (0.99): resme bakarak 17 erkek, 19 kadın. Seçenekler: (a) böyle kalsın (öneri), (b) ikisinde yalnız sipariş sesi.

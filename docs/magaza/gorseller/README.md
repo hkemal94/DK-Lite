@@ -11,7 +11,7 @@ iki mağaza da kabul eder). Türkçe ve İngilizce ayrı klasörde: her dil kend
 
 | Klasör | Boyut (piksel) | Nereye yüklenir |
 |---|---|---|
-| `google-play-1080x1920/tr`, `/en` | 1080 × 1920 (9:16, dikey) | Google Play Console → Mağaza girişi → Telefon ekran görüntüleri (en az 2, en çok 8; öne çıkma için en az 4 önerilir) |
+| `google-play-1080x1920/tr`, `/en`, `/pt` | 1080 × 1920 (9:16, dikey) | Google Play Console → Mağaza girişi → Telefon ekran görüntüleri (en az 2, en çok 8; öne çıkma için en az 4 önerilir) |
 | `app-store-6.7-1290x2796/tr`, `/en` | 1290 × 2796 | App Store Connect → iPhone 6.7" ekran görüntüleri (en az 1, en çok 10) |
 | `app-store-6.5-1242x2688/tr`, `/en` | 1242 × 2688 | App Store Connect → iPhone 6.5" ekran görüntüleri (6.7" yüklenirse çoğu zaman isteğe bağlı) |
 
@@ -28,6 +28,9 @@ kitinin sarı "Lite" rozeti, simgenin 1/3'ü (`araclar/ikon-uret.py`). Ekran gö
 **15 Aralık 2026** (`ajans/lite-rozeti-tek-tip`): App Store klasörleri (6.7" ve 6.5", TR ve EN) güncel oyunla yeniden
 çekildi; "Lite" rozeti artık oyundaki tek tip sarı rozet. Görüntüler ve kayıtlar aşağıdaki tabloyla aynı (giriş ekranı
 Aralık'ta D arka planıyla). Play klasörleri değişmedi.
+
+**22 Aralık 2026** (`ajans/portekizce-kontrol`): `google-play-1080x1920` üç dilde (TR, EN, **PT**) bugünkü oyunla yeniden çekildi;
+altı sahne aynı. Çekim artık betikle: `node araclar/magaza-goruntuleri.cjs`. App Store klasörleri değişmedi (PT yok).
 
 ## Her klasördeki 5 görüntü (sıra önerisi) · App Store klasörleri
 

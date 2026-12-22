@@ -299,7 +299,7 @@
      "id": "pt",
      "ad": "Portekizce (Brezilya)",
      "durum": "var",
-     "not": "15 Aralık 2026 (ajans/dil-portekizce; tasarım belgesi 0.84): src/ceviri/pt.ts PT sözlüğü, hukuki metinlerin pt sürümü, mağaza metni docs/magaza/magaza-girisi.md. Çeviri denetimi Portekizceyi de denetler, eksikse derleme durur. Taslak: anadili Portekizce olan biri okumadı; mağaza adı [Kemal]"
+     "not": "15 Aralık 2026 (ajans/dil-portekizce; tasarım belgesi 0.84): src/ceviri/pt.ts PT sözlüğü, hukuki metinlerin pt sürümü, mağaza metni docs/magaza/magaza-girisi.md. Çeviri denetimi Portekizceyi de denetler, eksikse derleme durur. Taslak: anadili Portekizce olan biri okumadı; mağaza adı [Kemal]. 22 Aralık 2026 (ajans/portekizce-kontrol; 1.00): satır satır ikinci kontrol yapıldı, tekil/çoğul ve tarih yazımı düzeldi"
     }
    ]
   },
@@ -353,13 +353,13 @@
      "id": "magazaGorselleri",
      "ad": "Mağaza görselleri",
      "durum": "yarim",
-     "not": "Taslak docs/magaza/gorseller/ (0.67): oyunun gerçek ekranlarından Play 1080x1920, App Store 6.7\" 1290x2796 ve 6.5\" 1242x2688, her boyutta 5'er, TR ve EN; yazı/çerçeve yok; README'de hangi boyut nereye. Mağazaya yüklenmedi; Kemal gönderir. Play öne çıkan görseli (1024x500) yok: Kemal'in"
+     "not": "Taslak docs/magaza/gorseller/ (0.67): oyunun gerçek ekranlarından Play 1080x1920, App Store 6.7\" 1290x2796 ve 6.5\" 1242x2688, her boyutta 5'er, TR ve EN; yazı/çerçeve yok; README'de hangi boyut nereye. Mağazaya yüklenmedi; Kemal gönderir. Play öne çıkan görseli (1024x500) yok: Kemal'in. 22 Aralık 2026 (ajans/portekizce-kontrol): Play görüntüleri TR, EN, PT bugünkü oyunla 6'şar"
     },
     {
      "id": "aciklama",
      "ad": "Mağaza açıklaması",
      "durum": "yarim",
-     "not": "Taslak docs/magaza/aciklama-taslak.md (0.67): kısa ve uzun açıklama TR+EN (\"TASLAK · Kemal onaylayacak\"). Mağazaya girilmedi; Kemal gönderir. Alt başlık, anahtar kelimeler, kategori [Kemal]. 11 Aralık 2026: uzun açıklamanın B (ödüllü reklamlı) sürümü TR+EN tam metin; karakter sayıları her sürüm için (ad 22/24, kısa 78/78, uzun A 1296/1334, B 1427/1501; sınır 30/80/4000). Kategori magaza-ayarlari.md'de"
+     "not": "Taslak docs/magaza/aciklama-taslak.md (0.67): kısa ve uzun açıklama TR+EN (\"TASLAK · Kemal onaylayacak\"). Mağazaya girilmedi; Kemal gönderir. Alt başlık, anahtar kelimeler, kategori [Kemal]. 11 Aralık 2026: uzun açıklamanın B (ödüllü reklamlı) sürümü TR+EN tam metin; karakter sayıları her sürüm için (ad 22/24, kısa 78/78, uzun A 1296/1334, B 1427/1501; sınır 30/80/4000). Kategori magaza-ayarlari.md'de. 22 Aralık 2026 (ajans/portekizce-kontrol): Play'e girilecek güncel metin üç dilde docs/magaza/magaza-girisi.md"
     },
     {
      "id": "ikon",
