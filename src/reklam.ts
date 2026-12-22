@@ -23,6 +23,7 @@
 
 import { Capacitor } from '@capacitor/core';
 import AYAR from './veri/oyun-ayarlari.json';
+import { sesBeklet } from './ses';
 import { simdi } from './tarih';
 import { trOnayOku, trOnayPenceresi, turkiyede } from './reklamOnayiTr';
 
@@ -151,6 +152,7 @@ export async function odulIste(tur: OdulTuru): Promise<boolean> {
   gosteriliyor = true;
   hazir.delete(tur);
   let odullendi = false;
+  sesBeklet('reklam', true); // reklam boyunca oyunun sesi ve müziği susar
   try {
     await admob.AdMob.showRewardVideoAd({ adId: BIRIMLER[tur] });
     odullendi = true;
@@ -158,6 +160,7 @@ export async function odulIste(tur: OdulTuru): Promise<boolean> {
   } catch {
     // yarıda kapandı ya da gösterilemedi: ödül yok
   } finally {
+    sesBeklet('reklam', false);
     gosteriliyor = false;
     void yukle(tur);
     haberVer();

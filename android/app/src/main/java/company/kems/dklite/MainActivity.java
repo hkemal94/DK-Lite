@@ -13,6 +13,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(MuzikBilgisiPlugin.class); // super.onCreate'ten önce: köprü orada kurulur
         super.onCreate(savedInstanceState);
         cubuklariGizle();
     }

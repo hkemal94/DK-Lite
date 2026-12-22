@@ -12,7 +12,7 @@ import '@fontsource/poppins/latin-ext-800.css';
 import './stil.css';
 import { Oyun } from './oyun';
 import { dilEtiketi } from './dil';
-import { muzikGuncelle, sesiHazirla } from './ses';
+import { sesiHazirla, sesKur } from './ses';
 import { denetimAdresi } from './denetim';
 import { reklamBaslat } from './reklam';
 import { trOnayPenceresi } from './reklamOnayiTr';
@@ -57,9 +57,8 @@ document.addEventListener(
 );
 document.addEventListener('dblclick', (e) => e.preventDefault(), { passive: false });
 
-// Müzik (src/ses.ts): tarayıcı ilk dokunuştan önce ses açmaz; ilk dokunuşta bir kez denenir.
-// Müzik dosyası yok (Kemal istemedi, 0.99), hiçbir şey çalmaz.
-document.addEventListener('pointerdown', () => muzikGuncelle(), { once: true, capture: true });
-// Efekt sesleri: ses yalnız dokunuşla açılır; her dokunuşta bakılır, uyuyan ses geri gelir (arama, ekran kilidi).
+// Sesler ve arka müzik (src/ses.ts): dosyalar ilk dokunuşta iner, ses yalnız dokunuşla açılır; her dokunuşta bakılır,
+// uyuyan ses geri gelir (arama, ekran kilidi).
 // iPhone dokunuşu parmak kalkınca sayar, bu yüzden pointerup ve click.
+sesKur();
 for (const ad of ['pointerdown', 'pointerup', 'click']) document.addEventListener(ad, () => sesiHazirla(), { capture: true });

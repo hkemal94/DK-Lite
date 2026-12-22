@@ -617,7 +617,7 @@ export class Oyun {
     };
     window.addEventListener('resize', yenidenYerles);
     dikTutKur((yan) => {
-      sesBeklet(yan);
+      sesBeklet('yan', yan);
       yenidenYerles();
     });
     requestAnimationFrame((an) => this.kare(an));
