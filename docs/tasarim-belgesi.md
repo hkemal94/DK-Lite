@@ -30,6 +30,12 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.07 Duraklatmada Ayarlar (Kemal, 22 Aralık 2026; öneri, `ajans/duraklat-ayarlar`)
+
+- Kemal (telefon denemesi): "oyunun pause menüsünde ayarlar yok." Duraklatma menüsüne **Ayarlar** düğmesi geldi; giriş ekranındaki aynı ekranı açar. Oyun duraklı kalır, saat ilerlemez; ✕ ya da telefonun geri tuşu duraklatma menüsüne döner, oradan geri tuşu eskisi gibi oyunu sürdürür. Bölüm, can, seri ve Sürekli Mod etkilenmez.
+- Müzik, efekt, ses seviyesi, titreşim, yazı boyu, animasyon, renk körlüğü desteği ve Bozulma hemen geçerli olur (Bozulma üst şeritteki düğmeyle aynı seçim).
+- **Dil duraklatmada görünmez:** dil değişince oyun yeniden açılır, süren bölüm silinirdi. Giriş ekranındaki Ayarlar'da durur. Web'deki gizli deneme kodu, deneme modu ve deneme tarihi de duraklatmada yok (süren bölümün kilidini, gününü değiştirir).
+
 ### 1.06 Hukuki metinlerde köşeli iç not yok (22 Aralık 2026; öneri, `ajans/hukuki-ic-notlar`)
 
 - Gizlilik, koşullar ve KVKK'daki hukukçu notları ("[hukuki kontrol: …]") oyuncuya görünüyordu; ekrandan ve herkese açık sayfalardan kalktı. Sorular kaybolmadı: `docs/hukuki-kontrol.md`. **TASLAK işareti ekranda durur**, hukukçu bakmadı.
