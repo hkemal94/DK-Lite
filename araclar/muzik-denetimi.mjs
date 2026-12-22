@@ -16,7 +16,11 @@ const bekle = () => new Promise((r) => setTimeout(r, 0));
 function sahte() {
   const b = {
     currentTime: 0, destination: {}, kaynaklar: [],
-    createGain: () => ({ gain: { value: 1, setValueAtTime() {}, linearRampToValueAtTime() {}, setTargetAtTime(d) { this.value = d; } }, connect: (x) => x }),
+    kanallar: [],
+    createGain: () => {
+      const g = { gain: { value: 1, setValueAtTime() {}, linearRampToValueAtTime() {}, setTargetAtTime(d) { this.value = d; } }, connect: (x) => { if (x === b.destination) b.kanallar.push(g); return x; } };
+      return g;
+    },
     createBufferSource() {
       const k = { bitis: Infinity, bitti: false, onended: null, connect: (x) => x, start(an, bas) { k.basla = an; k.bas = bas; }, stop(an) { k.bitis = Math.min(k.bitis, an); } };
       b.kaynaklar.push(k);
@@ -68,6 +72,7 @@ try {
   ok(b.calanlar(an + 1).length === 0, 'kapatınca çalan kaldı');
   m.muzikCal(b, 0.5);
   m.muzikCal(b, 0.7); // seviye değişince ikinci kez başlamaz
+  ok(b.kanallar.at(-1).gain.value === 0.7 * m.MUZIK_KAZANCI && m.MUZIK_KAZANCI < 1, 'müzik çubuktan kısık çalmalı');
   ok(b.calanlar(an + 5).length === 1, 'yeniden açınca tek parça çalmalı');
 
   // 3. İkinci dosya inmezse ilk parça susmadan döner.

@@ -32,13 +32,13 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
 ### 1.09 Arka müzik (Kemal, 22 Aralık 2026: "Öneriye iştirak ediyorum ilk etapta"; öneri, `ajans/arka-muzik`)
 
-- **İki parça sırayla:** lo-fi (30 sn döngü, 4 tur) ve ninni gibi çan ezgisi (36 sn, 3 tur); yani kabaca iki dakikada bir, 4 saniyelik yumuşak geçişle öbürüne. Ukulele girmedi. Boşluksuz döner. Tur sayısı, geçiş süresi ve seviye DENEME.
-- **Seviye:** oyun seslerinden ölçümle yaklaşık 8 dB aşağıda; "Ses seviyesi" çubuğu ikisini birlikte kısar.
+- **İki parça sırayla:** lo-fi (30 sn döngü, 4 tur) ve ninni gibi çan ezgisi (36 sn, 3 tur); yani kabaca iki dakikada bir, 4 saniyelik yumuşak geçişle öbürüne. Ukulele girmedi. Boşluksuz döner. Tur sayısı ve geçiş süresi DENEME.
+- **Seviye:** Kemal dinledi, 22 Aralık: biraz daha kısık ("oyunun içinde, yani çubuktan kısık"). Müzik 6 dB indi: çubuk %100'deyken oyun seslerinden ölçümle yaklaşık 14 dB aşağıda (önce 8). "Ses seviyesi" çubuğu ikisini birlikte kısar; oyun sesleri aynı. Tek sabit: `src/muzik.ts` → `MUZIK_KAZANCI` (öneri, `ajans/muzik-kisik`).
 - **Ayarlar → Müzik** hemen açar, kapatır; duraklatmadaki Ayarlar'da da. Kapalıysa dosyalar inmez. İlk dokunuştan önce hiçbir şey inmez, çalmaz. Duraklatma menüsünde müzik sürer.
 - **Susar, sonra kaldığı yerden sürer:** oyun arka plana geçince, reklam açıkken, telefon yan duruyorken.
 - **Başka uygulamanın müziği hiçbir yerde durdurulmaz** (Web Audio telefonun ses odağını istemez). **Android uygulamasında** oyun, telefonda müzik çalıp çalmadığına açılışta ve arka plandan dönünce bakar; çalıyorsa kendi müziği hiç başlamaz, oyun sesleri çalar. Oyun açıkken başka bir uygulamada müzik başlatılırsa (bildirimden, kulaklıktan) bunu bir sonraki dönüşe kadar bilmez, ikisi birlikte duyulur. **Web'de** (iPhone ve Android tarayıcısı) tarayıcı bunu söylemez: oyunun müziği oyuncunun şarkısıyla birlikte çalar; istemeyen Müzik'i kapatır.
 - Play gizlilik metninin "Cihazdan okunanlar" bölümüne bu bakma işi yazıldı (üç dilde; taslak). Yeni izin istenmez.
-- Kod `src/muzik.ts`, `src/ses.ts`, `src/baskaMuzik.ts`, `MuzikBilgisiPlugin.java`; denetimi `araclar/muzik-denetimi.mjs` (her derlemede). Kulakla dinlenmedi, gerçek telefonda denenmedi.
+- Kod `src/muzik.ts`, `src/ses.ts`, `src/baskaMuzik.ts`, `MuzikBilgisiPlugin.java`; denetimi `araclar/muzik-denetimi.mjs` (her derlemede). Kemal dinledi (22 Aralık).
 
 ### 1.08 Bekleyen bölüm varken dil; duraklatınca seri afişi (22 Aralık 2026; öneri, `ajans/dil-devam-afis`)
 

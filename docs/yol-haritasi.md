@@ -1,7 +1,7 @@
 # DK Lite · Yol haritası
 
 **Kısaca:** Oyun web'de baştan sona oynanıyor; Google Play'e çıkış için son hazırlıklar yapılıyor.  
-**Sırada:** Arka müzik telefonda dinlenecek; sonra oyun Google Play'de önce küçük bir grupla denenecek.
+**Sırada:** Oyun Google Play'de önce küçük bir grupla denenecek.
 
 Yazan: Oyun Şefi (Kems Ajans). Onay Kemal'in. KKM'nin oyun sayfası bu
 dosyayı okur. Kararların ayrıntısı tasarım belgesinde: `docs/tasarim-belgesi.md`.
@@ -16,6 +16,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 22 Aralık (öneri; `ajans/muzik-kisik`; tasarım belgesi 1.09): **Arka müzik biraz daha kısık** (Kemal dinledi: "Böyle çıkabiliriz, biraz daha kısık olsun"). Çubuk %100'deyken de müzik eskisinden 6 dB aşağıda; çubuk ve oyun sesleri aynı.
 - 22 Aralık (öneri; `ajans/arka-muzik`; tasarım belgesi 1.09): **Arka müzik** (Kemal seçti). İki sakin parça (lo-fi ve ninni gibi) yumuşak geçişle sırayla döner; Ayarlar → Müzik açıp kapatır. Arka planda ve reklamda susar. Android uygulamasında telefonda başka müzik çalıyorsa hiç başlamaz; web'de bu bilinemediği için birlikte çalar, hiçbirinde öbür müziği durdurmaz. Kulakla dinlenmedi, gerçek telefonda denenmedi.
 - 22 Aralık (öneri; `ajans/dil-devam-afis`; tasarım belgesi 1.08): **İki eski hata.** Ana sayfada bekleyen bölüm varken dil değişince önce "Yarım kalan bölümün silinir" diye sorar. Bölümün başında duraklatınca galibiyet serisi afişi menünün üstünde kalmaz. Gerçek telefonda denenmedi.
 - 22 Aralık (öneri; `ajans/duraklat-ayarlar`; tasarım belgesi 1.07): **Duraklatma menüsünde Ayarlar** (Kemal). Giriş ekranındaki aynı ekran; oyun duraklı kalır, kapanınca menüye dönülür. Dil duraklatmada görünmez (bölüm silinirdi). Gerçek telefonda denenmedi.
@@ -550,7 +551,6 @@ Açık:
 - Etkinliğin kostüm ödülü için çizim (0.63).
 - Gerçek parayla can satışı: fiyat, paket, mağaza (yayın döneminde).
 - "3 yıldız için" afişinin süresi: 3,5 sn (0.98; yalnız gösterim süresi).
-- Arka müzik (1.09, DENEME): seviye, kaç turda bir parça değişsin, geçiş süresi. Kemal telefonda dinler, söyler.
 - Açıklama, fikir notları, karakter adları, ürün adları; müzik.
 - Google Play (14 Aralık'ta kapandı: kapalı teste ödüllü reklamlı sürüm, kategori Bulmaca, ağ AdMob, dört ödül, PG, app-ads.txt kems.company'de, veri sorumlusu H. Kemal Gündoğdu (Kems Company)). AdMob kuruldu (14 Aralık; bireysel hesap, uygulama ve dört ödüllü birim; kimlikler `docs/magaza/admob-adimlari.md`). AdMob ödeme profili tamamlandı, hesap onaylandı (15 Aralık); kalan: uygulama Play'de yayınlanınca AdMob'da mağaza bağlantısı. Açık: DENEME sınırların onayı; Türkiye'de reklam onayı ve metinlerin hukuki kontrolü; reklam kodu 14 Aralık'ta öneri PR'ında (0.81); telefonda test reklamlarıyla deneme; AB onayını reddeden oyuncuda düğmenin davranışı.
 - Mağaza taslakları (0.67, `docs/magaza/`): açıklamanın onayı ve App Store alt başlık, anahtar kelimeler, kategori; hedef yaş grubu / çocuklar kategorisi; Play öne çıkan görseli.

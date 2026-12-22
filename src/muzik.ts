@@ -1,7 +1,6 @@
 // Arka müzik (Kemal, 22 Aralık 2026: iki parça sırayla; tasarım belgesi 1.09). Bağlamı src/ses.ts verir.
 // Bir parça birkaç tur döner, sonra yumuşak geçişle öbürüne geçer. Bütün zamanlama ses bağlamının saatiyle yapılır:
 // bağlam uyuyunca (arka plan, reklam, telefon yan) müzik olduğu yerde durur, uyanınca oradan sürer.
-// Seviye dosyaların içinde (oyun seslerinin altında, yaklaşık -28 LUFS; DENEME).
 
 interface Parca {
   yol: string;
@@ -12,6 +11,9 @@ export const PARCALAR: Parca[] = [
   { yol: 'sesler/muzik-lofi.mp3', sure: 30, tur: 4 },
   { yol: 'sesler/muzik-ninni.mp3', sure: 36, tur: 3 },
 ];
+// Müziğin kendi kısıklığı: "Ses seviyesi" çubuğu %100'deyken de geçerli, oyun seslerine dokunmaz. Kemal dinledi,
+// 22 Aralık 2026: "biraz daha kısık". 0,5 = -6 dB; dosyalar yaklaşık -28,5 LUFS, oyunda -34,5 olur.
+export const MUZIK_KAZANCI = 0.5;
 export const GECIS_SN = 4; // parçadan parçaya geçiş (DENEME)
 const GIRIS_SN = 1.5; // ilk başlarken yavaş açılış
 const SUSMA_SN = 0.25; // anahtar kapanınca kısılma
@@ -97,11 +99,12 @@ function ilerle(): void {
 
 export function muzikCal(baglam: AudioContext, seviye: number): void {
   b = baglam;
+  const kazanc = seviye * MUZIK_KAZANCI;
   if (!ana) {
     ana = b.createGain();
-    ana.gain.value = seviye;
+    ana.gain.value = kazanc;
     ana.connect(b.destination);
-  } else ana.gain.setTargetAtTime(seviye, b.currentTime, 0.05);
+  } else ana.gain.setTargetAtTime(kazanc, b.currentTime, 0.05);
   istek = true;
   ilerle();
 }
