@@ -23,6 +23,7 @@ export const EN: Record<string, string> = {
   'Al': 'Claim',
   'Vazgeç': 'Cancel',
   'Çıkmak istiyor musun?': 'Do you want to quit?',
+  'Telefonu dik tut': 'Hold your phone upright',
   'Evet': 'Yes',
   'Hayır': 'No',
   'Bitir': 'End',

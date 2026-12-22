@@ -57,12 +57,12 @@ const METIN: Record<Dil, Metin> = {
   },
 };
 
-// Türkiye'deki oyuncu mu: telefonun dili Türkçe, bölgesi Türkiye ya da saat dilimi İstanbul.
+// Türkiye'deki oyuncu mu: telefonun saat dilimi İstanbul (adının eski yazımları dahil). Dile bakılmaz (22 Aralık 2026;
+// tasarım belgesi 1.04): telefonu Türkçe ama Brezilya'da ya da Hindistan'da olan oyuncuya soru çıkmaz, reklamı
+// kişiselleştirilmez. Saat dilimi okunamazsa ülke bilinmiyor sayılır: yine kişiselleştirilmez.
 export function turkiyede(): boolean {
-  const diller = (typeof navigator !== 'undefined' && (navigator.languages?.length ? navigator.languages : [navigator.language])) || [];
-  if (diller.some((d) => /^tr(\b|[-_])/i.test(d) || /[-_]TR$/i.test(d))) return true;
   try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone === 'Europe/Istanbul';
+    return ['Europe/Istanbul', 'Asia/Istanbul', 'Turkey'].includes(Intl.DateTimeFormat().resolvedOptions().timeZone);
   } catch {
     return false;
   }

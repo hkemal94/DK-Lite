@@ -196,7 +196,7 @@ const DURUMLAR = [
   ['oyun-570-final', kayitKur({ acik: 570, kadar: 569 }), 'o.bolumBaslat(570)', 3000],
   ['kart-odul-19', kayitKur({ acik: 570, kadar: 570 }), "o.odulSirasi([() => o.kartPenceresi(18)], false, o.kok)", 900],
   ['album-kart-19', kayitKur({ acik: 570, kadar: 570 }), "o.albumAc('kart')", 500],
-  // 20. lokasyon Sade Meyhane ve sıralı sipariş (5 Aralık 2026; tasarım belgesi 0.62).
+  // 20. lokasyon Sade Meze (22 Aralık 2026'ya kadar Sade Meyhane) ve sıralı sipariş (5 Aralık 2026; tasarım belgesi 0.62).
   ['bolumler-lokasyon-20', kayitKur({ acik: 571, yildiz: 3, kadar: 570 }), "o.listeAc('giris')", 600],
   ['tanitim-571', kayitKur({ acik: 571, kadar: 570 }), 'o.bolumBaslat(571)', 900],
   ['oyun-571-sirali', kayitKur({ acik: 571, kadar: 570 }), "o.bolumBaslat(571); document.querySelector('#tanitim .odul-tamam')?.click()", 2500],

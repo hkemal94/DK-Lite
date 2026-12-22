@@ -81,7 +81,7 @@ async function sesYukle(b: AudioContext, yol: string): Promise<void> {
 // bu yüzden main.ts her dokunuşta çağırır (arama ya da ekran kilidi sonrası da böyle geri gelir). Efekt kapalıyken
 // hiçbir şey indirilmez.
 export function sesiHazirla(): void {
-  if (!efektAcik() || baglamYok) return;
+  if (!efektAcik() || baglamYok || bekliyor) return;
   try {
     if (!baglam) {
       if (typeof AudioContext === 'undefined') {
@@ -100,6 +100,15 @@ export function sesiHazirla(): void {
   } catch {
     baglamYok = !baglam;
   }
+}
+
+// Telefon yan çevrilince (src/dikTut.ts) bütün sesler olduğu yerde durur, dik tutulunca sürer.
+let bekliyor = false;
+export function sesBeklet(b: boolean): void {
+  bekliyor = b;
+  if (b) void baglam?.suspend().catch(() => {});
+  else if (efektAcik()) void baglam?.resume().catch(() => {});
+  muzikGuncelle();
 }
 
 // Sesi `an`da başlatır. Ses kapalı, bağlam uyuyor ya da dosya hazır değilse null (sonradan geç çalmasın).
@@ -186,7 +195,7 @@ export function geriBildirim(olay: TitresimOlayi): void {
 // Müzik: açıksa ve dosya varsa döngüde çalar; kapalıysa durur. Seviye değişince ses de değişir.
 // Tarayıcı ilk dokunuştan önce sesi açmaz; main.ts ilk dokunuşta bunu bir kez çağırır.
 export function muzikGuncelle(): void {
-  const acik = !!ayar && ayar.muzik && seviye() > 0 && MUZIK_DOSYALARI.length > 0 && typeof Audio !== 'undefined';
+  const acik = !bekliyor && !!ayar && ayar.muzik && seviye() > 0 && MUZIK_DOSYALARI.length > 0 && typeof Audio !== 'undefined';
   if (!acik) {
     muzik?.pause();
     return;

@@ -34,7 +34,7 @@
    "reklam-oyunda": {
     "durum": "taslak",
     "kanit": "https://github.com/hkemal94/DK-Lite/pull/112",
-    "not": "Ödüllü reklam kodu birleşti; gerçek telefonda denenmedi.",
+    "not": "Ödüllü reklam kodu birleşti. Kişiselleştirilmiş reklam yalnız izin sorulan yerde ve izinle; Brezilya, Hindistan ve öbür ülkelerde kişiselleştirilmemiş (22 Aralık 2026, 1.04). Hindistan kuralı Mayıs 2027'den önce yeniden bakılacak. Gerçek telefonda denenmedi.",
     "tarih": "2026-12-14"
    },
    "reklam-onay-formu": {
@@ -46,7 +46,7 @@
    "hukuki-sayfalar": {
     "durum": "taslak",
     "kanit": "src/veri/hukuki.json",
-    "not": "Reklamlı gizlilik, koşullar, KVKK taslak (TR, EN, PT). 15 Aralık 2026 (ajans/hukuki-reklamli, 0.87): oyunda mağaza paketinin Hakkında'sı reklamlı metni, web deneme sürümü reklamsızı gösterir; herkese açık gizlilik-play.html, kosullar-play.html, kvkk-play.html. Gizlilik kems.company'de taslak (Türkiye onayı boşlukları orada henüz eski). Hukuki kontrol yok."
+    "not": "Reklamlı gizlilik, koşullar, KVKK taslak (TR, EN, PT). 15 Aralık 2026 (ajans/hukuki-reklamli, 0.87): oyunda mağaza paketinin Hakkında'sı reklamlı metni, web deneme sürümü reklamsızı gösterir; herkese açık gizlilik-play.html, kosullar-play.html, kvkk-play.html. 22 Aralık 2026 (1.04): Brezilya ve Hindistan bölümleri, ülke kuralı eklendi. Gizlilik kems.company'de taslak; bu eklerle orada yenilenmeli. Hukuki kontrol yok."
    },
    "lisanslar": {
     "durum": "taslak",
@@ -98,7 +98,7 @@
    "yas-derecelendirmesi": {
     "durum": "taslak",
     "kanit": "docs/magaza/yas-derecelendirmesi.md",
-    "not": "Anket cevapları taslak; Play'e girilmedi."
+    "not": "Anket cevapları taslak (alkol Hayır; lokasyon adı \"Sade Meze\", 22 Aralık 2026); Play'e girilmedi."
    },
    "icerik-beyanlari": {
     "durum": "taslak",
@@ -311,7 +311,7 @@
      "id": "gizlilikPolitikasi",
      "ad": "Gizlilik politikası",
      "durum": "yarim",
-     "not": "Taslak (\"TASLAK · hukuki kontrol bekliyor\"): oyunda Ayarlar → Hakkında ve herkese açık public/gizlilik.html (TR+EN; https://hkemal94.github.io/DK-Lite/gizlilik.html, ana dala birleşince). İçerik denetimdeki verilere göre. Eksik: hukuki kontrol. Veri sorumlusu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company (Kemal, 14 Aralık 2026). 15 Aralık 2026 (0.87): iki sürüm; mağaza paketinde Hakkında ödüllü reklamlı metni (TR, EN, PT; kaynak docs/magaza/gizlilik-politikasi-reklamli.md) gösterir, web reklamsızı; herkese açık reklamlı sayfa public/gizlilik-play.html, asıl adres https://kems.company/dk-lite/gizlilik/"
+     "not": "Taslak (\"TASLAK · hukuki kontrol bekliyor\"): oyunda Ayarlar → Hakkında ve herkese açık public/gizlilik.html (TR+EN; https://hkemal94.github.io/DK-Lite/gizlilik.html, ana dala birleşince). İçerik denetimdeki verilere göre. Eksik: hukuki kontrol. Veri sorumlusu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company (Kemal, 14 Aralık 2026). 15 Aralık 2026 (0.87): iki sürüm; mağaza paketinde Hakkında ödüllü reklamlı metni (TR, EN, PT; kaynak docs/magaza/gizlilik-politikasi-reklamli.md) gösterir, web reklamsızı; herkese açık reklamlı sayfa public/gizlilik-play.html, asıl adres https://kems.company/dk-lite/gizlilik/. 22 Aralık 2026 (1.04): reklamlı metne ülke kuralı, Brezilya ve Hindistan bölümleri eklendi"
     },
     {
      "id": "kvkk",
@@ -347,7 +347,7 @@
      "id": "yasDerecelendirme",
      "ad": "Yaş derecelendirmesi",
      "durum": "yarim",
-     "not": "Taslak docs/magaza/yas-derecelendirmesi.md (0.67): IARC ve App Store yaş anketi cevapları (şiddet, korku, cinsellik, kumar, satın alma, iletişim yok). Mağazaya girilmedi; Kemal gönderir. Açık: \"Sade Meyhane\" adının beyanı, çocuklar kategorisi. 11 Aralık 2026: B (ödüllü reklamlı) için değişen satırlar eklendi; çocuklar kategorisi önerisi Hayır (13+)"
+     "not": "Taslak docs/magaza/yas-derecelendirmesi.md (0.67): IARC ve App Store yaş anketi cevapları (şiddet, korku, cinsellik, kumar, satın alma, iletişim yok). Mağazaya girilmedi; Kemal gönderir. Alkol sorusu Hayır; 20. lokasyonun oyundaki adı \"Sade Meze\" (Kemal, 22 Aralık 2026; 1.04). Açık: çocuklar kategorisi. 11 Aralık 2026: B (ödüllü reklamlı) için değişen satırlar eklendi; çocuklar kategorisi önerisi Hayır (13+)"
     },
     {
      "id": "magazaGorselleri",

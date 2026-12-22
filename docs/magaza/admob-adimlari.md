@@ -211,6 +211,13 @@ yeniden karşılaştırılır.
    var. Oyun 13 yaş ve üstü; AB'de onay yaşı ülkeye göre değiştiği için bu işaretin açılıp açılmayacağı **hukuki
    kontrolde** `[Kemal]`. Karar gelmeden kodda açılmaz, kapalı da sabitlenmez: kod PR'ında soru olarak durur.
 
+8. **Kişiselleştirme kuralı (Kemal, 22 Aralık 2026; tasarım belgesi 1.04):** reklam isteği baştan `npa` (kişiselleştirilmemiş).
+   Yalnız iki hâlde `npa` kalkar: Avrupa formu cevaplanınca (reddedenin seçimine Google'ın kütüphanesi uyar) ve Türkiye'deki
+   oyuncu oyunun penceresinde izin verince. Türkiye ölçüsü telefonun saat dilimi. Başka her ülkede, Brezilya ve Hindistan dahil, ve
+   ülke anlaşılamazsa `npa`. ABD eyaletleri mesajı ileride kurulursa bu kural yeniden bakılır.
+9. **Yalnız ödüllü reklam, yalnız oyuncu basınca.** Banner, araya giren ya da açılışta çıkan reklam birimi açılmaz.
+   8 ve 9'u `araclar/reklam-kurali-denetimi.mjs` her derlemede denetler.
+
 ### C. Web sürümü
 
 Web'de reklam yok, UMP yok (Kemal'in kararı: ödül reklamsız). Eklenti yalnız telefon paketinde çağrılır

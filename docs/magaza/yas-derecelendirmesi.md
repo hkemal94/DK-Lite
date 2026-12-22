@@ -34,7 +34,7 @@ Kategori: **Oyun**.
 | Cinsellik, çıplaklık, cinsel ima | **Hayır** | |
 | Küfür, kaba dil | **Hayır** | |
 | Kaba mizah | **Hayır** | |
-| Yasa dışı / kontrollü madde, alkol, tütün | **Hayır** | Kemal'e not: 20. lokasyonun adı "Sade Meyhane" (Düzada künyesindeki yer). Oyunda yalnız ad olarak geçer; alkol gösterilmez, içilmez, anılmaz. Ankette "alkole gönderme" sorusuna bu yüzden "Hayır" önerildi; Kemal emin olmak isterse "gönderme var" denebilir, sonuç biraz yükselebilir. |
+| Yasa dışı / kontrollü madde, alkol, tütün | **Hayır** | Oyunda alkol gösterilmez, içilmez, adı geçmez. 20. lokasyonun oyundaki adı "Sade Meze" (Kemal, 22 Aralık 2026; tasarım belgesi 1.04). |
 | Kumar (gerçek parayla) ya da kumar benzetimi (kumarhane, kart, rulet) | **Hayır** | Ödül sandığı ücretsiz; parayla açılmaz, parayla alınmaz. |
 | Rastgele ödüllü satın alma (ganimet kutusu) | **Hayır** | Gerçek parayla hiçbir şey satılmıyor. |
 | Dijital satın alma | **Hayır** | Gerçek parayla can satışı gelirse değişir. |
@@ -53,7 +53,7 @@ Beklenen sonuç (resmî değil; sonucu anket verir): en düşük sınıf (ör. P
 | Gerçekçi şiddet, uzun süreli şiddet | Yok |
 | Cinsel içerik, çıplaklık | Yok |
 | Küfür, kaba mizah | Yok |
-| Alkol, tütün, uyuşturucu kullanımı ya da göndermesi | Yok (yukarıdaki "Sade Meyhane" notu burada da geçerli) |
+| Alkol, tütün, uyuşturucu kullanımı ya da göndermesi | Yok |
 | Korku temaları | Yok |
 | Olgun / müstehcen temalar | Yok |
 | Tıbbi bilgi | Yok |
@@ -69,7 +69,6 @@ Beklenen sonuç (resmî değil): en düşük yaş sınıfı.
 
 - "Çocuklar için" kategorisine (App Store Kids, Play Aileler) girilsin mi: önerilen **Hayır**; hedef kitle 13 yaş ve
   üstü (Kemal, 9 Aralık 2026; `play-console-beyanlari.md` → 6).
-- "Sade Meyhane" adının ankette nasıl beyan edileceği (yukarıdaki not).
 - Gerçek parayla can satışı gelirse anket yeniden doldurulur.
 
 ---

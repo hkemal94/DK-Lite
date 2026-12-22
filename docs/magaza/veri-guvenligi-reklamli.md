@@ -46,6 +46,12 @@ reklam izlemese de veri gidebilir. Bu yüzden önerilen cevap **Zorunlu**.
 
 "Uygulama işlevi" amacı işaretlenmez: reklam olmasa da oyun çalışır.
 
+## Kişiselleştirme kuralı ve form (22 Aralık 2026; tasarım belgesi 1.04)
+
+Kişiselleştirilmiş reklam yalnız izin formu gösterilen yerde (Türkiye, Avrupa, Birleşik Krallık) ve izin verilince istenir; öbür
+ülkelerde, Brezilya ve Hindistan dahil, reklam kişiselleştirilmemiş istenir. **Yukarıdaki cevaplar değişmez:** kişiselleştirilmemiş
+reklamda da AdMob bu bilgileri alır ve form bütün ülkeler için tektir.
+
 ## Bu cevapları değiştirecek şeyler
 
 - AdMob'a **aracılık** (başka reklam ağlarını AdMob üzerinden bağlamak) eklenirse her ağın verisi ayrıca beyan edilir.
@@ -54,6 +60,7 @@ reklam izlemese de veri gidebilir. Bu yüzden önerilen cevap **Zorunlu**.
   (`admob-adimlari.md` → 2).
 - Paketleme yöntemi (Capacitor ya da başka) pakete kendi kütüphanelerini ekleyebilir; paket hazır olunca pakette hangi
   izinlerin ve kütüphanelerin olduğuna bakılır, form son kez karşılaştırılır.
+- Hindistan'daki 18 yaş altı kuralı Mayıs 2027'den önce yeniden bakılır; reklam kimliği kapatılırsa form değişir.
 - Gerçek parayla satış gelirse (bugün yok) "Finansal bilgi → Satın alma geçmişi" sorusu yeniden cevaplanır.
 
 ## Play Console'daki öbür reklam satırları

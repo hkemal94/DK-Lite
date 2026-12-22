@@ -7,6 +7,7 @@
 // Tente, bant ve tezgâh aynı tarzda: canlı renkler, koyu kahverengi kalın hat.
 
 import { arkaPlanSec } from './arkaPlan';
+import { dikTutKur, telefonYan } from './dikTut';
 import { EK_HAMLE_BOLUMDE, gizlilikSecenegiGerekli, gizlilikSecenekleriAc, odulAlinabilir, odulIste, REKLAM_PARASI, reklamDinle, TELEFONDA, type OdulTuru } from './reklam';
 import { tarihDegerleri, yuzde, t, dilAl, dilSec, DILLER } from './dil';
 import {
@@ -119,7 +120,7 @@ import { etkinlikBittiMi, etkinlikKazanildi, etkinlikKazanilan } from './etkinli
 import { taklitTarih, taklitTarihAyarla } from './tarih';
 import { isaretSvg } from './isaretler';
 import { urunSimgesi } from './urunSimgesi';
-import { efektCal, geriBildirim, musteriSesi, muzikGuncelle, sesAyarlariniBagla, titret } from './ses';
+import { efektCal, geriBildirim, musteriSesi, muzikGuncelle, sesAyarlariniBagla, sesBeklet, titret } from './ses';
 import { gorunumUygula } from './gorunum';
 import { DESTEK_EPOSTASI, hukukiSayfa, HUKUKI_SAYFALAR, type HukukiSayfaId } from './hukuki';
 import { ayarOku, ayarYaz, bolumKazanildi, hepsiBitti, kayitOku, nasilGosterildi, nasilGosterildiMi, ogreticiBitti, ogreticiBittiMi, sonsuzKazanildi, sonsuzOku, sonsuzSeriBitti, type Ayarlar, type Kayit } from './kayit';
@@ -607,9 +608,16 @@ export class Oyun {
       this.nasilOynanirAc('acilis');
     }
     this.geriTusuKur();
-    window.addEventListener('resize', () => {
+    const yenidenYerles = () => {
+      // Telefon yanken yerleşim değişmez; dik tutulunca bir kez hesaplanır.
+      if (telefonYan()) return;
       this.yerlesimHesapla();
       this.sabitleriCiz();
+    };
+    window.addEventListener('resize', yenidenYerles);
+    dikTutKur((yan) => {
+      sesBeklet(yan);
+      yenidenYerles();
     });
     requestAnimationFrame((an) => this.kare(an));
     // Can göstergeleri her saniye yenilenir (dolum süresi, sınırsız can süresi).
@@ -3294,7 +3302,7 @@ export class Oyun {
 
   // Oyun şu an akıyor mu (bölüm bitmedi, üstünde liste ya da giriş ekranı yok).
   private oynuyor(): boolean {
-    return !this.bitti && !this.listeAcik && !this.girisAcik && !this.duraklatildi;
+    return !this.bitti && !this.listeAcik && !this.girisAcik && !this.duraklatildi && !telefonYan();
   }
 
   // Her karede oyunun saati, geçen gerçek süre kadar (hızlıyken HIZ_KATI katı) ilerler (duraklatınca,
@@ -3306,7 +3314,8 @@ export class Oyun {
     const durdu = this.duraklatildi || this.girisAcik || this.listeAcik;
     // Oyun durunca (duraklatma, giriş, bölüm haritası) "3 yıldız için" afişi kalkar; şartlar duraklatmada da yazar.
     if (durdu && this.ucYildizAfisEl) this.ucYildizAfisiKaldir();
-    const dt = durdu ? 0 : gercekDt * (this.hizli ? HIZ_KATI : 1);
+    // Telefon yanken de saat durur; afiş kalkmaz, dik tutulunca kalan süresi sürer.
+    const dt = durdu || telefonYan() ? 0 : gercekDt * (this.hizli ? HIZ_KATI : 1);
     this.oyunAn += dt * 1000;
     this.ilerlet(dt, this.oyunAn);
     this.topCiz(this.oyunAn);

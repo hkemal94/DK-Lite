@@ -81,6 +81,10 @@ Kaynak: Kemal 9 Aralık 2026'da ödüllü reklam raporunu önerildiği gibi onay
 |---|---|---|
 | Cevaplar | `veri-guvenligi.md` → "A": **veri toplanmaz** | `veri-guvenligi-reklamli.md`: **veri toplanır ve paylaşılır** (AdMob üzerinden) |
 
+## Ülkeler (Kemal, 22 Aralık 2026)
+
+Hindistan ilk açılışta **açık**. Mayıs 2027'den önce 18 yaş altı kuralı yeniden bakılır (tasarım belgesi 1.04).
+
 ## 8. Haber uygulaması mı
 
 | | A · reklamsız | B · ödüllü reklamlı |
