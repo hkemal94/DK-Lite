@@ -3368,3 +3368,11 @@ button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
 .giris .dg-imza { position: absolute; left: 50%; bottom: clamp(6px, calc(100vh - 634px), 14px); margin-left: -62px; }
 /* Kısa ekranda (ör. adres çubuğu açık küçük telefon) son düğmenin altında yer kalmaz: imza düğmeye binmesin diye gizlenir. */
 @media (max-height: 635px) { .giris .dg-imza { display: none; } }
+
+/* Telefon yan çevrilince (src/dikTut.ts; tasarım belgesi 1.04): her ekranın ve pencerenin üstünde. */
+.dik-tut { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 16px; text-align: center; }
+.dik-tut-simge { width: 92px; height: 92px; animation: dik-tut-don 2.6s ease-in-out infinite; }
+.dik-tut-simge svg { display: block; width: 100%; height: 100%; }
+.dik-tut-yazi { font-weight: 800; font-size: 24px; line-height: 1.25; color: #fff; text-shadow: 0 2px 0 var(--mor); }
+@keyframes dik-tut-don { 0%, 20% { transform: rotate(-90deg); } 55%, 100% { transform: rotate(0deg); } }
+.hareket-az .dik-tut-simge { animation: none; }

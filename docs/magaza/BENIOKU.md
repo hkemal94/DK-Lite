@@ -98,7 +98,6 @@ doğrulamalı.
 - `[Kemal: emeği geçenler]`: Ayarlar → Hakkında → Lisanslar ve emeği geçenler.
 - İletişimde telefon ve dış pazarlama izni: `[Kemal]` (web sitesi: kems.company, 14 Aralık).
 - Play'de aynı ad var mı araması ("Dondurmacı Kızlar Lite", "DK Lite Ice Cream Puzzle").
-- "Sade Meyhane" adının yaş anketindeki beyanı (`yas-derecelendirmesi.md`, taslak "Hayır" diyor).
 - Reklamlı mağaza paketinin üretilmesi ve telefonda denenmesi (yöntem Capacitor; `android-paketi.md`).
 - Yalnız B'de: AdMob mağaza bağlantısı (uygulama Play'de yayınlanınca; ödeme profili ve hesap onayı 15 Aralık'ta tamam); reklamlı hukuki metinler; mağazada adının ve adresinin görünmesi
   (`play-console-beyanlari.md` → "Kemal için ek not").

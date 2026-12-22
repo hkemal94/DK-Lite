@@ -29,6 +29,7 @@ export const PT: Record<string, string> = {
   'Al': 'Coletar',
   'Vazgeç': 'Cancelar',
   'Çıkmak istiyor musun?': 'Quer sair?',
+  'Telefonu dik tut': 'Segure o celular na vertical',
   'Evet': 'Sim',
   'Hayır': 'Não',
   'Bitir': 'Encerrar',

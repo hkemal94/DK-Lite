@@ -13,6 +13,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 22 Aralık (öneri; `ajans/sade-meze-dik-tut-reklam`; tasarım belgesi 1.04): **"Sade Meze", "Telefonu dik tut" ekranı, reklamda ülke kuralı.** 20. lokasyonun oyundaki adı "Sade Meze" (evrendeki ad aynı, ilerleme etkilenmez). Telefon yan çevrilince "Telefonu dik tut" yazar, oyun ve ses durur, dik tutunca sürer; tablet ve bilgisayar aynı. Kişiselleştirilmiş reklam yalnız izin sorulan yerde (Türkiye, Avrupa, Birleşik Krallık) ve izin verilince; Brezilya, Hindistan ve öbür ülkelerde kişiselleştirilmemiş. Gizlilik metnine Brezilya ve Hindistan bölümleri (taslak). Gerçek telefonda denenmedi. **Mayıs 2027'den önce Hindistan kuralı yeniden bakılacak.**
 - 22 Aralık (öneri; `ajans/ses-cubugu-renk-korlugu`; tasarım belgesi 1.03): **Ses seviyesi çubuğu ve renk körlüğü desteği.** Ayarlar'da Efekt sesi'nin altında ses seviyesi çubuğu (baştan %100). Ayarlar → Görünüm'de "Renk körlüğü desteği" (kapalı gelir): açılınca her ürünün köşesinde ayrı bir küçük işaret; sütunda, bantta ve balonda aynı. Portekizcede dört özel günün adı Brezilya'nın kendi günüyle karışmıyor. Kemal'in önceden cevapladığı sorular belgede kapandı. Kulakla dinlenmedi, gerçek telefonda denenmedi.
 - 22 Aralık (öneri; `ajans/magaza-belgeleri`): **Mağaza belgeleri bugünkü oyuna göre.** "Reklam ağı seçilecek", "reklam kodu yok", "kategori bekleniyor" yazan yerler düzeldi: ağ AdMob, reklam kodu oyunda, sürüm B, kategori Bulmaca. Veri güvenliği cevapları Google'ın AdMob sayfasıyla karşılaştırıldı; ağ seçilmeden yazılmış eski B taslağı kalktı. Oyunda değişen yok; Play Console'a girilmedi. Tasarım belgesi 1.02: maskotun adı **Ada** (Kemal, 22 Aralık); oyun ekranına yazılmaz. Kol / Kemal'den: silme isteği sorusunun cevabı.
 - 22 Aralık (öneri; `ajans/ingilizce-cogul`; tasarım belgesi 1.01): **İngilizcede tekil / çoğul.** Sayıyla gelen yazılar sayıya uyar: "1 customer is served" / "3 customers are served", "Collect 1 more star", "1 stage" / "5 stages". Eskiden "customer(s)", "1 more stars" yazıyordu. Türkçe ve Portekizce aynı. Gerçek telefonda denenmedi.
@@ -514,6 +515,7 @@ Not (5 Kasım 2026): sandık, market, altın ve yeni malzeme kazanma artık "Ner
 
 ## Yayından önce (mağaza sürümü)
 
+- **Mayıs 2027'den önce:** Hindistan'daki 18 yaş altı kuralı yeniden bakılır (tasarım belgesi 1.04); Hindistan ilk açılışta açık.
 - Para modeli (canın gerçek parayla alınması) yayın döneminde konuşulacak.
 - Oyunun adı "DK Lite" (Kemal, 7 Aralık 2026; 0.64).
 - Mağaza adı (taslak, Kemal 9 Aralık 2026; 0.71): Türkçe "Dondurmacı Kızlar Lite", İngilizce "DK Lite Ice Cream Puzzle". Yayından önce Play'de (ve App Store'da) aynı ad var mı aranır.
@@ -542,8 +544,7 @@ Açık:
 - Arka müzik: ufak, sakin bir müzik eklenecek, "Müzik" anahtarı kalır (Kemal, 22 Aralık). Üç aday Kemal'de; seçilince ayrı PR.
 - Açıklama, fikir notları, karakter adları, ürün adları; müzik.
 - Google Play (14 Aralık'ta kapandı: kapalı teste ödüllü reklamlı sürüm, kategori Bulmaca, ağ AdMob, dört ödül, PG, app-ads.txt kems.company'de, veri sorumlusu H. Kemal Gündoğdu (Kems Company)). AdMob kuruldu (14 Aralık; bireysel hesap, uygulama ve dört ödüllü birim; kimlikler `docs/magaza/admob-adimlari.md`). AdMob ödeme profili tamamlandı, hesap onaylandı (15 Aralık); kalan: uygulama Play'de yayınlanınca AdMob'da mağaza bağlantısı. Açık: DENEME sınırların onayı; Türkiye'de reklam onayı ve metinlerin hukuki kontrolü; reklam kodu 14 Aralık'ta öneri PR'ında (0.81); telefonda test reklamlarıyla deneme; AB onayını reddeden oyuncuda düğmenin davranışı.
-- Mağaza taslakları (0.67, `docs/magaza/`): açıklamanın onayı ve App Store alt başlık, anahtar kelimeler, kategori; hedef yaş grubu / çocuklar kategorisi; "Sade Meyhane" adının yaş anketinde beyanı; Play öne çıkan görseli.
-- iPhone yan çevrilince; kişiselleştirilmiş reklamın ülke kuralı; Hindistan (tasarım belgesi 7. bölüm).
+- Mağaza taslakları (0.67, `docs/magaza/`): açıklamanın onayı ve App Store alt başlık, anahtar kelimeler, kategori; hedef yaş grubu / çocuklar kategorisi; Play öne çıkan görseli.
 
 ## Kemal'e sorular
 
