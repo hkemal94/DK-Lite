@@ -30,23 +30,24 @@ onayı (5. adım) hukuki kontrolde.
 
 ## AdMob kimlikleri (Kemal kurdu, 14 Aralık 2026)
 
-Bunlar gizli değil (oyunun paketinde zaten görünür). Uygulama AdMob'da **"Dondurmacı Kızlar Lite"** adıyla, **Android**,
+Kimliklerin kendisi belgelere yazılmaz (Kemal, 22 Aralık); AdMob'da nerede göründükleri aşağıda. Şifre değiller:
+oyunun paketinde zaten görünürler. Menü adları bilgiden yazıldı. **[Ekrandan doğrulanacak]** Uygulama AdMob'da **"Dondurmacı Kızlar Lite"** adıyla, **Android**,
 "mağazada henüz yok" olarak eklendi.
 
-| Ne | AdMob'daki adı | Bizdeki adı | Ödül (AdMob'a yazılan) | Kimlik |
+| Ne | AdMob'daki adı | Bizdeki adı | Ödül (AdMob'a yazılan) | Kimlik nerede görünür |
 |---|---|---|---|---|
-| Uygulama | Dondurmacı Kızlar Lite | | | `ca-app-pub-7268362769237824~9717517305` |
-| Ödüllü reklam birimi 1 | Ödüllü - Yardımcı | `odul-yardimci` | 1 Yardimci | `ca-app-pub-7268362769237824/7331027113` |
-| Ödüllü reklam birimi 2 | Ödüllü - Para | `odul-para` | 1 Para (miktarı oyun kodu belirler; DENEME 25) | `ca-app-pub-7268362769237824/5990200293` |
-| Ödüllü reklam birimi 3 | Ödüllü - Can | `odul-can` | 1 Can | `ca-app-pub-7268362769237824/7115258909` |
-| Ödüllü reklam birimi 4 | Ödüllü - İkinci şans | `odul-ek-hamle` | 5 Hamle | `ca-app-pub-7268362769237824/1879244099` |
-| Yayıncı kimliği | | | | `pub-7268362769237824` |
+| Uygulama | Dondurmacı Kızlar Lite | | | AdMob → Uygulamalar → Dondurmacı Kızlar Lite → Uygulama ayarları |
+| Ödüllü reklam birimi 1 | Ödüllü - Yardımcı | `odul-yardimci` | 1 Yardimci | AdMob → Uygulamalar → Dondurmacı Kızlar Lite → Reklam birimleri |
+| Ödüllü reklam birimi 2 | Ödüllü - Para | `odul-para` | 1 Para (miktarı oyun kodu belirler; DENEME 25) | AdMob → Uygulamalar → Dondurmacı Kızlar Lite → Reklam birimleri |
+| Ödüllü reklam birimi 3 | Ödüllü - Can | `odul-can` | 1 Can | AdMob → Uygulamalar → Dondurmacı Kızlar Lite → Reklam birimleri |
+| Ödüllü reklam birimi 4 | Ödüllü - İkinci şans | `odul-ek-hamle` | 5 Hamle | AdMob → Uygulamalar → Dondurmacı Kızlar Lite → Reklam birimleri |
+| Yayıncı kimliği | | | | AdMob → Ayarlar |
 
-**app-ads.txt satırı:** `google.com, pub-7268362769237824, DIRECT, f08c47fec0942fa0`. `https://kems.company/app-ads.txt`
+**app-ads.txt satırı:** AdMob → Uygulamalar ekranındaki app-ads.txt sekmesinde. `https://kems.company/app-ads.txt`
 olarak kems.company'nin köküne girer (Kems-Ajans deposunda `site/kems-company/app-ads.txt`; ayrı PR'ı Kems açıyor).
 
-**Kural:** geliştirmede ve web'de **Google'ın test reklam birimleri** kullanılır (8. adım); yukarıdaki gerçek kimlikler
-yalnız **mağaza paketine** girer (ileride `.env.magaza` ya da mağaza derleme ayarı; reklam kodu ayrı PR). Bu PR'da kod yok.
+**Kural:** geliştirmede ve web'de **Google'ın test reklam birimleri** kullanılır (8. adım); gerçek kimlikler
+yalnız **mağaza paketine** girer (`.env.magaza` ve `android/app/build.gradle`; `araclar/reklam-denetimi.mjs` denetler).
 
 İşaretlerin anlamı:
 - **[Ekrandan doğrulanacak]**: Google'ın ekranı ya da kuralı bilgiden yazıldı; Kemal hesabı açınca ekranda görür,
@@ -110,12 +111,12 @@ Her biri için: AdMob → uygulama → **Reklam birimleri → Reklam birimi ekle
 
 **Yapıldı (Kemal, 14 Aralık).** Bizdeki ad ile AdMob'daki ad eşleşmesi:
 
-| # | Yer | Bizdeki ad (kodda) | AdMob'daki adı | Kimlik |
+| # | Yer | Bizdeki ad (kodda) | AdMob'daki adı | Kimlik nerede görünür |
 |---|---|---|---|---|
-| 1 | 1 yardımcı | `odul-yardimci` | Ödüllü - Yardımcı | `ca-app-pub-7268362769237824/7331027113` |
-| 2 | Para | `odul-para` | Ödüllü - Para | `ca-app-pub-7268362769237824/5990200293` |
-| 3 | 1 can | `odul-can` | Ödüllü - Can | `ca-app-pub-7268362769237824/7115258909` |
-| 4 | İkinci şans: +5 hamle | `odul-ek-hamle` | Ödüllü - İkinci şans | `ca-app-pub-7268362769237824/1879244099` |
+| 1 | 1 yardımcı | `odul-yardimci` | Ödüllü - Yardımcı | AdMob → Uygulamalar → Dondurmacı Kızlar Lite → Reklam birimleri |
+| 2 | Para | `odul-para` | Ödüllü - Para | AdMob → Uygulamalar → Dondurmacı Kızlar Lite → Reklam birimleri |
+| 3 | 1 can | `odul-can` | Ödüllü - Can | AdMob → Uygulamalar → Dondurmacı Kızlar Lite → Reklam birimleri |
+| 4 | İkinci şans: +5 hamle | `odul-ek-hamle` | Ödüllü - İkinci şans | AdMob → Uygulamalar → Dondurmacı Kızlar Lite → Reklam birimleri |
 
 Dört ayrı birim, her ödülün izlenme sayısı AdMob'da ayrı görünsün diye (Kemal: "hepsi için izleyebilsin").
 
@@ -245,7 +246,7 @@ olmaz.
      "`[Kemal]`").
    - **Kemal'in kararı (14 Aralık): kems.company.** Dosyanın adresi `https://kems.company/app-ads.txt` olur; Play'deki
      "Web sitesi" alanına `https://kems.company` yazılır (`magaza-ayarlari.md` → 3).
-   - **Satır geldi (14 Aralık):** `google.com, pub-7268362769237824, DIRECT, f08c47fec0942fa0`. Kems-Ajans deposunda
+   - **Satır geldi (14 Aralık):** AdMob → Uygulamalar ekranındaki app-ads.txt sekmesinde görünür. Kems-Ajans deposunda
      `site/kems-company/app-ads.txt` olarak eklenir (ayrı öneri PR'ı Kems açıyor, Kemal birleştirir). Sitenin o dosyayı kök adreste gerçekten gösterdiği yayından sonra tarayıcıda açılarak denenir.
    - AdMob dosyayı kendisi tarar; süresi
      **[Ekrandan doğrulanacak]**.
