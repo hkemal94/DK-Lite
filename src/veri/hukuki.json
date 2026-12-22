@@ -194,28 +194,25 @@
       {
        "baslik": "AdMob'un aldığı bilgiler",
        "paragraflar": [
-        "Reklam göstermek, reklamların kaç kez görüldüğünü ölçmek ve sahtekârlığı önlemek için AdMob cihazından şunları alabilir: reklam kimliği (Android'in reklamlar için verdiği, sıfırlayabileceğin ya da silebileceğin kimlik) ve benzeri cihaz kimlikleri, IP adresi ve ondan çıkarılan yaklaşık konum, cihaz ve uygulama bilgileri (model, işletim sistemi, dil gibi), reklamla etkileşimin (reklamı izlemen, dokunman) ve hata bilgileri. Bu bilgileri Google işler; bize kişi olarak seni tanıtan bir bilgi gelmez. Google'ın bu bilgileri nasıl kullandığı: https://policies.google.com/technologies/partner-sites · Google Gizlilik Politikası: https://policies.google.com/privacy",
-        "[hukuki kontrol: AdMob kütüphanesinin sürümüne göre liste Google'ın \"Play veri açıklaması\" sayfasıyla karşılaştırılacak.]"
+        "Reklam göstermek, reklamların kaç kez görüldüğünü ölçmek ve sahtekârlığı önlemek için AdMob cihazından şunları alabilir: reklam kimliği (Android'in reklamlar için verdiği, sıfırlayabileceğin ya da silebileceğin kimlik) ve benzeri cihaz kimlikleri, IP adresi ve ondan çıkarılan yaklaşık konum, cihaz ve uygulama bilgileri (model, işletim sistemi, dil gibi), reklamla etkileşimin (reklamı izlemen, dokunman) ve hata bilgileri. Bu bilgileri Google işler; bize kişi olarak seni tanıtan bir bilgi gelmez. Google'ın bu bilgileri nasıl kullandığı: https://policies.google.com/technologies/partner-sites · Google Gizlilik Politikası: https://policies.google.com/privacy"
        ]
       },
       {
        "baslik": "Kişiselleştirilmiş reklam ve seçimin",
        "paragraflar": [
-        "Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de oyun ilk açılışta kişiselleştirilmiş reklam için onayını sorar. Türkiye'de de kişiselleştirilmiş reklam yalnız açık rızanla gösterilir: oyun ilk açılışta sorar, onay vermezsen yalnız kişiselleştirilmemiş reklam görürsün. Bu sorunun sorulmadığı bütün öbür ülkelerde, Brezilya ve Hindistan dahil, oyun yalnız kişiselleştirilmemiş reklam ister; bulunduğun ülke anlaşılamazsa da böyledir. Kişiselleştirilmemiş reklamda da AdMob, reklamı göstermek, kaç kez görüldüğünü ölçmek ve sahtekârlığı önlemek için yukarıdaki bilgilerin bir kısmını işler. [hukuki kontrol: kişiselleştirilmemiş reklamdaki işlemenin KVKK m.5/2'deki bir şarta (ör. meşru menfaat) dayanıp dayanamayacağı.] Soru sorulduysa seçimini oyunda Ayarlar → Hakkında → Gizlilik seçenekleri yolundan istediğin zaman değiştirebilirsin. Ayrıca Android ayarlarından reklam kimliğini sıfırlayabilir ya da silebilirsin (yeri telefona göre değişir, genelde Ayarlar → Gizlilik ya da Google → Reklamlar)."
+        "Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de oyun ilk açılışta kişiselleştirilmiş reklam için onayını sorar. Türkiye'de de kişiselleştirilmiş reklam yalnız açık rızanla gösterilir: oyun ilk açılışta sorar, onay vermezsen yalnız kişiselleştirilmemiş reklam görürsün. Bu sorunun sorulmadığı bütün öbür ülkelerde, Brezilya ve Hindistan dahil, oyun yalnız kişiselleştirilmemiş reklam ister; bulunduğun ülke anlaşılamazsa da böyledir. Kişiselleştirilmemiş reklamda da AdMob, reklamı göstermek, kaç kez görüldüğünü ölçmek ve sahtekârlığı önlemek için yukarıdaki bilgilerin bir kısmını işler. Soru sorulduysa seçimini oyunda Ayarlar → Hakkında → Gizlilik seçenekleri yolundan istediğin zaman değiştirebilirsin. Ayrıca Android ayarlarından reklam kimliğini sıfırlayabilir ya da silebilirsin (yeri telefona göre değişir, genelde Ayarlar → Gizlilik ya da Google → Reklamlar)."
        ]
       },
       {
        "baslik": "Brezilya'daki oyuncular",
        "paragraflar": [
-        "Brezilya'da oyun, yaşa bakmadan yalnız kişiselleştirilmemiş reklam ister. Brezilya'nın veri koruma yasası (LGPD) sana, yasadaki koşullarla, verilerin hakkında bilgi alma, onlara erişme, düzeltme, silme ve verdiğin onayı geri çekme hakkı tanır. Başvuru için: {destek}. Google'ın aldığı bilgiler için Google'ın gizlilik araçlarını da kullanabilirsin: https://policies.google.com/privacy · Brezilya'nın veri koruma kurumuna (ANPD) da başvurabilirsin.",
-        "[hukuki kontrol: hukuki dayanak; Brezilya'da yasal temsilci gerekip gerekmediği (gerekirse adı ve adresi).]"
+        "Brezilya'da oyun, yaşa bakmadan yalnız kişiselleştirilmemiş reklam ister. Brezilya'nın veri koruma yasası (LGPD) sana, yasadaki koşullarla, verilerin hakkında bilgi alma, onlara erişme, düzeltme, silme ve verdiğin onayı geri çekme hakkı tanır. Başvuru için: {destek}. Google'ın aldığı bilgiler için Google'ın gizlilik araçlarını da kullanabilirsin: https://policies.google.com/privacy · Brezilya'nın veri koruma kurumuna (ANPD) da başvurabilirsin."
        ]
       },
       {
        "baslik": "Hindistan'daki oyuncular",
        "paragraflar": [
-        "Hindistan'ın kişisel veri koruma yasası (DPDP) 18 yaşını doldurmamış herkesi çocuk sayar. Hindistan'da oyun, yaşa bakmadan yalnız kişiselleştirilmemiş reklam ister. 18 yaşından küçüksen oyunu ebeveyninin ya da velinin izniyle oyna. Sorun, başvurun ve şikâyetin için: {destek}.",
-        "[hukuki kontrol: doğrulanabilir ebeveyn izninin gerekip gerekmediği ve yöntemi; kişiselleştirilmemiş reklamda reklam kimliğinin kullanımı. Yasanın çocuklarla ilgili kuralları başlamadan önce bu bölüm yeniden yazılacak.]"
+        "Hindistan'ın kişisel veri koruma yasası (DPDP) 18 yaşını doldurmamış herkesi çocuk sayar. Hindistan'da oyun, yaşa bakmadan yalnız kişiselleştirilmemiş reklam ister. 18 yaşından küçüksen oyunu ebeveyninin ya da velinin izniyle oyna. Sorun, başvurun ve şikâyetin için: {destek}."
        ]
       },
       {
@@ -240,8 +237,7 @@
       {
        "baslik": "Yurt dışına aktarım",
        "paragraflar": [
-        "AdMob Google'ın hizmetidir; Google bilgileri Türkiye dışındaki sunucularda işleyebilir. Reklam için AdMob'un aldığı bilgiler Google'ın yurt dışındaki sunucularına gider; bu, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) 9. maddesi kapsamında yurt dışına aktarımdır. Aktarım, bu maddede sayılan yollardan birine dayanılarak yapılır: [hukukçu seçecek: Kurul'un yeterlilik kararı / Kurul'un ilan ettiği standart sözleşme / arızi aktarım için açık rıza]. Reklam izlemek isteğe bağlıdır. Oyun, reklam düğmesi hazır olsun diye reklamı açılışta önceden yükler; bu yüzden reklam izlemesen de reklam ağına (AdMob) bir miktar cihaz ve kullanım bilgisi gidebilir. Türkiye'de ve Avrupa'da bu bilgiler kişiselleştirilmiş reklam için yalnız onay verirsen kullanılır; öbür ülkelerde oyun kişiselleştirilmiş reklam istemez. Sorun ve başvurun için: {destek}",
-        "[hukuki kontrol: önceden yükleme cümlesi. Ayrıca: reklam her izlemede tekrar ettiği için \"arızi\" sayılmayabilir; Google'ın Türkiye için standart sözleşme sunup sunmadığı, bildirimin kimde olduğu ve Google'ın AdMob'daki rolü (veri sorumlusu mu, veri işleyen mi) netleşmeli.]"
+        "AdMob Google'ın hizmetidir; Google bilgileri Türkiye dışındaki sunucularda işleyebilir. Reklam için AdMob'un aldığı bilgiler Google'ın yurt dışındaki sunucularına gider; bu, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) 9. maddesi kapsamında yurt dışına aktarımdır. Aktarımın bu maddeye göre hukuki dayanağı henüz belirlenmedi; hukuki kontrolden sonra buraya yazılacak. Reklam izlemek isteğe bağlıdır. Oyun, reklam düğmesi hazır olsun diye reklamı açılışta önceden yükler; bu yüzden reklam izlemesen de reklam ağına (AdMob) bir miktar cihaz ve kullanım bilgisi gidebilir. Türkiye'de ve Avrupa'da bu bilgiler kişiselleştirilmiş reklam için yalnız onay verirsen kullanılır; öbür ülkelerde oyun kişiselleştirilmiş reklam istemez. Sorun ve başvurun için: {destek}"
        ]
       },
       {
@@ -296,28 +292,25 @@
       {
        "baslik": "Information AdMob receives",
        "paragraflar": [
-        "To show ads, measure how often they are seen and prevent fraud, AdMob may receive: the advertising ID (an ID Android provides for ads, which you can reset or delete) and similar device identifiers, your IP address and the approximate location derived from it, device and app information (such as model, operating system and language), your interaction with ads (watching, tapping) and error information. This information is processed by Google; nothing that identifies you as a person reaches us. How Google uses this information: https://policies.google.com/technologies/partner-sites · Google Privacy Policy: https://policies.google.com/privacy",
-        "[legal review: this list will be compared with Google's \"Play data disclosure\" page for the version of the AdMob library used.]"
+        "To show ads, measure how often they are seen and prevent fraud, AdMob may receive: the advertising ID (an ID Android provides for ads, which you can reset or delete) and similar device identifiers, your IP address and the approximate location derived from it, device and app information (such as model, operating system and language), your interaction with ads (watching, tapping) and error information. This information is processed by Google; nothing that identifies you as a person reaches us. How Google uses this information: https://policies.google.com/technologies/partner-sites · Google Privacy Policy: https://policies.google.com/privacy"
        ]
       },
       {
        "baslik": "Personalised ads and your choice",
        "paragraflar": [
-        "In the European Economic Area, the United Kingdom and Switzerland the game asks for your consent to personalised ads on first launch. In Türkiye, too, personalised ads are shown only with your explicit consent: the game asks on first launch, and if you do not consent you see only non-personalised ads. In all other countries, where this question is not asked, including Brazil and India, the game requests only non-personalised ads; the same applies if your country cannot be determined. Even for non-personalised ads, AdMob processes some of the information above to show ads, measure how often they are seen and prevent fraud. [legal review: whether processing for non-personalised ads can rely on a ground in Article 5(2) KVKK, such as legitimate interest.] If you were asked, you can change your choice at any time in the game under Settings → About → Privacy options. You can also reset or delete your advertising ID in Android settings (location varies by phone, usually Settings → Privacy or Google → Ads)."
+        "In the European Economic Area, the United Kingdom and Switzerland the game asks for your consent to personalised ads on first launch. In Türkiye, too, personalised ads are shown only with your explicit consent: the game asks on first launch, and if you do not consent you see only non-personalised ads. In all other countries, where this question is not asked, including Brazil and India, the game requests only non-personalised ads; the same applies if your country cannot be determined. Even for non-personalised ads, AdMob processes some of the information above to show ads, measure how often they are seen and prevent fraud. If you were asked, you can change your choice at any time in the game under Settings → About → Privacy options. You can also reset or delete your advertising ID in Android settings (location varies by phone, usually Settings → Privacy or Google → Ads)."
        ]
       },
       {
        "baslik": "Players in Brazil",
        "paragraflar": [
-        "In Brazil the game requests only non-personalised ads, whatever the player's age. Brazil's data protection law (LGPD) gives you, under the conditions set out in it, the right to be informed about your data, to access, correct and delete it, and to withdraw consent you have given. Requests: {destek}. For information Google receives, you can also use Google's privacy tools: https://policies.google.com/privacy · You may also contact Brazil's data protection agency (ANPD).",
-        "[legal review: legal basis; whether a legal representative in Brazil is required (if so, name and address).]"
+        "In Brazil the game requests only non-personalised ads, whatever the player's age. Brazil's data protection law (LGPD) gives you, under the conditions set out in it, the right to be informed about your data, to access, correct and delete it, and to withdraw consent you have given. Requests: {destek}. For information Google receives, you can also use Google's privacy tools: https://policies.google.com/privacy · You may also contact Brazil's data protection agency (ANPD)."
        ]
       },
       {
        "baslik": "Players in India",
        "paragraflar": [
-        "India's personal data protection law (DPDP) treats everyone under 18 as a child. In India the game requests only non-personalised ads, whatever the player's age. If you are under 18, play only with the permission of your parent or guardian. Questions, requests and grievances: {destek}.",
-        "[legal review: whether verifiable parental consent is required and by what method; use of the advertising ID for non-personalised ads. This section will be rewritten before the law's rules on children take effect.]"
+        "India's personal data protection law (DPDP) treats everyone under 18 as a child. In India the game requests only non-personalised ads, whatever the player's age. If you are under 18, play only with the permission of your parent or guardian. Questions, requests and grievances: {destek}."
        ]
       },
       {
@@ -342,8 +335,7 @@
       {
        "baslik": "International transfers",
        "paragraflar": [
-        "AdMob is a Google service; Google may process information on servers outside Türkiye. The information AdMob receives for ads goes to Google's servers outside Türkiye; this is a transfer abroad under Article 9 of Turkish Law No. 6698 on the Protection of Personal Data (KVKK). The transfer relies on one of the routes listed in that article: [to be chosen by a lawyer: an adequacy decision of the Board / the standard contract announced by the Board / explicit consent for an incidental transfer]. Watching ads is optional. The game preloads an ad at launch so the ad button is ready; so even if you do not watch an ad, some device and usage information may reach the ad network (AdMob). In Türkiye and Europe this information is used for personalised ads only if you consent; in other countries the game does not request personalised ads. Questions and requests: {destek}",
-        "[legal review: the preloading sentence. Also: since an ad repeats with every viewing, the transfer may not count as \"incidental\"; whether Google offers a standard contract for Türkiye, who makes the notification, and Google's role in AdMob (data controller or data processor) must be clarified.]"
+        "AdMob is a Google service; Google may process information on servers outside Türkiye. The information AdMob receives for ads goes to Google's servers outside Türkiye; this is a transfer abroad under Article 9 of Turkish Law No. 6698 on the Protection of Personal Data (KVKK). The legal basis of the transfer under that article has not been determined yet; it will be added here after the legal review. Watching ads is optional. The game preloads an ad at launch so the ad button is ready; so even if you do not watch an ad, some device and usage information may reach the ad network (AdMob). In Türkiye and Europe this information is used for personalised ads only if you consent; in other countries the game does not request personalised ads. Questions and requests: {destek}"
        ]
       },
       {
@@ -398,28 +390,25 @@
       {
        "baslik": "Informações que o AdMob recebe",
        "paragraflar": [
-        "Para exibir anúncios, medir quantas vezes são vistos e evitar fraudes, o AdMob pode receber do seu dispositivo: o ID de publicidade (um ID que o Android fornece para anúncios e que você pode redefinir ou excluir) e identificadores de dispositivo semelhantes, o endereço IP e a localização aproximada obtida a partir dele, informações do dispositivo e do app (como modelo, sistema operacional e idioma), sua interação com os anúncios (assistir, tocar) e informações de erro. Essas informações são tratadas pelo Google; nada que identifique você como pessoa chega até nós. Como o Google usa essas informações: https://policies.google.com/technologies/partner-sites · Política de Privacidade do Google: https://policies.google.com/privacy",
-        "[revisão jurídica: esta lista será comparada com a página de \"divulgação de dados do Play\" do Google, conforme a versão da biblioteca do AdMob usada.]"
+        "Para exibir anúncios, medir quantas vezes são vistos e evitar fraudes, o AdMob pode receber do seu dispositivo: o ID de publicidade (um ID que o Android fornece para anúncios e que você pode redefinir ou excluir) e identificadores de dispositivo semelhantes, o endereço IP e a localização aproximada obtida a partir dele, informações do dispositivo e do app (como modelo, sistema operacional e idioma), sua interação com os anúncios (assistir, tocar) e informações de erro. Essas informações são tratadas pelo Google; nada que identifique você como pessoa chega até nós. Como o Google usa essas informações: https://policies.google.com/technologies/partner-sites · Política de Privacidade do Google: https://policies.google.com/privacy"
        ]
       },
       {
        "baslik": "Anúncios personalizados e sua escolha",
        "paragraflar": [
-        "No Espaço Econômico Europeu, no Reino Unido e na Suíça, o jogo pede seu consentimento para anúncios personalizados na primeira abertura. Na Turquia, os anúncios personalizados também só são exibidos com o seu consentimento explícito: o jogo pergunta na primeira abertura e, se você não consentir, verá só anúncios não personalizados. Em todos os outros países, onde essa pergunta não é feita, incluindo o Brasil e a Índia, o jogo solicita só anúncios não personalizados; o mesmo vale se não for possível saber em que país você está. Mesmo nos anúncios não personalizados, o AdMob trata parte das informações acima para exibir os anúncios, medir quantas vezes são vistos e evitar fraudes. [revisão jurídica: se o tratamento para anúncios não personalizados pode se basear em uma das hipóteses do artigo 5(2) da KVKK, como o interesse legítimo.] Se a pergunta foi feita, você pode mudar sua escolha a qualquer momento no jogo, em Ajustes → Sobre → Opções de privacidade. Também pode redefinir ou excluir o ID de publicidade nas configurações do Android (o caminho varia conforme o celular, geralmente Configurações → Privacidade ou Google → Anúncios)."
+        "No Espaço Econômico Europeu, no Reino Unido e na Suíça, o jogo pede seu consentimento para anúncios personalizados na primeira abertura. Na Turquia, os anúncios personalizados também só são exibidos com o seu consentimento explícito: o jogo pergunta na primeira abertura e, se você não consentir, verá só anúncios não personalizados. Em todos os outros países, onde essa pergunta não é feita, incluindo o Brasil e a Índia, o jogo solicita só anúncios não personalizados; o mesmo vale se não for possível saber em que país você está. Mesmo nos anúncios não personalizados, o AdMob trata parte das informações acima para exibir os anúncios, medir quantas vezes são vistos e evitar fraudes. Se a pergunta foi feita, você pode mudar sua escolha a qualquer momento no jogo, em Ajustes → Sobre → Opções de privacidade. Também pode redefinir ou excluir o ID de publicidade nas configurações do Android (o caminho varia conforme o celular, geralmente Configurações → Privacidade ou Google → Anúncios)."
        ]
       },
       {
        "baslik": "Jogadores no Brasil",
        "paragraflar": [
-        "No Brasil, o jogo solicita só anúncios não personalizados, qualquer que seja a idade do jogador. A Lei Geral de Proteção de Dados (LGPD) garante a você, nas condições previstas nela, o direito de ser informado sobre seus dados, de acessá-los, corrigi-los e excluí-los, e de retirar o consentimento que tiver dado. Pedidos: {destek}. Para as informações recebidas pelo Google, você também pode usar as ferramentas de privacidade do Google: https://policies.google.com/privacy · Você também pode recorrer à Agência Nacional de Proteção de Dados (ANPD).",
-        "[revisão jurídica: base legal; se é necessário um representante legal no Brasil (se for, nome e endereço).]"
+        "No Brasil, o jogo solicita só anúncios não personalizados, qualquer que seja a idade do jogador. A Lei Geral de Proteção de Dados (LGPD) garante a você, nas condições previstas nela, o direito de ser informado sobre seus dados, de acessá-los, corrigi-los e excluí-los, e de retirar o consentimento que tiver dado. Pedidos: {destek}. Para as informações recebidas pelo Google, você também pode usar as ferramentas de privacidade do Google: https://policies.google.com/privacy · Você também pode recorrer à Agência Nacional de Proteção de Dados (ANPD)."
        ]
       },
       {
        "baslik": "Jogadores na Índia",
        "paragraflar": [
-        "A lei de proteção de dados pessoais da Índia (DPDP) considera criança toda pessoa com menos de 18 anos. Na Índia, o jogo solicita só anúncios não personalizados, qualquer que seja a idade do jogador. Se você tem menos de 18 anos, jogue só com a permissão dos seus pais ou responsáveis. Dúvidas, pedidos e reclamações: {destek}.",
-        "[revisão jurídica: se é necessário o consentimento verificável dos pais e por qual método; o uso do ID de publicidade em anúncios não personalizados. Esta seção será reescrita antes de as regras da lei sobre crianças entrarem em vigor.]"
+        "A lei de proteção de dados pessoais da Índia (DPDP) considera criança toda pessoa com menos de 18 anos. Na Índia, o jogo solicita só anúncios não personalizados, qualquer que seja a idade do jogador. Se você tem menos de 18 anos, jogue só com a permissão dos seus pais ou responsáveis. Dúvidas, pedidos e reclamações: {destek}."
        ]
       },
       {
@@ -444,8 +433,7 @@
       {
        "baslik": "Transferência internacional",
        "paragraflar": [
-        "O AdMob é um serviço do Google; o Google pode tratar as informações em servidores fora da Turquia. As informações que o AdMob recebe para anúncios vão para servidores do Google fora da Turquia; isso é uma transferência internacional nos termos do artigo 9 da Lei turca de Proteção de Dados Pessoais nº 6698 (KVKK). A transferência se baseia em um dos caminhos previstos nesse artigo: [a ser escolhido por um advogado: decisão de adequação do Conselho / contrato padrão divulgado pelo Conselho / consentimento explícito para transferência eventual]. Assistir a anúncios é opcional. O jogo pré-carrega um anúncio na abertura para que o botão de anúncio fique pronto; por isso, mesmo que você não assista, algumas informações do dispositivo e de uso podem ir para a rede de anúncios (AdMob). Na Turquia e na Europa, essas informações só são usadas para anúncios personalizados se você der consentimento; nos outros países, o jogo não solicita anúncios personalizados. Dúvidas e pedidos: {destek}",
-        "[revisão jurídica: a frase sobre o pré-carregamento. Além disso: como o anúncio se repete a cada visualização, a transferência pode não ser considerada \"eventual\"; é preciso esclarecer se o Google oferece contrato padrão para a Turquia, quem faz a notificação e qual é o papel do Google no AdMob (controlador ou operador dos dados).]"
+        "O AdMob é um serviço do Google; o Google pode tratar as informações em servidores fora da Turquia. As informações que o AdMob recebe para anúncios vão para servidores do Google fora da Turquia; isso é uma transferência internacional nos termos do artigo 9 da Lei turca de Proteção de Dados Pessoais nº 6698 (KVKK). A base legal da transferência conforme esse artigo ainda não foi definida; ela será incluída aqui depois da revisão jurídica. Assistir a anúncios é opcional. O jogo pré-carrega um anúncio na abertura para que o botão de anúncio fique pronto; por isso, mesmo que você não assista, algumas informações do dispositivo e de uso podem ir para a rede de anúncios (AdMob). Na Turquia e na Europa, essas informações só são usadas para anúncios personalizados se você der consentimento; nos outros países, o jogo não solicita anúncios personalizados. Dúvidas e pedidos: {destek}"
        ]
       },
       {
@@ -653,8 +641,7 @@
       {
        "baslik": "Ödüllü reklamlar",
        "paragraflar": [
-        "Google Play sürümünde bazı ödüller (1 yardımcı, oyun içi para, 1 can, hamle bitince +5 hamle) isteğe bağlı bir reklam izleyerek alınabilir; her ödülün günlük bir sınırı vardır. Reklam izlemek zorunlu değildir; izlemeyen oyuncu oyunu aynı şekilde oynar. Ödül, reklam sonuna kadar izlenince verilir; reklam yarıda kapatılırsa, yüklenemezse ya da internet yoksa ödül verilmeyebilir. Reklamların içeriği reklam verenlere aittir; Kems Company reklamı yapılan ürün ya da hizmetten sorumlu değildir. Reklama dokunulunca açılan sayfalar reklam verenin kendi koşullarına bağlıdır. Web sürümünde reklam yoktur.",
-        "[hukuki kontrol: reklam içeriği için sorumluluk cümlesinin son hâli.]"
+        "Google Play sürümünde bazı ödüller (1 yardımcı, oyun içi para, 1 can, hamle bitince +5 hamle) isteğe bağlı bir reklam izleyerek alınabilir; her ödülün günlük bir sınırı vardır. Reklam izlemek zorunlu değildir; izlemeyen oyuncu oyunu aynı şekilde oynar. Ödül, reklam sonuna kadar izlenince verilir; reklam yarıda kapatılırsa, yüklenemezse ya da internet yoksa ödül verilmeyebilir. Reklamların içeriği reklam verenlere aittir; Kems Company reklamı yapılan ürün ya da hizmetten sorumlu değildir. Reklama dokunulunca açılan sayfalar reklam verenin kendi koşullarına bağlıdır. Web sürümünde reklam yoktur."
        ]
       },
       {
@@ -709,8 +696,7 @@
       {
        "baslik": "Rewarded ads",
        "paragraflar": [
-        "In the Google Play version some rewards (1 helper, in-game money, 1 life, +5 moves when you run out of moves) can be earned by watching an optional ad; each reward has a daily limit. Watching ads is never required; players who don't watch them play the game the same way. The reward is given when the ad has been watched to the end; if the ad is closed early, fails to load or there is no internet connection, the reward may not be given. Ad content belongs to the advertisers; Kems Company is not responsible for the advertised products or services. Pages opened by tapping an ad are covered by the advertiser's own terms. The web version has no ads.",
-        "[legal review: final wording of the ad content liability sentence.]"
+        "In the Google Play version some rewards (1 helper, in-game money, 1 life, +5 moves when you run out of moves) can be earned by watching an optional ad; each reward has a daily limit. Watching ads is never required; players who don't watch them play the game the same way. The reward is given when the ad has been watched to the end; if the ad is closed early, fails to load or there is no internet connection, the reward may not be given. Ad content belongs to the advertisers; Kems Company is not responsible for the advertised products or services. Pages opened by tapping an ad are covered by the advertiser's own terms. The web version has no ads."
        ]
       },
       {
@@ -765,8 +751,7 @@
       {
        "baslik": "Anúncios premiados",
        "paragraflar": [
-        "Na versão do Google Play, alguns prêmios (1 ajuda, moedas do jogo, 1 vida, +5 jogadas quando as jogadas acabarem) podem ser ganhos assistindo a um anúncio opcional; cada prêmio tem um limite diário. Assistir a anúncios nunca é obrigatório; quem não assiste joga do mesmo jeito. O prêmio é dado quando o anúncio é assistido até o fim; se o anúncio for fechado antes, não carregar ou não houver internet, o prêmio pode não ser dado. O conteúdo dos anúncios pertence aos anunciantes; a Kems Company não é responsável pelos produtos ou serviços anunciados. As páginas abertas ao tocar em um anúncio seguem os termos do próprio anunciante. A versão web não tem anúncios.",
-        "[revisão jurídica: redação final da frase sobre responsabilidade pelo conteúdo dos anúncios.]"
+        "Na versão do Google Play, alguns prêmios (1 ajuda, moedas do jogo, 1 vida, +5 jogadas quando as jogadas acabarem) podem ser ganhos assistindo a um anúncio opcional; cada prêmio tem um limite diário. Assistir a anúncios nunca é obrigatório; quem não assiste joga do mesmo jeito. O prêmio é dado quando o anúncio é assistido até o fim; se o anúncio for fechado antes, não carregar ou não houver internet, o prêmio pode não ser dado. O conteúdo dos anúncios pertence aos anunciantes; a Kems Company não é responsável pelos produtos ou serviços anunciados. As páginas abertas ao tocar em um anúncio seguem os termos do próprio anunciante. A versão web não tem anúncios."
        ]
       },
       {
@@ -942,22 +927,20 @@
       {
        "baslik": "Hukuki sebep",
        "paragraflar": [
-        "Kişiselleştirilmiş reklam için veriler yalnız açık rızanıza dayanılarak işlenir (KVKK m.5/1): oyun Türkiye'de ilk açılışta sorar; onay vermezseniz yalnız kişiselleştirilmemiş reklam istenir. Oyun Türkiye'de olduğunuzu anlayamaz ve soruyu soramazsa da reklam kişiselleştirilmez. [hukuki kontrol: kişiselleştirilmemiş reklamda işlenen verilerde hukuki sebep (m.5/2'deki şartlardan biri, ör. meşru menfaat ya da sözleşmenin ifası).]"
+        "Kişiselleştirilmiş reklam için veriler yalnız açık rızanıza dayanılarak işlenir (KVKK m.5/1): oyun Türkiye'de ilk açılışta sorar; onay vermezseniz yalnız kişiselleştirilmemiş reklam istenir. Oyun Türkiye'de olduğunuzu anlayamaz ve soruyu soramazsa da reklam kişiselleştirilmez. Kişiselleştirilmemiş reklamda işlenen verilerin hukuki sebebi henüz belirlenmedi; hukuki kontrolden sonra buraya yazılacak."
        ]
       },
       {
        "baslik": "Aktarım",
        "paragraflar": [
-        "Reklam verileri, reklam hizmetini veren Google'a (AdMob) aktarılır; Google bu verileri Türkiye dışındaki sunucularda işleyebilir; bu, KVKK'nın 9. maddesi kapsamında yurt dışına aktarımdır. Aktarım, bu maddede sayılan yollardan birine dayanılarak yapılır: [hukukçu seçecek: Kurul'un yeterlilik kararı / Kurul'un ilan ettiği standart sözleşme / arızi aktarım için açık rıza].",
-        "[hukuki kontrol: reklam her izlemede tekrar ettiği için \"arızi\" sayılmayabilir; Google'ın Türkiye için standart sözleşme sunup sunmadığı, bildirimin kimde olduğu ve Google'ın AdMob'daki rolü netleşmeli.]",
+        "Reklam verileri, reklam hizmetini veren Google'a (AdMob) aktarılır; Google bu verileri Türkiye dışındaki sunucularda işleyebilir; bu, KVKK'nın 9. maddesi kapsamında yurt dışına aktarımdır. Aktarımın bu maddeye göre hukuki dayanağı henüz belirlenmedi; hukuki kontrolden sonra buraya yazılacak.",
         "Oyunun web sürümünü barındıran GitHub Pages (GitHub), sayfayı sunarken IP adresi ve tarayıcı bilgisini kendi sunucu günlüklerine yazabilir; bu, barındırma hizmetinin kendi işlemesidir."
        ]
       },
       {
        "baslik": "Toplama yöntemi",
        "paragraflar": [
-        "Reklam verileri, oyuncu bir ödül düğmesine dokunup reklam izlediğinde ve reklam yüklenirken, Google'ın reklam yazılımı aracılığıyla otomatik yolla toplanır.",
-        "[hukuki kontrol: reklam hazırlanırken, oyuncu düğmeye dokunmadan önce de bağlantı kurulabilir; kod PR'ında nasıl çalıştığı yazılır, cümle ona göre düzeltilir.]"
+        "Reklam verileri, reklam yüklenirken (oyun, düğme hazır olsun diye reklamı açılışta önceden yükler) ve oyuncu bir ödül düğmesine dokunup reklam izlediğinde, Google'ın reklam yazılımı aracılığıyla otomatik yolla toplanır."
        ]
       },
       {
@@ -1000,22 +983,20 @@
       {
        "baslik": "Legal basis",
        "paragraflar": [
-        "For personalised ads, data is processed only on the basis of your explicit consent (Article 5(1) KVKK): in Türkiye the game asks on first launch; if you do not consent, only non-personalised ads are requested. If the game cannot tell that you are in Türkiye and does not ask, ads are not personalised either. [legal review: legal basis for data processed for non-personalised ads (a ground in Article 5(2), such as legitimate interest or performance of a contract).]"
+        "For personalised ads, data is processed only on the basis of your explicit consent (Article 5(1) KVKK): in Türkiye the game asks on first launch; if you do not consent, only non-personalised ads are requested. If the game cannot tell that you are in Türkiye and does not ask, ads are not personalised either. The legal basis for data processed for non-personalised ads has not been determined yet; it will be added here after the legal review."
        ]
       },
       {
        "baslik": "Transfers",
        "paragraflar": [
-        "Ad data is transferred to Google (AdMob), which provides the ad service; Google may process it on servers outside Türkiye; this is a transfer abroad under Article 9 KVKK. The transfer relies on one of the routes listed in that article: [to be chosen by a lawyer: an adequacy decision of the Board / the standard contract announced by the Board / explicit consent for an incidental transfer].",
-        "[legal review: since an ad repeats with every viewing, the transfer may not count as \"incidental\"; whether Google offers a standard contract for Türkiye, who makes the notification and Google's role in AdMob must be clarified.]",
+        "Ad data is transferred to Google (AdMob), which provides the ad service; Google may process it on servers outside Türkiye; this is a transfer abroad under Article 9 KVKK. The legal basis of the transfer under that article has not been determined yet; it will be added here after the legal review.",
         "GitHub Pages (GitHub), which hosts the web version, may record the IP address and browser information in its own server logs while serving the page; this is the hosting service's own processing."
        ]
       },
       {
        "baslik": "How it is collected",
        "paragraflar": [
-        "Ad data is collected automatically through Google's ad software when an ad is loaded and when the player taps a reward button and watches an ad.",
-        "[legal review: a connection may also be made while an ad is being prepared, before the player taps a button; how this works is described in the code PR and the sentence is corrected accordingly.]"
+        "Ad data is collected automatically through Google's ad software when an ad is loaded (the game preloads ads at launch so the button is ready) and when the player taps a reward button and watches an ad."
        ]
       },
       {
@@ -1058,22 +1039,20 @@
       {
        "baslik": "Base legal",
        "paragraflar": [
-        "Para anúncios personalizados, os dados são tratados somente com base no seu consentimento explícito (artigo 5(1) da KVKK): na Turquia, o jogo pergunta na primeira abertura; se você não consentir, só são solicitados anúncios não personalizados. Se o jogo não conseguir saber que você está na Turquia e não fizer a pergunta, os anúncios também não são personalizados. [revisão jurídica: base legal para os dados tratados em anúncios não personalizados (uma das hipóteses do artigo 5(2), como interesse legítimo ou execução de contrato).]"
+        "Para anúncios personalizados, os dados são tratados somente com base no seu consentimento explícito (artigo 5(1) da KVKK): na Turquia, o jogo pergunta na primeira abertura; se você não consentir, só são solicitados anúncios não personalizados. Se o jogo não conseguir saber que você está na Turquia e não fizer a pergunta, os anúncios também não são personalizados. A base legal dos dados tratados em anúncios não personalizados ainda não foi definida; ela será incluída aqui depois da revisão jurídica."
        ]
       },
       {
        "baslik": "Transferências",
        "paragraflar": [
-        "Os dados de anúncios são transferidos ao Google (AdMob), que presta o serviço de anúncios; o Google pode tratá-los em servidores fora da Turquia; isso é uma transferência internacional nos termos do artigo 9 da KVKK. A transferência se baseia em um dos caminhos previstos nesse artigo: [a ser escolhido por um advogado: decisão de adequação do Conselho / contrato padrão divulgado pelo Conselho / consentimento explícito para transferência eventual].",
-        "[revisão jurídica: como o anúncio se repete a cada visualização, a transferência pode não ser considerada \"eventual\"; é preciso esclarecer se o Google oferece contrato padrão para a Turquia, quem faz a notificação e qual é o papel do Google no AdMob.]",
+        "Os dados de anúncios são transferidos ao Google (AdMob), que presta o serviço de anúncios; o Google pode tratá-los em servidores fora da Turquia; isso é uma transferência internacional nos termos do artigo 9 da KVKK. A base legal da transferência conforme esse artigo ainda não foi definida; ela será incluída aqui depois da revisão jurídica.",
         "O GitHub Pages (GitHub), que hospeda a versão web, pode registrar o endereço IP e as informações do navegador nos próprios registros do servidor ao entregar a página; esse é um tratamento do próprio serviço de hospedagem."
        ]
       },
       {
        "baslik": "Forma de coleta",
        "paragraflar": [
-        "Os dados de anúncios são coletados de forma automática, por meio do software de anúncios do Google, quando um anúncio é carregado e quando o jogador toca em um botão de prêmio e assiste a um anúncio.",
-        "[revisão jurídica: a conexão também pode acontecer enquanto o anúncio é preparado, antes de o jogador tocar no botão; o funcionamento é descrito no PR do código e a frase é corrigida de acordo.]"
+        "Os dados de anúncios são coletados de forma automática, por meio do software de anúncios do Google, quando um anúncio é carregado (o jogo pré-carrega os anúncios na abertura para que o botão fique pronto) e quando o jogador toca em um botão de prêmio e assiste a um anúncio."
        ]
       },
       {
