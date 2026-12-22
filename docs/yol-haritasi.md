@@ -16,6 +16,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 22 Aralık (öneri; `ajans/gizlilik-iki-cumle`; tasarım belgesi 1.11): **"Henüz belirlenmedi" yazan iki cümleye taslak girdi** (Play sürümünün gizlilik ve KVKK metinleri, üç dilde; Kemal: "Şimdilik girsin, girişe yakın gösteririz"). TASLAK kalır. **Yayından önce hukukçu bakacak**; dört soru `docs/hukuki-kontrol.md`'de.
 - 22 Aralık (öneri; `ajans/gizlilik-eksik-cumleler`; tasarım belgesi 1.10): **Gizlilik ve koşullara eksik cümleler** (Play sürümü, üç dilde; taslak). Avrupa ve Birleşik Krallık hakları, saklama ve silme, yaş, uygulanacak hukuk, tüketici hakları; gelen e-posta yalnız cevap için kullanılır (Kemal). Hukukçu bakmadı. Birleşince kems.company'deki üç gizlilik sayfası da yenilenecek.
 - 22 Aralık (öneri; `ajans/muzik-kisik`; tasarım belgesi 1.09): **Arka müzik biraz daha kısık** (Kemal dinledi: "Böyle çıkabiliriz, biraz daha kısık olsun"). Çubuk %100'deyken de müzik eskisinden 6 dB aşağıda; çubuk ve oyun sesleri aynı.
 - 22 Aralık (öneri; `ajans/arka-muzik`; tasarım belgesi 1.09): **Arka müzik** (Kemal seçti). İki sakin parça (lo-fi ve ninni gibi) yumuşak geçişle sırayla döner; Ayarlar → Müzik açıp kapatır. Arka planda ve reklamda susar. Android uygulamasında telefonda başka müzik çalıyorsa hiç başlamaz; web'de bu bilinemediği için birlikte çalar, hiçbirinde öbür müziği durdurmaz. Kulakla dinlenmedi, gerçek telefonda denenmedi.

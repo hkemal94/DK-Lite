@@ -30,6 +30,11 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.11 Hukukçu bekleyen iki cümlenin taslağı girdi (22 Aralık 2026; öneri, `ajans/gizlilik-iki-cumle`)
+
+- Kemal: "Şimdilik girsin, girişe yakın gösteririz." Google Play sürümünün metinlerinde "henüz belirlenmedi" yazan iki yere ajansın taslağı girdi, üç dilde. Yurt dışına aktarım (gizlilik ve KVKK): bilginin ne için gittiği ve oyun kaydının içinde olmadığı yazar; yasal dayanağı söylemez. Kişiselleştirilmemiş reklam (yalnız KVKK): meşru menfaat (m.5/2-f).
+- Metinler **TASLAK** kalır; iki konu da açık. **Yayından önce hukukçu bakacak**, dört soru `docs/hukuki-kontrol.md`'de. Web sürümü değişmedi.
+
 ### 1.10 Gizlilik ve koşullarda eksik cümleler (22 Aralık 2026; öneri, `ajans/gizlilik-eksik-cumleler`)
 
 - Yalnız Google Play sürümünün metinleri, üç dilde. **Gizlilik:** iki yeni bölüm (Avrupa ve Birleşik Krallık'taki oyuncular; Saklama ve silme) ve gelen e-posta için söz: adres ve mesaj yalnız cevap için kullanılır (Kemal onayladı, 22 Aralık 2026). **Koşullar:** iki yeni bölüm (Yaş; Uygulanacak hukuk: Türkiye), tüketici hakları paragrafı; "reklamı yapılan üründen sorumlu değildir" cümlesi yumuşadı, uygunsuz reklam için yazılacak adres eklendi.
