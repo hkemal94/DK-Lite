@@ -1882,7 +1882,7 @@ img.sandik {
   20% { transform: rotate(-7deg) scale(1.04); }
   40% { transform: rotate(6deg) scale(1.06); }
   60% { transform: rotate(-4deg) scale(1.04); }
-  80% { transform: rotate(2deg) scale(1.03); }
+  80% { transform: rotate(2deg) scale(1.02); }
 }
 .sandik-sahne { height: 170px; }
 .sandik-sahne .sandik-kalp { bottom: 96px; z-index: 1; }
@@ -2663,7 +2663,7 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 /* Uzun lokasyon adları (1 Aralık 2026; ör. "Liman İdare Binası"): albümde iki satıra kırılan ad yıldız
    etiketini kırpmasın. Yalnız yazı biraz küçüldü; küçük telefonda ürün simgeleri de biraz alçaldı. */
 .kart-izgara .kartpostal:not(.kapali) { gap: 1px; }
-.kart-izgara .kartpostal-ad { font-size: 11.5px; line-height: 1.03; text-wrap: balance; }
+.kart-izgara .kartpostal-ad { font-size: 11.5px; line-height: 1.02; text-wrap: balance; }
 @media (max-height: 700px) { .kart-izgara .kartpostal-urunler { height: 20px; } .kart-izgara .kartpostal-urunler .kartpostal-urun { width: 19px; height: 20px; } .kart-izgara .kartpostal-ad { font-size: 11px; line-height: 1; } .kart-izgara .kartpostal-yildiz { font-size: 10.5px; padding: 0 6px; } }
 /* Kart kısaldıkça içindekiler de küçülür (küçük telefondaki gibi; aşağıdaki max-height: 700px kuralları). */
 .kart-izgara .kartpostal { container: kart / size; }
