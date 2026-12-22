@@ -112,7 +112,7 @@ Sonraki her sürümde `versionCode` bir artar (`android/app/build.gradle`); ayn�
    eklentiyi Android projesine bağlar (`capacitor.settings.gradle`, `capacitor.build.gradle` o adımda yeniden yazılır;
    depodaki kopyaları bu PR'da güncellenmedi, çünkü Capacitor aracı Node 24 istiyor, ajansın bilgisayarında Node 22 var).
 2. Manifestte `com.google.android.gms.ads.APPLICATION_ID` var; değeri `android/app/build.gradle`'dan gelir:
-   **mağaza paketi (`bundleRelease`) gerçek kimlik** `ca-app-pub-7268362769237824~9717517305`, geliştirme (debug)
+   **mağaza paketi (`bundleRelease`) gerçek kimlik** (AdMob → Uygulamalar ekranında görünür), geliştirme (debug)
    Google'ın test uygulama kimliği. Kimlik gizli değildir.
 3. Reklam birimleri oyunun kendi kodunda: mağaza derlemesi (`npm run build:magaza`, `.env.magaza`) gerçek dört birim,
    öbür her derleme Google'ın test birimi; `araclar/reklam-denetimi.mjs` denetler. İş akışı mağaza derlemesini
