@@ -117,6 +117,7 @@ import {
 } from './ayTemasi';
 import { etkinlikBittiMi, etkinlikKazanildi, etkinlikKazanilan } from './etkinlik';
 import { taklitTarih, taklitTarihAyarla } from './tarih';
+import { isaretSvg } from './isaretler';
 import { urunSimgesi } from './urunSimgesi';
 import { efektCal, geriBildirim, musteriSesi, muzikGuncelle, sesAyarlariniBagla, titret } from './ses';
 import { gorunumUygula } from './gorunum';
@@ -1014,12 +1015,17 @@ export class Oyun {
       gorunumUygula(this.ayarlar);
       muzikGuncelle();
     };
-    // Ses seviyesi çubuğu kalktı (8 Aralık 2026): ses dosyaları gelince geri gelir (tasarım belgesi 0.65).
     const ust = document.createElement('div');
     ust.className = 'ayar-liste';
     ust.append(
       ayarAnahtari('ayar-muzik', t('Müzik'), this.ayarlar.muzik, (acik) => { this.ayarlar.muzik = acik; kaydet(); }),
       ayarAnahtari('ayar-efekt', t('Efekt sesi'), this.ayarlar.efekt, (acik) => { this.ayarlar.efekt = acik; kaydet(); }),
+      // Ses seviyesi (Kemal, 8 Aralık 2026: "müzik ve efekt ayrı aç-kapa + ses seviyesi"; sesler gelince geri geldi,
+      // tasarım belgesi 1.03). Bütün sesler bu seviyeyle çalar (src/ses.ts); bırakınca kısa bir örnek duyulur.
+      ayarSeviye('ayar-ses-seviyesi', t('Ses seviyesi'), this.ayarlar.sesSeviyesi, (deger) => { this.ayarlar.sesSeviyesi = deger; }, () => {
+        kaydet();
+        efektCal('dokunma');
+      }),
       ayarAnahtari('ayar-titresim', t('Titreşim'), this.ayarlar.titresim, (acik) => {
         this.ayarlar.titresim = acik;
         kaydet();
@@ -1114,6 +1120,12 @@ export class Oyun {
         this.ayarlar.animasyon = (['sistem', 'azalt', 'normal'] as const)[i];
         kaydet();
       }),
+      // Renk körlüğü desteği (Kemal, 8 ve 9 Aralık 2026; tasarım belgesi 1.03): kapalı gelir.
+      ayarAnahtari('ayar-isaretler', t('Renk körlüğü desteği'), this.ayarlar.isaretler, (acik) => {
+        this.ayarlar.isaretler = acik;
+        ayarYaz(this.ayarlar);
+        this.isaretleriGuncelle();
+      }, t('Her ürüne ayrı bir işaret koyar.')),
     );
     icerik.appendChild(liste);
   }
@@ -2680,10 +2692,20 @@ export class Oyun {
     el.className = 'top';
     el.style.width = el.style.height = `${boy}px`;
     el.innerHTML = urunSimgesi(cesit);
+    if (this.ayarlar.isaretler) isaretKoy(el, cesit);
     el.dataset.cesit = String(cesit);
     el.dataset.tur = URUNLER[cesit].tur;
     el.title = URUNLER[cesit].ad;
     return el;
+  }
+
+  // Renk körlüğü desteği açılıp kapanınca bekleyen bölümün toplarında da işaretler belirir / kalkar.
+  private isaretleriGuncelle() {
+    this.kok.querySelectorAll<HTMLElement>('.top[data-cesit]').forEach((el) => {
+      el.classList.remove('isaretli');
+      el.querySelector('.isaret')?.remove();
+      if (this.ayarlar.isaretler) isaretKoy(el, Number(el.dataset.cesit));
+    });
   }
 
   private sabitleriCiz() {
@@ -5101,6 +5123,45 @@ function ayarAnahtari(id: string, ad: string, acik: boolean, degis: (acik: boole
     d.classList.toggle('acik', yeni);
     degis(yeni);
   });
+  return d;
+}
+
+// Topun köşesine ürünün işareti (renk körlüğü desteği; src/isaretler.ts).
+function isaretKoy(el: HTMLElement, cesit: number): void {
+  el.classList.add('isaretli');
+  el.insertAdjacentHTML('beforeend', isaretSvg(URUNLER[cesit].id));
+}
+
+// Kaydırmalı satır: solda ad, ortada çubuk, sağda yüzde. Sürüklerken değer hemen uygulanır (`degis`),
+// parmak kalkınca bir kez saklanır (`birak`).
+function ayarSeviye(id: string, ad: string, deger: number, degis: (deger: number) => void, birak: () => void): HTMLLabelElement {
+  const d = document.createElement('label');
+  d.className = 'ayar-satir ayar-seviye';
+  const adEl = document.createElement('span');
+  adEl.className = 'ayar-satir-ad';
+  adEl.textContent = ad;
+  const cubuk = document.createElement('input');
+  cubuk.type = 'range';
+  cubuk.id = id;
+  cubuk.min = '0';
+  cubuk.max = '100';
+  cubuk.step = '5';
+  cubuk.value = String(deger);
+  const yuzde = document.createElement('span');
+  yuzde.className = 'ayar-deger';
+  yuzde.setAttribute('aria-hidden', 'true');
+  const yaz = () => {
+    yuzde.textContent = t('%{0}', cubuk.value);
+    cubuk.setAttribute('aria-valuetext', yuzde.textContent);
+    cubuk.style.setProperty('--dolu', `${cubuk.value}%`);
+  };
+  yaz();
+  cubuk.addEventListener('input', () => {
+    yaz();
+    degis(Number(cubuk.value));
+  });
+  cubuk.addEventListener('change', birak);
+  d.append(adEl, cubuk, yuzde);
   return d;
 }
 

@@ -88,10 +88,11 @@ export interface Ayarlar {
   sesSeviyesi: number; // 0–100; müzik ve efektlerin ortak seviyesi
   yaziBoyu: YaziBoyu; // menü ve bilgi yazıları
   animasyon: AnimasyonAyari; // "Animasyonları azalt": sistem / açık (azalt) / kapalı (normal)
+  isaretler: boolean; // renk körlüğü desteği: her ürüne ayrı küçük işaret (src/isaretler.ts); kapalı gelir
 }
 
 export function ayarOku(varsayilanErime: number, bicimSayisi: number): Ayarlar {
-  const a: Ayarlar = { erime: varsayilanErime, titresim: true, muzik: true, efekt: true, sesSeviyesi: 100, yaziBoyu: 'normal', animasyon: 'sistem' };
+  const a: Ayarlar = { erime: varsayilanErime, titresim: true, muzik: true, efekt: true, sesSeviyesi: 100, yaziBoyu: 'normal', animasyon: 'sistem', isaretler: false };
   try {
     const h = JSON.parse(window.localStorage.getItem(AYAR_ANAHTARI) ?? 'null') as Partial<Ayarlar> | null;
     if (h && typeof h.erime === 'number' && h.erime >= 0 && h.erime < bicimSayisi) a.erime = Math.floor(h.erime);
@@ -99,6 +100,7 @@ export function ayarOku(varsayilanErime: number, bicimSayisi: number): Ayarlar {
     if (h && typeof h.muzik === 'boolean') a.muzik = h.muzik;
     if (h && typeof h.efekt === 'boolean') a.efekt = h.efekt;
     if (h && typeof h.sesSeviyesi === 'number' && h.sesSeviyesi >= 0 && h.sesSeviyesi <= 100) a.sesSeviyesi = Math.round(h.sesSeviyesi);
+    if (h && typeof h.isaretler === 'boolean') a.isaretler = h.isaretler;
     if (h && (h.yaziBoyu === 'normal' || h.yaziBoyu === 'buyuk')) a.yaziBoyu = h.yaziBoyu;
     if (h && (h.animasyon === 'sistem' || h.animasyon === 'azalt' || h.animasyon === 'normal')) a.animasyon = h.animasyon;
   } catch {

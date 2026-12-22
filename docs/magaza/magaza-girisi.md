@@ -14,7 +14,7 @@ güncellendi; eski dosya geçmiş olarak duruyor, **Play'e bu dosyadakiler giril
 |---|---|---|---|
 | Uygulama adı (TR) | 30 | **Dondurmacı Kızlar Lite** (22) | Taslak ad (Kemal, 9 Aralık); Play'de aynı ad aranmadı |
 | Uygulama adı (EN) | 30 | **DK Lite Ice Cream Puzzle** (24) | Aynı |
-| Uygulama adı (PT-BR) | 30 | `[Kemal]` | Üç aday aşağıda, "Português (Brasil)"; seçen Kemal |
+| Uygulama adı (PT-BR) | 30 | **DK Lite** (7) | Kemal, 15 Aralık |
 | Kısa açıklama TR / EN / PT-BR | 80 | Aşağıda (78 / 78 / 72) | Hazır, onay bekliyor (22 Aralık'ta oyunla karşılaştırıldı) |
 | Uzun açıklama TR / EN / PT-BR | 4000 | Aşağıda (sayılar tabloda) | Hazır, onay bekliyor (22 Aralık'ta oyunla karşılaştırıldı, düzeltildi) |
 | Uygulama simgesi | 512 × 512, 32-bit PNG, kenarsız | `gorseller/google-play-ikon-512/ikon-512.png` | Hazır (köşeler mor dolduruldu; Play kendi yuvarlar) |
@@ -120,16 +120,7 @@ Düzada is a Kems Company brand.
 Eklendi: 15 Aralık 2026 (`ajans/dil-portekizce`). **TASLAK · Kemal onaylayacak**; anadili Portekizce olan biri okumadı.
 Play'de "Çeviri ekle → Portekizce (Brezilya) pt-BR" ile girilir.
 
-**Nome do app:** `[Kemal]` (mağaza adı Kemal'in kararı; TR ve EN adı çevrilmedi. Ad seçilince uzun açıklamanın ilk
-sözcüğü "DK Lite" yerine o ad yazılabilir, TR ve EN'deki gibi.)
-
-Adaylar (22 Aralık; seçen Kemal, Play'de aynı ad **aranmadı**):
-
-| Aday | Harf (sınır 30) | Türkçesi |
-|---|---|---|
-| DK Lite Ice Cream Puzzle | 24 | İngilizce ad aynen kalır, iki sayfada tek ad |
-| DK Lite: Puzzle de Sorvete | 26 | "DK Lite: Dondurma Bulmacası" (İngilizce adın Portekizcesi) |
-| Dondurmacı Kızlar Lite | 22 | Türkçe ad aynen kalır (ı, ğ gibi harfler Brezilya'da aranması zor) |
+**Nome do app:** DK Lite (Kemal, 15 Aralık 2026; Play'e girerken yine bakılacak, aynı ad var mı **aranmadı**)
 
 **Descrição curta** (72):
 
@@ -172,7 +163,7 @@ Bilgisayarla sayıldı (her harf, boşluk, işaret, "•" bir karakter).
 
 | Alan | Sınır | TR | EN | PT-BR |
 |---|---|---|---|---|
-| Uygulama adı | 30 | 22 | 24 | `[Kemal]` |
+| Uygulama adı | 30 | 22 | 24 | 7 |
 | Kısa açıklama | 80 | 78 | 78 | 72 |
 | Uzun açıklama (satır sonları dahil) | 4000 | 1700 | 1797 | 1921 |
 | Uzun açıklama (satır sonları hariç) | 4000 | 1675 | 1772 | 1896 |

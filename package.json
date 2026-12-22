@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "denetimler": "node araclar/ayar-denetimi.mjs && node araclar/etiket-denetimi.mjs && node araclar/ceviri-denetimi.mjs && node araclar/hukuki-sayfalari.mjs --denetle && tsc --noEmit",
+    "denetimler": "node araclar/ayar-denetimi.mjs && node araclar/etiket-denetimi.mjs && node araclar/ceviri-denetimi.mjs && node araclar/isaret-denetimi.mjs && node araclar/hukuki-sayfalari.mjs --denetle && tsc --noEmit",
     "build": "npm run denetimler && vite build && node araclar/reklam-denetimi.mjs web",
     "build:magaza": "npm run denetimler && vite build --mode magaza && node araclar/deneme-denetimi.mjs && node araclar/reklam-denetimi.mjs magaza",
     "ayar-denetimi": "node araclar/ayar-denetimi.mjs",
     "etiket-denetimi": "node araclar/etiket-denetimi.mjs",
     "preview": "vite preview --host",
     "ceviri-denetimi": "node araclar/ceviri-denetimi.mjs",
+    "isaret-denetimi": "node araclar/isaret-denetimi.mjs --ayrinti",
     "hukuki-sayfalari": "node araclar/hukuki-sayfalari.mjs",
     "reklam-denetimi": "node araclar/reklam-denetimi.mjs"
   },
