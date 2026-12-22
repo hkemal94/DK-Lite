@@ -155,7 +155,7 @@
      "id": "duraklat",
      "ad": "Duraklat",
      "durum": "var",
-     "not": "Köşede duraklat düğmesi (oyun.ts duraklatEl, aria-label Duraklat); menü: Devam Et, Baştan Başla, Bölümler, Ana Sayfa; oyunun kendi saati durur. Geri tuşu bölümden giriş ekranına döner, bölüm bekler, girişte Devam Et; girişte geri tuşu \"Çıkmak istiyor musun?\" sorar (ajans/geri-tusu, 8 Aralık)"
+     "not": "Köşede duraklat düğmesi (oyun.ts duraklatEl, aria-label Duraklat); menü: Devam Et, Baştan Başla, Bölümler, Nasıl oynanır, Ayarlar (22 Aralık 2026, 1.07), Ana Sayfa; oyunun kendi saati durur. Geri tuşu bölümden giriş ekranına döner, bölüm bekler, girişte Devam Et; girişte geri tuşu \"Çıkmak istiyor musun?\" sorar (ajans/geri-tusu, 8 Aralık)"
     },
     {
      "id": "nasilOynanir",
@@ -221,13 +221,13 @@
      "id": "eslesme",
      "ad": "Eşleşme titreşimi",
      "durum": "var",
-     "not": "Onaylı (Kemal, 8 Aralık 2026): müşterinin siparişi tamamen dolunca (kalp) bir kez kısa çift titreşim [18,30,28] ms (src/ses.ts); kısmi teslimde çalmaz. Ayarlar → Titreşim'e bağlı (varsayılan açık), animasyonları azalt açıkken de çalışır. Sahte titreşimle tarayıcıda denendi; gerçek telefonda denenmedi. Web'de iPhone desteklemez; Android'de ve ileride telefon uygulamasında çalışır"
+     "not": "Onaylı (Kemal, 8 Aralık 2026): müşterinin siparişi tamamen dolunca (kalp) bir kez kısa çift titreşim [18,30,28] ms (src/ses.ts); kısmi teslimde çalmaz. Ayarlar → Titreşim'e bağlı (varsayılan açık), animasyonları azalt açıkken de çalışır. Sahte titreşimle tarayıcıda denendi; Android telefonda denendi, çalışıyor (Kemal, 22 Aralık 2026). Web'de iPhone desteklemez; Android'de ve ileride telefon uygulamasında çalışır"
     },
     {
      "id": "kazanma",
      "ad": "Kazanma titreşimi",
      "durum": "var",
-     "not": "Onaylı (Kemal, 8 Aralık 2026): bölüm kazanılınca bir kez kutlama titreşimi [30,50,30,50,70] ms (src/ses.ts; Cards Club'ın kazanma deseniyle aynı); kayıpta titreşim yok. Ayarlar → Titreşim'e bağlı, animasyonları azalt açıkken de çalışır. Sahte titreşimle tarayıcıda denendi; gerçek telefonda denenmedi. iPhone Safari web'de desteklemez"
+     "not": "Onaylı (Kemal, 8 Aralık 2026): bölüm kazanılınca bir kez kutlama titreşimi [30,50,30,50,70] ms (src/ses.ts; Cards Club'ın kazanma deseniyle aynı); kayıpta titreşim yok. Ayarlar → Titreşim'e bağlı, animasyonları azalt açıkken de çalışır. Sahte titreşimle tarayıcıda denendi; Android telefonda denendi, çalışıyor (Kemal, 22 Aralık 2026). iPhone Safari web'de desteklemez"
     },
     {
      "id": "ayardanKapatma",

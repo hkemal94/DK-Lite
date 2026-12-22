@@ -552,6 +552,7 @@ export class Oyun {
   private dondurmaciEl!: HTMLImageElement;
   private sabirEller: (HTMLDivElement | null)[] = [];
   private ayarlarEl!: HTMLDivElement;
+  private ayarDuraktan = false; // Ayarlar duraklatma menüsünden açıldı: kapanınca menü geri gelir (tasarım belgesi 1.07)
   private yuvalar: (Top | null)[] = [];
   // Kilitli bant yerleri (tasarım belgesi 0.56): kilitli yuvaların sırası (açılan çıkar) ve bölüm
   // başından beri bandın kaç tur döndüğü ('tur' biçiminde her turda bir kilit açılır).
@@ -887,6 +888,12 @@ export class Oyun {
         this.duraklatMenuKapat();
         this.nasilOynanirAc('duraklat');
       }),
+      // Ayarlar (Kemal, 22 Aralık 2026; 1.07): giriş ekranındakinin aynısı; oyun duraklı kalır, kapanınca menü geri gelir.
+      menuDugme(t('Ayarlar'), 'krem', 'menu-ayarlar', () => {
+        this.duraklatMenuKapat();
+        this.ayarDuraktan = true;
+        this.ayarlarAc();
+      }),
     );
     // Ana sayfa (Kemal, 16 Aralık 2026; 6 Kasım'daki "1 can gider" kuralının yerine): geri tuşu gibi, bölüm giriş
     // ekranının arkasında bekler, girişte "Devam Et" ile sürer; can ve seri gitmez, soru sorulmaz.
@@ -1008,12 +1015,8 @@ export class Oyun {
     this.ayarlarEl.innerHTML = '';
     const kutu = document.createElement('div');
     kutu.className = 'son-kutu ayar-kutu pencere';
-    const kapat = () => {
-      this.ayarlarEl.className = 'son ayarlar gizli';
-      this.ayarlarEl.innerHTML = '';
-    };
     // Başlık şeridi ve köşede kırmızı ✕ (Kemal, 5 Kasım: "Köşede ✕"); alttaki "Kapat" kalktı.
-    kutu.append(pencereBaslik(t('Ayarlar')), kapatDugme('ayarlar-kapat', kapat));
+    kutu.append(pencereBaslik(t('Ayarlar')), kapatDugme('ayarlar-kapat', () => this.ayarlarKapat()));
     // İçerik kendi içinde kayar (küçük telefonda, büyük yazıda); başlık ve ✕ yerinde kalır.
     const icerik = document.createElement('div');
     icerik.className = 'ayar-icerik';
@@ -1045,12 +1048,13 @@ export class Oyun {
     orta.append(
       ayarGit('ayarlar-gorunum', t('Görünüm'), '', () => this.gorunumAc()),
       ayarGit('ayarlar-bozulma', t('Bozulma'), ERIME_BICIMLERI[this.erimeSirasi]?.yazi ?? '', () => this.bozulmaAc()),
-      // Dil (Kemal, 9 Kasım): seçince oyun yeni dilde yeniden açılır.
-      ayarGit('ayarlar-dil', t('Dil'), DILLER.find((x) => x.dil === dilAl())?.ad ?? '', () => this.dilAc()),
     );
+    // Dil (Kemal, 9 Kasım): seçince oyun yeni dilde yeniden açılır. Süren bölüm silineceği için duraklatmada görünmez (1.07).
+    if (!this.ayarDuraktan) orta.append(ayarGit('ayarlar-dil', t('Dil'), DILLER.find((x) => x.dil === dilAl())?.ad ?? '', () => this.dilAc()));
     icerik.append(ust, orta);
     // Gizli deneme anahtarı açıksa küçük satır (Kemal, 5 Aralık 2026; src/deneme.ts).
-    if (denemeAcikMi()) {
+    // Duraklatmada yok: deneme modu ve tarihi süren bölümün altından kilidi, günü değiştirir (1.07).
+    if (denemeAcikMi() && !this.ayarDuraktan) {
       const d = document.createElement('div');
       d.className = 'deneme-satir';
       const yazi = document.createElement('span');
@@ -1109,6 +1113,14 @@ export class Oyun {
     this.ayarlarEl.appendChild(kutu);
   }
 
+  // Ayarlar'ı (ve alt sayfalarını) kapatır; duraklatma menüsünden açıldıysa menü geri gelir, oyun duraklı kalır.
+  private ayarlarKapat() {
+    this.ayarlarEl.className = 'son ayarlar gizli';
+    this.ayarlarEl.innerHTML = '';
+    if (this.ayarDuraktan && this.duraklatildi) this.duraklatMenuEl.className = 'son';
+    this.ayarDuraktan = false;
+  }
+
   // Görünüm alt sayfası: Yazı boyu ve Animasyonları azalt (seçenekler yan yana).
   private gorunumAc() {
     const icerik = this.altSayfa(t('Görünüm'), () => this.ayarlarAc(), 'gorunum-kutu');
@@ -1160,7 +1172,8 @@ export class Oyun {
   // Sürüm satırı. Web deneme sürümünde dokununca Sürüm sayfası açılır (gizli deneme girişinin ilk
   // aşaması; src/deneme.ts); mağaza derlemesinde düz yazıdır, dokunulmaz.
   private surumSatiri(): HTMLElement {
-    const d = document.createElement(DENEME_GIRISI ? 'button' : 'div');
+    const acilir = DENEME_GIRISI && !this.ayarDuraktan; // duraklatmada deneme kodu yok (1.07)
+    const d = document.createElement(acilir ? 'button' : 'div');
     d.className = 'surum-satir';
     d.id = 'hakkinda-surum';
     const ad = document.createElement('span');
@@ -1168,7 +1181,7 @@ export class Oyun {
     const deger = document.createElement('b');
     deger.textContent = t('1.0'); // 1.0 (Kemal, 7 Aralık 2026)
     d.append(ad, deger);
-    if (DENEME_GIRISI) {
+    if (acilir) {
       d.classList.add('surum-git');
       d.insertAdjacentHTML('beforeend', SAG_OK_SVG);
       d.addEventListener('click', () => this.surumAc());
@@ -1284,8 +1297,7 @@ export class Oyun {
       kutu.appendChild(geriD);
     }
     kutu.appendChild(kapatDugme('ayarlar-kapat', () => {
-      this.ayarlarEl.className = 'son ayarlar gizli';
-      this.ayarlarEl.innerHTML = '';
+      this.ayarlarKapat();
       sonra?.();
     }));
     const icerik = document.createElement('div');

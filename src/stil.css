@@ -1351,6 +1351,8 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
   box-shadow: inset 0 -4px 0 var(--mor), 0 2px 0 rgba(90, 58, 34, 0.3);
 }
 .duraklat-kutu.pencere { padding-top: 48px; }
+/* Kısa ekranda altı düğme sıkışmasın (Ayarlar, 22 Aralık 2026; tasarım belgesi 1.07). */
+@media (max-height: 700px) { .duraklat-kutu.pencere { gap: 8px; padding-top: 42px; } }
 
 /* Pencere açılırken küçükten büyüyüp yerine oturur (zıplama); arka plan yavaşça kararır. */
 .son:not(.gizli) { animation: karar 0.2s ease-out; }
