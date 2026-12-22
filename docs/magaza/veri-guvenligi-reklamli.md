@@ -15,7 +15,10 @@ sayfa ile bu belge farklıysa **sayfa geçerlidir**. Kütüphanenin sürümü de
 Ödüllü reklam dört yerde (Kemal, 14 Aralık 2026): 1 yardımcı, para, 1 can, hamle bitince +5 hamle; dört ayrı
 reklam birimi, hepsi aynı AdMob kütüphanesiyle. Formun cevabı ödül sayısıyla değişmez.
 
-Oyunun kendisi yine hiçbir veriyi dışarı göndermez (ilerleme ve ayarlar telefonda). Formda beyan edilen veri
+Oyunun kendisi yine bize hiçbir veri göndermez (ilerleme ve ayarlar telefonda). Android'in kendi yedeklemesi açık
+(`allowBackup="true"`, kısıtlayan kural yok): oyuncunun telefonunda Google yedeklemesi açıksa ilerleme kendi Google hesabındaki
+yedeğe girebilir; biz göremeyiz (tasarım belgesi 1.05). Aşağıdaki cevaplar buna göre değiştirilmedi: Google'ın form yardım sayfası
+(22 Aralık 2026'da okundu) Android yedeklemesini anmıyor; Kemal formu doldururken doğrulamalı. Formda beyan edilen veri
 yalnız AdMob'un aldığıdır; Google bunu bildirmekten uygulama sahibini sorumlu tutar.
 
 ## Genel sorular

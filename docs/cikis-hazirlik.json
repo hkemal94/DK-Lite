@@ -275,7 +275,7 @@
      "id": "bulut",
      "ad": "Bulut kayıt",
      "durum": "yok",
-     "not": "Hesap/bulut yok"
+     "not": "Oyunun hesabı ve kendi bulut kaydı yok. Android paketinde telefonun Google yedeklemesi açık (22 Aralık 2026, tasarım belgesi 1.05)"
     }
    ]
   },

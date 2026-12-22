@@ -30,6 +30,12 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.05 Gizlilik metninde Android yedeklemesi; çalışan GitHub bağlantısı (22 Aralık 2026; öneri, `ajans/gizlilik-duzeltme`)
+
+- **Yedekleme açık kalır** (oyuncunun yararına). Pakette `allowBackup="true"`, yedeği daraltan kural dosyası (`dataExtractionRules`, `fullBackupContent`) yok; Google'ın belgesine göre önbellek dışındaki uygulama verisi yedeğe girer. Oyunun kaydı (ilerleme, ayarlar, dil, Türkiye'deki reklam izni cevabı) uygulamanın içindeki tarayıcının klasöründe durduğu için o da girer. Koddan ve belgeden okundu, telefonda denenmedi.
+- Play sürümünün gizlilik, koşullar ve KVKK metinleri buna göre düzeldi (üç dilde): kayıt cihazda durur, bize gönderilmez; telefonda Google yedeklemesi açıksa Android onu oyuncunun kendi Google yedeğine alabilir. Eskiden "yalnız cihazında", "bulut yedeği yoktur" yazıyordu. Web sürümünün bu cümleleri aynı (orada tarayıcı kaydı var, Android yedeği yok).
+- Türkçe gizlilikte GitHub'ın gizlilik bağlantısı açılmıyordu (404); İngilizce sayfaya gider. Web ve Play metninin ikisinde de.
+
 ### 1.04 20. lokasyon "Sade Meze"; telefon yan çevrilince "Telefonu dik tut"; kişiselleştirilmiş reklam yalnız izinle (Kemal, 22 Aralık 2026; öneri, `ajans/sade-meze-dik-tut-reklam`)
 
 - **20. lokasyonun oyundaki adı "Sade Meze"** (Kemal: yaşa takılacaksa ikinci bir isim, "Sade Meze gibi mesela"). Yalnız DK Lite'ta; **evrendeki yerin adı değişmedi** (künyede ve vikide Sade Meyhane). Yer adları çevrilmediği için İngilizce ve Portekizcede de aynı. Rengi, bölümleri, yıldızları ve kartı aynı; kayıt lokasyonu adıyla değil sırasıyla tutar, oyuncunun ilerlemesi etkilenmez. Lokasyonun kendine özel çizimi yok; dükkânın rafında, tezgâhta ve ürünlerde içki, kadeh ya da rakı yok (22 Aralık'ta bakıldı). Yaş anketinde alkol sorusu **Hayır**. Bu belgenin eski maddelerindeki "Sade Meyhane" o günkü adıdır.
