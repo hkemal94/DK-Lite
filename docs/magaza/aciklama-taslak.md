@@ -14,9 +14,10 @@ Boş bırakılanlar (Kemal'in):
 - App Store **alt başlık** (en çok 30 harf): `[Kemal]` (slogan sayılır).
 - App Store **tanıtım metni** (en çok 170 harf, isteğe bağlı): `[Kemal]`.
 - App Store **anahtar kelimeler** (en çok 100 harf): `[Kemal]`.
-- Mağaza kategorisi: Bulmaca ya da Gündelik, karar Kemal'de; ikisi için hazır seçim `magaza-ayarlari.md`'de.
+- Mağaza kategorisi: **Bulmaca** (Kemal, 14 Aralık); `magaza-ayarlari.md` → 2a.
 
-**İki sürüm (11 Aralık 2026, `ajans/magaza-play-hazir`).** Kapalı teste hangi sürümün gireceği Kemal'de:
+**İki sürüm (11 Aralık 2026, `ajans/magaza-play-hazir`).** Kemal B'yi seçti (14 Aralık); Play'e
+girilecek metin `magaza-girisi.md`'de, burası geçmiş:
 - **A · reklamsız 1.0:** aşağıdaki "Türkçe" ve "English" bölümleri olduğu gibi.
 - **B · ödüllü reklamlı:** ad ve kısa açıklama A ile aynı; uzun açıklamada yalnız son paragraf değişir. Tam metin
   aşağıda "B · ödüllü reklamlı sürüm" bölümünde, kopyalanmaya hazır.

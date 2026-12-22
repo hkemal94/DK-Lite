@@ -3,8 +3,8 @@
 **TASLAK · Kemal onaylayacak.** Play Console'a hiçbir şey girilmedi; her adımı Kemal kendi hesabından yapar.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 11 Aralık 2026 (`ajans/magaza-play-hazir`).
 
-Bu klasörde Google Play'e girilecek her metin hazır. Kemal'in iki seçimi bekleniyor; seçince aşağıdaki listeden
-yalnız o hâlin satırları uygulanır.
+Bu klasörde Google Play'e girilecek her metin hazır. Kemal iki seçimi 14 Aralık 2026'da yaptı: **B** (ödüllü reklamlı) ve
+**Bulmaca**. Aşağıdaki listelerde **B** ve **Bulmaca** satırları uygulanır; A ve Gündelik geçmiş olarak durur.
 
 1. **Kapalı teste hangi sürüm:** **A = reklamsız 1.0** ya da **B = ödüllü reklamlı sürüm**.
 2. **Kategori:** **Bulmaca** ya da **Gündelik**.
@@ -15,8 +15,7 @@ yalnız o hâlin satırları uygulanır.
 AdMob rehberi ve AdMob'a göre hazırlanan reklamlı metinler: `admob-adimlari.md`, `veri-guvenligi-reklamli.md`,
 `gizlilik-politikasi-reklamli.md`, `kullanim-kosullari-reklamli.md`, `kvkk-aydinlatma-reklamli.md`. **AdMob kuruldu (14 Aralık;
 bireysel hesap):** uygulama "Dondurmacı Kızlar Lite" ve dört ödüllü reklam birimi; kimlikler `admob-adimlari.md` → "AdMob
-kimlikleri"; ödeme profili tamamlandı, hesap onaylandı (15 Aralık). Aşağıdaki A / B
-tabloları olduğu gibi duruyor.
+kimlikleri"; ödeme profili tamamlandı, hesap onaylandı (15 Aralık).
 
 "Kemal Play Console'da doğrulamalı" yazan satırlar Google'ın kuralına dayanır; bilgiden yazıldı, denenmedi.
 
@@ -25,26 +24,24 @@ tabloları olduğu gibi duruyor.
 | Konu | A seçilirse | B seçilirse |
 |---|---|---|
 | Uygulama içeriği beyanları | `play-console-beyanlari.md` → her tablonun **A** sütunu | Aynı dosya → **B** sütunu |
-| Veri güvenliği | `veri-guvenligi.md` → **"A · Google Play"** | `veri-guvenligi.md` → **"B · ödüllü reklamlı sürüm"** |
+| Veri güvenliği | `veri-guvenligi.md` → **"A · Google Play"** | **`veri-guvenligi-reklamli.md`** |
 | Yaş anketi | `yas-derecelendirmesi.md` → **"A · Google Play · IARC"** | Aynı tablo + en alttaki **"B"** tablosundaki değişen satırlar |
-| Uzun açıklama | `aciklama-taslak.md` → **"Türkçe"** ve **"English"** | `aciklama-taslak.md` → **"B · ödüllü reklamlı sürüm"** (tam metin) |
-| Ad ve kısa açıklama | `aciklama-taslak.md` → "Türkçe" / "English" | Aynı (A ile aynı) |
+| Uzun açıklama | `aciklama-taslak.md` → **"Türkçe"** ve **"English"** | `magaza-girisi.md` (22 Aralık, üç dilde) |
+| Ad ve kısa açıklama | `aciklama-taslak.md` → "Türkçe" / "English" | `magaza-girisi.md` |
 | Gizlilik politikası | Bugünkü metin (veri sorumlusu dolu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company; hukuki kontrol bekliyor) | Reklamlı metin oyunda (15 Aralık, 0.87): mağaza paketinin Hakkında'sı ve `gizlilik-play.html`, `kosullar-play.html`, `kvkk-play.html` (TR, EN, PT); Play'e girilecek adres kems.company'deki sayfa (`magaza-girisi.md`). Hukuki kontrol bekliyor |
 
 | Konu | Bulmaca seçilirse | Gündelik seçilirse |
 |---|---|---|
 | Kategori ve etiketler | `magaza-ayarlari.md` → **"2a. Kategori: Bulmaca"** | `magaza-ayarlari.md` → **"2b. Kategori: Gündelik"** |
 
-## B seçilirse önce oyun tarafı (Play Console'dan önce)
+## B'nin oyun tarafı (Play Console'dan önce)
 
-B'nin metinleri hazır, oyunu değil. Sırayla:
-
-1. Reklam ağı seçilir: **[Kemal seçer]**. Ağın hesabını Kemal açar.
-2. Ödüllü reklam oyuna konur (Kemal, 14 Aralık: dört ödül, 1 yardımcı, para, 1 can, hamle bitince +5 hamle;
-   `admob-adimlari.md` → "Ödüller"; kod değişikliği, ayrı PR).
+1. Reklam ağı: **AdMob. Yapıldı** (14 Aralık; hesap ve ödeme profili tamam, 15 Aralık).
+2. Ödüllü reklam oyunda: **Yapıldı** (14 Aralık, 0.81; dört ödül: 1 yardımcı, para, 1 can, hamle bitince +5 hamle;
+   `admob-adimlari.md` → "Ödüller"). Gerçek telefonda denenmedi.
 3. Gizlilik, koşullar, KVKK metni reklamlı hâle göre yeniden yazılır (ayrı PR). **Yapıldı (15 Aralık, 0.87);** hukuki kontrol bekliyor.
-4. `veri-guvenligi.md` → B, ağın kendi veri belgesiyle satır satır karşılaştırılır.
-5. Mağaza paketi reklamla birlikte derlenir ve denenir.
+4. `veri-guvenligi-reklamli.md` Google'ın AdMob veri sayfasıyla karşılaştırıldı (**22 Aralık**); paket çıkınca izinlerle son kez bakılır.
+5. Mağaza paketi reklamla birlikte üretilir ve telefonda denenir. **Kaldı.**
 
 A seçilirse bu adımlar yok; yalnız mağaza paketi (aşağıda 0. adım) gerekir.
 
@@ -65,7 +62,7 @@ aşağıdaki 1–4 yine girilebilir, ama sürüm yüklenemez.
 | 2.3 | Reklamlar | `play-console-beyanlari.md` → 3 (A: Hayır, B: Evet) |
 | 2.4 | Reklam kimliği | `play-console-beyanlari.md` → 4 (A: Hayır, B: Evet + amaçlar) |
 | 2.5 | İçerik derecelendirmesi | `yas-derecelendirmesi.md` (A ya da A + B) |
-| 2.6 | Veri güvenliği | `veri-guvenligi.md` (A ya da B) |
+| 2.6 | Veri güvenliği | `veri-guvenligi-reklamli.md` (B) |
 | 2.7 | Haber uygulamaları | `play-console-beyanlari.md` → 8 (Hayır) |
 | 2.8 | Sağlık | `play-console-beyanlari.md` → 9 |
 | 2.9 | Devlet uygulamaları | `play-console-beyanlari.md` → 10 (Hayır) |
@@ -87,7 +84,7 @@ aşağıdaki 1–4 yine girilebilir, ama sürüm yüklenemez.
 | Kısa açıklama | → Türkçe (78) | → English (78) | 80 | Aynı |
 | Uzun açıklama | A: → Türkçe (1296); B: → "B" Türkçe (1427) | A: → English (1334); B: → "B" English (1501) | 4000 | Farklı |
 | Simge | `public/ikon/ikon-512.png` | aynı | 512 × 512 | Aynı |
-| Öne çıkan görsel | **yok**, Kemal'in | — | 1024 × 500 | Aynı |
+| Öne çıkan görsel | `gorseller/google-play-one-cikan-1024x500.jpg` (`one-cikan-gorsel.md`) | aynı | 1024 × 500 | Aynı |
 | Telefon ekran görüntüleri | `gorseller/google-play-1080x1920/tr` (5) | `.../en` (5) | en az 2, en çok 8 | Aynı |
 
 Sayılar satır sonları dahil; ayrıntı `aciklama-taslak.md` → "Karakter sayıları". Sınırlar: Kemal Play Console'da
@@ -99,11 +96,10 @@ doğrulamalı.
 
 - Hukuki kontrol: gizlilik, koşullar, KVKK metinleri (veri sorumlusu 14 Aralık'ta doldu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company).
 - `[Kemal: emeği geçenler]`: Ayarlar → Hakkında → Lisanslar ve emeği geçenler.
-- Öne çıkan görsel (1024 × 500).
 - İletişimde telefon ve dış pazarlama izni: `[Kemal]` (web sitesi: kems.company, 14 Aralık).
 - Play'de aynı ad var mı araması ("Dondurmacı Kızlar Lite", "DK Lite Ice Cream Puzzle").
 - "Sade Meyhane" adının yaş anketindeki beyanı (`yas-derecelendirmesi.md`, taslak "Hayır" diyor).
-- Mağaza paketi ve paketleme yöntemi.
+- Reklamlı mağaza paketinin üretilmesi ve telefonda denenmesi (yöntem Capacitor; `android-paketi.md`).
 - Yalnız B'de: AdMob mağaza bağlantısı (uygulama Play'de yayınlanınca; ödeme profili ve hesap onayı 15 Aralık'ta tamam); reklamlı hukuki metinler; mağazada adının ve adresinin görünmesi
   (`play-console-beyanlari.md` → "Kemal için ek not").
 

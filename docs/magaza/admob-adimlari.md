@@ -312,5 +312,5 @@ hesabı ve kart bilgisi, vergi kimlik numarası. Ajans AdMob'a girmez; hesaba ki
 ## Ne denenmedi
 
 Ajans AdMob'a ve Play Console'a girmedi; AdMob hesabını ve birimleri Kemal kurdu (14 Aralık), kimlikleri Kemal iletti.
-Reklam kodu yok. Ekran adları, menü yolları ve kurallar bilgiden
+Reklam kodu oyunda (0.81); gerçek telefonda denenmedi. Ekran adları, menü yolları ve kurallar bilgiden
 yazıldı; Google bunları değiştirebilir. **[Ekrandan doğrulanacak]** yazan her yerde ekrandaki geçerlidir.
