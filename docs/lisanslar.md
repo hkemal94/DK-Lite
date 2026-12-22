@@ -114,7 +114,15 @@ Kadın memnun ve iki çocuk sesi Freesound'daki eserin stendhal oyununun deposun
 | `public/sesler/cocuk-memnun.mp3` | Çocuk müşteri memnun ayrılırken | Girl humming.wav · Hawkeye_Sprout | https://freesound.org/people/Hawkeye_Sprout/sounds/469071/ | **CC BY 4.0** (atıf gerekir) |
 | `public/sesler/cocuk-gitti.mp3` | Çocuk müşteri sıkılıp giderken | Child sigh of resgnation.wav · Hawkeye_Sprout | https://freesound.org/people/Hawkeye_Sprout/sounds/469058/ | **CC BY 4.0** (atıf gerekir) |
 
-Müzik yok. Yeni ses eklenince kaynağı Kemal'e sorulur ve buraya yazılır.
+Arka müzik (22 Aralık 2026, Kemal seçti: ikisi sırayla; tasarım belgesi 1.09). Lisanslar 22 Aralık 2026'da parçaların kendi sayfasından
+okundu; döngü için kırpıldı, seviyesi düşürüldü (değiştirilmiş kopya). Atıf gerekmez, yine de oyunda yazılı.
+
+| Dosya | Nerede | Parça · yazar | Sayfa | Lisans |
+|---|---|---|---|---|
+| `public/sesler/muzik-lofi.mp3` | Arka müzik, 1. parça (30 sn döngü) | Lofi Hip Hop Loop · TheWandermiles | https://freesound.org/people/TheWandermiles/sounds/708776/ (herkese açık 128 kbps önizlemesinden) | CC0 1.0 |
+| `public/sesler/muzik-ninni.mp3` | Arka müzik, 2. parça (36 sn döngü) | Happy Lullaby (song17) · cynicmusic | https://opengameart.org/content/happy-lullaby-song17 | CC0 1.0 |
+
+Yeni ses eklenince kaynağı Kemal'e sorulur ve buraya yazılır.
 
 ## Ekran görüntüleri
 

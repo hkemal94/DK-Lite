@@ -225,7 +225,7 @@
       {
        "baslik": "Cihazdan okunanlar",
        "paragraflar": [
-        "Telefonun dili (ilk açılışta oyunun dilini seçmek için), titreşim (ayarda açıksa) ve telefonun tarihi (Günlük Bölüm, aylık tema ve etkinlikler için). Bunlar oyun tarafından hiçbir yere gönderilmez."
+        "Telefonun dili (ilk açılışta oyunun dilini seçmek için), titreşim (ayarda açıksa) ve telefonun tarihi (Günlük Bölüm, aylık tema ve etkinlikler için). Oyun ayrıca telefonda başka bir uygulamanın müzik çalıp çalmadığına bakar (çalıyorsa kendi müziğini açmamak için); ne çaldığını bilmez. Bunlar oyun tarafından hiçbir yere gönderilmez."
        ]
       },
       {
@@ -323,7 +323,7 @@
       {
        "baslik": "Read from your device",
        "paragraflar": [
-        "The phone's language (to pick the game's language on first launch), vibration (if turned on in settings) and the phone's date (for the Daily Level, monthly theme and events). The game does not send these anywhere."
+        "The phone's language (to pick the game's language on first launch), vibration (if turned on in settings) and the phone's date (for the Daily Level, monthly theme and events). The game also checks whether another app is playing music (so that it does not start its own); it does not know what is playing. The game does not send these anywhere."
        ]
       },
       {
@@ -421,7 +421,7 @@
       {
        "baslik": "O que é lido do seu dispositivo",
        "paragraflar": [
-        "O idioma do celular (para escolher o idioma do jogo na primeira abertura), a vibração (se estiver ligada nos ajustes) e a data do celular (para a Fase Diária, o tema do mês e os eventos). O jogo não envia isso a lugar nenhum."
+        "O idioma do celular (para escolher o idioma do jogo na primeira abertura), a vibração (se estiver ligada nos ajustes) e a data do celular (para a Fase Diária, o tema do mês e os eventos). O jogo também verifica se outro app está tocando música (para não iniciar a própria); ele não sabe o que está tocando. O jogo não envia isso a lugar nenhum."
        ]
       },
       {
@@ -1114,7 +1114,8 @@
        "Kadın müşteri, memnun: \"FEMALE GIGGLE.wav\" · Ch0cchi · https://freesound.org/s/15288/ · CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)",
        "Çocuk müşteri, memnun: \"Girl humming.wav\" · Hawkeye_Sprout · https://freesound.org/s/469071/ · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
        "Çocuk müşteri, giderken: \"Child sigh of resgnation.wav\" · Hawkeye_Sprout · https://freesound.org/s/469058/ · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
-       "CC0 (atıf gerekmez): quatricise, Fupicat, LegitCheese, trimono, Reitanna, MLaudio"
+       "CC0 (atıf gerekmez): quatricise, Fupicat, LegitCheese, trimono, Reitanna, MLaudio",
+       "Arka müzik (CC0, atıf gerekmez): \"Lofi Hip Hop Loop\" · TheWandermiles · https://freesound.org/s/708776/ ve \"Happy Lullaby (song17)\" · cynicmusic · https://opengameart.org/content/happy-lullaby-song17"
       ]
      }
     ],
@@ -1161,7 +1162,8 @@
        "Woman customer, happy: \"FEMALE GIGGLE.wav\" · Ch0cchi · https://freesound.org/s/15288/ · CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)",
        "Child customer, happy: \"Girl humming.wav\" · Hawkeye_Sprout · https://freesound.org/s/469071/ · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
        "Child customer, leaving: \"Child sigh of resgnation.wav\" · Hawkeye_Sprout · https://freesound.org/s/469058/ · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
-       "CC0 (no attribution required): quatricise, Fupicat, LegitCheese, trimono, Reitanna, MLaudio"
+       "CC0 (no attribution required): quatricise, Fupicat, LegitCheese, trimono, Reitanna, MLaudio",
+       "Background music (CC0, no attribution required): \"Lofi Hip Hop Loop\" · TheWandermiles · https://freesound.org/s/708776/ and \"Happy Lullaby (song17)\" · cynicmusic · https://opengameart.org/content/happy-lullaby-song17"
       ]
      }
     ],
@@ -1208,7 +1210,8 @@
        "Cliente mulher, satisfeita: \"FEMALE GIGGLE.wav\" · Ch0cchi · https://freesound.org/s/15288/ · CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)",
        "Cliente criança, satisfeita: \"Girl humming.wav\" · Hawkeye_Sprout · https://freesound.org/s/469071/ · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
        "Cliente criança, indo embora: \"Child sigh of resgnation.wav\" · Hawkeye_Sprout · https://freesound.org/s/469058/ · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
-       "CC0 (sem atribuição obrigatória): quatricise, Fupicat, LegitCheese, trimono, Reitanna, MLaudio"
+       "CC0 (sem atribuição obrigatória): quatricise, Fupicat, LegitCheese, trimono, Reitanna, MLaudio",
+       "Música de fundo (CC0, sem atribuição obrigatória): \"Lofi Hip Hop Loop\" · TheWandermiles · https://freesound.org/s/708776/ e \"Happy Lullaby (song17)\" · cynicmusic · https://opengameart.org/content/happy-lullaby-song17"
       ]
      }
     ],

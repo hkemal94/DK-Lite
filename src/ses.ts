@@ -8,6 +8,8 @@
 // Titreşim navigator.vibrate varsa çalışır (iPhone Safari web'de desteklemez).
 import type { KisiSesi } from './ayarlar';
 import type { Ayarlar } from './kayit';
+import { baskaMuzikCaliyor } from './baskaMuzik';
+import { muzikCal, muzikSustur } from './muzik';
 
 export type SesOlayi = 'dokunma' | 'eslesme' | 'kazanma';
 export type MusteriAni = 'memnun' | 'gitti';
@@ -22,9 +24,6 @@ const MUSTERI_DOSYALARI: Record<KisiSesi, Record<MusteriAni, string>> = {
   erkek: { memnun: 'sesler/erkek-memnun.mp3', gitti: 'sesler/erkek-gitti.mp3' },
   cocuk: { memnun: 'sesler/cocuk-memnun.mp3', gitti: 'sesler/cocuk-gitti.mp3' },
 };
-// Müzik yok (Kemal, 22 Aralık 2026: arka müzik istemedi).
-export const MUZIK_DOSYALARI: string[] = [];
-
 // Sipariş sesinin duyulan kısmı (sn; dosya 0,85 sn, sonu sönüm): müşteri sesi bundan önce başlamaz.
 const SIPARIS_DUYULAN_SN = 0.6;
 // Bu süre içinde gelen ikinci sipariş sesi çalmaz (sn): aynı anda dolan siparişler tek ses verir.
@@ -47,7 +46,7 @@ const TITRESIM: Record<TitresimOlayi, number[]> = {
 };
 
 let ayar: Ayarlar | null = null;
-let muzik: HTMLAudioElement | null = null;
+let baskaMuzik = false; // başka uygulamanın müziği çalıyor: oyunun müziği susar (src/baskaMuzik.ts)
 
 // Oyun açılınca ayarlar buraya bağlanır; ayar değişince aynı nesne güncellendiği için yeniden bağlamak gerekmez.
 export function sesAyarlariniBagla(a: Ayarlar): void {
@@ -57,11 +56,13 @@ export function sesAyarlariniBagla(a: Ayarlar): void {
 const seviye = () => Math.max(0, Math.min(1, (ayar?.sesSeviyesi ?? 100) / 100));
 
 const efektAcik = () => !!ayar && ayar.efekt && seviye() > 0;
+const muzikAcik = () => !!ayar && ayar.muzik && seviye() > 0 && !baskaMuzik;
 
 // ---------- Efektler (Web Audio) ----------
 let baglam: AudioContext | null = null;
 let baglamYok = false; // tarayıcı desteklemiyor ya da açılamadı
 const sesler = new Map<string, AudioBuffer>();
+let efektlerIniyor = false;
 let sonSiparis = -Infinity; // son sipariş sesinin başladığı an (baglam.currentTime)
 let kazanmaBitis = -Infinity; // kazanma sesinin biteceği an
 // Tek müşteri kanalı: aynı anda en çok bir müşteri sesi.
@@ -77,11 +78,11 @@ async function sesYukle(b: AudioContext, yol: string): Promise<void> {
   }
 }
 
-// Ses bağlamını açar, dosyaları bir kez indirir; duraklamışsa uyandırır. Tarayıcı sesi yalnız dokunuşla açar,
-// bu yüzden main.ts her dokunuşta çağırır (arama ya da ekran kilidi sonrası da böyle geri gelir). Efekt kapalıyken
-// hiçbir şey indirilmez.
+// Ses bağlamını açar; efekt dosyalarını bir kez indirir, müziği başlatır; duraklamışsa uyandırır. Tarayıcı sesi yalnız dokunuşla açar,
+// bu yüzden main.ts her dokunuşta çağırır (arama ya da ekran kilidi sonrası da böyle geri gelir). Kapalı
+// kanalın dosyaları indirilmez.
 export function sesiHazirla(): void {
-  if (!efektAcik() || baglamYok || bekliyor) return;
+  if (!(efektAcik() || muzikAcik()) || baglamYok || bekleme.size > 0) return;
   try {
     if (!baglam) {
       if (typeof AudioContext === 'undefined') {
@@ -91,10 +92,13 @@ export function sesiHazirla(): void {
       // iPhone (Safari 16.4+): başka uygulamanın müziğiyle birlikte çal, onu durdurma.
       const oturum = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
       if (oturum) oturum.type = 'ambient';
-      const b = new AudioContext();
-      baglam = b;
+      baglam = new AudioContext();
+      if (muzikAcik()) muzikCal(baglam, seviye());
+    }
+    if (efektAcik() && !efektlerIniyor) {
+      efektlerIniyor = true;
       const yollar = [...Object.values(EFEKT_DOSYALARI), ...Object.values(MUSTERI_DOSYALARI).flatMap((d) => Object.values(d))];
-      for (const yol of yollar) void sesYukle(b, yol);
+      for (const yol of yollar) void sesYukle(baglam, yol);
     }
     if (baglam.state !== 'running') void baglam.resume().catch(() => {});
   } catch {
@@ -102,13 +106,41 @@ export function sesiHazirla(): void {
   }
 }
 
-// Telefon yan çevrilince (src/dikTut.ts) bütün sesler olduğu yerde durur, dik tutulunca sürer.
-let bekliyor = false;
-export function sesBeklet(b: boolean): void {
-  bekliyor = b;
-  if (b) void baglam?.suspend().catch(() => {});
-  else if (efektAcik()) void baglam?.resume().catch(() => {});
-  muzikGuncelle();
+// Bütün sesler olduğu yerde durur, neden kalkınca oradan sürer: telefon yan (src/dikTut.ts), oyun arka planda,
+// reklam ekranda (src/reklam.ts). Birkaç neden birden olabilir; hepsi kalkınca ses döner.
+type Bekleme = 'yan' | 'arka' | 'reklam';
+const bekleme = new Set<Bekleme>();
+export function sesBeklet(neden: Bekleme, b: boolean): void {
+  if (b) bekleme.add(neden);
+  else bekleme.delete(neden);
+  if (bekleme.size > 0) void baglam?.suspend().catch(() => {});
+  else if (baglam && (efektAcik() || muzikAcik())) void baglam.resume().catch(() => {});
+}
+
+// Açılışta bir kez (src/main.ts). Oyun arka plana geçince ses durur; dönünce önce başka uygulamanın müzik çalıp
+// çalmadığına bakılır (oyun bu sırada sessiz), sonra ses uyanır.
+export function sesKur(): void {
+  let sira = 0;
+  let gizlendi = 0;
+  const sor = async () => {
+    const benim = ++sira;
+    const caliyor = await baskaMuzikCaliyor();
+    if (benim !== sira) return;
+    baskaMuzik = caliyor;
+    sesBeklet('arka', false);
+    if (baglam) muzikGuncelle(); // ilk dokunuştan önce hiçbir şey açılmaz, inmez
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      sira++;
+      gizlendi = Date.now();
+      sesBeklet('arka', true);
+      // Bir saniyeden kısa ayrılıkta sorulmaz: oyunun kendi sesi telefonda henüz kapanmamış olabilir.
+    } else if (Date.now() - gizlendi < 1000) sesBeklet('arka', false);
+    else void sor();
+  });
+  bekleme.add('arka'); // ilk cevap gelene kadar ses açılmaz (yalnız Android paketinde birkaç milisaniye)
+  void sor();
 }
 
 // Sesi `an`da başlatır. Ses kapalı, bağlam uyuyor ya da dosya hazır değilse null (sonradan geç çalmasın).
@@ -192,22 +224,10 @@ export function geriBildirim(olay: TitresimOlayi): void {
   titret(olay);
 }
 
-// Müzik: açıksa ve dosya varsa döngüde çalar; kapalıysa durur. Seviye değişince ses de değişir.
-// Tarayıcı ilk dokunuştan önce sesi açmaz; main.ts ilk dokunuşta bunu bir kez çağırır.
+// Arka müzik (src/muzik.ts): Ayarlar → Müzik açıksa ve telefonda başka müzik çalmıyorsa döner. Ayar ya da seviye
+// değişince çağrılır; hemen geçerli olur.
 export function muzikGuncelle(): void {
-  const acik = !bekliyor && !!ayar && ayar.muzik && seviye() > 0 && MUZIK_DOSYALARI.length > 0 && typeof Audio !== 'undefined';
-  if (!acik) {
-    muzik?.pause();
-    return;
-  }
-  try {
-    if (!muzik) {
-      muzik = new Audio(MUZIK_DOSYALARI[0]);
-      muzik.loop = true;
-    }
-    muzik.volume = seviye();
-    void muzik.play().catch(() => {});
-  } catch {
-    // Çalınamadı; oyun sessiz sürer.
-  }
+  if (muzikAcik()) sesiHazirla();
+  if (baglam && muzikAcik()) muzikCal(baglam, seviye());
+  else muzikSustur();
 }

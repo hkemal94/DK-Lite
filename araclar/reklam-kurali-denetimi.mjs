@@ -14,7 +14,7 @@ const gecici = mkdtempSync(join(tmpdir(), 'dkl-reklam-'));
 const hatalar = [];
 
 const TAKLIT = {
-  '@capacitor/core': 'export const Capacitor = { isNativePlatform: () => true };',
+  '@capacitor/core': 'export const Capacitor = { isNativePlatform: () => true }; export const registerPlugin = () => ({});',
   '@capacitor-community/admob': `
     const g = globalThis.TAKLIT;
     export const AdMob = {

@@ -30,6 +30,21 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.09 Arka müzik (Kemal, 22 Aralık 2026: "Öneriye iştirak ediyorum ilk etapta"; öneri, `ajans/arka-muzik`)
+
+- **İki parça sırayla:** lo-fi (30 sn döngü, 4 tur) ve ninni gibi çan ezgisi (36 sn, 3 tur); yani kabaca iki dakikada bir, 4 saniyelik yumuşak geçişle öbürüne. Ukulele girmedi. Boşluksuz döner. Tur sayısı, geçiş süresi ve seviye DENEME.
+- **Seviye:** oyun seslerinden ölçümle yaklaşık 8 dB aşağıda; "Ses seviyesi" çubuğu ikisini birlikte kısar.
+- **Ayarlar → Müzik** hemen açar, kapatır; duraklatmadaki Ayarlar'da da. Kapalıysa dosyalar inmez. İlk dokunuştan önce hiçbir şey inmez, çalmaz. Duraklatma menüsünde müzik sürer.
+- **Susar, sonra kaldığı yerden sürer:** oyun arka plana geçince, reklam açıkken, telefon yan duruyorken.
+- **Başka uygulamanın müziği hiçbir yerde durdurulmaz** (Web Audio telefonun ses odağını istemez). **Android uygulamasında** oyun, telefonda müzik çalıp çalmadığına açılışta ve arka plandan dönünce bakar; çalıyorsa kendi müziği hiç başlamaz, oyun sesleri çalar. Oyun açıkken başka bir uygulamada müzik başlatılırsa (bildirimden, kulaklıktan) bunu bir sonraki dönüşe kadar bilmez, ikisi birlikte duyulur. **Web'de** (iPhone ve Android tarayıcısı) tarayıcı bunu söylemez: oyunun müziği oyuncunun şarkısıyla birlikte çalar; istemeyen Müzik'i kapatır.
+- Play gizlilik metninin "Cihazdan okunanlar" bölümüne bu bakma işi yazıldı (üç dilde; taslak). Yeni izin istenmez.
+- Kod `src/muzik.ts`, `src/ses.ts`, `src/baskaMuzik.ts`, `MuzikBilgisiPlugin.java`; denetimi `araclar/muzik-denetimi.mjs` (her derlemede). Kulakla dinlenmedi, gerçek telefonda denenmedi.
+
+### 1.08 Bekleyen bölüm varken dil; duraklatınca seri afişi (22 Aralık 2026; öneri, `ajans/dil-devam-afis`)
+
+- **Dil:** ana sayfada "Devam Et" ile bekleyen bölüm varken dil değişirse önce sorulur: "Yarım kalan bölümün silinir. Can ve seri gitmez." Vazgeç / Değiştir. Dil için oyun yeniden açılıyor; süren bölümün kaydedilip geri kurulması bölüm kurallarının hepsine dokunurdu, bu yüzden soru seçildi. Bekleyen bölüm yoksa eskisi gibi hemen değişir.
+- **Galibiyet serisi afişi:** bölümün ilk iki saniyesinde duraklatınca menünün üstünde kalıyordu; artık duraklatınca kalkar.
+
 ### 1.07 Duraklatmada Ayarlar (Kemal, 22 Aralık 2026; öneri, `ajans/duraklat-ayarlar`)
 
 - Kemal (telefon denemesi): "oyunun pause menüsünde ayarlar yok." Duraklatma menüsüne **Ayarlar** düğmesi geldi; giriş ekranındaki aynı ekranı açar. Oyun duraklı kalır, saat ilerlemez; ✕ ya da telefonun geri tuşu duraklatma menüsüne döner, oradan geri tuşu eskisi gibi oyunu sürdürür. Bölüm, can, seri ve Sürekli Mod etkilenmez.
@@ -67,7 +82,7 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 - **Denetim:** `araclar/isaret-denetimi.mjs` her derlemede çalışır: her ürünün işareti var ve tek; 595 ikili oyundaki en küçük boyda (11 piksel) karşılaştırılır, birbirine çok benzeyen çıkarsa derleme durur.
 - **Portekizce gün adları** (Kemal, 15 Aralık 2026: "Ajans ikinci bir kontrol yapsın, yeter"): günler ve tarihler aynı; Brezilya'da başka günde kutlanan dördünün adı değişti: Sevgililer Günü "Dia de São Valentim" (14 Şubat'ın Brezilya'da bilinen adı), 23 Nisan "Dia das Crianças na Turquia", Babalar Günü "Dia dos Pais na Turquia", Öğretmenler Günü "Dia do Professor na Turquia". Uzun ad etkinlik penceresinin başlığında iki satıra iner.
 - **Portekizce mağaza adı "DK Lite"** (Kemal, 15 Aralık 2026; Play'e girerken yine bakılacak).
-- **Müzik** (Kemal, 22 Aralık 2026): "Müzik" anahtarı kalır, oyuna ufak, sakin bir arka müzik gelecek (0.99'daki "arka müzik yok" yerine). Üç aday Kemal'de; seçilince ayrı PR. Bugün anahtar hâlâ bir şey çalmıyor.
+- **Müzik** (Kemal, 22 Aralık 2026): "Müzik" anahtarı kalır, oyuna ufak, sakin bir arka müzik gelecek (0.99'daki "arka müzik yok" yerine). Üç aday Kemal'de; seçilince ayrı PR (geldi: 1.09).
 - **Deneme (bilgisayarda, telefon boyunda, 360×640 ve 390×844):** Ayarlar kaymadan sığıyor (üç dil; "Büyük" yazıda da). Çubuğun değeri çalan sesin düzeyinde ölçüldü. **Kulakla dinlenmedi, renk körü biriyle ve gerçek telefonda denenmedi.**
 
 ### 1.02 Maskotun adı: Ada (Kemal, 22 Aralık 2026; öneri, `ajans/magaza-belgeleri`)
@@ -1660,7 +1675,7 @@ Oyuncu bölümün nerede olduğunu üst şeritten görür (3. pakette denendi):
 Açık:
 - ~~**Portekizce mağaza adı** (1.00): (a) "DK Lite Ice Cream Puzzle", İngilizcedeki ad aynen (öneri), (b) "DK Lite: Puzzle de Sorvete", (c) "Dondurmacı Kızlar Lite".~~ **Cevaplandı** (Kemal, 15 Aralık 2026): "DK Lite"; Play'e girerken yine bakılacak.
 - ~~**Brezilya'da günü başka olan özel günler** (1.00): oyunda etkinlik Türkiye'deki günde açılıyor, adı Brezilya'daki günü çağrıştırıyor (Sevgililer Günü 14 Şubat, Brezilya'da 12 Haziran; 23 Nisan "Dia das Crianças", Brezilya'da 12 Ekim; Öğretmenler Günü 24 Kasım, Brezilya'da 15 Ekim; Babalar Günü Haziran, Brezilya'da Ağustos'un ikinci pazarı). Seçenekler: (a) günler aynı kalsın, yalnız Portekizce ad karışmayacak biçimde yazılsın, ör. "Dia de São Valentim", "23 de Abril" (öneri), (b) Portekizcede bu dördü Brezilya'nın gününde açılsın, (c) böyle kalsın.~~ **Cevaplandı** (Kemal, 15 Aralık 2026: "Ajans ikinci bir kontrol yapsın, yeter"; 1.03): günler aynı, Portekizce adlar karışmayacak biçimde.
-- ~~**"Müzik" anahtarı** (0.99): bugün bir şey çalmıyor. Seçenekler: (a) kalksın (öneri), (b) dursun.~~ **Cevaplandı** (Kemal, 22 Aralık 2026): (b), kalır; oyuna ufak, sakin bir arka müzik eklenecek. Üç aday Kemal'de; seçilince ayrı PR. (0.99'daki "arka müzik yok" kararının yerine geçer.)
+- ~~**"Müzik" anahtarı** (0.99): bugün bir şey çalmıyor. Seçenekler: (a) kalksın (öneri), (b) dursun.~~ **Cevaplandı** (Kemal, 22 Aralık 2026): (b), kalır; oyuna ufak, sakin bir arka müzik eklenecek; iki parça seçildi (1.09). (0.99'daki "arka müzik yok" kararının yerine geçer.)
 - ~~**Ses seviyesi çubuğu** (0.65, 0.99): "ses dosyaları gelince geri gelir" denmişti. Seçenekler: (a) gelmesin, telefonun ses tuşu yeter (öneri), (b) gelsin.~~ **Cevaplandı** (Kemal, 8 Aralık 2026: "müzik ve efekt ayrı aç-kapa + ses seviyesi"; 1.03): geldi.
 - ~~**Müşteri 17 ve 19'un sesi** (0.99): resme bakarak 17 erkek, 19 kadın. Seçenekler: (a) böyle kalsın (öneri), (b) ikisinde yalnız sipariş sesi.~~ **Cevaplandı** (Kemal, 22 Aralık 2026): (a), böyle kalır.
 - ~~**İlk bölümlerin açılışında daha sıkı kural?** (0.98): bugün 1–10'da ilk iki müşterinin çeşitlerinden *biri* bir tepede (ana daldaki bölümler zaten böyleydi, dizilim değişmedi). Seçenekler: (a) böyle kalsın (öneri), (b) ilk iki müşterinin *her birinin* çeşidi bir tepede olsun (1–10'un dizilimi ve hedef hamlesi değişir, eski yıldızlar kalır), (c) açılıştaki 3. müşteri de sayılsın.~~ **Cevaplandı** (Kemal, 19 ve 21 Aralık 2026; 0.98): (a), böyle kalır.

@@ -29,6 +29,8 @@ export const PT: Record<string, string> = {
   'Al': 'Coletar',
   'Vazgeç': 'Cancelar',
   'Çıkmak istiyor musun?': 'Quer sair?',
+  'Değiştir': 'Mudar',
+  'Yarım kalan bölümün silinir. Can ve seri gitmez.': 'Sua fase inacabada será perdida. Você mantém as vidas e a sequência.',
   'Telefonu dik tut': 'Segure o celular na vertical',
   'Evet': 'Sim',
   'Hayır': 'Não',

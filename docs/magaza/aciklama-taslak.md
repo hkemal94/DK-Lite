@@ -210,7 +210,7 @@ Kısa açıklamada 2 karakter pay var; bir kelime eklenirse taşar.
 - "Sakin" sözcüğü oyunun tasarım ilkesinden (tasarım belgesi 1.2); istenmezse çıkar.
 - Pul koleksiyonu Ocak 2027'de başlar (0.64); mağazaya o tarihten önce girilirse pul cümlesi
   "pul koleksiyonu (2027'den)" diye düzeltilmeli.
-- Açıklamada ses/müzik geçmiyor. Oyunda efekt sesleri var, müzik yok (0.99).
+- Açıklamada ses/müzik geçmiyor. Oyunda efekt sesleri ve arka müzik var (0.99, 1.09).
 - Marka imzası (Kemal, 10 Aralık 2026; harfiyen): uzun açıklamaların sonunda "Düzada, bir Kems Company markasıdır." /
   "Düzada is a Kems Company brand." (uzun açıklama sayıları yukarıdaki tabloda, sınır 4000). İmza yalnız Düzada adının geçtiği metne
   konur (Kemal, 10 Aralık): uzun açıklamalarda geçiyor, **kısa açıklamada geçmiyor**, oraya konmadı (ayrıca 78 harf, sınır 80).

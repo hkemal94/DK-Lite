@@ -244,6 +244,9 @@ const DURUMLAR = [
   // Ayarlar duraklatmadan (Kemal, 22 Aralık 2026; 1.07): aynı ekran, Dil satırı yok; kapanınca menü geri gelir.
   ['duraklat-ayarlar', kayitKur(), "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-ayarlar').click()", 900],
   ['duraklat-ayarlar-kapat', kayitKur(), "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-ayarlar').click(); document.querySelector('#ayarlar-kapat').click()", 900],
+  // Bekleyen bölüm varken dil sorusu ve bölüm başında duraklatınca seri afişi (22 Aralık 2026; 1.08).
+  ['dil-bekleyen-bolum', kayitKur(), "o.bolumBaslat(1); o.bolumuBeklet(); o.dilAc(); document.querySelector('#ayarlar .ayar-tek:not(.secili)').click()", 900],
+  ['duraklat-seri-afisi', kayitKur({ seri: 3 }), 'o.bolumBaslat(5); o.duraklat()', 500],
   ['duraklat', kayitKur(), 'o.bolumBaslat(1); o.duraklat()', 900],
   // Duraklatmada "Ana Sayfa" (Kemal, 16 Aralık 2026): soru yok, bölüm bekler, girişte "Devam Et"; can gitmez.
   ['ana-sayfa-bekliyor', kayitKur(), "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-ana-sayfa').click()", 900],

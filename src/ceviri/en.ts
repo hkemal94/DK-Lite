@@ -23,6 +23,8 @@ export const EN: Record<string, string> = {
   'Al': 'Claim',
   'Vazgeç': 'Cancel',
   'Çıkmak istiyor musun?': 'Do you want to quit?',
+  'Değiştir': 'Change',
+  'Yarım kalan bölümün silinir. Can ve seri gitmez.': 'Your unfinished level will be lost. You keep your lives and streak.',
   'Telefonu dik tut': 'Hold your phone upright',
   'Evet': 'Yes',
   'Hayır': 'No',

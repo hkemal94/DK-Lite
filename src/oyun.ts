@@ -617,7 +617,7 @@ export class Oyun {
     };
     window.addEventListener('resize', yenidenYerles);
     dikTutKur((yan) => {
-      sesBeklet(yan);
+      sesBeklet('yan', yan);
       yenidenYerles();
     });
     requestAnimationFrame((an) => this.kare(an));
@@ -1165,7 +1165,10 @@ export class Oyun {
     const secili = DILLER.findIndex((x) => x.dil === dilAl());
     icerik.appendChild(ayarTekSecim('dil', DILLER.map((x) => x.ad), secili, (i) => {
       const yeni = DILLER[i].dil;
-      if (yeni !== dilAl()) dilSec(yeni);
+      if (yeni === dilAl()) return;
+      // "Devam Et" ile bekleyen bölüm varken önce sorulur: oyun yeniden açılınca bölüm silinir (22 Aralık 2026; 1.08).
+      if (this.askida) this.birakSor(t('Değiştir'), () => dilSec(yeni), t('Yarım kalan bölümün silinir. Can ve seri gitmez.'));
+      else dilSec(yeni);
     }));
   }
 
@@ -1598,6 +1601,8 @@ export class Oyun {
   private duraklat() {
     if (!this.oynuyor()) return;
     this.duraklatildi = true;
+    // Bölüm başındaki galibiyet serisi afişi menünün üstünde kalmasın (1.08).
+    this.sahne.querySelector('.seri-afis:not(.uc-yildiz-afis)')?.remove();
     this.ucYildizKisaDoldur(this.duraklatUcYildizEl);
     this.duraklatMenuEl.className = 'son';
   }
@@ -1695,18 +1700,19 @@ export class Oyun {
 
   // Bölümü yarıda bırakmadan önce sorar (sonsuz bölümden başka bölüme geçerken, bölüm sürerken Sürekli Mod'a geçerken).
   // Sonsuz bölümde yarıda bırakmak kaybetmektir: seri biter. Ana Sayfa artık sormaz, bölüm bekler (16 Aralık 2026).
-  private birakSor(evetYazisi: string, evet: () => void) {
+  // `yazi` verilirse o yazar (dil değişince can ve seri gitmez, yalnız bölüm silinir).
+  private birakSor(evetYazisi: string, evet: () => void, yazi?: string) {
     const ort = odulOrtusu('birak-onay', t('Bölümü bırak?'));
     const kutu = ort.firstElementChild as HTMLDivElement;
     const not = document.createElement('div');
     not.className = 'odul-not birak-not';
-    not.textContent = this.sonsuz
+    not.textContent = yazi ?? (this.sonsuz
       ? sinirsizMi()
         ? t('Seri biter, yeni seri Aşama 1\'den başlar. Sınırsız canın var, can gitmez.')
         : t('Seri biter, yeni seri Aşama 1\'den başlar. 1 can gider.')
       : sinirsizMi()
         ? t('Bölüm yarıda kalır. Sınırsız canın var, can gitmez; galibiyet serisi sıfırlanır.')
-        : t('Bölüm yarıda kalır: 1 can gider ve galibiyet serisi sıfırlanır.');
+        : t('Bölüm yarıda kalır: 1 can gider ve galibiyet serisi sıfırlanır.'));
     const sira = document.createElement('div');
     sira.className = 'son-dugmeler';
     const vazgec = document.createElement('button');

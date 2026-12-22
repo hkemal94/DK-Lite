@@ -29,7 +29,7 @@
    "oyun-ici": {
     "durum": "taslak",
     "kanit": "docs/cikis-hazirlik.json",
-    "not": "Menü, titreşim, yazı boyu, dil, yerel kayıt var; efekt sesleri, ses seviyesi ve renk körlüğü desteği de var (22 Aralık 2026); arka müzik eklenecek (Kemal, 22 Aralık; adaylar Kemal'de), bulut kaydı yok. Dil: Türkçe, İngilizce ve Portekizce (Brezilya) taslak (#117, https://github.com/hkemal94/DK-Lite/pull/117)."
+    "not": "Menü, titreşim, yazı boyu, dil, yerel kayıt var; efekt sesleri, ses seviyesi ve renk körlüğü desteği de var (22 Aralık 2026); arka müzik geldi (1.09), bulut kaydı yok. Dil: Türkçe, İngilizce ve Portekizce (Brezilya) taslak (#117, https://github.com/hkemal94/DK-Lite/pull/117)."
    },
    "reklam-oyunda": {
     "durum": "taslak",
@@ -178,8 +178,8 @@
     {
      "id": "muzik",
      "ad": "Müzik",
-     "durum": "yarim",
-     "not": "Müzik yok: Kemal arka müzik istemedi (22 Aralık 2026, tasarım belgesi 0.99). Altyapı ve \"Müzik\" ayarı duruyor (src/ses.ts), bir şey çalmıyor; anahtar kalsın mı Kemal'e soru"
+     "durum": "var",
+     "not": "İki parça sırayla (Kemal seçti, 22 Aralık 2026; tasarım belgesi 1.09, ajans/arka-muzik; src/muzik.ts). CC0, kaynak docs/lisanslar.md. Kulakla dinlenmedi, gerçek telefonda denenmedi"
     },
     {
      "id": "dokunmaSesi",
