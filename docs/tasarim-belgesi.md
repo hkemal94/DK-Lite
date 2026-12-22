@@ -30,6 +30,11 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.10 Gizlilik ve koşullarda eksik cümleler (22 Aralık 2026; öneri, `ajans/gizlilik-eksik-cumleler`)
+
+- Yalnız Google Play sürümünün metinleri, üç dilde. **Gizlilik:** iki yeni bölüm (Avrupa ve Birleşik Krallık'taki oyuncular; Saklama ve silme) ve gelen e-posta için söz: adres ve mesaj yalnız cevap için kullanılır (Kemal onayladı, 22 Aralık 2026). **Koşullar:** iki yeni bölüm (Yaş; Uygulanacak hukuk: Türkiye), tüketici hakları paragrafı; "reklamı yapılan üründen sorumlu değildir" cümlesi yumuşadı, uygunsuz reklam için yazılacak adres eklendi.
+- Metinler **TASLAK**; yeni bölümlerin hukukçu soruları `docs/hukuki-kontrol.md`'de. "Henüz belirlenmedi" yazan iki yer (yurt dışına aktarımın dayanağı, kişiselleştirilmemiş reklamın sebebi), KVKK metni ve web sürümü değişmedi.
+
 ### 1.09 Arka müzik (Kemal, 22 Aralık 2026: "Öneriye iştirak ediyorum ilk etapta"; öneri, `ajans/arka-muzik`)
 
 - **İki parça sırayla:** lo-fi (30 sn döngü, 4 tur) ve ninni gibi çan ezgisi (36 sn, 3 tur); yani kabaca iki dakikada bir, 4 saniyelik yumuşak geçişle öbürüne. Ukulele girmedi. Boşluksuz döner. Tur sayısı ve geçiş süresi DENEME.

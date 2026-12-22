@@ -46,7 +46,7 @@
    "hukuki-sayfalar": {
     "durum": "taslak",
     "kanit": "src/veri/hukuki.json",
-    "not": "Reklamlı gizlilik, koşullar, KVKK taslak (TR, EN, PT). 15 Aralık 2026 (ajans/hukuki-reklamli, 0.87): oyunda mağaza paketinin Hakkında'sı reklamlı metni, web deneme sürümü reklamsızı gösterir; herkese açık gizlilik-play.html, kosullar-play.html, kvkk-play.html. 22 Aralık 2026 (1.04): Brezilya ve Hindistan bölümleri, ülke kuralı eklendi. Gizlilik kems.company'de taslak; bu eklerle orada yenilenmeli. Köşeli hukukçu notları ekrandan çıktı, sorular docs/hukuki-kontrol.md (1.06). Hukuki kontrol yok."
+    "not": "Reklamlı gizlilik, koşullar, KVKK taslak (TR, EN, PT). 15 Aralık 2026 (ajans/hukuki-reklamli, 0.87): oyunda mağaza paketinin Hakkında'sı reklamlı metni, web deneme sürümü reklamsızı gösterir; herkese açık gizlilik-play.html, kosullar-play.html, kvkk-play.html. 22 Aralık 2026 (1.04): Brezilya ve Hindistan bölümleri, ülke kuralı eklendi. Gizlilik kems.company'de taslak; bu eklerle orada yenilenmeli. Köşeli hukukçu notları ekrandan çıktı, sorular docs/hukuki-kontrol.md (1.06). Eksik bölümler eklendi (1.10): Avrupa ve Birleşik Krallık, saklama ve silme, yaş, uygulanacak hukuk. Hukuki kontrol yok."
    },
    "lisanslar": {
     "durum": "taslak",

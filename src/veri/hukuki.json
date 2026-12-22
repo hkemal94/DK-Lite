@@ -216,10 +216,22 @@
        ]
       },
       {
+       "baslik": "Avrupa ve Birleşik Krallık'taki oyuncular",
+       "paragraflar": [
+        "Avrupa Ekonomik Alanı'nda ya da Birleşik Krallık'taysan, yasadaki koşullarla, verilerine erişme, onları düzeltme ve silme, işlenmelerini sınırlama, işlenmelerine itiraz etme ve verdiğin onayı geri çekme hakkın vardır. Onayını oyunda Ayarlar → Hakkında → Gizlilik seçenekleri yolundan değiştirebilirsin. Başvuru için: {destek}. Yaşadığın ülkenin veri koruma kurumuna da başvurabilirsin."
+       ]
+      },
+      {
        "baslik": "Cihazında saklananlar",
        "paragraflar": [
         "İlerlemen kendi cihazında, oyunun yerel kayıt alanında saklanır: açılan bölümler ve yıldızlar, ayarlar (bozulma biçimi, titreşim, ses, yazı boyu, animasyon), dil seçimi, canlar, Sürekli Mod serisi, albüm ve mağaza (oyun içi para, temalar, kostümler), Günlük Bölüm ve etkinlik ilerlemesi, yardımcılar ve günlük ödül tarihi, öğretici bölüm, pullar ve reklam onayı seçimin.",
         "Bu bilgiler bize gönderilmez. Telefonunda Google yedeklemesi açıksa Android bunları kendi Google hesabındaki yedeğe alabilir; bu yedeği biz göremeyiz. Oyunu silersen, oyunun verisini temizlersen ya da cihaz değiştirirsen ilerlemen, yedekten geri gelmediyse kaybolur."
+       ]
+      },
+      {
+       "baslik": "Saklama ve silme",
+       "paragraflar": [
+        "Oyun kaydın, sen silene kadar cihazında durur. Silmek için oyunun verisini Android ayarlarından temizle ya da oyunu kaldır; Google yedeklemesi açıksa yedekteki kopyayı kendi Google hesabından yönetirsin. Biz oyun kaydının bir kopyasını tutmayız. AdMob'un aldığı bilgileri ne kadar saklayacağını Google kendi kurallarına göre belirler: https://policies.google.com/technologies/retention"
        ]
       },
       {
@@ -255,7 +267,8 @@
       {
        "baslik": "Kişisel veri",
        "paragraflar": [
-        "Oyun ad, e-posta, telefon numarası, kesin konum, kamera, mikrofon ya da rehber istemez ve bunlara erişmez."
+        "Oyun ad, e-posta, telefon numarası, kesin konum, kamera, mikrofon ya da rehber istemez ve bunlara erişmez.",
+        "Bize e-posta yazarsan adresini ve yazdıklarını yalnız sana cevap vermek için kullanırız; reklam için kullanmayız ve satmayız."
        ]
       },
       {
@@ -314,10 +327,22 @@
        ]
       },
       {
+       "baslik": "Players in Europe and the United Kingdom",
+       "paragraflar": [
+        "If you are in the European Economic Area or the United Kingdom, you have the right, under the conditions set out in law, to access, correct and delete your data, to restrict or object to its processing, and to withdraw consent you have given. You can change your consent in the game under Settings → About → Privacy options. Requests: {destek}. You may also contact the data protection authority where you live."
+       ]
+      },
+      {
        "baslik": "Stored on your device",
        "paragraflar": [
         "Your progress is stored on your own device, in the game's local storage: unlocked levels and stars, settings (spoiling mode, vibration, sound, text size, animation), language choice, lives, Endless Mode run, album and shop (in-game money, themes, outfits), Daily Level and event progress, helpers and daily reward date, the tutorial level, stamps and your ad consent choice.",
         "This information is not sent to us. If Google backup is turned on on your phone, Android may include it in the backup in your own Google account; we cannot see that backup. If you delete the game, clear its data or change devices, your progress is lost unless it is restored from that backup."
+       ]
+      },
+      {
+       "baslik": "Retention and deletion",
+       "paragraflar": [
+        "Your game data stays on your device until you delete it. To delete it, clear the game's data in Android settings or uninstall the game; if Google backup is turned on, you manage the backup copy from your own Google Account. We do not keep a copy of your game data. Google decides how long it keeps the information AdMob receives under its own rules: https://policies.google.com/technologies/retention"
        ]
       },
       {
@@ -353,7 +378,8 @@
       {
        "baslik": "Personal data",
        "paragraflar": [
-        "The game does not ask for or access your name, email, phone number, precise location, camera, microphone or contacts."
+        "The game does not ask for or access your name, email, phone number, precise location, camera, microphone or contacts.",
+        "If you email us, we use your address and message only to reply to you; we do not use them for advertising or sell them."
        ]
       },
       {
@@ -412,10 +438,22 @@
        ]
       },
       {
+       "baslik": "Jogadores na Europa e no Reino Unido",
+       "paragraflar": [
+        "Se você está no Espaço Econômico Europeu ou no Reino Unido, tem o direito, nas condições previstas em lei, de acessar, corrigir e excluir seus dados, de limitar o tratamento deles ou de se opor a ele, e de retirar o consentimento que tiver dado. Você pode mudar seu consentimento no jogo, em Ajustes → Sobre → Opções de privacidade. Pedidos: {destek}. Você também pode recorrer à autoridade de proteção de dados do país onde mora."
+       ]
+      },
+      {
        "baslik": "O que fica no seu dispositivo",
        "paragraflar": [
         "Seu progresso fica salvo no seu próprio dispositivo, no armazenamento local do jogo: fases liberadas e estrelas, ajustes (modo de derretimento, vibração, som, tamanho do texto, animação), idioma escolhido, vidas, sequência do Modo Infinito, álbum e loja (moedas do jogo, temas, roupas), progresso da Fase Diária e dos eventos, ajudas e data do prêmio diário, a fase tutorial, selos e a sua escolha de consentimento para anúncios.",
         "Essas informações não são enviadas para nós. Se o backup do Google estiver ativado no seu celular, o Android pode incluí-las no backup da sua própria Conta do Google; nós não temos acesso a esse backup. Se você apagar o jogo, limpar os dados dele ou trocar de dispositivo, seu progresso se perde, a menos que seja restaurado desse backup."
+       ]
+      },
+      {
+       "baslik": "Armazenamento e exclusão",
+       "paragraflar": [
+        "Os dados do jogo ficam no seu dispositivo até você excluí-los. Para excluí-los, limpe os dados do jogo nas configurações do Android ou desinstale o jogo; se o backup do Google estiver ativado, você gerencia a cópia do backup na sua própria Conta do Google. Nós não guardamos uma cópia dos dados do seu jogo. O Google define, conforme as próprias regras, por quanto tempo guarda as informações que o AdMob recebe: https://policies.google.com/technologies/retention"
        ]
       },
       {
@@ -451,7 +489,8 @@
       {
        "baslik": "Dados pessoais",
        "paragraflar": [
-        "O jogo não pede nem acessa seu nome, e-mail, número de telefone, localização precisa, câmera, microfone ou contatos."
+        "O jogo não pede nem acessa seu nome, e-mail, número de telefone, localização precisa, câmera, microfone ou contatos.",
+        "Se você nos escrever por e-mail, usaremos seu endereço e sua mensagem só para responder a você; não os usamos para publicidade nem os vendemos."
        ]
       },
       {
@@ -633,6 +672,12 @@
        ]
       },
       {
+       "baslik": "Yaş",
+       "paragraflar": [
+        "DK Lite 13 yaş ve üstü için hazırlandı. Yaşadığın ülkede reşit değilsen oyunu ebeveyninin ya da velinin izniyle oyna."
+       ]
+      },
+      {
        "baslik": "Oyun içi para ve ürünler",
        "paragraflar": [
         "Oyundaki para, temalar, kostümler, yardımcılar ve canlar yalnız oyunun içindir. Gerçek parayla satın alınmaz, gerçek paraya ya da başka bir değere çevrilmez. Reklam izleyerek kazanılan ödüller de böyledir."
@@ -641,7 +686,7 @@
       {
        "baslik": "Ödüllü reklamlar",
        "paragraflar": [
-        "Google Play sürümünde bazı ödüller (1 yardımcı, oyun içi para, 1 can, hamle bitince +5 hamle) isteğe bağlı bir reklam izleyerek alınabilir; her ödülün günlük bir sınırı vardır. Reklam izlemek zorunlu değildir; izlemeyen oyuncu oyunu aynı şekilde oynar. Ödül, reklam sonuna kadar izlenince verilir; reklam yarıda kapatılırsa, yüklenemezse ya da internet yoksa ödül verilmeyebilir. Reklamların içeriği reklam verenlere aittir; Kems Company reklamı yapılan ürün ya da hizmetten sorumlu değildir. Reklama dokunulunca açılan sayfalar reklam verenin kendi koşullarına bağlıdır. Web sürümünde reklam yoktur."
+        "Google Play sürümünde bazı ödüller (1 yardımcı, oyun içi para, 1 can, hamle bitince +5 hamle) isteğe bağlı bir reklam izleyerek alınabilir; her ödülün günlük bir sınırı vardır. Reklam izlemek zorunlu değildir; izlemeyen oyuncu oyunu aynı şekilde oynar. Ödül, reklam sonuna kadar izlenince verilir; reklam yarıda kapatılırsa, yüklenemezse ya da internet yoksa ödül verilmeyebilir. Reklamların içeriği reklam verenlere aittir. Yasaların bize yüklediği sorumluluklar saklı kalmak üzere, reklamı yapılan ürün ya da hizmeti Kems Company sunmaz ve bunlar için güvence vermez. Uygunsuz bir reklam görürsen bize yaz: {destek}. Reklama dokunulunca açılan sayfalar reklam verenin kendi koşullarına bağlıdır. Web sürümünde reklam yoktur."
        ]
       },
       {
@@ -659,7 +704,14 @@
       {
        "baslik": "Sorumluluk",
        "paragraflar": [
-        "Oyun olduğu gibi sunulur; kesintisiz ya da hatasız çalışacağı garanti edilmez."
+        "Oyun olduğu gibi sunulur; kesintisiz ya da hatasız çalışacağı garanti edilmez.",
+        "Bu koşullar, yaşadığın ülkenin yasalarının sana tanıdığı ve sözleşmeyle kaldırılamayan tüketici haklarını sınırlamaz."
+       ]
+      },
+      {
+       "baslik": "Uygulanacak hukuk",
+       "paragraflar": [
+        "Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır. Yaşadığın ülkenin tüketiciyi koruyan zorunlu kuralları saklıdır."
        ]
       },
       {
@@ -688,6 +740,12 @@
        ]
       },
       {
+       "baslik": "Age",
+       "paragraflar": [
+        "DK Lite is made for players aged 13 and over. If you are a minor where you live, play with the permission of your parent or guardian."
+       ]
+      },
+      {
        "baslik": "In-game money and items",
        "paragraflar": [
         "The money, themes, outfits, helpers and lives in the game exist only inside the game. They cannot be bought with real money or exchanged for real money or any other value. The same applies to rewards earned by watching ads."
@@ -696,7 +754,7 @@
       {
        "baslik": "Rewarded ads",
        "paragraflar": [
-        "In the Google Play version some rewards (1 helper, in-game money, 1 life, +5 moves when you run out of moves) can be earned by watching an optional ad; each reward has a daily limit. Watching ads is never required; players who don't watch them play the game the same way. The reward is given when the ad has been watched to the end; if the ad is closed early, fails to load or there is no internet connection, the reward may not be given. Ad content belongs to the advertisers; Kems Company is not responsible for the advertised products or services. Pages opened by tapping an ad are covered by the advertiser's own terms. The web version has no ads."
+        "In the Google Play version some rewards (1 helper, in-game money, 1 life, +5 moves when you run out of moves) can be earned by watching an optional ad; each reward has a daily limit. Watching ads is never required; players who don't watch them play the game the same way. The reward is given when the ad has been watched to the end; if the ad is closed early, fails to load or there is no internet connection, the reward may not be given. Ad content belongs to the advertisers. Without affecting any responsibility the law places on us, Kems Company does not provide the advertised products or services and gives no guarantee for them. If you see an inappropriate ad, write to us: {destek}. Pages opened by tapping an ad are covered by the advertiser's own terms. The web version has no ads."
        ]
       },
       {
@@ -714,7 +772,14 @@
       {
        "baslik": "Liability",
        "paragraflar": [
-        "The game is provided as is; it is not guaranteed to run without interruption or errors."
+        "The game is provided as is; it is not guaranteed to run without interruption or errors.",
+        "These terms do not limit the consumer rights that the law of your country gives you and that cannot be removed by contract."
+       ]
+      },
+      {
+       "baslik": "Governing law",
+       "paragraflar": [
+        "These terms are governed by the laws of the Republic of Türkiye. The mandatory consumer protection rules of the country where you live still apply."
        ]
       },
       {
@@ -743,6 +808,12 @@
        ]
       },
       {
+       "baslik": "Idade",
+       "paragraflar": [
+        "O DK Lite foi feito para jogadores a partir de 13 anos. Se você é menor de idade no país onde mora, jogue com a permissão dos seus pais ou responsáveis."
+       ]
+      },
+      {
        "baslik": "Moedas e itens do jogo",
        "paragraflar": [
         "As moedas, os temas, as roupas, as ajudas e as vidas do jogo existem só dentro do jogo. Não podem ser comprados com dinheiro real nem trocados por dinheiro real ou qualquer outro valor. O mesmo vale para os prêmios ganhos assistindo a anúncios."
@@ -751,7 +822,7 @@
       {
        "baslik": "Anúncios premiados",
        "paragraflar": [
-        "Na versão do Google Play, alguns prêmios (1 ajuda, moedas do jogo, 1 vida, +5 jogadas quando as jogadas acabarem) podem ser ganhos assistindo a um anúncio opcional; cada prêmio tem um limite diário. Assistir a anúncios nunca é obrigatório; quem não assiste joga do mesmo jeito. O prêmio é dado quando o anúncio é assistido até o fim; se o anúncio for fechado antes, não carregar ou não houver internet, o prêmio pode não ser dado. O conteúdo dos anúncios pertence aos anunciantes; a Kems Company não é responsável pelos produtos ou serviços anunciados. As páginas abertas ao tocar em um anúncio seguem os termos do próprio anunciante. A versão web não tem anúncios."
+        "Na versão do Google Play, alguns prêmios (1 ajuda, moedas do jogo, 1 vida, +5 jogadas quando as jogadas acabarem) podem ser ganhos assistindo a um anúncio opcional; cada prêmio tem um limite diário. Assistir a anúncios nunca é obrigatório; quem não assiste joga do mesmo jeito. O prêmio é dado quando o anúncio é assistido até o fim; se o anúncio for fechado antes, não carregar ou não houver internet, o prêmio pode não ser dado. O conteúdo dos anúncios pertence aos anunciantes. Sem prejuízo das responsabilidades que a lei nos atribui, a Kems Company não fornece os produtos ou serviços anunciados nem oferece garantia sobre eles. Se você vir um anúncio impróprio, escreva para nós: {destek}. As páginas abertas ao tocar em um anúncio seguem os termos do próprio anunciante. A versão web não tem anúncios."
        ]
       },
       {
@@ -769,7 +840,14 @@
       {
        "baslik": "Responsabilidade",
        "paragraflar": [
-        "O jogo é oferecido no estado em que se encontra; não há garantia de que funcione sem interrupções ou erros."
+        "O jogo é oferecido no estado em que se encontra; não há garantia de que funcione sem interrupções ou erros.",
+        "Estes termos não limitam os direitos do consumidor que a lei do seu país garante a você e que não podem ser afastados por contrato."
+       ]
+      },
+      {
+       "baslik": "Lei aplicável",
+       "paragraflar": [
+        "Estes termos são regidos pelas leis da República da Turquia. As normas obrigatórias de proteção ao consumidor do país onde você mora continuam valendo."
        ]
       },
       {
