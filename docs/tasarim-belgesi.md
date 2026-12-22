@@ -30,15 +30,6 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
-### 1.02 Maskotun adı: Ada (Kemal, 22 Aralık 2026; öneri, `ajans/magaza-belgeleri`)
-
-- Maskotun adı **Ada**. Kişiliği [Kemal]; karakter kartı Kol'da.
-- Oyun ekranına ad yazılmaz. Oyunda değişen yok.
-
-### 1.01 İngilizcede tekil / çoğul (22 Aralık 2026; öneri, `ajans/ingilizce-cogul`)
-
-- İngilizcede sayıyla gelen 14 yazı düzeldi: "1 customer(s) are served" yerine "1 customer is served" / "3 customers are served"; "Collect 1 more stars" yerine "Collect 1 more star"; saat, dakika, aşama, puan, hamle, bant yeri ve ürün de öyle. Yöntem 1.00'daki `{0|tekil|çoğul}` (`src/dil.ts`); kod, Türkçe ve Portekizce değişmedi.
-
 ### 1.03 Ses seviyesi çubuğu, renk körlüğü desteği, Portekizcede Türkiye'nin günleri (22 Aralık 2026; öneri, `ajans/ses-cubugu-renk-korlugu`)
 
 - **Ses seviyesi** (Kemal, 8 Aralık 2026: "müzik ve efekt ayrı aç-kapa + ses seviyesi"): Ayarlar'ın ilk ekranında Efekt sesi'nin altında çubuk, yanında yüzdesi. Baştan %100; 5'er 5'er değişir, telefonda saklanır, bütün seslere uygulanır. Parmak kalkınca kısa bir örnek duyulur; %0'da hiçbir ses çalmaz.
@@ -48,6 +39,15 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 - **Portekizce gün adları** (Kemal, 15 Aralık 2026: "Ajans ikinci bir kontrol yapsın, yeter"): günler ve tarihler aynı; Brezilya'da başka günde kutlanan dördünün adı değişti: Sevgililer Günü "Dia de São Valentim" (14 Şubat'ın Brezilya'da bilinen adı), 23 Nisan "Dia das Crianças na Turquia", Babalar Günü "Dia dos Pais na Turquia", Öğretmenler Günü "Dia do Professor na Turquia". Uzun ad etkinlik penceresinin başlığında iki satıra iner.
 - **Portekizce mağaza adı "DK Lite"** (Kemal, 15 Aralık 2026; Play'e girerken yine bakılacak).
 - **Deneme (bilgisayarda, telefon boyunda, 360×640 ve 390×844):** Ayarlar kaymadan sığıyor (üç dil; "Büyük" yazıda da). Çubuğun değeri çalan sesin düzeyinde ölçüldü. **Kulakla dinlenmedi, renk körü biriyle ve gerçek telefonda denenmedi.**
+
+### 1.02 Maskotun adı: Ada (Kemal, 22 Aralık 2026; öneri, `ajans/magaza-belgeleri`)
+
+- Maskotun adı **Ada**. Kişiliği [Kemal]; karakter kartı Kol'da.
+- Oyun ekranına ad yazılmaz. Oyunda değişen yok.
+
+### 1.01 İngilizcede tekil / çoğul (22 Aralık 2026; öneri, `ajans/ingilizce-cogul`)
+
+- İngilizcede sayıyla gelen 14 yazı düzeldi: "1 customer(s) are served" yerine "1 customer is served" / "3 customers are served"; "Collect 1 more stars" yerine "Collect 1 more star"; saat, dakika, aşama, puan, hamle, bant yeri ve ürün de öyle. Yöntem 1.00'daki `{0|tekil|çoğul}` (`src/dil.ts`); kod, Türkçe ve Portekizce değişmedi.
 
 ### 1.00 Portekizce ikinci kontrol; Google Play mağaza paketi üç dilde (22 Aralık 2026; öneri, `ajans/portekizce-kontrol`)
 
