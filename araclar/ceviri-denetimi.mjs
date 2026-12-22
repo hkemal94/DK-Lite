@@ -153,11 +153,18 @@ for (const [id, s] of hukukiSayfalar) {
 }
 
 // 4. Yer tutucular: çevirideki {0}, {1} … Türkçedekiyle aynı mı.
+// {0|tekil|çoğul} (Portekizce) yalnız Türkçede de olan bir sayıya bağlı ve iki sözü dolu olmalı.
 const yerTutucular = (x) => [...new Set(x.match(/\{\d+\}/g) ?? [])].sort().join(' ');
+const cogulHatasi = (tr, ceviri) =>
+  (ceviri.match(/\{[^{}]*\|[^{}]*\}/g) ?? []).some((c) => {
+    const m = c.match(/^\{(\d+)\|[^|]+\|[^|]+\}$/);
+    return !m || !tr.includes(`{${m[1]}}`);
+  });
 for (const d of SOZLUKLER) {
   for (const sozler of [d.genel, d.tema]) {
     for (const [tr, ceviri] of sozler) {
       if (yerTutucular(tr) !== yerTutucular(ceviri)) yapiSorunlari.push(`${d.dosya}: "${tr}" çevirisinde {0}, {1} yer tutucuları Türkçeyle aynı değil`);
+      if (cogulHatasi(tr, ceviri)) yapiSorunlari.push(`${d.dosya}: "${tr}" çevirisinde {0|tekil|çoğul} yazımı hatalı`);
     }
   }
 }

@@ -61,13 +61,28 @@ export function dilSec(d: Dil): void {
 const SOZLUK: Record<Dil, Record<string, string> | null> = { tr: null, en: EN, pt: PT };
 const TEMA_SOZLUGU: Record<Dil, Record<string, string> | null> = { tr: null, en: EN_ETKINLIK_TEMASI, pt: PT_ETKINLIK_TEMASI };
 
-// Türkçe metni seçili dile çevirir; {0}, {1} yerine verilen değerler gelir.
+// Türkçe metni seçili dile çevirir; {0}, {1} yerine verilen değerler gelir. Çeviride {0|tekil|çoğul} yazılabilir:
+// değer 1 ise ilk söz, değilse ikincisi (Portekizce "1 cliente" / "3 clientes"; 22 Aralık 2026).
 export function t(tr: string, ...degerler: (string | number)[]): string {
   let s = SOZLUK[dil]?.[tr] ?? tr;
   degerler.forEach((d, i) => {
-    s = s.split(`{${i}}`).join(String(d));
+    s = s
+      .replace(new RegExp(`\\{${i}\\|([^|{}]*)\\|([^|{}]*)\\}`, 'g'), (_, tekil: string, cogul: string) => (Number(d) === 1 ? tekil : cogul))
+      .split(`{${i}}`)
+      .join(String(d));
   });
   return s;
+}
+
+// Tarih yazısındaki gün ve ay adı seçili dilin yazımıyla: Portekizcede ay küçük harfle, ayın ilk günü "1º"
+// ("1º de janeiro"); Türkçe ve İngilizcede olduğu gibi kalır.
+export function tarihDegerleri(gun: number, ay: string): [string | number, string] {
+  return dil === 'pt' ? [gun === 1 ? '1º' : gun, ay.toLowerCase()] : [gun, ay];
+}
+
+// Yüzde yazımı: Türkçede "%30", İngilizce ve Portekizcede "30%".
+export function yuzde(n: number): string {
+  return dil === 'tr' ? `%${n}` : `${n}%`;
 }
 
 // Etkinlik temasının adını seçili dile çevirir. Temalar ayrı sözlükte: "19 Mayıs" hem özel günün

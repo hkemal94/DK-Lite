@@ -78,6 +78,9 @@ aşağıdaki 1–4 yine girilebilir, ama sürüm yüklenemez.
 
 **4. Ana mağaza girişi** (Büyüme → Mağaza varlığı → Ana mağaza girişi)
 
+**22 Aralık 2026: B için girilecek ad, açıklama ve görüntüler tek yerde, üç dilde `magaza-girisi.md`'de.** Aşağıdaki tablo ve
+`aciklama-taslak.md` 11 Aralık'taki hâl, geçmiş olarak duruyor.
+
 | Alan | Türkçe sayfa | İngilizce sayfa | Sınır | A / B |
 |---|---|---|---|---|
 | Uygulama adı | `aciklama-taslak.md` → Türkçe (22) | → English (24) | 30 | Aynı |

@@ -8,7 +8,7 @@
 
 import { arkaPlanSec } from './arkaPlan';
 import { EK_HAMLE_BOLUMDE, gizlilikSecenegiGerekli, gizlilikSecenekleriAc, odulAlinabilir, odulIste, REKLAM_PARASI, reklamDinle, TELEFONDA, type OdulTuru } from './reklam';
-import { t, dilAl, dilSec, DILLER } from './dil';
+import { tarihDegerleri, yuzde, t, dilAl, dilSec, DILLER } from './dil';
 import {
   ACELECI_EK_PUAN_ORANI,
   ACELECI_SABIR_ORANI,
@@ -1849,7 +1849,7 @@ export class Oyun {
     const sartlar = [
       `${t('Puan')} ≥ ${s.puan}`,
       `${t('Hamle')} ≤ ${s.hamle}`,
-      `${t('Boşa giden top')} ≤ %${s.bosa}`,
+      `${t('Boşa giden top')} ≤ ${yuzde(s.bosa)}`,
       t('Giden müşteri yok'),
     ];
     el.innerHTML = '';
@@ -3735,8 +3735,8 @@ export class Oyun {
     if (no > 0 || this.hamle > 0) {
       bilgiSatir(t('Hamle'), `${this.hamle} / ${this.bolum.hedefHamle}`, this.hamle > this.bolum.hedefHamle ? 'uyari hamle-satir' : 'hamle-satir',
         ucYildiz(`≤ ${sinir.hamle}`, this.hamleYildizi() >= 3, `${t('Hamle')} ≤ ${sinir.hamle}`));
-      bilgiSatir(t('Boşa giden top'), this.hamle > 0 ? `${this.bosaTop} (%${Math.round((100 * this.bosaTop) / this.hamle)})` : '0', this.bosaTop > 0 ? 'uyari bosa-satir' : 'bosa-satir',
-        ucYildiz(`≤ %${sinir.bosa}`, this.isabetYildizi() >= 3, `${t('Boşa giden top')} ≤ %${sinir.bosa}`));
+      bilgiSatir(t('Boşa giden top'), this.hamle > 0 ? `${this.bosaTop} (${yuzde(Math.round((100 * this.bosaTop) / this.hamle))})` : '0', this.bosaTop > 0 ? 'uyari bosa-satir' : 'bosa-satir',
+        ucYildiz(`≤ ${yuzde(sinir.bosa)}`, this.isabetYildizi() >= 3, `${t('Boşa giden top')} ≤ ${yuzde(sinir.bosa)}`));
     }
     if (kazanilanPara > 0) bilgiSatir(t('Para'), `+${kazanilanPara}`, 'para-satir');
     if (no > 0) bilgiSatir(t('Galibiyet serisi'), String(seri), seri === 0 ? 'seri-satir sifir' : 'seri-satir');
@@ -5045,11 +5045,11 @@ function yildizCiz(dolu: boolean): SVGSVGElement {
 // Günlük bölümün tarih yazıları: "1 Aralık 2026" / "December 1, 2026"; kısa "1 Aralık" / "Dec 1".
 function uzunTarih(tarih: string): string {
   const { yil, ay, gun } = tarihOku(tarih);
-  return t('{0} {1} {2}', gun, ayAdi(ay), yil);
+  return t('{0} {1} {2}', ...tarihDegerleri(gun, ayAdi(ay)), yil);
 }
 function kisaTarih(tarih: string): string {
   const { ay, gun } = tarihOku(tarih);
-  return t('{0} {1}', gun, ayAdi(ay));
+  return t('{0} {1}', ...tarihDegerleri(gun, ayAdi(ay)));
 }
 // Takvimde haftanın günleri (Pazartesi'den).
 const GUN_KISA = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];

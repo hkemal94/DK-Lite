@@ -4,7 +4,7 @@
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 8 Aralık 2026 (`ajans/magaza-hazirligi`).
 
 Yazım kuralı: yalnız oyunun gerçekte yaptığı anlatılır, nesnel; slogan, yeni ad, kurgu, uydurma sayı yok.
-Sayılar oyunun ayar dosyasından ve onaylı kararlardan (600 bölüm, 20 lokasyon, 5 can, 30 dakikada 1 can:
+Sayılar oyunun ayar dosyasından ve onaylı kararlardan (600 bölüm, 20 lokasyon, 5 can, 15 dakikada 1 can:
 tasarım belgesi 0.26, 0.62, 0.64). Oyunun adı **DK Lite**; yayıncı **Kems Company**.
 Mağaza adı (taslak, Kemal 9 Aralık 2026; tasarım belgesi 0.71): Türkçe sayfada **Dondurmacı Kızlar Lite**, İngilizce
 sayfada **DK Lite Ice Cream Puzzle**. Play'de her dilin mağaza sayfasına ayrı ad yazılır (en çok 30 harf; bunlar 22 ve
@@ -52,7 +52,7 @@ Oyunda neler var
 • Albüm: açılan ürünler, rozetler, lokasyon kartları ve pullar.
 • Mağaza: oyunda kazanılan parayla temalar, dondurmacının kostümleri ve yardımcılar.
 • Aylara göre değişen tema ve özel günlerde kısa etkinlikler.
-• 5 can; can bitince her 30 dakikada 1 can dolar.
+• 5 can; can bitince her 15 dakikada 1 can dolar.
 • Türkçe ve İngilizce.
 
 Reklam yok, hesap yok, gerçek parayla satın alma yok. Oyun ilerlemeni yalnız telefonunda saklar; hiçbir bilgiyi dışarı göndermez.
@@ -91,7 +91,7 @@ What's inside
 • Album: unlocked products, badges, location cards and stamps.
 • Shop: themes, outfits for the shop assistant and helpers, bought with coins earned in play.
 • A theme that changes with the month, and short events on special days.
-• 5 lives; when they run out, 1 life refills every 30 minutes.
+• 5 lives; when they run out, 1 life refills every 15 minutes.
 • Turkish and English.
 
 No ads, no account, no real-money purchases. The game keeps your progress only on your phone and sends no data anywhere.
@@ -138,7 +138,7 @@ Oyunda neler var
 • Albüm: açılan ürünler, rozetler, lokasyon kartları ve pullar.
 • Mağaza: oyunda kazanılan parayla temalar, dondurmacının kostümleri ve yardımcılar.
 • Aylara göre değişen tema ve özel günlerde kısa etkinlikler.
-• 5 can; can bitince her 30 dakikada 1 can dolar.
+• 5 can; can bitince her 15 dakikada 1 can dolar.
 • Türkçe ve İngilizce.
 
 Reklam yalnız isteğe bağlıdır: bir ödül için izlemek istersen açılır; zorunlu reklam yok. Hesap yok, gerçek parayla satın alma yok. Oyun ilerlemeni telefonunda saklar; reklam izlediğinde reklam ağı bazı cihaz bilgilerini alır, ayrıntısı gizlilik politikasında.
@@ -168,7 +168,7 @@ What's inside
 • Album: unlocked products, badges, location cards and stamps.
 • Shop: themes, outfits for the shop assistant and helpers, bought with coins earned in play.
 • A theme that changes with the month, and short events on special days.
-• 5 lives; when they run out, 1 life refills every 30 minutes.
+• 5 lives; when they run out, 1 life refills every 15 minutes.
 • Turkish and English.
 
 Ads are optional: one plays only when you choose to watch it for a reward; there are no forced ads. No account, no real-money purchases. The game keeps your progress on your phone; when you watch an ad, the ad network receives some device information, as explained in the privacy policy.

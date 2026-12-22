@@ -48,7 +48,7 @@ const METIN: Record<Dil, Metin> = {
   pt: {
     baslik: 'Sua escolha de anúncios',
     govde: [
-      'Os anúncios no jogo são opcionais; você só assiste para ganhar recompensas. Os anúncios são exibidos pelo Google (AdMob).',
+      'Os anúncios no jogo são opcionais; você só assiste para ganhar prêmios. Os anúncios são exibidos pelo Google (AdMob).',
       'Você permite que os anúncios sejam escolhidos com base nos seus interesses (anúncios personalizados)? Se não permitir, ainda pode assistir a anúncios; eles não serão personalizados.',
       'Você pode mudar sua escolha em Ajustes → Sobre → Opções de privacidade. Detalhes: Política de privacidade.',
     ],

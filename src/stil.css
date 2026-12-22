@@ -2775,6 +2775,9 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 /* Albümde dört sekme (Pullar eklendi): 360 genişlikte ve İngilizcede pencereye sığsın. */
 .album-sekmeler { gap: 4px; align-self: stretch; }
 .album-sekme { font-size: 12.5px; padding: 4px 8px; flex: 0 1 auto; min-width: 0; }
+/* Portekizcede dört sekmenin adı daha uzun (Produtos, Emblemas): 360 px'te yazı düğmenin kenarına dayanıyordu (22 Aralık 2026). */
+html[lang|='pt'] .album-sekmeler { gap: 3px; }
+html[lang|='pt'] .album-sekme { font-size: 12px; padding: 4px 6px; }
 
 /* Günlük bölüm (tasarım belgesi 0.55): giriş ekranındaki düğme ve takvim penceresi. Kart oyunundaki
    günlük mücadele takviminin DK Lite arayüz diliyle hâli (krem kutular, kahve hat, mor-sarı). */

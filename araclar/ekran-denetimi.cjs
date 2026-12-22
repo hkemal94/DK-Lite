@@ -15,6 +15,7 @@
 //   DURUM='^giris$|seri-afisi' node araclar/ekran-denetimi.cjs   (yalnız adı bu düzene uyan durumlar; 9 Aralık 2026)
 //   ADRES='http://localhost:4173/?denetim&arkaPlan=c' …        (ana sayfa yedek arka planıyla; varsayılan A)
 //   DIL='pt' node araclar/ekran-denetimi.cjs                     (yalnız Portekizce; 15 Aralık 2026)
+//   YAZI='buyuk' node araclar/ekran-denetimi.cjs                 (her durum yazı boyu "Büyük"le; 22 Aralık 2026)
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -22,7 +23,7 @@ const path = require('path');
 // Toplam bölüm ayar dosyasından (bütün bölümleri bitmiş kayıt: Sürekli Mod durumları).
 const SON = require('../src/veri/oyun-ayarlari.json').bolumSayisi;
 const ADRES = process.env.ADRES || 'http://localhost:4173/?denetim';
-const CIKTI = path.join(__dirname, '..', 'denetim-ciktisi');
+const CIKTI = path.join(__dirname, '..', process.env.CIKTI || 'denetim-ciktisi');
 // Her durum üç dilde denetlenir (Türkçe, İngilizce; 9 Kasım; Portekizce · Brezilya, 15 Aralık 2026).
 // Yalnız bazı diller: DIL='pt' ya da DIL='en,pt' (klasör: denetim-ciktisi/<boyut>-<dil>).
 const DILLER = process.env.DIL ? process.env.DIL.split(',') : ['tr', 'en', 'pt'];
@@ -481,6 +482,11 @@ function olc() {
       for (const sk of [...k.querySelectorAll('.album-sekme')].filter(gorunur)) {
         const r = sk.getBoundingClientRect();
         if (r.left < q.left - 1 || r.right > q.right + 1) sorunlar.push(`pencereden taşıyor: ${ad(sk)}`);
+        // Sekme adı düğmenin iç payına taşmasın (Portekizcede "Emblemas"; 22 Aralık 2026).
+        const yazi = document.createRange();
+        yazi.selectNodeContents(sk);
+        const y = yazi.getBoundingClientRect();
+        if (y.left < r.left + 5 || y.right > r.right - 5) sorunlar.push(`sekme adı kenara dayanıyor: ${ad(sk)}`);
       }
     }
   }
@@ -497,6 +503,7 @@ function olc() {
     const filtre = process.env.DURUM ? new RegExp(process.env.DURUM) : null;
     for (const [durum, kayit0, yap, bekle] of DURUMLAR.filter(([ad]) => !filtre || filtre.test(ad))) {
       const kayit = { ...kayit0, 'dk-lite-dil': dil };
+      if (process.env.YAZI) kayit['dk-lite-ayarlar'] = JSON.stringify({ ...JSON.parse(kayit['dk-lite-ayarlar'] || '{}'), yaziBoyu: process.env.YAZI });
       const sayfa = await tarayici.newPage({ viewport: { width: boyut.width, height: boyut.height }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
       const hatalar = [];
       sayfa.on('pageerror', (e) => hatalar.push(e.message));
