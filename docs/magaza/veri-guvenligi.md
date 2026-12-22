@@ -38,7 +38,7 @@ Mağaza sürümünde oyun dosyaları uygulamanın içinde gelirse bu not kalkar;
 | (Hayır denince) Veri türleri, amaç, paylaşım soruları | Sorulmaz | — |
 | Veriler aktarım sırasında şifreleniyor mu? | Sorulmaz (veri toplanmıyor) | Web sürümü HTTPS ile açılıyor; bilgi olarak. |
 | Kullanıcı verilerinin silinmesini isteyebilir mi? | Sorulmaz (veri toplanmıyor) | Kayıtlar telefonda; uygulama silinince ya da uygulamanın verisi temizlenince gider. |
-| Gizlilik politikası adresi (zorunlu) | `https://hkemal94.github.io/DK-Lite/gizlilik.html` | Taslak hâliyle yayında (ana dala birleşince). Hukuki kontrol bitmeden mağazaya gönderilmemeli (veri sorumlusu doldu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company, 14 Aralık 2026). |
+| Gizlilik politikası adresi (zorunlu) | `https://kems.company/dk-lite/gizlilik/` (İngilizcesi `https://kems.company/en/dk-lite/privacy/`) | Taslak hâliyle yayında (sayfadaki metin Google Play'in ödüllü reklamlı sürümünü anlatır). Hukuki kontrol bitmeden mağazaya gönderilmemeli (veri sorumlusu doldu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company, 14 Aralık 2026). |
 | Hesap oluşturma var mı? | **Hayır** | Hesap yok. |
 | Reklam içeriyor mu? (Uygulama içeriği → Reklamlar) | **Hayır** | Reklam kodu yok. |
 | Uygulama içi satın alma | **Yok** | Mağaza ve para oyun içi, yalnız oynayarak kazanılır; gerçek ödeme yok. Gerçek parayla can satışı ileride düşünülüyor (tasarım belgesi 7. bölüm); gelirse bu cevap değişir. |
@@ -56,7 +56,7 @@ Play Console'da ayrıca doldurulacak, **Kemal'in kararı** olan yerler (bu belge
 | Siz ya da üçüncü taraf ortaklarınız bu uygulamadan veri topluyor mu? | **Hayır, bu uygulamadan veri toplamıyoruz** | Apple'ın tanımında "toplamak" veriyi cihazdan, uygulamanın gerçek zamanlı isteğine hizmet etmenin ötesinde bir süre erişilebilecek biçimde dışarı aktarmaktır. Oyun hiçbir veriyi dışarı aktarmaz. |
 | Sonuç etiketi | **"Data Not Collected" (Veri Toplanmaz)** | — |
 | Takip (App Tracking Transparency) | **Yok**; izin penceresi gerekmez | Reklam ve reklam kimliği yok. |
-| Gizlilik politikası adresi (zorunlu) | `https://hkemal94.github.io/DK-Lite/gizlilik.html` | Yukarıdaki not geçerli. |
+| Gizlilik politikası adresi (zorunlu) | `https://kems.company/dk-lite/gizlilik/` (İngilizcesi `https://kems.company/en/dk-lite/privacy/`) | Yukarıdaki not geçerli. |
 | Destek adresi (zorunlu) | contact@kems.company | Kems Company'nin kurumsal adresi (10 Aralık 2026, Kemal; 8 Aralık'taki kişisel adresin yerine). |
 
 ## Kemal'den beklenen

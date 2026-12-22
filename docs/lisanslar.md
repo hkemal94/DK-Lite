@@ -85,6 +85,11 @@ AdMob eklentisi Play paketine Google'ın iki Android kütüphanesini de getirir:
 (`com.google.android.ump:user-messaging-platform`). Bunlar açık kaynak değil, Google'ın kendi koşullarıyla
 kullanılır; koşulların tam adı ve oyundaki listeye girip girmeyeceği hukuki kontrolde bakılacak (oyundaki listede yok).
 
+Eklenti ayrıca **WebView Native UI Engine**'i getirir (`io.github.webview-native-ui:engine` 1.2.1, MIT; yazarı eklentinin
+bakımcılarından rdlabo): ekrana gömülü reklamları web sayfasıyla birlikte yerleştirir. DK Lite o reklam türünü kullanmaz,
+ama eklenti onsuz derlenmez. Sürüm `android/gradle.properties`'te sabit (22 Aralık 2026); eklenti güncellenince birlikte
+güncellenir. Oyundaki listede yok; Google kütüphaneleriyle birlikte hukuki kontrolde bakılacak.
+
 Oyunda başka kütüphane yok (22 Aralık 2026, `package.json`: yukarıdakiler ve yazı tipi paketi `@fontsource/poppins`).
 Oyundaki liste (Ayarlar → Hakkında → Lisanslar ve emeği geçenler → Yazılım) Capacitor ve AdMob eklentisi satırlarıyla
 güncel (TR, EN, PT).
