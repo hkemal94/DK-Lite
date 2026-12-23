@@ -31,7 +31,8 @@ const DILLER = process.env.DIL ? process.env.DIL.split(',') : ['tr', 'en', 'pt']
 const BOYUTLAR = [
   { ad: '360x640', width: 360, height: 640 },
   { ad: '390x844', width: 390, height: 844 },
-].filter((b) => !process.env.BOYUT || b.ad === process.env.BOYUT);
+  { ad: '412x915', width: 412, height: 915, istenince: true }, // uzun Android telefonu (23 Aralık 2026); yalnız BOYUT='412x915' ile
+].filter((b) => (process.env.BOYUT ? b.ad === process.env.BOYUT : !b.istenince));
 
 function bugun(fark = 0) {
   const d = new Date();

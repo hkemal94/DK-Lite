@@ -1,6 +1,7 @@
 # Google Play kapalı test · hazırlık adımları
 
-**TASLAK · Kemal onaylayacak.** **23 Aralık 2026: Alpha kanalında 1.0.1 (2) incelemeye gönderildi; 14 gün henüz başlamadı.** Aşağısı hazırlık belgesidir.
+**TASLAK · Kemal onaylayacak.** **23 Aralık 2026: Google onayladı, kapalı test yayında** (Alpha kanalı, 1.0.1 (2), 178 ülke).
+**Testçi sayısı 0; 12 kişi katılınca 14 gün başlar.** Sıradaki: aşağıda "Adımlar" 1, 2, 6, 7. Sonrası `surum-listesi.md`.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 10 Aralık 2026 (`ajans/magaza-kapali-test`); Kemal'in cevapları aynı gün işlendi
 (`ajans/kemal-10-aralik`).
 
@@ -55,9 +56,9 @@ Kaynak: https://support.google.com/googleplay/android-developer/answer/14151465
    (Play "kullanılabilir" dedi), varsayılan dil Türkçe, oyun, ücretsiz; üç beyanı Kemal onayladı.
 4. **Uygulama içeriği ve mağaza girişi:** yapıldı (23 Aralık 2026, Kol girdi). `BENIOKU.md` → 2–4 (B sütunu); metin ve görseller `magaza-girisi.md`.
 5. **Kapalı test kanalı → Sürüm oluştur → Play App Signing:** yapıldı (23 Aralık 2026): Alpha kanalında 1.0.1 (2),
-   Kemal incelemeye gönderdi. Google'ın cevabı bekleniyor. "Google tarafından oluşturulan anahtar" seçilir, `.aab`
+   Google onayladı, yayında. "Google tarafından oluşturulan anahtar" seçilir, `.aab`
    yüklenir (`android-paketi.md` → "Play App Signing ve ilk yükleme").
-6. **Google Grubu → 15 kişi → katılım bağlantısı → 14 gün:** başlamadı; inceleme geçip en az 12 kişi katılınca sayılır. Aşağıdaki "Adımlar" 1–8.
+6. **Google Grubu → 15 kişi → katılım bağlantısı → 14 gün:** başlamadı; testçi 0. En az 12 kişi katılınca sayılır. Aşağıdaki "Adımlar" 1–8.
 7. **Üretim erişimi başvurusu:** 14 günden sonra (aşağıda 9).
 
 Not: ödüllü reklam kodu oyunda (14 Aralık, 0.81). Kapalı teste reklamlı sürüm girecek (0.79); reklamlı paket
@@ -122,5 +123,5 @@ e-postasına yazabilirsin." İngilizcesi: "First closed test build. Please send 
 
 ## Ne denenmedi
 
-İnceleme sonucu bekleniyor (23 Aralık). Paketin telefonda denendiğine dair kayıt yok. Sonraki adımlar Google'ın yardım sayfasından ve Play Console'un bilinen
+İnceleme geçti (23 Aralık). Paketin telefonda denendiğine dair kayıt yok. Sonraki adımlar Google'ın yardım sayfasından ve Play Console'un bilinen
 menülerinden yazıldı. Menü adları Türkçe arayüzde biraz farklı görünebilir.

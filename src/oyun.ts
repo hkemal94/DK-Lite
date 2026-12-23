@@ -8,7 +8,7 @@
 
 import { arkaPlanSec } from './arkaPlan';
 import { dikTutKur, telefonYan } from './dikTut';
-import { EK_HAMLE_BOLUMDE, gizlilikSecenegiGerekli, gizlilikSecenekleriAc, odulAlinabilir, odulIste, REKLAM_PARASI, reklamDinle, TELEFONDA, type OdulTuru } from './reklam';
+import { EK_HAMLE_BOLUMDE, gizlilikSecenegiGerekli, gizlilikSecenekleriAc, odulAlinabilir, odulIste, oyununUstuKapali, REKLAM_PARASI, reklamDinle, TELEFONDA, type OdulTuru } from './reklam';
 import { tarihDegerleri, yuzde, t, dilAl, dilSec, DILLER } from './dil';
 import {
   ACELECI_EK_PUAN_ORANI,
@@ -3320,7 +3320,7 @@ export class Oyun {
 
   // Oyun şu an akıyor mu (bölüm bitmedi, üstünde liste ya da giriş ekranı yok).
   private oynuyor(): boolean {
-    return !this.bitti && !this.listeAcik && !this.girisAcik && !this.duraklatildi && !telefonYan();
+    return !this.bitti && !this.listeAcik && !this.girisAcik && !this.duraklatildi && !telefonYan() && !oyununUstuKapali();
   }
 
   // Her karede oyunun saati, geçen gerçek süre kadar (hızlıyken HIZ_KATI katı) ilerler (duraklatınca,
@@ -3332,8 +3332,8 @@ export class Oyun {
     const durdu = this.duraklatildi || this.girisAcik || this.listeAcik;
     // Oyun durunca (duraklatma, giriş, bölüm haritası) "3 yıldız için" afişi kalkar; şartlar duraklatmada da yazar.
     if (durdu && this.ucYildizAfisEl) this.ucYildizAfisiKaldir();
-    // Telefon yanken de saat durur; afiş kalkmaz, dik tutulunca kalan süresi sürer.
-    const dt = durdu || telefonYan() ? 0 : gercekDt * (this.hizli ? HIZ_KATI : 1);
+    // Telefon yanken, reklam ya da reklam onayı sorusu ekrandayken de saat durur; afiş kalkmaz, dik tutulunca kalan süresi sürer.
+    const dt = durdu || telefonYan() || oyununUstuKapali() ? 0 : gercekDt * (this.hizli ? HIZ_KATI : 1);
     this.oyunAn += dt * 1000;
     this.ilerlet(dt, this.oyunAn);
     this.topCiz(this.oyunAn);
