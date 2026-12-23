@@ -27,12 +27,12 @@ istiyor; bu yüzden 9 seçildi (8'de kalınsaydı eklentinin eski 8.x sürümü 
 | Alan | Değer | Nerede |
 |---|---|---|
 | Paket adı (applicationId) | `company.kems.dklite` | `capacitor.config.json`, `android/app/build.gradle` |
-| Sürüm | `1.0.0` (versionCode 1) | `android/app/build.gradle` |
+| Sürüm | `1.0.1` (versionCode 2; yeni simge, 23 Aralık 2026). Oyunun Hakkında ekranında "1.0" yazar | `android/app/build.gradle` |
 | Telefondaki ad (ikonun altı) | **DK Lite** (kısa ad; uzun ad ikonun altında kesilir). Oyunun Türkçe adı ve mağaza adı "Dondurmacı Kızlar Lite" (Kemal, 23 Aralık 2026) | `android/app/src/main/res/values/strings.xml` |
 | Ekran yönü | Dikey (web bildirgesi `portrait` ile aynı) | `AndroidManifest.xml` |
 | Tam ekran | Üstteki durum çubuğu ve alttaki gezinme çubuğu gizli; kenardan kaydırınca kısa süre görünür | `MainActivity.java` |
-| İkon | `public/ikon/ikon-1024.png`'den; uyarlanabilir ikon (mor zemin + ikon), yuvarlak ikon | `android/app/src/main/res/mipmap-*` |
-| Açılış ekranı | Mor zemin (`#4E2470`, web bildirgesindeki renk) ve ortada ikon | `res/values/styles.xml`, `res/drawable*/splash.png` |
+| İkon | Göz kırpan Ada, sarı zemin (`#FCC566`; Kemal, 23 Aralık 2026). `araclar/ikon-uret.py` tek kaynaktan üretir; uyarlanabilir ikonda görselin tamamı görünen alana oturur | `android/app/src/main/res/mipmap-*` |
+| Açılış ekranı | Mor zemin (`#4E2470`, web bildirgesindeki renk) ve ortada külahlı logo (uygulama ikonundan ayrı; 23 Aralık'ta değişmedi) | `res/values/styles.xml`, `res/drawable-*/acilis_simgesi.png`, `res/drawable*/splash.png` |
 | En düşük Android | 8.0 (API 26; Capacitor 9'un alt sınırı) | `android/variables.gradle` |
 | Hedef Android | API 37 | `android/variables.gradle` |
 | İzin | İnternet ve titreşim (`VIBRATE`; 22 Aralık 2026). İkisi de oyuncuya sormadan verilir. Reklam eklentisi kendi izinlerini ayrıca ekler (reklam kimliği gibi; tam liste `veri-guvenligi-reklamli.md`) | `AndroidManifest.xml` |
@@ -97,7 +97,7 @@ ve yalnız GitHub'a girer. Anahtar dosyasının bir kopyası Kemal'in kendi güv
 3. İlk sürümde Play **uygulama imza anahtarını** sorar: **"Google tarafından oluşturulan anahtarı kullan"** (önerilen;
    Play App Signing). Bizim anahtarımız yükleme anahtarı olarak kaydolur (ilk yüklenen paketin imzasından).
 4. `app-release.aab`'ı yükle. Play paket adını (`company.kems.dklite`) bu ilk yüklemede kilitler; sonra değişmez.
-5. Sürüm adı: `1.0.0 (1)`; sürüm notu `kapali-test.md`'de.
+5. Sürüm adı: sürüm ve numarası, ör. `1.0.1 (2)`; sürüm notu `kapali-test.md`'de.
 6. Yüklemede Play'in olası uyarıları: "hata ayıklama sembolü yok" (pakette reklam eklentisinden gelen küçük bir
    yerel kitaplık var; uyarı yok sayılabilir), "kod karartma eşleme dosyası yok" (isteğe bağlı). Bunlar engel değil. Denenmedi.
 
@@ -138,8 +138,10 @@ Sonraki her sürümde `versionCode` bir artar (`android/app/build.gradle`); ayn�
 | Reklam komutları | Paket küçültülürken silinmemiş (oyunun çağırdığı altı komut pakette var) |
 
 **GitHub'da imzalı paket çıktı (23 Aralık 2026).** İlk çalıştırma Android kurulum adımında durmuştu; adım düzeltildi. 3. çalıştırma
-Kemal'in yükleme anahtarıyla imzalı paketi üretti: https://github.com/hkemal94/DK-Lite/actions/runs/51303152704
+Kemal'in yükleme anahtarıyla imzalı paketi (1.0.0, eski simge) üretti: https://github.com/hkemal94/DK-Lite/actions/runs/51303152704
 (Artifacts → `dk-lite-play`; GitHub 23 Mart 2027'ye kadar saklar).
+
+**Yeni simgeli sürüm (1.0.1, versionCode 2):** paket yerelde hatasız derlendi (imzasız). İmzalısını birleşince Kol GitHub'da üretir.
 
 **Denenmedi:**
 - Paket hiçbir telefonda ya da sanal telefonda açılmadı (ajansın bilgisayarında sanal telefon çalışmıyor): ikon, açılış ekranı, tam

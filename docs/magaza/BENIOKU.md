@@ -83,7 +83,7 @@ aşağıdaki 1–4 yine girilebilir, ama sürüm yüklenemez.
 | Uygulama adı | `aciklama-taslak.md` → Türkçe (22) | → English (24) | 30 | Aynı |
 | Kısa açıklama | → Türkçe (78) | → English (78) | 80 | Aynı |
 | Uzun açıklama | A: → Türkçe (1296); B: → "B" Türkçe (1427) | A: → English (1334); B: → "B" English (1501) | 4000 | Farklı |
-| Simge | `public/ikon/ikon-512.png` | aynı | 512 × 512 | Aynı |
+| Simge | `gorseller/ikon-512.png` | aynı | 512 × 512 | Aynı |
 | Öne çıkan görsel | `gorseller/google-play-one-cikan-1024x500.jpg` (`one-cikan-gorsel.md`) | aynı | 1024 × 500 | Aynı |
 | Telefon ekran görüntüleri | `gorseller/google-play-1080x1920/tr` (5) | `.../en` (5) | en az 2, en çok 8 | Aynı |
 

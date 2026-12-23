@@ -16,6 +16,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 23 Aralık (öneri; `ajans/yeni-ikon`; tasarım belgesi 1.13): **Yeni uygulama simgesi: göz kırpan Ada, sarı zemin** (Kemal). Web, Google Play ve Android'de aynı; "Lite" rozeti simgede yok. Telefonun açılış ekranı mor zeminde külahlı logo olarak kaldı. Paket sürümü 1.0.1 (2). Birleşince Kol imzalı paketi üretir.
 - 23 Aralık (öneri; `ajans/yayin-listesi-imzali-paket`): **İmzalı Google Play paketi hazır.** Kemal yükleme anahtarını girdi, GitHub imzalı paketi üretti. Telefonda henüz açılmadı. Sıradaki: Play'de iç teste yükleme.
 - 23 Aralık (öneri; `ajans/android-paketi-sdk`): **GitHub'daki "Android paketi" iş akışı düzeltildi.** İlk çalıştırmada Android kurulum adımında durmuştu; o adım artık dışarıdan alınan eylem kullanmıyor. Oyunda değişen bir şey yok. Birleşince Kol yeniden çalıştırır.
 - 23 Aralık (öneri; `ajans/android-paket-denemesi`; tasarım belgesi 1.12): **Google Play paketi reklam, ses ve müzikle ilk kez üretildi ve denetimden geçti** (15,1 MB; telefona inen 8,8–9,2 MB). Play Console'da uygulama oluşturuldu. Kapalı teste kalan: yükleme anahtarı ve dört GitHub sırrı (Kemal, KKM'deki sayfadan), paketin GitHub'da üretilmesi (Kol), telefonda deneme. **Mağaza adları kesin** (Kemal): Dondurmacı Kızlar Lite · DK Lite: Ice Cream Puzzle · DK Lite: Puzzle de Sorvete.

@@ -42,7 +42,7 @@ Kaynak: https://support.google.com/googleplay/android-developer/answer/14151465
    haber, sağlık, devlet, finans, kategori. Taslak cevaplar iki hâl için hazır (11 Aralık 2026): sıra ve dosyalar
    `BENIOKU.md`'de; `play-console-beyanlari.md`, `magaza-ayarlari.md`, `veri-guvenligi.md`, `yas-derecelendirmesi.md`. Gizlilik metnindeki `[Kemal]` (veri sorumlusu) doldurulmadan
    gönderilmez.
-4. **Mağaza girişi:** kısa ve uzun açıklama (`aciklama-taslak.md`), ikon (`public/ikon/` 512), ekran görüntüleri
+4. **Mağaza girişi:** kısa ve uzun açıklama (`aciklama-taslak.md`), ikon (`gorseller/ikon-512.png`), ekran görüntüleri
    (`gorseller/google-play-1080x1920/`), öne çıkan görsel 1024 × 500 (taslağı ayrı onayda). Kapalı testin sayfasını
    yalnız test kullanıcıları görür; yine de Play bu alanları ister.
 

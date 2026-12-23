@@ -74,7 +74,7 @@ Bunlar mağaza ayarı değil, Play Console'da "Uygulama oluştur" penceresinde s
 | Uygulama adı | 30 | `magaza-girisi.md` (TR 22, EN 25, PT 26) |
 | Kısa açıklama | 80 | `aciklama-taslak.md` (TR 78, EN 78; A ve B aynı) |
 | Uzun açıklama | 4000 | `aciklama-taslak.md`: A ya da B bölümü (sayılar orada) |
-| Uygulama simgesi 512 × 512 | — | `public/ikon/ikon-512.png` |
+| Uygulama simgesi 512 × 512 | — | `gorseller/ikon-512.png` |
 | Öne çıkan görsel 1024 × 500 | — | **Yok**; ayrı onayda, Kemal'in |
 | Telefon ekran görüntüleri | en az 2, en çok 8 | `gorseller/google-play-1080x1920/tr` ve `/en` (5'er) |
 
