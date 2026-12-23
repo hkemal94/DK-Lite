@@ -116,11 +116,13 @@
    "yukleme-anahtari": {
     "durum": "yapilmadi",
     "kanit": "docs/magaza/android-paketi.md",
-    "not": "Yükleme anahtarı ve dört GitHub sırrı girilmedi. Kemal girer; .jks ve .p12 ikisi de çalışıyor (23 Aralık'ta denendi)."
+    "not": "Anahtar ve dört GitHub sırrı girilmedi. Kemal KKM'deki sayfadan yapar (yukleme-anahtari.html; KKM #470); sonra Kol paketi üretir."
    },
    "play-uygulama": {
-    "durum": "yapilmadi",
-    "not": "Hesap onaylandı (15 Aralık); 'Uygulama oluştur' etkin, uygulama henüz oluşturulmadı."
+    "durum": "yapildi",
+    "kanit": "docs/magaza/kapali-test.md",
+    "not": "Play Console'da oluşturuldu: \"Dondurmacı Kızlar Lite\", company.kems.dklite, Türkçe, oyun, ücretsiz (Kemal ve Kol).",
+    "tarih": "2026-12-23"
    },
    "kapali-test": {
     "durum": "yapilmadi",

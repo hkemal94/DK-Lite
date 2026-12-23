@@ -1,6 +1,6 @@
 # Google Play kapalı test · hazırlık adımları
 
-**TASLAK · Kemal onaylayacak.** Play Console'da henüz hiçbir şey açılmadı; adımları Kemal (geliştirici hesabından) yapar.
+**TASLAK · Kemal onaylayacak.** Play Console'da uygulama oluşturuldu (23 Aralık 2026), test açılmadı; adımları Kemal (geliştirici hesabından) yapar.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 10 Aralık 2026 (`ajans/magaza-kapali-test`); Kemal'in cevapları aynı gün işlendi
 (`ajans/kemal-10-aralik`).
 
@@ -49,9 +49,10 @@ Kaynak: https://support.google.com/googleplay/android-developer/answer/14151465
 ## Sıra (14 Aralık; yükleme anahtarını yalnız Kemal girer, ötekileri Kol ya da Kemal yapar)
 
 1. **Play hesabı onayı:** yapıldı (15 Aralık 2026; bekleyen kimlik, adres, telefon adımı yok).
-2. **Yükleme anahtarı** (Kemal yapar): `android-paketi.md` → "Yükleme anahtarı"; GitHub → Actions →
-   "Android paketi" → özette "İmzalı" yazmalı.
-3. **Uygulama oluştur:** `magaza-ayarlari.md` → 4 (ad "Dondurmacı Kızlar Lite", Türkçe, oyun, ücretsiz).
+2. **Yükleme anahtarı** (Kemal yapar, KKM'deki sayfadan): `android-paketi.md` → "Yükleme anahtarı". Sırlar girilince Kol
+   GitHub → Actions → "Android paketi"ni çalıştırır; özette "İmzalı" yazmalı.
+3. **Uygulama oluştur:** yapıldı (23 Aralık 2026, Kemal ve Kol): ad "Dondurmacı Kızlar Lite", paket `company.kems.dklite`
+   (Play "kullanılabilir" dedi), varsayılan dil Türkçe, oyun, ücretsiz; üç beyanı Kemal onayladı.
 4. **Uygulama içeriği ve mağaza girişi:** `BENIOKU.md` → 2–4 (B sütunu); metin ve görseller `magaza-girisi.md`.
 5. **Kapalı test kanalı → Sürüm oluştur → Play App Signing:** "Google tarafından oluşturulan anahtar" seçilir, `.aab`
    yüklenir (`android-paketi.md` → "Play App Signing ve ilk yükleme").
@@ -120,5 +121,5 @@ e-postasına yazabilirsin." İngilizcesi: "First closed test build. Please send 
 
 ## Ne denenmedi
 
-Play Console'a girilmedi, grup açılmadı; paket yerelde üretildi (23 Aralık), iş akışı GitHub'da çalıştırılmadı; adımlar Google'ın yardım sayfasından ve Play Console'un bilinen
+Play Console'da uygulama oluşturuldu (23 Aralık), test kanalı ve grup açılmadı; paket yerelde üretildi (23 Aralık), iş akışı GitHub'da çalıştırılmadı; adımlar Google'ın yardım sayfasından ve Play Console'un bilinen
 menülerinden yazıldı. Menü adları Türkçe arayüzde biraz farklı görünebilir.

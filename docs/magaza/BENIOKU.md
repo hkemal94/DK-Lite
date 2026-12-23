@@ -50,7 +50,7 @@ A seçilirse bu adımlar yok; yalnız mağaza paketi (aşağıda 0. adım) gerek
 **0. Önce:** mağaza paketi (`.aab`) hazır olmalı; yöntem Capacitor, üretimi `android-paketi.md` (14 Aralık). Paket yoksa
 aşağıdaki 1–4 yine girilebilir, ama sürüm yüklenemez.
 
-**1. Uygulama oluştur** (Play Console ana sayfa → "Uygulama oluştur")
+**1. Uygulama oluştur: yapıldı (23 Aralık 2026)**
 - Ad, varsayılan dil, oyun, ücretsiz: `magaza-ayarlari.md` → 4. İki hâlde aynı.
 
 **2. Uygulama içeriği** (Politika → Uygulama içeriği). Bu sırayla; hedef kitle en son:
@@ -98,7 +98,7 @@ doğrulamalı.
 - `[Kemal: emeği geçenler]`: Ayarlar → Hakkında → Lisanslar ve emeği geçenler.
 - İletişimde telefon ve dış pazarlama izni: `[Kemal]` (web sitesi: kems.company, 14 Aralık).
 - Play'de ad: 14 Aralık'ta arandı, birebir aynı ad çıkmadı. Portekizce ek ("DK Lite: Puzzle de Sorvete") ve Türkiye son kontrolü Kol'da (23 Aralık).
-- Yükleme anahtarı ve dört GitHub sırrı (Kemal girer; `android-paketi.md` → "Yükleme anahtarı"); sonra imzalı paketin telefonda denenmesi.
+- Yükleme anahtarı ve dört GitHub sırrı (Kemal girer, KKM'deki sayfadan; `android-paketi.md` → "Yükleme anahtarı"); sonra imzalı paketin telefonda denenmesi.
 - Yalnız B'de: AdMob mağaza bağlantısı (uygulama Play'de yayınlanınca; ödeme profili ve hesap onayı 15 Aralık'ta tamam); reklamlı hukuki metinler; mağazada adının ve adresinin görünmesi
   (`play-console-beyanlari.md` → "Kemal için ek not").
 

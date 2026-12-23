@@ -1,7 +1,7 @@
 # DK Lite · Android paketi (Google Play)
 
 **TASLAK · Kemal onaylayacak.** Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026 (`ajans/play-paketi`).
-Play Console'a hiçbir şey yüklenmedi. Yükleme anahtarını yalnız Kemal hazırlar ve girer; öbür adımları Kemal ya da Kol yapar.
+Play Console'da uygulama oluşturuldu (23 Aralık 2026); paket yüklenmedi. Yükleme anahtarını yalnız Kemal hazırlar ve girer; öbür adımları Kemal ya da Kol yapar.
 **23 Aralık 2026:** paket bugünkü kodla yeniden üretildi ve denetlendi (en altta "Ne denendi").
 
 ## Yöntem: Capacitor (seçildi)
@@ -52,7 +52,7 @@ o cihazlarda yatay da açılabilir. Telefonda dikey kalır. Tablette denenmedi.
 - `package.json`: `@capacitor/core`, `@capacitor/android`, `@capacitor/cli` eklendi. Web derlemesi ve GitHub Pages
   yayını değişmedi (`npm run build` aynı).
 
-## Paketi üretmek (Kemal ya da Kol yapar)
+## Paketi üretmek (sırlar girilince Kol yapar)
 
 1. GitHub'da depo → **Actions** → solda **"Android paketi"** → sağda **"Run workflow"** → dal: `main` → çalıştır.
 2. Bitince (birkaç dakika) iş akışının sayfasında **Summary**: boyut ve **imzalı mı** yazar.
@@ -69,43 +69,28 @@ Console'dan sıfırlama istenir (oyun kaybolmaz).
 **Anahtar ve parola asla depoya, belgeye, sohbete yazılmaz; ajansa ve Kol'a verilmez.** Parolayı Kemal kendisi seçer
 ve yalnız GitHub'a girer. Anahtar dosyasının bir kopyası Kemal'in kendi güvenli yerinde (ör. parola yöneticisi) durur.
 
-**Java gerekmeyen yol:** KKM'ye anahtarı tarayıcıda hazırlayan bir sayfa ekleniyor (ayrı iş; 23 Aralık'ta hazırlanıyordu). Sayfa
-`.p12` dosyası verir. Hangi yol olursa olsun:
-
-- `.jks` ve `.p12` dosyalarının ikisi de çalışır (23 Aralık'ta ikisiyle de imza denendi); ayar değiştirmek gerekmez.
-- `.p12`'de dosyanın ve anahtarın parolası **aynıdır**: `UPLOAD_KEYSTORE_PASSWORD` ile `UPLOAD_KEY_PASSWORD`'a aynı değer yazılır.
-- `UPLOAD_KEY_ALIAS`, anahtar hazırlanırken verilen takma adla birebir aynı olmalı.
-
-Aşağıdaki adımlar Java olan bilgisayar içindir:
-
-1. Java yüklü bir bilgisayarda (ya da Android Studio'nun terminalinde) bir kez:
-
-   ```
-   keytool -genkeypair -v -keystore dklite-yukleme.jks -alias dklite-yukleme -keyalg RSA -keysize 2048 -validity 10000
-   ```
-
-   Parola ister (anahtar deposu ve anahtar için; ikisi aynı olabilir). Ad, kurum gibi sorular: istenirse boş geçilir.
-2. Dosyayı tek satırlık yazıya çevir (GitHub sırrı yazı ister):
-
-   ```
-   base64 -w0 dklite-yukleme.jks > dklite-yukleme.txt        (Linux)
-   base64 -i dklite-yukleme.jks -o dklite-yukleme.txt        (Mac)
-   ```
-3. GitHub → depo **Settings → Secrets and variables → Actions → New repository secret**; dört sır:
+1. KKM'deki sayfayı aç (tercihen bilgisayarda; KKM #470 birleşip yayına çıkınca açılır):
+   https://kemskomutamerkezi.cloud.run/yukleme-anahtari.html. Program ya da Java gerekmez; anahtar tarayıcıda oluşur, sayfa hiçbir
+   yere göndermez.
+2. Parolayı yaz, parola yöneticine kaydet; yedek dosyayı (`.p12`) indirip güvenli yere koy.
+3. GitHub → depo **Settings → Secrets and variables → Actions → New repository secret**; dört satırı sayfadan kopyala:
 
    | Sırrın adı | Değeri |
    |---|---|
-   | `UPLOAD_KEYSTORE_BASE64` | `dklite-yukleme.txt`'nin içeriği |
-   | `UPLOAD_KEYSTORE_PASSWORD` | anahtar deposunun parolası |
+   | `UPLOAD_KEYSTORE_BASE64` | sayfanın verdiği uzun yazı |
+   | `UPLOAD_KEYSTORE_PASSWORD` | parola |
    | `UPLOAD_KEY_ALIAS` | `dklite-yukleme` |
-   | `UPLOAD_KEY_PASSWORD` | anahtarın parolası |
-4. `dklite-yukleme.txt`'yi sil; `.jks` dosyasını güvenli yerde sakla (depoya koyma; `android/.gitignore` zaten
-   `*.jks`'yi dışarıda tutar).
-5. "Android paketi" iş akışını yeniden çalıştır; özette "İmzalı" yazmalı.
+   | `UPLOAD_KEY_PASSWORD` | aynı parola (`.p12`'de iki parola aynıdır) |
+4. Sayfada "Bitti, değerleri sil"e bas. Sırlar girilince Kol "Android paketi" iş akışını çalıştırır; özette "İmzalı" yazmalı.
+
+**Yedek yol (yalnız sayfa çalışmazsa; Java ister):**
+`keytool -genkeypair -v -keystore dklite-yukleme.jks -alias dklite-yukleme -keyalg RSA -keysize 2048 -validity 10000`; dosya
+`base64 -w0` (Mac'te `base64 -i`) ile tek satıra çevrilir, aynı dört sır girilir. `.jks` de `.p12` de ayar değiştirmeden çalışır
+(23 Aralık'ta ikisiyle de imza denendi).
 
 ## Play App Signing ve ilk yükleme (Kemal ya da Kol yapar)
 
-1. Play Console → **Uygulama oluştur** (bilgiler `magaza-ayarlari.md` → 4).
+1. **Uygulama oluştur: yapıldı** (23 Aralık 2026; `magaza-ayarlari.md` → 4).
 2. **Test ve sürüm → Kapalı test** → kanal → **Sürüm oluştur**.
 3. İlk sürümde Play **uygulama imza anahtarını** sorar: **"Google tarafından oluşturulan anahtarı kullan"** (önerilen;
    Play App Signing). Bizim anahtarımız yükleme anahtarı olarak kaydolur (ilk yüklenen paketin imzasından).
@@ -154,4 +139,4 @@ Sonraki her sürümde `versionCode` bir artar (`android/app/build.gradle`); ayn�
 - Paket hiçbir telefonda ya da sanal telefonda açılmadı (ajansın bilgisayarında sanal telefon çalışmıyor): ikon, açılış ekranı, tam
   ekran, dikey kilit, ses, titreşim, reklam ve onay formu.
 - GitHub'daki iş akışı çalıştırılmadı.
-- Play Console'a girilmedi; ekran adları bilgiden.
+- Play Console'a paket yüklenmedi; yükleme adımlarının ekran adları bilgiden.

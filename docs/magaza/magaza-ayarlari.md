@@ -52,6 +52,9 @@ Zorunlu / isteğe bağlı ayrımı ve mağazada neyin görüneceği: Kemal Play 
 
 ## 4. Uygulama oluşturulurken sorulanlar (iki hâlde aynı)
 
+**Yapıldı (23 Aralık 2026, Kemal ve Kol):** uygulama Play Console'da oluşturuldu; ad, dil (Türkçe), oyun ve ücretsiz seçimleri
+aşağıdaki gibi, üç beyanı Kemal onayladı. Paket adı `company.kems.dklite` "kullanılabilir" çıktı.
+
 Bunlar mağaza ayarı değil, Play Console'da "Uygulama oluştur" penceresinde sorulur; aynı anda hazır olsun diye burada.
 
 | Alan | Değer | Not |
