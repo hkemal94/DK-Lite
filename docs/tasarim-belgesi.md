@@ -30,6 +30,10 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.14 Gizlilikte veri silme cümlesi (23 Aralık 2026; öneri, `ajans/veri-silme-cumlesi`)
+
+- Google Play sürümünün gizlilik politikasında "Saklama ve silme" bölümünün sonuna tek cümle, üç dilde: silme talebinin yazılacağı e-posta. Play'de veri silme bağlantısı olarak bu sayfa girildi. Bizde kopya olmadığı cümlesi kaldı. Yeni sürüm açılmadı; oyundaki metin sıradaki pakette görünür.
+
 ### 1.13 Yeni uygulama simgesi: göz kırpan Ada (Kemal, 23 Aralık 2026; öneri, `ajans/yeni-ikon`)
 
 - **Simge:** elinde külah tutan, göz kırpan Ada; sarı zemin. Çizimi Kemal onayladı (Google Flow, "Sürüm 5"), çizime dokunulmadı. Web, Google Play ve Android'de aynı simge. 0.89 ve 0.90'daki külahlı mor simgenin yerine geçer.

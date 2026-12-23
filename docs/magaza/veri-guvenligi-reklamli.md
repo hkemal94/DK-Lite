@@ -1,6 +1,6 @@
 # Veri güvenliği formu · ödüllü reklamlı sürüm (AdMob) · cevap taslağı
 
-**TASLAK · Kemal onaylayacak.** Formu Kemal Play Console'da kendi hesabından doldurur; ajans girmez.
+**Play'e girildi (23 Aralık 2026, Kol).** Hazırlık hâli: formu Kemal Play Console'da kendi hesabından doldurur; ajans girmez.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026 (`ajans/admob-hazirlik`).
 
 `veri-guvenligi.md` → "B" bölümündeki iskeletin **AdMob seçildikten sonraki** hâlidir (Kemal, 14 Aralık 2026: ağ
@@ -30,7 +30,7 @@ yalnız AdMob'un aldığıdır; Google bunu bildirmekten uygulama sahibini sorum
 |---|---|---|
 | Uygulamanız gerekli kullanıcı verisi türlerinden herhangi birini topluyor ya da paylaşıyor mu? | **Evet** | AdMob reklam için cihazdan bilgi alır. |
 | Toplanan bütün veriler aktarım sırasında şifreleniyor mu? | **Evet** | Google'ın sayfası: aktarım TLS ile şifreli. |
-| Kullanıcılar verilerinin silinmesini isteyebilir mi? | `[Kol/Kemal]` | Google'ın sayfası bunu yazmıyor. Oyun kendisi veri toplamaz; oyuncu reklam kimliğini telefonundan sıfırlar ya da siler. Destek: contact@kems.company. |
+| Kullanıcılar verilerinin silinmesini isteyebilir mi? | Veri silme bağlantısı: gizlilik sayfası (23 Aralık) | Sayfada silme talebinin contact@kems.company adresine yazılacağı söylenir. Google'ın sayfası bunu yazmıyor. Oyun kendisi veri toplamaz; oyuncu reklam kimliğini telefonundan sıfırlar ya da siler. Destek: contact@kems.company. |
 | Hesap oluşturma | **Hayır** | |
 
 ## Veri türleri
@@ -93,5 +93,5 @@ Ayrıntı ve sıra: `play-console-beyanlari.md` (B sütunu), `admob-adimlari.md`
 
 ## Ne denenmedi
 
-Play Console'a ve AdMob'a girilmedi. Reklamlı Android paketi üretildi ve form paketin gerçek izinleriyle
+Reklamlı Android paketi üretildi ve form paketin gerçek izinleriyle
 karşılaştırıldı (23 Aralık); telefonda denenmedi.

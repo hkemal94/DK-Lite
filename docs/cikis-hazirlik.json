@@ -60,9 +60,9 @@
     "tarih": "2026-12-15"
    },
    "magaza-metni": {
-    "durum": "taslak",
+    "durum": "yapildi",
     "kanit": "docs/magaza/magaza-girisi.md",
-    "not": "Adlar kesin (Kemal, 23 Aralık): TR \"Dondurmacı Kızlar Lite\", EN \"DK Lite: Ice Cream Puzzle\", PT \"DK Lite: Puzzle de Sorvete\". Kısa ve uzun açıklama üç dilde taslak; Kemal onaylayacak.",
+    "not": "Play'e girildi (23 Aralık, Kol). Ad, kısa ve uzun açıklama üç dilde (TR, EN, PT).",
     "tarih": "2026-12-23"
    },
    "ikon": {
@@ -72,21 +72,22 @@
     "tarih": "2026-12-23"
    },
    "ekran-goruntuleri": {
-    "durum": "taslak",
+    "durum": "yapildi",
     "kanit": "docs/magaza/gorseller/README.md",
-    "not": "Google Play için TR, EN, PT altışar görüntü hazır (22 Aralık, bugünkü oyunla). Görüntülerde mağaza adı yazmıyor, yeni adla çelişki yok (23 Aralık'ta bakıldı). Play'e yüklenmedi.",
+    "not": "Play'e girildi (23 Aralık, Kol). TR, EN, PT altışar görüntü.",
     "tarih": "2026-12-23"
    },
    "one-cikan-gorsel": {
-    "durum": "taslak",
+    "durum": "yapildi",
     "kanit": "docs/magaza/one-cikan-gorsel.md",
-    "not": "1024 x 500 dosya hazır; Kemal 10 Aralık'ta bu görseli seçti (yapay zekâ çizimi, yazısız). Son onay Play'e yüklerken Kemal'in; yüklenmedi.",
-    "tarih": "2026-12-12"
+    "not": "Play'e girildi (23 Aralık, Kol). 1024 x 500 görsel.",
+    "tarih": "2026-12-23"
    },
    "kategori-iletisim": {
-    "durum": "taslak",
+    "durum": "yapildi",
     "kanit": "docs/magaza/magaza-ayarlari.md",
-    "not": "Kategori Bulmaca seçildi, e-posta hazır; telefon boş, Play'e girilmedi."
+    "not": "Play'e girildi (23 Aralık, Kol). Bulmaca; contact@kems.company, kems.company.",
+    "tarih": "2026-12-23"
    },
    "ad-aramasi": {
     "durum": "taslak",
@@ -95,24 +96,27 @@
     "tarih": "2026-12-23"
    },
    "veri-guvenligi": {
-    "durum": "taslak",
+    "durum": "yapildi",
     "kanit": "docs/magaza/veri-guvenligi-reklamli.md",
-    "not": "Reklamlı sürüm için taslak; paketin gerçek izinleriyle karşılaştırıldı, tutuyor (23 Aralık). Play'e girilmedi."
+    "not": "Play'e girildi (23 Aralık, Kol). Reklamlı cevaplar; veri silme bağlantısı gizlilik sayfası.",
+    "tarih": "2026-12-23"
    },
    "yas-derecelendirmesi": {
-    "durum": "taslak",
+    "durum": "yapildi",
     "kanit": "docs/magaza/yas-derecelendirmesi.md",
-    "not": "Anket cevapları taslak (alkol Hayır; lokasyon adı \"Sade Meze\", 22 Aralık 2026); Play'e girilmedi."
+    "not": "Play'e girildi (23 Aralık, Kol). Anket reklamlı sürüme göre.",
+    "tarih": "2026-12-23"
    },
    "icerik-beyanlari": {
-    "durum": "taslak",
+    "durum": "yapildi",
     "kanit": "docs/magaza/play-console-beyanlari.md",
-    "not": "Beyanlar taslak; Play'e girilmedi."
+    "not": "Play'e girildi (23 Aralık, Kol). Uygulama içeriği beyanlarının hepsi, reklamlı sürüme göre.",
+    "tarih": "2026-12-23"
    },
    "android-paketi": {
     "durum": "yapildi",
-    "kanit": "https://github.com/hkemal94/DK-Lite/actions/runs/51303152704",
-    "not": "GitHub'daki \"Android paketi\" 3. çalıştırmada imzalı paketi üretti (1.0.0, eski ikon). Yeni ikonlu 1.0.1 (sürüm kodu 2) birleşince yeniden üretilir. Telefonda henüz açılmadı.",
+    "kanit": "https://github.com/hkemal94/DK-Lite/actions/runs/51327313059",
+    "not": "GitHub'daki \"Android paketi\" 4. çalıştırmada imzalı 1.0.1 (sürüm kodu 2) üretildi, yeni ikonla. Telefonda denendiğine dair kayıt yok.",
     "tarih": "2026-12-23"
    },
    "yukleme-anahtari": {
@@ -128,9 +132,10 @@
     "tarih": "2026-12-23"
    },
    "kapali-test": {
-    "durum": "yapilmadi",
+    "durum": "taslak",
     "kanit": "docs/magaza/kapali-test.md",
-    "not": "Hazırlık belgesi var; test başlamadı."
+    "not": "Alpha kanalında 1.0.1 (2) incelemeye gönderildi (23 Aralık, Kemal). 14 gün henüz başlamadı.",
+    "tarih": "2026-12-23"
    },
    "acik-yayin": {
     "durum": "yapilmadi"

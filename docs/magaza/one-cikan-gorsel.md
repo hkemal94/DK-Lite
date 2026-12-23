@@ -1,7 +1,7 @@
 # Google Play öne çıkan görsel (1024 × 500)
 
-**TASLAK · Yapay zekâ taslağı (Kemal yönü seçti, son onay mağazaya yüklerken).** Mağazaya henüz
-yüklenmedi; yükleyen Kemal. Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 12 Aralık 2026
+**TASLAK · Yapay zekâ taslağı (Kemal yönü seçti, son onay mağazaya yüklerken).** Play'e
+yüklendi (23 Aralık 2026, Kol). Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 12 Aralık 2026
 (`ajans/play-one-cikan-gorsel`).
 
 Dosya: `docs/magaza/gorseller/google-play-one-cikan-1024x500.jpg`

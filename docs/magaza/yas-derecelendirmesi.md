@@ -1,6 +1,6 @@
 # Yaş derecelendirmesi · anket cevap taslağı
 
-**TASLAK · Kemal onaylayacak.** Mağazaya henüz girilmedi; anketi Kemal doldurur.
+**Play'e girildi (23 Aralık 2026, Kol).** Aşağısı hazırlık hâli; App Store'a girilmedi.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 8 Aralık 2026 (`ajans/magaza-hazirligi`).
 
 Google Play yaş derecelendirmesini IARC anketiyle verir; App Store'un kendi yaş anketi var. İkisinde de

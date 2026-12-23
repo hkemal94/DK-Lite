@@ -1,7 +1,7 @@
 # DK Lite · Android paketi (Google Play)
 
 **TASLAK · Kemal onaylayacak.** Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026 (`ajans/play-paketi`).
-Play Console'da uygulama oluşturuldu (23 Aralık 2026) ve imzalı paket hazır; Play'e yüklenmedi. **Sıradaki: Play'de iç teste yükleme.** Yükleme anahtarını yalnız Kemal hazırlar ve girer; öbür adımları Kemal ya da Kol yapar.
+Play Console'da uygulama oluşturuldu (23 Aralık 2026) ve imzalı 1.0.1 (2) kapalı test için incelemeye gönderildi. Yükleme anahtarını yalnız Kemal hazırlar ve girer; öbür adımları Kemal ya da Kol yapar.
 **23 Aralık 2026:** paket bugünkü kodla yeniden üretildi ve denetlendi (en altta "Ne denendi").
 
 ## Yöntem: Capacitor (seçildi)
@@ -141,9 +141,10 @@ Sonraki her sürümde `versionCode` bir artar (`android/app/build.gradle`); ayn�
 Kemal'in yükleme anahtarıyla imzalı paketi (1.0.0, eski simge) üretti: https://github.com/hkemal94/DK-Lite/actions/runs/51303152704
 (Artifacts → `dk-lite-play`; GitHub 23 Mart 2027'ye kadar saklar).
 
-**Yeni simgeli sürüm (1.0.1, versionCode 2):** paket yerelde hatasız derlendi (imzasız). İmzalısını birleşince Kol GitHub'da üretir.
+**Yeni simgeli sürüm (1.0.1, versionCode 2):** paket yerelde hatasız derlendi (imzasız); GitHub'da
+4. çalıştırma imzalısını üretti: https://github.com/hkemal94/DK-Lite/actions/runs/51327313059
 
 **Denenmedi:**
 - Paket hiçbir telefonda ya da sanal telefonda açılmadı (ajansın bilgisayarında sanal telefon çalışmıyor): ikon, açılış ekranı, tam
   ekran, dikey kilit, ses, titreşim, reklam ve onay formu.
-- Play Console'a paket yüklenmedi; yükleme adımlarının ekran adları bilgiden.
+- Yükleme adımlarının ekran adları bilgiden yazıldı.
