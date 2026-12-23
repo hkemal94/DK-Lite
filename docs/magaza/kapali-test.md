@@ -1,6 +1,6 @@
 # Google Play kapalı test · hazırlık adımları
 
-**TASLAK · Kemal onaylayacak.** Play Console'da henüz hiçbir şey açılmadı; adımları Kemal (geliştirici hesabından) yapar.
+**TASLAK · Kemal onaylayacak.** Play Console'da uygulama oluşturuldu (23 Aralık 2026), test açılmadı; adımları Kemal (geliştirici hesabından) yapar.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 10 Aralık 2026 (`ajans/magaza-kapali-test`); Kemal'in cevapları aynı gün işlendi
 (`ajans/kemal-10-aralik`).
 
@@ -31,7 +31,7 @@ Kaynak: https://support.google.com/googleplay/android-developer/answer/14151465
 
 1. **Mağaza sürümü paketlenmeli.** Play bir uygulama paketi (`.aab`) ister. 14 Aralık'tan beri hazır: Capacitor,
    GitHub'daki "Android paketi" iş akışı paketi üretir (`android-paketi.md`); Play'e yüklemek için yükleme anahtarı
-   bir kez GitHub Secrets'a konur (Kol yapar).
+   bir kez GitHub Secrets'a konur (Kemal yapar).
 2. **Gizli deneme anahtarı mağaza paketinde kapalı, kapalı test sürümü dahil** (Kemal, 10 Aralık 2026; 7 Aralık'ta
    "mağaza sürümünden önce kalkar" demişti). Play'e giden her paket (kapalı test, üretim) anahtarsız derlenir: Sürüm
    satırına 7 dokunuş kod penceresini açmaz, bütün bölümler kilitsiz olmaz. Web deneme sürümünde (GitHub Pages adresi)
@@ -46,20 +46,21 @@ Kaynak: https://support.google.com/googleplay/android-developer/answer/14151465
    (`gorseller/google-play-1080x1920/`), öne çıkan görsel 1024 × 500 (taslağı ayrı onayda). Kapalı testin sayfasını
    yalnız test kullanıcıları görür; yine de Play bu alanları ister.
 
-## Sıra (14 Aralık; Kol ya da Kemal yapar)
+## Sıra (14 Aralık; yükleme anahtarını yalnız Kemal girer, ötekileri Kol ya da Kemal yapar)
 
 1. **Play hesabı onayı:** yapıldı (15 Aralık 2026; bekleyen kimlik, adres, telefon adımı yok).
-2. **Yükleme anahtarı** (onayı beklemeden yapılabilir): `android-paketi.md` → "Yükleme anahtarı"; GitHub → Actions →
-   "Android paketi" → özette "İmzalı" yazmalı.
-3. **Uygulama oluştur:** `magaza-ayarlari.md` → 4 (ad "Dondurmacı Kızlar Lite", Türkçe, oyun, ücretsiz).
+2. **Yükleme anahtarı** (Kemal yapar, KKM'deki sayfadan): `android-paketi.md` → "Yükleme anahtarı". Sırlar girilince Kol
+   GitHub → Actions → "Android paketi"ni çalıştırır; özette "İmzalı" yazmalı.
+3. **Uygulama oluştur:** yapıldı (23 Aralık 2026, Kemal ve Kol): ad "Dondurmacı Kızlar Lite", paket `company.kems.dklite`
+   (Play "kullanılabilir" dedi), varsayılan dil Türkçe, oyun, ücretsiz; üç beyanı Kemal onayladı.
 4. **Uygulama içeriği ve mağaza girişi:** `BENIOKU.md` → 2–4 (B sütunu); metin ve görseller `magaza-girisi.md`.
 5. **Kapalı test kanalı → Sürüm oluştur → Play App Signing:** "Google tarafından oluşturulan anahtar" seçilir, `.aab`
    yüklenir (`android-paketi.md` → "Play App Signing ve ilk yükleme").
 6. **Google Grubu → 15 kişi → katılım bağlantısı → 14 gün:** aşağıdaki "Adımlar" 1–8.
 7. **Üretim erişimi başvurusu:** 14 günden sonra (aşağıda 9).
 
-Not: ödüllü reklam kodu oyunda (14 Aralık, 0.81). Kapalı teste reklamlı sürüm girecek (0.79); paket bugünkü koddan yeniden
-üretilmeli, reklam kodundan önce üretilen paket reklamsızdır. Reklamsız bir ilk paketle test başlarsa, reklamlı sürüm aynı
+Not: ödüllü reklam kodu oyunda (14 Aralık, 0.81). Kapalı teste reklamlı sürüm girecek (0.79); reklamlı paket
+23 Aralık'ta bugünkü koddan üretildi ve denetlendi (`android-paketi.md`); yüklenecek olan, Kemal'in anahtarıyla GitHub'da üretilecek pakettir. Reklamsız bir ilk paketle test başlarsa, reklamlı sürüm aynı
 kanala yeni sürüm olarak yüklenir; test kullanıcıları yeniden katılmaz, 14 gün sürer.
 
 ## Sağlayıcı hakkında (tacir beyanı)
@@ -105,7 +106,7 @@ Google yeniden doğrulama isteyebilir. Bu bilgiler depoya yazılmaz.
 
 ## Davet mesajı taslağı (Türkçe; Kemal düzenler)
 
-> Merhaba, `[Kemal]`. Üzerinde çalıştığım DK Lite oyununu Google Play'e koymadan önce birkaç arkadaşla denemem gerekiyor;
+> Merhaba, `[Kemal]`. Üzerinde çalıştığım Dondurmacı Kızlar Lite oyununu Google Play'e koymadan önce birkaç arkadaşla denemem gerekiyor;
 > sen de katılır mısın? Android telefon ve Gmail hesabı yeterli.
 >
 > 1. Gruba katıl: `[grup bağlantısı]`
@@ -115,10 +116,10 @@ Google yeniden doğrulama isteyebilir. Bu bilgiler depoya yazılmaz.
 >
 > Teşekkürler.
 
-Sürüm notu taslağı (kapalı test, en çok 500 harf): "İlk kapalı test sürümü. Gördüğün hata ve önerileri destek
+Sürüm notu taslağı (kapalı test, en çok 500 harf): "Dondurmacı Kızlar Lite, ilk kapalı test sürümü. Gördüğün hata ve önerileri destek
 e-postasına yazabilirsin." İngilizcesi: "First closed test build. Please send any bugs or suggestions to the support email." Portekizcesi (Brezilya; 15 Aralık 2026, taslak; 83 harf): "Primeira versão de teste fechado. Envie erros e sugestões para o e-mail de suporte."
 
 ## Ne denenmedi
 
-Play Console'a girilmedi, grup açılmadı; paket iş akışı hazır ama GitHub'da çalıştırılmadı; adımlar Google'ın yardım sayfasından ve Play Console'un bilinen
+Play Console'da uygulama oluşturuldu (23 Aralık), test kanalı ve grup açılmadı; paket yerelde üretildi (23 Aralık), iş akışı GitHub'da çalıştırılmadı; adımlar Google'ın yardım sayfasından ve Play Console'un bilinen
 menülerinden yazıldı. Menü adları Türkçe arayüzde biraz farklı görünebilir.

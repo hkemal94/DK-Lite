@@ -22,7 +22,7 @@ TASLAK · hukuki kontrol bekliyor
 
 **Kısaca**
 
-DK Lite'ta hesap, analitik ve gerçek parayla satın alma yoktur. Oyun ilerlemeni bize göndermez. Google Play
+Dondurmacı Kızlar Lite (DK Lite) oyununda hesap, analitik ve gerçek parayla satın alma yoktur. Oyun ilerlemeni bize göndermez. Google Play
 sürümünde, yalnız sen istersen izleyebileceğin ödüllü reklamlar vardır; bu reklamları Google AdMob gösterir ve
 reklam göstermek için cihazından bazı bilgileri alır. Web sürümünde reklam yoktur.
 
@@ -89,7 +89,7 @@ veri işleyen mi) netleşmeli.]`
 
 **Yaş**
 
-DK Lite 13 yaş ve üstü için hazırlandı; 13 yaşından küçükleri hedeflemez. Reklamlar 13 yaş ve üstüne uygun içerikle
+Dondurmacı Kızlar Lite 13 yaş ve üstü için hazırlandı; 13 yaşından küçükleri hedeflemez. Reklamlar 13 yaş ve üstüne uygun içerikle
 sınırlanır.
 
 **Barındırma (web sürümü)**
@@ -121,7 +121,7 @@ DRAFT · awaiting legal review
 
 **In short**
 
-DK Lite has no account, analytics or real-money purchases. The game does not send your progress to us. The Google Play
+DK Lite: Ice Cream Puzzle (DK Lite) has no account, analytics or real-money purchases. The game does not send your progress to us. The Google Play
 version has rewarded ads that you can watch only if you choose to; these ads are shown by Google AdMob, which receives
 some information from your device in order to show them. The web version has no ads.
 

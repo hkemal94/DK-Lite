@@ -1,10 +1,10 @@
 # Google Play · Mağaza girişi paketi (tek yer)
 
-**TASLAK · Kemal onaylayacak.** Play Console'a hiçbir şey girilmedi; yükleyen Kol ya da Kemal.
+**TASLAK · Kemal onaylayacak.** Play Console'da yalnız uygulama oluşturuldu (23 Aralık 2026), başka alan girilmedi; yükleyen Kol ya da Kemal.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026 (`ajans/play-paketi`).
 
 Bu dosya Play'in "Ana mağaza girişi" ve ilgili alanlar için gereken her şeyi bir yerde toplar. Kararlar: mağaza
-adı "Dondurmacı Kızlar Lite" (TR) ve "DK Lite Ice Cream Puzzle" (EN) (0.71, taslak); kapalı teste ödüllü reklamlı
+adı "Dondurmacı Kızlar Lite" (TR), "DK Lite: Ice Cream Puzzle" (EN), "DK Lite: Puzzle de Sorvete" (PT-BR), kesin (Kemal, 23 Aralık 2026; 1.12); kapalı teste ödüllü reklamlı
 sürüm, kategori Bulmaca, ağ AdMob (Kemal, 14 Aralık; 0.79). Metinler `aciklama-taslak.md`'den, bu kararlara göre
 güncellendi; eski dosya geçmiş olarak duruyor, **Play'e bu dosyadakiler girilir**.
 
@@ -12,9 +12,9 @@ güncellendi; eski dosya geçmiş olarak duruyor, **Play'e bu dosyadakiler giril
 
 | Play'in istediği | Sınır | Dosya / değer | Durum |
 |---|---|---|---|
-| Uygulama adı (TR) | 30 | **Dondurmacı Kızlar Lite** (22) | Taslak ad (Kemal, 9 Aralık); Play'de aynı ad aranmadı |
-| Uygulama adı (EN) | 30 | **DK Lite Ice Cream Puzzle** (24) | Aynı |
-| Uygulama adı (PT-BR) | 30 | **DK Lite** (7) | Kemal, 15 Aralık |
+| Uygulama adı (TR) | 30 | **Dondurmacı Kızlar Lite** (22) | **Kesin** (Kemal, 23 Aralık 2026); varsayılan dil Türkçe. 14 Aralık'ta Play'de arandı, birebir aynı ad çıkmadı; Türkiye'den son kontrol Kol'da |
+| Uygulama adı (EN) | 30 | **DK Lite: Ice Cream Puzzle** (25) | **Kesin** (Kemal, 23 Aralık 2026). 14 Aralık'ta Play'de arandı, birebir aynı ad çıkmadı; "Ice Cream Puzzle" sözü başka oyunlarda yaygın |
+| Uygulama adı (PT-BR) | 30 | **DK Lite: Puzzle de Sorvete** (26) | **Kesin** (Kemal, 23 Aralık 2026). Portekizce ek için Play araması Kol'da |
 | Kısa açıklama TR / EN / PT-BR | 80 | Aşağıda (78 / 78 / 72) | Hazır, onay bekliyor (22 Aralık'ta oyunla karşılaştırıldı) |
 | Uzun açıklama TR / EN / PT-BR | 4000 | Aşağıda (sayılar tabloda) | Hazır, onay bekliyor (22 Aralık'ta oyunla karşılaştırıldı, düzeltildi) |
 | Uygulama simgesi | 512 × 512, 32-bit PNG, kenarsız | `gorseller/google-play-ikon-512/ikon-512.png` | Hazır (köşeler mor dolduruldu; Play kendi yuvarlar) |
@@ -32,7 +32,7 @@ güncellendi; eski dosya geçmiş olarak duruyor, **Play'e bu dosyadakiler giril
 | Reklam içeriyor mu | zorunlu | **Evet** (ödüllü, isteğe bağlı) | `play-console-beyanlari.md` → 3, B |
 | Uygulama içeriği beyanları | zorunlu | `BENIOKU.md` → 2. tablo, B sütunu | Hazır |
 | Ücretsiz / ücretli | — | Ücretsiz | Karar (8 Aralık) |
-| Paket (`.aab`) | zorunlu | `android-paketi.md` | İş akışı hazır; yükleme anahtarı Kol'da |
+| Paket (`.aab`) | zorunlu | `android-paketi.md` | İş akışı hazır; yükleme anahtarı Kemal'de |
 | Sağlayıcı hakkında (tacir beyanı) | — | Play hesabındaki ad, adres, telefon görünür | Aşağıda not |
 
 Sınırlar ve biçimler Play Console Yardım'dan bilinen hâli; Kemal Play Console'da doğrulamalı.
@@ -78,7 +78,7 @@ Düzada, bir Kems Company markasıdır.
 
 ## English
 
-**App name:** DK Lite Ice Cream Puzzle
+**App name:** DK Lite: Ice Cream Puzzle
 
 **Short description** (78):
 
@@ -87,7 +87,7 @@ Send scoops from the columns to the belt and fill customer orders. 600 levels.
 **Full description:**
 
 ```text
-DK Lite Ice Cream Puzzle is a calm order puzzle set behind the counter of the Dondurmacı Kızlar ice cream shop.
+DK Lite: Ice Cream Puzzle is a calm order puzzle set behind the counter of the Dondurmacı Kızlar ice cream shop.
 
 How to play
 • Customers wait at the top; each speech bubble shows what they want and how many.
@@ -120,7 +120,7 @@ Düzada is a Kems Company brand.
 Eklendi: 15 Aralık 2026 (`ajans/dil-portekizce`). **TASLAK · Kemal onaylayacak**; anadili Portekizce olan biri okumadı.
 Play'de "Çeviri ekle → Portekizce (Brezilya) pt-BR" ile girilir.
 
-**Nome do app:** DK Lite (Kemal, 15 Aralık 2026; Play'e girerken yine bakılacak, aynı ad var mı **aranmadı**)
+**Nome do app:** DK Lite: Puzzle de Sorvete
 
 **Descrição curta** (72):
 
@@ -129,7 +129,7 @@ Mande sorvete das colunas para a esteira e atenda os pedidos. 600 fases.
 **Descrição completa:**
 
 ```text
-DK Lite é um quebra-cabeça tranquilo de pedidos, atrás do balcão da sorveteria Dondurmacı Kızlar.
+DK Lite: Puzzle de Sorvete é um quebra-cabeça tranquilo de pedidos, atrás do balcão da sorveteria Dondurmacı Kızlar.
 
 Como jogar
 • Os clientes esperam no alto; o balão de cada um mostra o que ele quer e a quantidade.
@@ -157,20 +157,20 @@ Kems Company
 Düzada é uma marca da Kems Company.
 ```
 
-## Karakter sayıları (22 Aralık 2026'da yeniden sayıldı)
+## Karakter sayıları (23 Aralık 2026'da yeniden sayıldı)
 
 Bilgisayarla sayıldı (her harf, boşluk, işaret, "•" bir karakter).
 
 | Alan | Sınır | TR | EN | PT-BR |
 |---|---|---|---|---|
-| Uygulama adı | 30 | 22 | 24 | 7 |
+| Uygulama adı | 30 | 22 | 25 | 26 |
 | Kısa açıklama | 80 | 78 | 78 | 72 |
-| Uzun açıklama (satır sonları dahil) | 4000 | 1700 | 1797 | 1921 |
-| Uzun açıklama (satır sonları hariç) | 4000 | 1675 | 1772 | 1896 |
+| Uzun açıklama (satır sonları dahil) | 4000 | 1700 | 1798 | 1940 |
+| Uzun açıklama (satır sonları hariç) | 4000 | 1675 | 1773 | 1915 |
 
 ## Metinde neyi değiştirdim, neden
 
-- İlk cümle: "DK Lite, …" yerine mağaza adı ("Dondurmacı Kızlar Lite, …" / "DK Lite Ice Cream Puzzle is …"). Türkçede
+- İlk cümle: "DK Lite, …" yerine mağaza adı ("Dondurmacı Kızlar Lite, …" / "DK Lite: Ice Cream Puzzle is …" / "DK Lite: Puzzle de Sorvete é …"). Türkçede
   ad ve dükkân adı arka arkaya geliyor; istenmezse ilk cümle "Dondurmacı Kızlar Lite, bir dondurma dükkânının
   tezgâhında geçen sakin bir sipariş bulmacasıdır." olur (`[Kemal]`).
 - Reklam paragrafı: `aciklama-taslak.md` → B paragrafına Kemal'in 14 Aralık'ta seçtiği dört ödül eklendi (1 yardımcı,

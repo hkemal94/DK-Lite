@@ -30,6 +30,13 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.12 Mağaza adları kesin; reklamlı Android paketi denendi (Kemal, 23 Aralık 2026; öneri, `ajans/android-paket-denemesi`)
+
+- **Mağaza adları** (Kemal, 23 Aralık 2026; 0.71'deki taslağın ve 1.00'daki Portekizce adın yerine geçer): Türkçe **Dondurmacı Kızlar Lite** (22 harf), İngilizce **DK Lite: Ice Cream Puzzle** (25), Portekizce **DK Lite: Puzzle de Sorvete** (26); sınır 30. Play'de varsayılan dil Türkçe.
+- **Oyunun içi:** gizlilik, koşullar ve KVKK metinlerinde ilk geçişte mağaza adı ve yanında "(DK Lite)". Sonraki geçişlerde Türkçede "Dondurmacı Kızlar Lite", İngilizce ve Portekizcede "DK Lite". Telefonda ikonun altındaki kısa ad "DK Lite" kalır (uzun ad kesilir). Giriş ekranındaki logo değişmedi.
+- **Ad araması:** 14 Aralık'ta Play'de birebir aynı ad çıkmadı; "Ice Cream Puzzle" sözü başka oyunlarda yaygın. Türk Patent'e bakılamadı. Portekizce ek ve Türkiye son kontrolü Kol'da.
+- **Android paketi:** reklam, ses ve müzikle ilk kez üretildi ve denetlendi; 15,1 MB, telefona inen 8,8–9,2 MB. Sonuçlar `docs/magaza/android-paketi.md` → "Ne denendi". Telefonda denenmedi.
+
 ### 1.11 Hukukçu bekleyen iki cümlenin taslağı girdi (22 Aralık 2026; öneri, `ajans/gizlilik-iki-cumle`)
 
 - Kemal: "Şimdilik girsin, girişe yakın gösteririz." Google Play sürümünün metinlerinde "henüz belirlenmedi" yazan iki yere ajansın taslağı girdi, üç dilde. Yurt dışına aktarım (gizlilik ve KVKK): bilginin ne için gittiği ve oyun kaydının içinde olmadığı yazar; yasal dayanağı söylemez. Kişiselleştirilmemiş reklam (yalnız KVKK): meşru menfaat (m.5/2-f).
@@ -91,7 +98,7 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 - **İşaretler:** 35 ürün, 18 sade şekil (kare, üçgen, nokta, artı, halka, hilal ...) × iki zemin (beyaz üstüne koyu, koyu üstüne beyaz). Dondurmaların hepsinin şekli ayrı. Aynı şekli paylaşan iki ürünün zemini ve türü farklıdır (ör. çilek ile kazandibi); 600 bölümün 118'inde böyle bir çift yan yana gelir. Şekilleri ekip çizdi (`src/isaretler.ts`), Kemal değiştirebilir. Gizli topta ("?") işaret yok, açılınca gelir.
 - **Denetim:** `araclar/isaret-denetimi.mjs` her derlemede çalışır: her ürünün işareti var ve tek; 595 ikili oyundaki en küçük boyda (11 piksel) karşılaştırılır, birbirine çok benzeyen çıkarsa derleme durur.
 - **Portekizce gün adları** (Kemal, 15 Aralık 2026: "Ajans ikinci bir kontrol yapsın, yeter"): günler ve tarihler aynı; Brezilya'da başka günde kutlanan dördünün adı değişti: Sevgililer Günü "Dia de São Valentim" (14 Şubat'ın Brezilya'da bilinen adı), 23 Nisan "Dia das Crianças na Turquia", Babalar Günü "Dia dos Pais na Turquia", Öğretmenler Günü "Dia do Professor na Turquia". Uzun ad etkinlik penceresinin başlığında iki satıra iner.
-- **Portekizce mağaza adı "DK Lite"** (Kemal, 15 Aralık 2026; Play'e girerken yine bakılacak).
+- **Portekizce mağaza adı "DK Lite"** (Kemal, 15 Aralık 2026; Play'e girerken yine bakılacak). *(23 Aralık 2026'da değişti: "DK Lite: Puzzle de Sorvete", 1.12.)*
 - **Müzik** (Kemal, 22 Aralık 2026): "Müzik" anahtarı kalır, oyuna ufak, sakin bir arka müzik gelecek (0.99'daki "arka müzik yok" yerine). Üç aday Kemal'de; seçilince ayrı PR (geldi: 1.09).
 - **Deneme (bilgisayarda, telefon boyunda, 360×640 ve 390×844):** Ayarlar kaymadan sığıyor (üç dil; "Büyük" yazıda da). Çubuğun değeri çalan sesin düzeyinde ölçüldü. **Kulakla dinlenmedi, renk körü biriyle ve gerçek telefonda denenmedi.**
 
@@ -384,6 +391,8 @@ Ajan Kolu'nun web denemesi (16 Aralık, masaüstü Chrome, https://hkemal94.gith
 - Ekran denetimine giriş ekranının dört tarihli durumu eklendi: "giris-etkinlik-kabotaj" (1 Temmuz 2027, C), "giris-etkinlik-hidirellez" (6 Mayıs 2027, C), "giris-kis-ocak" (20 Ocak 2027, D), "giris-mart" (10 Mart 2027, A; o gün öbür bir etkinlik açık). Giriş ekranının bütün durumları iki telefon boyunda ve iki dilde temiz. Görüntüler (390×844; önce Aralık, sonra Aralık, 20 Ocak, 10 Mart, Kabotaj, Hıdırellez): `docs/ekran/kar-ve-etkinlik-arka-plan/`. Bilgisayarda telefon boyunda denendi; gerçek telefonda denenmedi.
 
 ### 0.71 Mağaza adı (taslak, Kemal 9 Aralık 2026; öneri, `ajans/kemal-9-aralik-kararlar`)
+
+*(23 Aralık 2026'da kesinleşti ve değişti: 1.12.)*
 
 - Kemal: "Türkçede **Dondurmacı Kızlar Lite**, İngilizcede **DK Lite Ice Cream Puzzle** olabilir mi?" Olabilir: Google
   Play'de her dilin mağaza sayfasına ayrı uygulama adı yazılır; sınır 30 harf, bu adlar 22 ve 24 harf.
@@ -1683,7 +1692,7 @@ Oyuncu bölümün nerede olduğunu üst şeritten görür (3. pakette denendi):
 19 Aralık 2026'da kapanan (0.98): 3 yıldızın şartları nerede yazsın (Cevaplandı, Kemal, 19 Aralık 2026: fişte, bölüm başında ve duraklatmada) ve ilk bölümlerin açılışı (Cevaplandı, Kemal, 19 Aralık 2026: ilk 10 bölümde ilk müşterilerin çeşidi tepede; eski yıldızlar kalır). 17 Aralık 2026'da kapanan (0.97): can 6'dayken sandıktan çıkan +1 can (Cevaplandı, Kemal, 17 Aralık 2026: 1 yardımcı olur). 16 Aralık 2026'da kapanan (0.93): bölümden çıkış ve can, satın alma onayı, can 6'dayken günlük ödül, Büyük yazıda üst bilgiler. 8 Aralık 2026'da kapanan: dini bayram tarihlerinin teyidi ve 2028'in özel günleri (0.63). 7 Aralık 2026'da (0.64, sürüm 1.0) Kemal'in "Hepsi önerildiği gibi" cevabıyla kapananlar: aylık tema ve etkinliklerin sayıları, renkleri ve sürek geleneğinin ayı (Aralık); Günlük Bölüm'ün zorluğu, hamle sınırı, yeni öğelerin gelmemesi, seriye / sandığa / paraya girmemesi ve 4 ürünle açılması; 15–20. lokasyonların sayıları, dilimleri, renkleri ve ürünlerinin bölümleri; 11–30. bölümlerin zorluğu; yeni öğelerin ve paranın adı (adsız kalır); oyunun yayın adı ve son adı ("DK Lite"); "500 bölüme giderken" (600 bölüm geldi); koleksiyon ne toplar (albüm, rozet, lokasyon kartı, pul, temalar). Daha önce kapananlar bölüm 0'da.
 
 Açık:
-- ~~**Portekizce mağaza adı** (1.00): (a) "DK Lite Ice Cream Puzzle", İngilizcedeki ad aynen (öneri), (b) "DK Lite: Puzzle de Sorvete", (c) "Dondurmacı Kızlar Lite".~~ **Cevaplandı** (Kemal, 15 Aralık 2026): "DK Lite"; Play'e girerken yine bakılacak.
+- ~~**Portekizce mağaza adı** (1.00): (a) "DK Lite Ice Cream Puzzle", İngilizcedeki ad aynen (öneri), (b) "DK Lite: Puzzle de Sorvete", (c) "Dondurmacı Kızlar Lite".~~ **Cevaplandı** (Kemal, 15 Aralık 2026): "DK Lite"; 23 Aralık 2026'da "DK Lite: Puzzle de Sorvete" oldu (1.12).
 - ~~**Brezilya'da günü başka olan özel günler** (1.00): oyunda etkinlik Türkiye'deki günde açılıyor, adı Brezilya'daki günü çağrıştırıyor (Sevgililer Günü 14 Şubat, Brezilya'da 12 Haziran; 23 Nisan "Dia das Crianças", Brezilya'da 12 Ekim; Öğretmenler Günü 24 Kasım, Brezilya'da 15 Ekim; Babalar Günü Haziran, Brezilya'da Ağustos'un ikinci pazarı). Seçenekler: (a) günler aynı kalsın, yalnız Portekizce ad karışmayacak biçimde yazılsın, ör. "Dia de São Valentim", "23 de Abril" (öneri), (b) Portekizcede bu dördü Brezilya'nın gününde açılsın, (c) böyle kalsın.~~ **Cevaplandı** (Kemal, 15 Aralık 2026: "Ajans ikinci bir kontrol yapsın, yeter"; 1.03): günler aynı, Portekizce adlar karışmayacak biçimde.
 - ~~**"Müzik" anahtarı** (0.99): bugün bir şey çalmıyor. Seçenekler: (a) kalksın (öneri), (b) dursun.~~ **Cevaplandı** (Kemal, 22 Aralık 2026): (b), kalır; oyuna ufak, sakin bir arka müzik eklenecek; iki parça seçildi (1.09). (0.99'daki "arka müzik yok" kararının yerine geçer.)
 - ~~**Ses seviyesi çubuğu** (0.65, 0.99): "ses dosyaları gelince geri gelir" denmişti. Seçenekler: (a) gelmesin, telefonun ses tuşu yeter (öneri), (b) gelsin.~~ **Cevaplandı** (Kemal, 8 Aralık 2026: "müzik ve efekt ayrı aç-kapa + ses seviyesi"; 1.03): geldi.

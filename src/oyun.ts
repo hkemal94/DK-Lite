@@ -436,8 +436,8 @@ type Sonuc = 'kazandin' | 'doldu' | 'kalmadi' | 'kacti' | 'hamle' | 'yildizsiz';
 // Haritada "Geri" nereye döner.
 type HaritaDonus = 'giris' | 'duraklat' | 'yerinde';
 
-// Giriş ekranında oyunun adı: "Dondurmacı Kızlar Lite" şimdilik çalışma adı
-// (Kemal, 29 Ekim: "Şimdilik çalışma adı"; son ad sonra). Dükkânın logosu ve "Lite".
+// Oyunun Türkçe adı kesin: "Dondurmacı Kızlar Lite" (Kemal, 23 Aralık 2026; tasarım belgesi 1.12). Giriş ekranında
+// dükkânın logosu ve "Lite". Telefonda ikonun altındaki kısa ad "DK Lite" kalır (uzun ad kesilir).
 const OYUN_ADI = 'Dondurmacı Kızlar Lite';
 
 // Son bölüm de kazanılınca görünen basit durum yazısı (kurgu metni değil).

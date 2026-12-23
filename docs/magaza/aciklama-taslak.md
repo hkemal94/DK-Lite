@@ -1,5 +1,9 @@
 # Mağaza açıklaması · taslak
 
+**GEÇMİŞ DOSYA (23 Aralık 2026).** Play'e girilecek metin `magaza-girisi.md`'de. Mağaza adları artık kesin (Kemal, 23 Aralık 2026;
+tasarım belgesi 1.12): TR **Dondurmacı Kızlar Lite**, EN **DK Lite: Ice Cream Puzzle**, PT-BR **DK Lite: Puzzle de Sorvete**. Aşağıdaki adlar, "taslak ad" ve
+"aranmadı" yazıları eski hâl.
+
 **TASLAK · Kemal onaylayacak.** Mağazaya henüz girilmedi; oyunun içine konmaz.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 8 Aralık 2026 (`ajans/magaza-hazirligi`).
 

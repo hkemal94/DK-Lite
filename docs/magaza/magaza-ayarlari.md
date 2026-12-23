@@ -1,6 +1,6 @@
 # Google Play · Mağaza ayarları · iki kategori için hazır seçim
 
-**TASLAK · Kemal onaylayacak.** Play Console'a hiçbir şey girilmedi; ayarları Kemal kendi hesabından yapar.
+**TASLAK · Kemal onaylayacak.** Play Console'da yalnız uygulama oluşturuldu (23 Aralık 2026), başka alan girilmedi; ayarları Kemal kendi hesabından yapar.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 11 Aralık 2026 (`ajans/magaza-play-hazir`).
 
 Kategori: **Bulmaca** (Kemal seçti, 14 Aralık 2026); yalnız 2a girilir. Gündelik (2b) geçmiş olarak durur.
@@ -52,12 +52,15 @@ Zorunlu / isteğe bağlı ayrımı ve mağazada neyin görüneceği: Kemal Play 
 
 ## 4. Uygulama oluşturulurken sorulanlar (iki hâlde aynı)
 
+**Yapıldı (23 Aralık 2026, Kemal ve Kol):** uygulama Play Console'da oluşturuldu; ad, dil (Türkçe), oyun ve ücretsiz seçimleri
+aşağıdaki gibi, üç beyanı Kemal onayladı. Paket adı `company.kems.dklite` "kullanılabilir" çıktı.
+
 Bunlar mağaza ayarı değil, Play Console'da "Uygulama oluştur" penceresinde sorulur; aynı anda hazır olsun diye burada.
 
 | Alan | Değer | Not |
 |---|---|---|
-| Uygulama adı | **Dondurmacı Kızlar Lite** (Türkçe sayfa) | Mağaza adı taslağı (Kemal, 9 Aralık 2026; tasarım belgesi 0.71). Play'de aynı ad var mı **aranmadı**; girmeden önce aranır. |
-| Varsayılan dil | **Türkçe (tr-TR)**; İngilizce sayfa çeviri olarak eklenir (adı "DK Lite Ice Cream Puzzle"); Portekizce (Brezilya, pt-BR) sayfa da çeviri olarak eklenir (adı `[Kemal]`; metni `magaza-girisi.md`, 15 Aralık 2026) | Oyunun kaynak dili Türkçe (`cikis-hazirlik.json` → dil) |
+| Uygulama adı | **Dondurmacı Kızlar Lite** (Türkçe sayfa) | Kesin ad (Kemal, 23 Aralık 2026; tasarım belgesi 1.12). 14 Aralık'ta Play'de arandı, birebir aynı ad çıkmadı; son kontrol Kol'da. |
+| Varsayılan dil | **Türkçe (tr-TR)**; İngilizce sayfa çeviri olarak eklenir (adı "DK Lite: Ice Cream Puzzle"); Portekizce (Brezilya, pt-BR) sayfa da çeviri olarak eklenir (adı "DK Lite: Puzzle de Sorvete"; metni `magaza-girisi.md`, 15 Aralık 2026) | Oyunun kaynak dili Türkçe (`cikis-hazirlik.json` → dil) |
 | Uygulama mı, oyun mu | **Oyun** | |
 | Ücretsiz mi, ücretli mi | **Ücretsiz** | A'da satış yok; B Kemal'in 8 Aralık kararı ("ücretsiz + isteğe bağlı ödüllü reklam"). Ücretsiz yayımlanan uygulama sonra ücretliye çevrilemez. Kemal Play Console'da doğrulamalı. |
 | Beyanlar (geliştirici politikaları, ABD ihracat yasaları) | Kemal okuyup işaretler | Ajans hukuki onay vermez |
@@ -68,7 +71,7 @@ Bunlar mağaza ayarı değil, Play Console'da "Uygulama oluştur" penceresinde s
 
 | Alan | Sınır | Dosya |
 |---|---|---|
-| Uygulama adı | 30 | `aciklama-taslak.md` (TR 22, EN 24) |
+| Uygulama adı | 30 | `magaza-girisi.md` (TR 22, EN 25, PT 26) |
 | Kısa açıklama | 80 | `aciklama-taslak.md` (TR 78, EN 78; A ve B aynı) |
 | Uzun açıklama | 4000 | `aciklama-taslak.md`: A ya da B bölümü (sayılar orada) |
 | Uygulama simgesi 512 × 512 | — | `public/ikon/ikon-512.png` |
@@ -79,4 +82,4 @@ Sınırlar: Kemal Play Console'da doğrulamalı (giriş kutusu sayacı da göste
 
 ## Ne denenmedi
 
-Play Console'a girilmedi; etiket listesi ve alan adları bilgiden yazıldı. Ad araması yapılmadı.
+Mağaza ayarları ekranına girilmedi; etiket listesi ve alan adları bilgiden yazıldı. Ad araması: `magaza-girisi.md`.
