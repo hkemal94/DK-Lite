@@ -1,5 +1,8 @@
 /// <reference types="vite/client" />
 
+// Oyunun sürümü, ör. "1.0.2" (vite.config.ts, android/app/build.gradle'dan).
+declare const __SURUM__: string;
+
 // Derleme ayarları (docs/deneme-girisi.md).
 interface ImportMetaEnv {
   // "kapali": mağaza derlemesi, gizli deneme girişi yok. Boş: web deneme sürümü, giriş açık.

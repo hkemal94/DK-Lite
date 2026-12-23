@@ -280,7 +280,6 @@ export const PT: Record<string, string> = {
   "Seri biter, yeni seri Aşama 1'den başlar. Sınırsız canın var, can gitmez.": 'A sequência acaba e uma nova começa na Etapa 1. Você tem vidas ilimitadas, então não perde vida.',
   // Gizli deneme anahtarı (src/deneme.ts)
   'Sürüm': 'Versão',
-  '1.0': '1.0',
   'Deneme kodu': 'Código de teste',
   'Kodu girince bu telefonda bütün bölümler açılır.': 'Digite o código para liberar todas as fases neste celular.',
   'Aç': 'Liberar',

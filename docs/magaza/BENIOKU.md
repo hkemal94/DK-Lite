@@ -97,7 +97,7 @@ doğrulamalı.
 - Hukuki kontrol: gizlilik, koşullar, KVKK metinleri (veri sorumlusu 14 Aralık'ta doldu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company).
 - İletişimde telefon ve dış pazarlama izni: `[Kemal]` (web sitesi: kems.company, 14 Aralık).
 - Play'de ad: 14 Aralık'ta arandı, birebir aynı ad çıkmadı. Portekizce ek ("DK Lite: Puzzle de Sorvete") ve Türkiye son kontrolü Kol'da (23 Aralık).
-- Paketin telefonda denenmesi (1.0.1 (2) kapalı testte yayında, 23 Aralık; testçi 0).
+- Paketin telefonda denenmesi (1.0.1 (2) kapalı testte yayında, 25 testçi, 23 Aralık).
 - Herkese açık sürümden önce kalan her şey: `surum-listesi.md`.
 - Yalnız B'de: AdMob mağaza bağlantısı (uygulama Play'de yayınlanınca; ödeme profili ve hesap onayı 15 Aralık'ta tamam); reklamlı hukuki metinler; mağazada adının ve adresinin görünmesi
   (`play-console-beyanlari.md` → "Kemal için ek not").

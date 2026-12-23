@@ -1,7 +1,8 @@
 # Google Play kapalı test · hazırlık adımları
 
 **TASLAK · Kemal onaylayacak.** **23 Aralık 2026: Google onayladı, kapalı test yayında** (Alpha kanalı, 1.0.1 (2), 178 ülke).
-**Testçi sayısı 0; 12 kişi katılınca 14 gün başlar.** Sıradaki: aşağıda "Adımlar" 1, 2, 6, 7. Sonrası `surum-listesi.md`.
+**25 testçi katıldı; 12 kişi şartı 23 Aralık'ta tamam, 14 gün 6 Ocak 2027'de dolar.** Lansman öncesi rapor henüz yok.
+Sıradaki: 1.0.2 (3) aynı kanala yüklenir (`surum-listesi.md` → "1.0.2'yi yüklemek"); kişiler yeniden katılmaz, gün sayımı sürer.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 10 Aralık 2026 (`ajans/magaza-kapali-test`); Kemal'in cevapları aynı gün işlendi
 (`ajans/kemal-10-aralik`).
 
@@ -58,7 +59,7 @@ Kaynak: https://support.google.com/googleplay/android-developer/answer/14151465
 5. **Kapalı test kanalı → Sürüm oluştur → Play App Signing:** yapıldı (23 Aralık 2026): Alpha kanalında 1.0.1 (2),
    Google onayladı, yayında. "Google tarafından oluşturulan anahtar" seçilir, `.aab`
    yüklenir (`android-paketi.md` → "Play App Signing ve ilk yükleme").
-6. **Google Grubu → 15 kişi → katılım bağlantısı → 14 gün:** başlamadı; testçi 0. En az 12 kişi katılınca sayılır. Aşağıdaki "Adımlar" 1–8.
+6. **Google Grubu → 15 kişi → katılım bağlantısı → 14 gün:** başladı: 25 kişi katıldı, 14 gün 6 Ocak 2027'de dolar. Aşağıdaki "Adımlar" 1–8.
 7. **Üretim erişimi başvurusu:** 14 günden sonra (aşağıda 9).
 
 Not: ödüllü reklam kodu oyunda (14 Aralık, 0.81). Kapalı teste reklamlı sürüm girecek (0.79); reklamlı paket
@@ -118,7 +119,7 @@ Google yeniden doğrulama isteyebilir. Bu bilgiler depoya yazılmaz.
 >
 > Teşekkürler.
 
-Sürüm notu taslağı (kapalı test, en çok 500 harf): "Dondurmacı Kızlar Lite, ilk kapalı test sürümü. Gördüğün hata ve önerileri destek
+Sıradaki sürümün notu `surum-listesi.md`'de. İlk sürümün notu (kapalı test, en çok 500 harf): "Dondurmacı Kızlar Lite, ilk kapalı test sürümü. Gördüğün hata ve önerileri destek
 e-postasına yazabilirsin." İngilizcesi: "First closed test build. Please send any bugs or suggestions to the support email." Portekizcesi (Brezilya; 15 Aralık 2026, taslak; 83 harf): "Primeira versão de teste fechado. Envie erros e sugestões para o e-mail de suporte."
 
 ## Ne denenmedi
