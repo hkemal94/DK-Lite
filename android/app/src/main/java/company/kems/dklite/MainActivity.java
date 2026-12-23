@@ -15,6 +15,9 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(MuzikBilgisiPlugin.class); // super.onCreate'ten önce: köprü orada kurulur
         super.onCreate(savedInstanceState);
+        // Telefonun kendi "yazı boyutu" ayarı oyunun yazılarını büyütmesin: tarayıcı bu ayarı bütün yazılara uygular, %130'da
+        // duraklatma penceresinin başlığı ekrandan taşar. Büyük yazı isteyen için Ayarlar → Görünüm → Yazı boyu var.
+        getBridge().getWebView().getSettings().setTextZoom(100);
         cubuklariGizle();
     }
 

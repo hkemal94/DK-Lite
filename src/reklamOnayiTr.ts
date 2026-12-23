@@ -85,6 +85,11 @@ function trOnayYaz(d: TrOnay): void {
   }
 }
 
+// Pencere ekranda mı: açıkken oyunun saati durur (src/reklam.ts → oyununUstuKapali).
+export function trOnayAcik(): boolean {
+  return typeof document !== 'undefined' && document.getElementById('reklam-onayi-tr') !== null;
+}
+
 // Pencereyi açar, oyuncunun cevabını saklar ve döndürür. Geri tuşu pencereyi kapatmaz (karar gerekir).
 // İki düğme aynı görünüşte: biri öbürüne itilmez.
 export function trOnayPenceresi(): Promise<TrOnay> {

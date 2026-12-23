@@ -1,7 +1,7 @@
 # DK Lite · Yol haritası
 
-**Kısaca:** Oyun web'de baştan sona oynanıyor; Google Play'e çıkış için son hazırlıklar yapılıyor.  
-**Sırada:** Oyun Google Play'de kapalı test için incelemede; onaylanınca küçük bir grupla denenecek.
+**Kısaca:** Oyun web'de baştan sona oynanıyor; Google Play'de kapalı test yayında, henüz katılan yok.  
+**Sırada:** Teste en az 12 kişi davet etmek; onlar 14 gün oynayınca herkese açma başvurusu yapılır.
 
 Yazan: Oyun Şefi (Kems Ajans). Onay Kemal'in. KKM'nin oyun sayfası bu
 dosyayı okur. Kararların ayrıntısı tasarım belgesinde: `docs/tasarim-belgesi.md`.
@@ -16,7 +16,8 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
-- 23 Aralık (öneri; `ajans/veri-silme-cumlesi`; tasarım belgesi 1.14): **Google Play sayfası ve formlar dolu, kapalı test incelemede.** Alpha kanalında 1.0.1 (2) incelemeye gönderildi; 14 gün henüz başlamadı. Gizlilik politikasına veri silme talebinin yazılacağı e-posta eklendi (üç dilde).
+- 23 Aralık (öneri; `ajans/surum-1-0-2-hazirlik`; tasarım belgesi 1.15): **Kapalı test yayında; beş hata düzeldi.** Google 1.0.1 (2) sürümünü onayladı (178 ülke); testçi 0, 12 kişi katılınca 14 gün başlar. Düzelenler: reklam sorusu ve reklam ekrandayken oyun ve müzik bekler; internet sonradan gelirse ödül düğmeleri de gelir; telefonun büyük yazı ayarı pencereleri taşırmaz; geniş telefonda pencere başlığı ✕ düğmesine binmez. Hakkında → Lisanslar'da "Yapım" yalnız Kems Company. Paket Google'ın bugünkü şartlarına uygun. Herkese açık sürümden önceki liste: `docs/magaza/surum-listesi.md`. Düzeltmeler telefona sıradaki paketle gider; gerçek telefonda denenmedi.
+- 23 Aralık (öneri; `ajans/veri-silme-cumlesi`; tasarım belgesi 1.14): **Google Play sayfası ve formlar dolu.** Alpha kanalında 1.0.1 (2) Google'a gönderildi (aynı gün onaylandı). Gizlilik politikasına veri silme talebinin yazılacağı e-posta eklendi (üç dilde).
 - 23 Aralık (öneri; `ajans/yeni-ikon`; tasarım belgesi 1.13): **Yeni uygulama simgesi: göz kırpan Ada, sarı zemin** (Kemal). Web, Google Play ve Android'de aynı; "Lite" rozeti simgede yok. Telefonun açılış ekranı mor zeminde külahlı logo olarak kaldı. Paket sürümü 1.0.1 (2). Birleşince Kol imzalı paketi üretir.
 - 23 Aralık (öneri; `ajans/yayin-listesi-imzali-paket`): **İmzalı Google Play paketi hazır.** Kemal yükleme anahtarını girdi, GitHub imzalı paketi üretti. Telefonda henüz açılmadı. Sıradaki: Play'de iç teste yükleme.
 - 23 Aralık (öneri; `ajans/android-paketi-sdk`): **GitHub'daki "Android paketi" iş akışı düzeltildi.** İlk çalıştırmada Android kurulum adımında durmuştu; o adım artık dışarıdan alınan eylem kullanmıyor. Oyunda değişen bir şey yok. Birleşince Kol yeniden çalıştırır.
@@ -532,6 +533,7 @@ Not (5 Kasım 2026): sandık, market, altın ve yeni malzeme kazanma artık "Ner
 
 ## Yayından önce (mağaza sürümü)
 
+- **Herkese açık sürümün listesi:** `docs/magaza/surum-listesi.md` (ne değişecek, kim yapar, nasıl denetlenir).
 - **Mayıs 2027'den önce:** Hindistan'daki 18 yaş altı kuralı yeniden bakılır (tasarım belgesi 1.04); Hindistan ilk açılışta açık.
 - Para modeli (canın gerçek parayla alınması) yayın döneminde konuşulacak.
 - Oyunun adı "DK Lite" (Kemal, 7 Aralık 2026; 0.64).
@@ -544,7 +546,7 @@ Not (5 Kasım 2026): sandık, market, altın ve yeni malzeme kazanma artık "Ner
 - Bütün yazıların ve haritanın kanon ve marka denetimi (kanonda olmayan Düzada bilgisi yok).
 - Mağaza ve dil seçenekleri: [Kemal].
 - Diller (15 Aralık 2026; 0.84): Türkçe, İngilizce, Portekizce (Brezilya) hazır. Portekizce mağaza adı "DK Lite: Puzzle de Sorvete" (Kemal, 23 Aralık); Portekizcenin ikinci kontrolünü ajans yaptı, yeterli (Kemal, 15 Aralık; 1.00).
-- Çıkışa hazırlık (8 Aralık 2026; 0.65; durumlar `docs/cikis-hazirlik.json`): hukuki metinlerin kontrolü (veri sorumlusu ve destek e-postası doldu, 14 Aralık; hukukçuya gerekirse sonra sorulur, Kemal 15 Aralık); emeği geçenler (yayına yakın). Veri güvenliği formu / gizlilik etiketi, yaş anketi, mağaza açıklaması ve mağaza boyutlu ekran görüntüleri taslak olarak hazır (`docs/magaza/`, 0.66); Kapalı test adımları `docs/magaza/kapali-test.md` (10 Aralık). Play beyanları ve mağaza ayarları iki hâl için hazır, sıra `docs/magaza/BENIOKU.md` (11 Aralık). Kemal onaylayıp mağazaya kendisi girer. Mağaza sürümü paketlenince veri güvenliği cevapları yeniden denetlenir.
+- Çıkışa hazırlık (8 Aralık 2026; 0.65; durumlar `docs/cikis-hazirlik.json`): hukuki metinlerin kontrolü (veri sorumlusu ve destek e-postası doldu, 14 Aralık; hukukçuya gerekirse sonra sorulur, Kemal 15 Aralık); emeği geçenler doldu (yalnız Kems Company, 23 Aralık). Veri güvenliği formu / gizlilik etiketi, yaş anketi, mağaza açıklaması ve mağaza boyutlu ekran görüntüleri taslak olarak hazır (`docs/magaza/`, 0.66); Kapalı test adımları `docs/magaza/kapali-test.md` (10 Aralık). Play beyanları ve mağaza ayarları iki hâl için hazır, sıra `docs/magaza/BENIOKU.md` (11 Aralık). Kemal onaylayıp mağazaya kendisi girer. Mağaza sürümü paketlenince veri güvenliği cevapları yeniden denetlenir.
 
 ## Kemal'in kararını bekleyenler
 
@@ -564,7 +566,7 @@ Açık:
 
 ## Kemal'e sorular
 
-Çıkışa hazırlık soruları (8 Aralık 2026) kapandı: renk körlüğü desteği geldi (1.03), yakınlaştırma kapalı kalır (0.42), veri sorumlusu ve destek adresi doldu (0.79). Emeği geçenler yayına yakın yazılır.
+Çıkışa hazırlık soruları (8 Aralık 2026) kapandı: renk körlüğü desteği geldi (1.03), yakınlaştırma kapalı kalır (0.42), veri sorumlusu ve destek adresi doldu (0.79). Emeği geçenler: yalnız Kems Company (Kemal, 23 Aralık).
 
 Önceki sorular kapandı. Yol yönü, Merkez, haritanın duruşu ve hızlandırma katı soruları kapandı (Kemal, 22 Ekim akşamı; tasarım belgesi 0.12).
 

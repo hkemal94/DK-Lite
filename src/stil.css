@@ -2435,7 +2435,8 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 .ok-sayac { position: static; margin: 0; }
 .sayfa-alt { gap: 14px; }
 .mahalle-sonraki { text-align: center; font-size: 17px; margin-top: -6px; }
-@media (max-width: 400px) {
+/* 440: geniş telefonlar da (412 Android, 430-440 iPhone); orada başlık köşedeki düğmeye biniyordu (23 Aralık 2026). */
+@media (max-width: 440px) {
   .pencere-baslik { padding-left: 20px; padding-right: 20px; font-size: 20px; }
 }
 /* Sonuç penceresinde uzun başlık (Portekizcede "15 de Dezembro de 2026", 15 Aralık 2026): ev düğmesine binmesin. */

@@ -1,8 +1,10 @@
 // Reklam kuralı denetimi (Kemal, 22 Aralık 2026; tasarım belgesi 1.04). Her derlemede çalışır, tutmazsa derleme durur.
 //  1. Kişiselleştirilmiş reklam yalnız izin formu gösterilen yerde ve izin varsa istenir; başka her yerde "npa".
 //     src/reklam.ts gerçek kodu, AdMob'un taklidiyle ülke ülke açılır ve reklam isteğindeki npa değerine bakılır.
+//     İnternet sonradan gelirse onay ve reklam yeniden denenir (Android'de, uygulama kapatılıp açılmadan).
 //  2. Kendiliğinden açılan, araya giren ya da banner reklam yok: açılışta reklam gösterilmez; kodda yalnız
 //     ödüllü reklam çağrısı var, o da tek yerde (odulIste).
+//  3. Ödül kazanılınca oyun, reklam kapanana kadar beklemede kalır; yarıda kapanan reklam ödül vermez.
 import { build } from 'esbuild';
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -23,8 +25,10 @@ const TAKLIT = {
       showPrivacyOptionsForm: async () => { g.form++; },
       initialize: async () => {},
       prepareRewardVideoAd: async (o) => { g.istekler.push(o); },
-      showRewardVideoAd: async () => { g.gosterilen++; },
+      addListener: async (ad, fn) => { g.dinleyen = fn; return { remove: async () => { g.dinleyen = null; } }; },
+      showRewardVideoAd: async () => { g.gosterilen++; if (g.yaridaKapat) throw new Error('yarıda kapandı'); },
     };
+    export const RewardAdPluginEvents = { Dismissed: 'onRewardedVideoAdDismissed' };
     export const AdmobConsentStatus = { REQUIRED: 'REQUIRED' };
     export const MaxAdContentRating = { ParentalGuidance: 'ParentalGuidance' };`,
 };
@@ -68,8 +72,8 @@ try {
   const asilSaat = Intl.DateTimeFormat;
   for (const [i, [ad, dilim, dil, bilgi, onay, beklenen]] of DURUMLAR.entries()) {
     const kayit = new Map(onay ? [['dk-lite-reklam-onayi-tr', onay]] : []);
-    const g = (globalThis.TAKLIT = { bilgi, formSonucu: AVRUPA_CEVAPLI, internetYok: bilgi === null, istekler: [], form: 0, gosterilen: 0 });
-    globalThis.window = { localStorage: { getItem: (k) => kayit.get(k) ?? null, setItem: (k, v) => void kayit.set(k, v) }, setTimeout: () => 0 };
+    const g = (globalThis.TAKLIT = { bilgi, formSonucu: AVRUPA_CEVAPLI, internetYok: bilgi === null, istekler: [], form: 0, gosterilen: 0, sonra: [] });
+    globalThis.window = { localStorage: { getItem: (k) => kayit.get(k) ?? null, setItem: (k, v) => void kayit.set(k, v) }, setTimeout: (is) => g.sonra.push(is) };
     Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { language: dil, languages: [dil] } });
     Intl.DateTimeFormat = () => ({ resolvedOptions: () => ({ timeZone: dilim }) });
     const m = await import(`${paket}?${i}`);
@@ -80,6 +84,24 @@ try {
     if (beklenen === null ? npa.length : npa.length !== 4 || npa.some((n) => n !== beklenen))
       hatalar.push(`${ad}: beklenen ${beklenen === null ? 'istek yok' : `npa=${beklenen} (4 istek)`}, gelen ${JSON.stringify(npa)}`);
     if (g.gosterilen) hatalar.push(`${ad}: oyuncu basmadan reklam gösterildi`);
+    const an = () => new Promise((r) => setTimeout(r, 0));
+    if (g.internetYok) {
+      if (m.odulAlinabilir('para')) hatalar.push(`${ad}: internet yokken ödül düğmesi açık`);
+      Object.assign(g, { internetYok: false, bilgi: FORMSUZ });
+      for (const is of g.sonra.splice(0)) is();
+      await an();
+      if (g.istekler.length !== 4 || !m.odulAlinabilir('para')) hatalar.push(`${ad}: internet gelince ödül düğmesi açılmadı`);
+    } else if (i === 0) {
+      let cevap = null;
+      void m.odulIste('para').then((c) => (cevap = c));
+      await an();
+      if (cevap !== null || !m.oyununUstuKapali()) hatalar.push('ödül kazanılınca oyun reklam kapanmadan sürdü');
+      g.dinleyen?.();
+      await an();
+      if (cevap !== true || m.oyununUstuKapali()) hatalar.push('reklam kapanınca ödül verilmedi ya da oyun beklemede kaldı');
+      g.yaridaKapat = true;
+      if ((await m.odulIste('yardimci')) || m.oyununUstuKapali()) hatalar.push('yarıda kapanan reklam ödül verdi ya da oyun beklemede kaldı');
+    }
   }
 } finally {
   rmSync(gecici, { recursive: true, force: true });

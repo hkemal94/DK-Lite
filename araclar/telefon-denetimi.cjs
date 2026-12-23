@@ -1,0 +1,212 @@
+// Android paketinin bilgisayarda denetimi (23 Aralık 2026; tasarım belgesi 1.15): oyun kendini Play paketinde sansın diye
+// Android köprüsü ve AdMob taklit edilir. Gerçek telefonun ve gerçek reklamın yerine geçmez. Bakılanlar:
+//   ilk açılış ve Türkiye reklam sorusu, internetsiz açılış ve ödül düğmeleri, internet gelince reklam, ödül ve yarıda
+//   kapanan reklam, arka plana gidip dönme (ses, süre), geri tuşu; iki telefon boyunda.
+// Çalıştırma:
+//   VITE_DENETIM_KAPISI=acik npx vite build --mode magaza --outDir /tmp/dkl-telefon
+//   npx vite preview --outDir /tmp/dkl-telefon --port 4174 &
+//   node araclar/telefon-denetimi.cjs            (ADRES=… başka adres, CIKTI=klasör: görüntüleri kaydeder)
+const { chromium } = require('playwright');
+const path = require('path');
+const ADRES = process.env.ADRES || 'http://localhost:4174/?denetim';
+const CIKTI = process.env.CIKTI;
+const BOYLAR = [{ width: 360, height: 640 }, { width: 412, height: 915 }];
+
+const bugun = new Date().toLocaleDateString('sv');
+const kayit = (adet = 0) => ({
+  'dk-lite-ogretici': '1',
+  'dk-lite-kayit': JSON.stringify({ acik: 5, yildizlar: [3, 3, 3, 3] }),
+  'dk-lite-yardim': JSON.stringify({
+    adet: { 'bant-bosalt': adet, karistir: adet, 'sabir-durdur': adet, 'fazla-bant': adet, 'ek-sutun': adet, 'ek-hamle': adet },
+    seri: 0, gunlukSira: 2, gunlukTarih: bugun,
+  }),
+});
+
+// Sayfada, oyundan önce çalışır: Android köprüsü ve eklentilerin taklidi.
+function taklit({ kayit, secenek }) {
+  for (const [a, d] of Object.entries(kayit)) if (localStorage.getItem(a) === null) localStorage.setItem(a, d);
+  const g = (window.TAKLIT = { internet: true, onayGecikme: 0, reklam: 'odul', istek: 0, cikis: 0, dinleyen: {}, ...secenek });
+  const bekle = (ms) => new Promise((r) => asilZaman(r, ms));
+  const asilZaman = window.setTimeout.bind(window);
+  // Bir dakikalık yeniden deneme beklemesi denetimde 1 saniye.
+  window.setTimeout = (is, ms, ...x) => asilZaman(is, ms === 60000 ? 1000 : ms, ...x);
+  const Asil = window.AudioContext;
+  window.AudioContext = class extends Asil { constructor() { super(); window.sesBaglami = this; } };
+  g.haber = (ad) => { for (const f of Object.values(g.dinleyen[ad] ?? {})) f({}); };
+  const cevap = {
+    AdMob: {
+      requestConsentInfo: async () => {
+        await bekle(g.onayGecikme);
+        if (!g.internet) throw new Error('internet yok');
+        return { status: 'NOT_REQUIRED', isConsentFormAvailable: false, canRequestAds: true, privacyOptionsRequirementStatus: 'NOT_REQUIRED' };
+      },
+      initialize: async () => {},
+      prepareRewardVideoAd: async () => { if (!g.internet) throw new Error('internet yok'); g.istek++; return {}; },
+      // Eklentinin yaptığı gibi (RewardedAdShowCallback.java): ödül kazanılınca cevap döner, reklam sonra kapanır.
+      showRewardVideoAd: async () => {
+        await bekle(400);
+        if (g.reklam === 'yarida') { asilZaman(() => g.haber('onRewardedVideoAdDismissed'), 0); throw new Error('yarıda kapandı'); }
+        asilZaman(() => { g.kapandi = true; g.haber('onRewardedVideoAdDismissed'); }, 1500);
+        g.kazanildi = true;
+        return { type: 'odul', amount: 1 };
+      },
+    },
+    App: { exitApp: async () => { g.cikis++; } },
+    MuzikBilgisi: { caliyorMu: async () => ({ caliyor: !!g.baskaMuzik }) },
+  };
+  window.androidBridge = { postMessage() {} };
+  let sira = 0;
+  window.Capacitor = {
+    PluginHeaders: Object.entries(cevap).map(([name, m]) => ({
+      name,
+      methods: [...Object.keys(m).map((n) => ({ name: n, rtype: 'promise' })), { name: 'addListener', rtype: 'callback' }, { name: 'removeListener', rtype: 'promise' }],
+    })),
+    nativePromise: (e, m, o) => (m === 'removeListener' ? (delete g.dinleyen[o.eventName]?.[o.callbackId], Promise.resolve()) : cevap[e][m](o)),
+    nativeCallback: async (e, m, o, f) => { const id = String(++sira); (g.dinleyen[o.eventName] ??= {})[id] = f; return id; },
+  };
+  // Arka plana gitme taklidi.
+  let gizli = false;
+  Object.defineProperty(document, 'visibilityState', { get: () => (gizli ? 'hidden' : 'visible') });
+  g.arkaPlan = (b) => { gizli = b; document.dispatchEvent(new Event('visibilitychange')); };
+}
+
+(async () => {
+  const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+  const hatalar = [];
+  for (const boy of BOYLAR) {
+    const boyAdi = `${boy.width}x${boy.height}`;
+    const bekle = (kosul, yazi) => { if (!kosul) hatalar.push(`${boyAdi}: ${yazi}`); };
+    const ac = async ({ k = kayit(), onay = 'yok', saatDilimi = 'Europe/Istanbul', ...secenek } = {}) => {
+      const c = await b.newContext({ viewport: boy, hasTouch: true, isMobile: true, deviceScaleFactor: 2, timezoneId: saatDilimi, locale: 'tr-TR' });
+      await c.addInitScript(taklit, { kayit: onay ? { ...k, 'dk-lite-reklam-onayi-tr': onay } : k, secenek });
+      const p = await c.newPage();
+      p.on('pageerror', (e) => hatalar.push(`${boyAdi}: sayfa hatası: ${e.message}`));
+      await p.goto(ADRES);
+      await p.waitForTimeout(500);
+      return p;
+    };
+    const cek = (p, ad) => (CIKTI ? p.screenshot({ path: path.join(CIKTI, `${ad}-${boyAdi}.png`) }) : null);
+    const saat = (p) => p.evaluate(() => window.dkLite.oyunAn);
+    const ses = (p) => p.evaluate(() => window.sesBaglami?.state);
+    const geri = async (p) => { await p.evaluate(() => window.TAKLIT.haber('backButton')); await p.waitForTimeout(150); };
+    const akiyor = async (p) => { const a = await saat(p); await p.waitForTimeout(400); return (await saat(p)) > a; };
+    // Düğmenin ortasına dokunur ("Başla" sürekli hafifçe büyüyüp küçülür, durmasını beklemek olmaz).
+    const dokun = async (p, s) => { const r = await p.locator(s).first().boundingBox(); await p.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2); };
+    const varMi = (p, s) => p.locator(s).isVisible();
+    const basla = async (p, no = 4) => { await p.evaluate((n) => window.dkLite.bolumBaslat(n), no); await p.touchscreen.tap(boy.width / 2, 20); await p.waitForTimeout(400); };
+
+    // 1. İlk açılış, Türkiye: soru geç gelir (yavaş internet), oyuncu bölüme başlamıştır. Soru ekrandayken oyun durur.
+    {
+      const p = await ac({ onay: null, onayGecikme: 1800, k: kayit() });
+      await basla(p);
+      bekle(await akiyor(p), 'soru gelmeden oyun akmıyor');
+      await p.waitForSelector('#reklam-onayi-tr', { timeout: 4000 });
+      bekle(!(await akiyor(p)), 'reklam sorusu ekrandayken oyunun saati akıyor');
+      bekle((await p.evaluate(() => window.TAKLIT.istek)) === 0, 'cevap gelmeden reklam istendi');
+      await geri(p);
+      bekle(await varMi(p, '#reklam-onayi-tr'), 'geri tuşu soruyu cevapsız kapattı');
+      await cek(p, 'reklam-sorusu');
+      await dokun(p, '#reklam-onayi-yok');
+      await p.waitForTimeout(200);
+      bekle(await akiyor(p), 'soru cevaplanınca oyun sürmedi');
+      bekle((await p.evaluate(() => window.TAKLIT.istek)) === 4, 'cevaptan sonra dört reklam istenmedi');
+      await p.context().close();
+    }
+    // 1b. Yeni oyuncu: Nasıl oynanır, sonra giriş.
+    {
+      const p = await ac({ k: { 'dk-lite-yardim': kayit()['dk-lite-yardim'] } });
+      await cek(p, 'ilk-acilis');
+      bekle(await varMi(p, '#nasil-tamam'), 'ilk açılışta Nasıl oynanır çıkmadı');
+      await dokun(p, '#nasil-tamam');
+      await p.waitForTimeout(500);
+      await dokun(p, '#giris-basla');
+      await p.waitForTimeout(700);
+      bekle((await p.evaluate(() => window.dkLite.bolum.no)) === 0 && (await akiyor(p)), 'öğretici bölüm başlamadı');
+      await p.context().close();
+    }
+    // 2. İnternetsiz açılış: oyun oynanır, ödül düğmesi görünmez; internet gelince görünür.
+    {
+      const p = await ac({ internet: false });
+      await basla(p);
+      bekle(await akiyor(p), 'internetsiz oyun akmıyor');
+      bekle((await p.locator('.yardim-dugme.reklamli').count()) === 0, 'internet yokken yardımcıda ödül düğmesi var');
+      await p.evaluate(() => window.dkLite.hamleBittiGoster());
+      bekle(!(await varMi(p, '#hamle-reklam')) && (await varMi(p, '#hamle-bitir')), 'internetsiz "Hamle bitti" yanlış');
+      await cek(p, 'internetsiz-hamle-bitti');
+      await p.evaluate(() => { document.querySelector('#hamle-bitti').remove(); window.dkLite.duraklatildi = false; window.TAKLIT.internet = true; });
+      await p.waitForTimeout(1600);
+      bekle((await p.locator('.yardim-dugme.reklamli').count()) > 0, 'internet gelince ödül düğmesi görünmedi');
+      await p.context().close();
+    }
+    // 3. Ödül: reklam kapanana kadar saat ve ses durur; sonra ödül gelir. Yarıda kapanınca ödül yok, oyun sürer.
+    for (const reklam of ['odul', 'yarida']) {
+      const p = await ac({ reklam });
+      await basla(p);
+      bekle((await ses(p)) === 'running', `${reklam}: ses açılmadı`);
+      await dokun(p, '.yardim-dugme.reklamli');
+      if (reklam === 'odul') {
+        await p.waitForFunction(() => window.TAKLIT.kazanildi);
+        await p.waitForTimeout(200);
+        bekle((await ses(p)) === 'suspended', 'ödül kazanıldı, reklam açıkken ses başladı');
+        bekle(!(await akiyor(p)), 'ödül kazanıldı, reklam açıkken oyun aktı');
+        await p.waitForFunction(() => window.TAKLIT.kapandi);
+      } else await p.waitForTimeout(700);
+      await p.waitForTimeout(300);
+      bekle((await ses(p)) === 'running', `${reklam}: reklamdan sonra ses gelmedi`);
+      bekle(await akiyor(p), `${reklam}: reklamdan sonra oyun sürmedi`);
+      // Yardımcı hemen kullanılır; o an işe yaramıyorsa (ör. bant boşken "bandı boşalt") elde kalır.
+      const gelen = await p.evaluate(() => {
+        const elde = Object.values(JSON.parse(localStorage.getItem('dk-lite-yardim')).adet).reduce((a, c) => a + c, 0);
+        return elde + [...window.dkLite.kullanilan.values()].reduce((a, c) => a + c, 0);
+      });
+      bekle(gelen === (reklam === 'odul' ? 1 : 0), `${reklam}: gelen yardımcı ${gelen}`);
+      await p.context().close();
+    }
+    // 4. Arka plan: ses durur, dönünce gelir; uzun ara oyunun saatine girmez; duraklatma bozulmaz.
+    {
+      const p = await ac();
+      await basla(p);
+      await p.evaluate(() => window.TAKLIT.arkaPlan(true));
+      await p.waitForTimeout(200);
+      bekle((await ses(p)) === 'suspended', 'arka planda ses durmadı');
+      const once = await saat(p);
+      // Arka planda kare gelmez; uzun ara, sayfa 3 saniye kilitlenerek taklit edilir.
+      await p.evaluate(() => { const s = Date.now(); while (Date.now() - s < 3000); });
+      bekle((await saat(p)) - once < 700, 'arka planda geçen süre oyunun saatine eklendi');
+      await p.evaluate(() => window.TAKLIT.arkaPlan(false));
+      await p.waitForTimeout(300);
+      bekle((await ses(p)) === 'running', 'dönünce ses gelmedi');
+      bekle(await akiyor(p), 'dönünce oyun sürmedi');
+      await p.evaluate(() => { window.dkLite.duraklat(); window.TAKLIT.arkaPlan(true); window.TAKLIT.arkaPlan(false); });
+      bekle(!(await akiyor(p)), 'arka plandan dönünce duraklatma bozuldu');
+      await p.context().close();
+    }
+    // 5. Geri tuşu: duraklatma kapanır, bölüm bekler, girişte soru, Hayır / Evet.
+    {
+      const p = await ac();
+      await basla(p);
+      await p.evaluate(() => window.dkLite.duraklat());
+      await geri(p);
+      bekle(await akiyor(p), 'geri tuşu duraklatmayı kapatmadı');
+      const no = await p.evaluate(() => window.dkLite.bolum.no);
+      await geri(p);
+      bekle((await varMi(p, '#giris-basla')) && !(await akiyor(p)), 'geri tuşu girişe dönmedi ya da oyun durmadı');
+      await geri(p);
+      bekle(await varMi(p, '#cikis-onay'), 'girişte çıkış sorusu gelmedi');
+      await cek(p, 'cikis-sorusu');
+      await geri(p);
+      bekle(!(await varMi(p, '#cikis-onay')), 'geri tuşu çıkış sorusunu kapatmadı');
+      await dokun(p, '#giris-basla');
+      await p.waitForTimeout(300);
+      bekle((await akiyor(p)) && (await p.evaluate(() => window.dkLite.bolum.no)) === no, 'Devam Et bölümü sürdürmedi');
+      await geri(p); await geri(p);
+      await dokun(p, '#cikis-evet');
+      await p.waitForTimeout(200);
+      bekle((await p.evaluate(() => window.TAKLIT.cikis)) === 1, '"Evet" uygulamayı kapatmadı');
+      await p.context().close();
+    }
+  }
+  await b.close();
+  if (hatalar.length) { console.error('telefon-denetimi:\n  - ' + hatalar.join('\n  - ')); process.exit(1); }
+  console.log('Android paketi taklidi: ilk açılış, reklam, internetsiz, arka plan ve geri tuşu iki boyda doğru.');
+})();

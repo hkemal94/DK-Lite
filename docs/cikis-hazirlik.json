@@ -17,8 +17,8 @@
    "reklam-hesabi": {
     "durum": "yapildi",
     "kanit": "docs/magaza/admob-adimlari.md",
-    "not": "Bireysel AdMob hesabı, uygulama ve dört ödüllü reklam birimi.",
-    "tarih": "2026-12-14"
+    "not": "Bireysel AdMob hesabı, uygulama ve dört ödüllü reklam birimi. Kimlik doğrulaması tamam (23 Aralık).",
+    "tarih": "2026-12-23"
    },
    "reklam-odeme": {
     "durum": "yapildi",
@@ -34,14 +34,14 @@
    "reklam-oyunda": {
     "durum": "taslak",
     "kanit": "https://github.com/hkemal94/DK-Lite/pull/112",
-    "not": "Ödüllü reklam kodu birleşti. Kişiselleştirilmiş reklam yalnız izin sorulan yerde ve izinle; Brezilya, Hindistan ve öbür ülkelerde kişiselleştirilmemiş (22 Aralık 2026, 1.04). Hindistan kuralı Mayıs 2027'den önce yeniden bakılacak. Gerçek telefonda denenmedi.",
-    "tarih": "2026-12-14"
+    "not": "Ödüllü reklam kodu birleşti. Kişiselleştirilmiş reklam yalnız izin sorulan yerde ve izinle; Brezilya, Hindistan ve öbür ülkelerde kişiselleştirilmemiş (22 Aralık 2026, 1.04). Hindistan kuralı Mayıs 2027'den önce yeniden bakılacak. AdMob test modu yalnız 1.0.1 için açık. 23 Aralık: reklam kapanmadan oyunun başlaması ve internet gelince reklamın gelmemesi düzeldi (sıradaki pakette). Gerçek telefonda denenmedi.",
+    "tarih": "2026-12-23"
    },
    "reklam-onay-formu": {
     "durum": "taslak",
     "kanit": "https://github.com/hkemal94/DK-Lite/pull/112",
-    "not": "Açılışta AB onay formu kodda; gerçek telefonda denenmedi.",
-    "tarih": "2026-12-14"
+    "not": "AB onay mesajı AdMob'da yayında (23 Aralık). Açılışta form kodda; gerçek telefonda denenmedi.",
+    "tarih": "2026-12-23"
    },
    "hukuki-sayfalar": {
     "durum": "taslak",
@@ -49,9 +49,10 @@
     "not": "Reklamlı gizlilik, koşullar, KVKK taslak (TR, EN, PT). 15 Aralık 2026 (ajans/hukuki-reklamli, 0.87): oyunda mağaza paketinin Hakkında'sı reklamlı metni, web deneme sürümü reklamsızı gösterir; herkese açık gizlilik-play.html, kosullar-play.html, kvkk-play.html. 22 Aralık 2026 (1.04): Brezilya ve Hindistan bölümleri, ülke kuralı eklendi. Gizlilik kems.company'de taslak; bu eklerle orada yenilenmeli. Köşeli hukukçu notları ekrandan çıktı, sorular docs/hukuki-kontrol.md (1.06). Eksik bölümler eklendi (1.10): Avrupa ve Birleşik Krallık, saklama ve silme, yaş, uygulanacak hukuk. YAYINDAN ÖNCE: hukukçu, yurt dışına aktarım ve kişiselleştirilmemiş reklam cümlelerine bakacak (ajansın taslağı girdi, 1.11; dört soru docs/hukuki-kontrol.md). Hukuki kontrol yok."
    },
    "lisanslar": {
-    "durum": "taslak",
+    "durum": "yapildi",
     "kanit": "docs/lisanslar.md",
-    "not": "Oyunda Hakkında'da lisanslar var; emeği geçenler boş [Kemal]."
+    "not": "Oyunda Hakkında'da lisanslar var; Yapım satırında yalnız \"Kems Company\" (Kemal, 23 Aralık 2026).",
+    "tarih": "2026-12-23"
    },
    "app-ads": {
     "durum": "yapildi",
@@ -134,11 +135,13 @@
    "kapali-test": {
     "durum": "taslak",
     "kanit": "docs/magaza/kapali-test.md",
-    "not": "Alpha kanalında 1.0.1 (2) incelemeye gönderildi (23 Aralık, Kemal). 14 gün henüz başlamadı.",
+    "not": "Google onayladı, yayında (23 Aralık): Alpha kanalı, 1.0.1 (2), 178 ülke. Testçi 0; 12 kişi katılınca 14 gün başlar.",
     "tarih": "2026-12-23"
    },
    "acik-yayin": {
-    "durum": "yapilmadi"
+    "durum": "yapilmadi",
+    "kanit": "docs/magaza/surum-listesi.md",
+    "not": "Önce kapalı test (12 kişi, 14 gün) ve hukukçu. Yapılacaklar tek sayfada."
    },
    "magaza-baglantisi": {
     "durum": "yapilmadi",
@@ -341,7 +344,7 @@
      "id": "lisanslarEmegiGecenler",
      "ad": "Lisanslar ve emeği geçenler",
      "durum": "yarim",
-     "not": "Oyunda Ayarlar → Hakkında → Lisanslar ve emeği geçenler: Poppins OFL, Canva yapay zekâ çizimleri notu, pullar (yapay zekâ taslağı), logolar ve ikon Kems Company, Vite MIT, TypeScript Apache 2.0, sesler (Freesound, CC BY ve CC0). Eksik: emeği geçen kişiler [Kemal: emeği geçenler]; Canva yapay zekâ içerik koşullarının mağazada geçerliliği doğrulanmadı. 8 Aralık karşılaştırması (0.66): oyundaki liste docs/lisanslar.md ile aynı, eksik paket ya da yazı tipi yok; belgede kayıtsız dondurmaci-bas.webp eklendi"
+     "not": "Oyunda Ayarlar → Hakkında → Lisanslar ve emeği geçenler: Poppins OFL, Canva yapay zekâ çizimleri notu, pullar (yapay zekâ taslağı), logolar ve ikon Kems Company, Vite MIT, TypeScript Apache 2.0, sesler (Freesound, CC BY ve CC0). Yapım: yalnız Kems Company (Kemal, 23 Aralık 2026). Eksik: Canva yapay zekâ içerik koşullarının mağazada geçerliliği doğrulanmadı. 8 Aralık karşılaştırması (0.66): oyundaki liste docs/lisanslar.md ile aynı, eksik paket ya da yazı tipi yok; belgede kayıtsız dondurmaci-bas.webp eklendi"
     }
    ]
   },
@@ -389,7 +392,7 @@
      "id": "kapaliTest",
      "ad": "Google Play kapalı test",
      "durum": "yarim",
-     "not": "Hazırlık docs/magaza/kapali-test.md (10 Aralık 2026): Google kuralı (13 Kasım 2023 sonrası kişisel hesapta en az 12 kişi, 14 gün kesintisiz; Play Yardım'dan okundu), Google Grubu ile 15 kişi (Kemal), adım adım Play Console, davet mesajı ve sürüm notu taslağı. Kemal'in cevapları (10 Aralık 2026): yeni kişisel hesap; deneme anahtarı kapalı test paketinde de kapalı; geri bildirim destek e-postası ve Play'in özel geri bildirimi (Google Formu yok). Açılmadı; önce mağaza sürümü paketlenmeli. Kemal yapar. 11 Aralık 2026: beyan listesi iki hâle göre güncellendi; sıra docs/magaza/BENIOKU.md"
+     "not": "Google onayladı, yayında (23 Aralık 2026): Alpha kanalı, 1.0.1 (2), 178 ülke. Testçi 0; 12 kişi katılınca 14 gün başlar. Adımlar docs/magaza/kapali-test.md, herkese açık sürümden önceki liste docs/magaza/surum-listesi.md"
     },
     {
      "id": "playBeyanlar",

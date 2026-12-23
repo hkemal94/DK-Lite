@@ -30,6 +30,16 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.15 Kapalı test: emeği geçenler ve beş hata (23 Aralık 2026; öneri, `ajans/surum-1-0-2-hazirlik`)
+
+- **Emeği geçenler** (Kemal): Hakkında → Lisanslar → Yapım'da yalnız "Kems Company", üç dilde. Üçüncü taraf lisansları aynı.
+- **Reklam sorusu ve reklam ekrandayken oyun durur.** Soru internetten sonra geldiği için bölümün ortasında çıkabiliyor, arkasında müşteriler sıkılıyordu. Türkiye'nin sorusu ve Google'ın formu aynı.
+- **Ödül kazanılınca oyun reklam kapanmadan başlamaz.** AdMob ödülü reklam kapanmadan bildirir; oyunun müziği ve saati reklamın arkasında başlıyordu.
+- **İnternet sonradan gelirse ödül düğmeleri gelir.** İnternetsiz açılan oyunda onay bilgisi bir kez soruluyordu; düğmeler uygulama kapatılıp açılana kadar gelmiyordu. Artık dakikada bir yeniden denenir.
+- **Android'in yazı boyutu ayarı oyunu etkilemez.** %130'da duraklatma penceresinin başlığı ekrandan taşıyordu. Büyük yazı isteyen için oyunun kendi ayarı var (Ayarlar → Görünüm → Yazı boyu).
+- **Geniş telefonda (412) pencere başlığı köşe düğmesine binmez** ("Duraklatıldı" ile ✕ gibi); başlık dar telefondaki boyda.
+- Denetim: `araclar/telefon-denetimi.cjs` (Android ve AdMob taklidi), `araclar/reklam-kurali-denetimi.mjs` (her derlemede). Sürüm numarası değişmedi. Gerçek telefonda denenmedi.
+
 ### 1.14 Gizlilikte veri silme cümlesi (23 Aralık 2026; öneri, `ajans/veri-silme-cumlesi`)
 
 - Google Play sürümünün gizlilik politikasında "Saklama ve silme" bölümünün sonuna tek cümle, üç dilde: silme talebinin yazılacağı e-posta. Play'de veri silme bağlantısı olarak bu sayfa girildi. Bizde kopya olmadığı cümlesi kaldı. Yeni sürüm açılmadı; oyundaki metin sıradaki pakette görünür.
@@ -85,7 +95,7 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
 - Gizlilik, koşullar ve KVKK'daki hukukçu notları ("[hukuki kontrol: …]") oyuncuya görünüyordu; ekrandan ve herkese açık sayfalardan kalktı. Sorular kaybolmadı: `docs/hukuki-kontrol.md`. **TASLAK işareti ekranda durur**, hukukçu bakmadı.
 - Notu çıkınca kesin söz gibi kalan cümleler dürüst yazıldı (üç dilde): yurt dışına aktarımın dayanağı ve kişiselleştirilmemiş reklamın hukuki sebebi "henüz belirlenmedi". Yeni hukuki söz yok.
-- Bu metinlere köşeli parantez girerse derleme durur (`araclar/hukuki-sayfalari.mjs`). Lisanslar sayfasındaki `[Kemal: emeği geçenler]` bunun dışında; yayına yakın dolacak.
+- Bu metinlere köşeli parantez girerse derleme durur (`araclar/hukuki-sayfalari.mjs`). Lisanslar sayfasındaki emeği geçenler satırı 23 Aralık 2026'da doldu (1.15).
 
 ### 1.05 Gizlilik metninde Android yedeklemesi; çalışan GitHub bağlantısı (22 Aralık 2026; öneri, `ajans/gizlilik-duzeltme`)
 

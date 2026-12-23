@@ -25,7 +25,7 @@ import { Capacitor } from '@capacitor/core';
 import AYAR from './veri/oyun-ayarlari.json';
 import { sesBeklet } from './ses';
 import { simdi } from './tarih';
-import { trOnayOku, trOnayPenceresi, turkiyede } from './reklamOnayiTr';
+import { trOnayAcik, trOnayOku, trOnayPenceresi, turkiyede } from './reklamOnayiTr';
 
 export type OdulTuru = 'yardimci' | 'para' | 'can' | 'ekHamle';
 const TURLER: OdulTuru[] = ['yardimci', 'para', 'can', 'ekHamle'];
@@ -122,6 +122,7 @@ let yuklemeSurumu = 0;
 const hazir = new Set<OdulTuru>();
 const yukleniyor = new Set<OdulTuru>();
 let gosteriliyor = false;
+let formAcik = false; // Google'ın onay formu ya da gizlilik seçenekleri ekranda
 const dinleyiciler: (() => void)[] = [];
 
 // Reklamın hazır olma durumu değişince (ör. yüklendi) ekran düğmeleri yeniden çizilsin diye.
@@ -140,8 +141,15 @@ export function odulAlinabilir(tur: OdulTuru): boolean {
   return reklamIstenebilir && hazir.has(tur) && !gosteriliyor;
 }
 
+// Oyunun üstünde reklam ya da onay sorusu mu var. Reklam ekranı saydam bir pencere sayıldığı için telefon oyuna
+// "arka plandasın" demez; oyunun saati bu bilgiyle durur (src/oyun.ts), müşteri sorunun arkasında sıkılmaz.
+export function oyununUstuKapali(): boolean {
+  return gosteriliyor || formAcik || trOnayAcik();
+}
+
 // Ödülü ister: web'de hemen verir; telefonda reklamı gösterir. Oyuncu reklamı sonuna kadar
-// izlerse true; yarıda kapatırsa ya da reklam gelmezse false (ödül yok).
+// izlerse true; yarıda kapatırsa ya da reklam gelmezse false (ödül yok). Ödül kazanıldığında reklam hâlâ ekrandadır:
+// cevap ancak reklam kapanınca döner, yoksa oyun ve müzik reklamın arkasında başlar.
 export async function odulIste(tur: OdulTuru): Promise<boolean> {
   if (!sinirUygun(tur)) return false;
   if (!TELEFONDA) {
@@ -153,13 +161,19 @@ export async function odulIste(tur: OdulTuru): Promise<boolean> {
   hazir.delete(tur);
   let odullendi = false;
   sesBeklet('reklam', true); // reklam boyunca oyunun sesi ve müziği susar
+  let dinleyici: { remove(): Promise<void> } | null = null;
   try {
+    let kapandi = () => {};
+    const kapanis = new Promise<void>((bitti) => (kapandi = bitti));
+    dinleyici = await admob.AdMob.addListener(admob.RewardAdPluginEvents.Dismissed, () => kapandi());
     await admob.AdMob.showRewardVideoAd({ adId: BIRIMLER[tur] });
     odullendi = true;
     say(tur);
+    await kapanis;
   } catch {
     // yarıda kapandı ya da gösterilemedi: ödül yok
   } finally {
+    void dinleyici?.remove();
     sesBeklet('reklam', false);
     gosteriliyor = false;
     void yukle(tur);
@@ -243,7 +257,17 @@ async function reklamKutuphanesiniBaslat(m: AdMobModulu): Promise<void> {
   for (const tur of TURLER) void yukle(tur);
 }
 
-// Açılışta bir kez (src/main.ts): web'de hiçbir şey yapmaz.
+// Google'ın formu ekrandayken oyunun saati durur.
+async function formla<T>(ac: () => Promise<T>): Promise<T> {
+  formAcik = true;
+  try {
+    return await ac();
+  } finally {
+    formAcik = false;
+  }
+}
+
+// Açılışta (src/main.ts), olmazsa bir dakika arayla yeniden: web'de hiçbir şey yapmaz.
 export async function reklamBaslat(): Promise<void> {
   if (!TELEFONDA) return;
   try {
@@ -251,7 +275,7 @@ export async function reklamBaslat(): Promise<void> {
     admob = m;
     let bilgi = await onayBilgisi(m);
     if (bilgi.isConsentFormAvailable && bilgi.status === m.AdmobConsentStatus.REQUIRED) {
-      bilgi = await m.AdMob.showConsentForm();
+      bilgi = await formla(() => m.AdMob.showConsentForm());
     }
     onayIsle(bilgi);
     if (trAkisi && reklamIstenebilir) {
@@ -260,8 +284,10 @@ export async function reklamBaslat(): Promise<void> {
     }
     await reklamKutuphanesiniBaslat(m);
   } catch {
-    // Onay bilgisi gelmedi (ör. internet yok): reklam istenmez, oyun oynanır.
+    // Onay bilgisi gelmedi (ör. internet yok): reklam istenmez, oyun oynanır. Bir süre sonra yeniden denenir; internet
+    // sonradan gelirse ödül düğmeleri uygulama kapatılıp açılmadan görünür.
     reklamIstenebilir = false;
+    window.setTimeout(() => void reklamBaslat(), YENIDEN_DENEME_MS);
   }
   haberVer();
 }
@@ -283,7 +309,7 @@ export async function gizlilikSecenekleriAc(): Promise<void> {
     return;
   }
   try {
-    await m.AdMob.showPrivacyOptionsForm();
+    await formla(() => m.AdMob.showPrivacyOptionsForm());
     onayIsle(await m.AdMob.requestConsentInfo());
     eskiReklamlariAt(); // Avrupa formunda seçim değişmiş olabilir
     await reklamKutuphanesiniBaslat(m);

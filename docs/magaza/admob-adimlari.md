@@ -285,8 +285,8 @@ satır satır karşılaştırılır. **[Ekrandan doğrulanacak]**
    - Test uygulama kimliği: `ca-app-pub-3940256099942544~3347511713`
    - Test ödüllü reklam birimi: `ca-app-pub-3940256099942544/5224354917`
 2. Senin gerçek kimliklerin (yukarıda "AdMob kimlikleri") yalnız mağaza paketine girer (ileride `.env.magaza` ya da
-   mağaza derleme ayarı); geliştirmede ve web'de hep test kimlikleri. Kapalı testte 15 kişi gerçek reklam görür; hepsi çevren
-   olduğu için onlara "reklama dokunmak zorunda değilsiniz, ödül için izlemek yeter" denmesi önerilir.
+   mağaza derleme ayarı); geliştirmede ve web'de hep test kimlikleri. Kapalı testteki 1.0.1 AdMob'da test modunda (23 Aralık 2026):
+   testçiler test reklamı görür. Başka sürüm yüklenirse o da eklenir (`surum-listesi.md`); eklenmezse onlara "reklama dokunmak zorunda değilsiniz, ödül için izlemek yeter" denmesi önerilir.
 3. Kendi telefonunu **test cihazı** olarak eklemek: AdMob → **Ayarlar → Test cihazları → Test cihazı ekle**
    (telefonun reklam kimliği istenir: Android Ayarlar → Gizlilik ya da Google → Reklamlar; yeri telefona göre değişir).
    Test cihazında gerçek kimlikle bile test reklamı çıkar. **[Ekrandan doğrulanacak]**
