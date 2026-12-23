@@ -1182,7 +1182,7 @@ export class Oyun {
     const ad = document.createElement('span');
     ad.textContent = t('Sürüm');
     const deger = document.createElement('b');
-    deger.textContent = t('1.0'); // 1.0 (Kemal, 7 Aralık 2026)
+    deger.textContent = __SURUM__; // mağazadakiyle aynı (Kemal, 23 Aralık 2026)
     d.append(ad, deger);
     if (acilir) {
       d.classList.add('surum-git');
@@ -1207,7 +1207,7 @@ export class Oyun {
     ad.textContent = t('Sürüm');
     const deger = document.createElement('span');
     deger.className = 'ayar-deger';
-    deger.textContent = t('1.0');
+    deger.textContent = __SURUM__;
     satir.append(ad, deger);
     liste.appendChild(satir);
     icerik.appendChild(liste);

@@ -30,6 +30,11 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.16 Sürüm 1.0.2 (Kemal, 23 Aralık 2026; öneri, `ajans/surum-1-0-2`)
+
+- Android paketi **1.0.2 (versionCode 3)**, kapalı testteki testçiler için; 1.15'teki düzeltmeleri taşır. Herkese açılan sürüm **1.0.3** olur, çünkü 1.0.2 AdMob'da test modunda.
+- **Hakkında'daki sürüm mağazadakiyle aynı:** "1.0" yerine paketin sürümü yazar, üç dilde. Tek yerden (`android/app/build.gradle`) okunur, ayrıca yazılmaz.
+
 ### 1.15 Kapalı test: emeği geçenler ve beş hata (23 Aralık 2026; öneri, `ajans/surum-1-0-2-hazirlik`)
 
 - **Emeği geçenler** (Kemal): Hakkında → Lisanslar → Yapım'da yalnız "Kems Company", üç dilde. Üçüncü taraf lisansları aynı.

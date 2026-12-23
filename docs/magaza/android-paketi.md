@@ -27,7 +27,7 @@ istiyor; bu yüzden 9 seçildi (8'de kalınsaydı eklentinin eski 8.x sürümü 
 | Alan | Değer | Nerede |
 |---|---|---|
 | Paket adı (applicationId) | `company.kems.dklite` | `capacitor.config.json`, `android/app/build.gradle` |
-| Sürüm | `1.0.1` (versionCode 2; yeni simge, 23 Aralık 2026). Oyunun Hakkında ekranında "1.0" yazar | `android/app/build.gradle` |
+| Sürüm | `1.0.2` (versionCode 3, 23 Aralık 2026). Hakkında ekranı aynı sürümü buradan okur; ayrıca elle yazılmaz | `android/app/build.gradle` |
 | Telefondaki ad (ikonun altı) | **DK Lite** (kısa ad; uzun ad ikonun altında kesilir). Oyunun Türkçe adı ve mağaza adı "Dondurmacı Kızlar Lite" (Kemal, 23 Aralık 2026) | `android/app/src/main/res/values/strings.xml` |
 | Ekran yönü | Dikey (web bildirgesi `portrait` ile aynı) | `AndroidManifest.xml` |
 | Tam ekran | Üstteki durum çubuğu ve alttaki gezinme çubuğu gizli; kenardan kaydırınca kısa süre görünür | `MainActivity.java` |
@@ -97,7 +97,7 @@ ve yalnız GitHub'a girer. Anahtar dosyasının bir kopyası Kemal'in kendi güv
 3. İlk sürümde Play **uygulama imza anahtarını** sorar: **"Google tarafından oluşturulan anahtarı kullan"** (önerilen;
    Play App Signing). Bizim anahtarımız yükleme anahtarı olarak kaydolur (ilk yüklenen paketin imzasından).
 4. `app-release.aab`'ı yükle. Play paket adını (`company.kems.dklite`) bu ilk yüklemede kilitler; sonra değişmez.
-5. Sürüm adı: sürüm ve numarası, ör. `1.0.1 (2)`; sürüm notu `kapali-test.md`'de.
+5. Sürüm adı: sürüm ve numarası, ör. `1.0.1 (2)`; sürüm notu `surum-listesi.md`'de.
 6. Yüklemede Play'in olası uyarıları: "hata ayıklama sembolü yok" (pakette reklam eklentisinden gelen küçük bir
    yerel kitaplık var; uyarı yok sayılabilir), "kod karartma eşleme dosyası yok" (isteğe bağlı). Bunlar engel değil. Denenmedi.
 

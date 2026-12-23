@@ -1,7 +1,7 @@
 # DK Lite · Yol haritası
 
-**Kısaca:** Oyun web'de baştan sona oynanıyor; Google Play'de kapalı test yayında, henüz katılan yok.  
-**Sırada:** Teste en az 12 kişi davet etmek; onlar 14 gün oynayınca herkese açma başvurusu yapılır.
+**Kısaca:** Oyun web'de baştan sona oynanıyor; Google Play'de kapalı test sürüyor, 25 testçi katıldı.  
+**Sırada:** Düzeltilmiş 1.0.2 sürümünü testçilere göndermek; 14 gün 6 Ocak 2027'de dolunca herkese açma başvurusu yapılır.
 
 Yazan: Oyun Şefi (Kems Ajans). Onay Kemal'in. KKM'nin oyun sayfası bu
 dosyayı okur. Kararların ayrıntısı tasarım belgesinde: `docs/tasarim-belgesi.md`.
@@ -16,6 +16,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 23 Aralık (öneri; `ajans/surum-1-0-2`; tasarım belgesi 1.16): **Sürüm 1.0.2, testçilere gidecek** (Kemal). 1.15'teki düzeltmeler bu pakette. Hakkında'da artık mağazadakiyle aynı sürüm yazar ("1.0.2"). Testte 25 kişi var; 14 gün 6 Ocak 2027'de dolar. Herkese açılan sürüm 1.0.3 olacak. Birleşince Kol yükler: `docs/magaza/surum-listesi.md`.
 - 23 Aralık (öneri; `ajans/surum-1-0-2-hazirlik`; tasarım belgesi 1.15): **Kapalı test yayında; beş hata düzeldi.** Google 1.0.1 (2) sürümünü onayladı (178 ülke); testçi 0, 12 kişi katılınca 14 gün başlar. Düzelenler: reklam sorusu ve reklam ekrandayken oyun ve müzik bekler; internet sonradan gelirse ödül düğmeleri de gelir; telefonun büyük yazı ayarı pencereleri taşırmaz; geniş telefonda pencere başlığı ✕ düğmesine binmez. Hakkında → Lisanslar'da "Yapım" yalnız Kems Company. Paket Google'ın bugünkü şartlarına uygun. Herkese açık sürümden önceki liste: `docs/magaza/surum-listesi.md`. Düzeltmeler telefona sıradaki paketle gider; gerçek telefonda denenmedi.
 - 23 Aralık (öneri; `ajans/veri-silme-cumlesi`; tasarım belgesi 1.14): **Google Play sayfası ve formlar dolu.** Alpha kanalında 1.0.1 (2) Google'a gönderildi (aynı gün onaylandı). Gizlilik politikasına veri silme talebinin yazılacağı e-posta eklendi (üç dilde).
 - 23 Aralık (öneri; `ajans/yeni-ikon`; tasarım belgesi 1.13): **Yeni uygulama simgesi: göz kırpan Ada, sarı zemin** (Kemal). Web, Google Play ve Android'de aynı; "Lite" rozeti simgede yok. Telefonun açılış ekranı mor zeminde külahlı logo olarak kaldı. Paket sürümü 1.0.1 (2). Birleşince Kol imzalı paketi üretir.
