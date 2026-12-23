@@ -16,6 +16,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 23 Aralık (öneri; `ajans/android-paketi-sdk`): **GitHub'daki "Android paketi" iş akışı düzeltildi.** İlk çalıştırmada Android kurulum adımında durmuştu; o adım artık dışarıdan alınan eylem kullanmıyor. Oyunda değişen bir şey yok. Birleşince Kol yeniden çalıştırır.
 - 23 Aralık (öneri; `ajans/android-paket-denemesi`; tasarım belgesi 1.12): **Google Play paketi reklam, ses ve müzikle ilk kez üretildi ve denetimden geçti** (15,1 MB; telefona inen 8,8–9,2 MB). Play Console'da uygulama oluşturuldu. Kapalı teste kalan: yükleme anahtarı ve dört GitHub sırrı (Kemal, KKM'deki sayfadan), paketin GitHub'da üretilmesi (Kol), telefonda deneme. **Mağaza adları kesin** (Kemal): Dondurmacı Kızlar Lite · DK Lite: Ice Cream Puzzle · DK Lite: Puzzle de Sorvete.
 - 22 Aralık (öneri; `ajans/gizlilik-iki-cumle`; tasarım belgesi 1.11): **"Henüz belirlenmedi" yazan iki cümleye taslak girdi** (Play sürümünün gizlilik ve KVKK metinleri, üç dilde; Kemal: "Şimdilik girsin, girişe yakın gösteririz"). TASLAK kalır. **Yayından önce hukukçu bakacak**; dört soru `docs/hukuki-kontrol.md`'de.
 - 22 Aralık (öneri; `ajans/gizlilik-eksik-cumleler`; tasarım belgesi 1.10): **Gizlilik ve koşullara eksik cümleler** (Play sürümü, üç dilde; taslak). Avrupa ve Birleşik Krallık hakları, saklama ve silme, yaş, uygulanacak hukuk, tüketici hakları; gelen e-posta yalnız cevap için kullanılır (Kemal). Hukukçu bakmadı. Birleşince kems.company'deki üç gizlilik sayfası da yenilenecek.

@@ -138,5 +138,7 @@ Sonraki her sürümde `versionCode` bir artar (`android/app/build.gradle`); ayn�
 **Denenmedi:**
 - Paket hiçbir telefonda ya da sanal telefonda açılmadı (ajansın bilgisayarında sanal telefon çalışmıyor): ikon, açılış ekranı, tam
   ekran, dikey kilit, ses, titreşim, reklam ve onay formu.
-- GitHub'daki iş akışı çalıştırılmadı.
+- GitHub'daki iş akışı 23 Aralık'ta ilk kez çalıştırıldı ve paket üretmeden durdu: dışarıdan alınan Android kurulum eylemi Google'ın
+  kaldırdığı bir parçayı istiyordu. Eylem çıkarıldı (`ajans/android-paketi-sdk`), adımlar yerelde boş bir Android klasörüyle baştan
+  sona geçti. GitHub'da yeniden çalıştırılmadı.
 - Play Console'a paket yüklenmedi; yükleme adımlarının ekran adları bilgiden.

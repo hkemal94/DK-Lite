@@ -18,21 +18,27 @@ jobs:
   paketle:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           # Capacitor 9 Node 24 ister.
           node-version: 24
           cache: npm
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
 
+      # Android SDK, GitHub'ın bilgisayarında hazır gelir (ANDROID_HOME). Yalnız lisanslar kabul edilir; eksik
+      # sürüm olursa Gradle kendisi indirir (android/variables.gradle). Dışarıdan hazır eylem kullanılmaz: bu
+      # işte imza sırları var. (`< <(yes)`: `yes | …` borusu pipefail'de işi yanlışlıkla durdurur.)
       - name: Android SDK
-        uses: android-actions/setup-android@v3
+        shell: bash
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses < <(yes 2>/dev/null) > /dev/null
+          ls "$ANDROID_HOME/licenses" "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools" || true
 
       - name: Bağımlılıklar
         run: npm ci
@@ -92,7 +98,7 @@ jobs:
             echo "- İmza: $DURUM"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dk-lite-play
           path: android/app/build/outputs/bundle/release/app-release.aab
