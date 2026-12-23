@@ -49,8 +49,8 @@ Kaynak: https://support.google.com/googleplay/android-developer/answer/14151465
 ## Sıra (14 Aralık; yükleme anahtarını yalnız Kemal girer, ötekileri Kol ya da Kemal yapar)
 
 1. **Play hesabı onayı:** yapıldı (15 Aralık 2026; bekleyen kimlik, adres, telefon adımı yok).
-2. **Yükleme anahtarı** (Kemal yapar, KKM'deki sayfadan): `android-paketi.md` → "Yükleme anahtarı". Sırlar girilince Kol
-   GitHub → Actions → "Android paketi"ni çalıştırır; özette "İmzalı" yazmalı.
+2. **Yükleme anahtarı ve imzalı paket:** yapıldı (23 Aralık 2026). Kemal dört sırrı girdi, "Android paketi" imzalı paketi üretti
+   (`android-paketi.md` → "Ne denendi"). **Sıradaki adım:** paketi Play'de iç teste yüklemek ve telefonda ilk kez açmak.
 3. **Uygulama oluştur:** yapıldı (23 Aralık 2026, Kemal ve Kol): ad "Dondurmacı Kızlar Lite", paket `company.kems.dklite`
    (Play "kullanılabilir" dedi), varsayılan dil Türkçe, oyun, ücretsiz; üç beyanı Kemal onayladı.
 4. **Uygulama içeriği ve mağaza girişi:** `BENIOKU.md` → 2–4 (B sütunu); metin ve görseller `magaza-girisi.md`.
@@ -60,7 +60,7 @@ Kaynak: https://support.google.com/googleplay/android-developer/answer/14151465
 7. **Üretim erişimi başvurusu:** 14 günden sonra (aşağıda 9).
 
 Not: ödüllü reklam kodu oyunda (14 Aralık, 0.81). Kapalı teste reklamlı sürüm girecek (0.79); reklamlı paket
-23 Aralık'ta bugünkü koddan üretildi ve denetlendi (`android-paketi.md`); yüklenecek olan, Kemal'in anahtarıyla GitHub'da üretilecek pakettir. Reklamsız bir ilk paketle test başlarsa, reklamlı sürüm aynı
+23 Aralık'ta bugünkü koddan üretildi ve denetlendi (`android-paketi.md`); yüklenecek olan, Kemal'in anahtarıyla GitHub'da üretilen imzalı pakettir. Reklamsız bir ilk paketle test başlarsa, reklamlı sürüm aynı
 kanala yeni sürüm olarak yüklenir; test kullanıcıları yeniden katılmaz, 14 gün sürer.
 
 ## Sağlayıcı hakkında (tacir beyanı)
@@ -121,5 +121,5 @@ e-postasına yazabilirsin." İngilizcesi: "First closed test build. Please send 
 
 ## Ne denenmedi
 
-Play Console'da uygulama oluşturuldu (23 Aralık), test kanalı ve grup açılmadı; paket yerelde üretildi (23 Aralık), iş akışı GitHub'da çalıştırılmadı; adımlar Google'ın yardım sayfasından ve Play Console'un bilinen
+Play Console'da uygulama oluşturuldu (23 Aralık), test kanalı ve grup açılmadı; paket yerelde üretildi (23 Aralık), GitHub'da imzalı olarak da üretildi, Play'e yüklenmedi, telefonda açılmadı; adımlar Google'ın yardım sayfasından ve Play Console'un bilinen
 menülerinden yazıldı. Menü adları Türkçe arayüzde biraz farklı görünebilir.

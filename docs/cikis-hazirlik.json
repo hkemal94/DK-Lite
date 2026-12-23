@@ -108,15 +108,16 @@
     "not": "Beyanlar taslak; Play'e girilmedi."
    },
    "android-paketi": {
-    "durum": "taslak",
-    "kanit": "docs/magaza/android-paketi.md",
-    "not": "Reklamlı paket bugünkü kodla yerelde üretildi ve denetlendi (23 Aralık): 15,1 MB, imza deneme anahtarıyla geçti, izinler belgelerle tutuyor. Kalan: Kemal'in anahtarıyla GitHub'da imzalı paket ve telefonda deneme.",
+    "durum": "yapildi",
+    "kanit": "https://github.com/hkemal94/DK-Lite/actions/runs/51303152704",
+    "not": "GitHub'daki \"Android paketi\" 3. çalıştırmada imzalı paketi üretti. Telefonda henüz açılmadı. Sıradaki: Play'de iç teste yükleme.",
     "tarih": "2026-12-23"
    },
    "yukleme-anahtari": {
-    "durum": "yapilmadi",
+    "durum": "yapildi",
     "kanit": "docs/magaza/android-paketi.md",
-    "not": "Anahtar ve dört GitHub sırrı girilmedi. Kemal KKM'deki sayfadan yapar (yukleme-anahtari.html; KKM #470); sonra Kol paketi üretir."
+    "not": "Kemal dört GitHub sırrını girdi; paket bu anahtarla imzalandı.",
+    "tarih": "2026-12-23"
    },
    "play-uygulama": {
     "durum": "yapildi",

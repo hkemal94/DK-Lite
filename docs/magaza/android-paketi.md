@@ -1,7 +1,7 @@
 # DK Lite · Android paketi (Google Play)
 
 **TASLAK · Kemal onaylayacak.** Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026 (`ajans/play-paketi`).
-Play Console'da uygulama oluşturuldu (23 Aralık 2026); paket yüklenmedi. Yükleme anahtarını yalnız Kemal hazırlar ve girer; öbür adımları Kemal ya da Kol yapar.
+Play Console'da uygulama oluşturuldu (23 Aralık 2026) ve imzalı paket hazır; Play'e yüklenmedi. **Sıradaki: Play'de iç teste yükleme.** Yükleme anahtarını yalnız Kemal hazırlar ve girer; öbür adımları Kemal ya da Kol yapar.
 **23 Aralık 2026:** paket bugünkü kodla yeniden üretildi ve denetlendi (en altta "Ne denendi").
 
 ## Yöntem: Capacitor (seçildi)
@@ -61,6 +61,8 @@ o cihazlarda yatay da açılabilir. Telefonda dikey kalır. Tablette denenmedi.
 Yükleme anahtarı sırları yoksa paket **imzasız** çıkar ve özet bunu söyler; imzasız paket Play'e yüklenemez.
 
 ## Yükleme anahtarı (bir kez; Kemal yapar)
+
+**Yapıldı (23 Aralık 2026):** Kemal dört sırrı girdi. Aşağıdaki adımlar anahtar yenilenirse diye durur.
 
 Play App Signing ile iki anahtar olur: **uygulama imza anahtarı** Google'da durur (telefonlara giden paketi Google
 imzalar); **yükleme anahtarı** bizde durur, yalnız Play'e yüklenen paketi imzalar. Yükleme anahtarı kaybolursa Play
@@ -135,10 +137,11 @@ Sonraki her sürümde `versionCode` bir artar (`android/app/build.gradle`); ayn�
 | Reklam birimleri | Dört gerçek birim ve gerçek uygulama kimliği var. Oyunun kendi dosyalarında test kimliği yok; eklentinin içinde Google'ın örnek test kimlikleri sabit yazı olarak durur, oyun kullanmaz |
 | Reklam komutları | Paket küçültülürken silinmemiş (oyunun çağırdığı altı komut pakette var) |
 
+**GitHub'da imzalı paket çıktı (23 Aralık 2026).** İlk çalıştırma Android kurulum adımında durmuştu; adım düzeltildi. 3. çalıştırma
+Kemal'in yükleme anahtarıyla imzalı paketi üretti: https://github.com/hkemal94/DK-Lite/actions/runs/51303152704
+(Artifacts → `dk-lite-play`; GitHub 23 Mart 2027'ye kadar saklar).
+
 **Denenmedi:**
 - Paket hiçbir telefonda ya da sanal telefonda açılmadı (ajansın bilgisayarında sanal telefon çalışmıyor): ikon, açılış ekranı, tam
   ekran, dikey kilit, ses, titreşim, reklam ve onay formu.
-- GitHub'daki iş akışı 23 Aralık'ta ilk kez çalıştırıldı ve paket üretmeden durdu: dışarıdan alınan Android kurulum eylemi Google'ın
-  kaldırdığı bir parçayı istiyordu. Eylem çıkarıldı (`ajans/android-paketi-sdk`), adımlar yerelde boş bir Android klasörüyle baştan
-  sona geçti. GitHub'da yeniden çalıştırılmadı.
 - Play Console'a paket yüklenmedi; yükleme adımlarının ekran adları bilgiden.
