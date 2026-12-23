@@ -1,6 +1,6 @@
 # Google Play · "Uygulama içeriği" beyanları · iki hâl
 
-**TASLAK · Kemal onaylayacak.** Play Console'a hiçbir şey girilmedi; beyanları Kemal kendi hesabından yapar.
+**Play'e girildi (23 Aralık 2026, Kol).** B sütunu kullanıldı; aşağısı hazırlık hâli.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 11 Aralık 2026 (`ajans/magaza-play-hazir`). Gece taslağı: Oyun Tasarımcısı.
 
 Kemal seçti (14 Aralık 2026): kapalı teste **B** girer,
@@ -129,4 +129,4 @@ ve adresi mağazada herkese açık görünür**; posta kutusu adresi kabul edilm
 
 ## Ne denenmedi
 
-Play Console'a girilmedi. Seçeneklerin Türkçe adları ve sırası bilgiden yazıldı. Reklamlı Android paketi üretildi (23 Aralık), telefonda denenmedi.
+Seçeneklerin Türkçe adları ve sırası bilgiden yazıldı. Reklamlı Android paketi üretildi (23 Aralık), telefonda denenmedi.

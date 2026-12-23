@@ -1,6 +1,6 @@
 # Google Play · Mağaza girişi paketi (tek yer)
 
-**TASLAK · Kemal onaylayacak.** Play Console'da yalnız uygulama oluşturuldu (23 Aralık 2026), başka alan girilmedi; yükleyen Kol ya da Kemal.
+**TASLAK · Kemal onaylayacak.** **Play'e girildi (23 Aralık 2026, Kol).** Hazırlık hâli: yükleyen Kol ya da Kemal.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026 (`ajans/play-paketi`).
 
 Bu dosya Play'in "Ana mağaza girişi" ve ilgili alanlar için gereken her şeyi bir yerde toplar. Kararlar: mağaza
@@ -32,7 +32,7 @@ güncellendi; eski dosya geçmiş olarak duruyor, **Play'e bu dosyadakiler giril
 | Reklam içeriyor mu | zorunlu | **Evet** (ödüllü, isteğe bağlı) | `play-console-beyanlari.md` → 3, B |
 | Uygulama içeriği beyanları | zorunlu | `BENIOKU.md` → 2. tablo, B sütunu | Hazır |
 | Ücretsiz / ücretli | — | Ücretsiz | Karar (8 Aralık) |
-| Paket (`.aab`) | zorunlu | `android-paketi.md` | İmzalı paket hazır (23 Aralık); Play'e yüklenmedi |
+| Paket (`.aab`) | zorunlu | `android-paketi.md` | 1.0.1 (2) yüklendi, kapalı test için incelemede (23 Aralık) |
 | Sağlayıcı hakkında (tacir beyanı) | — | Play hesabındaki ad, adres, telefon görünür | Aşağıda not |
 
 Sınırlar ve biçimler Play Console Yardım'dan bilinen hâli; Kemal Play Console'da doğrulamalı.
@@ -218,4 +218,4 @@ doğrulama isteyebilir. Bu bilgiler depoya yazılmaz.
 
 ## Ne denenmedi
 
-Play Console'a girilmedi, hiçbir alan doldurulmadı. Gizlilik sayfası (kems.company) 15 Aralık'ta okundu: reklamlı metin, ama 0.86'daki Türkiye onayı ve yurt dışı aktarım boşlukları sayfada henüz eski hâlinde (Kems-Ajans'ta güncellenmeli).
+Play Console'a girişi Kol yaptı (23 Aralık 2026); yukarıdaki ekran adları önceden, bilgiden yazıldı.

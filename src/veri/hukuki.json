@@ -231,7 +231,8 @@
       {
        "baslik": "Saklama ve silme",
        "paragraflar": [
-        "Oyun kaydın, sen silene kadar cihazında durur. Silmek için oyunun verisini Android ayarlarından temizle ya da oyunu kaldır; Google yedeklemesi açıksa yedekteki kopyayı kendi Google hesabından yönetirsin. Biz oyun kaydının bir kopyasını tutmayız. AdMob'un aldığı bilgileri ne kadar saklayacağını Google kendi kurallarına göre belirler: https://policies.google.com/technologies/retention"
+        "Oyun kaydın, sen silene kadar cihazında durur. Silmek için oyunun verisini Android ayarlarından temizle ya da oyunu kaldır; Google yedeklemesi açıksa yedekteki kopyayı kendi Google hesabından yönetirsin. Biz oyun kaydının bir kopyasını tutmayız. AdMob'un aldığı bilgileri ne kadar saklayacağını Google kendi kurallarına göre belirler: https://policies.google.com/technologies/retention",
+        "Verilerinin silinmesini istemek için {destek} adresine yaz."
        ]
       },
       {
@@ -342,7 +343,8 @@
       {
        "baslik": "Retention and deletion",
        "paragraflar": [
-        "Your game data stays on your device until you delete it. To delete it, clear the game's data in Android settings or uninstall the game; if Google backup is turned on, you manage the backup copy from your own Google Account. We do not keep a copy of your game data. Google decides how long it keeps the information AdMob receives under its own rules: https://policies.google.com/technologies/retention"
+        "Your game data stays on your device until you delete it. To delete it, clear the game's data in Android settings or uninstall the game; if Google backup is turned on, you manage the backup copy from your own Google Account. We do not keep a copy of your game data. Google decides how long it keeps the information AdMob receives under its own rules: https://policies.google.com/technologies/retention",
+        "To request deletion of your data, write to {destek}."
        ]
       },
       {
@@ -453,7 +455,8 @@
       {
        "baslik": "Armazenamento e exclusão",
        "paragraflar": [
-        "Os dados do jogo ficam no seu dispositivo até você excluí-los. Para excluí-los, limpe os dados do jogo nas configurações do Android ou desinstale o jogo; se o backup do Google estiver ativado, você gerencia a cópia do backup na sua própria Conta do Google. Nós não guardamos uma cópia dos dados do seu jogo. O Google define, conforme as próprias regras, por quanto tempo guarda as informações que o AdMob recebe: https://policies.google.com/technologies/retention"
+        "Os dados do jogo ficam no seu dispositivo até você excluí-los. Para excluí-los, limpe os dados do jogo nas configurações do Android ou desinstale o jogo; se o backup do Google estiver ativado, você gerencia a cópia do backup na sua própria Conta do Google. Nós não guardamos uma cópia dos dados do seu jogo. O Google define, conforme as próprias regras, por quanto tempo guarda as informações que o AdMob recebe: https://policies.google.com/technologies/retention",
+        "Para solicitar a exclusão dos seus dados, escreva para {destek}."
        ]
       },
       {

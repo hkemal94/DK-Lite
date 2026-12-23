@@ -1,6 +1,6 @@
 # Google Play · Mağaza ayarları · iki kategori için hazır seçim
 
-**TASLAK · Kemal onaylayacak.** Play Console'da yalnız uygulama oluşturuldu (23 Aralık 2026), başka alan girilmedi; ayarları Kemal kendi hesabından yapar.
+**TASLAK · Kemal onaylayacak.** **Play'e girildi (23 Aralık 2026, Kol).** Hazırlık hâli: ayarları Kemal kendi hesabından yapar.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 11 Aralık 2026 (`ajans/magaza-play-hazir`).
 
 Kategori: **Bulmaca** (Kemal seçti, 14 Aralık 2026); yalnız 2a girilir. Gündelik (2b) geçmiş olarak durur.

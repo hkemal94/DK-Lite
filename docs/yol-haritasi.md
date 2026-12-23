@@ -1,7 +1,7 @@
 # DK Lite · Yol haritası
 
 **Kısaca:** Oyun web'de baştan sona oynanıyor; Google Play'e çıkış için son hazırlıklar yapılıyor.  
-**Sırada:** Oyun Google Play'de önce küçük bir grupla denenecek.
+**Sırada:** Oyun Google Play'de kapalı test için incelemede; onaylanınca küçük bir grupla denenecek.
 
 Yazan: Oyun Şefi (Kems Ajans). Onay Kemal'in. KKM'nin oyun sayfası bu
 dosyayı okur. Kararların ayrıntısı tasarım belgesinde: `docs/tasarim-belgesi.md`.
@@ -16,6 +16,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 23 Aralık (öneri; `ajans/veri-silme-cumlesi`; tasarım belgesi 1.14): **Google Play sayfası ve formlar dolu, kapalı test incelemede.** Alpha kanalında 1.0.1 (2) incelemeye gönderildi; 14 gün henüz başlamadı. Gizlilik politikasına veri silme talebinin yazılacağı e-posta eklendi (üç dilde).
 - 23 Aralık (öneri; `ajans/yeni-ikon`; tasarım belgesi 1.13): **Yeni uygulama simgesi: göz kırpan Ada, sarı zemin** (Kemal). Web, Google Play ve Android'de aynı; "Lite" rozeti simgede yok. Telefonun açılış ekranı mor zeminde külahlı logo olarak kaldı. Paket sürümü 1.0.1 (2). Birleşince Kol imzalı paketi üretir.
 - 23 Aralık (öneri; `ajans/yayin-listesi-imzali-paket`): **İmzalı Google Play paketi hazır.** Kemal yükleme anahtarını girdi, GitHub imzalı paketi üretti. Telefonda henüz açılmadı. Sıradaki: Play'de iç teste yükleme.
 - 23 Aralık (öneri; `ajans/android-paketi-sdk`): **GitHub'daki "Android paketi" iş akışı düzeltildi.** İlk çalıştırmada Android kurulum adımında durmuştu; o adım artık dışarıdan alınan eylem kullanmıyor. Oyunda değişen bir şey yok. Birleşince Kol yeniden çalıştırır.

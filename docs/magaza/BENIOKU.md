@@ -1,6 +1,6 @@
 # DK Lite · Google Play · Kemal seçince ne yapılır
 
-**TASLAK · Kemal onaylayacak.** Play Console'da yalnız uygulama oluşturuldu (23 Aralık 2026), başka alan girilmedi; her adımı Kemal kendi hesabından yapar.
+**TASLAK · Kemal onaylayacak.** **Play'e girildi (23 Aralık 2026, Kol).** Hazırlık hâli: her adımı Kemal kendi hesabından yapar.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 11 Aralık 2026 (`ajans/magaza-play-hazir`).
 
 Bu klasörde Google Play'e girilecek her metin hazır. Kemal iki seçimi 14 Aralık 2026'da yaptı: **B** (ödüllü reklamlı) ve
@@ -41,7 +41,7 @@ kimlikleri"; ödeme profili tamamlandı, hesap onaylandı (15 Aralık).
    `admob-adimlari.md` → "Ödüller"). Gerçek telefonda denenmedi.
 3. Gizlilik, koşullar, KVKK metni reklamlı hâle göre yeniden yazılır (ayrı PR). **Yapıldı (15 Aralık, 0.87);** hukuki kontrol bekliyor.
 4. `veri-guvenligi-reklamli.md` Google'ın AdMob veri sayfasıyla karşılaştırıldı (**22 Aralık**), paketin gerçek izinleriyle de bakıldı (**23 Aralık**).
-5. Mağaza paketi reklamla birlikte üretilir ve telefonda denenir. **Üretildi ve denetlendi** (23 Aralık, tek kullanımlık deneme anahtarıyla; `android-paketi.md`). Kemal'in anahtarıyla imzalı paket de çıktı. **Kaldı:** Play'de iç teste yükleme, telefonda deneme.
+5. Mağaza paketi reklamla birlikte üretilir ve telefonda denenir. **Üretildi ve denetlendi** (23 Aralık, tek kullanımlık deneme anahtarıyla; `android-paketi.md`). Kemal'in anahtarıyla imzalı paket de çıktı. 1.0.1 (2) kapalı test için incelemede. **Kaldı:** telefonda deneme.
 
 A seçilirse bu adımlar yok; yalnız mağaza paketi (aşağıda 0. adım) gerekir.
 
@@ -98,10 +98,10 @@ doğrulamalı.
 - `[Kemal: emeği geçenler]`: Ayarlar → Hakkında → Lisanslar ve emeği geçenler.
 - İletişimde telefon ve dış pazarlama izni: `[Kemal]` (web sitesi: kems.company, 14 Aralık).
 - Play'de ad: 14 Aralık'ta arandı, birebir aynı ad çıkmadı. Portekizce ek ("DK Lite: Puzzle de Sorvete") ve Türkiye son kontrolü Kol'da (23 Aralık).
-- İmzalı paketin Play'de iç teste yüklenmesi ve telefonda denenmesi (yükleme anahtarı 23 Aralık'ta tamam).
+- Paketin telefonda denenmesi (1.0.1 (2) kapalı test için incelemede, 23 Aralık).
 - Yalnız B'de: AdMob mağaza bağlantısı (uygulama Play'de yayınlanınca; ödeme profili ve hesap onayı 15 Aralık'ta tamam); reklamlı hukuki metinler; mağazada adının ve adresinin görünmesi
   (`play-console-beyanlari.md` → "Kemal için ek not").
 
 ## Ne denenmedi
 
-Play Console'a girilmedi, hiçbir form gönderilmedi. Ekran adları ve sıra bilgiden yazıldı.
+Play Console'a girişi Kol yaptı (23 Aralık 2026); yukarıdaki ekran adları önceden, bilgiden yazıldı.
