@@ -16,6 +16,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 23 Aralık (öneri; `ajans/android-paket-denemesi`; tasarım belgesi 1.12): **Google Play paketi reklam, ses ve müzikle ilk kez üretildi ve denetimden geçti** (15,1 MB; telefona inen 8,8–9,2 MB). Kapalı teste kalan: yükleme anahtarı ve dört GitHub sırrı (Kemal), paketin GitHub'da üretilmesi, telefonda deneme. **Mağaza adları kesin** (Kemal): Dondurmacı Kızlar Lite · DK Lite: Ice Cream Puzzle · DK Lite: Puzzle de Sorvete.
 - 22 Aralık (öneri; `ajans/gizlilik-iki-cumle`; tasarım belgesi 1.11): **"Henüz belirlenmedi" yazan iki cümleye taslak girdi** (Play sürümünün gizlilik ve KVKK metinleri, üç dilde; Kemal: "Şimdilik girsin, girişe yakın gösteririz"). TASLAK kalır. **Yayından önce hukukçu bakacak**; dört soru `docs/hukuki-kontrol.md`'de.
 - 22 Aralık (öneri; `ajans/gizlilik-eksik-cumleler`; tasarım belgesi 1.10): **Gizlilik ve koşullara eksik cümleler** (Play sürümü, üç dilde; taslak). Avrupa ve Birleşik Krallık hakları, saklama ve silme, yaş, uygulanacak hukuk, tüketici hakları; gelen e-posta yalnız cevap için kullanılır (Kemal). Hukukçu bakmadı. Birleşince kems.company'deki üç gizlilik sayfası da yenilenecek.
 - 22 Aralık (öneri; `ajans/muzik-kisik`; tasarım belgesi 1.09): **Arka müzik biraz daha kısık** (Kemal dinledi: "Böyle çıkabiliriz, biraz daha kısık olsun"). Çubuk %100'deyken de müzik eskisinden 6 dB aşağıda; çubuk ve oyun sesleri aynı.
@@ -530,7 +531,7 @@ Not (5 Kasım 2026): sandık, market, altın ve yeni malzeme kazanma artık "Ner
 - **Mayıs 2027'den önce:** Hindistan'daki 18 yaş altı kuralı yeniden bakılır (tasarım belgesi 1.04); Hindistan ilk açılışta açık.
 - Para modeli (canın gerçek parayla alınması) yayın döneminde konuşulacak.
 - Oyunun adı "DK Lite" (Kemal, 7 Aralık 2026; 0.64).
-- Mağaza adı (taslak, Kemal 9 Aralık 2026; 0.71): Türkçe "Dondurmacı Kızlar Lite", İngilizce "DK Lite Ice Cream Puzzle". Yayından önce Play'de (ve App Store'da) aynı ad var mı aranır.
+- Mağaza adı (kesin, Kemal 23 Aralık 2026; 1.12): Türkçe "Dondurmacı Kızlar Lite", İngilizce "DK Lite: Ice Cream Puzzle", Portekizce "DK Lite: Puzzle de Sorvete". Play'de arandı (14 Aralık); son kontrol Kol'da.
 - Play öne çıkan görseli (12 Aralık 2026, öneri; `ajans/play-one-cikan-gorsel`): Kemal'in 10 Aralık'ta seçtiği mor tenteli yapay zekâ taslağı `docs/magaza/gorseller/google-play-one-cikan-1024x500.jpg` olarak girdi (1024 × 500, yazısız, kırpılmadı); ad ve logo sonra sağdaki boş alana. Kemal Play Console önizlemesinde kenar kırpılmasına bakar. Ayrıntı `docs/magaza/one-cikan-gorsel.md`.
 - Denemeye özel kolaylıklar (erime biçimi düğmesi gibi) kalkar.
 - Gizli deneme anahtarı (tasarım belgesi 0.59, 0.78; Hakkında → Sürüm → Deneme kodu, `DENEME_KODU`) web deneme sürümünde kalır.
@@ -538,7 +539,7 @@ Not (5 Kasım 2026): sandık, market, altın ve yeni malzeme kazanma artık "Ner
 - Örnek oyuna benzerlik denetimi: görsel, karakter, ad, ekran düzeni birebir kopya değil.
 - Bütün yazıların ve haritanın kanon ve marka denetimi (kanonda olmayan Düzada bilgisi yok).
 - Mağaza ve dil seçenekleri: [Kemal].
-- Diller (15 Aralık 2026; 0.84): Türkçe, İngilizce, Portekizce (Brezilya) hazır. Portekizce mağaza adı "DK Lite" (Kemal, 15 Aralık); Portekizcenin ikinci kontrolünü ajans yaptı, yeterli (Kemal, 15 Aralık; 1.00).
+- Diller (15 Aralık 2026; 0.84): Türkçe, İngilizce, Portekizce (Brezilya) hazır. Portekizce mağaza adı "DK Lite: Puzzle de Sorvete" (Kemal, 23 Aralık); Portekizcenin ikinci kontrolünü ajans yaptı, yeterli (Kemal, 15 Aralık; 1.00).
 - Çıkışa hazırlık (8 Aralık 2026; 0.65; durumlar `docs/cikis-hazirlik.json`): hukuki metinlerin kontrolü (veri sorumlusu ve destek e-postası doldu, 14 Aralık; hukukçuya gerekirse sonra sorulur, Kemal 15 Aralık); emeği geçenler (yayına yakın). Veri güvenliği formu / gizlilik etiketi, yaş anketi, mağaza açıklaması ve mağaza boyutlu ekran görüntüleri taslak olarak hazır (`docs/magaza/`, 0.66); Kapalı test adımları `docs/magaza/kapali-test.md` (10 Aralık). Play beyanları ve mağaza ayarları iki hâl için hazır, sıra `docs/magaza/BENIOKU.md` (11 Aralık). Kemal onaylayıp mağazaya kendisi girer. Mağaza sürümü paketlenince veri güvenliği cevapları yeniden denetlenir.
 
 ## Kemal'in kararını bekleyenler

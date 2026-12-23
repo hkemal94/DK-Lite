@@ -1,7 +1,8 @@
 # DK Lite · Android paketi (Google Play)
 
 **TASLAK · Kemal onaylayacak.** Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026 (`ajans/play-paketi`).
-Play Console'a hiçbir şey yüklenmedi. "Kol yapar" yazan adımları Kol (ya da Kemal) kendi hesabından yapar.
+Play Console'a hiçbir şey yüklenmedi. Yükleme anahtarını yalnız Kemal hazırlar ve girer; öbür adımları Kemal ya da Kol yapar.
+**23 Aralık 2026:** paket bugünkü kodla yeniden üretildi ve denetlendi (en altta "Ne denendi").
 
 ## Yöntem: Capacitor (seçildi)
 
@@ -27,14 +28,14 @@ istiyor; bu yüzden 9 seçildi (8'de kalınsaydı eklentinin eski 8.x sürümü 
 |---|---|---|
 | Paket adı (applicationId) | `company.kems.dklite` | `capacitor.config.json`, `android/app/build.gradle` |
 | Sürüm | `1.0.0` (versionCode 1) | `android/app/build.gradle` |
-| Telefondaki ad (ikonun altı) | **DK Lite** (oyunun adı, 0.64; web bildirgesiyle aynı). Mağaza adı ayrıdır: "Dondurmacı Kızlar Lite" | `android/app/src/main/res/values/strings.xml` |
+| Telefondaki ad (ikonun altı) | **DK Lite** (kısa ad; uzun ad ikonun altında kesilir). Oyunun Türkçe adı ve mağaza adı "Dondurmacı Kızlar Lite" (Kemal, 23 Aralık 2026) | `android/app/src/main/res/values/strings.xml` |
 | Ekran yönü | Dikey (web bildirgesi `portrait` ile aynı) | `AndroidManifest.xml` |
 | Tam ekran | Üstteki durum çubuğu ve alttaki gezinme çubuğu gizli; kenardan kaydırınca kısa süre görünür | `MainActivity.java` |
 | İkon | `public/ikon/ikon-1024.png`'den; uyarlanabilir ikon (mor zemin + ikon), yuvarlak ikon | `android/app/src/main/res/mipmap-*` |
 | Açılış ekranı | Mor zemin (`#4E2470`, web bildirgesindeki renk) ve ortada ikon | `res/values/styles.xml`, `res/drawable*/splash.png` |
 | En düşük Android | 8.0 (API 26; Capacitor 9'un alt sınırı) | `android/variables.gradle` |
 | Hedef Android | API 37 | `android/variables.gradle` |
-| İzin | İnternet ve titreşim (`VIBRATE`; 22 Aralık 2026). İkisi de oyuncuya sormadan verilir. Reklam eklentisi kendi izinlerini ayrıca ekler (reklam kimliği gibi) | `AndroidManifest.xml` |
+| İzin | İnternet ve titreşim (`VIBRATE`; 22 Aralık 2026). İkisi de oyuncuya sormadan verilir. Reklam eklentisi kendi izinlerini ayrıca ekler (reklam kimliği gibi; tam liste `veri-guvenligi-reklamli.md`) | `AndroidManifest.xml` |
 
 Not: oyunun sayfası `viewport-fit=cover` kullanıyor; çentikli (kameralı) telefonlarda üst şeridin bir kısmı çentiğin
 altına gelebilir. Telefonda denenince bakılır; gerekirse ayrı küçük iş.
@@ -51,7 +52,7 @@ o cihazlarda yatay da açılabilir. Telefonda dikey kalır. Tablette denenmedi.
 - `package.json`: `@capacitor/core`, `@capacitor/android`, `@capacitor/cli` eklendi. Web derlemesi ve GitHub Pages
   yayını değişmedi (`npm run build` aynı).
 
-## Paketi üretmek (Kol yapar)
+## Paketi üretmek (Kemal ya da Kol yapar)
 
 1. GitHub'da depo → **Actions** → solda **"Android paketi"** → sağda **"Run workflow"** → dal: `main` → çalıştır.
 2. Bitince (birkaç dakika) iş akışının sayfasında **Summary**: boyut ve **imzalı mı** yazar.
@@ -59,14 +60,23 @@ o cihazlarda yatay da açılabilir. Telefonda dikey kalır. Tablette denenmedi.
 
 Yükleme anahtarı sırları yoksa paket **imzasız** çıkar ve özet bunu söyler; imzasız paket Play'e yüklenemez.
 
-## Yükleme anahtarı (bir kez; Kol yapar)
+## Yükleme anahtarı (bir kez; Kemal yapar)
 
 Play App Signing ile iki anahtar olur: **uygulama imza anahtarı** Google'da durur (telefonlara giden paketi Google
 imzalar); **yükleme anahtarı** bizde durur, yalnız Play'e yüklenen paketi imzalar. Yükleme anahtarı kaybolursa Play
 Console'dan sıfırlama istenir (oyun kaybolmaz).
 
-**Anahtar ve parola asla depoya, belgeye, sohbete yazılmaz; ajansa verilmez.** Parolayı Kol ya da Kemal kendisi seçer
+**Anahtar ve parola asla depoya, belgeye, sohbete yazılmaz; ajansa ve Kol'a verilmez.** Parolayı Kemal kendisi seçer
 ve yalnız GitHub'a girer. Anahtar dosyasının bir kopyası Kemal'in kendi güvenli yerinde (ör. parola yöneticisi) durur.
+
+**Java gerekmeyen yol:** KKM'ye anahtarı tarayıcıda hazırlayan bir sayfa ekleniyor (ayrı iş; 23 Aralık'ta hazırlanıyordu). Sayfa
+`.p12` dosyası verir. Hangi yol olursa olsun:
+
+- `.jks` ve `.p12` dosyalarının ikisi de çalışır (23 Aralık'ta ikisiyle de imza denendi); ayar değiştirmek gerekmez.
+- `.p12`'de dosyanın ve anahtarın parolası **aynıdır**: `UPLOAD_KEYSTORE_PASSWORD` ile `UPLOAD_KEY_PASSWORD`'a aynı değer yazılır.
+- `UPLOAD_KEY_ALIAS`, anahtar hazırlanırken verilen takma adla birebir aynı olmalı.
+
+Aşağıdaki adımlar Java olan bilgisayar içindir:
 
 1. Java yüklü bir bilgisayarda (ya da Android Studio'nun terminalinde) bir kez:
 
@@ -93,7 +103,7 @@ ve yalnız GitHub'a girer. Anahtar dosyasının bir kopyası Kemal'in kendi güv
    `*.jks`'yi dışarıda tutar).
 5. "Android paketi" iş akışını yeniden çalıştır; özette "İmzalı" yazmalı.
 
-## Play App Signing ve ilk yükleme (Kol yapar; Play hesabı onaylanınca)
+## Play App Signing ve ilk yükleme (Kemal ya da Kol yapar)
 
 1. Play Console → **Uygulama oluştur** (bilgiler `magaza-ayarlari.md` → 4).
 2. **Test ve sürüm → Kapalı test** → kanal → **Sürüm oluştur**.
@@ -101,8 +111,8 @@ ve yalnız GitHub'a girer. Anahtar dosyasının bir kopyası Kemal'in kendi güv
    Play App Signing). Bizim anahtarımız yükleme anahtarı olarak kaydolur (ilk yüklenen paketin imzasından).
 4. `app-release.aab`'ı yükle. Play paket adını (`company.kems.dklite`) bu ilk yüklemede kilitler; sonra değişmez.
 5. Sürüm adı: `1.0.0 (1)`; sürüm notu `kapali-test.md`'de.
-6. Yüklemede Play'in olası uyarıları: "hata ayıklama sembolü yok" (yerel kod yok, yok sayılabilir), "kod
-   karartma eşleme dosyası yok" (isteğe bağlı). Bunlar engel değil. Denenmedi.
+6. Yüklemede Play'in olası uyarıları: "hata ayıklama sembolü yok" (pakette reklam eklentisinden gelen küçük bir
+   yerel kitaplık var; uyarı yok sayılabilir), "kod karartma eşleme dosyası yok" (isteğe bağlı). Bunlar engel değil. Denenmedi.
 
 Sonraki her sürümde `versionCode` bir artar (`android/app/build.gradle`); aynı numara iki kez yüklenemez.
 
@@ -110,7 +120,7 @@ Sonraki her sürümde `versionCode` bir artar (`android/app/build.gradle`); ayn�
 
 1. Eklenti `@capacitor-community/admob` 9.x `package.json`'da. "Android paketi" iş akışı `npx cap sync android` ile
    eklentiyi Android projesine bağlar (`capacitor.settings.gradle`, `capacitor.build.gradle` o adımda yeniden yazılır;
-   depodaki kopyaları bu PR'da güncellenmedi, çünkü Capacitor aracı Node 24 istiyor, ajansın bilgisayarında Node 22 var).
+   depodaki kopyaları 23 Aralık'ta güncellendi).
 2. Manifestte `com.google.android.gms.ads.APPLICATION_ID` var; değeri `android/app/build.gradle`'dan gelir:
    **mağaza paketi (`bundleRelease`) gerçek kimlik** (AdMob → Uygulamalar ekranında görünür), geliştirme (debug)
    Google'ın test uygulama kimliği. Kimlik gizli değildir.
@@ -119,15 +129,29 @@ Sonraki her sürümde `versionCode` bir artar (`android/app/build.gradle`); ayn�
    paketlediği için Play'e giden pakette gerçek kimlikler olur. Kendi telefonunda gerçek kimlikle denerken AdMob'da
    telefonu test cihazı olarak ekle (`admob-adimlari.md` → 8).
 4. Play'deki "Reklam içeriyor" ve "Reklam kimliği" beyanları ve veri güvenliği formu reklamlı hâle göre
-   (`veri-guvenligi-reklamli.md`). Reklam kimliği izni (`AD_ID`) eklentiyle gelir; paketlemede bakılır.
-5. **Denenmedi:** bu dalla Android paketi üretilmedi, telefonda reklam ve onay formu açılmadı.
+   (`veri-guvenligi-reklamli.md`). Reklam kimliği izni (`AD_ID`) eklentiyle gelir; 23 Aralık'ta pakette görüldü.
+5. Reklamlı paket üretildi (23 Aralık). **Denenmedi:** telefonda reklam ve onay formu açılmadı.
 
 ## Ne denendi, ne denenmedi
 
-- Yerelde paket üretimi **denendi** (14 Aralık, Android SDK ve Gradle bilgisayara indirildi): `./gradlew bundleRelease`
-  temiz geçti, `app-release.aab` **6,96 MB** (6.956.569 bayt). Paketin içinde deneme girişi ve `?denetim` kapısı yok
-  (paketteki oyun dosyalarında arandı). İmza yolu bir kerelik deneme anahtarıyla denendi (paket imzalandı, imza
-  doğrulandı; deneme anahtarı silindi, gerçek yükleme anahtarı değildir).
-- GitHub'daki iş akışı **çalıştırılmadı** (ana dala girmeden elle çalıştırılamaz).
-- Paket hiçbir telefonda açılmadı; ikon, açılış ekranı, tam ekran ve dikey kilit telefonda **denenmedi**.
+**23 Aralık 2026** (`ajans/android-paket-denemesi`), iş akışındaki adımların aynısı yerelde: Node 24, `npm ci`, `npm run build:magaza`,
+`npx cap sync android`, `./gradlew bundleRelease`. Reklam eklentisi, sesler ve müzik girdikten sonraki ilk paket.
+
+| Bakılan | Sonuç |
+|---|---|
+| Derleme | Hatasız |
+| Paket boyu | **15,1 MB** (15.141.714 bayt; 14 Aralık'taki reklamsız paket 6,96 MB). Telefona inen, hesapla **8,8–9,2 MB** |
+| İmza | Tek kullanımlık deneme anahtarıyla, `.p12` ve `.jks` ayrı ayrı: ikisi de doğrulandı. Anahtarlar silindi |
+| Google'ın paket aracı (bundletool) | Paketi geçerli buldu, içinden telefon kurulum dosyası üretildi |
+| Hedef Android / en düşük | API 37 / API 26 |
+| 16 KB bellek sayfası (Play'in yeni telefon şartı) | Uyumlu |
+| İzinler | `veri-guvenligi-reklamli.md` → "Paketin gerçek izinleri"; konum, kamera, mikrofon, rehber, bildirim yok |
+| Gizli deneme girişi, `?denetim` kapısı | Yok |
+| Reklam birimleri | Dört gerçek birim ve gerçek uygulama kimliği var. Oyunun kendi dosyalarında test kimliği yok; eklentinin içinde Google'ın örnek test kimlikleri sabit yazı olarak durur, oyun kullanmaz |
+| Reklam komutları | Paket küçültülürken silinmemiş (oyunun çağırdığı altı komut pakette var) |
+
+**Denenmedi:**
+- Paket hiçbir telefonda ya da sanal telefonda açılmadı (ajansın bilgisayarında sanal telefon çalışmıyor): ikon, açılış ekranı, tam
+  ekran, dikey kilit, ses, titreşim, reklam ve onay formu.
+- GitHub'daki iş akışı çalıştırılmadı.
 - Play Console'a girilmedi; ekran adları bilgiden.

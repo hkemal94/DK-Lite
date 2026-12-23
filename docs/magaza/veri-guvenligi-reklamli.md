@@ -9,7 +9,10 @@ değişmedi.
 
 **Doğrulama kaynağı:** Google'ın AdMob kütüphanesi için yazdığı sayfa ("Google Mobile Ads SDK" Play veri açıklaması):
 https://developers.google.com/admob/android/privacy/play-data-disclosure. Aşağıdaki satırlar **22 Aralık 2026'da bu
-sayfayla karşılaştırıldı** (sayfa kütüphanenin 25.6.0 sürümünü anlatıyordu). Formu doldururken sayfa açık tutulur;
+sayfayla karşılaştırıldı** (sayfa kütüphanenin 25.6.0 sürümünü anlatıyordu). **23 Aralık 2026 düzeltmesi:** pakete giren kütüphane
+bu eskisi değil, Google'ın yenisi (**GMA Next-Gen SDK**, `ads-mobile-sdk` 1.2.1); onun sayfası
+https://developers.google.com/admob/android/next-gen/privacy/play-data-disclosure. Okundu: aynı dört veri türünü sayıyor, cevaplar
+değişmedi. Sayfa da en son sürümü anlatıyor (25.6.0), paketteki 1.2.1'i ayrıca anlatmıyor. Formda **bu ikinci sayfa** açık tutulur. Formu doldururken sayfa açık tutulur;
 sayfa ile bu belge farklıysa **sayfa geçerlidir**. Kütüphanenin sürümü değişince sayfa da değişebilir.
 
 Ödüllü reklam dört yerde (Kemal, 14 Aralık 2026): 1 yardımcı, para, 1 can, hamle bitince +5 hamle; dört ayrı
@@ -61,10 +64,22 @@ reklamda da AdMob bu bilgileri alır ve form bütün ülkeler için tektir.
   Öneri: aracılık yok, yalnız AdMob.
 - AdMob'da "kullanıcı metrikleri" açılırsa ya da oyuna Firebase / analitik eklenirse form değişir
   (`admob-adimlari.md` → 2).
-- Paketleme yöntemi (Capacitor ya da başka) pakete kendi kütüphanelerini ekleyebilir; paket hazır olunca pakette hangi
-  izinlerin ve kütüphanelerin olduğuna bakılır, form son kez karşılaştırılır.
+- Eklenti ya da reklam kütüphanesi güncellenirse paketin izinlerine yeniden bakılır (bugünkü liste aşağıda).
 - Hindistan'daki 18 yaş altı kuralı Mayıs 2027'den önce yeniden bakılır; reklam kimliği kapatılırsa form değişir.
 - Gerçek parayla satış gelirse (bugün yok) "Finansal bilgi → Satın alma geçmişi" sorusu yeniden cevaplanır.
+
+## Paketin gerçek izinleri (23 Aralık 2026; üretilen paketin birleşmiş manifestinden)
+
+| İzin | Nereden | Formla ilgisi |
+|---|---|---|
+| `INTERNET`, `ACCESS_NETWORK_STATE` | oyun, reklam kütüphanesi | Reklam yüklemek; ayrı beyan yok |
+| `VIBRATE` | oyun | Titreşim; veri yok |
+| `com.google.android.gms.permission.AD_ID`, `ACCESS_ADSERVICES_AD_ID` | reklam kütüphanesi | Reklam kimliği: "Cihaz veya diğer kimlikler" ve "Reklam kimliği: Evet" |
+| `ACCESS_ADSERVICES_TOPICS`, `ACCESS_ADSERVICES_ATTRIBUTION` | reklam kütüphanesi | Android'in reklam konuları ve reklam ölçümü; AdMob'un kullanımı, yukarıdaki satırların içinde |
+| `READ_BASIC_PHONE_STATE` | reklam kütüphanesi | Bağlantı türü gibi temel bilgi; oyuncuya sorulmaz, numara okumaz |
+| `WAKE_LOCK`, `FOREGROUND_SERVICE` | reklam kütüphanesinin kullandığı arka plan işi (WorkManager) | Veri değil |
+
+Konum, kamera, mikrofon, rehber, dosya, bildirim izni **yok**. Tablodaki cevaplar bu listeyle tutuyor.
 
 ## Play Console'daki öbür reklam satırları
 
@@ -78,5 +93,5 @@ Ayrıntı ve sıra: `play-console-beyanlari.md` (B sütunu), `admob-adimlari.md`
 
 ## Ne denenmedi
 
-Play Console'a ve AdMob'a girilmedi. Reklam kodu oyunda, ama reklamlı Android paketi üretilmedi: form paketin gerçek
-izinleriyle karşılaştırılmadı, telefonda denenmedi.
+Play Console'a ve AdMob'a girilmedi. Reklamlı Android paketi üretildi ve form paketin gerçek izinleriyle
+karşılaştırıldı (23 Aralık); telefonda denenmedi.

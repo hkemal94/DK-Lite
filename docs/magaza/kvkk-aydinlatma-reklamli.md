@@ -27,7 +27,7 @@ H. Kemal Gündoğdu (Kems Company) · contact@kems.company
 
 **İşlenen kişisel veriler**
 
-DK Lite ad, e-posta, telefon numarası, kesin konum gibi kişisel veri istemez. Oyun ilerlemesi ve ayarlar yalnız
+Dondurmacı Kızlar Lite (DK Lite) ad, e-posta, telefon numarası, kesin konum gibi kişisel veri istemez. Oyun ilerlemesi ve ayarlar yalnız
 oyuncunun cihazında saklanır; veri sorumlusuna aktarılmaz ve veri sorumlusu bunlara erişmez.
 
 Google Play sürümünde oyuncu isteğe bağlı ödüllü reklam izlemeyi seçebilir (ödül: 1 yardımcı, oyun içi para, 1 can
@@ -88,7 +88,7 @@ H. Kemal Gündoğdu (Kems Company) · contact@kems.company
 
 **Personal data processed**
 
-DK Lite does not ask for personal data such as name, email, phone number or precise location. Game progress and settings
+DK Lite: Ice Cream Puzzle (DK Lite) does not ask for personal data such as name, email, phone number or precise location. Game progress and settings
 are stored only on the player's device; they are not transferred to the data controller and the data controller has no
 access to them.
 

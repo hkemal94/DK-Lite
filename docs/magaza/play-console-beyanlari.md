@@ -4,7 +4,7 @@
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 11 Aralık 2026 (`ajans/magaza-play-hazir`). Gece taslağı: Oyun Tasarımcısı.
 
 Kemal seçti (14 Aralık 2026): kapalı teste **B** girer,
- reklam ağı **AdMob**. Reklam kodu oyunda (14 Aralık, 0.81); reklamlı Android paketi henüz üretilmedi, gerçek telefonda denenmedi.
+ reklam ağı **AdMob**. Reklam kodu oyunda (14 Aralık, 0.81); reklamlı Android paketi üretildi ve denetlendi (23 Aralık), gerçek telefonda denenmedi.
 Forma **B sütunu** girilir; A sütunu geçmiş olarak durur (22 Aralık 2026'da güncellendi):
 
 - **A = reklamsız sürüm.** Web sürümü böyledir: reklam, hesap, analitik, dış istek yok.
@@ -54,7 +54,7 @@ Android 13 ve sonrasını hedefleyen uygulamada sorulur. Kemal Play Console'da d
 |---|---|---|
 | "Uygulamanız reklam kimliğini kullanıyor mu?" | **Hayır** | **Evet** (AdMob kullanır; Google'ın sayfası, 22 Aralık 2026'da okundu) |
 | Amaç (Evet denince) | Sorulmaz | **Reklam veya pazarlama**, **Analiz**, **Dolandırıcılığı önleme, güvenlik** (Google'ın sayfası üçünü de yazar). Kemal Play Console'da doğrulamalı. |
-| Pakette | Reklam kimliği izni olmamalı (paketlemede bakılır) | Paket reklam kimliği iznini taşır (AdMob kütüphanesi ekler; paketlemede bakılır) |
+| Pakette | Reklam kimliği izni olmamalı (paketlemede bakılır) | Paket reklam kimliği iznini taşır (AdMob kütüphanesi ekler; 23 Aralık'ta pakette görüldü: `AD_ID`) |
 
 ## 5. İçerik derecelendirmesi (yaş anketi)
 
@@ -129,4 +129,4 @@ ve adresi mağazada herkese açık görünür**; posta kutusu adresi kabul edilm
 
 ## Ne denenmedi
 
-Play Console'a girilmedi. Seçeneklerin Türkçe adları ve sırası bilgiden yazıldı. Reklamlı Android paketi üretilmedi, telefonda denenmedi.
+Play Console'a girilmedi. Seçeneklerin Türkçe adları ve sırası bilgiden yazıldı. Reklamlı Android paketi üretildi (23 Aralık), telefonda denenmedi.

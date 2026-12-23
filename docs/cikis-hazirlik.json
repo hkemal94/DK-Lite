@@ -61,8 +61,9 @@
    },
    "magaza-metni": {
     "durum": "taslak",
-    "kanit": "docs/magaza/aciklama-taslak.md",
-    "not": "TR ve EN ad, kısa ve uzun açıklama taslak; Kemal onaylayacak. Portekizce (Brezilya) kısa ve uzun açıklama taslak, ad \"DK Lite\" (Kemal, 15 Aralık): docs/magaza/magaza-girisi.md (#117)."
+    "kanit": "docs/magaza/magaza-girisi.md",
+    "not": "Adlar kesin (Kemal, 23 Aralık): TR \"Dondurmacı Kızlar Lite\", EN \"DK Lite: Ice Cream Puzzle\", PT \"DK Lite: Puzzle de Sorvete\". Kısa ve uzun açıklama üç dilde taslak; Kemal onaylayacak.",
+    "tarih": "2026-12-23"
    },
    "ikon": {
     "durum": "yapildi",
@@ -71,13 +72,13 @@
    "ekran-goruntuleri": {
     "durum": "taslak",
     "kanit": "docs/magaza/gorseller/README.md",
-    "not": "TR ve EN taslak; App Store görüntüleri 15 Aralık'ta tek tip Lite rozetiyle yeniden çekildi (#116). Mağazaya yüklenmedi.",
-    "tarih": "2026-12-15"
+    "not": "Google Play için TR, EN, PT altışar görüntü hazır (22 Aralık, bugünkü oyunla). Görüntülerde mağaza adı yazmıyor, yeni adla çelişki yok (23 Aralık'ta bakıldı). Play'e yüklenmedi.",
+    "tarih": "2026-12-23"
    },
    "one-cikan-gorsel": {
     "durum": "taslak",
     "kanit": "docs/magaza/one-cikan-gorsel.md",
-    "not": "Yapay zekâ taslağı; son onay Kemal'in.",
+    "not": "1024 x 500 dosya hazır; Kemal 10 Aralık'ta bu görseli seçti (yapay zekâ çizimi, yazısız). Son onay Play'e yüklerken Kemal'in; yüklenmedi.",
     "tarih": "2026-12-12"
    },
    "kategori-iletisim": {
@@ -86,14 +87,15 @@
     "not": "Kategori Bulmaca seçildi, e-posta hazır; telefon boş, Play'e girilmedi."
    },
    "ad-aramasi": {
-    "durum": "yapilmadi",
-    "kanit": "docs/magaza/aciklama-taslak.md",
-    "not": "Depodaki belgelere göre Play'de aynı ad aranmadı."
+    "durum": "taslak",
+    "kanit": "docs/magaza/magaza-girisi.md",
+    "not": "14 Aralık'ta Play'de arandı: birebir aynı ad çıkmadı, \"Ice Cream Puzzle\" sözü yaygın. Portekizce ek ve Türkiye son kontrolü Kol'da. Türk Patent'e bakılamadı.",
+    "tarih": "2026-12-23"
    },
    "veri-guvenligi": {
     "durum": "taslak",
     "kanit": "docs/magaza/veri-guvenligi-reklamli.md",
-    "not": "Reklamlı sürüm için taslak; Play'e girilmedi."
+    "not": "Reklamlı sürüm için taslak; paketin gerçek izinleriyle karşılaştırıldı, tutuyor (23 Aralık). Play'e girilmedi."
    },
    "yas-derecelendirmesi": {
     "durum": "taslak",
@@ -108,13 +110,13 @@
    "android-paketi": {
     "durum": "taslak",
     "kanit": "docs/magaza/android-paketi.md",
-    "not": "Paket iş akışı var (#111); imzalı paket denenmedi.",
-    "tarih": "2026-12-14"
+    "not": "Reklamlı paket bugünkü kodla yerelde üretildi ve denetlendi (23 Aralık): 15,1 MB, imza deneme anahtarıyla geçti, izinler belgelerle tutuyor. Kalan: Kemal'in anahtarıyla GitHub'da imzalı paket ve telefonda deneme.",
+    "tarih": "2026-12-23"
    },
    "yukleme-anahtari": {
     "durum": "yapilmadi",
     "kanit": "docs/magaza/android-paketi.md",
-    "not": "Yükleme anahtarı ve GitHub sırları girilmedi."
+    "not": "Yükleme anahtarı ve dört GitHub sırrı girilmedi. Kemal girer; .jks ve .p12 ikisi de çalışıyor (23 Aralık'ta denendi)."
    },
    "play-uygulama": {
     "durum": "yapilmadi",
@@ -299,7 +301,7 @@
      "id": "pt",
      "ad": "Portekizce (Brezilya)",
      "durum": "var",
-     "not": "15 Aralık 2026 (ajans/dil-portekizce; tasarım belgesi 0.84): src/ceviri/pt.ts PT sözlüğü, hukuki metinlerin pt sürümü, mağaza metni docs/magaza/magaza-girisi.md. Çeviri denetimi Portekizceyi de denetler, eksikse derleme durur. Taslak: anadili Portekizce olan biri okumadı; mağaza adı \"DK Lite\" (Kemal, 15 Aralık). 22 Aralık 2026 (ajans/portekizce-kontrol; 1.00): satır satır ikinci kontrol yapıldı, tekil/çoğul ve tarih yazımı düzeldi"
+     "not": "15 Aralık 2026 (ajans/dil-portekizce; tasarım belgesi 0.84): src/ceviri/pt.ts PT sözlüğü, hukuki metinlerin pt sürümü, mağaza metni docs/magaza/magaza-girisi.md. Çeviri denetimi Portekizceyi de denetler, eksikse derleme durur. Taslak: anadili Portekizce olan biri okumadı; mağaza adı \"DK Lite: Puzzle de Sorvete\" (Kemal, 23 Aralık). 22 Aralık 2026 (ajans/portekizce-kontrol; 1.00): satır satır ikinci kontrol yapıldı, tekil/çoğul ve tarih yazımı düzeldi"
     }
    ]
   },

@@ -18,7 +18,7 @@ TASLAK · hukuki kontrol bekliyor
 
 **Kapsam**
 
-Bu koşullar Kems Company'nin DK Lite oyununun kullanımı için geçerlidir. Oyunu oynayan bu koşulları kabul etmiş sayılır.
+Bu koşullar Kems Company'nin Dondurmacı Kızlar Lite (DK Lite) oyununun kullanımı için geçerlidir. Oyunu oynayan bu koşulları kabul etmiş sayılır.
 
 **Oyun içi para ve ürünler**
 
@@ -68,7 +68,7 @@ DRAFT · awaiting legal review
 
 **Scope**
 
-These terms apply to the use of DK Lite, a game by Kems Company. By playing the game you accept these terms.
+These terms apply to the use of DK Lite: Ice Cream Puzzle (DK Lite), a game by Kems Company. By playing the game you accept these terms.
 
 **In-game money and items**
 
