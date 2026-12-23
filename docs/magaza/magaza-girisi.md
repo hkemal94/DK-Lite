@@ -1,6 +1,6 @@
 # Google Play · Mağaza girişi paketi (tek yer)
 
-**TASLAK · Kemal onaylayacak.** Play Console'a hiçbir şey girilmedi; yükleyen Kol ya da Kemal.
+**TASLAK · Kemal onaylayacak.** Play Console'da yalnız uygulama oluşturuldu (23 Aralık 2026), başka alan girilmedi; yükleyen Kol ya da Kemal.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026 (`ajans/play-paketi`).
 
 Bu dosya Play'in "Ana mağaza girişi" ve ilgili alanlar için gereken her şeyi bir yerde toplar. Kararlar: mağaza

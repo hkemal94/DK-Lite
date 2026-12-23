@@ -1,6 +1,6 @@
 # DK Lite · Google Play · Kemal seçince ne yapılır
 
-**TASLAK · Kemal onaylayacak.** Play Console'a hiçbir şey girilmedi; her adımı Kemal kendi hesabından yapar.
+**TASLAK · Kemal onaylayacak.** Play Console'da yalnız uygulama oluşturuldu (23 Aralık 2026), başka alan girilmedi; her adımı Kemal kendi hesabından yapar.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 11 Aralık 2026 (`ajans/magaza-play-hazir`).
 
 Bu klasörde Google Play'e girilecek her metin hazır. Kemal iki seçimi 14 Aralık 2026'da yaptı: **B** (ödüllü reklamlı) ve
