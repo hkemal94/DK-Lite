@@ -67,7 +67,9 @@
    },
    "ikon": {
     "durum": "yapildi",
-    "kanit": "docs/magaza/gorseller/google-play-ikon-512/ikon-512.png"
+    "kanit": "docs/magaza/gorseller/ikon-512.png",
+    "not": "Göz kırpan Ada, sarı zemin (Kemal onayladı, 23 Aralık). Web, Play ve Android aynı.",
+    "tarih": "2026-12-23"
    },
    "ekran-goruntuleri": {
     "durum": "taslak",
@@ -110,7 +112,7 @@
    "android-paketi": {
     "durum": "yapildi",
     "kanit": "https://github.com/hkemal94/DK-Lite/actions/runs/51303152704",
-    "not": "GitHub'daki \"Android paketi\" 3. çalıştırmada imzalı paketi üretti. Telefonda henüz açılmadı. Sıradaki: Play'de iç teste yükleme.",
+    "not": "GitHub'daki \"Android paketi\" 3. çalıştırmada imzalı paketi üretti (1.0.0, eski ikon). Yeni ikonlu 1.0.1 (sürüm kodu 2) birleşince yeniden üretilir. Telefonda henüz açılmadı.",
     "tarih": "2026-12-23"
    },
    "yukleme-anahtari": {
@@ -370,7 +372,7 @@
      "id": "ikon",
      "ad": "İkon",
      "durum": "var",
-     "not": "public/ikon/ (1024, 512, 192, apple-touch, 32, 16, favicon.ico), araclar/ikon-boyutlari.py"
+     "not": "Göz kırpan Ada, sarı zemin (Kemal, 23 Aralık 2026; tasarım belgesi 1.13). public/ikon/ (1024, 512, 192, apple-touch, 32, 16, favicon.ico), Play docs/magaza/gorseller/ikon-512.png, Android mipmap; hepsi araclar/ikon-uret.py"
     },
     {
      "id": "destekEposta",

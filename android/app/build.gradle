@@ -14,8 +14,8 @@ android {
         applicationId "company.kems.dklite"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0.0"
+        versionCode 2
+        versionName "1.0.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         // AdMob uygulama kimliği (AndroidManifest.xml). Geliştirmede Google'ın test uygulama kimliği;
         // gerçek kimlik yalnız mağaza paketinde (aşağıda release). docs/magaza/admob-adimlari.md

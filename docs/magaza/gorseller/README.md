@@ -20,7 +20,10 @@ Not: mağazaların istediği ölçüler zamanla değişebilir; yüklemeden önce
 
 **14 Aralık 2026:** `google-play-1080x1920` güncel oyunla yeniden çekildi, 6 görüntü (giriş, oyun, bölümler, Günlük
 Bölüm, Mağaza, Albüm); liste `../magaza-girisi.md` → "Ekran görüntüleri". Play ikonu (512, kenarsız):
-`google-play-ikon-512/ikon-512.png`. App Store klasörleri değişmedi.
+`ikon-512.png` (23 Aralık'a kadar ayrı klasördeydi). App Store klasörleri değişmedi.
+
+**23 Aralık 2026** (`ajans/yeni-ikon`): Play ikonu değişti: göz kırpan Ada, sarı zemin (`ikon-512.png`; `araclar/ikon-uret.py`). "Lite"
+rozeti yok. Ekran görüntüleri değişmedi (simge görünmüyor).
 
 **16 Aralık 2026** (`ajans/lite-rozeti-sari-simge`): Play ikonu yeniden üretildi: zemin koyu mor `#4E2470`, rozet marka
 kitinin sarı "Lite" rozeti, simgenin 1/3'ü (`araclar/ikon-uret.py`). Ekran görüntüleri değişmedi (rozet zaten sarı).

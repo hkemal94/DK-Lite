@@ -30,6 +30,15 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.13 Yeni uygulama simgesi: göz kırpan Ada (Kemal, 23 Aralık 2026; öneri, `ajans/yeni-ikon`)
+
+- **Simge:** elinde külah tutan, göz kırpan Ada; sarı zemin. Çizimi Kemal onayladı (Google Flow, "Sürüm 5"), çizime dokunulmadı. Web, Google Play ve Android'de aynı simge. 0.89 ve 0.90'daki külahlı mor simgenin yerine geçer.
+- **"Lite" rozeti simgede yok** (0.89'daki "simgede büyük rozet" ve 0.90'daki "küçük boyda sarı şerit" kuralı kalktı). Giriş ekranındaki logoda rozet aynen durur (0.85).
+- **Android:** görselin tamamı telefonun gösterdiği alana oturur; daire, yuvarlak kare ve damla kesimde külah, kep ve at kuyruğu içeride kalır. Zemin dışa doğru aynı sarıyla uzar (arka plan `#FCC566`).
+- **Telefonun açılış ekranı değişmedi:** mor zeminde külahlı logo. Eskiden simgenin katmanını kullanıyordu; artık kendi dosyası var (`drawable-*/acilis_simgesi.png`).
+- **Sürüm:** Android paketi 1.0.1 (versionCode 2). Oyunun Hakkında ekranındaki "1.0" değişmedi.
+- Kaynak `araclar/ikon-kaynak/onayli-ikon-23-aralik-2000.png`; bütün boylar `python3 araclar/ikon-uret.py`. Önizleme: `docs/ekran/ikon/yeni-ikon-onizleme.png`. Gerçek telefonda denenmedi.
+
 ### 1.12 Mağaza adları kesin; reklamlı Android paketi denendi (Kemal, 23 Aralık 2026; öneri, `ajans/android-paket-denemesi`)
 
 - **Mağaza adları** (Kemal, 23 Aralık 2026; 0.71'deki taslağın ve 1.00'daki Portekizce adın yerine geçer): Türkçe **Dondurmacı Kızlar Lite** (22 harf), İngilizce **DK Lite: Ice Cream Puzzle** (25), Portekizce **DK Lite: Puzzle de Sorvete** (26); sınır 30. Play'de varsayılan dil Türkçe.
@@ -221,17 +230,21 @@ Ajan Kolu'nun web denemesi (16 Aralık, masaüstü Chrome, https://hkemal94.gith
 
 ### 0.90 Küçük sekme simgesinde "Lite" şeridi; Android ön katmanında çerçeve yok (Kemal, 16 Aralık 2026; öneri, `ajans/lite-rozeti-kucuk-boy-android`)
 
+*(23 Aralık 2026'da simge değişti: 1.13.)*
+
 - Kemal (16 Aralık): 16 ve 32 px sekme simgelerinde rozet kaybolmasın; külaha biraz daha yaklaşsın, gerekirse sarı şerit gibi olsun, o boyda "Lite" olduğu belli olsun. **Uygulandı:** `ikon-16`, `ikon-32` ve `favicon.ico`'nun 16 ve 32'lik hâllerinde küçültülmüş rozet yerine sade sarı şerit: kitteki rozetin sarısı `#FFC928` ve aynı "Lite" yazı yolu (koyu mor `#4E2470`), doğrudan o boyda çizilir. 32 px'te şerit 21 × 10 px, ince koyu mor kenarlı; 16 px'te 14 × 6 px, kenarsız (kenar o boyda yazıyı yer). İkisinde de şerit eski rozetten büyük ve külahın ucuna daha yakın. `favicon.ico`'nun 48'lik hâli ve 192 px ve üstü boylar değişmedi (normal rozet). 0.89'daki "16 px'ten küçük yazıda rozet konmaz" notu yerine bu geçerli.
 - Kemal (16 Aralık): Android ön katmanında altın çerçeve çizgisi olmasın; kare ve web simgelerinde kalsın. **Uygulandı:** uyarlanabilir simgenin ön katmanında (`mipmap-*/ic_launcher_foreground`, telefonun maskesiyle daire, yuvarlak köşe ya da başka biçimde kesilen simge) çift altın çerçeve yok; çizgilerin yeri çevresindeki mor zeminle dolduruldu, logo, külah, ışık ve rozet aynı. Aynı daire maske sorunu olduğu için eski Android'in yuvarlak simgesinde (`ic_launcher_round`) de çerçeve kalktı. Kare Android simgesi (`ic_launcher`), web simgeleri, Google Play ve App Store ikonu ve eski Android açılış ekranı çerçeveli kaldı. Betik: `araclar/ikon-uret.py`.
 - Önce ve sonra: `docs/ekran/lite-rozeti-sari/kucuk-boylar-v2.png`, `android-telefonda-maske-v2.png`. Bilgisayarda üretildi; gerçek telefonda ve tarayıcı sekmesinde denenmedi.
 
 ### 0.89 "Lite" rozeti her yerde sarı; uygulama simgesi koyu mor, büyük rozetli (Kemal, 15 Aralık 2026; öneri, `ajans/lite-rozeti-sari-simge`)
 
+*(23 Aralık 2026'da simge değişti, rozet simgeden kalktı: 1.13.)*
+
 - Kemal: "DK Lite 'Lite' rozeti her yerde SARI hâliyle olmalı (Android yuvarlak ikondaki kesilme dahil)." Simgede rozet olsun ama büyük (simge genişliğinin yaklaşık üçte biri); simgenin arka rengi paletteki koyu mor `#4E2470` (önceki `#5A2A7F` yerine).
 - **Rozet:** simgedeki eski eğik, kabartmalı etiket kalktı; yerine marka kitinin tek kaynağındaki sarı rozet (`dk-lite_lite-rozeti.svg`, sarı `#FFC928`, koyu mor yazı ve kenar, Poppins Bold), simge genişliğinin 1/3'ü. Giriş ekranındaki rozet zaten bu hâldeydi (0.85), değişmedi.
 - **Simge:** çizim yeniden yapılmadı, birleştirildi: 30 Kasım'da onaylanan simgenin mor zemini koyulaştı (kenarı `#4E2470`), ışık, çift sarı çerçeve ve külahlı logo aynı kaldı; eski rozetin yeri çevresindeki zeminle dolduruldu, kit rozeti kondu. Betik: `araclar/ikon-uret.py` (kaynaklar `araclar/ikon-kaynak/`).
 - **Yer:** web, App Store, Google Play ve kare Android simgesinde rozet eski yerinde (sağ alt). Android'in yuvarlak simgesinde ve uyarlanabilir simgenin ön katmanında rozet biraz içeride (ortası simgenin %69'u sağa, %74,5'i aşağı): daire maskede kesilmez. Ön katmanda simge 70 dp (108 dp katmanda); rozetin en uzak noktası merkezden 31,7 dp, Android'in her maskede gösterdiği 66 dp'lik dairenin (yarıçap 33 dp) içinde.
-- Değişen dosyalar: `public/ikon/*` (1024, 512, 192, 32, 16, favicon, apple-touch), `docs/magaza/gorseller/google-play-ikon-512/ikon-512.png` (köşeler `#4E2470` ile dolu), Android `mipmap-*/ic_launcher`, `ic_launcher_round`, `ic_launcher_foreground`, arka katman rengi `values/ic_launcher_background.xml` (`#4E2470`) ve eski Android açılış ekranı `drawable*/splash.png`. Küçük boylarda (16 ve 32 px site simgesi) de rozet var; kitteki "16 px'ten küçük yazıda rozet konmaz" önerisi onaylı olmadığı için uygulanmadı.
+- Değişen dosyalar: `public/ikon/*` (1024, 512, 192, 32, 16, favicon, apple-touch), `docs/magaza/gorseller/ikon-512.png` (o gün `google-play-ikon-512/` klasöründeydi) (köşeler `#4E2470` ile dolu), Android `mipmap-*/ic_launcher`, `ic_launcher_round`, `ic_launcher_foreground`, arka katman rengi `values/ic_launcher_background.xml` (`#4E2470`) ve eski Android açılış ekranı `drawable*/splash.png`. Küçük boylarda (16 ve 32 px site simgesi) de rozet var; kitteki "16 px'ten küçük yazıda rozet konmaz" önerisi onaylı olmadığı için uygulanmadı.
 - Önce ve sonra: `docs/ekran/lite-rozeti-sari/`. Gerçek telefonda denenmedi.
 
 ### 0.88 Giriş ekranında alt pay da mor (Kemal, 16 Aralık 2026; öneri, `ajans/giris-alt-pay-mor`)

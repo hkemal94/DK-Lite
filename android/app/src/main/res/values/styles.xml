@@ -15,12 +15,12 @@
         <item name="android:windowBackground">@color/dkAcilisZemini</item>
     </style>
 
-    <!-- Açılış ekranı: mor zemin, ortada oyunun ikonu.
-         Android 12 ve sonrası zemin rengi + ikon; daha eskisi drawable*/splash.png. -->
+    <!-- Açılış ekranı: mor zemin, ortada oyunun külahlı logosu (uygulama simgesinden ayrı; 23 Aralık 2026).
+         Android 12 ve sonrası zemin rengi + drawable-*/acilis_simgesi.png; daha eskisi drawable*/splash.png. -->
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="android:background">@drawable/splash</item>
         <item name="windowSplashScreenBackground">@color/dkAcilisZemini</item>
-        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/acilis_simgesi</item>
         <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
     </style>
 </resources>

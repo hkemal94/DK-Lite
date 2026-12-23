@@ -17,7 +17,7 @@ güncellendi; eski dosya geçmiş olarak duruyor, **Play'e bu dosyadakiler giril
 | Uygulama adı (PT-BR) | 30 | **DK Lite: Puzzle de Sorvete** (26) | **Kesin** (Kemal, 23 Aralık 2026). Portekizce ek için Play araması Kol'da |
 | Kısa açıklama TR / EN / PT-BR | 80 | Aşağıda (78 / 78 / 72) | Hazır, onay bekliyor (22 Aralık'ta oyunla karşılaştırıldı) |
 | Uzun açıklama TR / EN / PT-BR | 4000 | Aşağıda (sayılar tabloda) | Hazır, onay bekliyor (22 Aralık'ta oyunla karşılaştırıldı, düzeltildi) |
-| Uygulama simgesi | 512 × 512, 32-bit PNG, kenarsız | `gorseller/google-play-ikon-512/ikon-512.png` | Hazır (köşeler mor dolduruldu; Play kendi yuvarlar) |
+| Uygulama simgesi | 512 × 512, 32-bit PNG, kenarsız | `gorseller/ikon-512.png` | Hazır: göz kırpan Ada, sarı zemin (Kemal, 23 Aralık 2026); 408 KB, saydam yer yok, köşeleri Play yuvarlar |
 | Öne çıkan görsel | 1024 × 500, JPEG ya da 24-bit PNG | `gorseller/google-play-one-cikan-1024x500.jpg` | Hazır (Kemal 10 Aralık'ta seçti; yazısız) |
 | Telefon ekran görüntüleri TR | 2–8, 9:16 | `gorseller/google-play-1080x1920/tr/` (6) | Hazır (22 Aralık'ta bugünkü oyunla yeniden çekildi) |
 | Telefon ekran görüntüleri EN | 2–8, 9:16 | `gorseller/google-play-1080x1920/en/` (6) | Hazır (22 Aralık'ta yeniden çekildi) |
