@@ -1,11 +1,14 @@
-# Google Play için Android paketini (.aab) üretir. Elle çalışır:
+# Google Play için imzalı Android paketini (.aab) üretir. Elle çalışır:
 # GitHub → Actions → "Android paketi" → "Run workflow".
 # Ayrıntı: docs/magaza/android-paketi.md
 #
+# Kapı (Kemal, 24 Aralık 2026: hiçbir oyun paketi emülatör denemesinden geçmeden imzalanmaz): önce "Açılış denemesi" paketi
+# imzasız üretir, içini denetler, Android 13–16'da dener. Hepsi yeşilse son iş AYNI paketi, yeniden derlemeden imzalar. Biri
+# kırmızı ya da iptalse imza işi hiç çalışmaz. Bunu atlatan bir ayar yoktur ve eklenmez.
+#
 # İmza: Play'e yüklenen paket "yükleme anahtarı" ile imzalanır (Play App Signing).
-# Anahtar ve parolalar depoda yok; GitHub Secrets'tan okunur:
+# Anahtar ve parolalar depoda yok; GitHub Secrets'tan okunur ve yalnız son iş görür:
 #   UPLOAD_KEYSTORE_BASE64, UPLOAD_KEYSTORE_PASSWORD, UPLOAD_KEY_ALIAS, UPLOAD_KEY_PASSWORD
-# Bu dört sır yoksa paket imzasız üretilir ve özet bunu açıkça yazar (imzasız paket Play'e yüklenemez).
 name: Android paketi
 
 on:
@@ -15,91 +18,68 @@ permissions:
   contents: read
 
 jobs:
-  paketle:
+  deneme:
+    name: Deneme
+    uses: ./.github/workflows/acilis-denemesi.yml
+
+  imza:
+    name: İmzala
+    needs: deneme
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-node@v7
-        with:
-          # Capacitor 9 Node 24 ister.
-          node-version: 24
-          cache: npm
-
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
 
-      # Android SDK, GitHub'ın bilgisayarında hazır gelir (ANDROID_HOME). Yalnız lisanslar kabul edilir; eksik
-      # sürüm olursa Gradle kendisi indirir (android/variables.gradle). Dışarıdan hazır eylem kullanılmaz: bu
-      # işte imza sırları var. (`< <(yes)`: `yes | …` borusu pipefail'de işi yanlışlıkla durdurur.)
-      - name: Android SDK
-        shell: bash
+      - uses: actions/download-artifact@v7
+        with:
+          name: deneme-paketi
+
+      - name: Denenen paketle aynı mı
+        env:
+          DENENEN: ${{ needs.deneme.outputs.sha256 }}
         run: |
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses < <(yes 2>/dev/null) > /dev/null
-          ls "$ANDROID_HOME/licenses" "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools" || true
+          test -n "$DENENEN"
+          echo "$DENENEN  deneme-imzasiz.aab" | sha256sum -c
 
-      - name: Bağımlılıklar
-        run: npm ci
-
-      # Mağaza derlemesi: gizli deneme girişi ve ?denetim kapısı yok (derlemenin sonunda denetlenir).
-      - name: Mağaza derlemesi
-        run: npm run build:magaza
-
-      - name: Web dosyalarını Android projesine kopyala
-        run: npx cap sync android
-
-      - name: Yükleme anahtarını hazırla (sırlar varsa)
-        id: anahtar
+      - name: İmzala
         env:
           UPLOAD_KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
-          UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
-          UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
-          UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+          PAROLA: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
+          ANAHTAR: ${{ secrets.UPLOAD_KEY_ALIAS }}
+          ANAHTAR_PAROLASI: ${{ secrets.UPLOAD_KEY_PASSWORD }}
         run: |
-          if [ -n "$UPLOAD_KEYSTORE_BASE64" ] && [ -n "$UPLOAD_KEYSTORE_PASSWORD" ] && [ -n "$UPLOAD_KEY_ALIAS" ] && [ -n "$UPLOAD_KEY_PASSWORD" ]; then
-            echo "$UPLOAD_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/yukleme-anahtari.jks"
-            echo "imzali=evet" >> "$GITHUB_OUTPUT"
-          else
-            echo "imzali=hayir" >> "$GITHUB_OUTPUT"
-            echo "::warning::Yükleme anahtarı sırları yok: paket İMZASIZ üretilecek ve Play'e yüklenemez (docs/magaza/android-paketi.md → 'Yükleme anahtarı')."
+          if [ -z "$UPLOAD_KEYSTORE_BASE64" ] || [ -z "$PAROLA" ] || [ -z "$ANAHTAR" ] || [ -z "$ANAHTAR_PAROLASI" ]; then
+            echo "::error::Yükleme anahtarı sırları eksik (docs/magaza/android-paketi.md → 'Yükleme anahtarı')."
+            exit 1
           fi
+          trap 'rm -f "$RUNNER_TEMP/yukleme.jks"' EXIT
+          echo "$UPLOAD_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/yukleme.jks"
+          cp deneme-imzasiz.aab app-release.aab
+          jarsigner -keystore "$RUNNER_TEMP/yukleme.jks" -storepass:env PAROLA -keypass:env ANAHTAR_PAROLASI \
+            -sigalg SHA256withRSA -digestalg SHA-256 app-release.aab "$ANAHTAR" > /dev/null
+          jarsigner -verify app-release.aab | grep -q "jar verified"
 
-      - name: Paketi üret (bundleRelease)
-        working-directory: android
-        env:
-          DKLITE_UPLOAD_STORE_FILE: ${{ steps.anahtar.outputs.imzali == 'evet' && format('{0}/yukleme-anahtari.jks', runner.temp) || '' }}
-          DKLITE_UPLOAD_STORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
-          DKLITE_UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
-          DKLITE_UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+      - name: İmza dışında hiçbir şey değişmedi mi
         run: |
-          chmod +x gradlew
-          ./gradlew bundleRelease --no-daemon
-
-      - name: Anahtar dosyasını sil
-        if: always()
-        run: rm -f "$RUNNER_TEMP/yukleme-anahtari.jks"
+          liste() { unzip -Z1 "$1" | grep -v '^META-INF/' | sort | while read -r y; do echo "$(unzip -p "$1" "$y" | sha256sum | cut -d' ' -f1) $y"; done; }
+          diff <(liste deneme-imzasiz.aab) <(liste app-release.aab)
 
       - name: Özet
         run: |
-          AAB=android/app/build/outputs/bundle/release/app-release.aab
-          BOYUT=$(du -h "$AAB" | cut -f1)
-          if [ "${{ steps.anahtar.outputs.imzali }}" = "evet" ]; then
-            DURUM="İmzalı (yükleme anahtarı). Play Console'a yüklenebilir."
-          else
-            DURUM="İMZASIZ. Play Console'a yüklenemez; önce yükleme anahtarı sırlarını ekle."
-          fi
           {
             echo "## DK Lite Android paketi"
             echo ""
             echo "- Dosya: dk-lite-play (indirilen zip'in içinde app-release.aab)"
-            echo "- Boyut: $BOYUT"
-            echo "- İmza: $DURUM"
+            echo "- Boyut: $(du -h app-release.aab | cut -f1)"
+            echo "- İmza: İmzalı (yükleme anahtarı). Play Console'a yüklenebilir."
+            echo "- Denenen imzasız paket (SHA-256): \`$(sha256sum deneme-imzasiz.aab | cut -d' ' -f1)\`"
+            echo "- İmzalı paket (SHA-256): \`$(sha256sum app-release.aab | cut -d' ' -f1)\`; içi denenenle aynı"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v7
         with:
           name: dk-lite-play
-          path: android/app/build/outputs/bundle/release/app-release.aab
+          path: app-release.aab
           if-no-files-found: error

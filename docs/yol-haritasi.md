@@ -1,7 +1,7 @@
 # DK Lite · Yol haritası
 
-**Kısaca:** Google Play'de kapalı test sürüyor: 1.0.2 sürümü 24 Aralık'ta 25 testçiye açıldı; 14 gün 6 Ocak 2027'de doluyor.  
-**Sırada:** Yeni mağaza yazısı ve görüntüleri Play'e girilecek, birleşen değişikliklerle sıradaki paket hazırlanacak; hukukçu metinleri okuyacak, 6 Ocak'tan sonra herkese açma başvurusu yapılacak.
+**Kısaca:** Google Play'deki test sürümleri (1.0.1, 1.0.2) telefonda açılışta çöküyor; nedeni bulundu, düzeltilmiş 1.0.3 hazır.  
+**Sırada:** 1.0.3'ü testçilere göndermek; yeni mağaza yazısı ve görüntüleri Play'e girilecek; hukukçu metinleri okuyacak; 6 Ocak'tan sonra herkese açma başvurusu.
 
 Yazan: Oyun Şefi (Kems Ajans). Onay Kemal'in. KKM'nin oyun sayfası bu
 dosyayı okur. Kararların ayrıntısı tasarım belgesinde: `docs/tasarim-belgesi.md`.
@@ -16,6 +16,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 24 Aralık (öneri; `ajans/acilis-cokmesi`; tasarım belgesi 1.21): **Açılış çökmesi düzeltildi, sürüm 1.0.3 (4).** Testçilere giden 1.0.1 ve 1.0.2 açılır açılmaz kapanıyordu: paketi küçülten araç, reklam kütüphanesinin açılışta kurduğu bir parçayı siliyordu. Kemal'in kalıcı kuralı: hiçbir paket emülatör denemesinden (Android 13–16; açılış, uçak modu, reklam ve ödül) geçmeden imzalanmaz. #162–#165'teki işler de bu pakette. Birleşince Kol yükler; önce AdMob test moduna 1.0.3 eklenir. Herkese açılan sürüm 1.0.4 olur.
 - 24 Aralık (öneri; `ajans/durum-24-aralik`; yalnız belge): **1.0.2 (3) Google'dan geçti, testçilerde.** Birleşen ama testçilerde olmayan işler sıradaki pakette: reklamdan önce soru, eski telefon uyarısı, günde 5 ödül ve iki kat fiyat, kişiselleştirilmiş reklam yok, yeni kar tanesi. Yayın listesi ve mağaza belgeleri bugüne getirildi; oyunda değişen yok.
 - 24 Aralık (öneri; `ajans/kar-tanesi`; tasarım belgesi 1.20): **Kar tanesi artık ok gibi değil** (Kemal). Altı eş kollu, dallı yeni çizim; Etkinlik düğmesi ve penceresi, Mağaza → Kış ve kış zeminlerinde aynı çizim. Gerçek telefonda denenmedi.
 - 24 Aralık (öneri; `ajans/kemal-24-aralik`; tasarım belgesi 1.19): **Kemal'in 24 Aralık kararları.** Reklamla yardımcı, para ve can günde 5'er. Mağaza fiyatları iki katı (yardımcı 200, can 180, tema 1000, kostüm 1600). Kişiselleştirilmiş reklam hiçbir ülkede istenmez; Türkiye'deki "Reklam tercihin" penceresi kalktı, Google'ın Avrupa formu duruyor. Gizlilik ve KVKK metinleri buna göre (taslak). Mağaza yazısı onaylı, içinde bölüm sayısı yok. Kalan: Kol yeni yazıyı Play'e girer; Mağaza ekran görüntüsü yeniden çekilir. Gerçek telefonda denenmedi.
