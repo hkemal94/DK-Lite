@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "vite --host",
     "denetimler": "node araclar/ayar-denetimi.mjs && node araclar/etiket-denetimi.mjs && node araclar/ceviri-denetimi.mjs && node araclar/isaret-denetimi.mjs && node araclar/reklam-kurali-denetimi.mjs && node araclar/muzik-denetimi.mjs && node araclar/hukuki-sayfalari.mjs --denetle && tsc --noEmit",
-    "build": "npm run denetimler && vite build && node araclar/reklam-denetimi.mjs web",
-    "build:magaza": "npm run denetimler && vite build --mode magaza && node araclar/deneme-denetimi.mjs && node araclar/reklam-denetimi.mjs magaza",
+    "build": "npm run denetimler && vite build && node araclar/paket-denetimi.mjs && node araclar/reklam-denetimi.mjs web",
+    "build:magaza": "npm run denetimler && vite build --mode magaza && node araclar/paket-denetimi.mjs && node araclar/deneme-denetimi.mjs && node araclar/reklam-denetimi.mjs magaza",
     "ayar-denetimi": "node araclar/ayar-denetimi.mjs",
     "etiket-denetimi": "node araclar/etiket-denetimi.mjs",
     "preview": "vite preview --host",
@@ -15,6 +15,7 @@
     "isaret-denetimi": "node araclar/isaret-denetimi.mjs --ayrinti",
     "hukuki-sayfalari": "node araclar/hukuki-sayfalari.mjs",
     "reklam-denetimi": "node araclar/reklam-denetimi.mjs",
+    "paket-denetimi": "node araclar/paket-denetimi.mjs",
     "reklam-kurali-denetimi": "node araclar/reklam-kurali-denetimi.mjs"
   },
   "devDependencies": {

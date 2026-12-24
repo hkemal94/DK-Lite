@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DK Lite</title>
+    <!-- Tarayıcısı oyunu açamayacak kadar eski telefonda çıkar (index.html yollar). Eski yazımla kalmalı: yeni
+         JavaScript ve CSS kullanma. Dil: oyunda seçilen, yoksa telefonun dili. -->
+    <style>
+      body { margin: 0; background: #7a3fa8; font-family: sans-serif; color: #4b2170; }
+      div { max-width: 300px; margin: 90px auto 0; padding: 24px 20px; background: #fff7ea; border: 3px solid #5a3a22; border-radius: 22px; text-align: center; }
+      h1 { margin: 0 0 12px; font-size: 21px; }
+      p { margin: 0; font-size: 16px; line-height: 1.5; }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1 id="baslik">Tarayıcını güncelle</h1>
+      <p id="yazi">Oyun bu tarayıcıda açılamıyor. Tarayıcını güncelle, sonra oyunu yeniden aç.</p>
+    </div>
+    <script>
+      var METIN = {
+        tr: ['Tarayıcını güncelle', 'Oyun bu tarayıcıda açılamıyor. Tarayıcını güncelle, sonra oyunu yeniden aç.', 'Oyun bu telefonda açılamıyor. Google Play\'den Chrome\'u ve Android System WebView\'u güncelle, sonra oyunu yeniden aç.'],
+        en: ['Update your browser', 'The game can\'t open in this browser. Update your browser, then open the game again.', 'The game can\'t open on this phone. Update Chrome and Android System WebView on Google Play, then open the game again.'],
+        pt: ['Atualize o navegador', 'O jogo não abre neste navegador. Atualize o navegador e abra o jogo de novo.', 'O jogo não abre neste celular. Atualize o Chrome e o Android System WebView no Google Play e abra o jogo de novo.']
+      };
+      var dil = null;
+      try { dil = localStorage.getItem('dk-lite-dil'); } catch (e) {}
+      if (!METIN[dil]) dil = String(navigator.language || '').slice(0, 2).toLowerCase();
+      if (!METIN[dil]) dil = 'en';
+      document.documentElement.lang = dil;
+      document.getElementById('baslik').textContent = METIN[dil][0];
+      document.getElementById('yazi').textContent = METIN[dil][/Android/.test(navigator.userAgent) ? 2 : 1];
+    </script>
+  </body>
+</html>

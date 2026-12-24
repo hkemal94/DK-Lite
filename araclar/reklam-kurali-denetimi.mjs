@@ -17,6 +17,7 @@ const hatalar = [];
 
 const TAKLIT = {
   '@capacitor/core': 'export const Capacitor = { isNativePlatform: () => true }; export const registerPlugin = () => ({});',
+  '@capacitor/app': 'export const App = { addListener: async () => ({ remove: async () => {} }) };',
   '@capacitor-community/admob': `
     const g = globalThis.TAKLIT;
     export const AdMob = {
@@ -25,10 +26,10 @@ const TAKLIT = {
       showPrivacyOptionsForm: async () => { g.form++; },
       initialize: async () => {},
       prepareRewardVideoAd: async (o) => { g.istekler.push(o); },
-      addListener: async (ad, fn) => { g.dinleyen = fn; return { remove: async () => { g.dinleyen = null; } }; },
+      addListener: async (ad, fn) => { if (ad !== 'onRewardedVideoAdDismissed') return { remove: async () => {} }; g.dinleyen = fn; return { remove: async () => { g.dinleyen = null; } }; },
       showRewardVideoAd: async () => { g.gosterilen++; if (g.yaridaKapat) throw new Error('yarıda kapandı'); },
     };
-    export const RewardAdPluginEvents = { Dismissed: 'onRewardedVideoAdDismissed' };
+    export const RewardAdPluginEvents = { Dismissed: 'onRewardedVideoAdDismissed', Showed: 'onRewardedVideoAdShowed' };
     export const AdmobConsentStatus = { REQUIRED: 'REQUIRED' };
     export const MaxAdContentRating = { ParentalGuidance: 'ParentalGuidance' };`,
 };
@@ -73,7 +74,7 @@ try {
   for (const [i, [ad, dilim, dil, bilgi, onay, beklenen]] of DURUMLAR.entries()) {
     const kayit = new Map(onay ? [['dk-lite-reklam-onayi-tr', onay]] : []);
     const g = (globalThis.TAKLIT = { bilgi, formSonucu: AVRUPA_CEVAPLI, internetYok: bilgi === null, istekler: [], form: 0, gosterilen: 0, sonra: [] });
-    globalThis.window = { localStorage: { getItem: (k) => kayit.get(k) ?? null, setItem: (k, v) => void kayit.set(k, v) }, setTimeout: (is) => g.sonra.push(is) };
+    globalThis.window = { localStorage: { getItem: (k) => kayit.get(k) ?? null, setItem: (k, v) => void kayit.set(k, v) }, setTimeout: (is) => g.sonra.push(is), clearTimeout: () => {} };
     Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { language: dil, languages: [dil] } });
     Intl.DateTimeFormat = () => ({ resolvedOptions: () => ({ timeZone: dilim }) });
     const m = await import(`${paket}?${i}`);

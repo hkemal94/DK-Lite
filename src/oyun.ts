@@ -5343,6 +5343,7 @@ function odulDugmesi(id: string, yazi: string, tur: OdulTuru, ver: () => void): 
   const d = document.createElement('button');
   d.className = 'dugme yesil odul-reklam';
   d.id = id;
+  if (TELEFONDA) d.classList.add('reklamli-dugme');
   d.innerHTML = TELEFONDA
     ? `<span class="reklam-izle">${REKLAM_SVG}${t('Reklam izle')}</span><span class="reklam-odulu">${yazi}</span>`
     : `<span>${yazi}</span>`;

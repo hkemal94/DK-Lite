@@ -30,6 +30,14 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.18 Küçük sağlamlık işleri (24 Aralık 2026; öneri, `ajans/kucuk-saglamlik`)
+
+- **Çok eski telefonda boş ekran yerine uyarı.** Telefonun içindeki tarayıcı oyunu açamayacak kadar eskiyse "Tarayıcını güncelle" sayfası çıkar (`public/tarayici-guncelle.html`, üç dilde; yazı aday, Kemal onaylar). Sınır gerçek eski Chromium'larla bulundu: 79'da oyun boş kalıyor, 80'de açılıp oynanıyor. 80–83'te düğme araları dar, oyun çalışır; uyarı çıkmaz. Derlemenin sınırı da 80'e sabitlendi (`vite.config.ts`).
+- **Ayar dosyasındaki iç notlar pakete girmez** ("aciklama", "durum", "not"); kaynakta kalır, KKM paneli onları görmeye devam eder. Denetim: `araclar/paket-denetimi.mjs`, her derlemede.
+- **Reklamın kapanma haberi kaybolursa oyun duraklı kalmaz.** Süreye değil Android'in işaretine bakılır: reklam kapanıp oyunun ekranı öne dönünce, yoldaki haber için 3 saniye beklenir (teknik değer), sonra oyun sürer. Ödül yalnız AdMob "kazanıldı" dediyse verilir. Reklam açıkken ana ekrana çıkıp dönmek oyunu başlatmaz.
+- **Pakette "oyun" işareti** (`appCategory="game"`). Android 16 ve sonrası büyük ekranda uygulamanın dik kilidini dinlemez; oyun işaretli uygulamalar bu kuralın dışındadır ([kaynak](https://developer.android.com/about/versions/17/changes/ff-restrictions-ignored), 24 Aralık'ta okundu). Tablette denenmedi.
+- "Reklam izle" düğmesinin iki satırı (1.17) eski telefonlarda da doğru durur.
+
 ### 1.17 Reklamdan önce soru ve "Reklam izle" yazısı (24 Aralık 2026; öneri, `ajans/reklam-izle-sorusu`)
 
 - **Yardımcıda reklam sormadan açılmaz** (yalnız Play paketi). Sayısı 0 olan yardımcıya dokununca oyun durur, küçük pencere gelir: yardımcının adı ve simgesi, "Reklam izle, 1 tane al", "Vazgeç". Vazgeç'te ve telefonun geri tuşunda oyun kaldığı yerden sürer. Pencere parmak kalkınca açılır; ilk 0,4 saniyede "Reklam izle" dokunuşu sayılmaz (teknik değer).
