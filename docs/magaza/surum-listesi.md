@@ -20,7 +20,7 @@ açılan bir sonrakini alır.
 Aşağıda **YENİ** = sıradaki sürüm; şimdi **1.0.3 (4)**.
 
 1. **AdMob → test modu: YENİ sürümü EKLE** (öncekiler listede kalır). Paket yüklenmeden önce yapılır; yoksa testçiler gerçek reklam görür.
-2. GitHub → Actions → **"Android paketi"** → Run workflow → `main`. Önce paketi Android 13, 14, 15 ve 16 emülatöründe dener (açılış, uçak modu,
+2. GitHub → Actions → **"Android paketi"** → Run workflow → `main`. Önce paketi Android 13, 14, 15 ve 16 emülatöründe dener (açılış, geri tuşu, uçak modu,
    reklam ve ödül; kırk dakika kadar), hepsi yeşilse imzalar. Kırmızıysa `dk-lite-play` hiç çıkmaz; yüklenecek paket yoktur. "Google reklam
    vermedi" yazıyorsa bir süre sonra yeniden çalıştırılır. Artifacts → `dk-lite-play` indir (`deneme-paketi` DEĞİL; o imzasızdır).
 3. Play Console → **Kapalı test → Alpha → Yeni sürüm oluştur** → `app-release.aab`'ı yükle. Ekranda **YENİ** sürüm yazmalı.

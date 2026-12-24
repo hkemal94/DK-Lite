@@ -19,6 +19,10 @@ on:
   pull_request:
     paths: *yollar
   workflow_dispatch:
+    inputs:
+      geri_acilis:
+        description: Geri tuşu için kısa açılış sayısı
+        default: '6'
 
 permissions:
   contents: read
@@ -140,9 +144,10 @@ jobs:
           [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] || { tail -40 emulator.log; exit 1; }
       - name: Paketi kur
         run: java -jar bundletool.jar install-apks --apks=deneme.apks
-      - name: Oyunu dene (açılışlar, uçak modu, reklam ve ödül)
+      - name: Oyunu dene (açılışlar, geri tuşu, uçak modu, reklam ve ödül)
         env:
           DENEME_ADI: Android API ${{ matrix.api }}
+          GERI_ACILIS: ${{ inputs.geri_acilis }}
         run: node araclar/android/acilis-denemesi.mjs cikti
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }} # yalnız kanıt: ekran görüntüleri ve günlük; sonucu değiştirmez

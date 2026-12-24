@@ -30,6 +30,13 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.24 Telefonun geri tuşu her açılışta çalışır (24 Aralık 2026; öneri, `ajans/hata-avi-duzeltmeleri`; 1.0.4'e girer)
+
+- **Ne oluyordu:** Android 13'te bazı açılışlarda geri tuşu uygulama kapanana kadar hiç çalışmıyordu (1.0.3, emülatör: 24 açılışın 7'si; Android 14, 15 ve 16'da 0).
+- **Neden:** Capacitor sayfa açılırken bütün dinleyicileri siler (`Bridge.reset`). Oyun ondan önce kaydolduysa dinleyicisi de siliniyordu.
+- **Düzeltme:** `MainActivity.java` geri tuşunu doğrudan sayfaya haber verir (`telefonGeri`), oyun onu dinler (Cards Club'daki yöntem). Geri tuşunun yaptığı işler aynı. Web'de değişen yok.
+- **Denetim:** açılış denemesi her açılışta geri tuşuna basar, ayrıca 6 kısa açılış yapar; `araclar/telefon-denetimi.cjs` → 5.
+
 ### 1.23 Hata avı düzeltmeleri (24 Aralık 2026; öneri, `ajans/hata-avi-duzeltmeleri`; 1.0.4'e girer)
 
 Can, ödül, fiyat ve süreler aynı.
