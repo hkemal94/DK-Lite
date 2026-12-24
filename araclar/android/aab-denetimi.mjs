@@ -1,15 +1,16 @@
 // Üretilen Android paketinin (.aab) içine bakar (24 Aralık 2026; tasarım belgesi 1.21). Küçültme (R8), adıyla bulunup
 // parametresiz kurucusuyla kurulan bir sınıfı ya da kurucusunu silerse uygulama telefonda çöker; derleme bunu söylemez.
 // 1.0.1 ve 1.0.2 böyle çıktı (WorkDatabase_Impl). Biri eksikse hata verir, paket yüklenmez.
-//   node araclar/aab-denetimi.mjs [paket.aab]
+//   node araclar/android/aab-denetimi.mjs [paket.aab] [--ayrinti]
 // Bakılanlar: manifestteki bütün ekran, hizmet, alıcı, sağlayıcı ve androidx.startup sınıfları; Capacitor eklentileri;
 // Room veritabanları (…_Impl) ve WorkManager'ın adıyla kurduğu sınıflar.
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import AYAR from './deneme-ayari.mjs';
 
-const KOK = join(dirname(fileURLToPath(import.meta.url)), '..');
+const KOK = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const AAB = process.argv[2] ?? join(KOK, 'android/app/build/outputs/bundle/release/app-release.aab');
 if (!existsSync(AAB)) {
   console.error(`aab-denetimi: paket yok: ${AAB}`);
@@ -70,15 +71,18 @@ const manifest = oku('base/manifest/AndroidManifest.xml').toString('latin1');
 for (const [ad] of manifest.matchAll(/(?:androidx|com|company)\.[\w.$]*\.[A-Z][\w$]*/g))
   if (/(Activity|Service|Receiver|Provider|Initializer|Proxy)$/.test(ad) && !/CustomTabsService$/.test(ad)) gereken.set(ad, 'manifest');
 for (const e of JSON.parse(oku('base/assets/capacitor.plugins.json').toString())) gereken.set(e.classpath, 'Capacitor eklentisi');
-gereken.set('company.kems.dklite.MuzikBilgisiPlugin', 'Capacitor eklentisi');
-gereken.set('androidx.work.impl.WorkDatabase_Impl', 'Room veritabanı');
+for (const ad of AYAR.siniflar) gereken.set(ad, 'uygulamanın kendi sınıfı');
+// WorkManager yalnız onu getiren kütüphane (ör. AdMob) varsa pakettedir.
+if (/androidx\.work\.WorkManagerInitializer/.test(manifest)) {
+  gereken.set('androidx.work.impl.WorkDatabase_Impl', 'Room veritabanı');
+  for (const ad of ['OverwritingInputMerger', 'ArrayCreatingInputMerger']) gereken.set(`androidx.work.${ad}`, 'WorkManager');
+}
 for (const ad of siniflar.keys()) if (/Database_Impl$/.test(ad)) gereken.set(ad, 'Room veritabanı');
-for (const ad of ['OverwritingInputMerger', 'ArrayCreatingInputMerger']) gereken.set(`androidx.work.${ad}`, 'WorkManager');
 
 const sorunlar = [...gereken]
   .filter(([ad]) => !siniflar.get(ad))
   .map(([ad, neden]) => `${ad} (${neden}): ${siniflar.has(ad) ? 'parametresiz kurucusu silinmiş' : 'pakette yok'}`);
-if (gereken.size < 12) sorunlar.push(`yalnız ${gereken.size} sınıf bulundu; denetim boşa çalışıyor`);
+if (gereken.size < 5) sorunlar.push(`yalnız ${gereken.size} sınıf bulundu; denetim boşa çalışıyor`);
 if (sorunlar.length) {
   console.error(`aab-denetimi: uygulama açılışta ya da kullanırken çöker, paketi YÜKLEME:\n  ${sorunlar.join('\n  ')}`);
   process.exit(1);

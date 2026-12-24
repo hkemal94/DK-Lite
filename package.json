@@ -15,7 +15,7 @@
     "isaret-denetimi": "node araclar/isaret-denetimi.mjs --ayrinti",
     "hukuki-sayfalari": "node araclar/hukuki-sayfalari.mjs",
     "reklam-denetimi": "node araclar/reklam-denetimi.mjs",
-    "aab-denetimi": "node araclar/aab-denetimi.mjs",
+    "aab-denetimi": "node araclar/android/aab-denetimi.mjs",
     "paket-denetimi": "node araclar/paket-denetimi.mjs",
     "reklam-kurali-denetimi": "node araclar/reklam-kurali-denetimi.mjs"
   },

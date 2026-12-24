@@ -22,6 +22,6 @@
 
 # Acilis cokmesi (1.0.1, 1.0.2; 24 Aralik 2026; tasarim belgesi 1.21): bu siniflar adiyla bulunup parametresiz kurucusuyla
 # kurulur. Kutuphanelerin kendi kurallari kurucuyu yazmiyor, kucultme (R8) siliyordu; WorkManager uygulama acilirken cokuyordu.
-# gradle.properties'teki ayar kalksa da bu kurallar korur. Denetim: araclar/aab-denetimi.mjs.
+# gradle.properties'teki ayar kalksa da bu kurallar korur. Denetim: araclar/android/aab-denetimi.mjs.
 -keep class * extends androidx.room.RoomDatabase { <init>(); }
 -keep class * extends androidx.work.InputMerger { <init>(); }

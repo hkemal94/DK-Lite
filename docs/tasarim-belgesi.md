@@ -35,7 +35,7 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 - **Ne oldu:** testçilere giden 1.0.1 (2) ve 1.0.2 (3) açılır açılmaz kapanıyordu (Play Console: `Failed to create an instance of androidx.work.impl.WorkDatabase`).
 - **Neden:** reklam kütüphanesi WorkManager'ı (work 2.7.0, room 2.2.5) getirir; o da uygulama açılırken veritabanı sınıfını adıyla bulup kurar. Android Gradle 9'dan beri küçültme (R8) "bu sınıfı tut" kuralını sınıfın kurucusunu tutmadan uyguluyor ([kaynak](https://developer.android.com/build/releases/agp-9-0-0-release-notes)); kütüphanelerin eski kuralları kurucuyu yazmadığı için silindi. Derleme uyarmadı, paket telefonda açılmadığı için görülmedi.
 - **Düzeltme:** kütüphane kuralları eskisi gibi okunur (`android/gradle.properties` → `android.r8.strictFullModeForKeepRules=false`); çöken sınıflar için ayrıca açık kural (`android/app/proguard-rules.pro`).
-- **Bir daha olmasın:** (1) `araclar/aab-denetimi.mjs` paketin içine bakar, adıyla kurulan bir sınıf eksikse paket üretimi durur. (2) "Açılış denemesi" (`.github/workflows/acilis-denemesi.yml`) paketi Android 13, 14, 15 ve 16 emülatöründe üç kez açar: ilk, ikinci, uçak modunda. **İkisi de yeşil olmadan paket yüklenmez.**
+- **Bir daha olmasın:** (1) `araclar/android/aab-denetimi.mjs` paketin içine bakar, adıyla kurulan bir sınıf eksikse paket üretimi durur. (2) "Açılış denemesi" (`.github/workflows/acilis-denemesi.yml`) paketi Android 13, 14, 15 ve 16 emülatöründe üç kez açar: ilk, ikinci, uçak modunda. **İkisi de yeşil olmadan paket yüklenmez.**
 - Sürüm **1.0.3 (versionCode 4)**, testçiler için. Herkese açılan sürüm **1.0.4** olur.
 
 ### 1.20 Kar tanesi yeniden çizildi (Kemal, 24 Aralık 2026; öneri, `ajans/kar-tanesi`)

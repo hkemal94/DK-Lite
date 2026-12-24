@@ -1,23 +1,31 @@
 # Mağaza paketi telefonda açılıyor mu (24 Aralık 2026; tasarım belgesi 1.21). 1.0.1 ve 1.0.2 açılışta çöktü; bilgisayardaki
-# denetimler görmedi, çünkü hiçbiri küçültülmüş Android paketini çalıştırmıyordu. Burada paket Play'deki gibi üretilir,
-# dört Android sürümünde emülatöre kurulur ve üç kez açılır (araclar/acilis-denemesi.sh).
-# Sır kullanmaz: paket burada üretilen, işin sonunda yok olan bir anahtarla imzalanır; Play'e yüklenemez.
+# denetimler görmedi, çünkü hiçbiri küçültülmüş Android paketini çalıştırmıyordu. Burada paket Play'deki gibi üretilir, içi
+# denetlenir, dört Android sürümünde emülatöre kurulup denenir (araclar/android/acilis-denemesi.mjs).
+# "Android paketi" iş akışı bunu çağırır ve ancak hepsi yeşilse AYNI paketi imzalar. Kural (Kemal, 24 Aralık 2026): hiçbir oyun
+# paketi bu denemeden geçmeden imzalanmaz.
+# Sır kullanmaz: denenen kopya burada üretilen, iş bitince yok olan bir anahtarla imzalanır; Play'e yüklenemez.
+# Başka oyuna taşırken: araclar/android/ klasörü ve bu dosya; değişen yalnız araclar/android/deneme-ayari.mjs.
 name: Açılış denemesi
 
 on:
+  workflow_call:
+    outputs:
+      sha256:
+        description: Denenen imzasız paketin (.aab) SHA-256 özeti
+        value: ${{ jobs.paket.outputs.sha256 }}
   push:
     branches: ['ajans/**']
-    paths: ['android/**', 'package*.json', 'capacitor.config.json', 'src/**', 'araclar/acilis-denemesi.sh', 'araclar/aab-denetimi.mjs', '.github/workflows/acilis-denemesi.yml']
+    paths: &yollar ['android/**', 'package*.json', 'capacitor.config.json', 'vite.config.ts', '.env.magaza', 'src/reklam.ts', 'src/main.ts', 'araclar/android/**', '.github/workflows/acilis-denemesi.yml', '.github/workflows/android-paketi.yml']
   pull_request:
-    paths: ['android/**', 'package*.json', 'capacitor.config.json', 'src/reklam.ts', 'araclar/acilis-denemesi.sh', 'araclar/aab-denetimi.mjs', '.github/workflows/acilis-denemesi.yml']
+    paths: *yollar
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: acilis-${{ github.head_ref || github.ref_name }}
-  cancel-in-progress: true
+  group: acilis-${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 env:
   BUNDLETOOL: https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
@@ -28,6 +36,8 @@ jobs:
     name: Paketi üret
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      sha256: ${{ steps.ozet.outputs.sha256 }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -58,14 +68,20 @@ jobs:
           java -jar bundletool.jar build-apks --bundle=android/app/build/outputs/bundle/release/app-release.aab --output=deneme.apks \
             --ks=deneme.jks --ks-key-alias=deneme --ks-pass="pass:$PAROLA" --key-pass="pass:$PAROLA"
           rm deneme.jks
-          cp android/app/build/outputs/bundle/release/app-release.aab .
+          cp android/app/build/outputs/bundle/release/app-release.aab deneme-imzasiz.aab
+      - name: Paketin özeti
+        id: ozet
+        run: |
+          OZET=$(sha256sum deneme-imzasiz.aab | cut -d' ' -f1)
+          echo "sha256=$OZET" >> "$GITHUB_OUTPUT"
+          echo "Denenen imzasız paket: \`$OZET\`" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with:
           name: deneme-paketi
           path: |
             deneme.apks
             bundletool.jar
-            app-release.aab
+            deneme-imzasiz.aab
           retention-days: 3
 
   dex:
@@ -77,19 +93,22 @@ jobs:
       - uses: actions/download-artifact@v7
         with:
           name: deneme-paketi
-      - run: node araclar/aab-denetimi.mjs app-release.aab --ayrinti
+      - run: node araclar/android/aab-denetimi.mjs deneme-imzasiz.aab --ayrinti
 
   ac:
     name: Android API ${{ matrix.api }}
     needs: paket
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
         api: [33, 34, 35, 36]
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
       - uses: actions/download-artifact@v7
         with:
           name: deneme-paketi
@@ -117,12 +136,14 @@ jobs:
             sleep 3
           done
           [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] || { tail -40 emulator.log; exit 1; }
-          sleep 20
-          adb shell input keyevent 82
-      - name: Oyunu üç kez aç
-        run: bash araclar/acilis-denemesi.sh deneme.apks bundletool.jar cikti
+      - name: Paketi kur
+        run: java -jar bundletool.jar install-apks --apks=deneme.apks
+      - name: Oyunu dene (açılışlar, uçak modu, reklam ve ödül)
+        env:
+          DENEME_ADI: Android API ${{ matrix.api }}
+        run: node araclar/android/acilis-denemesi.mjs cikti
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: ${{ !cancelled() }} # yalnız kanıt: ekran görüntüleri ve günlük; sonucu değiştirmez
         with:
           name: acilis-api-${{ matrix.api }}
           path: |
