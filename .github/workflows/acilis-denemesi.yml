@@ -129,7 +129,8 @@ jobs:
       - name: Emülatörü aç
         timeout-minutes: 12
         run: |
-          nohup "$ANDROID_HOME/emulator/emulator" -avd deneme -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > emulator.log 2>&1 &
+          # HardwareDecoder kapalı: reklam videosunu bilgisayarın ekran kartıyla çözmeye çalışırken emülatör kapanıyordu (kart yok).
+          nohup "$ANDROID_HOME/emulator/emulator" -avd deneme -no-window -no-audio -no-boot-anim -no-snapshot -feature -HardwareDecoder -gpu swiftshader_indirect -memory 4096 -cores 4 > emulator.log 2>&1 &
           timeout 120 adb wait-for-device || { cat emulator.log; exit 1; }
           for i in $(seq 1 160); do
             [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break

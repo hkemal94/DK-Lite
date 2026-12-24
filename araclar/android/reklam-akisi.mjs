@@ -54,10 +54,14 @@ export default async function reklamAkisi(d, { ucak }) {
   let s = await d.sayfa();
   await s.oku(KAYIT);
   s.kapat();
+  // Tarayıcı kaydı diske birkaç saniye sonra yazar; hemen kapatılırsa kayıt gider.
+  kabuk('input keyevent KEYCODE_HOME');
+  await bekle(12);
   let geldi = false;
   for (let tur = 1; tur <= 3 && !geldi; tur++) {
     await d.ac(`4-reklam-${tur}`, 8);
     s = await d.sayfa();
+    if (!(await s.oku(`localStorage.getItem('dk-lite-ogretici') === '1'`))) throw new Error('deneme kaydı saklanmadı (deneme betiğinin sorunu)');
     await s.dokun('#giris-magaza');
     await bekle(1);
     geldi = await s.olana(`!!document.querySelector('#para-reklam')`, 5);

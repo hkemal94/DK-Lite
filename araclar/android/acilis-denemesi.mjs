@@ -14,6 +14,19 @@ const ucak = async (ac) => {
   await bekle(ac ? 3 : 15);
 };
 
+// Emülatörün kendisi kapanırsa bu oyunun hatası değildir; yine de geçmiş sayılmaz (çıkış kodu 4).
+process.on('uncaughtException', (e) => {
+  console.error(e);
+  let cihaz = '';
+  try {
+    cihaz = adb('get-state');
+  } catch {
+    // cihaz yok
+  }
+  console.log(cihaz.includes('device') ? '::error::deneme betiği yarıda kaldı' : '::error::EMÜLATÖR KAPANDI: oyun denenemedi, yeniden çalıştır (emulator.log)');
+  process.exit(cihaz.includes('device') ? 1 : 4);
+});
+
 await emulatorDursun();
 kabuk('settings put secure immersive_mode_confirmations confirmed'); // Android'in "Viewing full screen" uyarısı oyunun üstünü örter
 adb('root'); // yalnız "yanıt vermiyor" kaydını (/data/anr) okuyabilmek için
