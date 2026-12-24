@@ -7,7 +7,7 @@
 // Biri tutmazsa çıkış kodu 1. Çıkış kodu 3: oyunda hata yok ama Google reklam vermedi; bu da geçmiş sayılmaz.
 import { appendFileSync } from 'node:fs';
 import AYAR from './deneme-ayari.mjs';
-import { adb, bekle, denemeKur, emulatorDursun, kabuk } from './ortak.mjs';
+import { bekle, denemeKur, emulatorDursun, emulatorHazirla, kabuk, adb, yabanciPencereleriKapat } from './ortak.mjs';
 
 const d = denemeKur(AYAR, process.argv[2] ?? 'cikti');
 const ozet = [];
@@ -29,14 +29,10 @@ process.on('uncaughtException', (e) => {
   process.exit(cihaz.includes('device') ? 1 : 4);
 });
 
+await emulatorHazirla(); // yük beklenmeden önce: pencere tam o bekleyişte açılıyor
 await emulatorDursun();
+await yabanciPencereleriKapat(AYAR.uygulama);
 kabuk('settings put secure immersive_mode_confirmations confirmed'); // Android'in "Viewing full screen" uyarısı oyunun üstünü örter
-// Emülatörün başka bir uygulaması (ör. Pixel Launcher) yanıt vermeyince çıkan pencere oyunun üstünü örter (24 Aralık 2026, Android 16).
-// Pencereler gizlenir; oyunun kendi çökmesi ve yanıt vermemesi günlükten okunur (ortak.mjs → gunlukBak).
-kabuk('settings put global hide_error_dialogs 1');
-adb('root'); // yalnız "yanıt vermiyor" kaydını (/data/anr) okuyabilmek için
-await bekle(3);
-adb('wait-for-device');
 console.log(kabuk(`dumpsys package ${AYAR.uygulama}`).match(/version(Name|Code)=\S+/g)?.join(' '), '·', kabuk('dumpsys webviewupdate').match(/Current WebView package.*/)?.[0]);
 
 // Geri tuşu bu açılışta çalışıyor mu. Sayfaya hiçbir şey eklenmez; yalnız okunur.

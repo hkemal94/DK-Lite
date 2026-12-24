@@ -15,14 +15,15 @@ export const kabuk = (komut) => {
   }
 };
 
-export function denemeKur({ uygulama, etkinlik }, cikti) {
+// `sessiz`: bulunan sorunlar GitHub'a hata diye yazılmaz (yalnız denetimin kendi denemesi, denetim-denemesi.mjs).
+export function denemeKur({ uygulama, etkinlik }, cikti, sessiz = false) {
   mkdirSync(cikti, { recursive: true });
   const hatalar = [];
   let adim = 'hazirlik';
   const yaz = (ad, veri) => writeFileSync(join(cikti, ad), veri);
   const sorun = (m) => {
     hatalar.push(`${adim}: ${m}`);
-    console.log(`::error::${adim}: ${m}`);
+    console.log(`${sessiz ? 'yakalandı: ' : '::error::'}${adim}: ${m}`);
   };
   const surec = () => kabuk(`pidof ${uygulama}`).split(' ')[0];
   const goruntu = (ad) => yaz(`${ad}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 28, timeout: 90000 }));
@@ -135,6 +136,34 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
     return kabuk('cat /sdcard/ekran.xml');
   };
   return { hatalar, sorun, goruntu, gunlukBak, ac, sayfa, ekranAgaci, surec, yaz, adimAdi: (a) => (adim = a) };
+}
+
+// Emülatörün başka bir uygulaması (ör. Pixel Launcher) emülatör yüklüyken yanıt vermeyebilir; Android'in "isn't responding"
+// penceresi oyunun üstünü örter (24 Aralık 2026, Android 16). Yeni pencereler gizlenir. Oyunun kendi çökmesi ve yanıt vermemesi
+// pencereden değil günlükten okunur (gunlukBak); böyle kaldığını denetim-denemesi.mjs gösterir.
+export async function emulatorHazirla() {
+  kabuk('settings put global hide_error_dialogs 1');
+  if (kabuk('settings get global hide_error_dialogs') !== '1') throw new Error('emülatör ayarı verilemedi: hide_error_dialogs');
+  adb('root'); // "yanıt vermiyor" kaydını (/data/anr) okumak ve yabancı uygulamayı kapatmak için
+  await bekle(3);
+  adb('wait-for-device');
+}
+
+// Ekranda duran "yanıt vermiyor" / "durdu" pencerelerinin uygulamaları (süreç adları).
+export const hataPencereleri = () => [...new Set([...kabuk('dumpsys window windows').matchAll(/Application (?:Not Responding|Error): ([\w.:]+)/g)].map((m) => m[1]))];
+
+// Ayardan önce açılmış pencereyi kapatır: penceresi duran uygulamanın süreci kapanınca Android pencereyi kaldırır.
+// Oyununkine dokunmaz. Kapanmayan pencerede deneme yapılmaz.
+export async function yabanciPencereleriKapat(uygulama) {
+  const yabanci = () => hataPencereleri().filter((s) => s.split(':')[0] !== uygulama);
+  for (let i = 0; i < 5; i++) {
+    const acik = yabanci();
+    if (!acik.length) return;
+    console.log(`emülatörün kendi penceresi kapatılıyor: ${acik.join(', ')}`);
+    for (const s of acik) kabuk(`kill -9 $(pidof ${s})`);
+    await bekle(3);
+  }
+  if (yabanci().length) throw new Error(`emülatörün penceresi kapanmadı: ${yabanci().join(', ')}; oyun denenemedi`);
 }
 
 // Emülatör açılınca bir süre kendi işlerini yapar (yük 20'nin üstünde). O sırada ölçülen, uygulama değil emülatördür.
