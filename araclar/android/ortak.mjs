@@ -15,15 +15,23 @@ export const kabuk = (komut) => {
   }
 };
 
-// `sessiz`: bulunan sorunlar GitHub'a hata diye yazılmaz (yalnız denetimin kendi denemesi, denetim-denemesi.mjs).
-export function denemeKur({ uygulama, etkinlik }, cikti, sessiz = false) {
+// Günlükte (logcat) bu uygulamanın çökmesi ve yanıt vermemesi. Başka uygulamanınki sayılmaz. Denemesi: gunluk-denetimi.mjs.
+export function gunluktekiSorunlar(g, uygulama) {
+  const kacik = uygulama.replaceAll('.', '\\.');
+  return {
+    coktu: new RegExp(`Process: ${kacik}|Process ${kacik} .*has died|>>> ${kacik} <<<`).test(g),
+    yanitVermedi: new RegExp(`ANR in (Window\\{\\S+ u0 )?${kacik}`).test(g),
+  };
+}
+
+export function denemeKur({ uygulama, etkinlik }, cikti) {
   mkdirSync(cikti, { recursive: true });
   const hatalar = [];
   let adim = 'hazirlik';
   const yaz = (ad, veri) => writeFileSync(join(cikti, ad), veri);
   const sorun = (m) => {
     hatalar.push(`${adim}: ${m}`);
-    console.log(`${sessiz ? 'yakalandı: ' : '::error::'}${adim}: ${m}`);
+    console.log(`::error::${adim}: ${m}`);
   };
   const surec = () => kabuk(`pidof ${uygulama}`).split(' ')[0];
   const goruntu = (ad) => yaz(`${ad}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 28, timeout: 90000 }));
@@ -32,12 +40,12 @@ export function denemeKur({ uygulama, etkinlik }, cikti, sessiz = false) {
   const gunlukBak = () => {
     const g = adb('logcat', '-b', 'main,system,crash', '-d');
     yaz(`${adim}.log`, g);
-    const kacik = uygulama.replaceAll('.', '\\.');
-    if (new RegExp(`Process: ${kacik}|Process ${kacik} .*has died|>>> ${kacik} <<<`).test(g)) {
+    const { coktu, yanitVermedi } = gunluktekiSorunlar(g, uygulama);
+    if (coktu) {
       sorun('uygulama çöktü');
       console.log(g.split('\n').filter((s) => /AndroidRuntime|DEBUG  /.test(s)).slice(0, 40).join('\n'));
     }
-    if (new RegExp(`ANR in (Window\\{\\S+ u0 )?${kacik}`).test(g)) {
+    if (yanitVermedi) {
       sorun('uygulama yanıt vermedi (ANR)');
       const kayit = kabuk('cat "$(ls -t /data/anr/* | head -1)"');
       yaz(`${adim}.anr.txt`, kayit);
@@ -140,7 +148,7 @@ export function denemeKur({ uygulama, etkinlik }, cikti, sessiz = false) {
 
 // Emülatörün başka bir uygulaması (ör. Pixel Launcher) emülatör yüklüyken yanıt vermeyebilir; Android'in "isn't responding"
 // penceresi oyunun üstünü örter (24 Aralık 2026, Android 16). Yeni pencereler gizlenir. Oyunun kendi çökmesi ve yanıt vermemesi
-// pencereden değil günlükten okunur (gunlukBak); böyle kaldığını denetim-denemesi.mjs gösterir.
+// pencereden değil günlükten okunur (gunlukBak); böyle kaldığını gunluk-denetimi.mjs gösterir.
 export async function emulatorHazirla() {
   kabuk('settings put global hide_error_dialogs 1');
   if (kabuk('settings get global hide_error_dialogs') !== '1') throw new Error('emülatör ayarı verilemedi: hide_error_dialogs');
@@ -149,13 +157,14 @@ export async function emulatorHazirla() {
   adb('wait-for-device');
 }
 
-// Ekranda duran "yanıt vermiyor" / "durdu" pencerelerinin uygulamaları (süreç adları).
-export const hataPencereleri = () => [...new Set([...kabuk('dumpsys window windows').matchAll(/Application (?:Not Responding|Error): ([\w.:]+)/g)].map((m) => m[1]))];
+// Ekranda duran "yanıt vermiyor" / "durdu" pencerelerinden oyununki dışındakilerin süreç adları.
+export const yabanciPencereler = (pencereler, uygulama) =>
+  [...new Set([...pencereler.matchAll(/Application (?:Not Responding|Error): ([\w.:]+)/g)].map((m) => m[1]))].filter((s) => s.split(':')[0] !== uygulama);
 
 // Ayardan önce açılmış pencereyi kapatır: penceresi duran uygulamanın süreci kapanınca Android pencereyi kaldırır.
 // Oyununkine dokunmaz. Kapanmayan pencerede deneme yapılmaz.
 export async function yabanciPencereleriKapat(uygulama) {
-  const yabanci = () => hataPencereleri().filter((s) => s.split(':')[0] !== uygulama);
+  const yabanci = () => yabanciPencereler(kabuk('dumpsys window windows'), uygulama);
   for (let i = 0; i < 5; i++) {
     const acik = yabanci();
     if (!acik.length) return;

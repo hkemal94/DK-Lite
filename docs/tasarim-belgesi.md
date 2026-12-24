@@ -36,7 +36,7 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 - **Neden:** Capacitor sayfa açılırken bütün dinleyicileri siler (`Bridge.reset`). Oyun ondan önce kaydolduysa dinleyicisi de siliniyordu.
 - **Düzeltme:** `MainActivity.java` geri tuşunu doğrudan sayfaya haber verir (`telefonGeri`), oyun onu dinler (Cards Club'daki yöntem). Geri tuşunun yaptığı işler aynı. Web'de değişen yok.
 - **Denetim:** açılış denemesi her açılışta geri tuşuna basar, ayrıca 6 kısa açılış yapar; `araclar/telefon-denetimi.cjs` → 5.
-- **Emülatörün kendi penceresi denemeyi bozmaz:** Android 16'da "Pixel Launcher isn't responding" penceresi oyunun üstünü örtüp denemeyi kırmızı yapıyordu. Pencereler emülatör açılır açılmaz gizlenir; açık kalmış yabancı pencere kapatılır, oyununki kapatılmaz. Oyunun çökmesi ve yanıt vermemesi günlükten okunur. Bunu `araclar/android/denetim-denemesi.mjs` bilerek yapılan hatalarla gösterir ("Açılış denemesi" → Run workflow → "Denetimin kendisini de dene").
+- **Emülatörün kendi penceresi denemeyi bozmaz:** Android 16'da "Pixel Launcher isn't responding" penceresi oyunun üstünü örtüp denemeyi kırmızı yapıyordu. Pencereler emülatör açılır açılmaz gizlenir; açık kalmış yabancı pencere kapatılır, oyununki kapatılmaz. Oyunun çökmesi ve yanıt vermemesi günlükten okunur. Pencereler gizliyken bilerek yapılan çökme ve yanıt vermeme dört Android sürümünde yakalandı; kayıtlı günlük satırlarıyla her derlemede yeniden denenir (`araclar/android/gunluk-denetimi.mjs`).
 
 ### 1.23 Hata avı düzeltmeleri (24 Aralık 2026; öneri, `ajans/hata-avi-duzeltmeleri`; 1.0.4'e girer)
 
