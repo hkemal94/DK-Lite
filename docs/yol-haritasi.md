@@ -16,6 +16,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 24 Aralık (öneri; `ajans/yayin-listesi-24-aralik`; yalnız belge): **Yayın listesinde sıra kimde yazıyor.** Android paketi yeniden "taslak": testteki 1.0.2 açılışta çöküyor. Oyunda değişen bir şey yok.
 - 24 Aralık (öneri; `ajans/durum-24-aralik`; yalnız belge): **1.0.2 (3) Google'dan geçti, testçilerde.** Birleşen ama testçilerde olmayan işler sıradaki pakette: reklamdan önce soru, eski telefon uyarısı, günde 5 ödül ve iki kat fiyat, kişiselleştirilmiş reklam yok, yeni kar tanesi. Yayın listesi ve mağaza belgeleri bugüne getirildi; oyunda değişen yok.
 - 24 Aralık (öneri; `ajans/kar-tanesi`; tasarım belgesi 1.20): **Kar tanesi artık ok gibi değil** (Kemal). Altı eş kollu, dallı yeni çizim; Etkinlik düğmesi ve penceresi, Mağaza → Kış ve kış zeminlerinde aynı çizim. Gerçek telefonda denenmedi.
 - 24 Aralık (öneri; `ajans/kemal-24-aralik`; tasarım belgesi 1.19): **Kemal'in 24 Aralık kararları.** Reklamla yardımcı, para ve can günde 5'er. Mağaza fiyatları iki katı (yardımcı 200, can 180, tema 1000, kostüm 1600). Kişiselleştirilmiş reklam hiçbir ülkede istenmez; Türkiye'deki "Reklam tercihin" penceresi kalktı, Google'ın Avrupa formu duruyor. Gizlilik ve KVKK metinleri buna göre (taslak). Mağaza yazısı onaylı, içinde bölüm sayısı yok. Kalan: Kol yeni yazıyı Play'e girer; Mağaza ekran görüntüsü yeniden çekilir. Gerçek telefonda denenmedi.
