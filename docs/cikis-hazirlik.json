@@ -37,7 +37,7 @@
     "durum": "taslak",
     "sira": "Ajans",
     "kanit": "docs/magaza/surum-listesi.md",
-    "not": "Ödüllü reklam testçilerdeki 1.0.2'de. Birleşti, sıradaki pakette: reklamdan önce soru, günde 5 ödül sınırı, hiçbir ülkede kişiselleştirilmiş reklam istenmez (24 Aralık). Gerçek telefonda denendiğine dair kayıt yok. Hindistan kuralına Mayıs 2027'den önce yeniden bakılacak.",
+    "not": "Ödüllü reklam testçilerdeki 1.0.3'te: reklamdan önce soru, günde 5 ödül sınırı, hiçbir ülkede kişiselleştirilmiş reklam istenmez. 24 Aralık'ta gerçek telefonda bir ödüllü reklam izlendi; dört ödülün hepsi denenmedi. Hindistan kuralına Mayıs 2027'den önce yeniden bakılacak.",
     "tarih": "2026-12-24"
    },
    "reklam-onay-formu": {
@@ -124,17 +124,16 @@
     "tarih": "2026-12-23"
    },
    "android-paketi": {
-    "durum": "taslak",
-    "sira": "Ajans",
-    "kanit": "https://github.com/hkemal94/DK-Lite/actions/runs/51425271213",
-    "not": "1.0.1 ve 1.0.2 açılışta çöküyor (Play Console, 24 Aralık). Düzeltilmiş 1.0.3 (4) hazır; birleşince imzalı paket üretilir. Her paket önce emülatörde açılır.",
+    "durum": "yapildi",
+    "kanit": "https://github.com/hkemal94/DK-Lite/actions/runs/51586731935",
+    "not": "1.0.3 (4) imzalandı ve kapalı testte yayında; gerçek telefonda açıldı (24 Aralık). 1.0.1 ve 1.0.2 açılışta çöküyordu.",
     "tarih": "2026-12-24"
    },
    "acilis-denemesi": {
-    "durum": "taslak",
-    "sira": "Ajans",
-    "not": "Android 13-16 simülatör denemesi kuruldu, 1.0.3 deneniyor; henüz yeşil değil. Yeşil olmadan imzalı paket üretilmez (Kemal, 24 Aralık).",
-    "tarih": "2026-12-24"
+    "durum": "yapildi",
+    "not": "1.0.3 paketi Android 13–16 simülatöründe denendi, dördü de yeşil. Her pakette yeniden çalışır; yeşil olmadan imzalanmaz (Kemal, 24 Aralık).",
+    "tarih": "2026-12-24",
+    "kanit": "https://github.com/hkemal94/DK-Lite/actions/runs/51586731935"
    },
    "yukleme-anahtari": {
     "durum": "yapildi",
@@ -148,11 +147,35 @@
     "not": "Play Console'da oluşturuldu: \"Dondurmacı Kızlar Lite\", company.kems.dklite, Türkçe, oyun, ücretsiz (Kemal ve Kol).",
     "tarih": "2026-12-23"
    },
+   "admob-test-modu": {
+    "durum": "yapildi",
+    "kanit": "docs/magaza/surum-listesi.md",
+    "not": "24 Ara: AdMob'un test listesinde testçilere giden üç sürüm de var: 1.0.1, 1.0.2, 1.0.3 (Kol okudu; o gün gerçek gösterim 0). Her yeni test sürümü yüklenmeden önce listeye eklenir.",
+    "tarih": "2026-12-24"
+   },
+   "testci-listesi": {
+    "durum": "yapildi",
+    "kanit": "docs/magaza/kapali-test.md",
+    "not": "Kapalı test kanalında 25 testçi (23 Aralık). Grup adresi yalnız Play'de ve Kemal'de durur.",
+    "tarih": "2026-12-24"
+   },
+   "testci-siparisi": {
+    "durum": "yapildi",
+    "kanit": "docs/magaza/kapali-test.md",
+    "not": "Testers Community testi 23 Aralık'ta başladı; panelde 25/25 testçi aktif (24 Aralık, Kol).",
+    "tarih": "2026-12-24"
+   },
+   "kemal-telefonu": {
+    "durum": "yapildi",
+    "kanit": "docs/magaza/kapali-test.md",
+    "not": "24 Ara: 1.0.3 dahili uygulama paylaşımıyla Kemal'in telefonunda açıldı, ödüllü reklam izlendi. 1.0.4 de testçilerden önce aynı yolla açılır.",
+    "tarih": "2026-12-24"
+   },
    "kapali-test": {
     "durum": "taslak",
     "sira": "Kol",
     "kanit": "docs/magaza/kapali-test.md",
-    "not": "Sürüyor, ama testteki 1.0.2 (3) açılışta çöküyor; düzeltilmiş 1.0.3 (4) yüklenecek. 25 testçi; 14 gün 6 Ocak 2027'de dolar.",
+    "not": "Sürüyor: 1.0.3 (4) 24 Aralık'ta kapalı testte yayınlandı, oyun açılıyor. 25 testçi; 14 gün 6 Ocak 2027'de dolar. 1.0.1 ve 1.0.2 açılışta çöktüğü için ilk günlerin kullanımı az görünebilir, başvuru kayabilir.",
     "tarih": "2026-12-24"
    },
    "acik-yayin": {
@@ -412,7 +435,7 @@
      "id": "kapaliTest",
      "ad": "Google Play kapalı test",
      "durum": "yarim",
-     "not": "Sürüyor, ama testteki 1.0.2 (3) açılışta çöküyor; düzeltilmiş 1.0.3 (4) yüklenecek. 25 testçi; 14 gün 6 Ocak 2027'de dolar. Adımlar docs/magaza/surum-listesi.md"
+     "not": "Sürüyor: 1.0.3 (4) 24 Aralık'ta kapalı testte yayınlandı, oyun açılıyor. 25 testçi; 14 gün 6 Ocak 2027'de dolar. 1.0.1 ve 1.0.2 açılışta çöktüğü için ilk günlerin kullanımı az görünebilir, başvuru kayabilir. Adımlar docs/magaza/surum-listesi.md"
     },
     {
      "id": "playBeyanlar",
