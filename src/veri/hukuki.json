@@ -198,9 +198,9 @@
        ]
       },
       {
-       "baslik": "Kişiselleştirilmiş reklam ve seçimin",
+       "baslik": "Kişiselleştirilmemiş reklam ve seçimin",
        "paragraflar": [
-        "Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de oyun ilk açılışta kişiselleştirilmiş reklam için onayını sorar. Türkiye'de de kişiselleştirilmiş reklam yalnız açık rızanla gösterilir: oyun ilk açılışta sorar, onay vermezsen yalnız kişiselleştirilmemiş reklam görürsün. Bu sorunun sorulmadığı bütün öbür ülkelerde, Brezilya ve Hindistan dahil, oyun yalnız kişiselleştirilmemiş reklam ister; bulunduğun ülke anlaşılamazsa da böyledir. Kişiselleştirilmemiş reklamda da AdMob, reklamı göstermek, kaç kez görüldüğünü ölçmek ve sahtekârlığı önlemek için yukarıdaki bilgilerin bir kısmını işler. Soru sorulduysa seçimini oyunda Ayarlar → Hakkında → Gizlilik seçenekleri yolundan istediğin zaman değiştirebilirsin. Ayrıca Android ayarlarından reklam kimliğini sıfırlayabilir ya da silebilirsin (yeri telefona göre değişir, genelde Ayarlar → Gizlilik ya da Google → Reklamlar)."
+        "Oyun hiçbir ülkede kişiselleştirilmiş reklam istemez; yalnız kişiselleştirilmemiş reklam ister. Kişiselleştirilmemiş reklamda da AdMob, reklamı göstermek, kaç kez görüldüğünü ölçmek ve sahtekârlığı önlemek için yukarıdaki bilgilerin bir kısmını işler. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de ilk açılışta Google'ın onay formu çıkar. Form çıktıysa seçimini oyunda Ayarlar → Hakkında → Gizlilik seçenekleri yolundan istediğin zaman değiştirebilirsin. Ayrıca Android ayarlarından reklam kimliğini sıfırlayabilir ya da silebilirsin (yeri telefona göre değişir, genelde Ayarlar → Gizlilik ya da Google → Reklamlar)."
        ]
       },
       {
@@ -224,7 +224,7 @@
       {
        "baslik": "Cihazında saklananlar",
        "paragraflar": [
-        "İlerlemen kendi cihazında, oyunun yerel kayıt alanında saklanır: açılan bölümler ve yıldızlar, ayarlar (bozulma biçimi, titreşim, ses, yazı boyu, animasyon), dil seçimi, canlar, Sürekli Mod serisi, albüm ve mağaza (oyun içi para, temalar, kostümler), Günlük Bölüm ve etkinlik ilerlemesi, yardımcılar ve günlük ödül tarihi, öğretici bölüm, pullar ve reklam onayı seçimin.",
+        "İlerlemen kendi cihazında, oyunun yerel kayıt alanında saklanır: açılan bölümler ve yıldızlar, ayarlar (bozulma biçimi, titreşim, ses, yazı boyu, animasyon), dil seçimi, canlar, Sürekli Mod serisi, albüm ve mağaza (oyun içi para, temalar, kostümler), Günlük Bölüm ve etkinlik ilerlemesi, yardımcılar ve günlük ödül tarihi, öğretici bölüm, pullar ve Google'ın onay formu çıktıysa formdaki seçimin.",
         "Bu bilgiler bize gönderilmez. Telefonunda Google yedeklemesi açıksa Android bunları kendi Google hesabındaki yedeğe alabilir; bu yedeği biz göremeyiz. Oyunu silersen, oyunun verisini temizlersen ya da cihaz değiştirirsen ilerlemen, yedekten geri gelmediyse kaybolur."
        ]
       },
@@ -250,7 +250,7 @@
       {
        "baslik": "Yurt dışına aktarım",
        "paragraflar": [
-        "AdMob Google'ın hizmetidir; Google bilgileri Türkiye dışındaki sunucularda işleyebilir. Reklam için AdMob'un aldığı bilgiler Google'ın yurt dışındaki sunucularına gider; bu, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) 9. maddesi kapsamında yurt dışına aktarımdır. Bu aktarım, reklamın gösterilmesi, ölçülmesi ve dolandırıcılığın önlenmesi için yapılır; oyun kaydın bu aktarımın içinde değildir. Reklam izlemek isteğe bağlıdır. Oyun, reklam düğmesi hazır olsun diye reklamı açılışta önceden yükler; bu yüzden reklam izlemesen de reklam ağına (AdMob) bir miktar cihaz ve kullanım bilgisi gidebilir. Türkiye'de ve Avrupa'da bu bilgiler kişiselleştirilmiş reklam için yalnız onay verirsen kullanılır; öbür ülkelerde oyun kişiselleştirilmiş reklam istemez. Sorun ve başvurun için: {destek}"
+        "AdMob Google'ın hizmetidir; Google bilgileri Türkiye dışındaki sunucularda işleyebilir. Reklam için AdMob'un aldığı bilgiler Google'ın yurt dışındaki sunucularına gider; bu, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) 9. maddesi kapsamında yurt dışına aktarımdır. Bu aktarım, reklamın gösterilmesi, ölçülmesi ve dolandırıcılığın önlenmesi için yapılır; oyun kaydın bu aktarımın içinde değildir. Reklam izlemek isteğe bağlıdır. Oyun, reklam düğmesi hazır olsun diye reklamı açılışta önceden yükler; bu yüzden reklam izlemesen de reklam ağına (AdMob) bir miktar cihaz ve kullanım bilgisi gidebilir. Oyun hiçbir ülkede kişiselleştirilmiş reklam istemez. Sorun ve başvurun için: {destek}"
        ]
       },
       {
@@ -310,9 +310,9 @@
        ]
       },
       {
-       "baslik": "Personalised ads and your choice",
+       "baslik": "Non-personalised ads and your choice",
        "paragraflar": [
-        "In the European Economic Area, the United Kingdom and Switzerland the game asks for your consent to personalised ads on first launch. In Türkiye, too, personalised ads are shown only with your explicit consent: the game asks on first launch, and if you do not consent you see only non-personalised ads. In all other countries, where this question is not asked, including Brazil and India, the game requests only non-personalised ads; the same applies if your country cannot be determined. Even for non-personalised ads, AdMob processes some of the information above to show ads, measure how often they are seen and prevent fraud. If you were asked, you can change your choice at any time in the game under Settings → About → Privacy options. You can also reset or delete your advertising ID in Android settings (location varies by phone, usually Settings → Privacy or Google → Ads)."
+        "The game does not request personalised ads in any country; it requests only non-personalised ads. Even for non-personalised ads, AdMob processes some of the information above to show ads, measure how often they are seen and prevent fraud. In the European Economic Area, the United Kingdom and Switzerland, Google's consent form appears on first launch. If the form was shown, you can change your choice at any time in the game under Settings → About → Privacy options. You can also reset or delete your advertising ID in Android settings (location varies by phone, usually Settings → Privacy or Google → Ads)."
        ]
       },
       {
@@ -336,7 +336,7 @@
       {
        "baslik": "Stored on your device",
        "paragraflar": [
-        "Your progress is stored on your own device, in the game's local storage: unlocked levels and stars, settings (spoiling mode, vibration, sound, text size, animation), language choice, lives, Endless Mode run, album and shop (in-game money, themes, outfits), Daily Level and event progress, helpers and daily reward date, the tutorial level, stamps and your ad consent choice.",
+        "Your progress is stored on your own device, in the game's local storage: unlocked levels and stars, settings (spoiling mode, vibration, sound, text size, animation), language choice, lives, Endless Mode run, album and shop (in-game money, themes, outfits), Daily Level and event progress, helpers and daily reward date, the tutorial level, stamps and, if Google's consent form was shown, your choice in it.",
         "This information is not sent to us. If Google backup is turned on on your phone, Android may include it in the backup in your own Google account; we cannot see that backup. If you delete the game, clear its data or change devices, your progress is lost unless it is restored from that backup."
        ]
       },
@@ -362,7 +362,7 @@
       {
        "baslik": "International transfers",
        "paragraflar": [
-        "AdMob is a Google service; Google may process information on servers outside Türkiye. The information AdMob receives for ads goes to Google's servers outside Türkiye; this is a transfer abroad under Article 9 of Turkish Law No. 6698 on the Protection of Personal Data (KVKK). This transfer takes place to show and measure ads and to prevent fraud; your saved game is not part of it. Watching ads is optional. The game preloads an ad at launch so the ad button is ready; so even if you do not watch an ad, some device and usage information may reach the ad network (AdMob). In Türkiye and Europe this information is used for personalised ads only if you consent; in other countries the game does not request personalised ads. Questions and requests: {destek}"
+        "AdMob is a Google service; Google may process information on servers outside Türkiye. The information AdMob receives for ads goes to Google's servers outside Türkiye; this is a transfer abroad under Article 9 of Turkish Law No. 6698 on the Protection of Personal Data (KVKK). This transfer takes place to show and measure ads and to prevent fraud; your saved game is not part of it. Watching ads is optional. The game preloads an ad at launch so the ad button is ready; so even if you do not watch an ad, some device and usage information may reach the ad network (AdMob). The game does not request personalised ads in any country. Questions and requests: {destek}"
        ]
       },
       {
@@ -422,9 +422,9 @@
        ]
       },
       {
-       "baslik": "Anúncios personalizados e sua escolha",
+       "baslik": "Anúncios não personalizados e sua escolha",
        "paragraflar": [
-        "No Espaço Econômico Europeu, no Reino Unido e na Suíça, o jogo pede seu consentimento para anúncios personalizados na primeira abertura. Na Turquia, os anúncios personalizados também só são exibidos com o seu consentimento explícito: o jogo pergunta na primeira abertura e, se você não consentir, verá só anúncios não personalizados. Em todos os outros países, onde essa pergunta não é feita, incluindo o Brasil e a Índia, o jogo solicita só anúncios não personalizados; o mesmo vale se não for possível saber em que país você está. Mesmo nos anúncios não personalizados, o AdMob trata parte das informações acima para exibir os anúncios, medir quantas vezes são vistos e evitar fraudes. Se a pergunta foi feita, você pode mudar sua escolha a qualquer momento no jogo, em Ajustes → Sobre → Opções de privacidade. Também pode redefinir ou excluir o ID de publicidade nas configurações do Android (o caminho varia conforme o celular, geralmente Configurações → Privacidade ou Google → Anúncios)."
+        "O jogo não solicita anúncios personalizados em nenhum país; solicita só anúncios não personalizados. Mesmo nos anúncios não personalizados, o AdMob trata parte das informações acima para exibir os anúncios, medir quantas vezes são vistos e evitar fraudes. No Espaço Econômico Europeu, no Reino Unido e na Suíça, o formulário de consentimento do Google aparece na primeira abertura. Se o formulário apareceu, você pode mudar sua escolha a qualquer momento no jogo, em Ajustes → Sobre → Opções de privacidade. Também pode redefinir ou excluir o ID de publicidade nas configurações do Android (o caminho varia conforme o celular, geralmente Configurações → Privacidade ou Google → Anúncios)."
        ]
       },
       {
@@ -448,7 +448,7 @@
       {
        "baslik": "O que fica no seu dispositivo",
        "paragraflar": [
-        "Seu progresso fica salvo no seu próprio dispositivo, no armazenamento local do jogo: fases liberadas e estrelas, ajustes (modo de derretimento, vibração, som, tamanho do texto, animação), idioma escolhido, vidas, sequência do Modo Infinito, álbum e loja (moedas do jogo, temas, roupas), progresso da Fase Diária e dos eventos, ajudas e data do prêmio diário, a fase tutorial, selos e a sua escolha de consentimento para anúncios.",
+        "Seu progresso fica salvo no seu próprio dispositivo, no armazenamento local do jogo: fases liberadas e estrelas, ajustes (modo de derretimento, vibração, som, tamanho do texto, animação), idioma escolhido, vidas, sequência do Modo Infinito, álbum e loja (moedas do jogo, temas, roupas), progresso da Fase Diária e dos eventos, ajudas e data do prêmio diário, a fase tutorial, selos e, se o formulário de consentimento do Google apareceu, a sua escolha nele.",
         "Essas informações não são enviadas para nós. Se o backup do Google estiver ativado no seu celular, o Android pode incluí-las no backup da sua própria Conta do Google; nós não temos acesso a esse backup. Se você apagar o jogo, limpar os dados dele ou trocar de dispositivo, seu progresso se perde, a menos que seja restaurado desse backup."
        ]
       },
@@ -474,7 +474,7 @@
       {
        "baslik": "Transferência internacional",
        "paragraflar": [
-        "O AdMob é um serviço do Google; o Google pode tratar as informações em servidores fora da Turquia. As informações que o AdMob recebe para anúncios vão para servidores do Google fora da Turquia; isso é uma transferência internacional nos termos do artigo 9 da Lei turca de Proteção de Dados Pessoais nº 6698 (KVKK). Essa transferência é feita para exibir e medir anúncios e para prevenir fraudes; o progresso salvo do seu jogo não faz parte dela. Assistir a anúncios é opcional. O jogo pré-carrega um anúncio na abertura para que o botão de anúncio fique pronto; por isso, mesmo que você não assista, algumas informações do dispositivo e de uso podem ir para a rede de anúncios (AdMob). Na Turquia e na Europa, essas informações só são usadas para anúncios personalizados se você der consentimento; nos outros países, o jogo não solicita anúncios personalizados. Dúvidas e pedidos: {destek}"
+        "O AdMob é um serviço do Google; o Google pode tratar as informações em servidores fora da Turquia. As informações que o AdMob recebe para anúncios vão para servidores do Google fora da Turquia; isso é uma transferência internacional nos termos do artigo 9 da Lei turca de Proteção de Dados Pessoais nº 6698 (KVKK). Essa transferência é feita para exibir e medir anúncios e para prevenir fraudes; o progresso salvo do seu jogo não faz parte dela. Assistir a anúncios é opcional. O jogo pré-carrega um anúncio na abertura para que o botão de anúncio fique pronto; por isso, mesmo que você não assista, algumas informações do dispositivo e de uso podem ir para a rede de anúncios (AdMob). O jogo não solicita anúncios personalizados em nenhum país. Dúvidas e pedidos: {destek}"
        ]
       },
       {
@@ -1002,13 +1002,13 @@
       {
        "baslik": "Amaç",
        "paragraflar": [
-        "Cihazdaki kayıt yalnız oyunun çalışması, yani ilerlemenin ve ayarların hatırlanması içindir. Reklam ağının aldığı veriler reklam göstermek, reklamın görüldüğünü ölçmek, sahtekârlığı önlemek ve oyuncu onay verdiyse reklamı kişiselleştirmek içindir."
+        "Cihazdaki kayıt yalnız oyunun çalışması, yani ilerlemenin ve ayarların hatırlanması içindir. Reklam ağının aldığı veriler reklam göstermek, reklamın görüldüğünü ölçmek ve sahtekârlığı önlemek içindir."
        ]
       },
       {
        "baslik": "Hukuki sebep",
        "paragraflar": [
-        "Kişiselleştirilmiş reklam için veriler yalnız açık rızanıza dayanılarak işlenir (KVKK m.5/1): oyun Türkiye'de ilk açılışta sorar; onay vermezseniz yalnız kişiselleştirilmemiş reklam istenir. Oyun Türkiye'de olduğunuzu anlayamaz ve soruyu soramazsa da reklam kişiselleştirilmez. Kişiselleştirilmemiş reklamda veriler, oyunu ücretsiz sunmak, reklamı ölçmek ve dolandırıcılığı önlemek için meşru menfaatimize dayanılarak işlenir (KVKK m.5/2-f)."
+        "Oyun kişiselleştirilmiş reklam istemez. Kişiselleştirilmemiş reklamda veriler, oyunu ücretsiz sunmak, reklamı ölçmek ve dolandırıcılığı önlemek için meşru menfaatimize dayanılarak işlenir (KVKK m.5/2-f)."
        ]
       },
       {
@@ -1027,7 +1027,7 @@
       {
        "baslik": "Seçimleriniz",
        "paragraflar": [
-        "Kişiselleştirilmiş reklam için verdiğiniz onayı oyunda Ayarlar → Hakkında → Gizlilik seçenekleri yolundan değiştirebilirsiniz. Reklam kimliğinizi Android ayarlarından sıfırlayabilir ya da silebilirsiniz."
+        "Reklam izlemek isteğe bağlıdır. Reklam kimliğinizi Android ayarlarından sıfırlayabilir ya da silebilirsiniz."
        ]
       },
       {
@@ -1058,13 +1058,13 @@
       {
        "baslik": "Purpose",
        "paragraflar": [
-        "The record on the device exists only so the game can work, that is, to remember progress and settings. Data received by the ad network is used to show ads, measure that they were seen, prevent fraud and, if the player consented, personalise ads."
+        "The record on the device exists only so the game can work, that is, to remember progress and settings. Data received by the ad network is used to show ads, measure that they were seen and prevent fraud."
        ]
       },
       {
        "baslik": "Legal basis",
        "paragraflar": [
-        "For personalised ads, data is processed only on the basis of your explicit consent (Article 5(1) KVKK): in Türkiye the game asks on first launch; if you do not consent, only non-personalised ads are requested. If the game cannot tell that you are in Türkiye and does not ask, ads are not personalised either. For non-personalised ads, data is processed on the basis of our legitimate interests in offering the game for free, measuring ads and preventing fraud (Article 5(2)(f) KVKK)."
+        "The game does not request personalised ads. For non-personalised ads, data is processed on the basis of our legitimate interests in offering the game for free, measuring ads and preventing fraud (Article 5(2)(f) KVKK)."
        ]
       },
       {
@@ -1083,7 +1083,7 @@
       {
        "baslik": "Your choices",
        "paragraflar": [
-        "You can change your consent to personalised ads in the game under Settings → About → Privacy options. You can reset or delete your advertising ID in Android settings."
+        "Watching ads is optional. You can reset or delete your advertising ID in Android settings."
        ]
       },
       {
@@ -1114,13 +1114,13 @@
       {
        "baslik": "Finalidade",
        "paragraflar": [
-        "O registro no dispositivo serve só para o funcionamento do jogo, ou seja, para lembrar o progresso e os ajustes. Os dados recebidos pela rede de anúncios servem para exibir anúncios, medir se foram vistos, evitar fraudes e, se o jogador consentiu, personalizar os anúncios."
+        "O registro no dispositivo serve só para o funcionamento do jogo, ou seja, para lembrar o progresso e os ajustes. Os dados recebidos pela rede de anúncios servem para exibir anúncios, medir se foram vistos e evitar fraudes."
        ]
       },
       {
        "baslik": "Base legal",
        "paragraflar": [
-        "Para anúncios personalizados, os dados são tratados somente com base no seu consentimento explícito (artigo 5(1) da KVKK): na Turquia, o jogo pergunta na primeira abertura; se você não consentir, só são solicitados anúncios não personalizados. Se o jogo não conseguir saber que você está na Turquia e não fizer a pergunta, os anúncios também não são personalizados. Em anúncios não personalizados, os dados são tratados com base no nosso interesse legítimo em oferecer o jogo gratuitamente, medir os anúncios e prevenir fraudes (artigo 5(2)(f) da KVKK)."
+        "O jogo não solicita anúncios personalizados. Em anúncios não personalizados, os dados são tratados com base no nosso interesse legítimo em oferecer o jogo gratuitamente, medir os anúncios e prevenir fraudes (artigo 5(2)(f) da KVKK)."
        ]
       },
       {
@@ -1139,7 +1139,7 @@
       {
        "baslik": "Suas escolhas",
        "paragraflar": [
-        "Você pode mudar seu consentimento para anúncios personalizados no jogo, em Ajustes → Sobre → Opções de privacidade. Pode redefinir ou excluir seu ID de publicidade nas configurações do Android."
+        "Assistir a anúncios é opcional. Você pode redefinir ou excluir seu ID de publicidade nas configurações do Android."
        ]
       },
       {

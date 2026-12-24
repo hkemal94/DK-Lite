@@ -3278,13 +3278,6 @@ button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
   border-width: round(0.125em, 1px);
   box-shadow: 0 0.125em 0 rgba(40, 14, 60, 0.35);
 }
-/* Türkiye'de reklam onayı penceresi (15 Aralık 2026; tasarım belgesi 0.86): Play paketinde, Türkiye'deki oyuncuya ilk
-   açılışta. Çıkış sorusuyla aynı ölçü; iki düğme aynı görünüşte (biri öbürüne itilmez). */
-#reklam-onayi-tr > .odul-kutu { width: min(330px, calc(100vw - 28px)); gap: 8px; }
-.reklam-onayi-yazi { margin: 0; font-size: 13.5px; font-weight: 500; line-height: 1.42; text-align: left; align-self: stretch; }
-.yazi-buyuk .reklam-onayi-yazi { font-size: 15.5px; }
-#reklam-onayi-tr .son-dugmeler { gap: 10px; align-self: stretch; margin-top: 4px; }
-#reklam-onayi-tr .son-dugmeler .dugme { min-width: 0; flex: 1; white-space: nowrap; font-size: 16px; padding-left: 8px; padding-right: 8px; }
 
 /* Yazı boyu "Büyük": bölüm içi üst bilgiler biraz büyür (Kemal, 16 Aralık 2026; 0.65'teki "sayaçlar aynı kalır"ın
    yerine). Bölüm no, Bozulma ve sayaç hapları; köşe düğmeleri ve oyun alanı aynı. Şeridin boyu değişmesin (balonlara

@@ -7,7 +7,7 @@ not olarak duruyordu ve oyuncuya görünüyordu; buraya taşındı. Aynı gün e
 | Nerede | Hangi cümle | Ne sorulacak |
 |---|---|---|
 | Gizlilik → AdMob'un aldığı bilgiler | "AdMob cihazından şunları alabilir: …" | Liste, paketteki AdMob kütüphanesinin sürümüne göre Google'ın "Play veri açıklaması" sayfasıyla karşılaştırılacak (ajans yapar, hukukçu görür). |
-| Gizlilik → Kişiselleştirilmiş reklam ve seçimin | "Kişiselleştirilmemiş reklamda da AdMob … bilgilerin bir kısmını işler." | Bu işleme KVKK m.5/2'deki bir şarta (ör. meşru menfaat) dayanabilir mi? |
+| Gizlilik → Kişiselleştirilmemiş reklam ve seçimin | "Kişiselleştirilmemiş reklamda da AdMob … bilgilerin bir kısmını işler." | Bu işleme KVKK m.5/2'deki bir şarta (ör. meşru menfaat) dayanabilir mi? |
 | Gizlilik → Brezilya'daki oyuncular | Bölümün tamamı | Hukuki dayanak ne? Brezilya'da yasal temsilci gerekiyor mu (gerekirse adı ve adresi)? |
 | Gizlilik → Hindistan'daki oyuncular | "18 yaşından küçüksen oyunu ebeveyninin ya da velinin izniyle oyna." | Doğrulanabilir ebeveyn izni gerekiyor mu, hangi yöntemle? Kişiselleştirilmemiş reklamda reklam kimliği kullanılabilir mi? Yasanın çocuklarla ilgili kuralları başlamadan (Mayıs 2027) bölüm yeniden yazılacak. |
 | **Yayından önce hukukçu bakacak.** Gizlilik → Yurt dışına aktarım; KVKK → Aktarım | "Bu aktarım, reklamın gösterilmesi, ölçülmesi ve dolandırıcılığın önlenmesi için yapılır; oyun kaydın bu aktarımın içinde değildir." (ajansın taslağı) | **Açık:** cümle yalnız aktarımı anlatır, yasal dayanağı söylemez. KVKK m.9'daki hangi yol: Kurul'un yeterlilik kararı, Kurul'un ilan ettiği standart sözleşme, arızi aktarım için açık rıza? Reklam her izlemede tekrar ettiği için "arızi" sayılmayabilir. Google Türkiye için standart sözleşme sunuyor mu, bildirim kimde? Google AdMob'da veri sorumlusu mu, veri işleyen mi? |
@@ -30,3 +30,12 @@ yayınlanmadan önce hukukçuya bu dört soruyla gösterilir. Cevap gelene kadar
 2. Bilgiyi oyuncunun telefonundan doğrudan Google alıyor. Bu, bizim yaptığımız bir yurt dışına aktarım sayılır mı?
 3. Sayılırsa ve Google Türkiye için sözleşme sunmuyorsa hangi yol kalır?
 4. Dayanağı yazmadan yalnız aktarımı anlatmak yeterli mi?
+
+## Kişiselleştirilmiş reklam kalktı (Kemal, 24 Aralık 2026)
+
+Oyun artık hiçbir ülkede kişiselleştirilmiş reklam istemiyor; gizlilik ve KVKK metinleri buna göre değişti. Türkiye'de açılışta çıkan
+"Reklam tercihin" penceresi yalnız kişiselleştirme izni soruyordu, kalktı. Avrupa'da Google'ın onay formu duruyor.
+
+5. Türkiye'de kişiselleştirilmemiş reklam (reklam kimliği, IP adresi, açılışta önceden yükleme) ve yurt dışına aktarım için yine de açık rıza
+   gerekiyor mu? Gerekiyorsa pencere bu izni soran yeni bir metinle geri gelir.
+6. 13–17 yaş için kişiselleştirilmemiş reklamda ayrıca bir şey gerekiyor mu (veli onayı, Avrupa'da "onay yaşının altında" işareti)?

@@ -862,7 +862,7 @@ export const EK_HAMLE = 5; // "+5 hamle" yardımcısı
 
 // ---------- Para, mağaza, rozetler, kartpostallar (Kemal, 9 Kasım 2026) ----------
 // "Toplanan bir para olur onunla alınabilen temalar, arka planlar ..."; para adı [Kemal]
-// (ekranda yalnız simge). Kazanma: yıldız, sandık, günlük ödül, rozet. Bütün sayılar onaylı (Kemal, 7 Aralık 2026).
+// (ekranda yalnız simge). Kazanma: yıldız, sandık, günlük ödül, rozet; onaylı (Kemal, 7 Aralık 2026). Fiyatlar iki katı (Kemal, 24 Aralık 2026).
 export const YILDIZ_PARASI: number = AYAR.para.yildiz; // yeni kazanılan her yıldız
 export const SANDIK_PARA: number[] = AYAR.para.sandik; // sandıktan rastgele, bu aralıkta
 export const GUNLUK_PARA: number = AYAR.para.gunluk; // günlük ödülün her günü ayrıca
@@ -876,7 +876,7 @@ export const TEMALAR: string[] = AYAR.magaza.temalar.map((x) => x.id);
 export type Tema = string;
 export const TEMA_ADLARI: Record<Tema, string> = Object.fromEntries(AYAR.magaza.temalar.map((x) => [x.id, x.ad]));
 // Dondurmacı kızın kostümleri (Kemal, 9 Kasım: "Kızın kostümleri olsun satılan"; "kızlar olsun
-// çalışan"). İlki başta açık; resmi gorseller/tezgah/dondurmaci-<id>.webp (ilki dondurmaci.webp). Fiyat onaylı (Kemal, 7 Aralık 2026).
+// çalışan"). İlki başta açık; resmi gorseller/tezgah/dondurmaci-<id>.webp (ilki dondurmaci.webp).
 export const KOSTUMLER: string[] = AYAR.magaza.kostumler.map((x) => x.id);
 export type Kostum = string;
 export const KOSTUM_ADLARI: Record<Kostum, string> = Object.fromEntries(AYAR.magaza.kostumler.map((x) => [x.id, x.ad]));

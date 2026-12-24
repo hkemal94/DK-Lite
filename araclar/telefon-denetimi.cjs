@@ -1,6 +1,6 @@
 // Android paketinin bilgisayarda denetimi (23 Aralık 2026; tasarım belgesi 1.15): oyun kendini Play paketinde sansın diye
 // Android köprüsü ve AdMob taklit edilir. Gerçek telefonun ve gerçek reklamın yerine geçmez. Bakılanlar:
-//   ilk açılış ve Türkiye reklam sorusu, internetsiz açılış ve ödül düğmeleri, internet gelince reklam, ödül ve yarıda
+//   ilk açılış ve Google'ın onay formu (Türkiye'de soru yok, 24 Aralık 2026), internetsiz açılış ve ödül düğmeleri, internet gelince reklam, ödül ve yarıda
 //   kapanan reklam, arka plana gidip dönme (ses, süre), geri tuşu; iki telefon boyunda. Reklamdan önce soru: yardımcıda
 //   pencere, öbür ödül düğmelerinde görünür "Reklam izle" yazısı (üç dilde); web'de reklam sözü yok (24 Aralık 2026).
 // Çalıştırma:
@@ -26,7 +26,7 @@ const kayit = (adet = 0) => ({
 // Sayfada, oyundan önce çalışır: Android köprüsü ve eklentilerin taklidi.
 function taklit({ kayit, secenek }) {
   for (const [a, d] of Object.entries(kayit)) if (localStorage.getItem(a) === null) localStorage.setItem(a, d);
-  const g = (window.TAKLIT = { internet: true, onayGecikme: 0, reklam: 'odul', istek: 0, gosterim: 0, cikis: 0, dinleyen: {}, ...secenek });
+  const g = (window.TAKLIT = { internet: true, onayGecikme: 0, reklam: 'odul', form: false, istek: 0, npa: [], gosterim: 0, cikis: 0, dinleyen: {}, ...secenek });
   const bekle = (ms) => new Promise((r) => asilZaman(r, ms));
   const asilZaman = window.setTimeout.bind(window);
   // Bir dakikalık yeniden deneme beklemesi denetimde 1 saniye.
@@ -39,10 +39,16 @@ function taklit({ kayit, secenek }) {
       requestConsentInfo: async () => {
         await bekle(g.onayGecikme);
         if (!g.internet) throw new Error('internet yok');
+        // form: Avrupa'daki oyuncu; Google'ın formu cevap bekler.
+        if (g.form) return { status: 'REQUIRED', isConsentFormAvailable: true, canRequestAds: false, privacyOptionsRequirementStatus: 'REQUIRED' };
         return { status: 'NOT_REQUIRED', isConsentFormAvailable: false, canRequestAds: true, privacyOptionsRequirementStatus: 'NOT_REQUIRED' };
       },
+      showConsentForm: () => new Promise((r) => {
+        g.formAcik = true;
+        g.formuCevapla = () => { g.formAcik = false; r({ status: 'OBTAINED', canRequestAds: true, privacyOptionsRequirementStatus: 'REQUIRED' }); };
+      }),
       initialize: async () => {},
-      prepareRewardVideoAd: async () => { if (!g.internet) throw new Error('internet yok'); g.istek++; return {}; },
+      prepareRewardVideoAd: async (o) => { if (!g.internet) throw new Error('internet yok'); g.istek++; g.npa.push(o.npa); return {}; },
       // Eklentinin yaptığı gibi (RewardedAdShowCallback.java): ödül kazanılınca cevap döner, reklam sonra kapanır.
       showRewardVideoAd: async () => {
         g.gosterim++;
@@ -88,11 +94,11 @@ function taklit({ kayit, secenek }) {
   for (const boy of BOYLAR) {
     const boyAdi = `${boy.width}x${boy.height}`;
     const bekle = (kosul, yazi) => { if (!kosul) hatalar.push(`${boyAdi}: ${yazi}`); };
-    const ac = async ({ k = kayit(), onay = 'yok', saatDilimi = 'Europe/Istanbul', dil = 'tr-TR', web = false, ...secenek } = {}) => {
+    const ac = async ({ k = kayit(), saatDilimi = 'Europe/Istanbul', dil = 'tr-TR', web = false, ...secenek } = {}) => {
       const c = await b.newContext({ viewport: boy, hasTouch: true, isMobile: true, deviceScaleFactor: 2, timezoneId: saatDilimi, locale: dil });
       // Web: köprü yok; aynı derleme kendini tarayıcıda sanır (reklam yok, ödül reklamsız).
       if (web) await c.addInitScript((k) => { for (const [a, d] of Object.entries(k)) if (localStorage.getItem(a) === null) localStorage.setItem(a, d); }, k);
-      else await c.addInitScript(taklit, { kayit: onay ? { ...k, 'dk-lite-reklam-onayi-tr': onay } : k, secenek });
+      else await c.addInitScript(taklit, { kayit: k, secenek });
       const p = await c.newPage();
       p.on('pageerror', (e) => hatalar.push(`${boyAdi}: sayfa hatası: ${e.message}`));
       await p.goto(ADRES);
@@ -109,21 +115,29 @@ function taklit({ kayit, secenek }) {
     const varMi = (p, s) => p.locator(s).isVisible();
     const basla = async (p, no = 4) => { await p.evaluate((n) => window.dkLite.bolumBaslat(n), no); await p.touchscreen.tap(boy.width / 2, 20); await p.waitForTimeout(400); };
 
-    // 1. İlk açılış, Türkiye: soru geç gelir (yavaş internet), oyuncu bölüme başlamıştır. Soru ekrandayken oyun durur.
+    // 1. İlk açılış, Avrupa: Google'ın formu geç gelir (yavaş internet), oyuncu bölüme başlamıştır. Form ekrandayken oyun durur.
+    //   Türkiye'de soru yok; Gizlilik seçenekleri yalnız Avrupa'da. İki yerde de reklam kişiselleştirilmemiş istenir.
     {
-      const p = await ac({ onay: null, onayGecikme: 1800, k: kayit() });
+      const p = await ac({ form: true, saatDilimi: 'Europe/Berlin', onayGecikme: 1800 });
       await basla(p);
-      bekle(await akiyor(p), 'soru gelmeden oyun akmıyor');
-      await p.waitForSelector('#reklam-onayi-tr', { timeout: 4000 });
-      bekle(!(await akiyor(p)), 'reklam sorusu ekrandayken oyunun saati akıyor');
-      bekle((await p.evaluate(() => window.TAKLIT.istek)) === 0, 'cevap gelmeden reklam istendi');
-      await geri(p);
-      bekle(await varMi(p, '#reklam-onayi-tr'), 'geri tuşu soruyu cevapsız kapattı');
-      await cek(p, 'reklam-sorusu');
-      await dokun(p, '#reklam-onayi-yok');
+      bekle(await akiyor(p), 'form gelmeden oyun akmıyor');
+      await p.waitForFunction(() => window.TAKLIT.formAcik, null, { timeout: 4000 });
+      bekle(!(await akiyor(p)), 'Google formu ekrandayken oyunun saati akıyor');
+      bekle((await p.evaluate(() => window.TAKLIT.istek)) === 0, 'form cevaplanmadan reklam istendi');
+      await p.evaluate(() => window.TAKLIT.formuCevapla());
       await p.waitForTimeout(200);
-      bekle(await akiyor(p), 'soru cevaplanınca oyun sürmedi');
-      bekle((await p.evaluate(() => window.TAKLIT.istek)) === 4, 'cevaptan sonra dört reklam istenmedi');
+      bekle(await akiyor(p), 'form cevaplanınca oyun sürmedi');
+      bekle((await p.evaluate(() => window.TAKLIT.npa.join())) === 'true,true,true,true', 'Avrupa: reklam kişiselleştirilmemiş istenmedi');
+      await p.evaluate(() => window.dkLite.hakkindaAc());
+      bekle(await varMi(p, '#hakkinda-gizlilik-secenekleri'), "Avrupa: Hakkında'da Gizlilik seçenekleri yok");
+      await p.context().close();
+    }
+    {
+      const p = await ac();
+      bekle((await p.locator('.odul-ortu').count()) === 0, "Türkiye'de açılışta soru çıktı");
+      bekle((await p.evaluate(() => window.TAKLIT.npa.join())) === 'true,true,true,true', 'Türkiye: reklam kişiselleştirilmemiş istenmedi');
+      await p.evaluate(() => window.dkLite.hakkindaAc());
+      bekle(!(await varMi(p, '#hakkinda-gizlilik-secenekleri')), "Türkiye: Hakkında'da boş Gizlilik seçenekleri var");
       await p.context().close();
     }
     // 1b. Yeni oyuncu: Nasıl oynanır, sonra giriş.

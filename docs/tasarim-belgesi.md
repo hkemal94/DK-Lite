@@ -30,6 +30,15 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.19 Ödül sınırları, fiyatlar, kişiselleştirilmemiş reklam, mağaza yazısı (Kemal, 24 Aralık 2026; öneri, `ajans/kemal-24-aralik`)
+
+- **Ödül sınırları onaylı:** yardımcı, para ve can günde 5'er (önce 3); ek hamle günde 5, bölümde 1. Beklemeler (5, 5, 15 dakika, ek hamlede yok) ve reklam başına 25 para aynı. DENEME işareti kalktı.
+- **Mağaza fiyatları iki katı:** yardımcı 100 → 200, can 90 → 180, tema 500 → 1000, kostüm 800 → 1600. Oyunun kazandırdığı para, oyuncunun parası ve aldıkları değişmez.
+- **Kişiselleştirilmiş reklam kimseye istenmez;** her ülkede ve formda izin verilse de "npa". Google'ın Avrupa formu kalır, çünkü orada kişiselleştirilmemiş reklam da onay ister ([kaynak](https://support.google.com/admob/answer/9760862), 24 Aralık'ta okundu).
+- **Türkiye'nin "Reklam tercihin" penceresi kalktı** (0.86): yalnız kişiselleştirme izni soruyordu. "Gizlilik seçenekleri" artık yalnız Avrupa'da görünür. Hukukçu Türkiye'de başka bir izin isterse pencere yeni metinle döner (`docs/hukuki-kontrol.md`, 5. soru).
+- Gizlilik ve KVKK metinleri buna göre (Play sürümü, üç dil); TASLAK kalır.
+- **Mağaza yazısı onaylı** (`docs/magaza/magaza-girisi.md`). Kemal: "600 bölüm olarak kalmayacak, yazılara girmesine gerek yok": bölüm ve lokasyon sayısı hiçbir mağaza yazısında geçmez. Oyunun içindeki sayılar aynı.
+
 ### 1.18 Küçük sağlamlık işleri (24 Aralık 2026; öneri, `ajans/kucuk-saglamlik`)
 
 - **Çok eski telefonda boş ekran yerine uyarı.** Telefonun içindeki tarayıcı oyunu açamayacak kadar eskiyse "Tarayıcını güncelle" sayfası çıkar (`public/tarayici-guncelle.html`, üç dilde; yazı aday, Kemal onaylar). Sınır gerçek eski Chromium'larla bulundu: 79'da oyun boş kalıyor, 80'de açılıp oynanıyor. 80–83'te düğme araları dar, oyun çalışır; uyarı çıkmaz. Derlemenin sınırı da 80'e sabitlendi (`vite.config.ts`).

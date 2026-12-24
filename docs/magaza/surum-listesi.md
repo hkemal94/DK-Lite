@@ -54,7 +54,9 @@ Correções:
 | 2 | Testte bulunan hatalar | Oyun Geliştiricisi (öneri PR'ı), Kemal birleştirir | `npm run build`, ekran ve telefon denetimi; testçi yeni paketi açar | Bekliyor |
 | 3 | Gerçek telefonda deneme: ilk açılış, reklam sorusu, dört ödül, ses, geri tuşu, uzun telefonda kamera deliği | Kemal ya da testçiler | Aşağıdaki "Telefonda bakılacaklar" | Bekliyor |
 | 4 | Hukuki metinlerin son hâli; başlarındaki "TASLAK" yazısı kalkar | Hukukçu; sonra Oyun Geliştiricisi (oyun), Kems (kems.company'deki gizlilik sayfaları) | `docs/hukuki-kontrol.md`'de soru kalmaz; oyunda ve sayfada "TASLAK" yok; iki yerde metin aynı | Bekliyor (hukukçu) |
-| 5 | Ödül sınırları (günde kaç, kaç dakikada bir): bugün DENEME | Kemal onaylar | `src/veri/oyun-ayarlari.json` → `reklam` | Bekliyor |
+| 5 | Ödül sınırları ve mağaza fiyatları | Kemal onayladı (24 Aralık) | `src/veri/oyun-ayarlari.json` → `reklam`, `magaza` | Öneri (`ajans/kemal-24-aralik`); 1.0.2'de yok, sıradaki pakette |
+| 5d | Kişiselleştirilmiş reklam hiçbir ülkede istenmez; Türkiye penceresi yok (tasarım belgesi 1.19) | Oyun Geliştiricisi (öneri PR'ı); Kems (kems.company'deki gizlilik sayfaları) | `araclar/reklam-kurali-denetimi.mjs` | Öneri (`ajans/kemal-24-aralik`); 1.0.2'de yok, sıradaki pakette |
+| 5e | Play'deki kısa ve uzun açıklama (sayısız, onaylı) ve Mağaza ekran görüntüsü (eski fiyat) | Kol girer; görüntüyü Oyun Geliştiricisi çeker | `magaza-girisi.md` | Bekliyor |
 | 5b | Reklamdan önce açık soru: yardımcıda pencere, öbür ödül düğmelerinde "Reklam izle" yazısı (tasarım belgesi 1.17) | Oyun Geliştiricisi (öneri PR'ı) | `araclar/telefon-denetimi.cjs`; telefonda aşağıdaki 2. madde | Öneri (`ajans/reklam-izle-sorusu`); 1.0.2'de yok, sıradaki pakette |
 | 5c | Küçük sağlamlık işleri: eski telefonda uyarı, kaybolan reklam haberi, iç notlar, "oyun" işareti (tasarım belgesi 1.18) | Oyun Geliştiricisi (öneri PR'ı); uyarı yazısını Kemal onaylar | `npm run build:magaza` (`araclar/paket-denetimi.mjs`), `araclar/telefon-denetimi.cjs`; telefonda aşağıdaki 8. ve 9. madde | Öneri (`ajans/kucuk-saglamlik`); 1.0.2'de yok, sıradaki pakette |
 | 6 | Sürüm adı ve kodu: `versionName`, `versionCode` | Oyun Geliştiricisi (öneri PR'ı) | `android/app/build.gradle`; kod son yüklenenden büyük | 1.0.2 (3) yapıldı; 1.0.3 herkese açık paketten hemen önce |
@@ -83,7 +85,7 @@ paket o listeden çıkarılır.
 
 Bilgisayarda sahte Android ile bakıldı (`araclar/telefon-denetimi.cjs`); gerçek telefonda hiçbiri denenmedi.
 
-1. İlk açılış: Nasıl oynanır, sonra "Reklam tercihin" sorusu (Türkiye) ya da Google'ın formu (Avrupa). Soru ekrandayken oyun durur.
+1. İlk açılış: Nasıl oynanır; Avrupa'da Google'ın formu da çıkar, form ekrandayken oyun durur. Türkiye'de reklam sorusu çıkmaz (1.0.2'de çıkar).
 2. Ödül düğmesinde "Reklam izle" yazar; sayısı 0 olan yardımcı önce sorar, Vazgeç ve geri tuşu oyunu sürdürür (1.0.2'den sonraki pakette). Reklam "Test Ad" yazar; kapanınca ödül gelir, müzik ancak o zaman başlar.
 3. Uçak modunda aç: oyun oynanır, ödül düğmesi yok. İnterneti aç: en çok bir iki dakika sonra ödül düğmesi gelir.
 4. Oyundan çık, bir dakika sonra dön: süre kaldığı yerden, ses geri gelir.

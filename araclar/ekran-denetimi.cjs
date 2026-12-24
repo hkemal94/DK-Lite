@@ -95,9 +95,6 @@ const DURUMLAR = [
   ['ayarlar-dil', kayitKur(), 'o.dilAc()', 400],
   ['gunluk-odul-kapat', kayitKur({ gunlukAlindi: false }), "document.querySelector('#gunluk-kapat').click()", 500],
   ['hakkinda-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.hakkindaAc()', 400],
-  // Türkiye'de reklam onayı penceresi (15 Aralık 2026, tasarım belgesi 0.83; telefonda ilk açılışta, burada elle açılır).
-  ['reklam-onayi-tr', kayitKur(), 'void window.dkLiteTrOnay()', 500],
-  ['reklam-onayi-tr-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'void window.dkLiteTrOnay()', 500],
   // İki aşamalı deneme girişi (13 Aralık 2026; yalnız web sürümünde): Sürüm sayfası, kod alanı açık, deneme açıkken.
   ['surum', kayitKur(), 'o.surumAc()', 400],
   ['surum-kod', kayitKur(), "o.surumAc(); document.querySelector('#deneme-kodu-dugme').click()", 400],
@@ -311,8 +308,10 @@ const DURUMLAR = [
   ['oyun-kostum-maras', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ kostumler: ['klasik', 'maras'], kostum: 'maras' }) }, 'o.bolumBaslat(1)', 2500],
   ['magaza-yardim', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 640 }) }, "o.magazaAc('yardim')", 500],
   // Satın alınca onay yok, kısa "Alındı." (Kemal, 16 Aralık 2026).
+  // Yeni fiyatlar (24 Aralık 2026; tasarım belgesi 1.19) büyük yazıda ve para yeterken.
+  ...['tema', 'kostum', 'yardim'].map((x) => [`magaza-${x}-buyuk`, { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }), 'dk-lite-koleksiyon': JSON.stringify({ para: 12640 }) }, `o.magazaAc('${x}')`, 500]),
   ['magaza-alindi', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 640 }) }, "o.magazaAc('yardim'); document.querySelector('#magaza .magaza-al').click()", 400],
-  ['magaza-alindi-tema', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 640 }) }, "o.magazaAc('tema'); document.querySelector('#magaza .magaza-al:not(.kapali)').click()", 400],
+  ['magaza-alindi-tema', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 1640 }) }, "o.magazaAc('tema'); document.querySelector('#magaza .magaza-al:not(.kapali)').click()", 400],
   ['rozet-odul', kayitKur(), "o.odulSirasi([() => o.rozetPenceresi('musteri-1000')], false, o.kok)", 900],
   ['oyun-tema-gece', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ temalar: ['mor', 'gece'], tema: 'gece' }) }, 'o.bolumBaslat(1)', 2500],
   ['hamle-bitti', kayitKur({ acik: 12, kadar: 11 }), 'o.bolumBaslat(12); o.hamleBittiGoster()', 700],

@@ -6,6 +6,7 @@
 **15 Aralık 2026 (`ajans/hukuki-reklamli`, tasarım belgesi 0.87): bu metin oyuna girdi.** Mağaza paketinin Hakkında'sı ve
 herkese açık `public/kvkk-play.html` artık `src/veri/hukuki.json` → `kvkk` → `magaza`'dan (Türkçe, İngilizce, Portekizce) okur;
 bundan sonra değişiklik önce oraya yazılır, bu dosya ilk taslak olarak durur.
+**24 Aralık 2026 (1.19):** kişiselleştirilmiş reklam hiçbir ülkede istenmez; oyundaki metin buna göre değişti.
 **22 Aralık 2026 (1.04):** oradaki metin ilerledi (kişiselleştirme kuralı); aşağıdaki eski hâl. Web deneme sürümü reklamsız metni gösterir.
 
 Reklamlı sürümde kişisel veri
