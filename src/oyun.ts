@@ -273,6 +273,8 @@ const SABIR_BOY = 6;
 const YARDIM_SERIDI = 32;
 // Uçan yazıların (puan, seri, kalp) ekranda kalma süresi (ms).
 const UCAN_MS = 900;
+// Reklam sorusu açıldıktan sonra bu kadar süre "Reklam izle" dokunuşu sayılmaz (yanlış dokunuş; teknik değer).
+const YANLIS_DOKUNUS_MS = 400;
 // Galibiyet serisi afişinin ekranda kalma süresi (ms). DENEME: onaysız; Kemal (9 Aralık 2026) "afiş daha
 // kısa görünsün" dedi, kesin süreyi o onaylar. Eskisi 3200.
 const SERI_AFISI_MS = 1800;
@@ -1967,20 +1969,64 @@ export class Oyun {
       d.innerHTML = reklamli
         ? `${YARDIMCI_SVG[y]}<span class="yardim-adet yardim-odul">${TELEFONDA ? REKLAM_SVG : '+1'}</span>`
         : `${YARDIMCI_SVG[y]}<span class="yardim-adet">${adet}</span>`;
-      d.addEventListener('pointerdown', (e) => {
-        e.preventDefault();
-        if (reklamli) void this.yardimciReklamla(y);
-        else this.yardimKullan(y);
-      });
+      // Telefonda reklam sormadan açılmaz: önce küçük pencere (tasarım belgesi 1.17). Soru parmak kalkınca açılır ki
+      // aynı dokunuş penceredeki düğmeye gitmesin.
+      if (reklamli && TELEFONDA) d.addEventListener('click', () => this.yardimciReklamSor(y));
+      else
+        d.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          if (reklamli) void this.yardimciReklamla(y);
+          else this.yardimKullan(y);
+        });
       el.appendChild(d);
     }
   }
 
-  // Ödüllü reklamla 1 yardımcı: reklam süresince oyun durur; ödül gelince yardımcı hemen kullanılır.
-  private async yardimciReklamla(y: Yardimci) {
+  // Reklamdan önceki soru (yalnız telefonda): yardımcının adı ve simgesi, "Reklam izle, 1 tane al" ve "Vazgeç". Oyun
+  // durur; Vazgeç'te ve geri tuşunda (data-geri) kaldığı yerden sürer. Reklam istenince iki düğme de kapanır.
+  private yardimciReklamSor(y: Yardimci) {
     if (!this.oynuyor() || this.bolum.no === 0) return;
     this.duraklatildi = true;
+    const acildi = performance.now();
+    const ort = odulOrtusu('yardimci-reklam', YARDIMCI_ADLARI[y]);
+    ort.dataset.yardim = y;
+    const kutu = ort.firstElementChild as HTMLDivElement;
+    const simge = document.createElement('div');
+    simge.className = 'yardim-buyuk hamle-simge';
+    simge.innerHTML = YARDIMCI_SVG[y];
+    const sira = document.createElement('div');
+    sira.className = 'son-dugmeler';
+    const izle = document.createElement('button');
+    izle.className = 'dugme yesil odul-reklam';
+    izle.id = 'yardimci-reklam-izle';
+    izle.innerHTML = `${REKLAM_SVG}<span>${t('Reklam izle, 1 tane al')}</span>`;
+    const vazgec = document.createElement('button');
+    vazgec.className = 'dugme krem';
+    vazgec.id = 'yardimci-reklam-vazgec';
+    vazgec.dataset.geri = '';
+    vazgec.textContent = t('Vazgeç');
+    vazgec.addEventListener('click', () => {
+      ort.remove();
+      this.duraklatildi = false;
+    });
+    izle.addEventListener('click', async () => {
+      // Pencere açılırken gelen hızlı ikinci dokunuş reklamı açmaz.
+      if (izle.disabled || performance.now() - acildi < YANLIS_DOKUNUS_MS) return;
+      izle.disabled = vazgec.disabled = true;
+      await this.yardimciReklamla(y, ort);
+    });
+    sira.append(izle, vazgec);
+    kutu.append(simge, sira);
+    this.kok.appendChild(ort);
+  }
+
+  // Ödüllü reklamla 1 yardımcı (web'de reklamsız): reklam süresince oyun durur; ödül gelince yardımcı hemen kullanılır.
+  // `soru`: telefonda reklamdan önceki pencere; reklam bitince kapanır, oyun sürer.
+  private async yardimciReklamla(y: Yardimci, soru?: HTMLElement) {
+    if (!soru && (!this.oynuyor() || this.bolum.no === 0)) return;
+    this.duraklatildi = true;
     const tamam = await odulIste('yardimci');
+    soru?.remove();
     this.duraklatildi = false;
     if (tamam) {
       yardimciEkle(y, 1);
@@ -4696,7 +4742,7 @@ export class Oyun {
         yenile();
       });
       d.classList.add('para-reklam');
-      d.insertAdjacentHTML('beforeend', PARA_SVG);
+      d.lastElementChild!.insertAdjacentHTML('beforeend', PARA_SVG);
       para.appendChild(d);
     }
     const izgara = document.createElement('div');
@@ -5290,14 +5336,16 @@ function odulOrtusu(id: string, baslik: string): HTMLDivElement {
   return ort;
 }
 
-// Ödüllü reklam düğmesi (tasarım belgesi 0.81): telefonda yanında küçük reklam işareti, basınca reklam
+// Ödüllü reklam düğmesi (tasarım belgesi 0.81, 1.17): telefonda "Reklam izle" ve ödül yazar, basınca reklam
 // açılır, sonuna kadar izlenince "ver" çalışır. Web'de reklam yok: düğme ödülü hemen verir.
 // Reklam gelmezse düğme kapanır ve "Reklam şu an yok." yazar.
 function odulDugmesi(id: string, yazi: string, tur: OdulTuru, ver: () => void): HTMLButtonElement {
   const d = document.createElement('button');
   d.className = 'dugme yesil odul-reklam';
   d.id = id;
-  d.innerHTML = (TELEFONDA ? REKLAM_SVG : '') + `<span>${yazi}</span>`;
+  d.innerHTML = TELEFONDA
+    ? `<span class="reklam-izle">${REKLAM_SVG}${t('Reklam izle')}</span><span class="reklam-odulu">${yazi}</span>`
+    : `<span>${yazi}</span>`;
   if (TELEFONDA) d.setAttribute('aria-label', t('Reklam izle: {0}', yazi));
   d.addEventListener('click', async () => {
     if (d.disabled) return;

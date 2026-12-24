@@ -30,6 +30,15 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.17 Reklamdan önce soru ve "Reklam izle" yazısı (24 Aralık 2026; öneri, `ajans/reklam-izle-sorusu`)
+
+- **Yardımcıda reklam sormadan açılmaz** (yalnız Play paketi). Sayısı 0 olan yardımcıya dokununca oyun durur, küçük pencere gelir: yardımcının adı ve simgesi, "Reklam izle, 1 tane al", "Vazgeç". Vazgeç'te ve telefonun geri tuşunda oyun kaldığı yerden sürer. Pencere parmak kalkınca açılır; ilk 0,4 saniyede "Reklam izle" dokunuşu sayılmaz (teknik değer).
+- **Para, can ve +5 hamle düğmelerinde "Reklam izle" yazar**, ödülle birlikte; üç dilde. Reklam yarıda kapanınca ya da hiç gelmeyince çıkan "Reklam şu an yok." yazısı İngilizce ve Portekizcede de düğmeye sığar.
+- Gerekçe: Google, ödüllü reklamdan önce yapılacak işin ve ödülün açıkça yazılmasını ve oyuncunun açıkça kabul etmesini ister ([kaynak](https://support.google.com/admob/answer/7313578), 24 Aralık'ta okundu).
+- **Web sürümü aynı:** reklam yok, ödül hemen gelir, düğmelerde reklam sözü geçmez. Ödül sınırları değişmedi.
+- Albüm açılırken başlığı bir an ekranın üstünden 1-3 piksel taşıyordu; artık taşmaz.
+- Denetim: `araclar/telefon-denetimi.cjs`. Gerçek telefonda denenmedi.
+
 ### 1.16 Sürüm 1.0.2 (Kemal, 23 Aralık 2026; öneri, `ajans/surum-1-0-2`)
 
 - Android paketi **1.0.2 (versionCode 3)**, kapalı testteki testçiler için; 1.15'teki düzeltmeleri taşır. Herkese açılan sürüm **1.0.3** olur, çünkü 1.0.2 AdMob'da test modunda.
@@ -324,7 +333,7 @@ Ajan Kolu'nun web denemesi (16 Aralık, masaüstü Chrome, https://hkemal94.gith
 
 ### 0.81 Ödüllü reklam oyunda: dört ödül düğmesi, onay formu (14 Aralık 2026; öneri, `ajans/odullu-reklam-kod`)
 
-- **Dört ödül düğmesi** (0.79): (1) **yardımcı**: alttaki şeritte sayısı 0 olan yardımcının köşesinde küçük reklam işareti; basınca reklam, sonuna kadar izlenince o yardımcıdan 1 gelir ve hemen kullanılır (bölümde her yardımcıdan en çok 1 kuralı aynı); (2) **para**: Mağaza'da paranın yanında "+25" düğmesi; (3) **can**: "Can yok" penceresinde "Tamam"ın yanında "+1 can" (yalnız can 5'in altındayken; reklamla gelen can en çok 5'e çıkar, hediye sayılmaz); (4) **ikinci şans**: "Hamle bitti" penceresinde elinde "+5 hamle" yoksa "+5 hamle" düğmesi (bölümde bir kez).
+- **Dört ödül düğmesi** (0.79): (1) **yardımcı**: alttaki şeritte sayısı 0 olan yardımcının köşesinde küçük reklam işareti; basınca reklam, sonuna kadar izlenince o yardımcıdan 1 gelir ve hemen kullanılır (bölümde her yardımcıdan en çok 1 kuralı aynı); (2) **para**: Mağaza'da paranın yanında "+25" düğmesi; (3) **can**: "Can yok" penceresinde "Tamam"ın yanında "+1 can" (yalnız can 5'in altındayken; reklamla gelen can en çok 5'e çıkar, hediye sayılmaz); (4) **ikinci şans**: "Hamle bitti" penceresinde elinde "+5 hamle" yoksa "+5 hamle" düğmesi (bölümde bir kez). (Yardımcıda önce soru, öbür düğmelerde "Reklam izle" yazısı: 1.17.)
 - **Sınırlar ayar dosyasında, DENEME** (`src/veri/oyun-ayarlari.json` → `reklam`; 0.79'daki tablo): yardımcı ve para günde 3, arada 5 dk; can günde 3, arada 15 dk; +5 hamle günde 5, bölümde 1, bekleme yok; para 25. Gün telefonun gününe göre gece yarısı yenilenir. Sınır dolunca ya da beklerken düğme görünmez (uyarı yazısı yok).
 - **Play paketinde (telefonda):** reklam AdMob'dan (`@capacitor-community/admob` 9). Açılışta önce Google'ın onay aracı (UMP): AB'deki oyuncuya onay formu çıkar; onay bilgisi izin vermeden reklam kütüphanesi başlatılmaz. Reklam hazır değilse, internet yoksa ya da onay izin vermiyorsa düğme görünmez; reklam yarıda kapanırsa ödül yok, gösterilemezse düğme "Reklam şu an yok." der. Gerektiğinde (AB) Ayarlar → Hakkında'da **"Gizlilik seçenekleri"** satırı onayı değiştirmeyi açar. Reklam içerik sınıfı PG kodda da verilir. Düğmelerde küçük "oynat" işareti reklam açılacağını gösterir.
 - **Web sürümünde reklam yok** (Kemal, 9 Aralık): aynı düğmeler reklamsız, hemen ödül verir; sınırlar aynı. Yardımcı köşesinde işaret yerine "+1". Onay formu ve "Gizlilik seçenekleri" yok.

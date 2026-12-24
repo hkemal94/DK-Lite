@@ -55,6 +55,7 @@ Correções:
 | 3 | Gerçek telefonda deneme: ilk açılış, reklam sorusu, dört ödül, ses, geri tuşu, uzun telefonda kamera deliği | Kemal ya da testçiler | Aşağıdaki "Telefonda bakılacaklar" | Bekliyor |
 | 4 | Hukuki metinlerin son hâli; başlarındaki "TASLAK" yazısı kalkar | Hukukçu; sonra Oyun Geliştiricisi (oyun), Kems (kems.company'deki gizlilik sayfaları) | `docs/hukuki-kontrol.md`'de soru kalmaz; oyunda ve sayfada "TASLAK" yok; iki yerde metin aynı | Bekliyor (hukukçu) |
 | 5 | Ödül sınırları (günde kaç, kaç dakikada bir): bugün DENEME | Kemal onaylar | `src/veri/oyun-ayarlari.json` → `reklam` | Bekliyor |
+| 5b | Reklamdan önce açık soru: yardımcıda pencere, öbür ödül düğmelerinde "Reklam izle" yazısı (tasarım belgesi 1.17) | Oyun Geliştiricisi (öneri PR'ı) | `araclar/telefon-denetimi.cjs`; telefonda aşağıdaki 2. madde | Öneri (`ajans/reklam-izle-sorusu`); 1.0.2'de yok, sıradaki pakette |
 | 6 | Sürüm adı ve kodu: `versionName`, `versionCode` | Oyun Geliştiricisi (öneri PR'ı) | `android/app/build.gradle`; kod son yüklenenden büyük | 1.0.2 (3) yapıldı; 1.0.3 herkese açık paketten hemen önce |
 | 7 | Hakkında'da yazan sürüm mağazadakiyle aynı (Kemal, 23 Aralık) | Kendiliğinden: tek yerden, `versionName`'den okunur | Ayarlar → Hakkında → Sürüm | Yapıldı |
 | 8 | İmzalı paket: GitHub → Actions → "Android paketi" | Kol | Çalıştırma özetinde "İmzalı"; sürüm adı ve kodu Play'de doğru | 6'dan sonra |
@@ -82,7 +83,7 @@ paket o listeden çıkarılır.
 Bilgisayarda sahte Android ile bakıldı (`araclar/telefon-denetimi.cjs`); gerçek telefonda hiçbiri denenmedi.
 
 1. İlk açılış: Nasıl oynanır, sonra "Reklam tercihin" sorusu (Türkiye) ya da Google'ın formu (Avrupa). Soru ekrandayken oyun durur.
-2. Ödül düğmesi: reklam "Test Ad" yazar; kapanınca ödül gelir, müzik ancak o zaman başlar.
+2. Ödül düğmesinde "Reklam izle" yazar; sayısı 0 olan yardımcı önce sorar, Vazgeç ve geri tuşu oyunu sürdürür (1.0.2'den sonraki pakette). Reklam "Test Ad" yazar; kapanınca ödül gelir, müzik ancak o zaman başlar.
 3. Uçak modunda aç: oyun oynanır, ödül düğmesi yok. İnterneti aç: en çok bir iki dakika sonra ödül düğmesi gelir.
 4. Oyundan çık, bir dakika sonra dön: süre kaldığı yerden, ses geri gelir.
 5. Geri tuşu: duraklatma kapanır; bölümde giriş ekranına döner; girişte "Çıkmak istiyor musun?".
