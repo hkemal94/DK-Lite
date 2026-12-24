@@ -132,6 +132,7 @@ Yeni ses eklenince kaynağı Kemal'e sorulur ve buraya yazılır.
 ## Ana sayfa arka plan taslakları (8 Aralık 2026)
 
 - Ana sayfa arka planları A ve C'nin desenleri (nokta dokusu; dalga çizgisi; D desensiz): ajansın kendi çizimi, kodla yazılmış basit şekiller (`src/stil.css`, ayrı dosya yok). Hazır görsel, başka oyunun deseni kullanılmadı.
+- Kar tanesi (24 Aralık 2026): ajansın kendi çizimi, kodla (`src/karTanesi.ts`, ayrı dosya yok). Hazır simge kullanılmadı.
 - `docs/ekran/ana-sayfa-arka-plan/`: oyunun kendi ekran görüntüleri ve karşılaştırma resmi; kendi işimiz.
 
 ## Karşılaştırma (8 Aralık 2026)

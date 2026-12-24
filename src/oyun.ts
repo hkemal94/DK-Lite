@@ -116,6 +116,7 @@ import {
   type AyGorunusu,
   type Etkinlik,
 } from './ayTemasi';
+import { karDegiskenleri } from './karTanesi';
 import { etkinlikBittiMi, etkinlikKazanildi, etkinlikKazanilan } from './etkinlik';
 import { taklitTarih, taklitTarihAyarla } from './tarih';
 import { isaretSvg } from './isaretler';
@@ -582,6 +583,7 @@ export class Oyun {
 
   constructor(kok: HTMLElement) {
     this.kok = kok;
+    karDegiskenleri(kok);
     this.ayarlar = ayarOku(ERIME_VARSAYILAN, ERIME_BICIMLERI.length);
     sesAyarlariniBagla(this.ayarlar);
     gorunumUygula(this.ayarlar);
@@ -4406,7 +4408,7 @@ export class Oyun {
     gorunusUygula(this.kok, g);
     // Kar süsü giriş ekranında gösterilmez (Kemal, 9 Aralık 2026: kar tanesine benzemiyordu; tasarım belgesi 0.72).
     // Oyun ekranının deseninde ve etkinlik düğmesinde kalır.
-    if (this.girisSusEl) this.girisSusEl.innerHTML = g && g.sus !== 'kar' ? susSvg(g) : '';
+    if (this.girisSusEl) this.girisSusEl.innerHTML = g && g.sus !== 'kar' ? susSvg(g, 64) : '';
   }
 
   // Giriş ekranındaki etkinlik düğmesi: yalnız etkinlik ayında. Dizi bittiyse yazının önünde küçük yıldız.
@@ -4421,7 +4423,7 @@ export class Oyun {
     el.textContent = '';
     if (!e) return;
     const g = etkinlikGorunusu(e);
-    el.insertAdjacentHTML('afterbegin', susSvg(g));
+    el.insertAdjacentHTML('afterbegin', susSvg(g, 24));
     if (etkinlikBittiMi(e.id)) {
       const y = document.createElement('span');
       y.className = 'gunluk-dugme-yildiz';
@@ -4454,7 +4456,7 @@ export class Oyun {
     ust.className = 'etkinlik-ust';
     const sus = document.createElement('div');
     sus.className = 'etkinlik-sus';
-    sus.innerHTML = susSvg(g);
+    sus.innerHTML = susSvg(g, 34);
     const resim = document.createElement('img');
     resim.className = 'etkinlik-urun';
     resim.src = `gorseller/urunler/${e.urun}.webp`;
@@ -4498,7 +4500,7 @@ export class Oyun {
     sandik.draggable = false;
     const ornek = document.createElement('div');
     ornek.className = 'tema-ornek etkinlik-tema-ornek';
-    if (et) ornekBoya(ornek, et);
+    if (et) ornekBoya(ornek, et, 22);
     const temaAd = document.createElement('span');
     temaAd.className = 'etkinlik-tema-ad';
     temaAd.textContent = et?.ad ?? '';
