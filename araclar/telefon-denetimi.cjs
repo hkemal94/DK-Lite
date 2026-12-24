@@ -46,7 +46,17 @@ function taklit({ kayit, secenek }) {
       // Eklentinin yaptığı gibi (RewardedAdShowCallback.java): ödül kazanılınca cevap döner, reklam sonra kapanır.
       showRewardVideoAd: async () => {
         g.gosterim++;
+        // Reklam ayrı bir ekran: oyunun ekranı durur ("pause"), sonra reklam görünür (Showed). reklam: 'ustte' ayrı ekran değil.
+        g.kayip = /kayip|gec|ustte/.test(g.reklam);
+        if (g.reklam !== 'ustte') g.haber('pause');
+        g.haber('onRewardedVideoAdShowed');
         await bekle(400);
+        // Kapanma haberi hiç gelmeyen reklamlar: oyun ekranının öne dönmesini ("resume") denetim kendisi gönderir.
+        if (g.kayip) {
+          if (g.reklam === 'kayip-odullu') return { type: 'odul', amount: 1 };
+          return new Promise((r) => (g.gecOdul = () => r({ type: 'odul', amount: 1 })));
+        }
+        asilZaman(() => g.haber('resume'), g.reklam === 'yarida' ? 0 : 1500);
         if (g.reklam === 'yarida') { asilZaman(() => g.haber('onRewardedVideoAdDismissed'), 0); throw new Error('yarıda kapandı'); }
         asilZaman(() => { g.kapandi = true; g.haber('onRewardedVideoAdDismissed'); }, 1500);
         g.kazanildi = true;
@@ -208,6 +218,41 @@ function taklit({ kayit, secenek }) {
       }
       await p.context().close();
     }
+    // 3e. Reklamın kapanma haberi hiç gelmezse: oyunun ekranı öne dönünce oyun sürer, reklam açıkken sürmez.
+    //   kayip-odullu: ödül kazanıldı, haber yok → ödül gelir; kayip: ödül yok, haber yok → ödül yok; gec: ödül haberi
+    //   ekran döndükten sonra gelir → ödül gelir; ustte: reklam ayrı ekran değilse dönüş işareti kapandı sayılmaz.
+    await Promise.all(['kayip-odullu', 'kayip', 'gec', 'ustte'].map(async (reklam) => {
+      const p = await ac({ reklam });
+      await basla(p);
+      await dokun(p, '.yardim-dugme.reklamli');
+      await p.waitForTimeout(600);
+      await dokun(p, '#yardimci-reklam-izle');
+      await p.waitForTimeout(700);
+      const haber = (ad) => p.evaluate((a) => window.TAKLIT.haber(a), ad);
+      // Ana ekrana çıkıp dönmek: telefon reklamın ekranına döner, oyuna "resume" gelmez.
+      await p.evaluate(() => { window.TAKLIT.arkaPlan(true); window.TAKLIT.arkaPlan(false); });
+      await p.waitForTimeout(3600);
+      bekle(!(await akiyor(p)), `${reklam}: reklam açıkken oyun aktı`);
+      if (reklam === 'ustte') await haber('pause');
+      await haber('resume');
+      await p.waitForTimeout(400);
+      bekle(!(await akiyor(p)), `${reklam}: ekran döner dönmez, haber beklenmeden oyun başladı`);
+      if (reklam === 'gec') { await p.evaluate(() => window.TAKLIT.gecOdul()); await haber('onRewardedVideoAdDismissed'); }
+      await p.waitForTimeout(3400);
+      const akti = await akiyor(p);
+      bekle(akti === (reklam !== 'ustte'), reklam === 'ustte' ? 'ustte: reklam ayrı ekran değilken dönüş kapandı sayıldı' : `${reklam}: kapanma haberi gelmeyince oyun duraklı kaldı`);
+      if (akti) {
+        const gelen = await p.evaluate(() => Object.values(JSON.parse(localStorage.getItem('dk-lite-yardim')).adet).reduce((a, c) => a + c, 0) + [...window.dkLite.kullanilan.values()].reduce((a, c) => a + c, 0));
+        bekle(gelen === (reklam === 'kayip' ? 0 : 1), `${reklam}: gelen yardımcı ${gelen}`);
+        // Oyun sürdükten sonra gelen ödül haberi bir şey değiştirmez.
+        if (reklam === 'kayip') {
+          await p.evaluate(() => window.TAKLIT.gecOdul());
+          await p.waitForTimeout(200);
+          bekle((await p.evaluate(() => JSON.parse(localStorage.getItem('dk-lite-reklam') ?? '{}').sayi?.yardimci ?? 0)) === 0, 'kayip: geç gelen haber günlük sınırdan düştü');
+        }
+      }
+      await p.context().close();
+    }));
     // 3c. Dört ödülde "Reklam izle" yazısı ekranda (üç dilde), yazı düğmeye ve ekrana sığar. Web'de reklam sözü yok.
     const canYok = { ...kayit(), 'dk-lite-can': JSON.stringify({ can: 0, sonDolum: Date.now(), sinirsizBitis: 0 }) };
     const PENCERELER = [

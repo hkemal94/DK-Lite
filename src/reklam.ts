@@ -147,6 +147,49 @@ export function oyununUstuKapali(): boolean {
   return gosteriliyor || formAcik || trOnayAcik();
 }
 
+// Reklamın kapanma haberi kaybolursa (ör. reklam açıkken oyunun simgesine basılınca Android reklam ekranını kapatır)
+// oyun duraklı kalmasın (tasarım belgesi 1.18). Süreye değil Android'in işaretine bakılır: reklam ayrı bir ekrandır; o
+// üstteyken oyunun ekranı durur ("pause"), ancak üstü yeniden açılınca döner ("resume"). Ana ekrana çıkıp dönünce
+// reklamın ekranı öne gelir, oyuna "resume" gelmez. Reklam göründüğünde oyunun ekranı durmamışsa reklam ayrı ekran
+// değildir: dönüş işareti kapandı sayılmaz, yalnız kapanma haberi beklenir.
+interface OneDonus {
+  dondu: Promise<void>;
+  birak(): void;
+}
+// Ekran döndükten sonra, yolda olan ödül ya da kapanma haberi için kısa bekleme (teknik değer).
+const HABER_BEKLEME_MS = 3000;
+async function oneDonusuDinle(m: AdMobModulu): Promise<OneDonus> {
+  let dondur = () => {};
+  const dondu = new Promise<void>((coz) => (dondur = coz));
+  const birakilacak: { remove(): Promise<void> }[] = [];
+  let durdu = false;
+  let ayriEkran = false;
+  let sayac = 0;
+  try {
+    const { App } = await import('@capacitor/app');
+    birakilacak.push(
+      await App.addListener('pause', () => {
+        durdu = true;
+        window.clearTimeout(sayac);
+      }),
+      await m.AdMob.addListener(m.RewardAdPluginEvents.Showed, () => (ayriEkran = durdu)),
+      await App.addListener('resume', () => {
+        durdu = false;
+        if (ayriEkran) sayac = window.setTimeout(dondur, HABER_BEKLEME_MS);
+      }),
+    );
+  } catch {
+    // dinlenemedi: yalnız kapanma haberi beklenir
+  }
+  return {
+    dondu,
+    birak: () => {
+      window.clearTimeout(sayac);
+      for (const d of birakilacak) void d.remove();
+    },
+  };
+}
+
 // Ödülü ister: web'de hemen verir; telefonda reklamı gösterir. Oyuncu reklamı sonuna kadar
 // izlerse true; yarıda kapatırsa ya da reklam gelmezse false (ödül yok). Ödül kazanıldığında reklam hâlâ ekrandadır:
 // cevap ancak reklam kapanınca döner, yoksa oyun ve müzik reklamın arkasında başlar.
@@ -161,18 +204,27 @@ export async function odulIste(tur: OdulTuru): Promise<boolean> {
   hazir.delete(tur);
   let odullendi = false;
   sesBeklet('reklam', true); // reklam boyunca oyunun sesi ve müziği susar
+  let bitti = false;
+  let donus: OneDonus | null = null;
   let dinleyici: { remove(): Promise<void> } | null = null;
   try {
     let kapandi = () => {};
-    const kapanis = new Promise<void>((bitti) => (kapandi = bitti));
+    const kapanis = new Promise<void>((coz) => (kapandi = coz));
     dinleyici = await admob.AdMob.addListener(admob.RewardAdPluginEvents.Dismissed, () => kapandi());
-    await admob.AdMob.showRewardVideoAd({ adId: BIRIMLER[tur] });
-    odullendi = true;
-    say(tur);
-    await kapanis;
+    donus = await oneDonusuDinle(admob);
+    const reklam = admob.AdMob.showRewardVideoAd({ adId: BIRIMLER[tur] }).then(() => {
+      if (bitti) return; // oyun sürdükten sonra gelen haber sayılmaz
+      odullendi = true;
+      say(tur);
+      return kapanis;
+    });
+    // Kapanma haberi gelmezse oyunun ekranının öne dönmesi yeter: ödül kazanıldıysa verilir, kazanılmadıysa verilmez.
+    await Promise.race([reklam, donus.dondu]);
   } catch {
     // yarıda kapandı ya da gösterilemedi: ödül yok
   } finally {
+    bitti = true;
+    donus?.birak();
     void dinleyici?.remove();
     sesBeklet('reklam', false);
     gosteriliyor = false;
