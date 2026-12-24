@@ -7,7 +7,7 @@
 // Biri tutmazsa çıkış kodu 1. Çıkış kodu 3: oyunda hata yok ama Google reklam vermedi; bu da geçmiş sayılmaz.
 import { appendFileSync } from 'node:fs';
 import AYAR from './deneme-ayari.mjs';
-import { bekle, denemeKur, emulatorDursun, emulatorHazirla, kabuk, adb, yabanciPencereleriKapat } from './ortak.mjs';
+import { bekle, denemeKur, emulatorDursun, pencereleriGizle, kabuk, adb, yabanciPencereleriKapat, yoneticiOl } from './ortak.mjs';
 
 const d = denemeKur(AYAR, process.argv[2] ?? 'cikti');
 const ozet = [];
@@ -29,8 +29,9 @@ process.on('uncaughtException', (e) => {
   process.exit(cihaz.includes('device') ? 1 : 4);
 });
 
-await emulatorHazirla(); // yük beklenmeden önce: pencere tam o bekleyişte açılıyor
+pencereleriGizle(); // yük beklenmeden önce: pencere tam o bekleyişte açılıyor
 await emulatorDursun();
+await yoneticiOl();
 await yabanciPencereleriKapat(AYAR.uygulama);
 kabuk('settings put secure immersive_mode_confirmations confirmed'); // Android'in "Viewing full screen" uyarısı oyunun üstünü örter
 console.log(kabuk(`dumpsys package ${AYAR.uygulama}`).match(/version(Name|Code)=\S+/g)?.join(' '), '·', kabuk('dumpsys webviewupdate').match(/Current WebView package.*/)?.[0]);
