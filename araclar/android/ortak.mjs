@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const bekle = (sn) => new Promise((r) => setTimeout(r, sn * 1000));
-export const adb = (...a) => execFileSync('adb', a, { maxBuffer: 1 << 28 }).toString().replaceAll('\r', '');
+export const adb = (...a) => execFileSync('adb', a, { maxBuffer: 1 << 28, timeout: 90000 }).toString().replaceAll('\r', '');
 export const kabuk = (komut) => {
   try {
     return adb('shell', komut).trim();
@@ -24,7 +24,7 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
     console.log(`::error::${adim}: ${m}`);
   };
   const surec = () => kabuk(`pidof ${uygulama}`).split(' ')[0];
-  const goruntu = (ad) => yaz(`${ad}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 28 }));
+  const goruntu = (ad) => yaz(`${ad}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 28, timeout: 90000 }));
 
   // Günlükte bu uygulamanın çökmesi ya da yanıt vermemesi. Yanıt vermemede ana iş parçacığının yığını da yazılır.
   const gunlukBak = () => {

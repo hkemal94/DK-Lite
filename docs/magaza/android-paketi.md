@@ -1,7 +1,7 @@
 # DK Lite · Android paketi (Google Play)
 
 **TASLAK · Kemal onaylayacak.** Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026 (`ajans/play-paketi`).
-Play Console'da uygulama oluşturuldu (23 Aralık 2026) ve imzalı 1.0.2 (3) kapalı testte (24 Aralık; açılışta çöküyor, 1.0.3 (4) düzeltir). **Paket yüklenmeden önce "Açılış denemesi" yeşil olmalı** (`surum-listesi.md`). Yükleme anahtarını yalnız Kemal hazırlar ve girer; öbür adımları Kemal ya da Kol yapar.
+Play Console'da uygulama oluşturuldu (23 Aralık 2026) ve imzalı 1.0.2 (3) kapalı testte (24 Aralık; açılışta çöküyor, 1.0.3 (4) düzeltir). **Paket emülatör denemesinden geçmeden imzalanmaz** (Kemal, 24 Aralık 2026; tasarım belgesi 1.21). Yükleme anahtarını yalnız Kemal hazırlar ve girer; öbür adımları Kemal ya da Kol yapar.
 **23 Aralık 2026:** paket bugünkü kodla yeniden üretildi ve denetlendi (en altta "Ne denendi").
 
 ## Yöntem: Capacitor (seçildi)
@@ -58,7 +58,7 @@ o cihazlarda yatay da açılabilir. Telefonda dikey kalır. Tablette denenmedi.
 2. Bitince (birkaç dakika) iş akışının sayfasında **Summary**: boyut ve **imzalı mı** yazar.
 3. Aynı sayfanın altında **Artifacts → dk-lite-play**: indirilen zip'in içinde `app-release.aab`. Play'e bu yüklenir.
 
-Yükleme anahtarı sırları yoksa paket **imzasız** çıkar ve özet bunu söyler; imzasız paket Play'e yüklenemez.
+Paket önce emülatörde denenir, hepsi yeşilse aynı dosya imzalanır. Yükleme anahtarı sırları eksikse imza işi kırmızı olur ve paket çıkmaz (24 Aralık 2026).
 
 ## Yükleme anahtarı (bir kez; Kemal yapar)
 

@@ -123,5 +123,5 @@ e-postasına yazabilirsin." İngilizcesi: "First closed test build. Please send 
 
 ## Ne denenmedi
 
-İki inceleme de geçti (1.0.1: 23 Aralık, 1.0.2: 24 Aralık). İkisi de telefonda açılışta çöktü (Play Console, 24 Aralık); artık her paket yüklenmeden önce emülatörde açılır (`surum-listesi.md` → "Açılış denemesi"). Sonraki adımlar Google'ın yardım sayfasından ve Play Console'un bilinen
+İki inceleme de geçti (1.0.1: 23 Aralık, 1.0.2: 24 Aralık). İkisi de telefonda açılışta çöktü (Play Console, 24 Aralık); artık her paket yüklenmeden önce emülatörde açılır (`surum-listesi.md`). Sonraki adımlar Google'ın yardım sayfasından ve Play Console'un bilinen
 menülerinden yazıldı. Menü adları Türkçe arayüzde biraz farklı görünebilir.

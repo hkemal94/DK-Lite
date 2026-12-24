@@ -19,13 +19,14 @@ açılan bir sonrakini alır.
 
 Aşağıda **YENİ** = sıradaki sürüm; şimdi **1.0.3 (4)**.
 
-0. **Açılış denemesi yeşil olmalı (zorunlu).** GitHub → Actions → **"Açılış denemesi"**: paketi Android 13, 14, 15 ve 16'da emülatöre kurar, üç kez
-   açar. PR'da kendiliğinden çalışır; kırmızıysa ya da hiç çalışmadıysa paket yüklenmez. Elle: Run workflow → `main`.
 1. **AdMob → test modu: YENİ sürümü EKLE** (öncekiler listede kalır). Paket yüklenmeden önce yapılır; yoksa testçiler gerçek reklam görür.
-2. GitHub → Actions → **"Android paketi"** → Run workflow → `main`. Paketin içinde eksik sınıf varsa iş kendisi durur. Özette "İmzalı" yazmalı; Artifacts → `dk-lite-play` indir.
+2. GitHub → Actions → **"Android paketi"** → Run workflow → `main`. Önce paketi Android 13, 14, 15 ve 16 emülatöründe dener (açılış, uçak modu,
+   reklam ve ödül; kırk dakika kadar), hepsi yeşilse imzalar. Kırmızıysa `dk-lite-play` hiç çıkmaz; yüklenecek paket yoktur. "Google reklam
+   vermedi" yazıyorsa bir süre sonra yeniden çalıştırılır. Artifacts → `dk-lite-play` indir (`deneme-paketi` DEĞİL; o imzasızdır).
 3. Play Console → **Kapalı test → Alpha → Yeni sürüm oluştur** → `app-release.aab`'ı yükle. Ekranda **YENİ** sürüm yazmalı.
 4. Sürüm notunu yapıştır (üç dil; aşağıda).
 5. Kaydet, **incelemeye gönder**.
+6. Yüklemeden birkaç saat sonra: Play Console → **Lansman öncesi rapor** (gerçek cihazlar) ve **Kilitlenmeler ve ANR'ler**'e bak.
 
 **Kanalı DURAKLATMA, testçi listesine dokunma:** 14 günün kesintisiz sayımı bozulabilir.
 
@@ -77,7 +78,7 @@ Também:
 | 5f | Yeni kar tanesi çizimi (tasarım belgesi 1.20) | Oyun Geliştiricisi (öneri PR'ı) | Etkinlik düğmesi, Mağaza → Kış | Birleşti (#165); 1.0.3'te. Play'deki giriş ekranı görüntüsü eski simgeyi gösteriyor, yeniden çekilir |
 | 6 | Sürüm adı ve kodu: `versionName`, `versionCode` | Oyun Geliştiricisi (öneri PR'ı) | `android/app/build.gradle`; kod son yüklenenden büyük | 1.0.3 (4) testçiler için; herkese açılan 1.0.4 (5) o paketten önce |
 | 7 | Hakkında'da yazan sürüm mağazadakiyle aynı (Kemal, 23 Aralık) | Kendiliğinden: tek yerden, `versionName`'den okunur | Ayarlar → Hakkında → Sürüm | Yapıldı |
-| 7b | **Açılış denemesi** (Android 13–16, emülatör): GitHub → Actions → "Açılış denemesi" | Kendiliğinden, PR'da; elle Kol | Dört sürüm de yeşil, ekran görüntüsünde oyunun girişi | Her paketten önce zorunlu (24 Aralık) |
+| 7b | **Emülatör denemesi** (Android 13–16; Kemal'in kalıcı kuralı, 24 Aralık) | Kendiliğinden, "Android paketi"nin içinde; PR'da da çalışır | Dört sürüm yeşil, ekran görüntülerinde oyunun girişi | Her pakette zorunlu; geçmeden imza yok |
 | 8 | İmzalı paket: GitHub → Actions → "Android paketi" | Kol | Çalıştırma özetinde "İmzalı"; sürüm adı ve kodu Play'de doğru | 6'dan sonra |
 | 9 | AdMob test modu: 1.0.1 ve 1.0.2 test modunda (24 Aralık, Kol), **1.0.3 yüklenmeden eklenir**; herkese açılan sürümde (1.0.4) kapalı olmalı | Kol (AdMob) | AdMob'daki listede herkese açılan sürüm yok | Yayından hemen önce |
 | 10 | Google'ın şartları yeniden okunur (aşağıdaki tablo) | Oyun Geliştiricisi | Kaynak sayfalar | 23 Aralık'ta tuttu |
@@ -100,7 +101,7 @@ paket o listeden çıkarılır.
 
 ## Telefonda bakılacaklar
 
-Bilgisayarda sahte Android ile bakıldı (`araclar/telefon-denetimi.cjs`); paketin açıldığına emülatörde bakılır (Açılış denemesi). Gerçek telefonda hiçbiri denenmedi.
+Bilgisayarda sahte Android ile bakıldı (`araclar/telefon-denetimi.cjs`); paketin açıldığına emülatörde bakılır ("Android paketi" iş akışı). Gerçek telefonda hiçbiri denenmedi.
 
 1. **Oyun açılıyor mu, kapanmadan kalıyor mu** (1.0.1 ve 1.0.2 çöktü). İlk açılış: Nasıl oynanır; Avrupa'da Google'ın formu da çıkar, form ekrandayken oyun durur. Türkiye'de reklam sorusu çıkmaz.
 2. Ödül düğmesinde "Reklam izle" yazar; sayısı 0 olan yardımcı önce sorar, Vazgeç ve geri tuşu oyunu sürdürür (1.0.3'ten beri). Reklam "Test Ad" yazar; kapanınca ödül gelir, müzik ancak o zaman başlar.

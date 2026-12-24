@@ -129,8 +129,9 @@ jobs:
       - name: Emülatörü aç
         timeout-minutes: 12
         run: |
-          # HardwareDecoder kapalı: reklam videosunu bilgisayarın ekran kartıyla çözmeye çalışırken emülatör kapanıyordu (kart yok).
-          nohup "$ANDROID_HOME/emulator/emulator" -avd deneme -no-window -no-audio -no-boot-anim -no-snapshot -feature -HardwareDecoder -gpu swiftshader_indirect -memory 4096 -cores 4 > emulator.log 2>&1 &
+          # Ekran kartı ayarı 24 Aralık 2026'da aynı paketle ölçüldü. "swiftshader_indirect": Android 13 ve 14'te reklam videosunda
+          # emülatörün kendisi kapanıyor, ilk kare 4–8 sn bekletiyor. "swangle_indirect": ikisi de yok (0,5–2,5 sn).
+          nohup "$ANDROID_HOME/emulator/emulator" -avd deneme -no-window -no-audio -no-boot-anim -no-snapshot -feature -HardwareDecoder -gpu swangle_indirect -memory 4096 -cores 4 > emulator.log 2>&1 &
           timeout 120 adb wait-for-device || { cat emulator.log; exit 1; }
           for i in $(seq 1 160); do
             [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break
