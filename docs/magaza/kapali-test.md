@@ -1,6 +1,19 @@
 # Google Play kapalı test · hazırlık adımları
 
-**TASLAK · Kemal onaylayacak.** **24 Aralık 2026: testteki 1.0.1 (2) ve 1.0.2 (3) açılışta çöküyor; düzeltilmiş 1.0.3 (4) yüklenecek** (Alpha kanalı, 178 ülke; tasarım belgesi 1.21).
+## Teste gitmeden dört hazırlık (Kemal, 24 Aralık 2026; her oyunda aynı)
+
+Dördü de hazır olmadan paket testçiye gitmez. Yeni sürümde 1 ve 4 yeniden yapılır.
+
+1. **AdMob test modu:** yüklenecek sürüm AdMob'un test listesine eklenir. Yapıldı: 1.0.1, 1.0.2, 1.0.3. Sıradaki sürüm **yüklenmeden** eklenir.
+2. **Testçi listesi:** Google grubu Play'deki kanala bağlı. Yapıldı: 25 testçi. Adres buraya yazılmaz.
+3. **Testers Community siparişi:** ücretli, ödemeyi yalnız Kemal yapar. Yapıldı: test sürüyor.
+4. **Kemal'in telefonu:** aynı paket Play'in dahili uygulama paylaşımıyla açılır. Yapıldı: 1.0.3 (24 Aralık).
+
+Test sürerken en az üç güncelleme çıkar (1.0.3, 1.0.4, 1.0.5); üretim başvurusu ondan sonra.
+
+## Durum
+
+**TASLAK · Kemal onaylayacak.** **1.0.3 (4) 24 Aralık 2026'da kapalı testte yayınlandı** (Alpha kanalı, 178 ülke). 1.0.1 (2) ve 1.0.2 (3) açılışta çöküyordu (tasarım belgesi 1.21).
 **25 testçi katıldı; 12 kişi şartı 23 Aralık'ta tamam, 14 gün 6 Ocak 2027'de dolar.**
 Sıradaki paket aynı kanala yüklenir (`surum-listesi.md` → "Sıradaki paketi yüklemek"); kişiler yeniden katılmaz, gün sayımı sürer.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 10 Aralık 2026 (`ajans/magaza-kapali-test`); Kemal'in cevapları aynı gün işlendi
