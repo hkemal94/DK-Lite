@@ -26,7 +26,7 @@ const kayit = (adet = 0) => ({
 // Sayfada, oyundan önce çalışır: Android köprüsü ve eklentilerin taklidi.
 function taklit({ kayit, secenek }) {
   for (const [a, d] of Object.entries(kayit)) if (localStorage.getItem(a) === null) localStorage.setItem(a, d);
-  const g = (window.TAKLIT = { internet: true, onayGecikme: 0, reklam: 'odul', form: false, istek: 0, npa: [], gosterim: 0, cikis: 0, dinleyen: {}, ...secenek });
+  const g = (window.TAKLIT = { internet: true, onayGecikme: 0, reklam: 'odul', form: false, takili: 0, istek: 0, npa: [], gosterim: 0, cikis: 0, dinleyen: {}, ...secenek });
   const bekle = (ms) => new Promise((r) => asilZaman(r, ms));
   const asilZaman = window.setTimeout.bind(window);
   // Bir dakikalık yeniden deneme beklemesi denetimde 1 saniye.
@@ -48,7 +48,9 @@ function taklit({ kayit, secenek }) {
         g.formuCevapla = () => { g.formAcik = false; r({ status: 'OBTAINED', canRequestAds: true, privacyOptionsRequirementStatus: 'REQUIRED' }); };
       }),
       initialize: async () => {},
-      prepareRewardVideoAd: async (o) => { if (!g.internet) throw new Error('internet yok'); g.istek++; g.npa.push(o.npa); return {}; },
+      prepareRewardVideoAd: async (o) => { if (!g.internet) throw new Error('internet yok'); g.istek++; g.npa.push(o.npa);
+        if (g.istek <= g.takili) return new Promise((r) => (g.gecGelen ??= []).push(r)); // cevap vermeyen istek
+        return {}; },
       // Eklentinin yaptığı gibi (RewardedAdShowCallback.java): ödül kazanılınca cevap döner, reklam sonra kapanır.
       showRewardVideoAd: async () => {
         g.gosterim++;
@@ -150,6 +152,17 @@ function taklit({ kayit, secenek }) {
       await dokun(p, '#giris-basla');
       await p.waitForTimeout(700);
       bekle((await p.evaluate(() => window.dkLite.bolum.no)) === 0 && (await akiyor(p)), 'öğretici bölüm başlamadı');
+      await p.context().close();
+    }
+    // 1c. Reklam isteği hiç cevap vermezse: süre dolunca yeniden istenir, düğme gelir. Süreden sonra gelen reklam da sayılır.
+    for (const gec of [false, true]) {
+      const p = await ac({ takili: gec ? 1e9 : 4 });
+      await basla(p);
+      const dugme = p.locator('.yardim-dugme.reklamli').first();
+      bekle((await dugme.count()) === 0, 'cevap vermeyen reklam isteğinde ödül düğmesi var');
+      await p.waitForTimeout(1300);
+      if (gec) await p.evaluate(() => window.TAKLIT.gecGelen.slice(0, 4).forEach((r) => r({})));
+      bekle(await dugme.waitFor({ timeout: 4000 }).then(() => true, () => false), gec ? 'geç gelen reklam kullanılmadı' : 'cevap vermeyen reklam isteği yeniden denenmedi');
       await p.context().close();
     }
     // 2. İnternetsiz açılış: oyun oynanır, ödül düğmesi görünmez; internet gelince görünür.

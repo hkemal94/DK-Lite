@@ -230,24 +230,29 @@ async function yukle(tur: OdulTuru): Promise<void> {
   if (!admob || !reklamIstenebilir || hazir.has(tur) || yukleniyor.has(tur)) return;
   yukleniyor.add(tur);
   const surum = yuklemeSurumu;
+  let sayac = 0;
   try {
-    await admob.AdMob.prepareRewardVideoAd({ adId: BIRIMLER[tur], isTesting: !GERCEK, npa: true });
-    if (surum !== yuklemeSurumu) {
-      // Bu arada izin değişti: reklam yeni izinle baştan istenir.
-      window.setTimeout(() => void yukle(tur), 0);
-      return;
-    }
-    hazir.add(tur);
-    haberVer();
+    const istek = admob.AdMob.prepareRewardVideoAd({ adId: BIRIMLER[tur], isTesting: !GERCEK, npa: true }).then(() => {
+      if (surum !== yuklemeSurumu) return; // bu arada izin değişti: eski izinle gelen reklam sayılmaz
+      hazir.add(tur); // süre sınırından sonra gelen reklam da kullanılır
+      haberVer();
+    });
+    // Hiç cevap gelmezse istek sonsuza kadar beklenmez; hata gibi sayılır, yeniden denenir.
+    await Promise.race([istek, new Promise((_, red) => (sayac = window.setTimeout(red, YUKLEME_SINIRI_MS)))]);
+    // İzin değiştiyse reklam yeni izinle baştan istenir.
+    if (surum !== yuklemeSurumu) window.setTimeout(() => void yukle(tur), 0);
   } catch {
-    // Yüklenemedi (internet yok, reklam yok): bir süre sonra yeniden denenir; düğme görünmez.
+    // Yüklenemedi (internet yok, reklam yok, cevap yok): bir süre sonra yeniden denenir; düğme görünmez.
     window.setTimeout(() => void yukle(tur), YENIDEN_DENEME_MS);
   } finally {
+    window.clearTimeout(sayac);
     yukleniyor.delete(tur);
   }
 }
-// Yüklenemeyen reklam bir dakika sonra yeniden denenir (teknik bekleme; oyun dengesine girmez).
+// Yüklenemeyen reklam bir dakika sonra yeniden denenir; bir istek en çok bir dakika beklenir (teknik beklemeler; oyun
+// dengesine girmez).
 const YENIDEN_DENEME_MS = 60 * 1000;
+const YUKLEME_SINIRI_MS = 60 * 1000;
 
 // Onay bilgisi: her açılışta güncellenir. Geliştirme derlemesinde (gerçek kimliksiz) telefon
 // AB'deymiş gibi gösterilebilir: VITE_UMP_DENEME=ab ve VITE_UMP_TEST_CIHAZI=<telefonun test kimliği>
