@@ -41,7 +41,7 @@ kimlikleri"; ödeme profili tamamlandı, hesap onaylandı (15 Aralık).
    `admob-adimlari.md` → "Ödüller"). Gerçek telefonda denenmedi.
 3. Gizlilik, koşullar, KVKK metni reklamlı hâle göre yeniden yazılır (ayrı PR). **Yapıldı (15 Aralık, 0.87);** hukuki kontrol bekliyor.
 4. `veri-guvenligi-reklamli.md` Google'ın AdMob veri sayfasıyla karşılaştırıldı (**22 Aralık**), paketin gerçek izinleriyle de bakıldı (**23 Aralık**).
-5. Mağaza paketi reklamla birlikte üretilir ve telefonda denenir. **Üretildi ve denetlendi** (23 Aralık, tek kullanımlık deneme anahtarıyla; `android-paketi.md`). Kemal'in anahtarıyla imzalı paket de çıktı. 1.0.2 (3) kapalı testte yayında (24 Aralık). **Kaldı:** telefonda deneme.
+5. Mağaza paketi reklamla birlikte üretilir ve telefonda denenir. **Üretildi ve denetlendi** (23 Aralık, tek kullanımlık deneme anahtarıyla; `android-paketi.md`). Kemal'in anahtarıyla imzalı paket de çıktı. 1.0.3 (4) kapalı testte yayında (24 Aralık). **Kaldı:** telefonda deneme.
 
 A seçilirse bu adımlar yok; yalnız mağaza paketi (aşağıda 0. adım) gerekir.
 
@@ -97,7 +97,7 @@ doğrulamalı.
 - Hukuki kontrol: gizlilik, koşullar, KVKK metinleri (veri sorumlusu 14 Aralık'ta doldu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company).
 - İletişimde telefon ve dış pazarlama izni: `[Kemal]` (web sitesi: kems.company, 14 Aralık).
 - Play'de ad: 14 Aralık'ta arandı, birebir aynı ad çıkmadı. Portekizce ek ("DK Lite: Puzzle de Sorvete") ve Türkiye son kontrolü Kol'da (23 Aralık).
-- Paketin telefonda denenmesi (1.0.2 (3) kapalı testte yayında, 25 testçi, 24 Aralık).
+- Paketin telefonda denenmesi (1.0.3 (4) kapalı testte yayında, 25 testçi, 24 Aralık).
 - Herkese açık sürümden önce kalan her şey: `surum-listesi.md`.
 - Yalnız B'de: AdMob mağaza bağlantısı (uygulama Play'de yayınlanınca; ödeme profili ve hesap onayı 15 Aralık'ta tamam); reklamlı hukuki metinler; mağazada adının ve adresinin görünmesi
   (`play-console-beyanlari.md` → "Kemal için ek not").

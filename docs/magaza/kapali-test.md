@@ -70,7 +70,7 @@ Kaynak: https://support.google.com/googleplay/android-developer/answer/14151465
    (Play "kullanılabilir" dedi), varsayılan dil Türkçe, oyun, ücretsiz; üç beyanı Kemal onayladı.
 4. **Uygulama içeriği ve mağaza girişi:** yapıldı (23 Aralık 2026, Kol girdi). `BENIOKU.md` → 2–4 (B sütunu); metin ve görseller `magaza-girisi.md`.
 5. **Kapalı test kanalı → Sürüm oluştur → Play App Signing:** yapıldı (23 Aralık 2026, 1.0.1 (2)); bugün Alpha kanalında
-   1.0.2 (3) yayında (24 Aralık). "Google tarafından oluşturulan anahtar" seçilir, `.aab`
+   1.0.3 (4) yayında (24 Aralık). "Google tarafından oluşturulan anahtar" seçilir, `.aab`
    yüklenir (`android-paketi.md` → "Play App Signing ve ilk yükleme").
 6. **Google Grubu → 15 kişi → katılım bağlantısı → 14 gün:** başladı: 25 kişi katıldı, 14 gün 6 Ocak 2027'de dolar. Aşağıdaki "Adımlar" 1–8.
 7. **Üretim erişimi başvurusu:** 14 günden sonra (aşağıda 9).

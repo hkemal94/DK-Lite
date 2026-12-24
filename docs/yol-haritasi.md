@@ -1,6 +1,6 @@
 # DK Lite · Yol haritası
 
-**Kısaca:** 1.0.3 kapalı testte, 25 testçide açılıyor; bulunan hataların düzeltildiği 1.0.4 hazır.  
+**Kısaca:** 1.0.3 kapalı testte, 25 testçide açılıyor; bulunan hataların düzeltildiği 1.0.4 (5) sürümü ana dalda; imzalı paket henüz yok, Kemal gün seçince üretilir.  
 **Sırada:** Kemal 1.0.4'ün ne zaman testçilere gideceğini seçecek; testçi raporlarıyla 1.0.5; hukukçu metinleri okuyacak; 6 Ocak'tan sonra herkese açma başvurusu.
 
 Yazan: Oyun Şefi (Kems Ajans). Onay Kemal'in. KKM'nin oyun sayfası bu

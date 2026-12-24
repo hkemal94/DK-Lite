@@ -3,7 +3,7 @@
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 23 Aralık 2026 (`ajans/surum-1-0-2-hazirlik`). Tek sayfa: herkese açık sürüm
 çıkmadan ne değişecek, kim yapar, nasıl denetlenir. Test adımları `kapali-test.md`, paket `android-paketi.md`.
 
-**Durum (24 Aralık 2026): kapalı testte 1.0.3 (4) var, açılıyor; sıradaki 1.0.4 (5) hazır.** Alpha kanalı, 178 ülke, 25 testçi. 14 gün
+**Durum (24 Aralık 2026): kapalı testte 1.0.3 (4) var, açılıyor. 1.0.4 (5) sürümü ana dalda; imzalı paket henüz yok, Kemal gün seçince üretilir.** Alpha kanalı, 178 ülke, 25 testçi. 14 gün
 **6 Ocak 2027**'de dolar. 1.0.1 ve 1.0.2 açılışta çöktüğü için ilk günlerin kullanımı az görünebilir, başvuru kayabilir. **1.0.4'ün ne zaman
 yükleneceğine Kemal karar verir;** o zamana kadar paket üretilmez.
 
