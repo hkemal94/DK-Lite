@@ -1,7 +1,7 @@
 # DK Lite · Yol haritası
 
-**Kısaca:** Google Play'deki test sürümleri (1.0.1, 1.0.2) telefonda açılışta çöküyor; nedeni bulundu, düzeltilmiş 1.0.3 hazır.  
-**Sırada:** 1.0.3'ü testçilere göndermek; yeni mağaza yazısı ve görüntüleri Play'e girilecek; hukukçu metinleri okuyacak; 6 Ocak'tan sonra herkese açma başvurusu.
+**Kısaca:** 1.0.3 kapalı testte, 25 testçide açılıyor; bulunan hataların düzeltildiği 1.0.4 hazır.  
+**Sırada:** Kemal 1.0.4'ün ne zaman testçilere gideceğini seçecek; testçi raporlarıyla 1.0.5; hukukçu metinleri okuyacak; 6 Ocak'tan sonra herkese açma başvurusu.
 
 Yazan: Oyun Şefi (Kems Ajans). Onay Kemal'in. KKM'nin oyun sayfası bu
 dosyayı okur. Kararların ayrıntısı tasarım belgesinde: `docs/tasarim-belgesi.md`.
@@ -16,6 +16,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 24 Aralık (öneri; `ajans/surum-1-0-4`; tasarım belgesi 1.25): **Sürüm 1.0.4 (5) hazır, testçilere gidecek.** Altı hata düzeltmesi (#170) ve yeniden denenen reklam isteği (#169) bu sürümde. Üç dilde sürüm notu ve yükleme sırası `docs/magaza/surum-listesi.md`'de. Paket henüz üretilmedi; zamanı Kemal'in kararı. Oyunda bu PR'la değişen yalnız Hakkında'daki sürüm.
 - 24 Aralık (öneri; `ajans/hata-avi-duzeltmeleri`; tasarım belgesi 1.23): **Hata avında bulunan altı hata düzeldi** (1.0.4'e girer). Android 13'te bazı açılışlarda hiç çalışmayan geri tuşu artık her açılışta çalışır (1.24). Can 0 iken bekleyen bölüm artık oynanmaz. Hızlı kaydırma bölüm açmaz, Mağaza'da satın aldırmaz. Telefonun saati geri alınınca can sayacı ve ödül düğmeleri takılmaz. Tablette pencere başlığı köşe düğmesine binmez. Balonda ürün adedi tam görünür. Sürüm numarası aynı. Gerçek telefonda denenmedi.
 - 24 Aralık (öneri; `ajans/deneme-reklam-bekleme`; tasarım belgesi 1.22): **Cevap vermeyen reklam isteği artık yeniden denenir** (1.0.4'e girer). Reklam isteği hiç cevap almazsa oyun bir dakika sonra vazgeçip yeniden ister; önceden ödül düğmesi uygulama kapatılana kadar gelmeyebilirdi. Emülatör denemesi reklamı daha uzun bekler, gelmezse nedenini saklar. Sürüm numarası aynı. Gerçek telefonda denenmedi.
 - 24 Aralık (öneri; `ajans/acilis-cokmesi`; tasarım belgesi 1.21): **Açılış çökmesi düzeltildi, sürüm 1.0.3 (4).** Testçilere giden 1.0.1 ve 1.0.2 açılır açılmaz kapanıyordu: paketi küçülten araç, reklam kütüphanesinin açılışta kurduğu bir parçayı siliyordu. Kemal'in kalıcı kuralı: hiçbir paket emülatör denemesinden (Android 13–16; açılış, uçak modu, reklam ve ödül) geçmeden imzalanmaz. #162–#165'teki işler de bu pakette. Birleşince Kol yükler; önce AdMob test moduna 1.0.3 eklenir. Herkese açılan sürüm 1.0.4 olur.

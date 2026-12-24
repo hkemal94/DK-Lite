@@ -30,6 +30,12 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.25 Sürüm 1.0.4 (24 Aralık 2026; öneri, `ajans/surum-1-0-4`)
+
+- Sürüm **1.0.4 (versionCode 5)**, kapalı testin ikinci güncellemesi: 1.22, 1.23 ve 1.24'teki işler. Ne zaman yükleneceğine Kemal karar verir. Üçüncüsü 1.0.5, testçi raporlarıyla (Kemal, 24 Aralık; 2 Ocak civarı).
+- Herkese açılan sürüm, testçilere giden son sürümden bir sonraki numara olur; 1.21'deki "herkese açılan 1.0.4" geçersiz. Neden: test sürümleri AdMob'da test modundadır.
+- Yükleme sırası ve üç dilde sürüm notu: `docs/magaza/surum-listesi.md`.
+
 ### 1.24 Telefonun geri tuşu her açılışta çalışır (24 Aralık 2026; öneri, `ajans/hata-avi-duzeltmeleri`; 1.0.4'e girer)
 
 - **Ne oluyordu:** Android 13'te bazı açılışlarda geri tuşu uygulama kapanana kadar hiç çalışmıyordu (1.0.3, emülatör: 24 açılışın 7'si; Android 14, 15 ve 16'da 0).
