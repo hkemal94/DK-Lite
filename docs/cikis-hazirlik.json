@@ -1,6 +1,6 @@
 {
  "oyun": "DK Lite",
- "denetim": "2026-12-11",
+ "denetim": "2026-12-24",
  "yayin": {
   "maddeler": {
    "play-hesabi": {
@@ -29,24 +29,26 @@
    "oyun-ici": {
     "durum": "taslak",
     "kanit": "docs/cikis-hazirlik.json",
-    "not": "Menü, titreşim, yazı boyu, dil, yerel kayıt var; efekt sesleri, ses seviyesi ve renk körlüğü desteği de var (22 Aralık 2026); arka müzik geldi (1.09), bulut kaydı yok. Dil: Türkçe, İngilizce ve Portekizce (Brezilya) taslak (#117, https://github.com/hkemal94/DK-Lite/pull/117)."
+    "not": "Menü, sesler, arka müzik, ses seviyesi, titreşim, yazı boyu, renk körlüğü desteği, yerel kayıt ve üç dil (TR, EN, PT) oyunda. Eksik: bulut kaydı yok; Portekizceyi anadili olan biri okumadı.",
+    "tarih": "2026-12-24"
    },
    "reklam-oyunda": {
     "durum": "taslak",
-    "kanit": "https://github.com/hkemal94/DK-Lite/pull/112",
-    "not": "Ödüllü reklam kodu birleşti. Kişiselleştirilmiş reklam yalnız izin sorulan yerde ve izinle; Brezilya, Hindistan ve öbür ülkelerde kişiselleştirilmemiş (22 Aralık 2026, 1.04). Hindistan kuralı Mayıs 2027'den önce yeniden bakılacak. AdMob test modu 1.0.1 için açık; 1.0.2 yüklenmeden önce eklenecek. 23 Aralık: reklam kapanmadan oyunun başlaması ve internet gelince reklamın gelmemesi düzeldi (sıradaki pakette). Gerçek telefonda denenmedi.",
-    "tarih": "2026-12-23"
+    "kanit": "docs/magaza/surum-listesi.md",
+    "not": "Ödüllü reklam testçilerdeki 1.0.2'de. Birleşti, sıradaki pakette: reklamdan önce soru, günde 5 ödül sınırı, hiçbir ülkede kişiselleştirilmiş reklam istenmez (24 Aralık). Gerçek telefonda denendiğine dair kayıt yok. Hindistan kuralına Mayıs 2027'den önce yeniden bakılacak.",
+    "tarih": "2026-12-24"
    },
    "reklam-onay-formu": {
     "durum": "taslak",
     "kanit": "https://github.com/hkemal94/DK-Lite/pull/112",
-    "not": "AB onay mesajı AdMob'da yayında (23 Aralık). Açılışta form kodda; gerçek telefonda denenmedi.",
-    "tarih": "2026-12-23"
+    "not": "Avrupa onay mesajı AdMob'da yayında, form oyunda (23 Aralık). Türkiye'deki ayrı reklam penceresi sıradaki pakette kalkıyor. Gerçek telefonda denenmedi.",
+    "tarih": "2026-12-24"
    },
    "hukuki-sayfalar": {
     "durum": "taslak",
     "kanit": "src/veri/hukuki.json",
-    "not": "Reklamlı gizlilik, koşullar, KVKK taslak (TR, EN, PT). 15 Aralık 2026 (ajans/hukuki-reklamli, 0.87): oyunda mağaza paketinin Hakkında'sı reklamlı metni, web deneme sürümü reklamsızı gösterir; herkese açık gizlilik-play.html, kosullar-play.html, kvkk-play.html. 22 Aralık 2026 (1.04): Brezilya ve Hindistan bölümleri, ülke kuralı eklendi. Gizlilik kems.company'de taslak; bu eklerle orada yenilenmeli. Köşeli hukukçu notları ekrandan çıktı, sorular docs/hukuki-kontrol.md (1.06). Eksik bölümler eklendi (1.10): Avrupa ve Birleşik Krallık, saklama ve silme, yaş, uygulanacak hukuk. YAYINDAN ÖNCE: hukukçu, yurt dışına aktarım ve kişiselleştirilmemiş reklam cümlelerine bakacak (ajansın taslağı girdi, 1.11; dört soru docs/hukuki-kontrol.md). Hukuki kontrol yok."
+    "not": "Reklamlı gizlilik, koşullar ve KVKK üç dilde yazıldı, yayında ama hepsi TASLAK. Hukukçu okuması bekliyor (sorular docs/hukuki-kontrol.md). Kişiselleştirilmemiş reklam kararı (24 Aralık) oyundaki metinlere girdi.",
+    "tarih": "2026-12-24"
    },
    "lisanslar": {
     "durum": "yapildi",
@@ -61,10 +63,10 @@
     "tarih": "2026-12-15"
    },
    "magaza-metni": {
-    "durum": "yapildi",
+    "durum": "taslak",
     "kanit": "docs/magaza/magaza-girisi.md",
-    "not": "Play'e girildi (23 Aralık, Kol). Ad, kısa ve uzun açıklama üç dilde (TR, EN, PT).",
-    "tarih": "2026-12-23"
+    "not": "Yeni kısa ve uzun açıklama onaylı (Kemal, 24 Aralık; üç dil). Play'de hâlâ 23 Aralık'ta girilen eski metin var; yenisini Kol girecek. Adlar kesin.",
+    "tarih": "2026-12-24"
    },
    "ikon": {
     "durum": "yapildi",
@@ -73,10 +75,10 @@
     "tarih": "2026-12-23"
    },
    "ekran-goruntuleri": {
-    "durum": "yapildi",
+    "durum": "taslak",
     "kanit": "docs/magaza/gorseller/README.md",
-    "not": "Play'e girildi (23 Aralık, Kol). TR, EN, PT altışar görüntü.",
-    "tarih": "2026-12-23"
+    "not": "Play'de üç dilde altışar görüntü var (23 Aralık, Kol). Mağaza görüntüsü eski fiyatı, giriş görüntüsü eski kar simgesini gösteriyor; ikisi yeniden çekilip girilecek.",
+    "tarih": "2026-12-24"
    },
    "one-cikan-gorsel": {
     "durum": "yapildi",
@@ -116,9 +118,9 @@
    },
    "android-paketi": {
     "durum": "yapildi",
-    "kanit": "https://github.com/hkemal94/DK-Lite/actions/runs/51327313059",
-    "not": "GitHub'daki \"Android paketi\" 4. çalıştırmada imzalı 1.0.1 (sürüm kodu 2) üretildi, yeni ikonla. Telefonda denendiğine dair kayıt yok. Sıradaki 1.0.2 (3); imzalısı PR birleşince üretilir.",
-    "tarih": "2026-12-23"
+    "kanit": "https://github.com/hkemal94/DK-Lite/actions/runs/51425271213",
+    "not": "1.0.2 (sürüm kodu 3) GitHub'da üretildi, Google inceledi, kapalı testte yayında (24 Aralık). Sıradaki paket henüz üretilmedi; sürüm numarası yükseltilecek.",
+    "tarih": "2026-12-24"
    },
    "yukleme-anahtari": {
     "durum": "yapildi",
@@ -135,13 +137,14 @@
    "kapali-test": {
     "durum": "taslak",
     "kanit": "docs/magaza/kapali-test.md",
-    "not": "Alpha kanalı, 1.0.1 (2) yayında, 25 testçi. 12 kişi şartı 23 Aralık'ta tamam, 14 gün 6 Ocak 2027'de dolar. 1.0.2 (3) hazırlandı, yüklenmedi. Lansman öncesi rapor henüz yok.",
-    "tarih": "2026-12-23"
+    "not": "Sürüyor: 1.0.2 (3) 24 Aralık'ta testçilere açıldı (Kol, Play Console'da gördü). 25 testçi; 14 gün 6 Ocak 2027'de dolar.",
+    "tarih": "2026-12-24"
    },
    "acik-yayin": {
     "durum": "yapilmadi",
     "kanit": "docs/magaza/surum-listesi.md",
-    "not": "14 gün 6 Ocak 2027'de dolunca başvuru; önce hukukçu. Herkese açılan sürüm 1.0.3. Yapılacaklar tek sayfada."
+    "not": "Başvuru 14 gün dolunca (6 Ocak 2027). Önce: hukukçu okuması, yeni mağaza yazısı ve görüntüleri, sıradaki paket. Tek sayfa: docs/magaza/surum-listesi.md",
+    "tarih": "2026-12-24"
    },
    "magaza-baglantisi": {
     "durum": "yapilmadi",
@@ -355,26 +358,26 @@
     {
      "id": "veriGuvenligiFormu",
      "ad": "Veri güvenliği formu / gizlilik etiketleri",
-     "durum": "yarim",
-     "not": "Taslak docs/magaza/veri-guvenligi.md (0.67): Play Data safety \"veri toplanmaz\", App Store \"Data Not Collected\", reklam/hesap/satın alma yok, gizlilik adresi. Mağazaya girilmedi; Kemal gönderir. Mağaza sürümü paketlenince yeniden denetlenmeli; hedef yaş grubu Kemal'in. 11 Aralık 2026 (ajans/magaza-play-hazir): iki hâl; A reklamsız (veri toplanmaz), B ödüllü reklamlı (veri toplanır ve paylaşılır; reklam ağı [Kemal seçer], ağın belgesiyle karşılaştırılacak iskelet). Hedef kitle önerisi 13 yaş ve üstü (Kemal, 9 Aralık)"
+     "durum": "var",
+     "not": "Play'e girildi (23 Aralık 2026, Kol): reklamlı cevaplar, docs/magaza/veri-guvenligi-reklamli.md. App Store etiketi girilmedi (taslak docs/magaza/veri-guvenligi.md)"
     },
     {
      "id": "yasDerecelendirme",
      "ad": "Yaş derecelendirmesi",
-     "durum": "yarim",
-     "not": "Taslak docs/magaza/yas-derecelendirmesi.md (0.67): IARC ve App Store yaş anketi cevapları (şiddet, korku, cinsellik, kumar, satın alma, iletişim yok). Mağazaya girilmedi; Kemal gönderir. Alkol sorusu Hayır; 20. lokasyonun oyundaki adı \"Sade Meze\" (Kemal, 22 Aralık 2026; 1.04). Açık: çocuklar kategorisi. 11 Aralık 2026: B (ödüllü reklamlı) için değişen satırlar eklendi; çocuklar kategorisi önerisi Hayır (13+)"
+     "durum": "var",
+     "not": "Play'e girildi (23 Aralık 2026, Kol): reklamlı sürüme göre, docs/magaza/yas-derecelendirmesi.md. Hedef kitle 13 yaş ve üstü. App Store anketi girilmedi"
     },
     {
      "id": "magazaGorselleri",
      "ad": "Mağaza görselleri",
      "durum": "yarim",
-     "not": "Taslak docs/magaza/gorseller/ (0.67): oyunun gerçek ekranlarından Play 1080x1920, App Store 6.7\" 1290x2796 ve 6.5\" 1242x2688, her boyutta 5'er, TR ve EN; yazı/çerçeve yok; README'de hangi boyut nereye. Mağazaya yüklenmedi; Kemal gönderir. Play öne çıkan görseli (1024x500) yok: Kemal'in. 22 Aralık 2026 (ajans/portekizce-kontrol): Play görüntüleri TR, EN, PT bugünkü oyunla 6'şar"
+     "not": "Play'de üç dilde altışar görüntü ve öne çıkan görsel var (23 Aralık 2026, Kol). Mağaza ve giriş görüntüleri yeniden çekilecek (eski fiyat, eski kar simgesi). App Store görüntüleri 15 Aralık'tan, yüklenmedi"
     },
     {
      "id": "aciklama",
      "ad": "Mağaza açıklaması",
      "durum": "yarim",
-     "not": "Taslak docs/magaza/aciklama-taslak.md (0.67): kısa ve uzun açıklama TR+EN (\"TASLAK · Kemal onaylayacak\"). Mağazaya girilmedi; Kemal gönderir. Alt başlık, anahtar kelimeler, kategori [Kemal]. 11 Aralık 2026: uzun açıklamanın B (ödüllü reklamlı) sürümü TR+EN tam metin; karakter sayıları her sürüm için (ad 22/24, kısa 78/78, uzun A 1296/1334, B 1427/1501; sınır 30/80/4000). Kategori magaza-ayarlari.md'de. 22 Aralık 2026 (ajans/portekizce-kontrol): Play'e girilecek güncel metin üç dilde docs/magaza/magaza-girisi.md"
+     "not": "Yeni metin onaylı (Kemal, 24 Aralık 2026), üç dilde docs/magaza/magaza-girisi.md. Play'de eski metin duruyor; yenisini Kol girecek"
     },
     {
      "id": "ikon",
@@ -392,19 +395,19 @@
      "id": "kapaliTest",
      "ad": "Google Play kapalı test",
      "durum": "yarim",
-     "not": "Alpha kanalı, 1.0.1 (2) yayında, 25 testçi. 12 kişi şartı 23 Aralık'ta tamam, 14 gün 6 Ocak 2027'de dolar. 1.0.2 (3) hazırlandı, yüklenmedi. Lansman öncesi rapor henüz yok. Adımlar docs/magaza/surum-listesi.md"
+     "not": "Sürüyor: 1.0.2 (3) 24 Aralık 2026'da testçilere açıldı. 25 testçi; 14 gün 6 Ocak 2027'de dolar. Adımlar docs/magaza/surum-listesi.md"
     },
     {
      "id": "playBeyanlar",
      "ad": "Play uygulama içeriği beyanları",
-     "durum": "yarim",
-     "not": "Taslak docs/magaza/play-console-beyanlari.md (11 Aralık 2026, ajans/magaza-play-hazir): gizlilik adresi, uygulama erişimi, reklam, reklam kimliği, yaş anketi, hedef kitle (13 yaş ve üstü), veri güvenliği, haber, sağlık, devlet, finans; her biri A (reklamsız) ve B (ödüllü reklamlı) yan yana. Kemal'in seçimi bekleniyor (kapalı teste A mı B mi). Play Console'a girilmedi; Kemal girer. Play kuralları denenmedi"
+     "durum": "var",
+     "not": "Play'e girildi (23 Aralık 2026, Kol): B sütunu (ödüllü reklamlı), docs/magaza/play-console-beyanlari.md"
     },
     {
      "id": "magazaAyarlari",
      "ad": "Play mağaza ayarları",
-     "durum": "yarim",
-     "not": "Taslak docs/magaza/magaza-ayarlari.md (11 Aralık 2026): Oyun; kategori Bulmaca ve Gündelik için ayrı hazır seçim ve etiket adayları (Play listesinde doğrulanacak); iletişim e-postası contact@kems.company; telefon, dış pazarlama, web sitesi [Kemal]; uygulama oluşturma alanları. Kemal'in seçimi bekleniyor (kategori)"
+     "durum": "var",
+     "not": "Play'e girildi (23 Aralık 2026, Kol): Oyun, Bulmaca, contact@kems.company, kems.company; docs/magaza/magaza-ayarlari.md"
     },
     {
      "id": "kontrolListesi",
@@ -417,8 +420,8 @@
  ],
  "veriler": [
   "localStorage (cihazda): dk-lite-kayit (açık bölüm, yıldızlar), dk-lite-ayarlar (bozulma biçimi, titreşim, müzik, efekt, ses seviyesi, yazı boyu, animasyon, renk körlüğü desteği), dk-lite-can, dk-lite-sonsuz, dk-lite-koleksiyon (albüm, mağaza, para), dk-lite-gunluk-bolum, dk-lite-etkinlik, dk-lite-yardim (yardımcı adetleri, galibiyet serisi, günlük ödül tarihi), dk-lite-ogretici, dk-lite-pul-acilislari, dk-lite-dil, dk-lite-deneme-modu ve dk-lite-deneme-tarih (gizli deneme). Kanıt: src/kayit.ts, can.ts, koleksiyon.ts, yardim.ts, dil.ts, deneme.ts, tarih.ts",
-  "Ağ isteği yok: kodda fetch/XHR/dış adres yok; yazı tipi @fontsource/poppins paketten; görseller public/gorseller altında yerel",
-  "Analitik, reklam SDK'sı, Firebase, hesap: yok. Para ve mağaza oyun içi sanal; gerçek ödeme yok",
+  "Web sürümünde ağ isteği yok: yazı tipi ve görseller oyunla gelir. Google Play paketinde yalnız Google'ın reklam (AdMob) ve onay formu istekleri var",
+  "Analitik, Firebase, hesap: yok. Reklam kütüphanesi (AdMob) yalnız Google Play paketinde. Para ve mağaza oyun içi sanal; gerçek ödeme yok",
   "Cihazdan okunanlar: navigator.language (ilk dil), navigator.vibrate (titreşim), telefonun tarihi (günlük bölüm, aylık tema, etkinlikler; deneme tarihi geçersiz kılabilir)",
   "Dolaylı: GitHub Pages barındırması IP/tarayıcı bilgisini sunucu günlüğüne düşürür (oyun toplamaz)",
   "Kişisel veri alanı (ad, e-posta, konum, kamera, mikrofon) yok",

@@ -1,8 +1,8 @@
 # Google Play kapalı test · hazırlık adımları
 
-**TASLAK · Kemal onaylayacak.** **23 Aralık 2026: Google onayladı, kapalı test yayında** (Alpha kanalı, 1.0.1 (2), 178 ülke).
-**25 testçi katıldı; 12 kişi şartı 23 Aralık'ta tamam, 14 gün 6 Ocak 2027'de dolar.** Lansman öncesi rapor henüz yok.
-Sıradaki: 1.0.2 (3) aynı kanala yüklenir (`surum-listesi.md` → "1.0.2'yi yüklemek"); kişiler yeniden katılmaz, gün sayımı sürer.
+**TASLAK · Kemal onaylayacak.** **24 Aralık 2026: 1.0.2 (3) Google'dan geçti, kapalı testte yayında** (Alpha kanalı, 178 ülke; ilk sürüm 1.0.1 (2), 23 Aralık).
+**25 testçi katıldı; 12 kişi şartı 23 Aralık'ta tamam, 14 gün 6 Ocak 2027'de dolar.**
+Sıradaki paket aynı kanala yüklenir (`surum-listesi.md` → "Sıradaki paketi yüklemek"); kişiler yeniden katılmaz, gün sayımı sürer.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 10 Aralık 2026 (`ajans/magaza-kapali-test`); Kemal'in cevapları aynı gün işlendi
 (`ajans/kemal-10-aralik`).
 
@@ -56,15 +56,14 @@ Kaynak: https://support.google.com/googleplay/android-developer/answer/14151465
 3. **Uygulama oluştur:** yapıldı (23 Aralık 2026, Kemal ve Kol): ad "Dondurmacı Kızlar Lite", paket `company.kems.dklite`
    (Play "kullanılabilir" dedi), varsayılan dil Türkçe, oyun, ücretsiz; üç beyanı Kemal onayladı.
 4. **Uygulama içeriği ve mağaza girişi:** yapıldı (23 Aralık 2026, Kol girdi). `BENIOKU.md` → 2–4 (B sütunu); metin ve görseller `magaza-girisi.md`.
-5. **Kapalı test kanalı → Sürüm oluştur → Play App Signing:** yapıldı (23 Aralık 2026): Alpha kanalında 1.0.1 (2),
-   Google onayladı, yayında. "Google tarafından oluşturulan anahtar" seçilir, `.aab`
+5. **Kapalı test kanalı → Sürüm oluştur → Play App Signing:** yapıldı (23 Aralık 2026, 1.0.1 (2)); bugün Alpha kanalında
+   1.0.2 (3) yayında (24 Aralık). "Google tarafından oluşturulan anahtar" seçilir, `.aab`
    yüklenir (`android-paketi.md` → "Play App Signing ve ilk yükleme").
 6. **Google Grubu → 15 kişi → katılım bağlantısı → 14 gün:** başladı: 25 kişi katıldı, 14 gün 6 Ocak 2027'de dolar. Aşağıdaki "Adımlar" 1–8.
 7. **Üretim erişimi başvurusu:** 14 günden sonra (aşağıda 9).
 
 Not: ödüllü reklam kodu oyunda (14 Aralık, 0.81). Kapalı teste reklamlı sürüm girecek (0.79); reklamlı paket
-23 Aralık'ta bugünkü koddan üretildi ve denetlendi (`android-paketi.md`); yüklenecek olan, Kemal'in anahtarıyla GitHub'da üretilen imzalı pakettir. Reklamsız bir ilk paketle test başlarsa, reklamlı sürüm aynı
-kanala yeni sürüm olarak yüklenir; test kullanıcıları yeniden katılmaz, 14 gün sürer.
+23 Aralık'ta Kemal'in anahtarıyla GitHub'da üretildi ve yüklendi (`android-paketi.md`).
 
 ## Sağlayıcı hakkında (tacir beyanı)
 
@@ -124,5 +123,5 @@ e-postasına yazabilirsin." İngilizcesi: "First closed test build. Please send 
 
 ## Ne denenmedi
 
-İnceleme geçti (23 Aralık). Paketin telefonda denendiğine dair kayıt yok. Sonraki adımlar Google'ın yardım sayfasından ve Play Console'un bilinen
+İki inceleme de geçti (1.0.1: 23 Aralık, 1.0.2: 24 Aralık). Paketin telefonda denendiğine dair kayıt yok. Sonraki adımlar Google'ın yardım sayfasından ve Play Console'un bilinen
 menülerinden yazıldı. Menü adları Türkçe arayüzde biraz farklı görünebilir.
