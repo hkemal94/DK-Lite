@@ -83,7 +83,7 @@
     "durum": "taslak",
     "sira": "Ajans",
     "kanit": "docs/magaza/gorseller/README.md",
-    "not": "Play'de üç dilde altışar görüntü var (23 Aralık, Kol). Mağaza görüntüsü eski fiyatı, giriş görüntüsü eski kar simgesini gösteriyor; ikisi yeniden çekilip girilecek.",
+    "not": "Play'de üç dilde altışar görüntü var (23 Aralık, Kol). Giriş, oyun ve Mağaza görüntüleri 1.0.4'ten yeniden çekildi (24 Aralık, taslak); Kemal onaylayınca Kol girer.",
     "tarih": "2026-12-24"
    },
    "one-cikan-gorsel": {
@@ -411,7 +411,7 @@
      "id": "magazaGorselleri",
      "ad": "Mağaza görselleri",
      "durum": "yarim",
-     "not": "Play'de üç dilde altışar görüntü ve öne çıkan görsel var (23 Aralık 2026, Kol). Mağaza ve giriş görüntüleri yeniden çekilecek (eski fiyat, eski kar simgesi). App Store görüntüleri 15 Aralık'tan, yüklenmedi"
+     "not": "Play'de üç dilde altışar görüntü ve öne çıkan görsel var (23 Aralık 2026, Kol). Giriş, oyun ve Mağaza görüntüleri 1.0.4'ten yeniden çekildi (24 Aralık, taslak), Play'e girilmedi. App Store görüntüleri 15 Aralık'tan, yüklenmedi"
     },
     {
      "id": "aciklama",
