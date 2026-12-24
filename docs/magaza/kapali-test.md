@@ -1,6 +1,6 @@
 # Google Play kapalı test · hazırlık adımları
 
-**TASLAK · Kemal onaylayacak.** **24 Aralık 2026: 1.0.2 (3) Google'dan geçti, kapalı testte yayında** (Alpha kanalı, 178 ülke; ilk sürüm 1.0.1 (2), 23 Aralık).
+**TASLAK · Kemal onaylayacak.** **24 Aralık 2026: testteki 1.0.1 (2) ve 1.0.2 (3) açılışta çöküyor; düzeltilmiş 1.0.3 (4) yüklenecek** (Alpha kanalı, 178 ülke; tasarım belgesi 1.21).
 **25 testçi katıldı; 12 kişi şartı 23 Aralık'ta tamam, 14 gün 6 Ocak 2027'de dolar.**
 Sıradaki paket aynı kanala yüklenir (`surum-listesi.md` → "Sıradaki paketi yüklemek"); kişiler yeniden katılmaz, gün sayımı sürer.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 10 Aralık 2026 (`ajans/magaza-kapali-test`); Kemal'in cevapları aynı gün işlendi
@@ -123,5 +123,5 @@ e-postasına yazabilirsin." İngilizcesi: "First closed test build. Please send 
 
 ## Ne denenmedi
 
-İki inceleme de geçti (1.0.1: 23 Aralık, 1.0.2: 24 Aralık). Paketin telefonda denendiğine dair kayıt yok. Sonraki adımlar Google'ın yardım sayfasından ve Play Console'un bilinen
+İki inceleme de geçti (1.0.1: 23 Aralık, 1.0.2: 24 Aralık). İkisi de telefonda açılışta çöktü (Play Console, 24 Aralık); artık her paket yüklenmeden önce emülatörde açılır (`surum-listesi.md` → "Açılış denemesi"). Sonraki adımlar Google'ın yardım sayfasından ve Play Console'un bilinen
 menülerinden yazıldı. Menü adları Türkçe arayüzde biraz farklı görünebilir.

@@ -96,16 +96,23 @@ jobs:
       - name: Emülatörü kur
         run: |
           sudo chmod 666 /dev/kvm
+          # Emülatörü kuran ve açan araç aynı klasöre baksın (yoksa "Unknown AVD" der).
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
           SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
           "$SDK/sdkmanager" --licenses < <(yes 2>/dev/null) > /dev/null
           "$SDK/sdkmanager" "platform-tools" "emulator" "system-images;android-${{ matrix.api }};google_apis;x86_64" > /dev/null
           echo no | "$SDK/avdmanager" create avd -n deneme -k "system-images;android-${{ matrix.api }};google_apis;x86_64" -d pixel_6
+          "$ANDROID_HOME/emulator/emulator" -list-avds
+          "$ANDROID_HOME/emulator/emulator" -accel-check
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
       - name: Emülatörü aç
+        timeout-minutes: 12
         run: |
           nohup "$ANDROID_HOME/emulator/emulator" -avd deneme -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > emulator.log 2>&1 &
-          adb wait-for-device
-          for i in $(seq 1 120); do
+          timeout 120 adb wait-for-device || { cat emulator.log; exit 1; }
+          for i in $(seq 1 160); do
             [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break
             sleep 3
           done
@@ -118,6 +125,8 @@ jobs:
         if: always()
         with:
           name: acilis-api-${{ matrix.api }}
-          path: cikti
+          path: |
+            cikti
+            emulator.log
           if-no-files-found: ignore
           retention-days: 14

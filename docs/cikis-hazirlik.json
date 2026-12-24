@@ -119,7 +119,7 @@
    "android-paketi": {
     "durum": "yapildi",
     "kanit": "https://github.com/hkemal94/DK-Lite/actions/runs/51425271213",
-    "not": "1.0.2 (sürüm kodu 3) GitHub'da üretildi, Google inceledi, kapalı testte yayında (24 Aralık). Sıradaki paket henüz üretilmedi; sürüm numarası yükseltilecek.",
+    "not": "1.0.1 ve 1.0.2 açılışta çöküyor (Play Console, 24 Aralık). Düzeltilmiş 1.0.3 (4) hazır; birleşince imzalı paket üretilir. Her paket önce emülatörde açılır.",
     "tarih": "2026-12-24"
    },
    "yukleme-anahtari": {
@@ -137,7 +137,7 @@
    "kapali-test": {
     "durum": "taslak",
     "kanit": "docs/magaza/kapali-test.md",
-    "not": "Sürüyor: 1.0.2 (3) 24 Aralık'ta testçilere açıldı (Kol, Play Console'da gördü). 25 testçi; 14 gün 6 Ocak 2027'de dolar.",
+    "not": "Sürüyor, ama testteki 1.0.2 (3) açılışta çöküyor; düzeltilmiş 1.0.3 (4) yüklenecek. 25 testçi; 14 gün 6 Ocak 2027'de dolar.",
     "tarih": "2026-12-24"
    },
    "acik-yayin": {
@@ -395,7 +395,7 @@
      "id": "kapaliTest",
      "ad": "Google Play kapalı test",
      "durum": "yarim",
-     "not": "Sürüyor: 1.0.2 (3) 24 Aralık 2026'da testçilere açıldı. 25 testçi; 14 gün 6 Ocak 2027'de dolar. Adımlar docs/magaza/surum-listesi.md"
+     "not": "Sürüyor, ama testteki 1.0.2 (3) açılışta çöküyor; düzeltilmiş 1.0.3 (4) yüklenecek. 25 testçi; 14 gün 6 Ocak 2027'de dolar. Adımlar docs/magaza/surum-listesi.md"
     },
     {
      "id": "playBeyanlar",
