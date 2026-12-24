@@ -31,6 +31,9 @@ process.on('uncaughtException', (e) => {
 
 await emulatorDursun();
 kabuk('settings put secure immersive_mode_confirmations confirmed'); // Android'in "Viewing full screen" uyarısı oyunun üstünü örter
+// Emülatörün başka bir uygulaması (ör. Pixel Launcher) yanıt vermeyince çıkan pencere oyunun üstünü örter (24 Aralık 2026, Android 16).
+// Pencereler gizlenir; oyunun kendi çökmesi ve yanıt vermemesi günlükten okunur (ortak.mjs → gunlukBak).
+kabuk('settings put global hide_error_dialogs 1');
 adb('root'); // yalnız "yanıt vermiyor" kaydını (/data/anr) okuyabilmek için
 await bekle(3);
 adb('wait-for-device');
