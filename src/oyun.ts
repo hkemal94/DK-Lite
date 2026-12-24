@@ -1441,7 +1441,7 @@ export class Oyun {
   //
   // 16 Aralık 2026 (Kemal, telefon denemesi 7. madde: "Play'de gerçekten kapansın, web'de soru çıkmasın"; tasarım
   // belgesi 0.94): Play paketinde (Capacitor) geçmiş kaydı kullanılmaz; telefonun geri tuşu doğrudan geriTusu()'na
-  // gelir (@capacitor/app, "backButton"), girişte "Çıkmak istiyor musun?" → Evet uygulamayı kapatır. Web'de girişte
+  // gelir (MainActivity.java, "telefonGeri"), girişte "Çıkmak istiyor musun?" → Evet uygulamayı kapatır. Web'de girişte
   // soru çıkmaz: geri tuşu tarayıcıya bırakılır (önceki sayfa varsa oraya gider, yoksa tarayıcı ne yapıyorsa o).
   private araKayit = false; // şu an geçmişte bizim koyduğumuz ara kayıttayız (ya da oraya dönülüyor)
   private cikiliyor = false; // web'de geri tarayıcıya bırakıldıktan sonra gelen geri olayları oyun içinde işlenmez
@@ -1452,7 +1452,8 @@ export class Oyun {
   private geriTusuKur() {
     if (TELEFONDA) {
       // Play paketi: telefonun geri tuşu oyunun kendi geri işine gelir; uygulama kendiliğinden kapanmaz.
-      void import('@capacitor/app').then(({ App }) => App.addListener('backButton', () => this.geriTusu()));
+      // Haberi MainActivity.java verir; Capacitor'ın "backButton"ı bazı açılışlarda kayboluyordu (tasarım belgesi 1.24).
+      window.addEventListener('telefonGeri', () => this.geriTusu());
       return;
     }
     this.araKayitKoy();
@@ -1837,6 +1838,7 @@ export class Oyun {
       this.listeKapat();
       this.duraklatMenuKapat();
       this.duraklatildi = false;
+      this.askida = false; // bekleyen bölüm bitti: girişte "Devam Et" değil "Başla" (tasarım belgesi 1.23)
       this.girisAc();
     }
   }

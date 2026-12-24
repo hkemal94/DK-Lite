@@ -9,6 +9,7 @@
 //   node araclar/telefon-denetimi.cjs            (ADRES=… başka adres, CIKTI=klasör: görüntüleri kaydeder)
 const { chromium } = require('playwright');
 const path = require('path');
+const { readFileSync } = require('fs');
 const ADRES = process.env.ADRES || 'http://localhost:4174/?denetim';
 const CIKTI = process.env.CIKTI;
 const BOYLAR = [{ width: 360, height: 640 }, { width: 412, height: 915 }];
@@ -93,6 +94,9 @@ function taklit({ kayit, secenek }) {
 (async () => {
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   const hatalar = [];
+  // Geri tuşu sayfaya MainActivity.java'dan "telefonGeri" olayıyla gelir; paketteki hâlini açılış denemesi her açılışta dener.
+  const java = readFileSync(path.join(__dirname, '../android/app/src/main/java/company/kems/dklite/MainActivity.java'), 'utf8');
+  if (!/OnBackPressedCallback\(true\)/.test(java) || !java.includes("new Event('telefonGeri')")) hatalar.push('geri tuşu oyuna haber verilmiyor (MainActivity.java)');
   for (const boy of BOYLAR) {
     const boyAdi = `${boy.width}x${boy.height}`;
     const bekle = (kosul, yazi) => { if (!kosul) hatalar.push(`${boyAdi}: ${yazi}`); };
@@ -110,7 +114,7 @@ function taklit({ kayit, secenek }) {
     const cek = (p, ad) => (CIKTI ? p.screenshot({ path: path.join(CIKTI, `${ad}-${boyAdi}.png`) }) : null);
     const saat = (p) => p.evaluate(() => window.dkLite.oyunAn);
     const ses = (p) => p.evaluate(() => window.sesBaglami?.state);
-    const geri = async (p) => { await p.evaluate(() => window.TAKLIT.haber('backButton')); await p.waitForTimeout(150); };
+    const geri = async (p) => { await p.evaluate(() => window.dispatchEvent(new Event('telefonGeri'))); await p.waitForTimeout(150); };
     const akiyor = async (p) => { const a = await saat(p); await p.waitForTimeout(400); return (await saat(p)) > a; };
     // Düğmenin ortasına dokunur ("Başla" sürekli hafifçe büyüyüp küçülür, durmasını beklemek olmaz).
     const dokun = async (p, s) => { const r = await p.locator(s).first().boundingBox(); await p.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2); };

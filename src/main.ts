@@ -37,11 +37,42 @@ document.addEventListener('touchstart', () => {}, { passive: true });
 for (const ad of ['gesturestart', 'gesturechange', 'gestureend']) {
   document.addEventListener(ad, (e) => e.preventDefault(), { passive: false });
 }
-let sonDokunus = 0;
+// Kaydırma dokunuş sayılmaz (tasarım belgesi 1.23): parmağı KAYMA_SINIRI'ndan çok oynayan hareket ne tıklama verir ne de
+// çift dokunuşun ilki olur; yoksa Bölümler'de iki hızlı kaydırma bölüm açar, Mağaza'da satın aldırır.
+const KAYMA_SINIRI = 10; // piksel (teknik değer; tarayıcıların dokunuş payı kadar)
+const parmaklar = new Map<number, { x: number; y: number; kaydi: boolean }>();
+document.addEventListener(
+  'touchstart',
+  (e) => {
+    for (const p of e.changedTouches) parmaklar.set(p.identifier, { x: p.clientX, y: p.clientY, kaydi: false });
+  },
+  { passive: true, capture: true },
+);
+const kaymaBak = (e: TouchEvent) => {
+  for (const p of e.changedTouches) {
+    const b = parmaklar.get(p.identifier);
+    if (b && Math.hypot(p.clientX - b.x, p.clientY - b.y) > KAYMA_SINIRI) b.kaydi = true;
+  }
+};
+document.addEventListener('touchmove', kaymaBak, { passive: true, capture: true });
+document.addEventListener('touchcancel', (e) => {
+  for (const p of e.changedTouches) parmaklar.delete(p.identifier);
+}, { passive: true, capture: true });
+let sonDokunus = -Infinity;
 document.addEventListener(
   'touchend',
   (e) => {
     const simdi = e.timeStamp;
+    kaymaBak(e);
+    let kaydi = false;
+    for (const p of e.changedTouches) {
+      if (parmaklar.get(p.identifier)?.kaydi) kaydi = true;
+      parmaklar.delete(p.identifier);
+    }
+    if (kaydi) {
+      sonDokunus = -Infinity;
+      return;
+    }
     if (simdi - sonDokunus < 350 && e.touches.length === 0) {
       // Çift dokunuşun ikincisi: büyütmeyi engelle. Engellenince tarayıcı "tıklama" üretmez;
       // düğmeye hızlı ikinci dokunuş boşa gitmesin diye tıklama elle verilir.

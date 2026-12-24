@@ -15,6 +15,15 @@ export const kabuk = (komut) => {
   }
 };
 
+// Günlükte (logcat) bu uygulamanın çökmesi ve yanıt vermemesi. Başka uygulamanınki sayılmaz. Denemesi: gunluk-denetimi.mjs.
+export function gunluktekiSorunlar(g, uygulama) {
+  const kacik = uygulama.replaceAll('.', '\\.');
+  return {
+    coktu: new RegExp(`Process: ${kacik}|Process ${kacik} .*has died|>>> ${kacik} <<<`).test(g),
+    yanitVermedi: new RegExp(`ANR in (Window\\{\\S+ u0 )?${kacik}`).test(g),
+  };
+}
+
 export function denemeKur({ uygulama, etkinlik }, cikti) {
   mkdirSync(cikti, { recursive: true });
   const hatalar = [];
@@ -31,12 +40,12 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
   const gunlukBak = () => {
     const g = adb('logcat', '-b', 'main,system,crash', '-d');
     yaz(`${adim}.log`, g);
-    const kacik = uygulama.replaceAll('.', '\\.');
-    if (new RegExp(`Process: ${kacik}|Process ${kacik} .*has died|>>> ${kacik} <<<`).test(g)) {
+    const { coktu, yanitVermedi } = gunluktekiSorunlar(g, uygulama);
+    if (coktu) {
       sorun('uygulama çöktü');
       console.log(g.split('\n').filter((s) => /AndroidRuntime|DEBUG  /.test(s)).slice(0, 40).join('\n'));
     }
-    if (new RegExp(`ANR in (Window\\{\\S+ u0 )?${kacik}`).test(g)) {
+    if (yanitVermedi) {
       sorun('uygulama yanıt vermedi (ANR)');
       const kayit = kabuk('cat "$(ls -t /data/anr/* | head -1)"');
       yaz(`${adim}.anr.txt`, kayit);
@@ -135,6 +144,35 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
     return kabuk('cat /sdcard/ekran.xml');
   };
   return { hatalar, sorun, goruntu, gunlukBak, ac, sayfa, ekranAgaci, surec, yaz, adimAdi: (a) => (adim = a) };
+}
+
+// Emülatörün başka bir uygulaması (ör. Pixel Launcher) emülatör yüklüyken yanıt vermeyebilir; Android'in "isn't responding"
+// penceresi oyunun üstünü örter (24 Aralık 2026, Android 16). Yeni pencereler gizlenir. Oyunun kendi çökmesi ve yanıt vermemesi
+// pencereden değil günlükten okunur (gunlukBak); böyle kaldığını gunluk-denetimi.mjs gösterir.
+export async function emulatorHazirla() {
+  kabuk('settings put global hide_error_dialogs 1');
+  if (kabuk('settings get global hide_error_dialogs') !== '1') throw new Error('emülatör ayarı verilemedi: hide_error_dialogs');
+  adb('root'); // "yanıt vermiyor" kaydını (/data/anr) okumak ve yabancı uygulamayı kapatmak için
+  await bekle(3);
+  adb('wait-for-device');
+}
+
+// Ekranda duran "yanıt vermiyor" / "durdu" pencerelerinden oyununki dışındakilerin süreç adları.
+export const yabanciPencereler = (pencereler, uygulama) =>
+  [...new Set([...pencereler.matchAll(/Application (?:Not Responding|Error): ([\w.:]+)/g)].map((m) => m[1]))].filter((s) => s.split(':')[0] !== uygulama);
+
+// Ayardan önce açılmış pencereyi kapatır: penceresi duran uygulamanın süreci kapanınca Android pencereyi kaldırır.
+// Oyununkine dokunmaz. Kapanmayan pencerede deneme yapılmaz.
+export async function yabanciPencereleriKapat(uygulama) {
+  const yabanci = () => yabanciPencereler(kabuk('dumpsys window windows'), uygulama);
+  for (let i = 0; i < 5; i++) {
+    const acik = yabanci();
+    if (!acik.length) return;
+    console.log(`emülatörün kendi penceresi kapatılıyor: ${acik.join(', ')}`);
+    for (const s of acik) kabuk(`kill -9 $(pidof ${s})`);
+    await bekle(3);
+  }
+  if (yabanci().length) throw new Error(`emülatörün penceresi kapanmadı: ${yabanci().join(', ')}; oyun denenemedi`);
 }
 
 // Emülatör açılınca bir süre kendi işlerini yapar (yük 20'nin üstünde). O sırada ölçülen, uygulama değil emülatördür.

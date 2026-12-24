@@ -21,6 +21,7 @@
 
 import { Capacitor } from '@capacitor/core';
 import AYAR from './veri/oyun-ayarlari.json';
+import { saatGeriAlindiysa } from './saat';
 import { sesBeklet } from './ses';
 import { simdi } from './tarih';
 
@@ -55,6 +56,8 @@ interface Sayac {
   gun: string; // "YYYY-AA-GG": telefonun günü; değişince sayılar sıfırlanır (gece yarısı)
   sayi: Partial<Record<OdulTuru, number>>;
   son: Partial<Record<OdulTuru, number>>; // son ödülün anı (ms)
+  ileri?: Partial<Record<OdulTuru, number>>; // telefonun saati geri alındıysa son ödülün eski anı (src/saat.ts)
+  ileriGun?: string; // telefonun tarihi geri alındıysa sayıların ait olduğu eski gün
 }
 let bellek: Sayac | null = null;
 
@@ -69,12 +72,20 @@ function oku(): Sayac {
     bellek = { gun, sayi: {}, son: {} };
     try {
       const h = JSON.parse(window.localStorage.getItem(ANAHTAR) ?? 'null') as Partial<Sayac> | null;
-      if (h && typeof h.gun === 'string') bellek = { gun: h.gun, sayi: h.sayi ?? {}, son: h.son ?? {} };
+      if (h && typeof h.gun === 'string') bellek = { gun: h.gun, sayi: h.sayi ?? {}, son: h.son ?? {}, ileri: h.ileri, ileriGun: h.ileriGun };
     } catch {
       // okunamadı: sayılar sıfırdan
     }
   }
-  if (bellek.gun !== gun) bellek = { gun, sayi: {}, son: bellek.son };
+  if (gun < bellek.gun) {
+    // Tarih geri alındı: günün sayıları sıfırlanmaz. Tarih yerine gelince de aynı günün sayıları sürer.
+    const ileriGun = bellek.ileriGun && bellek.ileriGun > bellek.gun ? bellek.ileriGun : bellek.gun;
+    yaz({ ...bellek, gun, ileriGun });
+  } else if (gun > bellek.gun) {
+    const { ileriGun, ...kalan } = bellek;
+    if (gun === ileriGun) bellek = { ...kalan, gun };
+    else bellek = { ...kalan, gun, sayi: {}, ...(ileriGun && ileriGun > gun ? { ileriGun } : {}) };
+  }
   return bellek;
 }
 
@@ -92,8 +103,15 @@ function sinirUygun(tur: OdulTuru): boolean {
   const s = oku();
   const x = SINIR[tur];
   if ((s.sayi[tur] ?? 0) >= x.gundeEnCok) return false;
+  const an = Date.now();
   const son = s.son[tur] ?? 0;
-  return Date.now() - son >= x.aradaDk * 60 * 1000;
+  const y = saatGeriAlindiysa(son, s.ileri?.[tur], an);
+  if (y.an !== son || y.ileri !== s.ileri?.[tur]) {
+    s.son[tur] = y.an;
+    s.ileri = { ...s.ileri, [tur]: y.ileri };
+    yaz(s);
+  }
+  return an - y.an >= x.aradaDk * 60 * 1000;
 }
 
 function say(tur: OdulTuru): void {
