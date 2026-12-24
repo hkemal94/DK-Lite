@@ -5,7 +5,7 @@
 // Gerçek reklam riski: Google, emülatörü kendiliğinden test cihazı sayar
 // (https://developers.google.com/admob/android/next-gen/test-ads). Yine de günlükte "configured as a test device" görülmeden
 // reklam düğmesine basılmaz; reklamın kendisine hiç dokunulmaz ("Test Ad" yazısı görünse bile), kapatmak için telefonun geri
-// tuşu ya da yalnız kapatma düğmesi kullanılır.
+// tuşu kullanılır; kapatma düğmesine yalnız "Test Ad" yazısı okunduysa basılır.
 import { bekle, kabuk } from './ortak.mjs';
 
 const KAYIT = `(() => {
@@ -19,7 +19,23 @@ const KAYIT = `(() => {
 const PARA = `Number([...document.querySelectorAll('.para-gosterge .para-sayi')].pop()?.textContent ?? NaN)`;
 const SAYAC = (tur) => `(JSON.parse(localStorage.getItem('dk-lite-reklam') ?? '{}').sayi ?? {})[${JSON.stringify(tur)}] ?? 0`;
 
+// Reklam isteği başarısız olursa oyun bir dakika sonra yeniden ister, bir istek en çok bir dakika sürer (src/reklam.ts):
+// iki yeni denemeye yetecek bekleme.
+const REKLAM_BEKLEME_SN = 150;
+
 export default async function reklamAkisi(d, { ucak }) {
+  // Reklam gelmedi: ekran ve bütün günlük saklanır, neden yazılır. Dönen değer sonucu kırmızı yapar.
+  const reklamYok = (ad) => {
+    d.goruntu(`${ad}-yok`);
+    const g = d.gunlukBak();
+    d.yaz(`${ad}-yok.log`, g);
+    const satirlar = g.match(/.*(No fill|no ad config|ERROR_CODE\w+|Failed to load ad|onAdFailedToLoad|LoadAdError|Unable to resolve host|ERR_\w+).*/gi) ?? [];
+    const neden = /No fill|NO_FILL|no ad config/i.test(satirlar.join()) ? 'Google bu istekte reklam vermedi (no fill)'
+      : /Unable to resolve host|ERR_|NETWORK/i.test(satirlar.join()) ? 'internet hatası'
+      : satirlar.length ? 'başka yükleme hatası' : 'günlükte hata yazmıyor (istek cevap vermemiş olabilir)';
+    console.log(`::warning::${ad}: reklam gelmedi. Neden: ${neden}\n${satirlar.slice(-5).join('\n')}`);
+    return 'reklam-yok';
+  };
   const reklamEkrani = () => /AdActivity/.test(kabuk('dumpsys activity activities | grep -E "topResumedActivity|mResumedActivity|ResumedActivity:"'));
 
   // Reklam açıldıktan sonra: görüntüsünü alır, kapanana kadar bekler.
@@ -31,15 +47,17 @@ export default async function reklamAkisi(d, { ucak }) {
     d.goruntu(`${ad}-reklam`);
     const agac = d.ekranAgaci();
     d.yaz(`${ad}-reklam.xml`, agac);
-    console.log(`${ad}: reklam açık, "Test Ad" yazısı ${/Test (Ad|mode)/i.test(agac) ? 'görünüyor' : 'ekran ağacında yok (görüntüye bak)'}`);
+    let testReklami = /Test (Ad|mode)/i.test(agac);
+    console.log(`${ad}: reklam açık, "Test Ad" yazısı ${testReklami ? 'görünüyor' : 'ekran ağacında yok (görüntüye bak); kapatmak için yalnız geri tuşu'}`);
     // Ödüllü reklam en çok 60 saniye sayılır; kapatma düğmesi ödül kazanılınca gelir.
     for (let i = 0; i < 24 && reklamEkrani(); i++) {
       await bekle(5);
       const a = d.ekranAgaci();
+      testReklami ||= /Test (Ad|mode)/i.test(a);
       if (/reward granted|reward earned/i.test(a) || i >= 6) {
         d.goruntu(`${ad}-reklam-sonu`);
         d.yaz(`${ad}-reklam-sonu.xml`, a);
-        const k = /<node[^>]*(?:content-desc|text)="[^"]*(?:close|Close)[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(a);
+        const k = testReklami && /<node[^>]*(?:content-desc|text)="[^"]*(?:close|Close)[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(a);
         if (k) kabuk(`input tap ${(+k[1] + +k[3]) >> 1} ${(+k[2] + +k[4]) >> 1}`);
         else kabuk('input keyevent 4');
         await bekle(2);
@@ -65,7 +83,7 @@ export default async function reklamAkisi(d, { ucak }) {
     await s.dokun('#giris-magaza');
     await bekle(1);
     geldi = await s.olana(`!!document.querySelector('#para-reklam')`, 5);
-    for (let i = 0; i < 6 && !geldi; i++) {
+    for (let i = 0; i < REKLAM_BEKLEME_SN / 10 && !geldi; i++) {
       // Düğme pencere açılırken çizilir; reklam sonradan geldiyse Mağaza yeniden açılır.
       await s.dokun('#magaza-kapat');
       await bekle(10);
@@ -73,9 +91,7 @@ export default async function reklamAkisi(d, { ucak }) {
       geldi = await s.olana(`!!document.querySelector('#para-reklam')`, 2);
     }
     if (!geldi) {
-      d.goruntu(`4-reklam-${tur}-yok`);
-      const g = d.gunlukBak();
-      console.log(`reklam gelmedi (${tur}. deneme): ${(g.match(/(No fill|no ad config|ERROR_CODE\w+|Failed to load ad).*/gi) ?? ['günlükte neden yok']).slice(0, 3).join(' | ')}`);
+      reklamYok(`4-reklam-${tur}`);
       s.kapat();
     }
   }
@@ -101,12 +117,8 @@ export default async function reklamAkisi(d, { ucak }) {
   await bekle(1);
   await s.dokun('#giris-basla');
   await bekle(3);
-  if (!(await s.olana(`!!document.querySelector('.yardim-dugme.reklamli[data-yardim="karistir"]')`, 60))) {
-    d.goruntu('6-yardimci-reklam-yok');
-    return 'reklam-yok';
-  }
-  await s.dokun('.yardim-dugme[data-yardim="karistir"]');
-  if (!(await s.olana(`!!document.querySelector('#yardimci-reklam-izle')`, 5))) throw new Error('reklamdan önce soru çıkmadı');
+  if (!(await s.olana(`!!document.querySelector('.yardim-dugme.reklamli[data-yardim="karistir"]')`, REKLAM_BEKLEME_SN))) return reklamYok('6-yardimci');
+  if (!(await s.dokunOlana('.yardim-dugme[data-yardim="karistir"]', `!!document.querySelector('#yardimci-reklam-izle')`, 5))) throw new Error('reklamdan önce soru çıkmadı');
   await bekle(1);
   if (reklamEkrani()) throw new Error('soru cevaplanmadan reklam açıldı');
   d.goruntu('6-yardimci-soru');
