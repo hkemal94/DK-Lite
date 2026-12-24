@@ -30,6 +30,13 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.20 Kar tanesi yeniden çizildi (Kemal, 24 Aralık 2026; öneri, `ajans/kar-tanesi`)
+
+- Kemal: kar simgesi ok gibi görünüyor, gerçek kar tanesi gibi olsun. Eski çizimde iki uçta ok başı vardı, öbür kollar düzdü. Yenisinde **altı eş kol**, her kolda iki çift yan dal; dallar uca varmadan biter.
+- 24 piksel ve altında (Etkinlik düğmesi, zemindeki küçük taneler) sade hâli: her kolda bir çift dal; iki çift o boyda birbirine yapışıyor.
+- Hepsi tek çizimden (`src/karTanesi.ts`): Etkinlik düğmesi ve penceresi, etkinlik temasının örneği, Mağaza → Kış, kış aylarının ve Kış temasının zemini. Renkler aynı; büyük çizimde çizgi biraz ince (1,8 yerine 1,5), dalların arası kapanmasın diye.
+- Giriş ekranında logonun yanındaki kar süsü kapalı kalır (0.72); açılması Kemal'in kararı.
+
 ### 1.19 Ödül sınırları, fiyatlar, kişiselleştirilmemiş reklam, mağaza yazısı (Kemal, 24 Aralık 2026; öneri, `ajans/kemal-24-aralik`)
 
 - **Ödül sınırları onaylı:** yardımcı, para ve can günde 5'er (önce 3); ek hamle günde 5, bölümde 1. Beklemeler (5, 5, 15 dakika, ek hamlede yok) ve reklam başına 25 para aynı. DENEME işareti kalktı.

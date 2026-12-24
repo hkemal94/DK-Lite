@@ -11,6 +11,7 @@
 // başka tema seçilmişse o tema geçerli; aylık tema yalnız "Dükkân" (başlangıç) temasında görünür (Kemal).
 // Etkinliğin teması etkinlik bölümlerinde ve o günün günlük bölümünde; ödül teması seçilmişse onun görünüşü.
 import AYAR from './veri/oyun-ayarlari.json';
+import { karTanesi } from './karTanesi';
 import { t, tTema } from './dil';
 
 export type SusTuru = 'kar' | 'sis' | 'cicek' | 'gunes' | 'yaprak' | 'yildiz' | 'seker' | 'bayrak' | 'kalp' | 'uzum' | 'zeytin' | 'balon';
@@ -131,11 +132,11 @@ export function etkinlikGorunusu(e: Etkinlik): AyGorunusu {
 
 // ---------- Süs çizimleri (ekibin basit şekilleri; ad, yazı, logo yok) ----------
 
-// Tek süsün SVG gövdesi, 24x24 kutuda; `r` dolgu rengi, `r2` ikinci renk.
-function susSekli(sus: SusTuru, r: string, r2: string): string {
+// Tek süsün SVG gövdesi, 24x24 kutuda; `r` dolgu rengi, `r2` ikinci renk, `boy` ekrandaki boyu (piksel; küçükte sade çizim).
+function susSekli(sus: SusTuru, r: string, r2: string, boy: number): string {
   switch (sus) {
-    case 'kar': // kar tanesi ve poyrazın rüzgâr çizgisi
-      return `<g stroke="${r}" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M12 3l-2 2M12 3l2 2M12 21l-2-2M12 21l2-2"/></g>`;
+    case 'kar': // kar tanesi (src/karTanesi.ts)
+      return karTanesi(r, boy);
     case 'sis': // üst üste yumuşak sis bantları
       return `<g fill="${r}"><rect x="2" y="6" width="14" height="3" rx="1.5"/><rect x="7" y="11" width="15" height="3" rx="1.5"/><rect x="3" y="16" width="12" height="3" rx="1.5"/></g>`;
     case 'cicek':
@@ -173,7 +174,7 @@ function desen(g: AyGorunusu): string {
     [72, 56, 0.45, 0],
   ];
   const ic = yerler
-    .map(([x, y, o, d]) => `<g transform="translate(${x} ${y}) rotate(${d} 12 12) scale(${o * 1.4})">${susSekli(g.sus, g.renk.sus, g.renk.zeminAcik)}</g>`)
+    .map(([x, y, o, d]) => `<g transform="translate(${x} ${y}) rotate(${d} 12 12) scale(${o * 1.4})">${susSekli(g.sus, g.renk.sus, g.renk.zeminAcik, o * 1.4 * 24)}</g>`)
     .join('');
   return svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><g opacity="0.16">${ic}</g></svg>`);
 }
@@ -191,17 +192,17 @@ function dizi(g: AyGorunusu): string {
   );
 }
 
-// Giriş ekranındaki küçük süs: tek süs, büyük.
-export function susSvg(g: AyGorunusu): string {
-  return `<svg viewBox="0 0 24 24" aria-hidden="true">${susSekli(g.sus, g.renk.dizi1 === '#ffffff' ? g.renk.bant : g.renk.dizi1, g.renk.dizi2)}</svg>`;
+// Tek süs: giriş ekranında, etkinlik düğmesinde (24 piksel) ve penceresinde (34 piksel).
+export function susSvg(g: AyGorunusu, boy: number): string {
+  return `<svg viewBox="0 0 24 24" aria-hidden="true">${susSekli(g.sus, g.renk.dizi1 === '#ffffff' ? g.renk.bant : g.renk.dizi1, g.renk.dizi2, boy)}</svg>`;
 }
 
 // Tema örneği (mağaza, etkinlik penceresi, ödül): üstte bant rengi ve çizgisi, altta zemin, ortada soluk süs
-// (mağazadaki öbür temaların örneği gibi; stil.css → .tema-ornek::after).
-export function ornekBoya(el: HTMLElement, g: { sus: SusTuru; renk: TemaRenkleri }): void {
+// (mağazadaki öbür temaların örneği gibi; stil.css → .tema-ornek::after). `boy`: süsün ekrandaki boyu.
+export function ornekBoya(el: HTMLElement, g: { sus: SusTuru; renk: TemaRenkleri }, boy = 34): void {
   const r = g.renk;
   el.style.background = `linear-gradient(180deg, ${r.bant} 0 22%, ${r.bant2} 22% 30%, ${r.zemin} 30%)`;
-  el.style.setProperty('--tema-simge', svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">${susSekli(g.sus, r.sus, r.zeminAcik)}</svg>`));
+  el.style.setProperty('--tema-simge', svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">${susSekli(g.sus, r.sus, r.zeminAcik, boy)}</svg>`));
 }
 
 // Görünüşü sayfaya uygular (CSS değişkenleri; stil.css → #kok[data-ay-tema]). null: kaldırır.
