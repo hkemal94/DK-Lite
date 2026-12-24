@@ -1,7 +1,7 @@
 # DK Lite · Android paketi (Google Play)
 
 **TASLAK · Kemal onaylayacak.** Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026 (`ajans/play-paketi`).
-Play Console'da uygulama oluşturuldu (23 Aralık 2026) ve imzalı 1.0.1 (2) kapalı testte yayında. Yükleme anahtarını yalnız Kemal hazırlar ve girer; öbür adımları Kemal ya da Kol yapar.
+Play Console'da uygulama oluşturuldu (23 Aralık 2026) ve imzalı 1.0.2 (3) kapalı testte yayında (24 Aralık). Yükleme anahtarını yalnız Kemal hazırlar ve girer; öbür adımları Kemal ya da Kol yapar.
 **23 Aralık 2026:** paket bugünkü kodla yeniden üretildi ve denetlendi (en altta "Ne denendi").
 
 ## Yöntem: Capacitor (seçildi)
@@ -144,9 +144,12 @@ Kemal'in yükleme anahtarıyla imzalı paketi (1.0.0, eski simge) üretti: https
 **Yeni simgeli sürüm (1.0.1, versionCode 2):** paket yerelde hatasız derlendi (imzasız); GitHub'da
 4. çalıştırma imzalısını üretti: https://github.com/hkemal94/DK-Lite/actions/runs/51327313059
 
+**1.0.2 (versionCode 3):** 5. çalıştırma üretti (23 Aralık 2026): https://github.com/hkemal94/DK-Lite/actions/runs/51425271213 ;
+24 Aralık'ta kapalı testte yayında.
+
 **Kapalı test için bakılanlar (23 Aralık 2026, `ajans/surum-1-0-2-hazirlik`):** imzalı 1.0.1 (2) paketinin içi Google'ın bugünkü şartlarıyla
 karşılaştırıldı, hepsi uygun (`surum-listesi.md`). Android taklidiyle bulunan hatalar düzeldi (tasarım belgesi 1.15); düzeltmeler
-sıradaki pakette. Denetim: `araclar/telefon-denetimi.cjs`.
+1.0.2'de. Denetim: `araclar/telefon-denetimi.cjs`.
 
 **Denenmedi:**
 - Paket hiçbir telefonda ya da sanal telefonda açılmadı (ajansın bilgisayarında sanal telefon çalışmıyor): ikon, açılış ekranı, tam

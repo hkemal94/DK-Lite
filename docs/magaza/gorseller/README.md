@@ -1,6 +1,6 @@
 # Mağaza ekran görüntüleri
 
-**TASLAK · Kemal onaylayacak.** Mağazaya henüz yüklenmedi; yükleyen Kemal.
+**Google Play'e girildi (23 Aralık 2026, Kol);** giriş ve Mağaza görüntüleri yeniden çekilecek (eski kar simgesi, eski fiyat). App Store'a yüklenmedi.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 8 Aralık 2026 (`ajans/magaza-hazirligi`).
 
 Oyunun gerçek ekranları; üstüne yazı, çerçeve, telefon kasası eklenmedi. Bilgisayarda tarayıcıda, telefon
