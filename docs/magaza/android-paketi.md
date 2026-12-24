@@ -1,7 +1,7 @@
 # DK Lite · Android paketi (Google Play)
 
 **TASLAK · Kemal onaylayacak.** Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026 (`ajans/play-paketi`).
-Play Console'da uygulama oluşturuldu (23 Aralık 2026) ve imzalı 1.0.2 (3) kapalı testte (24 Aralık; açılışta çöküyor, 1.0.3 (4) düzeltir). **Paket emülatör denemesinden geçmeden imzalanmaz** (Kemal, 24 Aralık 2026; tasarım belgesi 1.21). Yükleme anahtarını yalnız Kemal hazırlar ve girer; öbür adımları Kemal ya da Kol yapar.
+Play Console'da uygulama oluşturuldu (23 Aralık 2026) ve imzalı 1.0.3 (4) kapalı testte (24 Aralık). Sıradaki 1.0.4 (5) hazır; ne zaman yükleneceğine Kemal karar verir. **Paket emülatör denemesinden geçmeden imzalanmaz** (Kemal, 24 Aralık 2026; tasarım belgesi 1.21). Yükleme anahtarını yalnız Kemal hazırlar ve girer; öbür adımları Kemal ya da Kol yapar.
 **23 Aralık 2026:** paket bugünkü kodla yeniden üretildi ve denetlendi (en altta "Ne denendi").
 
 ## Yöntem: Capacitor (seçildi)
@@ -27,7 +27,7 @@ istiyor; bu yüzden 9 seçildi (8'de kalınsaydı eklentinin eski 8.x sürümü 
 | Alan | Değer | Nerede |
 |---|---|---|
 | Paket adı (applicationId) | `company.kems.dklite` | `capacitor.config.json`, `android/app/build.gradle` |
-| Sürüm | `1.0.3` (versionCode 4, 24 Aralık 2026). Hakkında ekranı aynı sürümü buradan okur; ayrıca elle yazılmaz | `android/app/build.gradle` |
+| Sürüm | `1.0.4` (versionCode 5, 24 Aralık 2026). Hakkında ekranı aynı sürümü buradan okur; ayrıca elle yazılmaz | `android/app/build.gradle` |
 | Telefondaki ad (ikonun altı) | **DK Lite** (kısa ad; uzun ad ikonun altında kesilir). Oyunun Türkçe adı ve mağaza adı "Dondurmacı Kızlar Lite" (Kemal, 23 Aralık 2026) | `android/app/src/main/res/values/strings.xml` |
 | Ekran yönü | Dikey (web bildirgesi `portrait` ile aynı) | `AndroidManifest.xml` |
 | Tam ekran | Üstteki durum çubuğu ve alttaki gezinme çubuğu gizli; kenardan kaydırınca kısa süre görünür | `MainActivity.java` |

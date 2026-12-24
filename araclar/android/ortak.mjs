@@ -149,12 +149,27 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
 // Emülatörün başka bir uygulaması (ör. Pixel Launcher) emülatör yüklüyken yanıt vermeyebilir; Android'in "isn't responding"
 // penceresi oyunun üstünü örter (24 Aralık 2026, Android 16). Yeni pencereler gizlenir. Oyunun kendi çökmesi ve yanıt vermemesi
 // pencereden değil günlükten okunur (gunlukBak); böyle kaldığını gunluk-denetimi.mjs gösterir.
-export async function emulatorHazirla() {
+export function pencereleriGizle() {
   kabuk('settings put global hide_error_dialogs 1');
   if (kabuk('settings get global hide_error_dialogs') !== '1') throw new Error('emülatör ayarı verilemedi: hide_error_dialogs');
-  adb('root'); // "yanıt vermiyor" kaydını (/data/anr) okumak ve yabancı uygulamayı kapatmak için
-  await bekle(3);
-  adb('wait-for-device');
+}
+
+// "Yanıt vermiyor" kaydını (/data/anr) okumak ve yabancı uygulamayı kapatmak için. Emülatör durulduktan sonra çağrılır: açılır
+// açılmaz bağlantı bir an kopabiliyor ("device offline", 24 Aralık 2026, Android 16). Kopma oyunla ilgili değildir; yeniden denenir.
+export async function yoneticiOl() {
+  for (let i = 1; ; i++) {
+    try {
+      adb('root');
+      await bekle(3);
+      adb('wait-for-device');
+      if (kabuk('id -u') === '0') return;
+      throw new Error('emülatörde yönetici olunamadı');
+    } catch (e) {
+      if (i === 5) throw e;
+      console.log(`emülatör bağlantısı koptu, yeniden deneniyor (${i})`);
+      await bekle(10);
+    }
+  }
 }
 
 // Ekranda duran "yanıt vermiyor" / "durdu" pencerelerinden oyununki dışındakilerin süreç adları.

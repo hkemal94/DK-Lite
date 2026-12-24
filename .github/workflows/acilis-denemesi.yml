@@ -142,7 +142,7 @@ jobs:
             sleep 3
           done
           [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] || { tail -40 emulator.log; exit 1; }
-          # Emülatör yüklüyken başka uygulamanın "yanıt vermiyor" penceresi oyunun üstünü örtmesin (araclar/android/ortak.mjs → emulatorHazirla).
+          # Emülatör yüklüyken başka uygulamanın "yanıt vermiyor" penceresi oyunun üstünü örtmesin (araclar/android/ortak.mjs → pencereleriGizle).
           adb shell settings put global hide_error_dialogs 1
       - name: Paketi kur
         run: java -jar bundletool.jar install-apks --apks=deneme.apks
