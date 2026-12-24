@@ -28,24 +28,28 @@
    },
    "oyun-ici": {
     "durum": "taslak",
+    "sira": "sonra",
     "kanit": "docs/cikis-hazirlik.json",
     "not": "Menü, sesler, arka müzik, ses seviyesi, titreşim, yazı boyu, renk körlüğü desteği, yerel kayıt ve üç dil (TR, EN, PT) oyunda. Eksik: bulut kaydı yok; Portekizceyi anadili olan biri okumadı.",
     "tarih": "2026-12-24"
    },
    "reklam-oyunda": {
     "durum": "taslak",
+    "sira": "Ajans",
     "kanit": "docs/magaza/surum-listesi.md",
     "not": "Ödüllü reklam testçilerdeki 1.0.2'de. Birleşti, sıradaki pakette: reklamdan önce soru, günde 5 ödül sınırı, hiçbir ülkede kişiselleştirilmiş reklam istenmez (24 Aralık). Gerçek telefonda denendiğine dair kayıt yok. Hindistan kuralına Mayıs 2027'den önce yeniden bakılacak.",
     "tarih": "2026-12-24"
    },
    "reklam-onay-formu": {
     "durum": "taslak",
+    "sira": "Ajans",
     "kanit": "https://github.com/hkemal94/DK-Lite/pull/112",
     "not": "Avrupa onay mesajı AdMob'da yayında, form oyunda (23 Aralık). Türkiye'deki ayrı reklam penceresi sıradaki pakette kalkıyor. Gerçek telefonda denenmedi.",
     "tarih": "2026-12-24"
    },
    "hukuki-sayfalar": {
     "durum": "taslak",
+    "sira": "sonra",
     "kanit": "src/veri/hukuki.json",
     "not": "Reklamlı gizlilik, koşullar ve KVKK üç dilde yazıldı, yayında ama hepsi TASLAK. Hukukçu okuması bekliyor (sorular docs/hukuki-kontrol.md). Kişiselleştirilmemiş reklam kararı (24 Aralık) oyundaki metinlere girdi.",
     "tarih": "2026-12-24"
@@ -64,6 +68,7 @@
    },
    "magaza-metni": {
     "durum": "taslak",
+    "sira": "Kol",
     "kanit": "docs/magaza/magaza-girisi.md",
     "not": "Yeni kısa ve uzun açıklama onaylı (Kemal, 24 Aralık; üç dil). Play'de hâlâ 23 Aralık'ta girilen eski metin var; yenisini Kol girecek. Adlar kesin.",
     "tarih": "2026-12-24"
@@ -76,6 +81,7 @@
    },
    "ekran-goruntuleri": {
     "durum": "taslak",
+    "sira": "Ajans",
     "kanit": "docs/magaza/gorseller/README.md",
     "not": "Play'de üç dilde altışar görüntü var (23 Aralık, Kol). Mağaza görüntüsü eski fiyatı, giriş görüntüsü eski kar simgesini gösteriyor; ikisi yeniden çekilip girilecek.",
     "tarih": "2026-12-24"
@@ -94,6 +100,7 @@
    },
    "ad-aramasi": {
     "durum": "taslak",
+    "sira": "Kol",
     "kanit": "docs/magaza/magaza-girisi.md",
     "not": "14 Aralık'ta Play'de arandı: birebir aynı ad çıkmadı, \"Ice Cream Puzzle\" sözü yaygın. Portekizce ek ve Türkiye son kontrolü Kol'da. Türk Patent'e bakılamadı.",
     "tarih": "2026-12-23"
@@ -117,9 +124,16 @@
     "tarih": "2026-12-23"
    },
    "android-paketi": {
-    "durum": "yapildi",
+    "durum": "taslak",
+    "sira": "Ajans",
     "kanit": "https://github.com/hkemal94/DK-Lite/actions/runs/51425271213",
     "not": "1.0.1 ve 1.0.2 açılışta çöküyor (Play Console, 24 Aralık). Düzeltilmiş 1.0.3 (4) hazır; birleşince imzalı paket üretilir. Her paket önce emülatörde açılır.",
+    "tarih": "2026-12-24"
+   },
+   "acilis-denemesi": {
+    "durum": "taslak",
+    "sira": "Ajans",
+    "not": "Android 13-16 simülatör denemesi kuruldu, 1.0.3 deneniyor; henüz yeşil değil. Yeşil olmadan imzalı paket üretilmez (Kemal, 24 Aralık).",
     "tarih": "2026-12-24"
    },
    "yukleme-anahtari": {
@@ -136,18 +150,21 @@
    },
    "kapali-test": {
     "durum": "taslak",
+    "sira": "Kol",
     "kanit": "docs/magaza/kapali-test.md",
     "not": "Sürüyor, ama testteki 1.0.2 (3) açılışta çöküyor; düzeltilmiş 1.0.3 (4) yüklenecek. 25 testçi; 14 gün 6 Ocak 2027'de dolar.",
     "tarih": "2026-12-24"
    },
    "acik-yayin": {
     "durum": "yapilmadi",
+    "sira": "sonra",
     "kanit": "docs/magaza/surum-listesi.md",
     "not": "Başvuru 14 gün dolunca (6 Ocak 2027). Önce: hukukçu okuması, yeni mağaza yazısı ve görüntüleri, sıradaki paket. Tek sayfa: docs/magaza/surum-listesi.md",
     "tarih": "2026-12-24"
    },
    "magaza-baglantisi": {
     "durum": "yapilmadi",
+    "sira": "sonra",
     "not": "Mağaza sayfası yok; app-ads doğrulaması sonra. Kalan: uygulama Play'de yayınlanınca AdMob'da mağaza bağlantısı (AdMob'daki tek açık adım, 15 Aralık)."
    }
   }
