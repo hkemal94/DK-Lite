@@ -30,6 +30,17 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.23 Hata avı düzeltmeleri (24 Aralık 2026; öneri, `ajans/hata-avi-duzeltmeleri`; 1.0.4'e girer)
+
+Can, ödül, fiyat ve süreler aynı.
+
+- **Can 0 iken bekleyen bölüm oynanmaz.** Son canla bekleyen bölüm bırakılıp başka bölüm (numaralı, günlük, etkinlik) seçilince girişte "Devam Et" değil "Başla" yazar; o da "Can yok" der. Kural 0.93'teki kural: başka bölüm başlatınca bekleyen bölüm yarıda kalmış sayılır.
+- **Kaydırma dokunuş sayılmaz.** Parmağı 10 pikselden çok oynayan hareket (teknik değer) tıklama vermez. Önceden art arda iki hızlı kaydırma Bölümler'de bölüm açıyor, Mağaza'da sormadan satın aldırıyordu. Hızlı gerçek dokunuşların hepsi sayılır; iPhone'daki büyütme engeli (0.42) durur.
+- **Telefonun saati geri alınırsa:** can sayacı 15 dakikadan, ödülün beklemesi kendi süresinden baştan başlar; ikisi de takılmaz. Saati ya da tarihi geri alıp yerine getirmek can ya da ödül hakkı vermez. Saati ileri almak eskisi gibi geçen süre sayılır (oyunda sunucu yok).
+- **Pencere başlığı** her ekranda telefondaki boyda (20 px); tablette köşedeki düğmeye binmez.
+- **İki çeşitli balonda ×N rozeti** balonun kuyruğunun ve yandaki simgenin üstünde durur. Rozetler birbirine binmiyordu; rakamı örten kuyruktu (360, 390 ve 412 enli ekranda).
+- Görüntüler `docs/ekran/hata-avi-24-12/`. Denetim: `araclar/hata-denetimi.cjs`; tablet boyu `araclar/ekran-denetimi.cjs` → `BOYUT='800x1280'`. Gerçek telefonda denenmedi.
+
 ### 1.22 Cevap vermeyen reklam isteği ve reklam denemesi (24 Aralık 2026; öneri, `ajans/deneme-reklam-bekleme`; 1.0.4'e girer)
 
 - **Reklam isteğine süre sınırı: bir dakika** (teknik değer). İstek hiç cevap almazsa hata gibi sayılır, bir dakika sonra yeniden istenir. Önceden o ödülün düğmesi uygulama kapatılıp açılana kadar gelmezdi. Süreden sonra gelen reklam da kullanılır. Ödül sınırları, beklemeler ve reklamın kişiselleştirilmemesi aynı.

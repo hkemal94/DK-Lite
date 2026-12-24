@@ -10,6 +10,7 @@
 // boyunca bellekte durur.
 
 import { CAN_DOLUM_DK, CAN_EN_COK, HEDIYE_CAN_EN_COK } from './ayarlar';
+import { saatGeriAlindiysa } from './saat';
 
 const ANAHTAR = 'dk-lite-can';
 const DOLUM_MS = CAN_DOLUM_DK * 60 * 1000;
@@ -18,6 +19,7 @@ export interface CanDurumu {
   can: number; // şimdiki can (sandıktan gelen +1 ile en çoğu geçebilir)
   sonDolum: number; // dolum sayacının başladığı an (ms)
   sinirsizBitis: number; // sınırsız canın bittiği an (ms); 0: yok
+  ileri?: number; // telefonun saati geri alındıysa sayacın eski başlangıcı (src/saat.ts)
 }
 
 let bellek: CanDurumu | null = null;
@@ -28,7 +30,8 @@ function oku(simdi: number): CanDurumu {
   try {
     const h = JSON.parse(window.localStorage.getItem(ANAHTAR) ?? 'null') as Partial<CanDurumu> | null;
     if (h && typeof h.can === 'number' && Number.isFinite(h.can)) d.can = Math.max(0, Math.floor(h.can));
-    if (h && typeof h.sonDolum === 'number' && Number.isFinite(h.sonDolum)) d.sonDolum = Math.min(simdi, h.sonDolum);
+    if (h && typeof h.sonDolum === 'number' && Number.isFinite(h.sonDolum)) d.sonDolum = h.sonDolum;
+    if (h && typeof h.ileri === 'number' && Number.isFinite(h.ileri)) d.ileri = h.ileri;
     if (h && typeof h.sinirsizBitis === 'number' && Number.isFinite(h.sinirsizBitis)) d.sinirsizBitis = h.sinirsizBitis;
   } catch {
     // Okunamadı; canlar dolu başlar.
@@ -51,7 +54,13 @@ export function canDurumu(simdi = Date.now()): CanDurumu {
   const d = oku(simdi);
   if (d.can >= CAN_EN_COK) {
     d.sonDolum = simdi; // dolu: sayaç işlemez
+    delete d.ileri;
   } else {
+    // Telefonun saati geri alındıysa sayaç baştan işler; saat yerine gelince aradaki süre can saymaz.
+    const s = saatGeriAlindiysa(d.sonDolum, d.ileri, simdi);
+    d.sonDolum = s.an;
+    if (s.ileri) d.ileri = s.ileri;
+    else delete d.ileri;
     const dolan = Math.floor((simdi - d.sonDolum) / DOLUM_MS);
     if (dolan > 0) {
       d.can = Math.min(CAN_EN_COK, d.can + dolan);

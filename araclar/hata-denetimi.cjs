@@ -1,0 +1,280 @@
+// Hata avında bulunup düzeltilen hataların kalıcı denemesi (24 Aralık 2026; tasarım belgesi 1.23). Tarayıcıda telefon
+// taklidi; gerçek telefonun yerine geçmez. Bakılanlar:
+//   1. can 0 iken yarıda bırakılan bölüm "Devam Et" ile oynanmaz (Bölümler, Günlük Bölüm, etkinlik);
+//   2. hızlı iki kaydırma bölüm açmaz, Mağaza'da satın aldırmaz; hızlı gerçek dokunuşların hepsi sayılır, büyütme engeli durur;
+//   3. telefonun saati geri alınınca can sayacı ve ödül düğmeleri takılmaz; saati geri alıp yerine getirmek can ya da ödül vermez;
+//   4. iki ve üç çeşitli balonda ×N rozetinin üstünü kuyruk ya da yandaki simge örtmez.
+// Pencere başlığı ile köşe düğmesi: araclar/ekran-denetimi.cjs (BOYUT='800x1280').
+// Çalıştırma: araclar/telefon-denetimi.cjs ile aynı derleme ve önizleme; sonra
+//   node araclar/hata-denetimi.cjs            (ADRES=… başka adres, CIKTI=klasör: görüntüleri kaydeder)
+const { chromium } = require('playwright');
+const path = require('path');
+const ADRES = process.env.ADRES || 'http://localhost:4174/?denetim';
+const CIKTI = process.env.CIKTI;
+const DK = 60e3;
+const SAAT = 60 * DK;
+const GUN = 24 * SAAT;
+// Sabit saat: 10 Aralık 2026, 12:00 (İstanbul); etkinlik ayı.
+const BASLANGIC = Date.parse('2026-12-10T12:00:00+03:00');
+
+const kayit = ({ acik = 30, can = 5, para = 0, ek = {} } = {}) => ({
+  'dk-lite-ogretici': '1',
+  'dk-lite-nasil': '1',
+  'dk-lite-kayit': JSON.stringify({ acik, yildizlar: new Array(acik - 1).fill(3) }),
+  'dk-lite-yardim': JSON.stringify({ adet: { 'bant-bosalt': 1, karistir: 1, 'sabir-durdur': 1, 'fazla-bant': 1, 'ek-sutun': 1, 'ek-hamle': 0 }, seri: 0, gunlukSira: 2, gunlukTarih: '2026-12-10' }),
+  'dk-lite-can': JSON.stringify({ can, sonDolum: BASLANGIC, sinirsizBitis: 0 }),
+  'dk-lite-koleksiyon': JSON.stringify({ para, eskiYildizParasi: true, temalar: ['mor'], tema: 'mor', kostumler: ['klasik'], kostum: 'klasik', rozetler: [], kartlar: [] }),
+  ...ek,
+});
+
+// Oyundan önce çalışır: kayıt yazılır, saat sabit andan akar; `KAYMA` (ms) telefonun saatinin değiştirilmesidir, yenilemede kalır.
+function hazirla({ k, baslangic }) {
+  for (const [a, d] of Object.entries(k)) if (localStorage.getItem(a) === null) localStorage.setItem(a, d);
+  const Asil = Date;
+  const ilk = Number(sessionStorage.getItem('_ilk')) || Asil.now();
+  sessionStorage.setItem('_ilk', String(ilk));
+  window.KAYMA = Number(sessionStorage.getItem('_kayma')) || 0;
+  window.saatiKaydir = (ms) => { window.KAYMA += ms; sessionStorage.setItem('_kayma', String(window.KAYMA)); };
+  const simdi = () => baslangic + (Asil.now() - ilk) + window.KAYMA;
+  window.Date = class extends Asil { constructor(...a) { a.length ? super(...a) : super(simdi()); } static now() { return simdi(); } };
+}
+
+(async () => {
+  const b = await chromium.launch();
+  const hatalar = [];
+  const ac = async ({ k = kayit(), boy = { width: 360, height: 640 } } = {}) => {
+    const c = await b.newContext({ viewport: boy, hasTouch: true, isMobile: true, deviceScaleFactor: 2, timezoneId: 'Europe/Istanbul', locale: 'tr-TR' });
+    await c.addInitScript(hazirla, { k, baslangic: BASLANGIC });
+    const p = await c.newPage();
+    p.on('pageerror', (e) => hatalar.push(`sayfa hatası: ${e.message}`));
+    await p.goto(ADRES);
+    await p.waitForTimeout(500);
+    return p;
+  };
+  const bekle = (kosul, yazi) => { if (!kosul) hatalar.push(yazi); };
+  const cek = (p, ad) => (CIKTI ? p.screenshot({ path: path.join(CIKTI, `${ad}.png`) }) : null);
+  const orta = async (p, s) => { const r = await p.locator(s).first().boundingBox(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; };
+  const dokun = async (p, s, ara = 350) => { const o = await orta(p, s); await p.touchscreen.tap(o.x, o.y); await p.waitForTimeout(ara); };
+  const oku = (p, ad) => p.evaluate((a) => JSON.parse(localStorage.getItem(a) ?? 'null'), ad);
+  const durum = (p) => p.evaluate(() => { const o = window.dkLite; return { no: o.bolum?.no, oynuyor: o.basladi && !o.bitti && !o.girisAcik && !o.listeAcik, giris: o.girisAcik }; });
+
+  // 1. Son canla süren bölüm bekletilir, başka bölüm seçilir: can gider, "Can yok"; girişte "Başla", o da bölüm açmaz.
+  const YOLLAR = {
+    bolumler: async (p) => { await dokun(p, '#giris-bolumler', 700); await dokun(p, '#liste [data-no="28"]'); },
+    gunluk: async (p) => { await dokun(p, '#giris-gunluk-bolum', 500); await p.locator('#gunluk-bolum button', { hasText: 'Oyna' }).tap(); },
+    etkinlik: async (p) => { await dokun(p, '.giris-etkinlik', 500); await p.locator('#etkinlik button', { hasText: 'Oyna' }).first().tap(); },
+  };
+  for (const [ad, yol] of Object.entries(YOLLAR)) for (const can of [1, 2]) {
+    const p = await ac({ k: kayit({ can }) });
+    await dokun(p, '#giris-basla', 900);
+    await dokun(p, '#duraklat');
+    await dokun(p, '#menu-ana-sayfa');
+    bekle((await p.locator('#giris-basla').innerText()) === 'Devam Et', `${ad}: bölüm beklemiyor`);
+    await yol(p);
+    await p.waitForTimeout(500);
+    const kalan = (await oku(p, 'dk-lite-can')).can;
+    bekle(kalan === can - 1, `${ad}, ${can} can: kalan can ${kalan}`);
+    if (can === 2) {
+      bekle((await durum(p)).oynuyor, `${ad}: can varken yeni bölüm başlamadı`);
+    } else {
+      bekle(await p.locator('.can-yok-ortu').isVisible(), `${ad}: "Can yok" çıkmadı`);
+      await p.locator('.can-yok-ortu .odul-tamam').tap();
+      await p.waitForTimeout(300);
+      const yazi = await p.locator('#giris-basla').innerText();
+      bekle(yazi === 'Başla', `${ad}: can 0 iken girişte "${yazi}" yazıyor`);
+      await cek(p, `can0-giris-${ad}`);
+      await dokun(p, '#giris-basla', 600);
+      bekle((await durum(p)).giris, `${ad}: can 0 iken bölüm oynanıyor`);
+      bekle(await p.locator('.can-yok-ortu').isVisible(), `${ad}: Başla "Can yok" demedi`);
+      await cek(p, `can0-basla-${ad}`);
+    }
+    await p.context().close();
+  }
+
+  // 2. Kaydırma ve hızlı dokunuş. Dokunma olayları tarayıcının kendi yolundan gönderilir.
+  const parmak = async (p) => {
+    const cdp = await p.context().newCDPSession(p);
+    const gonder = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
+    return {
+      gonder,
+      kaydir: async (x, y, dy) => {
+        await gonder('touchStart', [{ x, y }]);
+        for (let i = 1; i <= 4; i++) await gonder('touchMove', [{ x, y: y + (dy * i) / 4 }]);
+        await gonder('touchEnd', []);
+      },
+      dokun: (x, y) => Promise.all([gonder('touchStart', [{ x, y }]), gonder('touchEnd', [])]),
+    };
+  };
+  {
+    const p = await ac({ k: kayit({ acik: 25 }) });
+    await dokun(p, '#giris-bolumler', 700);
+    const f = await parmak(p);
+    const yer = () => p.evaluate(() => Math.max(...[...document.querySelectorAll('#liste, #liste *')].filter((e) => e.scrollHeight > e.clientHeight + 5).map((e) => e.scrollTop)));
+    const once = await yer();
+    // Kaydırma açık bölümlerin kutularından başlar.
+    const kutu = await p.evaluate(() => { const r = [...document.querySelectorAll('#liste [data-no]')].map((e) => e.getBoundingClientRect()).filter((r) => r.top > 150 && r.bottom < innerHeight - 180)[0]; return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+    for (let i = 0; i < 3; i++) await f.kaydir(kutu.x, kutu.y, 120);
+    await p.waitForTimeout(500);
+    const d = await durum(p);
+    bekle(!d.oynuyor, `hızlı kaydırma bölüm ${d.no}'i açtı`);
+    if (!d.oynuyor) {
+      bekle((await yer()) !== once, 'kaydırma listeyi kaydırmadı');
+      // Kaydırmanın hemen ardından gelen gerçek dokunuş bölümü açar.
+      const hedef = await p.evaluate(() => { const r = [...document.querySelectorAll('#liste [data-no]')].filter((e) => Number(e.dataset.no) < 25).map((e) => e.getBoundingClientRect()).filter((r) => r.top > 150 && r.bottom < innerHeight - 100)[0]; return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+      await f.dokun(hedef.x, hedef.y);
+      await p.waitForTimeout(600);
+      bekle((await durum(p)).oynuyor, 'kaydırmadan sonraki dokunuş bölümü açmadı');
+    }
+    await p.context().close();
+  }
+  // Mağaza kısa ekranda kayar: fiyat düğmesinden başlayan hızlı kaydırmalar satın aldırmaz; hızlı iki dokunuş iki kez alır.
+  {
+    const p = await ac({ k: kayit({ para: 5000 }), boy: { width: 360, height: 560 } });
+    await p.evaluate(() => window.dkLite.magazaAc('yardim'));
+    await p.waitForTimeout(500);
+    const f = await parmak(p);
+    const para = async () => (await oku(p, 'dk-lite-koleksiyon')).para;
+    const dugme = await p.evaluate(() => { const i = document.querySelector('#magaza .album-izgara').getBoundingClientRect(); const r = [...document.querySelectorAll('#magaza .magaza-al')].map((e) => e.getBoundingClientRect()).filter((r) => r.bottom < i.bottom).pop(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+    for (const dy of [-60, 60, -60, 60, -60, 60]) await f.kaydir(dugme.x, dugme.y, dy);
+    await p.waitForTimeout(400);
+    bekle((await para()) === 5000, `Mağaza'da kaydırma satın aldırdı (para 5000 → ${await para()})`);
+    await cek(p, 'magaza-kaydirma');
+    await p.evaluate(() => { document.querySelector('#magaza .album-izgara').scrollTop = 0; });
+    await p.waitForTimeout(500);
+    const ilk = await para();
+    const al = await orta(p, '#magaza .magaza-al');
+    await f.dokun(al.x, al.y);
+    await f.dokun(al.x, al.y);
+    await p.waitForTimeout(500);
+    const fiyat = Number(await p.locator('#magaza .magaza-al').first().innerText());
+    bekle(ilk - (await para()) === 2 * fiyat, `Mağaza'da hızlı iki dokunuş ${(ilk - (await para())) / fiyat} kez aldı`);
+    await p.context().close();
+  }
+  // Hızlı dokunuşlar: beşi de sayılır, ikincisinde tarayıcının büyütmesi engellenir. Üst üste binen iki parmak da sayılır.
+  {
+    const p = await ac();
+    await dokun(p, '#giris-basla', 900);
+    const f = await parmak(p);
+    await p.evaluate(() => {
+      window.SAYI = []; window.ENGEL = [];
+      for (const s of document.querySelectorAll('.yardim-dugme, .sutun')) s.addEventListener('click', (e) => { e.stopImmediatePropagation(); window.SAYI.push([...document.querySelectorAll('.sutun')].indexOf(s)); }, true);
+      for (const s of document.querySelectorAll('.sutun')) s.setAttribute('role', 'button');
+      window.addEventListener('touchend', (e) => window.ENGEL.push(e.defaultPrevented));
+    });
+    const s = await p.evaluate(() => [...document.querySelectorAll('.sutun')].slice(0, 2).map((e) => { const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }));
+    await Promise.all(Array.from({ length: 5 }, () => f.dokun(s[0].x, s[0].y))); // beklemeden sıraya konur: yavaş bilgisayarda da hızlı kalsın
+    await p.waitForTimeout(300);
+    const [sayi, engel] = await p.evaluate(() => [window.SAYI.length, window.ENGEL]);
+    bekle(sayi === 5, `hızlı 5 dokunuşun ${sayi} tanesi sayıldı`);
+    bekle(engel.slice(1).every(Boolean), 'hızlı ikinci dokunuşta büyütme engellenmedi');
+    await p.waitForTimeout(400);
+    await p.evaluate(() => (window.SAYI = []));
+    await f.gonder('touchStart', [{ ...s[0], id: 0 }]);
+    await f.gonder('touchStart', [{ ...s[0], id: 0 }, { ...s[1], id: 1 }]);
+    await f.gonder('touchEnd', [{ ...s[0], id: 0 }]); // ilk parmak kalkar, ikincisi hâlâ basılı
+    await f.gonder('touchEnd', []);
+    await p.waitForTimeout(300);
+    const iki = await p.evaluate(() => window.SAYI);
+    bekle(iki.includes(1), 'üst üste binen iki parmağın ikincisi sayılmadı');
+    await p.context().close();
+  }
+
+  // 3. Telefonun saati. Sayaç yazısı girişteki can göstergesinden okunur.
+  const kaydir = (p, ms, yenile) => p.evaluate((m) => window.saatiKaydir(m), ms).then(async () => { if (yenile) await p.reload(); await p.waitForTimeout(yenile ? 600 : 1300); });
+  const canSay = async (p) => Number(await p.locator('.giris-can .can-sayi').innerText());
+  const sayac = async (p) => (await p.locator('.giris-can .can-sure').innerText()).split(':').reduce((a, x) => a * 60 + Number(x), 0);
+  for (const yenile of [false, true]) {
+    const ad = yenile ? 'kapatıp açınca' : 'oyun açıkken';
+    const p = await ac({ k: kayit({ can: 2 }) });
+    await kaydir(p, -3 * SAAT, yenile);
+    bekle((await canSay(p)) === 2 && (await sayac(p)) <= 15 * 60, `saat geri, ${ad}: can ${await canSay(p)}, sayaç ${await p.locator('.giris-can .can-sure').innerText()}`);
+    await cek(p, `saat-geri-${yenile ? 'yeni-acilis' : 'acikken'}`);
+    await kaydir(p, 3 * SAAT, yenile);
+    bekle((await canSay(p)) === 2, `saati geri alıp yerine getirmek can verdi, ${ad}: ${await canSay(p)}`);
+    await kaydir(p, 15 * DK, yenile);
+    bekle((await canSay(p)) === 3, `saat yerine geldikten 15 dk sonra can ${await canSay(p)} (3 olmalı), ${ad}`);
+    await kaydir(p, -GUN, yenile);
+    await kaydir(p, 15 * DK, yenile);
+    bekle((await canSay(p)) === 4, `saat geri alındıktan 15 dk sonra can ${await canSay(p)} (4 olmalı), ${ad}`);
+    await p.context().close();
+  }
+  {
+    const p = await ac({ k: kayit({ can: 2 }) });
+    await kaydir(p, 31 * DK, true);
+    bekle((await canSay(p)) === 4, `oyun kapalıyken 31 dakikada can ${await canSay(p)} (4 olmalı)`);
+    await p.context().close();
+  }
+  // Ödül düğmesi (Mağaza'daki para ödülü): bekleme 5 dk, günde 5 (ayar dosyasından).
+  const { gundeEnCok, aradaDk } = require('../src/veri/oyun-ayarlari.json').reklam.para;
+  const odul = async (p) => {
+    await p.evaluate(() => { document.querySelector('#magaza')?.remove(); window.dkLite.magazaAc(); });
+    await p.waitForTimeout(150);
+    return (await p.locator('#para-reklam').count()) === 1;
+  };
+  const al = async (p) => { const v = await odul(p); if (v) await dokun(p, '#para-reklam', 200); return v; };
+  for (const yenile of [false, true]) {
+    const ad = yenile ? 'kapatıp açınca' : 'oyun açıkken';
+    const p = await ac();
+    bekle(await al(p), 'para ödülü yok');
+    bekle(!(await odul(p)), 'ödül beklemesi işlemiyor');
+    await kaydir(p, -3 * SAAT, yenile);
+    bekle(!(await odul(p)), `saati geri almak ödülün beklemesini atlattı, ${ad}`);
+    await kaydir(p, 3 * SAAT, yenile);
+    bekle(!(await odul(p)), `saati geri alıp yerine getirmek ödülün beklemesini atlattı, ${ad}`);
+    await kaydir(p, -3 * SAAT, yenile);
+    await odul(p);
+    await kaydir(p, aradaDk * DK, yenile);
+    bekle(await odul(p), `saat geri alındıktan ${aradaDk} dk sonra ödül düğmesi gelmedi, ${ad}`);
+    await p.context().close();
+
+    // Günlük sınır dolunca tarihi geri almak ya da geri alıp yerine getirmek yeni hak vermez; ertesi gün verir.
+    const q = await ac();
+    for (let i = 0; i < gundeEnCok; i++) { bekle(await al(q), `${i + 1}. ödül yok`); await kaydir(q, (aradaDk + 1) * DK, false); }
+    bekle(!(await odul(q)), 'günlük sınır işlemiyor');
+    await kaydir(q, -GUN, yenile);
+    await odul(q);
+    await kaydir(q, (aradaDk + 1) * DK, yenile);
+    bekle(!(await odul(q)), `tarihi geri almak yeni ödül hakkı verdi, ${ad}`);
+    await kaydir(q, GUN, yenile);
+    bekle(!(await odul(q)), `tarihi geri alıp yerine getirmek yeni ödül hakkı verdi, ${ad}`);
+    await kaydir(q, GUN, yenile);
+    bekle(await odul(q), `ertesi gün ödül gelmedi, ${ad}`);
+    await q.context().close();
+  }
+
+  // 4. Rozetin üstünde ne var: rozetin içindeki noktalarda en üstteki öğe rozetin kendisi olmalı (kuyruk balonun parçasıdır).
+  for (const boy of [{ width: 360, height: 640 }, { width: 390, height: 844 }, { width: 412, height: 915 }]) {
+    const p = await ac({ k: kayit({ acik: 600 }), boy });
+    let bakilan = 0;
+    for (const no of [14, 17, 60, 91, 570]) {
+      const ortulen = await p.evaluate(async (n) => {
+        const o = window.dkLite;
+        o.bolumBaslat(n);
+        document.querySelectorAll('.odul-ortu, .seri-afis').forEach((e) => e.remove());
+        await new Promise((r) => setTimeout(r, 300));
+        const c = [];
+        const rozetler = [...document.querySelectorAll('.musteri .istek.coklu .adet')];
+        for (const r of rozetler) r.style.pointerEvents = 'auto';
+        for (const r of rozetler) {
+          const k = r.getBoundingClientRect();
+          let kapali = 0, hepsi = 0;
+          for (let x = k.left + 4; x < k.right - 3; x += 1) for (let y = k.top + 3; y < k.bottom - 2; y += 1) {
+            hepsi++;
+            if (document.elementFromPoint(x, y) !== r) kapali++;
+          }
+          c.push({ yazi: r.textContent, oran: kapali / hepsi });
+        }
+        return c;
+      }, no);
+      bakilan += ortulen.length;
+      if (no === 17) await cek(p, `balon-17-${boy.width}x${boy.height}`);
+      for (const o of ortulen) bekle(o.oran === 0, `${boy.width}x${boy.height} bölüm ${no}: "${o.yazi}" rozetinin %${Math.round(100 * o.oran)}'i örtülü`);
+    }
+    bekle(bakilan > 5, `balon denemesi yeterli rozet bulamadı (${bakilan})`);
+    await p.context().close();
+  }
+
+  await b.close();
+  if (hatalar.length) { console.error('hata-denetimi:\n  - ' + [...new Set(hatalar)].join('\n  - ')); process.exit(1); }
+  console.log('Hata denetimi: can 0, hızlı kaydırma ve dokunuş, geri alınan saat, balon rozetleri doğru.');
+})();

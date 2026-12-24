@@ -328,6 +328,7 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
   font-size: 11px;
   line-height: 13px;
   text-align: center;
+  z-index: 1; /* balonun kuyruğu ve yandaki simge rakamı örtmesin (tasarım belgesi 1.23) */
 }
 /* Üç ve daha çok çeşit (oyunda şimdilik yok): simgeler küçülür, rozet de küçülür. */
 .istek.kalabalik { gap: 2px; }
@@ -2446,10 +2447,9 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 .ok-sayac { position: static; margin: 0; }
 .sayfa-alt { gap: 14px; }
 .mahalle-sonraki { text-align: center; font-size: 17px; margin-top: -6px; }
-/* 440: geniş telefonlar da (412 Android, 430-440 iPhone); orada başlık köşedeki düğmeye biniyordu (23 Aralık 2026). */
-@media (max-width: 440px) {
-  .pencere-baslik { padding-left: 20px; padding-right: 20px; font-size: 20px; }
-}
+/* Her ekranda aynı ölçü: pencerelerin eni tablette de telefondaki kadar; büyük başlık köşedeki düğmeye biniyordu
+   (geniş telefon 23 Aralık 2026, tablet 24 Aralık 2026; tasarım belgesi 1.23). */
+.pencere-baslik { padding-left: 20px; padding-right: 20px; font-size: 20px; }
 /* Sonuç penceresinde uzun başlık (Portekizcede "15 de Dezembro de 2026", 15 Aralık 2026): ev düğmesine binmesin. */
 .sonuc-kutu > .pencere-baslik.uzun { font-size: 17px; padding-left: 14px; padding-right: 14px; }
 .odul-sahne { margin-top: 10px; }

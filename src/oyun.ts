@@ -1837,6 +1837,7 @@ export class Oyun {
       this.listeKapat();
       this.duraklatMenuKapat();
       this.duraklatildi = false;
+      this.askida = false; // bekleyen bölüm bitti: girişte "Devam Et" değil "Başla" (tasarım belgesi 1.23)
       this.girisAc();
     }
   }

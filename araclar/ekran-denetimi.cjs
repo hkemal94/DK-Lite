@@ -16,6 +16,7 @@
 //   ADRES='http://localhost:4173/?denetim&arkaPlan=c' …        (ana sayfa yedek arka planıyla; varsayılan A)
 //   DIL='pt' node araclar/ekran-denetimi.cjs                     (yalnız Portekizce; 15 Aralık 2026)
 //   YAZI='buyuk' node araclar/ekran-denetimi.cjs                 (her durum yazı boyu "Büyük"le; 22 Aralık 2026)
+//   BOYUT='800x1280' node araclar/ekran-denetimi.cjs                (tablet; 24 Aralık 2026)
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -32,6 +33,7 @@ const BOYUTLAR = [
   { ad: '360x640', width: 360, height: 640 },
   { ad: '390x844', width: 390, height: 844 },
   { ad: '412x915', width: 412, height: 915, istenince: true }, // uzun Android telefonu (23 Aralık 2026); yalnız BOYUT='412x915' ile
+  { ad: '800x1280', width: 800, height: 1280, istenince: true }, // tablet (24 Aralık 2026; tasarım belgesi 1.23); yalnız BOYUT='800x1280' ile
 ].filter((b) => (process.env.BOYUT ? b.ad === process.env.BOYUT : !b.istenince));
 
 function bugun(fark = 0) {
