@@ -97,6 +97,8 @@ export const PT: Record<string, string> = {
   'Yeterli para yok.': 'Moedas insuficientes.',
   // Ödüllü reklam (tasarım belgesi 0.81)
   'Reklam izle: {0}': 'Ver anúncio: {0}',
+  'Reklam izle': 'Ver anúncio',
+  'Reklam izle, 1 tane al': 'Ver anúncio e ganhar 1',
   'Reklam şu an yok.': 'Nenhum anúncio disponível agora.',
   'Gizlilik seçenekleri': 'Opções de privacidade',
   'Canlar doldu': 'Vidas recarregadas',

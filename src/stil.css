@@ -2198,6 +2198,16 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 .yardim-adet.yardim-odul .reklam-simge { width: 12px; height: 12px; }
 /* Ödüllü reklam düğmelerindeki işaret. */
 .odul-reklam { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+/* Telefonda düğmede iki satır: "Reklam izle" ve ödül (24 Aralık 2026; tasarım belgesi 1.17). */
+.odul-reklam:has(> .reklam-izle) { flex-direction: column; gap: 0; line-height: 1.2; }
+.reklam-izle { display: inline-flex; align-items: center; gap: 3px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.reklam-izle .reklam-simge { width: 15px; height: 15px; }
+.reklam-odulu { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+/* "Reklam şu an yok." dar düğmeye sığsın. */
+.odul-ortu .odul-kutu .dugme.odul-reklam.kapali, #hamle-bitti .son-dugmeler .odul-reklam.kapali { font-size: 12.5px; line-height: 1.2; white-space: normal; flex-shrink: 1; }
+/* Yardımcıda reklamdan önceki soru: iki düğme alt alta. */
+#yardimci-reklam .son-dugmeler { flex-direction: column; align-self: stretch; gap: 10px; }
+#yardimci-reklam .son-dugmeler .dugme { white-space: nowrap; font-size: 16px; padding-left: 8px; padding-right: 8px; }
 .reklam-simge { width: 18px; height: 18px; flex: none; }
 /* "Can yok" penceresinde "Tamam" ve "+1 can" yan yana, pencereden taşmadan. */
 .son-dugmeler.can-yok-dugmeler { flex-wrap: nowrap; align-self: stretch; padding: 0 4px; }
@@ -2319,7 +2329,8 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
    sığmazsa boşluk küçülür. Albüm'ün en uzun sekmesi ekranı doldurur (üstte 30 px). */
 .odul-ortu.album-ortu { flex-direction: column; justify-content: flex-start; --en-uzun: 100%; }
 .odul-ortu.album-ortu::before { content: ''; flex: 0 1 max(30px, calc((100% - var(--en-uzun)) / 2)); }
-.odul-ortu.album-ortu > .odul-kutu.album-kutu { flex: none; }
+/* Açılış hareketinde üst kenar yerinde durur: uzun pencerede büyüyüp oturma, başlığı ekranın üstünden taşırıyordu. */
+.odul-ortu.album-ortu > .odul-kutu.album-kutu { flex: none; transform-origin: 50% 0; }
 /* Mağaza'nın en uzun sekmesi Yardım (390×844'te ~556 px; üç dilde ölçüldü). */
 #magaza.album-ortu { --en-uzun: 560px; }
 
@@ -2536,6 +2547,8 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 .magaza-para { align-self: center; margin-top: -4px; display: flex; align-items: center; gap: 6px; }
 /* Ödüllü reklam (tasarım belgesi 0.81): paranın yanındaki küçük "+25" düğmesi. */
 .odul-kutu .dugme.para-reklam { min-width: 0; flex: none; padding: 2px 12px 7px; font-size: 15px; gap: 3px; display: inline-flex; align-items: center; box-shadow: inset 0 -4px 0 var(--taban), 0 2px 0 rgba(90, 58, 34, 0.35); }
+/* Mağazada tek satır: küçük düğme paranın yanında kalır. */
+.odul-reklam.para-reklam:has(> .reklam-izle) { flex-direction: row; gap: 6px; }
 .dugme.para-reklam .para-svg { width: 18px; height: 18px; }
 .magaza-urun { gap: 4px; }
 /* Uzun kostüm adı ("Maraş dondurmacısı") kartın kenarına dayanmasın (14 Aralık 2026). */
