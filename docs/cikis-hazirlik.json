@@ -130,6 +130,12 @@
     "not": "1.0.2 (sürüm kodu 3) GitHub'da üretildi, Google inceledi, kapalı testte yayında (24 Aralık). Sıradaki paket henüz üretilmedi; sürüm numarası yükseltilecek.",
     "tarih": "2026-12-24"
    },
+   "acilis-denemesi": {
+    "durum": "taslak",
+    "sira": "Ajans",
+    "not": "Android 13-16 simülatör denemesi kuruldu, 1.0.3 deneniyor; henüz yeşil değil. Yeşil olmadan imzalı paket üretilmez (Kemal, 24 Aralık).",
+    "tarih": "2026-12-24"
+   },
    "yukleme-anahtari": {
     "durum": "yapildi",
     "kanit": "docs/magaza/android-paketi.md",
