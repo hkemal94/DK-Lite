@@ -1,0 +1,123 @@
+# Mağaza paketi telefonda açılıyor mu (24 Aralık 2026; tasarım belgesi 1.21). 1.0.1 ve 1.0.2 açılışta çöktü; bilgisayardaki
+# denetimler görmedi, çünkü hiçbiri küçültülmüş Android paketini çalıştırmıyordu. Burada paket Play'deki gibi üretilir,
+# dört Android sürümünde emülatöre kurulur ve üç kez açılır (araclar/acilis-denemesi.sh).
+# Sır kullanmaz: paket burada üretilen, işin sonunda yok olan bir anahtarla imzalanır; Play'e yüklenemez.
+name: Açılış denemesi
+
+on:
+  push:
+    branches: ['ajans/**']
+    paths: ['android/**', 'package*.json', 'capacitor.config.json', 'src/**', 'araclar/acilis-denemesi.sh', 'araclar/aab-denetimi.mjs', '.github/workflows/acilis-denemesi.yml']
+  pull_request:
+    paths: ['android/**', 'package*.json', 'capacitor.config.json', 'src/reklam.ts', 'araclar/acilis-denemesi.sh', 'araclar/aab-denetimi.mjs', '.github/workflows/acilis-denemesi.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: acilis-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+env:
+  BUNDLETOOL: https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
+  BUNDLETOOL_SHA256: a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29
+
+jobs:
+  paket:
+    name: Paketi üret
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Android SDK lisansları
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses < <(yes 2>/dev/null) > /dev/null
+      - run: npm ci
+      - run: npm run build:magaza
+      - run: npx cap sync android
+      - name: Paketi üret (bundleRelease, küçültme açık)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew bundleRelease --no-daemon
+      - name: Telefona kurulacak parçalar (tek kullanımlık anahtarla)
+        run: |
+          curl -sSfL -o bundletool.jar "$BUNDLETOOL"
+          echo "$BUNDLETOOL_SHA256  bundletool.jar" | sha256sum -c
+          PAROLA=$(openssl rand -hex 16)
+          keytool -genkeypair -keystore deneme.jks -alias deneme -storepass "$PAROLA" -keypass "$PAROLA" -dname CN=deneme -keyalg RSA -keysize 2048 -validity 2
+          java -jar bundletool.jar build-apks --bundle=android/app/build/outputs/bundle/release/app-release.aab --output=deneme.apks \
+            --ks=deneme.jks --ks-key-alias=deneme --ks-pass="pass:$PAROLA" --key-pass="pass:$PAROLA"
+          rm deneme.jks
+          cp android/app/build/outputs/bundle/release/app-release.aab .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: deneme-paketi
+          path: |
+            deneme.apks
+            bundletool.jar
+            app-release.aab
+          retention-days: 3
+
+  dex:
+    name: Paketin içi
+    needs: paket
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: deneme-paketi
+      - run: node araclar/aab-denetimi.mjs app-release.aab --ayrinti
+
+  ac:
+    name: Android API ${{ matrix.api }}
+    needs: paket
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [33, 34, 35, 36]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: deneme-paketi
+      - name: Emülatörü kur
+        run: |
+          sudo chmod 666 /dev/kvm
+          SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
+          "$SDK/sdkmanager" --licenses < <(yes 2>/dev/null) > /dev/null
+          "$SDK/sdkmanager" "platform-tools" "emulator" "system-images;android-${{ matrix.api }};google_apis;x86_64" > /dev/null
+          echo no | "$SDK/avdmanager" create avd -n deneme -k "system-images;android-${{ matrix.api }};google_apis;x86_64" -d pixel_6
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+      - name: Emülatörü aç
+        run: |
+          nohup "$ANDROID_HOME/emulator/emulator" -avd deneme -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > emulator.log 2>&1 &
+          adb wait-for-device
+          for i in $(seq 1 120); do
+            [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break
+            sleep 3
+          done
+          [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] || { tail -40 emulator.log; exit 1; }
+          sleep 20
+          adb shell input keyevent 82
+      - name: Oyunu üç kez aç
+        run: bash araclar/acilis-denemesi.sh deneme.apks bundletool.jar cikti
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: acilis-api-${{ matrix.api }}
+          path: cikti
+          if-no-files-found: ignore
+          retention-days: 14

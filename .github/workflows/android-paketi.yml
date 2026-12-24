@@ -77,6 +77,10 @@ jobs:
           chmod +x gradlew
           ./gradlew bundleRelease --no-daemon
 
+      # 1.0.1 ve 1.0.2 açılışta çöktü (tasarım belgesi 1.21): küçültme bir kurucuyu sildiyse iş burada durur, paket verilmez.
+      - name: Paketin içini denetle
+        run: node araclar/aab-denetimi.mjs
+
       - name: Anahtar dosyasını sil
         if: always()
         run: rm -f "$RUNNER_TEMP/yukleme-anahtari.jks"
