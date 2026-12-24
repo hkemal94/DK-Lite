@@ -11,7 +11,7 @@ iki kat fiyat ve kişiselleştirilmemiş reklam (#164), yeni kar tanesi (#165). 
 giriş ekranı görüntüleri (henüz çekilmedi).
 
 **Sürüm numarası:** Google Play aynı sürüm kodunu iki kez kabul etmez. **1.0.2 (3)** kapalı testte
-(24 Aralık). Herkese açılan sürüm **1.0.3** olur: testteki sürümler AdMob'da test modunda tutulur, gerçek reklam göstermez (1.0.2 için Kol bakar, 9. satır). Testte yeni
+(24 Aralık). Herkese açılan sürüm **1.0.3** olur: testteki sürümler AdMob'da test modunda tutulur, gerçek reklam göstermez (1.0.1 ve 1.0.2 test modunda; 24 Aralık, Kol). Testte yeni
 düzeltme gerekirse numara ona gider, herkese açılan bir sonrakini alır.
 
 ## Sıradaki paketi yüklemek (Kol; sürüm numarası yükselten PR birleşince, bu sırayla)
@@ -69,7 +69,7 @@ Correções:
 | 6 | Sürüm adı ve kodu: `versionName`, `versionCode` | Oyun Geliştiricisi (öneri PR'ı) | `android/app/build.gradle`; kod son yüklenenden büyük | 1.0.2 (3) testte; sıradaki paketten önce yükseltilir |
 | 7 | Hakkında'da yazan sürüm mağazadakiyle aynı (Kemal, 23 Aralık) | Kendiliğinden: tek yerden, `versionName`'den okunur | Ayarlar → Hakkında → Sürüm | Yapıldı |
 | 8 | İmzalı paket: GitHub → Actions → "Android paketi" | Kol | Çalıştırma özetinde "İmzalı"; sürüm adı ve kodu Play'de doğru | 6'dan sonra |
-| 9 | AdMob test modu: testteki sürümler listede olmalı (1.0.1 ekli; 1.0.2'nin eklendiği burada yazılı değil, Kol bakar); herkese açılan sürümde (1.0.3) kapalı olmalı | Kol (AdMob) | AdMob'daki listede herkese açılan sürüm yok | Yayından hemen önce |
+| 9 | AdMob test modu: 1.0.1 ve 1.0.2 test modunda (24 Aralık, Kol); herkese açılan sürümde (1.0.3) kapalı olmalı | Kol (AdMob) | AdMob'daki listede herkese açılan sürüm yok | Yayından hemen önce |
 | 10 | Google'ın şartları yeniden okunur (aşağıdaki tablo) | Oyun Geliştiricisi | Kaynak sayfalar | 23 Aralık'ta tuttu |
 | 11 | Play Console → Üretim → sürümü yükle, ülkeleri seç, incelemeye gönder | Kol hazırlar, Kemal onaylar | Play Console'da "yayında" | En son |
 | 12 | AdMob mağaza bağlantısı; ardından app-ads.txt doğrulaması | Kol | AdMob'da uygulama Play sayfasına bağlı, app-ads.txt doğrulandı | Uygulama yayınlanınca |
