@@ -1,5 +1,7 @@
 # Mağaza açıklaması · taslak
 
+**Eski taslak (24 Aralık 2026).** Play'e girilmez; onaylı metin `magaza-girisi.md`'de ve bölüm, lokasyon sayısı içermez.
+
 **GEÇMİŞ DOSYA (23 Aralık 2026).** Play'e girilecek metin `magaza-girisi.md`'de. Mağaza adları artık kesin (Kemal, 23 Aralık 2026;
 tasarım belgesi 1.12): TR **Dondurmacı Kızlar Lite**, EN **DK Lite: Ice Cream Puzzle**, PT-BR **DK Lite: Puzzle de Sorvete**. Aşağıdaki adlar, "taslak ad" ve
 "aranmadı" yazıları eski hâl.

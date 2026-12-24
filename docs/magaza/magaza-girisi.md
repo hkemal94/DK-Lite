@@ -1,6 +1,6 @@
 # Google Play · Mağaza girişi paketi (tek yer)
 
-**TASLAK · Kemal onaylayacak.** **Play'e girildi (23 Aralık 2026, Kol).** Hazırlık hâli: yükleyen Kol ya da Kemal.
+**Kısa ve uzun açıklama onaylı (Kemal, 24 Aralık 2026).** Play'de 23 Aralık'ta girilen eski metin duruyor; yenisini Kol girer.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026 (`ajans/play-paketi`).
 
 Bu dosya Play'in "Ana mağaza girişi" ve ilgili alanlar için gereken her şeyi bir yerde toplar. Kararlar: mağaza
@@ -15,8 +15,8 @@ güncellendi; eski dosya geçmiş olarak duruyor, **Play'e bu dosyadakiler giril
 | Uygulama adı (TR) | 30 | **Dondurmacı Kızlar Lite** (22) | **Kesin** (Kemal, 23 Aralık 2026); varsayılan dil Türkçe. 14 Aralık'ta Play'de arandı, birebir aynı ad çıkmadı; Türkiye'den son kontrol Kol'da |
 | Uygulama adı (EN) | 30 | **DK Lite: Ice Cream Puzzle** (25) | **Kesin** (Kemal, 23 Aralık 2026). 14 Aralık'ta Play'de arandı, birebir aynı ad çıkmadı; "Ice Cream Puzzle" sözü başka oyunlarda yaygın |
 | Uygulama adı (PT-BR) | 30 | **DK Lite: Puzzle de Sorvete** (26) | **Kesin** (Kemal, 23 Aralık 2026). Portekizce ek için Play araması Kol'da |
-| Kısa açıklama TR / EN / PT-BR | 80 | Aşağıda (78 / 78 / 72) | Hazır, onay bekliyor (22 Aralık'ta oyunla karşılaştırıldı) |
-| Uzun açıklama TR / EN / PT-BR | 4000 | Aşağıda (sayılar tabloda) | Hazır, onay bekliyor (22 Aralık'ta oyunla karşılaştırıldı, düzeltildi) |
+| Kısa açıklama TR / EN / PT-BR | 80 | Aşağıda (77 / 75 / 68) | **Onaylı** (Kemal, 24 Aralık 2026); Play'e girilecek (Kol) |
+| Uzun açıklama TR / EN / PT-BR | 4000 | Aşağıda (sayılar tabloda) | **Onaylı** (Kemal, 24 Aralık 2026); Play'e girilecek (Kol) |
 | Uygulama simgesi | 512 × 512, 32-bit PNG, kenarsız | `gorseller/ikon-512.png` | Hazır: göz kırpan Ada, sarı zemin (Kemal, 23 Aralık 2026); 408 KB, saydam yer yok, köşeleri Play yuvarlar |
 | Öne çıkan görsel | 1024 × 500, JPEG ya da 24-bit PNG | `gorseller/google-play-one-cikan-1024x500.jpg` | Hazır (Kemal 10 Aralık'ta seçti; yazısız) |
 | Telefon ekran görüntüleri TR | 2–8, 9:16 | `gorseller/google-play-1080x1920/tr/` (6) | Hazır (22 Aralık'ta bugünkü oyunla yeniden çekildi) |
@@ -41,14 +41,14 @@ Sınırlar ve biçimler Play Console Yardım'dan bilinen hâli; Kemal Play Conso
 
 **Uygulama adı:** Dondurmacı Kızlar Lite
 
-**Kısa açıklama** (78):
+**Kısa açıklama** (77):
 
-Sütunlardan banda dondurma gönder, müşterilerin siparişini karşıla. 600 bölüm.
+Sakin bir dondurma bulmacası: dondurmayı banda gönder, siparişlerle eşleştir.
 
 **Uzun açıklama:**
 
 ```text
-Dondurmacı Kızlar Lite, Dondurmacı Kızlar dükkânının tezgâhında geçen sakin bir sipariş bulmacasıdır.
+Dondurmacı Kızlar Lite, bir dondurma dükkânının tezgâhında geçen sakin bir bulmaca oyunudur. Sütunlardaki dondurmayı banda gönderir, müşterilerin siparişiyle eşleştirirsin.
 
 Nasıl oynanır
 • Üstte müşteriler bekler; her birinin balonunda ne istediği ve kaç tane istediği görünür.
@@ -58,7 +58,7 @@ Nasıl oynanır
 • Bütün müşterileri karşılayınca bölüm biter; puana, hamleye ve isabete göre en çok 3 yıldız alırsın. Sabrı bitip giden her müşteri 1 yıldız götürür.
 
 Oyunda neler var
-• 600 bölüm, Düzada adasının 20 lokasyonunda. İlk bölüm kısa bir öğreticidir.
+• Bölümler Düzada adasının farklı yerlerinde geçer. İlk bölüm kısa bir öğreticidir.
 • Lokasyonlar ilerledikçe yeni öğeler gelir: kilitli sütun, kilitli bant yeri, çabuk bozulan ürün, yön değiştiren bant, bağlı sütunlar, sırayla sipariş veren müşteri.
 • Her gün yeni bir Günlük Bölüm ve takvim; ayın günlerini tamamlayınca pul koleksiyonuna pul eklenir.
 • Numaralı bölümler bitince Sürekli Mod.
@@ -66,7 +66,8 @@ Oyunda neler var
 • Mağaza: oyunda kazanılan parayla temalar, dondurmacının kostümleri ve yardımcılar.
 • Aylara göre değişen tema ve özel günlerde kısa etkinlikler.
 • 5 can; eksilince her 15 dakikada 1 can dolar.
-• Kısa ses efektleri; Ayarlar'dan kapatılabilir.
+• Sakin müzik ve kısa ses efektleri; ikisi de Ayarlar'dan kapatılabilir.
+• İnternet olmadan da oynanır; reklamlı ödüller için internet gerekir.
 • Türkçe, İngilizce ve Portekizce (Brezilya).
 
 Reklam yalnız isteğe bağlıdır: istersen kısa bir reklam izleyip yardımcı, para, can ya da hamlen bitince ek hamle alırsın; zorunlu reklam yok. Hesap yok, gerçek parayla satın alma yok. Oyun ilerlemeni telefonunda saklar; reklam izlediğinde reklam ağı bazı cihaz bilgilerini alır, ayrıntısı gizlilik politikasında.
@@ -80,14 +81,14 @@ Düzada, bir Kems Company markasıdır.
 
 **App name:** DK Lite: Ice Cream Puzzle
 
-**Short description** (78):
+**Short description** (75):
 
-Send scoops from the columns to the belt and fill customer orders. 600 levels.
+A relaxing ice cream puzzle: send scoops to the belt and match shop orders.
 
 **Full description:**
 
 ```text
-DK Lite: Ice Cream Puzzle is a calm order puzzle set behind the counter of the Dondurmacı Kızlar ice cream shop.
+DK Lite: Ice Cream Puzzle is a relaxing puzzle game set behind the counter of the Dondurmacı Kızlar ice cream shop. Send scoops from the columns to the belt and match them to customer orders.
 
 How to play
 • Customers wait at the top; each speech bubble shows what they want and how many.
@@ -97,7 +98,7 @@ How to play
 • Serve every customer to finish the level and earn up to 3 stars for score, moves and accuracy. Every customer who runs out of patience and leaves takes away 1 star.
 
 What's inside
-• 600 levels across 20 locations on the island of Düzada. The first level is a short tutorial.
+• Levels take place in different spots on the island of Düzada. The first level is a short tutorial.
 • New elements arrive as you go: locked columns, locked belt spots, fast-spoiling items, a belt that changes direction, linked columns and customers who order in sequence.
 • A new Daily Level every day with a calendar; completing a month adds a stamp to your collection.
 • Endless Mode once the numbered levels are done.
@@ -105,7 +106,8 @@ What's inside
 • Shop: themes, outfits for the shop assistant and helpers, bought with coins earned in play.
 • A theme that changes with the month, and short events on special days.
 • 5 lives; when you lose some, 1 life refills every 15 minutes.
-• Short sound effects; you can turn them off in Settings.
+• Calm music and short sound effects; you can turn both off in Settings.
+• Plays without internet; ad rewards need a connection.
 • Turkish, English and Portuguese (Brazil).
 
 Ads are optional: if you like, watch a short ad for a helper, coins, a life or extra moves when you run out; there are no forced ads. No account, no real-money purchases. The game keeps your progress on your phone; when you watch an ad, the ad network receives some device information, as explained in the privacy policy.
@@ -117,19 +119,19 @@ Düzada is a Kems Company brand.
 
 ## Português (Brasil)
 
-Eklendi: 15 Aralık 2026 (`ajans/dil-portekizce`). **TASLAK · Kemal onaylayacak**; anadili Portekizce olan biri okumadı.
+Eklendi: 15 Aralık 2026 (`ajans/dil-portekizce`). Metin onaylı (Kemal, 24 Aralık 2026); anadili Portekizce olan biri okumadı.
 Play'de "Çeviri ekle → Portekizce (Brezilya) pt-BR" ile girilir.
 
 **Nome do app:** DK Lite: Puzzle de Sorvete
 
-**Descrição curta** (72):
+**Descrição curta** (68):
 
-Mande sorvete das colunas para a esteira e atenda os pedidos. 600 fases.
+Quebra-cabeça relaxante de sorvete: combine os pedidos dos clientes.
 
 **Descrição completa:**
 
 ```text
-DK Lite: Puzzle de Sorvete é um quebra-cabeça tranquilo de pedidos, atrás do balcão da sorveteria Dondurmacı Kızlar.
+DK Lite: Puzzle de Sorvete é um quebra-cabeça relaxante, atrás do balcão da sorveteria Dondurmacı Kızlar. Mande os sorvetes das colunas para a esteira e combine cada um com o pedido do cliente.
 
 Como jogar
 • Os clientes esperam no alto; o balão de cada um mostra o que ele quer e a quantidade.
@@ -139,7 +141,7 @@ Como jogar
 • Atenda todos os clientes para concluir a fase e ganhar até 3 estrelas pelos pontos, jogadas e precisão. Cada cliente que perde a paciência e vai embora leva 1 estrela.
 
 O que tem no jogo
-• 600 fases em 20 locais da ilha de Düzada. A primeira fase é um tutorial curto.
+• As fases acontecem em diferentes lugares da ilha de Düzada. A primeira fase é um tutorial curto.
 • Novos elementos aparecem conforme você avança: colunas bloqueadas, espaços bloqueados na esteira, itens que derretem rápido, esteira que muda de direção, colunas ligadas e clientes que pedem em ordem.
 • Uma Fase Diária nova todo dia, com calendário; completar um mês adiciona um selo à sua coleção.
 • Modo Infinito quando as fases numeradas acabam.
@@ -147,7 +149,8 @@ O que tem no jogo
 • Loja: temas, roupas para a sorveteira e ajudas, comprados com moedas ganhas no jogo.
 • Um tema que muda com o mês e eventos curtos em datas especiais.
 • 5 vidas; quando você perde alguma, 1 vida recarrega a cada 15 minutos.
-• Efeitos sonoros curtos; você pode desligá-los em Ajustes.
+• Música tranquila e efeitos sonoros curtos; você pode desligar os dois em Ajustes.
+• Funciona sem internet; os prêmios por anúncio precisam de conexão.
 • Turco, inglês e português (Brasil).
 
 Os anúncios são opcionais: se quiser, assista a um anúncio curto para ganhar uma ajuda, moedas, uma vida ou jogadas extras quando elas acabarem; não há anúncios obrigatórios. Sem conta, sem compras com dinheiro real. O jogo guarda seu progresso no celular; quando você assiste a um anúncio, a rede de anúncios recebe algumas informações do dispositivo, como explica a política de privacidade.
@@ -157,22 +160,22 @@ Kems Company
 Düzada é uma marca da Kems Company.
 ```
 
-## Karakter sayıları (23 Aralık 2026'da yeniden sayıldı)
+## Karakter sayıları (24 Aralık 2026'da yeniden sayıldı)
 
 Bilgisayarla sayıldı (her harf, boşluk, işaret, "•" bir karakter).
 
 | Alan | Sınır | TR | EN | PT-BR |
 |---|---|---|---|---|
 | Uygulama adı | 30 | 22 | 25 | 26 |
-| Kısa açıklama | 80 | 78 | 78 | 72 |
-| Uzun açıklama (satır sonları dahil) | 4000 | 1700 | 1798 | 1940 |
-| Uzun açıklama (satır sonları hariç) | 4000 | 1675 | 1773 | 1915 |
+| Kısa açıklama | 80 | 77 | 75 | 68 |
+| Uzun açıklama (satır sonları dahil) | 4000 | 1872 | 1954 | 2128 |
+| Uzun açıklama (satır sonları hariç) | 4000 | 1846 | 1928 | 2102 |
 
 ## Metinde neyi değiştirdim, neden
 
-- İlk cümle: "DK Lite, …" yerine mağaza adı ("Dondurmacı Kızlar Lite, …" / "DK Lite: Ice Cream Puzzle is …" / "DK Lite: Puzzle de Sorvete é …"). Türkçede
-  ad ve dükkân adı arka arkaya geliyor; istenmezse ilk cümle "Dondurmacı Kızlar Lite, bir dondurma dükkânının
-  tezgâhında geçen sakin bir sipariş bulmacasıdır." olur (`[Kemal]`).
+- **24 Aralık 2026 (Kemal; tasarım belgesi 1.19):** kısa açıklama, ilk cümle, ses ve internet satırları yenilendi. **Bölüm ve lokasyon
+  sayısı hiçbir mağaza yazısında geçmez** ("600 bölüm olarak kalmayacak, yazılara girmesine gerek yok").
+
 - Reklam paragrafı: `aciklama-taslak.md` → B paragrafına Kemal'in 14 Aralık'ta seçtiği dört ödül eklendi (1 yardımcı,
   para, 1 can, hamle bitince ek hamle; 0.79). "+5" sayısı yazılmadı (ödül sınırları DENEME). Ödüllü reklam oyunda
   (0.81, 14 Aralık) ve mağaza paketinin Hakkında'daki gizlilik, koşullar, KVKK metinleri reklamlı (0.87, 15 Aralık); bu
@@ -188,9 +191,12 @@ Bilgisayarla sayıldı (her harf, boşluk, işaret, "•" bir karakter).
 - **22 Aralık 2026 (`ajans/portekizce-kontrol`), üç dilde:** can satırı yanlıştı ("her 30 dakikada"; oyunda can 15 dakikada bir
   dolar ve beşin altına inince dolmaya başlar), düzeltildi. "Sabrı bitip giden her müşteri 1 yıldız götürür" (0.95) ve
   "Kısa ses efektleri; Ayarlar'dan kapatılabilir" (0.99) eklendi. Portekizcede "liberados" yerine oyundaki "desbloqueados",
-  balon cümlesi düzgün kuruldu. 600 bölüm, 20 lokasyon, 5 can, 3 yıldız ayar dosyasıyla karşılaştırıldı, doğru.
+  balon cümlesi düzgün kuruldu. 5 can, 3 yıldız ayar dosyasıyla karşılaştırıldı, doğru.
 
 ## Ekran görüntüleri
+
+**24 Aralık 2026, yeniden çekilecek:** `05-magaza.jpg` eski kostüm fiyatını (800) gösteriyor, yenisi 1600. `06-album.jpg`'de "10 / 20"
+(lokasyon kartı sayısı) yazıyor; mağaza yazılarında sayı istenmediği için Kemal'e soruldu. Öne çıkan görselde yazı yok.
 
 Oyunun gerçek ekranları; üstüne yazı, çerçeve eklenmedi. 360 × 640 telefon görünümünde, 3 kat yoğunlukla çekildi
 (1080 × 1920, JPEG). Web derlemesinden `araclar/magaza-goruntuleri.cjs`

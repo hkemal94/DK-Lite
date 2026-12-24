@@ -1,5 +1,5 @@
-// Reklam kuralı denetimi (Kemal, 22 Aralık 2026; tasarım belgesi 1.04). Her derlemede çalışır, tutmazsa derleme durur.
-//  1. Kişiselleştirilmiş reklam yalnız izin formu gösterilen yerde ve izin varsa istenir; başka her yerde "npa".
+// Reklam kuralı denetimi (Kemal, 22 ve 24 Aralık 2026; tasarım belgesi 1.04, 1.19). Her derlemede çalışır, tutmazsa derleme durur.
+//  1. Kişiselleştirilmiş reklam hiçbir ülkede istenmez: her istek "npa", formda izin verilse de.
 //     src/reklam.ts gerçek kodu, AdMob'un taklidiyle ülke ülke açılır ve reklam isteğindeki npa değerine bakılır.
 //     İnternet sonradan gelirse onay ve reklam yeniden denenir (Android'de, uygulama kapatılıp açılmadan).
 //  2. Kendiliğinden açılan, araya giren ya da banner reklam yok: açılışta reklam gösterilmez; kodda yalnız
@@ -49,10 +49,10 @@ const DURUMLAR = [
   ["Hindistan, eskiden Türkiye'de izin vermiş", 'Asia/Kolkata', 'tr-TR', FORMSUZ, 'izin', true],
   ['Saat dilimi bilinmiyor, telefon Türkçe', undefined, 'tr-TR', FORMSUZ, 'izin', true],
   ['Google onay durumunu bilmiyor', 'Asia/Tokyo', 'ja-JP', BILINMEYEN, null, true],
-  ['Türkiye, izin verdi', 'Europe/Istanbul', 'tr-TR', FORMSUZ, 'izin', false],
-  ['Türkiye, izin vermedi', 'Europe/Istanbul', 'tr-TR', FORMSUZ, 'yok', true],
-  ['Avrupa, formu cevapladı', 'Europe/Berlin', 'de-DE', AVRUPA_SORULACAK, null, false],
-  ['Avrupa, önceden cevaplamış', 'Europe/Paris', 'fr-FR', AVRUPA_CEVAPLI, null, false],
+  ['Türkiye', 'Europe/Istanbul', 'tr-TR', FORMSUZ, null, true],
+  ['Türkiye, eski pencerede izin vermiş', 'Europe/Istanbul', 'tr-TR', FORMSUZ, 'izin', true],
+  ['Avrupa, formu cevapladı', 'Europe/Berlin', 'de-DE', AVRUPA_SORULACAK, null, true],
+  ['Avrupa, önceden cevaplamış', 'Europe/Paris', 'fr-FR', AVRUPA_CEVAPLI, null, true],
   ['Avrupa, form cevapsız ama istek açık', 'Europe/Berlin', 'de-DE', { ...AVRUPA_SORULACAK, isConsentFormAvailable: false, canRequestAds: true }, null, true],
   ['İnternet yok', 'America/Sao_Paulo', 'pt-BR', null, null, null],
 ];
@@ -123,4 +123,4 @@ if (hatalar.length) {
   console.error('reklam-kurali-denetimi:\n  - ' + hatalar.join('\n  - '));
   process.exit(1);
 }
-console.log(`Reklam kuralı tutuyor (${DURUMLAR.length} durum): izin sorulmayan yerde kişiselleştirme yok, kendiliğinden açılan reklam yok.`);
+console.log(`Reklam kuralı tutuyor (${DURUMLAR.length} durum): hiçbir yerde kişiselleştirme yok, kendiliğinden açılan reklam yok.`);

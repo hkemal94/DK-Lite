@@ -450,10 +450,10 @@
     "kart": 150
   },
   "magaza": {
-    "yardimciFiyati": 100,
-    "canFiyati": 90,
-    "temaFiyati": 500,
-    "kostumFiyati": 800,
+    "yardimciFiyati": 200,
+    "canFiyati": 180,
+    "temaFiyati": 1000,
+    "kostumFiyati": 1600,
     "temalar": [
       {
         "id": "mor",
@@ -508,19 +508,19 @@
     ]
   },
   "reklam": {
-    "aciklama": "Ödüllü reklam (tasarım belgesi 0.79, 0.81; docs/magaza/admob-adimlari.md → \"Ödüller\"). Reklam yalnız oyuncu düğmeye basınca açılır; Play paketinde AdMob, web'de reklam yok ve ödül reklamsız verilir (sınırlar aynı). Bütün sayılar DENEME: ajansın önerisi, Kemal onaylayınca kesinleşir. gundeEnCok: bir günde (telefonun günü, gece yarısı yenilenir) en çok kaç kez; aradaDk: iki ödül arası en az kaç dakika (0: bekleme yok); bolumdeEnCok: bir bölümde en çok kaç kez.",
-    "durum": "DENEME",
+    "aciklama": "Ödüllü reklam (tasarım belgesi 0.79, 0.81; docs/magaza/admob-adimlari.md → \"Ödüller\"). Reklam yalnız oyuncu düğmeye basınca açılır; Play paketinde AdMob, web'de reklam yok ve ödül reklamsız verilir (sınırlar aynı). Bütün sayılar onaylı (Kemal, 24 Aralık 2026). gundeEnCok: bir günde (telefonun günü, gece yarısı yenilenir) en çok kaç kez; aradaDk: iki ödül arası en az kaç dakika (0: bekleme yok); bolumdeEnCok: bir bölümde en çok kaç kez.",
+    "durum": "onaylı (Kemal, 24 Aralık 2026)",
     "yardimci": {
-      "gundeEnCok": 3,
+      "gundeEnCok": 5,
       "aradaDk": 5
     },
     "para": {
       "miktar": 25,
-      "gundeEnCok": 3,
+      "gundeEnCok": 5,
       "aradaDk": 5
     },
     "can": {
-      "gundeEnCok": 3,
+      "gundeEnCok": 5,
       "aradaDk": 15
     },
     "ekHamle": {

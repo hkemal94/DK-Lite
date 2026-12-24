@@ -15,7 +15,6 @@ import { dilEtiketi } from './dil';
 import { sesiHazirla, sesKur } from './ses';
 import { denetimAdresi } from './denetim';
 import { reklamBaslat } from './reklam';
-import { trOnayPenceresi } from './reklamOnayiTr';
 
 document.documentElement.lang = dilEtiketi();
 
@@ -24,8 +23,7 @@ if (kok) {
   const oyun = new Oyun(kok);
   // Ekran denetimi (araclar/ekran-denetimi.cjs) yalnız "?denetim" adresinde oyuna erişir;
   // mağaza derlemesinde bu satır paketten çıkar (src/denetim.ts).
-  // Türkiye reklam onayı penceresi de yalnız denetimde dışarıdan açılabilir (telefonda reklam akışı açar).
-  if (denetimAdresi()) Object.assign(window, { dkLite: oyun, dkLiteTrOnay: trOnayPenceresi });
+  if (denetimAdresi()) Object.assign(window, { dkLite: oyun });
   // Ödüllü reklam (tasarım belgesi 0.81): yalnız Play paketinde; önce onay formu (AB), sonra reklam.
   // İlk ekran çizildikten sonra başlar, açılış görüntüsünün üstünde takılı kalmaz. Web'de hiçbir şey yapmaz.
   requestAnimationFrame(() => void reklamBaslat());

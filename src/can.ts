@@ -122,7 +122,7 @@ export function sureYazisi(ms: number): string {
   return sa > 0 ? `${sa}:${iki(dk)}:${iki(sn)}` : `${dk}:${iki(sn)}`;
 }
 
-// Ödüllü reklamla gelen can (tasarım belgesi 0.81; DENEME): zamanla dolan can gibi en çok
+// Ödüllü reklamla gelen can (tasarım belgesi 0.81): zamanla dolan can gibi en çok
 // CAN_EN_COK'a çıkar (hediye sayılmaz). Can doluyken verilmez.
 export function canReklamla(simdi = Date.now()): boolean {
   const d = canDurumu(simdi);

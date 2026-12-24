@@ -54,6 +54,7 @@ reklam izlemese de veri gidebilir. Bu yüzden önerilen cevap **Zorunlu**.
 
 ## Kişiselleştirme kuralı ve form (22 Aralık 2026; tasarım belgesi 1.04)
 
+**24 Aralık 2026 (1.19):** kişiselleştirilmiş reklam artık hiçbir ülkede istenmez; cevaplar yine değişmez. Eski kural:
 Kişiselleştirilmiş reklam yalnız izin formu gösterilen yerde (Türkiye, Avrupa, Birleşik Krallık) ve izin verilince istenir; öbür
 ülkelerde, Brezilya ve Hindistan dahil, reklam kişiselleştirilmemiş istenir. **Yukarıdaki cevaplar değişmez:** kişiselleştirilmemiş
 reklamda da AdMob bu bilgileri alır ve form bütün ülkeler için tektir.

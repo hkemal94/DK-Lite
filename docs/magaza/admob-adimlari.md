@@ -60,14 +60,14 @@ Adlar oyunun kendi adları (`src/ayarlar.ts`, tasarım belgesi 0.34, 0.39): **ya
 yardımcı: Bandı boşalt, Sütunları karıştır, Sabrı durdur, Fazla bant yeri, +1 sütun), **para** (oyunun parası; adı
 `[Kemal]`, ekranda ad yok), **can**, **+5 hamle** (altıncı yardımcı; yalnız hamle bitince sunulur).
 
-Sınırlar ve para miktarı **DENEME**: ajansın önerisi, Kemal onaylayınca kesinleşir. Kod PR'ında öbür sayılar gibi ayar
+Sınırlar ve para miktarı **onaylı** (Kemal, 24 Aralık 2026; yardımcı, para ve can 3'ten 5'e çıktı). Kod PR'ında öbür sayılar gibi ayar
 dosyasına (`src/veri/oyun-ayarlari.json`) tek yerde girer.
 
-| # | Ödül (reklam başına) | Nerede (öneri) | Günde en çok (DENEME) | İki reklam arası en az (DENEME) | Gerekçe |
+| # | Ödül (reklam başına) | Nerede (öneri) | Günde en çok | İki reklam arası en az | Gerekçe |
 |---|---|---|---|---|---|
-| 1 | **1 yardımcı** (oyuncunun seçtiği; şeritteki beşten biri) | Sayısı 0 olan yardımcı düğmesinde küçük reklam işareti | **3** | **5 dakika** | Yardımcı mağazada 100 para; günde 3 bedava yardımcı oyunu kolaylaştırır ama bölüm başına "her yardımcıdan en çok 1" kuralı (onaylı) yine geçerli. 5 dakika, aynı bölümün içinde art arda izleyip zorluğu kırmayı yavaşlatır. |
-| 2 | **Para: 25** (DENEME) | Mağaza'da, paranın yanında | **3** | **5 dakika** | 25, günlük ödülün her günkü parasıyla aynı (onaylı 25) ve sandığın 20–50'sinin ortasında. Günde en çok 75 para: bir yardımcı (100) ya da bir can (90) için birkaç gün; tema (500) ve kostüm (800) reklamla değil oynayarak gelir. |
-| 3 | **1 can** | "Can yok" penceresi ve can göstergesi; yalnız can 5'in altındayken | **3** | **15 dakika** | Can kendiliğinden 15 dakikada bir doluyor (onaylı); reklam bu süreyi bir kez kısaltır, daha sık olursa can sistemi anlamını yitirir. Reklamla gelen can zamanla dolan gibi en çok 5'e çıkar (hediye can 6'ya çıkar; reklam hediye sayılmaz). |
+| 1 | **1 yardımcı** (oyuncunun seçtiği; şeritteki beşten biri) | Sayısı 0 olan yardımcı düğmesinde küçük reklam işareti | **5** | **5 dakika** | Yardımcı mağazada 200 para; günde 5 bedava yardımcı oyunu kolaylaştırır ama bölüm başına "her yardımcıdan en çok 1" kuralı (onaylı) yine geçerli. 5 dakika, aynı bölümün içinde art arda izleyip zorluğu kırmayı yavaşlatır. |
+| 2 | **Para: 25** | Mağaza'da, paranın yanında | **5** | **5 dakika** | 25, günlük ödülün her günkü parasıyla aynı (onaylı 25) ve sandığın 20–50'sinin ortasında. Günde en çok 125 para: bir yardımcı (200) ya da bir can (180) için iki gün; tema (1000) ve kostüm (1600) daha çok oynayarak gelir. |
+| 3 | **1 can** | "Can yok" penceresi ve can göstergesi; yalnız can 5'in altındayken | **5** | **15 dakika** | Can kendiliğinden 15 dakikada bir doluyor (onaylı); reklam bu süreyi bir kez kısaltır, daha sık olursa can sistemi anlamını yitirir. Reklamla gelen can zamanla dolan gibi en çok 5'e çıkar (hediye can 6'ya çıkar; reklam hediye sayılmaz). |
 | 4 | **+5 hamle** (onaylı 5) | "Hamle bitti" penceresi: elinde "+5 hamle" yoksa "Reklam izle, +5 hamle" | **5** | **yok** (bölüm başına **1 kez**) | Ödül bölümün içinde ve tek seferlik; arada bekleme kaybedilen bölümü boşa çıkarır. Bölüm başına 1 kez, oyuncu elindeki "+5 hamle"yi kullandıktan sonra ikinci kez reklamla uzatmasın diye. Günde 5, zor bölümlerde ikinci şansı kısmadan sınırsız uzatmayı keser. |
 
 Ortak kurallar (öneri): reklam yalnız oyuncu düğmeye basınca açılır; reklam hazır değilse ya da internet yoksa düğme
@@ -164,7 +164,8 @@ mesajı AdMob'da **Kol** kurar (A); oyunun mesajı gösteren kısmı **reklam ko
 4. **ABD eyaletleri** (US state regulations) için ayrı mesaj türü varsa: isteğe bağlı. Oyun ABD'de de dağıtılırsa
    bakılır; şimdilik öneri yok. Kurulursa oyun tarafında ek kod gerekmez (aynı akış o mesajı da gösterir), ama Ayarlar'daki
    "Gizlilik seçenekleri" girişi ABD'deki oyuncuya da görünebilir. **[Ekrandan doğrulanacak]**
-5. **Türkiye (KVKK; Kemal, 15 Aralık 2026: "Türkiye'de de reklam onayı sorulsun", seçenek A):** AdMob'da Türkiye'ye
+5. **24 Aralık 2026 (tasarım belgesi 1.19): Türkiye penceresi kalktı**, çünkü kişiselleştirilmiş reklam hiçbir yerde istenmiyor. Aşağısı geçmiş.
+   **Türkiye (KVKK; Kemal, 15 Aralık 2026: "Türkiye'de de reklam onayı sorulsun", seçenek A):** AdMob'da Türkiye'ye
    özel mesaj türü **yok**. Google'ın "Available user message types" sayfasında (15 Aralık'ta okundu) yalnız üç tür var:
    European regulations (AEA, Birleşik Krallık, İsviçre), US state regulations, IDFA explainer (iOS). Bu yüzden
    **Google tarafında Türkiye için ayrı mesaj kurulmaz**; Türkiye'deki oyuncuya oyunun kendi penceresi çıkar (tasarım
@@ -211,7 +212,9 @@ yeniden karşılaştırılır.
    var. Oyun 13 yaş ve üstü; AB'de onay yaşı ülkeye göre değiştiği için bu işaretin açılıp açılmayacağı **hukuki
    kontrolde** `[Kemal]`. Karar gelmeden kodda açılmaz, kapalı da sabitlenmez: kod PR'ında soru olarak durur.
 
-8. **Kişiselleştirme kuralı (Kemal, 22 Aralık 2026; tasarım belgesi 1.04):** reklam isteği baştan `npa` (kişiselleştirilmemiş).
+8. **24 Aralık 2026 (Kemal; tasarım belgesi 1.19): her istek `npa`**, Avrupa'da formda izin verilse de. Google, istekteki `npa` ile formdan en
+   kısıtlayıcı olanı uygular (support.google.com/admob/answer/9760862). Aşağısı geçmiş.
+   **Kişiselleştirme kuralı (Kemal, 22 Aralık 2026; tasarım belgesi 1.04):** reklam isteği baştan `npa` (kişiselleştirilmemiş).
    Yalnız iki hâlde `npa` kalkar: Avrupa formu cevaplanınca (reddedenin seçimine Google'ın kütüphanesi uyar) ve Türkiye'deki
    oyuncu oyunun penceresinde izin verince. Türkiye ölçüsü telefonun saat dilimi. Başka her ülkede, Brezilya ve Hindistan dahil, ve
    ülke anlaşılamazsa `npa`. ABD eyaletleri mesajı ileride kurulursa bu kural yeniden bakılır.

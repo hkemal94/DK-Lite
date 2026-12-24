@@ -577,7 +577,7 @@ export class Oyun {
   // bırakınca 1 can gider). Açılışta arkada hazır duran bölüm sayılmaz.
   private basladi = false;
   private ipucuEl!: HTMLDivElement;
-  // Bu bölümde ödüllü reklamla alınan "+5 hamle" (bölümde en çok EK_HAMLE_BOLUMDE; DENEME).
+  // Bu bölümde ödüllü reklamla alınan "+5 hamle" (bölümde en çok EK_HAMLE_BOLUMDE).
   private ekHamleReklam = 0;
 
   constructor(kok: HTMLElement) {
@@ -1324,7 +1324,7 @@ export class Oyun {
     // Nasıl oynanır (0.66) sade menüde Hakkında'nın içinde, hukuki sayfaların üstünde.
     liste.appendChild(ayarGit('ayarlar-nasil', t('Nasıl oynanır'), '', () => this.nasilOynanirAc()));
     for (const id of HUKUKI_SAYFALAR) liste.appendChild(ayarGit(`hakkinda-${id}`, hukukiSayfa(id).baslik, '', () => this.metinSayfasiAc(id)));
-    // Reklam onayını değiştirme (yalnız Play paketinde ve gerektiğinde, ör. AB'de; tasarım belgesi 0.81).
+    // Reklam onayını değiştirme (yalnız Play paketinde ve Google'ın formu gerekiyorsa, Avrupa'da; tasarım belgesi 0.81).
     if (gizlilikSecenegiGerekli())
       liste.appendChild(ayarGit('hakkinda-gizlilik-secenekleri', t('Gizlilik seçenekleri'), '', () => void gizlilikSecenekleriAc()));
     // Destek e-postası Kems Company'nin kurumsal adresi (10 Aralık 2026, Kemal); dokununca e-posta uygulaması açılır.
@@ -4732,7 +4732,7 @@ export class Oyun {
     };
     sekmeler.append(sekmeDugme(t('Temalar'), 'tema'), sekmeDugme(t('Kostüm'), 'kostum'), sekmeDugme(t('Yardım'), 'yardim'));
     const paraG = paraGostergesi();
-    // Paranın yanında ödüllü reklamla para (tasarım belgesi 0.81; DENEME miktar).
+    // Paranın yanında ödüllü reklamla para (tasarım belgesi 0.81).
     const para = document.createElement('div');
     para.className = 'magaza-para';
     para.appendChild(paraG);
