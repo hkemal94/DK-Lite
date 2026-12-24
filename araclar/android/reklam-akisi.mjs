@@ -118,8 +118,7 @@ export default async function reklamAkisi(d, { ucak }) {
   await s.dokun('#giris-basla');
   await bekle(3);
   if (!(await s.olana(`!!document.querySelector('.yardim-dugme.reklamli[data-yardim="karistir"]')`, REKLAM_BEKLEME_SN))) return reklamYok('6-yardimci');
-  await s.dokun('.yardim-dugme[data-yardim="karistir"]');
-  if (!(await s.olana(`!!document.querySelector('#yardimci-reklam-izle')`, 5))) throw new Error('reklamdan önce soru çıkmadı');
+  if (!(await s.dokunOlana('.yardim-dugme[data-yardim="karistir"]', `!!document.querySelector('#yardimci-reklam-izle')`, 5))) throw new Error('reklamdan önce soru çıkmadı');
   await bekle(1);
   if (reklamEkrani()) throw new Error('soru cevaplanmadan reklam açıldı');
   d.goruntu('6-yardimci-soru');

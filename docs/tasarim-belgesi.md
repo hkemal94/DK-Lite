@@ -35,6 +35,7 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 - **Reklam isteğine süre sınırı: bir dakika** (teknik değer). İstek hiç cevap almazsa hata gibi sayılır, bir dakika sonra yeniden istenir. Önceden o ödülün düğmesi uygulama kapatılıp açılana kadar gelmezdi. Süreden sonra gelen reklam da kullanılır. Ödül sınırları, beklemeler ve reklamın kişiselleştirilmemesi aynı.
 - **Emülatör denemesi** (`araclar/android/reklam-akisi.mjs`): reklam için 60 yerine 150 saniye beklenir (oyunun iki yeni isteğine yeter). Reklam gelmezse ekran ve günlük saklanır, neden özetlenir: Google vermedi, internet hatası, başka hata ya da günlükte hata yok. Sonuç yine kırmızıdır.
 - Reklamın kapatma düğmesine yalnız "Test Ad" yazısı okunduysa basılır; okunmadıysa yalnız telefonun geri tuşu.
+- Simülatör çok yavaşladığında kısa dokunuş "uzun basma" sayılabiliyor ve düğme tıklanmamış oluyor (Android 15'te bir turda yardımcı sorusu çıkmadı). Deneme basma süresini ölçer; yalnız uzun basma olduysa yeniden dokunur, kısa dokunuşta sonuç gelmezse kırmızıdır.
 - Denetim: `araclar/telefon-denetimi.cjs` → 1c. Gerçek telefonda denenmedi.
 
 ### 1.21 Açılış çökmesi ve sürüm 1.0.3 (24 Aralık 2026; öneri, `ajans/acilis-cokmesi`)
