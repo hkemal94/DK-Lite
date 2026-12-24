@@ -11,7 +11,16 @@ mkdir -p "$CIKTI"
 hata=0
 sorun() { echo "::error::$1"; hata=1; }
 
-adb shell settings put global hide_error_dialogs 1
+# Yeni açılmış emülatör bir süre kendi işlerini yapar; o sırada her uygulama "yanıt vermiyor"a düşebilir. Yük inene kadar
+# beklenir (en çok 5 dakika). Android'in ilk tam ekran uyarısı ("Viewing full screen") oyunun üstünü örter; okunmuş sayılır.
+for i in $(seq 1 30); do
+  yuk=$(adb shell cat /proc/loadavg | cut -d' ' -f1)
+  echo "yük: $yuk"
+  awk "BEGIN{exit !($yuk < 2)}" && break
+  sleep 10
+done
+adb shell settings put secure immersive_mode_confirmations confirmed
+adb root > /dev/null 2>&1; adb wait-for-device # yalnız "yanıt vermiyor" kaydını (/data/anr) okuyabilmek için
 java -jar "$BUNDLETOOL" install-apks --apks="$APKS" || { sorun "paket kurulamadı"; exit 1; }
 adb shell dumpsys package "$UYGULAMA" | grep -m2 -E "versionName|versionCode"
 adb shell dumpsys webviewupdate | grep -m1 "Current WebView"
@@ -35,6 +44,11 @@ ac() { # ad, bekleme (sn)
       sorun "$ad: günlükte çökme var"
       grep -A25 -E "FATAL EXCEPTION|Fatal signal" "$CIKTI/$ad.log" | head -60
     fi
+  fi
+  if grep -q "ANR in $UYGULAMA" "$CIKTI/$ad.log"; then
+    adb shell 'cat $(ls -t /data/anr/* | head -1)' > "$CIKTI/$ad.anr.txt" 2>/dev/null
+    grep -E "Reason: |Load: " "$CIKTI/$ad.log" | head -3
+    awk '/^"main"/{p=1} p{print} p&&/^$/{exit}' "$CIKTI/$ad.anr.txt" | head -45
   fi
   # Oyunun yazısı ekranda mı (tarayıcının içindeki yazılar erişilebilirlik ağacında görünür).
   local yazi=""
