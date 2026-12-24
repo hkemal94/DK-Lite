@@ -3,13 +3,14 @@
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 23 Aralık 2026 (`ajans/surum-1-0-2-hazirlik`). Tek sayfa: herkese açık sürüm
 çıkmadan ne değişecek, kim yapar, nasıl denetlenir. Test adımları `kapali-test.md`, paket `android-paketi.md`.
 
-**Durum (24 Aralık 2026): kapalı testte 1.0.3 (4) var, açılıyor; sıradaki 1.0.4 (5) hazır.** Alpha kanalı, 178 ülke, 25 testçi. 14 gün
+**Durum (24 Aralık 2026): kapalı testte 1.0.3 (4) var, açılıyor. 1.0.4 (5) sürümü ana dalda; imzalı paket henüz yok, Kemal gün seçince üretilir.** Alpha kanalı, 178 ülke, 25 testçi. 14 gün
 **6 Ocak 2027**'de dolar. 1.0.1 ve 1.0.2 açılışta çöktüğü için ilk günlerin kullanımı az görünebilir, başvuru kayabilir. **1.0.4'ün ne zaman
 yükleneceğine Kemal karar verir;** o zamana kadar paket üretilmez.
 
 **1.0.4'te (tasarım belgesi 1.22–1.24):** geri tuşu her açılışta çalışır; hızlı kaydırma bölüm açmaz, satın aldırmaz; can 0 iken bekleyen
 bölüm oynanmaz; telefonun saati geri alınınca can ve ödül sayaçları takılmaz; tablette başlık, balonda rakam (#170); cevap vermeyen reklam
-isteği yeniden denenir (#169). **Play'e girilecek:** yeni Mağaza ve giriş ekranı görüntüleri (henüz çekilmedi).
+isteği yeniden denenir (#169). **Play'e girilecek:** yeni giriş, oyun ve Mağaza görüntüleri (çekildi, taslak;
+Kemal onaylayınca Kol girer: `gorseller/README.md` → "Play'de değiştirmek").
 
 **Sürüm numarası:** Google Play aynı sürüm kodunu iki kez kabul etmez. Test sürerken en az üç güncelleme çıkar (Kemal, 24 Aralık): 1.0.3,
 1.0.4 ve testçi raporlarıyla 1.0.5 (2 Ocak civarı). Üçü de AdMob'da test modunda olur, gerçek reklam göstermez. Herkese açılan sürüm bu yüzden
@@ -76,10 +77,10 @@ Correções:
 | 4 | Hukuki metinlerin son hâli; başlarındaki "TASLAK" yazısı kalkar | Hukukçu; sonra Oyun Geliştiricisi (oyun), Kems (kems.company'deki gizlilik sayfaları) | `docs/hukuki-kontrol.md`'de soru kalmaz; oyunda ve sayfada "TASLAK" yok; iki yerde metin aynı | Bekliyor (hukukçu) |
 | 5 | Ödül sınırları ve mağaza fiyatları | Kemal onayladı (24 Aralık) | `src/veri/oyun-ayarlari.json` → `reklam`, `magaza` | Birleşti (#164); 1.0.3'te |
 | 5d | Kişiselleştirilmiş reklam hiçbir ülkede istenmez; Türkiye penceresi yok (tasarım belgesi 1.19) | Oyun Geliştiricisi (öneri PR'ı); Kems (kems.company'deki gizlilik sayfaları) | `araclar/reklam-kurali-denetimi.mjs` | Birleşti (#164); 1.0.3'te |
-| 5e | Play'deki kısa ve uzun açıklama (sayısız, onaylı) ve Mağaza ekran görüntüsü (eski fiyat) | Kol girer; görüntüyü Oyun Geliştiricisi çeker | `magaza-girisi.md` | Yazı üç dilde yayında (24 Aralık, Kol); görüntü bekliyor |
+| 5e | Play'deki kısa ve uzun açıklama (sayısız, onaylı) ve Mağaza ekran görüntüsü (eski fiyat) | Kol girer; görüntüyü Oyun Geliştiricisi çeker | `magaza-girisi.md` | Yazı üç dilde yayında (24 Aralık, Kol); görüntü çekildi (taslak), Play'e girilmedi |
 | 5b | Reklamdan önce açık soru: yardımcıda pencere, öbür ödül düğmelerinde "Reklam izle" yazısı (tasarım belgesi 1.17) | Oyun Geliştiricisi (öneri PR'ı) | `araclar/telefon-denetimi.cjs`; telefonda aşağıdaki 2. madde | Birleşti (#162); 1.0.3'te |
 | 5c | Küçük sağlamlık işleri: eski telefonda uyarı, kaybolan reklam haberi, iç notlar, "oyun" işareti (tasarım belgesi 1.18) | Oyun Geliştiricisi (öneri PR'ı); uyarı yazısını Kemal onaylar | `npm run build:magaza` (`araclar/paket-denetimi.mjs`), `araclar/telefon-denetimi.cjs`; telefonda aşağıdaki 8. ve 9. madde | Birleşti (#163); 1.0.3'te |
-| 5f | Yeni kar tanesi çizimi (tasarım belgesi 1.20) | Oyun Geliştiricisi (öneri PR'ı) | Etkinlik düğmesi, Mağaza → Kış | Birleşti (#165); 1.0.3'te. Play'deki giriş ekranı görüntüsü eski simgeyi gösteriyor, yeniden çekilir |
+| 5f | Yeni kar tanesi çizimi (tasarım belgesi 1.20) | Oyun Geliştiricisi (öneri PR'ı) | Etkinlik düğmesi, Mağaza → Kış | Birleşti (#165); 1.0.3'te. Play'deki giriş görüntüsü eski simgeyi gösteriyor; yenisi çekildi (taslak) |
 | 6 | Sürüm adı ve kodu: `versionName`, `versionCode` | Oyun Geliştiricisi (öneri PR'ı) | `android/app/build.gradle`; kod son yüklenenden büyük | 1.0.4 (5) testçiler için; herkese açılan sürüm son test sürümünden bir sonraki numara |
 | 7 | Hakkında'da yazan sürüm mağazadakiyle aynı (Kemal, 23 Aralık) | Kendiliğinden: tek yerden, `versionName`'den okunur | Ayarlar → Hakkında → Sürüm | Yapıldı |
 | 7b | **Emülatör denemesi** (Android 13–16; Kemal'in kalıcı kuralı, 24 Aralık) | Kendiliğinden, "Android paketi"nin içinde; PR'da da çalışır | Dört sürüm yeşil, ekran görüntülerinde oyunun girişi | Her pakette zorunlu; geçmeden imza yok |

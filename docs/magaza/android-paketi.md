@@ -1,7 +1,7 @@
 # DK Lite · Android paketi (Google Play)
 
 **TASLAK · Kemal onaylayacak.** Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026 (`ajans/play-paketi`).
-Play Console'da uygulama oluşturuldu (23 Aralık 2026) ve imzalı 1.0.3 (4) kapalı testte (24 Aralık). Sıradaki 1.0.4 (5) hazır; ne zaman yükleneceğine Kemal karar verir. **Paket emülatör denemesinden geçmeden imzalanmaz** (Kemal, 24 Aralık 2026; tasarım belgesi 1.21). Yükleme anahtarını yalnız Kemal hazırlar ve girer; öbür adımları Kemal ya da Kol yapar.
+Play Console'da uygulama oluşturuldu (23 Aralık 2026) ve imzalı 1.0.3 (4) kapalı testte (24 Aralık). 1.0.4 (5) sürümü ana dalda; imzalı paket henüz yok, Kemal gün seçince üretilir. **Paket emülatör denemesinden geçmeden imzalanmaz** (Kemal, 24 Aralık 2026; tasarım belgesi 1.21). Yükleme anahtarını yalnız Kemal hazırlar ve girer; öbür adımları Kemal ya da Kol yapar.
 **23 Aralık 2026:** paket bugünkü kodla yeniden üretildi ve denetlendi (en altta "Ne denendi").
 
 ## Yöntem: Capacitor (seçildi)

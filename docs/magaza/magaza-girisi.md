@@ -19,9 +19,9 @@ güncellendi; eski dosya geçmiş olarak duruyor, **Play'e bu dosyadakiler giril
 | Uzun açıklama TR / EN / PT-BR | 4000 | Aşağıda (sayılar tabloda) | **Onaylı** (Kemal, 24 Aralık 2026); Play'e girilecek (Kol) |
 | Uygulama simgesi | 512 × 512, 32-bit PNG, kenarsız | `gorseller/ikon-512.png` | Hazır: göz kırpan Ada, sarı zemin (Kemal, 23 Aralık 2026); 408 KB, saydam yer yok, köşeleri Play yuvarlar |
 | Öne çıkan görsel | 1024 × 500, JPEG ya da 24-bit PNG | `gorseller/google-play-one-cikan-1024x500.jpg` | Hazır (Kemal 10 Aralık'ta seçti; yazısız) |
-| Telefon ekran görüntüleri TR | 2–8, 9:16 | `gorseller/google-play-1080x1920/tr/` (6) | Play'de (23 Aralık); 01 giriş (eski kar simgesi) ve 05 Mağaza (eski fiyat) yeniden çekilecek |
-| Telefon ekran görüntüleri EN | 2–8, 9:16 | `gorseller/google-play-1080x1920/en/` (6) | Aynı: 01 ve 05 yeniden çekilecek |
-| Telefon ekran görüntüleri PT-BR | 2–8, 9:16 | `gorseller/google-play-1080x1920/pt/` (6) | Aynı: 01 ve 05 yeniden çekilecek |
+| Telefon ekran görüntüleri TR | 2–8, 9:16 | `gorseller/google-play-1080x1920/tr/` (6) | Play'de eskisi var (23 Aralık); 01, 02 ve 05 yeniden çekildi (24 Aralık, taslak), Kemal onaylayınca Kol girer |
+| Telefon ekran görüntüleri EN | 2–8, 9:16 | `gorseller/google-play-1080x1920/en/` (6) | Aynı: 01, 02, 05 yeni |
+| Telefon ekran görüntüleri PT-BR | 2–8, 9:16 | `gorseller/google-play-1080x1920/pt/` (6) | Aynı: 01, 02, 05 yeni |
 | Tablet ekran görüntüleri | isteğe bağlı | Yok | Gerekmez (yalnız telefon) |
 | Tanıtım videosu (YouTube) | isteğe bağlı | Yok | `[Kemal]` |
 | Uygulama mı, oyun mu / kategori | — | Oyun · **Bulmaca** | Karar (14 Aralık); etiketler `magaza-ayarlari.md` → 2a |
@@ -32,7 +32,7 @@ güncellendi; eski dosya geçmiş olarak duruyor, **Play'e bu dosyadakiler giril
 | Reklam içeriyor mu | zorunlu | **Evet** (ödüllü, isteğe bağlı) | `play-console-beyanlari.md` → 3, B |
 | Uygulama içeriği beyanları | zorunlu | `BENIOKU.md` → 2. tablo, B sütunu | Hazır |
 | Ücretsiz / ücretli | — | Ücretsiz | Karar (8 Aralık) |
-| Paket (`.aab`) | zorunlu | `android-paketi.md` | 1.0.2 (3) kapalı testte yayında (24 Aralık) |
+| Paket (`.aab`) | zorunlu | `android-paketi.md` | 1.0.3 (4) kapalı testte yayında (24 Aralık) |
 | Sağlayıcı hakkında (tacir beyanı) | — | Play hesabındaki ad, adres, telefon görünür | Aşağıda not |
 
 Sınırlar ve biçimler Play Console Yardım'dan bilinen hâli; Kemal Play Console'da doğrulamalı.
@@ -195,7 +195,8 @@ Bilgisayarla sayıldı (her harf, boşluk, işaret, "•" bir karakter).
 
 ## Ekran görüntüleri
 
-**24 Aralık 2026, yeniden çekilecek:** `05-magaza.jpg` eski kostüm fiyatını (800) gösteriyor, yenisi 1600. `06-album.jpg`'de "10 / 20"
+**24 Aralık 2026, 1.0.4'ten yeniden çekildi (taslak; Play'e girilmedi):** `01-giris`, `02-oyun`, `05-magaza`, üç dilde. Neyin değiştiği ve
+Play'de nasıl değiştirileceği: `gorseller/README.md`. `06-album.jpg`'de "10 / 20"
 (lokasyon kartı sayısı) yazıyor; mağaza yazılarında sayı istenmediği için Kemal'e soruldu. Öne çıkan görselde yazı yok.
 
 Oyunun gerçek ekranları; üstüne yazı, çerçeve eklenmedi. 360 × 640 telefon görünümünde, 3 kat yoğunlukla çekildi

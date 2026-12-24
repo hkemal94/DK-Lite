@@ -1,6 +1,6 @@
 # Mağaza ekran görüntüleri
 
-**Google Play'e girildi (23 Aralık 2026, Kol);** giriş ve Mağaza görüntüleri yeniden çekilecek (eski kar simgesi, eski fiyat). App Store'a yüklenmedi.
+**Google Play'de 23 Aralık 2026'daki set var (Kol).** 24 Aralık'ta 01, 02 ve 05 yeniden çekildi; **taslak, Play'e girilmedi.** App Store'a yüklenmedi.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 8 Aralık 2026 (`ajans/magaza-hazirligi`).
 
 Oyunun gerçek ekranları; üstüne yazı, çerçeve, telefon kasası eklenmedi. Bilgisayarda tarayıcıda, telefon
@@ -17,6 +17,25 @@ iki mağaza da kabul eder). Türkçe ve İngilizce ayrı klasörde: her dil kend
 
 Not: mağazaların istediği ölçüler zamanla değişebilir; yüklemeden önce mağazanın o günkü listesine bakılır
 (App Store bazen 6.9" 1320 × 2868 de ister; gerekirse aynı yolla çekilir).
+
+**24 Aralık 2026** (`ajans/play-goruntuleri-1-0-4`): eskiyen üç kare 1.0.4'ten yeniden çekildi, üç dilde (9 dosya). Eski ve yeni yan yana:
+`docs/ekran/play-goruntuleri-1-0-4/`.
+
+| Dosya | Neden |
+|---|---|
+| `01-giris.jpg` | Yeni kar tanesi; altta "Düzada Games" imzası |
+| `02-oyun.jpg` | Balonlarda ürün adedi tam görünüyor (eskide rakamın altı kesikti) |
+| `05-magaza.jpg` | Kostüm fiyatı 1600 (eskide 800); arkada yeni kar tanesi |
+
+`03-bolumler` aynı. `04-gunluk` ve `06-album`de tek fark, karartılmış arka plandaki soluk imza; değiştirilmedi. App Store klasörleri de
+eskidi (15 Aralık), hiç yüklenmedi; App Store'a sıra gelince yeniden çekilir.
+
+### Play'de değiştirmek (Kol; Kemal onaylayınca)
+
+1. Play Console → Mağaza girişi → Telefon ekran görüntüleri. Türkçe, İngilizce ve Portekizce (Brezilya) ayrı ayrı yapılır.
+2. Her dilde eski 1., 2. ve 5. görüntüyü kaldır; `google-play-1080x1920/<dil>/` içinden `01-giris`, `02-oyun`, `05-magaza`'yı yükle.
+3. Sırayı düzelt: 01 giriş, 02 oyun, 03 bölümler, 04 günlük, 05 mağaza, 06 albüm. Her dilde altı görüntü kalmalı.
+4. Kaydet, incelemeye gönder. Paket yüklemekten ayrı iştir; AdMob'a ve testçi listesine dokunulmaz.
 
 **14 Aralık 2026:** `google-play-1080x1920` güncel oyunla yeniden çekildi, 6 görüntü (giriş, oyun, bölümler, Günlük
 Bölüm, Mağaza, Albüm); liste `../magaza-girisi.md` → "Ekran görüntüleri". Play ikonu (512, kenarsız):
