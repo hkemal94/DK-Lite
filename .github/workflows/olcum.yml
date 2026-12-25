@@ -13,9 +13,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [36]
+        api: [33, 36]
         gpu: [swangle_indirect]
-        kopya: [1, 2, 3, 4]
+        kopya: [1, 2]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

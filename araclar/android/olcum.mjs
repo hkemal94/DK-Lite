@@ -11,30 +11,26 @@ await s.oku(`(() => { const L = localStorage, bugun = new Date().toLocaleDateStr
   L.setItem('dk-lite-yardim', JSON.stringify({ adet: { 'bant-bosalt': 0, karistir: 0, 'sabir-durdur': 0, 'fazla-bant': 0, 'ek-sutun': 0, 'ek-hamle': 0 }, seri: 0, gunlukSira: 2, gunlukTarih: bugun })); return 1; })()`);
 s.kapat(); kabuk('input keyevent KEYCODE_HOME'); await bekle(12);
 kabuk('cmd connectivity airplane-mode enable'); await bekle(3);
-const DINLE = `(() => { window.D = []; for (const t of ['pointerdown','pointerup','pointercancel','touchend','click','contextmenu']) addEventListener(t, (e) => D.push([t, Math.round(e.timeStamp), Math.round(performance.now())]), true); return 1; })()`;
+// Uygulama, parmak basıldıktan hemen sonra 700 ms donarsa (yavaş telefon taklidi) ilk dokunuş ne oluyor; yeni dokunOlana ayırıyor mu?
 const GECTI = `document.querySelector('.giris').classList.contains('gizli')`;
-const say = {};
-// yük: işlemciyi meşgul eder (aynı emülatör, daha yavaş). uzun: bilerek 700 ms basma.
-async function dene(tur, i) {
-  await d.ac(`${tur}-${i}`, 8);
-  s = await d.sayfa();
-  await s.oku(DINLE);
-  if (tur === 'yuk') kabuk('for i in 1 2 3 4 5 6; do (timeout 12 sh -c "while :; do :; done" &) ; done');
-  if (tur === 'uzun') {
-    const y = await s.oku(`(() => { const r = document.querySelector('#giris-basla').getBoundingClientRect(); return { x: (r.x + r.width / 2) * devicePixelRatio, y: (r.y + r.height / 2) * devicePixelRatio }; })()`);
-    const ust = Number(/class="android\.webkit\.WebView"[^>]*bounds="\[\d+,(\d+)\]/.exec(d.ekranAgaci())?.[1] ?? 0);
-    const x = Math.round(y.x), yy = Math.round(y.y + ust); kabuk(`input swipe ${x} ${yy} ${x} ${yy} 700`);
-  } else await s.dokun('#giris-basla');
-  const gecti = await s.olana(GECTI, tur === 'yuk' ? 14 : 4);
-  const o = await s.oku('D');
-  const an = (t, k) => o.find((x) => x[0] === t)?.[k];
-  const basma = (an('pointerup', 1) ?? an('pointercancel', 1)) - an('pointerdown', 1), islenen = (an('pointerup', 2) ?? an('pointercancel', 2)) - an('pointerdown', 2);
-  const g = (say[tur] ??= { n: 0, kayip: 0, kayipKisa: 0, tiksizUzun: 0 }); g.n++;
-  if (!gecti) { g.kayip++; if (!(basma >= 400)) g.kayipKisa++; d.goruntu(`${tur}-${i}-kayip`); }
-  console.log(`OLCU ${tur} ${i} ${gecti ? 'gecti' : 'KAYIP'} basma=${basma} islenen=${islenen} ${o.map((x) => x[0]).join(',')}`);
-  s.kapat();
+const say = { donuk: { n: 0, tekDokunus: 0, tekrar: 0, yanlisHata: 0 }, yutan: { n: 0, hataDedi: 0 } };
+const asilLog = console.log; let satirlar = [];
+console.log = (...a) => { satirlar.push(a.join(' ')); asilLog(...a); };
+await d.ac('olc', 8); s = await d.sayfa(); const pid = d.surec();
+const geri = async () => { kabuk('input keyevent 4'); if (!(await s.olana(`!(${GECTI})`, 8))) throw new Error('girişe dönmedi'); await bekle(1); };
+for (let i = 0; i < 70; i++) {
+  // dokun() önce ekran ağacını okur (~2 sn), sonra "input tap": dondurma, tap süreci görünür görünmez farklı gecikmelerle.
+  const gecik = (30 + (i % 14) * 25) / 1000;
+  kabuk(`(n=0; while ! pgrep -f "commands.input.Input tap" > /dev/null && [ $n -lt 900 ]; do n=$((n+1)); sleep 0.01; done; sleep ${gecik}; kill -STOP ${pid}; sleep 0.7; kill -CONT ${pid}) > /dev/null 2>&1 &`);
+  satirlar = [];
+  const oldu = await s.dokunOlana('#giris-basla', GECTI, 4).catch((e) => 'hata: ' + e.message);
+  const uzun = satirlar.filter((x) => x.includes('uzun basma')).length;
+  say.donuk.n++; if (oldu === true && !uzun) say.donuk.tekDokunus++; if (oldu === true && uzun) say.donuk.tekrar++; if (oldu !== true) say.donuk.yanlisHata++;
+  asilLog(`OLCU donuk gecik=${gecik} sonuc=${oldu} | ${satirlar.join(' | ')}`);
+  if (oldu !== true) { await bekle(2); kabuk(`kill -CONT ${pid}`); }
+  if (await s.oku(GECTI)) await geri();
 }
-for (let i = 0; i < 4; i++) await dene('uzun', i);
-for (let i = 0; i < 22; i++) await dene('duz', i);
-for (let i = 0; i < 22; i++) await dene('yuk', i);
-console.log('SONUC', JSON.stringify(say));
+// Oyun tıklamayı gerçekten yutarsa: yeniden dokunmadan hata demeli.
+await s.oku(`addEventListener('click', (e) => { e.stopImmediatePropagation(); e.preventDefault(); }, true)`);
+for (let i = 0; i < 3; i++) { satirlar = []; const o = await s.dokunOlana('#giris-basla', GECTI, 3); say.yutan.n++; if (o === false && satirlar.length === 1) say.yutan.hataDedi++; asilLog(`OLCU yutan ${o} | ${satirlar.join(' | ')}`); }
+asilLog('SONUC', JSON.stringify(say)); s.kapat();
