@@ -11,26 +11,34 @@ await s.oku(`(() => { const L = localStorage, bugun = new Date().toLocaleDateStr
   L.setItem('dk-lite-yardim', JSON.stringify({ adet: { 'bant-bosalt': 0, karistir: 0, 'sabir-durdur': 0, 'fazla-bant': 0, 'ek-sutun': 0, 'ek-hamle': 0 }, seri: 0, gunlukSira: 2, gunlukTarih: bugun })); return 1; })()`);
 s.kapat(); kabuk('input keyevent KEYCODE_HOME'); await bekle(12);
 kabuk('cmd connectivity airplane-mode enable'); await bekle(3);
-// Uygulama, parmak basıldıktan hemen sonra 700 ms donarsa (yavaş telefon taklidi) ilk dokunuş ne oluyor; yeni dokunOlana ayırıyor mu?
+// adb'nin önüne geçen kabuk: istenen turda "input tap" yerine uzun basma (A) ya da basma, 700 ms donmuş oyun, kalkma (B) gönderir.
+import { chmodSync, mkdirSync, writeFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+const asil = execSync('command -v adb', { shell: '/bin/bash' }).toString().trim();
+mkdirSync('/tmp/shim', { recursive: true });
+writeFileSync('/tmp/shim/adb', `#!/bin/bash
+M=$(cat /tmp/shim/mod 2>/dev/null)
+if [ -n "$M" ] && [ "$1" = shell ] && [[ "$2" == "input tap "* ]]; then
+  : > /tmp/shim/mod; read -r _ _ X Y <<< "$2"
+  if [ "$M" = A ]; then exec ${asil} shell "input swipe $X $Y $X $Y 700"; fi
+  exec ${asil} shell "input motionevent DOWN $X $Y; kill -STOP $(cat /tmp/shim/pid); sleep 0.7; kill -CONT $(cat /tmp/shim/pid); input motionevent UP $X $Y"
+fi
+exec ${asil} "$@"
+`); chmodSync('/tmp/shim/adb', 0o755); process.env.PATH = '/tmp/shim:' + process.env.PATH;
 const GECTI = `document.querySelector('.giris').classList.contains('gizli')`;
-const say = { donuk: { n: 0, tekDokunus: 0, tekrar: 0, yanlisHata: 0 }, yutan: { n: 0, hataDedi: 0 } };
+const say = {};
 const asilLog = console.log; let satirlar = [];
 console.log = (...a) => { satirlar.push(a.join(' ')); asilLog(...a); };
-await d.ac('olc', 8); s = await d.sayfa(); const pid = d.surec();
+await d.ac('olc', 8); s = await d.sayfa(); writeFileSync('/tmp/shim/pid', d.surec());
 const geri = async () => { kabuk('input keyevent 4'); if (!(await s.olana(`!(${GECTI})`, 8))) throw new Error('girişe dönmedi'); await bekle(1); };
-for (let i = 0; i < 70; i++) {
-  // dokun() önce ekran ağacını okur (~2 sn), sonra "input tap": dondurma, tap süreci görünür görünmez farklı gecikmelerle.
-  const gecik = (30 + (i % 14) * 25) / 1000;
-  kabuk(`(n=0; while ! pgrep -f "[c]ommands.input.Input tap" > /dev/null && [ $n -lt 900 ]; do n=$((n+1)); sleep 0.01; done; sleep ${gecik}; kill -STOP ${pid}; sleep 0.7; kill -CONT ${pid}) > /dev/null 2>&1 &`);
-  satirlar = [];
+for (const mod of ['', 'A', 'B']) for (let i = 0; i < 8; i++) {
+  writeFileSync('/tmp/shim/mod', mod); satirlar = [];
   const oldu = await s.dokunOlana('#giris-basla', GECTI, 4).catch((e) => 'hata: ' + e.message);
-  const uzun = satirlar.filter((x) => x.includes('uzun basma')).length;
-  say.donuk.n++; if (oldu === true && !uzun) say.donuk.tekDokunus++; if (oldu === true && uzun) say.donuk.tekrar++; if (oldu !== true) say.donuk.yanlisHata++;
-  asilLog(`OLCU donuk gecik=${gecik} sonuc=${oldu} | ${satirlar.join(' | ')}`);
-  if (oldu !== true) { await bekle(2); kabuk(`kill -CONT ${pid}`); }
+  const g = (say[mod || 'kisa'] ??= { n: 0, oldu: 0, tekrar: 0 }); g.n++; if (oldu === true) g.oldu++; if (satirlar.length > 1) g.tekrar++;
+  asilLog(`OLCU ${mod || 'kisa'} sonuc=${oldu} | ${satirlar.join(' | ')}`);
   if (await s.oku(GECTI)) await geri();
 }
-// Oyun tıklamayı gerçekten yutarsa: yeniden dokunmadan hata demeli.
 await s.oku(`addEventListener('click', (e) => { e.stopImmediatePropagation(); e.preventDefault(); }, true)`);
-for (let i = 0; i < 3; i++) { satirlar = []; const o = await s.dokunOlana('#giris-basla', GECTI, 3); say.yutan.n++; if (o === false && satirlar.length === 1) say.yutan.hataDedi++; asilLog(`OLCU yutan ${o} | ${satirlar.join(' | ')}`); }
+say.yutan = { n: 0, hataDedi: 0 };
+for (let i = 0; i < 4; i++) { satirlar = []; const o = await s.dokunOlana('#giris-basla', GECTI, 3); say.yutan.n++; if (o === false && satirlar.length === 1) say.yutan.hataDedi++; asilLog(`OLCU yutan ${o} | ${satirlar.join(' | ')}`); }
 asilLog('SONUC', JSON.stringify(say)); s.kapat();
