@@ -7,6 +7,8 @@ export default {
   // İlk açılışta parmakla dokunulan düğme ve dokununca doğru olması gereken durum ("Nasıl oynanır" penceresi kapanır).
   ilkDugme: '#nasil-tamam',
   ilkDugmeSonra: `!document.querySelector('#nasil-tamam')`,
+  // İlk dokunuş her açılışta sınansın diye pencerenin yeniden gelmesi (sayfada çalışır).
+  ilkDugmeyiGeriGetir: `(localStorage.removeItem('dk-lite-nasil'), localStorage.removeItem('dk-lite-ogretici'), true)`,
   // Telefonun dili Türkçeyken sayfanın dil etiketi.
   turkceMi: `document.documentElement.lang === 'tr'`,
   // Çentiğin ve alttaki çizginin altında kalmaması gereken düğmeler (giriş ekranı).

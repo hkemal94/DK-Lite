@@ -38,6 +38,8 @@ Ekran yalnız dik, yalnız iPhone (iPad hedefi yok).
 - **Başka müzik:** `MuzikBilgisiPlugin.swift`. Oyunun sesi "ambient": sessiz anahtarına uyar, çalan müziği kesmez. Reklam
   kütüphanesinin ses ayarını değiştirmesi de kapalı.
 - **Titreşim:** iPhone'un tarayıcısında yok; `TitresimPlugin.swift` Android'dekiyle aynı deseni çalar. Gücü `DENEME`.
+- **Dokunuş:** iPhone'un tarayıcısı ilk dokunuşu bazen boşa götürüyordu (simülatörde 16 açılışın 2'si); iPhone paketinde
+  düğmenin tıklamasını oyun kendisi verir (`src/main.ts`).
 - **Dil:** `Info.plist`'teki dil listesi olmasa Türkçe iPhone'da oyun İngilizce açılırdı.
 
 ## Reklam ve izin
@@ -55,7 +57,8 @@ Ekran yalnız dik, yalnız iPhone (iPad hedefi yok).
 ## Deneme
 
 Her pakette, Android'deki kural gibi: yeşil olmadan paket yok. İki simülatör: küçük ekranlı iPhone SE (iOS 18.6) ve iPhone 17
-(iOS 26.2). Sıra: ilk açılış ve dokunuş; Türkçe telefon; internetsiz açılış; bir bölüm baştan sona, arada arka plan ve yan
+(iOS 26.2). Sıra: ilk açılış ve dokunuş; Türkçe telefon; internetsiz açılış; art arda 10 açılışta ilk
+dokunuş; bir bölüm baştan sona, arada arka plan ve yan
 çevirme; ödüllü reklam (Android'le aynı akış); en son oyun bilerek çökertilip denemenin çökmeyi gördüğü sınanır.
 
 Dokunuşları Apple'ın kendi deneme aracı yapar (`Deneme/Surucu.swift`). Oyunun sayfası yalnız simülatör derlemesinde bulunan bir

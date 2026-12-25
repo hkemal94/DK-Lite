@@ -1,6 +1,6 @@
 // Oyunu çalışan iPhone simülatöründe dener (docs/ios.md). Simülatörü ve derlenmiş oyunu .github/workflows/ios-denemesi.yml hazırlar.
 //   node araclar/ios/acilis-denemesi.mjs <xctestrun dosyası> <simülatör kimliği> <çıktı klasörü>
-// Sırayla: ilk açılış ve dokunuşla giriş, Türkçe telefon, internetsiz açılış, bir bölüm (arka plan, yan çevirme), reklam ve ödül.
+// Sırayla: ilk açılış ve dokunuşla giriş, Türkçe telefon, internetsiz açılış, art arda açılışlarda ilk dokunuş, bir bölüm (arka plan, yan çevirme), reklam ve ödül.
 // Biri tutmazsa çıkış kodu 1. Çıkış kodu 3: oyunda hata yok ama Google reklam vermedi; bu da geçmiş sayılmaz.
 import { appendFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -12,6 +12,7 @@ const CIKTI = resolve(KLASOR);
 mkdirSync(CIKTI, { recursive: true });
 const d = denemeKur(AYAR, CIHAZ, CIKTI);
 const ozet = [];
+const ILK_DOKUNUS = 10;
 const surucu = await parmagiBaslat(XCTESTRUN, CIHAZ, CIKTI);
 
 // Bir adım: içindeki hata yazılır, ekranı ve günlüğü saklanır.
@@ -77,6 +78,22 @@ await adim('internetsiz açılış', async () => {
   } finally {
     await internet(true);
   }
+});
+// Oyuncunun ilk dokunuşu her açılışta işlemeli: hata yalnız bazı açılışlarda çıkar (25 Aralık 2026: 16 açılışın 2'sinde ilk
+// dokunuş boşa gitti; src/main.ts → IPHONE). Açılıştan hemen sonra, simülatör en meşgulken dokunulur.
+if (!d.hatalar.length) await adim(`ilk dokunuş, ${ILK_DOKUNUS} açılış`, async () => {
+  let bos = 0;
+  await (await d.sayfa()).oku(AYAR.ilkDugmeyiGeriGetir);
+  for (let i = 1; i <= ILK_DOKUNUS; i++) {
+    await parmak('/ana'); // kayıt diske yazılsın
+    await bekle(5);
+    await d.ac(`ilk-dokunus-${i}`, 2);
+    const s = await d.sayfa();
+    if (!(await s.dokunOlana(AYAR.ilkDugme, AYAR.ilkDugmeSonra, 5))) bos++;
+    await s.oku(AYAR.ilkDugmeyiGeriGetir);
+  }
+  if (bos) d.sorun(`${ILK_DOKUNUS} açılışın ${bos} tanesinde ilk dokunuş boşa gitti`);
+  d.gunlukBak();
 });
 if (AYAR.oyun && !d.hatalar.length) await adim('bir bölüm; arka plan, yan çevirme', async () => (await import(AYAR.oyun)).default(d));
 let reklam = null;

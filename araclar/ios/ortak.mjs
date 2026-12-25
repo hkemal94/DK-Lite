@@ -44,6 +44,25 @@ export function cokmeKayitlari(sonra, uygulama) {
     .filter((d) => d.startsWith('com.apple.WebKit') || readFileSync(join(COKME, d), 'utf8').includes(uygulama));
 }
 
+// Reklamın ekran ağacında, sağ üst köşedeki adsız ve küçük (16–60 piksel) kare. Köşede yazısı olan bir şey varsa o sayılmaz.
+export function adsizKapatma(agac) {
+  const en = Number(/Window \(Main\).*?\{([\d.]+), [\d.]+\}\}/.exec(agac)?.[1]);
+  const reklam = agac.slice(Math.max(0, agac.indexOf("label: 'Close Advertisement'")));
+  for (const satir of reklam.split('\n')) {
+    const k = /^\s*(?:Other|Button|Image), 0x\w+, \{\{([-\d.]+), ([-\d.]+)\}, \{([\d.]+), ([\d.]+)\}\}(.*)$/.exec(satir);
+    if (!k || /label|value/.test(k[5])) continue;
+    const [x, y, w, h] = k.slice(1, 5).map(Number);
+    if (w >= 16 && w <= 60 && Math.abs(w - h) < 4 && x + w > en - 30 && x + w <= en && y >= 0 && y + h <= 130) return { x: x + w / 2, y: y + h / 2 };
+  }
+  return null;
+}
+
+// Sayfanın gördüğü dokunuş olayları ve saatleri; yalnız yazılır, hiçbir şeyi değiştirmez.
+const OLAY_DEFTERI = `(() => { if (window.denemeOlay) return true; const o = (window.denemeOlay = []);
+  for (const t of ['touchstart', 'touchmove', 'touchend', 'touchcancel', 'pointerdown', 'pointerup', 'pointercancel', 'mousemove', 'mousedown', 'mouseup', 'click', 'contextmenu'])
+    addEventListener(t, (e) => o.push(t + ' ' + Math.round(e.timeStamp) + '/' + Math.round(performance.now()) + ' ' + (e.target.id || e.target.className || e.target.tagName) + (e.defaultPrevented ? ' engelli' : '')), { capture: true, passive: true });
+  return true; })()`;
+
 export function denemeKur({ uygulama }, cihaz, cikti) {
   mkdirSync(cikti, { recursive: true });
   const hatalar = [];
@@ -113,8 +132,16 @@ export function denemeKur({ uygulama }, cihaz, cikti) {
     return JSON.parse(c.json)[0];
   };
   const sayfa = async () => {
-    await oku('1');
-    return { oku, ...sayfaAraclari(oku, ({ x, y }) => parmak(`/dokun?x=${x}&y=${y}`)), kapat: () => {} };
+    await oku(OLAY_DEFTERI);
+    const a = sayfaAraclari(oku, ({ x, y }) => parmak(`/dokun?x=${x}&y=${y}`));
+    // Dokunuş sonuç vermezse sayfanın gördüğü olaylar yazılır: tarayıcı mı tıklama üretmedi, oyun mu cevap vermedi.
+    const dokunOlana = async (secici, kosul, sn) => {
+      await oku('(denemeOlay.length = 0)');
+      const oldu = await a.dokunOlana(secici, kosul, sn);
+      if (!oldu) console.log(`sayfanın gördüğü olaylar: ${(await oku('denemeOlay')).join(' · ') || 'yok'}`);
+      return oldu;
+    };
+    return { oku, ...a, dokunOlana, kapat: () => {} };
   };
   // Sayfa kendiliğinden yeniden yüklendiyse (tarayıcısı çöktüyse) açılışta konan iz gider.
   const ayniSayfaMi = () => oku('window.denemeIzi === 1');
@@ -125,10 +152,15 @@ export function denemeKur({ uygulama }, cihaz, cikti) {
   const ekranAgaci = async () => (await parmak('/agac')).agac;
   const anaEkran = () => parmak('/ana');
   const testCihaziMi = () => true; // Google: "iOS simulators are automatically configured as test devices"; kimlik de deneme kimliği
+  // Yalnız kapatma düğmesine basılır, o da ancak "Test" yazısı okunduysa. Bazı deneme reklamlarında düğmenin adı yoktur; o
+  // zaman sağ üst köşedeki adsız, küçük kareye basılır (çarpı ya da "sonraki reklam" oku).
   const reklamiKapat = async (agac, testReklami) => {
     if (!testReklami) return console.log('"Test" yazısı okunmadı; reklama dokunulmadı');
-    for (const ad of ['Close', 'Close Advertisement', 'Close ad']) if ((await parmak(`/dugme?ad=${encodeURIComponent(ad)}`)).var) return console.log(`kapatma düğmesi: ${ad}`);
-    console.log(`kapatma düğmesi bulunamadı:\n${agac.split('\n').filter((s) => /Button|Close/i.test(s)).slice(0, 20).join('\n')}`);
+    if ((await parmak('/dugme?ad=Close')).var) return console.log('kapatma düğmesi: Close');
+    const kose = adsizKapatma(agac);
+    if (!kose) return console.log('reklamın kapatma düğmesi bulunamadı');
+    console.log(`kapatma düğmesi: köşedeki adsız düğme (${kose.x}, ${kose.y})`);
+    await parmak(`/dokun?x=${kose.x}&y=${kose.y}`);
   };
   return { hatalar, sorun, goruntu, gunlukBak, ac, sayfa, ayniSayfaMi, ekranAgaci, surec, yaz, ustEkran, reklamEkrani, anaEkran, testCihaziMi, reklamiKapat, adimAdi: (a) => (adim = a) };
 }
