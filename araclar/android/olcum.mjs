@@ -21,7 +21,7 @@ const geri = async () => { kabuk('input keyevent 4'); if (!(await s.olana(`!(${G
 for (let i = 0; i < 70; i++) {
   // dokun() önce ekran ağacını okur (~2 sn), sonra "input tap": dondurma, tap süreci görünür görünmez farklı gecikmelerle.
   const gecik = (30 + (i % 14) * 25) / 1000;
-  kabuk(`(n=0; while ! pgrep -f "commands.input.Input tap" > /dev/null && [ $n -lt 900 ]; do n=$((n+1)); sleep 0.01; done; sleep ${gecik}; kill -STOP ${pid}; sleep 0.7; kill -CONT ${pid}) > /dev/null 2>&1 &`);
+  kabuk(`(n=0; while ! pgrep -f "[c]ommands.input.Input tap" > /dev/null && [ $n -lt 900 ]; do n=$((n+1)); sleep 0.01; done; sleep ${gecik}; kill -STOP ${pid}; sleep 0.7; kill -CONT ${pid}) > /dev/null 2>&1 &`);
   satirlar = [];
   const oldu = await s.dokunOlana('#giris-basla', GECTI, 4).catch((e) => 'hata: ' + e.message);
   const uzun = satirlar.filter((x) => x.includes('uzun basma')).length;
