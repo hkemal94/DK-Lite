@@ -11,19 +11,16 @@ name: iPhone denemesi
 
 on:
   workflow_call:
-  push:
-    branches: ['ajans/**']
-    paths: &yollar ['ios/**', 'src/**', 'public/**', 'index.html', 'package*.json', 'capacitor.config.json', 'vite.config.ts', '.env.ios', 'android/app/build.gradle', 'android/app/src/main/res/values/strings.xml', 'araclar/ios/**', 'araclar/android/ortak.mjs', 'araclar/android/reklam-akisi.mjs', 'araclar/android/deneme-ayari.mjs', '.github/workflows/ios-denemesi.yml']
   pull_request:
-    paths: *yollar
+    paths: ['ios/**', 'src/**', 'public/**', 'index.html', 'package*.json', 'capacitor.config.json', 'vite.config.ts', '.env.ios', 'android/app/build.gradle', 'android/app/src/main/res/values/strings.xml', 'araclar/ios/**', 'araclar/android/ortak.mjs', 'araclar/android/reklam-akisi.mjs', 'araclar/android/deneme-ayari.mjs', '.github/workflows/ios-denemesi.yml']
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# Aynı gönderi hem dal hem PR için tetiklenir; ikisi ayrı koşudur, yalnız eskileri iptal olur.
+# Yeni gönderi gelince eskisinin koşusu iptal olur.
 concurrency:
-  group: ios-${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
+  group: ios-${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 env:
@@ -32,7 +29,7 @@ env:
 
 jobs:
   derle:
-    name: Simülatör için derle
+    name: Derle ve paketi denetle
     runs-on: macos-15
     timeout-minutes: 45
     steps:
@@ -44,13 +41,13 @@ jobs:
       - run: npm ci
       - run: npm run build:ios
       - run: npm run ios:hazirla
-      - name: Derle (Release, imzasız)
+      - name: Simülatör için derle (Release, imzasız)
         run: |
           set -o pipefail
           xcodebuild -version
           xcodebuild build-for-testing -project ios/App/App.xcodeproj -scheme App -configuration Release \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath dd ARCHS=arm64 CODE_SIGNING_ALLOWED=NO 2>&1 \
-            | tee derleme.log | grep -E "error:|warning: .*App/App|BUILD|Resolved|@ [0-9]" 
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath dd -onlyUsePackageVersionsFromResolvedFile ARCHS=arm64 CODE_SIGNING_ALLOWED=NO 2>&1 \
+            | tee derleme.log | grep -E "error:|warning: .*App/App|BUILD|@ [0-9]"
           tar -C dd/Build -cf urun.tar Products
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
@@ -61,26 +58,12 @@ jobs:
             derleme.log
             ios/App/App.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
           retention-days: 3
-
-  telefon:
-    name: Telefon için derle ve denetle
-    runs-on: macos-15
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run build:ios
-      - run: npm run ios:hazirla
-      - name: Derle (Release, gerçek iPhone, imzasız)
+      - name: Gerçek iPhone için derle (Release, imzasız)
         run: |
           set -o pipefail
           xcodebuild build -project ios/App/App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO 2>&1 \
-            | tee derleme.log | grep -E "error:|warning: .*App/App|BUILD"
+            | tee telefon.log | grep -E "error:|warning: .*App/App|BUILD"
       - name: Paketin içi
         run: node araclar/ios/paket-denetimi.mjs dd/Build/Products/Release-iphoneos/App.app
       - name: Mağaza kapısı deneme kimliğini durduruyor mu
@@ -143,7 +126,7 @@ jobs:
   # İleride imza işi yalnız bunu bekler. Yukarıdakilerden biri kırmızı ya da iptalse bu iş hiç çalışmaz.
   kapi:
     name: Paket kapısı
-    needs: [derle, telefon, dene]
+    needs: [derle, dene]
     runs-on: ubuntu-latest
     steps:
       - run: echo "İki iPhone simülatörü, telefon derlemesi ve mağaza kapısı yeşil." >> "$GITHUB_STEP_SUMMARY"

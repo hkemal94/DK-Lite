@@ -93,7 +93,7 @@ güncellenir. Oyundaki listede yok; Google kütüphaneleriyle birlikte hukuki ko
 
 iPhone derlemesinde (25 Aralık 2026) aynı üçü iOS hâliyle gelir: Google Mobile Ads SDK 13.13.0 ve User Messaging Platform
 (Google'ın kendi koşulları; açık kaynak değil), WebView Native UI Engine (MIT). iPhone denemesi yalnız Apple'ın Xcode'uyla
-gelen araçları kullanır, ek paket yok. Oyundaki lisans listesinde "yalnız Google Play sürümünde" yazan satır iPhone'da
+gelen araçları kullanır, ek paket yok. Sürümler `Package.resolved` dosyasında sabit. Oyundaki lisans listesinde "yalnız Google Play sürümünde" yazan satır iPhone'da
 değişmeli (`docs/ios.md`).
 
 Oyunda başka kütüphane yok (22 Aralık 2026, `package.json`: yukarıdakiler ve yazı tipi paketi `@fontsource/poppins`).

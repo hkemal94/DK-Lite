@@ -43,8 +43,8 @@ final class Surucu: XCTestCase {
         case "/dokun": // nokta: sayfadaki piksel, ekranın sol üstünden
             oyun.coordinate(withNormalizedOffset: .zero)
                 .withOffset(CGVector(dx: Double(deger("x")) ?? 0, dy: Double(deger("y")) ?? 0)).tap()
-        case "/dugme": // yazısı ya da adı bu olan düğme (reklamın kapatma düğmesi)
-            let d = oyun.buttons.matching(NSPredicate(format: "label ==[c] %@ OR identifier ==[c] %@", deger("ad"), deger("ad"))).firstMatch
+        case "/dugme": // yazısı bu olan, basılabilen düğme (reklamın kapatma düğmesi)
+            let d = oyun.buttons.matching(NSPredicate(format: "label ==[c] %@ AND enabled == YES", deger("ad"))).firstMatch
             guard d.exists else { return ["var": false] }
             if d.isHittable { d.tap() } else { d.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
             return ["var": true]

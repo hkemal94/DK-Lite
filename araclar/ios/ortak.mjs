@@ -127,7 +127,7 @@ export function denemeKur({ uygulama }, cihaz, cikti) {
   const testCihaziMi = () => true; // Google: "iOS simulators are automatically configured as test devices"; kimlik de deneme kimliği
   const reklamiKapat = async (agac, testReklami) => {
     if (!testReklami) return console.log('"Test" yazısı okunmadı; reklama dokunulmadı');
-    for (const ad of ['Close Advertisement', 'Close', 'close', 'Close ad', 'close button']) if ((await parmak(`/dugme?ad=${encodeURIComponent(ad)}`)).var) return console.log(`kapatma düğmesi: ${ad}`);
+    for (const ad of ['Close', 'Close Advertisement', 'Close ad']) if ((await parmak(`/dugme?ad=${encodeURIComponent(ad)}`)).var) return console.log(`kapatma düğmesi: ${ad}`);
     console.log(`kapatma düğmesi bulunamadı:\n${agac.split('\n').filter((s) => /Button|Close/i.test(s)).slice(0, 20).join('\n')}`);
   };
   return { hatalar, sorun, goruntu, gunlukBak, ac, sayfa, ayniSayfaMi, ekranAgaci, surec, yaz, ustEkran, reklamEkrani, anaEkran, testCihaziMi, reklamiKapat, adimAdi: (a) => (adim = a) };
