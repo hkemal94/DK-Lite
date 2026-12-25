@@ -1,0 +1,69 @@
+name: Ölçüm
+on:
+  push:
+    branches: ['ajans/dokunus-olcum']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  ac:
+    name: ${{ matrix.api }} ${{ matrix.gpu }} ${{ matrix.kopya }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [36]
+        gpu: [swangle_indirect]
+        kopya: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v7
+        with:
+          name: deneme-paketi
+          run-id: 51742751656
+          github-token: ${{ github.token }}
+      - name: Emülatörü kur
+        run: |
+          sudo chmod 666 /dev/kvm
+          # Emülatörü kuran ve açan araç aynı klasöre baksın (yoksa "Unknown AVD" der).
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
+          "$SDK/sdkmanager" --licenses < <(yes 2>/dev/null) > /dev/null
+          "$SDK/sdkmanager" "platform-tools" "emulator" "system-images;android-${{ matrix.api }};google_apis;x86_64" > /dev/null
+          echo no | "$SDK/avdmanager" create avd -n deneme -k "system-images;android-${{ matrix.api }};google_apis;x86_64" -d pixel_6
+          "$ANDROID_HOME/emulator/emulator" -list-avds
+          "$ANDROID_HOME/emulator/emulator" -accel-check
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+      - name: Emülatörü aç
+        timeout-minutes: 12
+        run: |
+          # Ekran kartı ayarı 24 Aralık 2026'da DK Lite'ta ölçüldü. "swiftshader_indirect": ilk kare
+          # 4–8 sn bekletiyor, Android "yanıt vermiyor" diyor. "swangle_indirect": 0,5–2,5 sn.
+          nohup "$ANDROID_HOME/emulator/emulator" -avd deneme -no-window -no-audio -no-boot-anim -no-snapshot -feature -HardwareDecoder -gpu ${{ matrix.gpu }} -memory 4096 -cores 4 > emulator.log 2>&1 &
+          timeout 120 adb wait-for-device || { cat emulator.log; exit 1; }
+          for i in $(seq 1 160); do
+            [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break
+            sleep 3
+          done
+          [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] || { tail -40 emulator.log; exit 1; }
+      - name: Paketi kur
+        run: java -jar bundletool.jar install-apks --apks=deneme.apks
+      - name: Ölç
+        env:
+          KOPYA: ${{ matrix.kopya }}
+        run: node araclar/android/olcum.mjs cikti
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }} # yalnız kanıt: ekran görüntüleri ve günlük; sonucu değiştirmez
+        with:
+          name: acilis-${{ matrix.api }}-${{ matrix.gpu }}-${{ matrix.kopya }}
+          path: |
+            cikti
+            emulator.log
+          if-no-files-found: ignore
+          retention-days: 14
