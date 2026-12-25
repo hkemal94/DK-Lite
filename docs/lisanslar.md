@@ -75,7 +75,8 @@ Kullanılmayan Canva çizimleri (oyunda yok): ilk Türk kahvesi (süslü fincan,
 | `@capacitor/android` 9.2.0 | Play paketinin Android kabuğu (`android/` klasörü) | MIT |
 | `@capacitor/app` 9.0.2 | Yalnız Play paketinde: telefonun geri tuşu ve girişte "Evet" ile uygulamayı kapatma (16 Aralık 2026, tasarım belgesi 0.94) | MIT |
 | `@capacitor-community/admob` 9.0.1 | Yalnız Play paketinde: ödüllü reklam ve Google'ın onay aracı (UMP) (14 Aralık 2026, tasarım belgesi 0.81) | MIT |
-| `@capacitor/cli` 9.2.0 | Android paketini hazırlayan araç; oyunun içine girmez | MIT |
+| `@capacitor/ios` 9.2.0 | iPhone uygulamasının kabuğu (`ios/` klasörü; 25 Aralık 2026, `docs/ios.md`). Yalnız iPhone derlemesine girer | MIT |
+| `@capacitor/cli` 9.2.0 | Android ve iPhone projesini hazırlayan araç; oyunun içine girmez | MIT |
 
 Lisans türleri paketlerin kendi `package.json` ve `LICENSE` dosyalarından (22 Aralık 2026). Capacitor paketlerinin
 telif sahibi Ionic (Drifty Co.), AdMob eklentisininki Capacitor Community.
@@ -89,6 +90,11 @@ Eklenti ayrıca **WebView Native UI Engine**'i getirir (`io.github.webview-nativ
 bakımcılarından rdlabo): ekrana gömülü reklamları web sayfasıyla birlikte yerleştirir. DK Lite o reklam türünü kullanmaz,
 ama eklenti onsuz derlenmez. Sürüm `android/gradle.properties`'te sabit (22 Aralık 2026); eklenti güncellenince birlikte
 güncellenir. Oyundaki listede yok; Google kütüphaneleriyle birlikte hukuki kontrolde bakılacak.
+
+iPhone derlemesinde (25 Aralık 2026) aynı üçü iOS hâliyle gelir: Google Mobile Ads SDK 13.13.0 ve User Messaging Platform
+(Google'ın kendi koşulları; açık kaynak değil), WebView Native UI Engine (MIT). iPhone denemesi yalnız Apple'ın Xcode'uyla
+gelen araçları kullanır, ek paket yok. Sürümler `Package.resolved` dosyasında sabit. Oyundaki lisans listesinde "yalnız Google Play sürümünde" yazan satır iPhone'da
+değişmeli (`docs/ios.md`).
 
 Oyunda başka kütüphane yok (22 Aralık 2026, `package.json`: yukarıdakiler ve yazı tipi paketi `@fontsource/poppins`).
 Oyundaki liste (Ayarlar → Hakkında → Lisanslar ve emeği geçenler → Yazılım) Capacitor ve AdMob eklentisi satırlarıyla

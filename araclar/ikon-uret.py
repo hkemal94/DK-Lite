@@ -81,6 +81,10 @@ def main():
     kaydet(im.resize((512, 512), Image.LANCZOS).convert('RGBA'), play)
     assert os.path.getsize(play) <= 1024 * 1024, 'Play simgesi 1 MB üstünde'
 
+    # iPhone ve App Store simgesi: 1024, kare, saydamsız (iPhone köşeleri kendi yuvarlar)
+    kaydet(im.resize((1024, 1024), Image.LANCZOS),
+           os.path.join(KOK, 'ios', 'App', 'App', 'Assets.xcassets', 'AppIcon.appiconset', 'AppIcon-512@2x.png'))
+
     katman = on_katman(a, sari)
     katman = Image.fromarray(np.clip(katman.round(), 0, 255).astype('uint8'), 'RGB')
     for ad, k in {'mdpi': 1, 'hdpi': 1.5, 'xhdpi': 2, 'xxhdpi': 3, 'xxxhdpi': 4}.items():

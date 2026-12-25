@@ -1,14 +1,15 @@
 // DK Lite'ta ödüllü reklam akışı, oyuncu gibi (24 Aralık 2026; tasarım belgesi 1.21): Mağaza'da para, bölümde sorulu yardımcı,
 // uçak modunda reklamsız oyun. Dokunuşlar ekrana; oyunun sayfası yalnız okunur. Başta tek seferlik kayıt kurulur (5. bölüm
-// açık, yardımcılar 0), yoksa öğretici bölümü bitirip yardımcıları tüketmek gerekirdi.
+// açık, yardımcılar 0), yoksa öğretici bölümü bitirip yardımcıları tüketmek gerekirdi. Android ve iPhone denemesinde aynı akış
+// çalışır; telefona özel işler (reklam ekranı açık mı, kapatma, ana ekran) ortak.mjs'lerdedir.
 //
 // Gerçek reklam riski: Google, emülatörü kendiliğinden test cihazı sayar
 // (https://developers.google.com/admob/android/next-gen/test-ads). Yine de günlükte "configured as a test device" görülmeden
 // reklam düğmesine basılmaz; reklamın kendisine hiç dokunulmaz ("Test Ad" yazısı görünse bile), kapatmak için telefonun geri
 // tuşu kullanılır; kapatma düğmesine yalnız "Test Ad" yazısı okunduysa basılır.
-import { bekle, kabuk } from './ortak.mjs';
+import { bekle } from './ortak.mjs';
 
-const KAYIT = `(() => {
+export const KAYIT = `(() => {
   const L = localStorage, bugun = new Date().toLocaleDateString('sv');
   L.setItem('dk-lite-ogretici', '1');
   L.setItem('dk-lite-nasil', '1');
@@ -36,34 +37,32 @@ export default async function reklamAkisi(d, { ucak }) {
     console.log(`::warning::${ad}: reklam gelmedi. Neden: ${neden}\n${satirlar.slice(-5).join('\n')}`);
     return 'reklam-yok';
   };
-  const reklamEkrani = () => /AdActivity/.test(kabuk('dumpsys activity activities | grep -E "topResumedActivity|mResumedActivity|ResumedActivity:"'));
+  const { reklamEkrani } = d;
 
   // Reklam açıldıktan sonra: görüntüsünü alır, kapanana kadar bekler.
   const reklamiBitir = async (ad) => {
     let acildi = false;
-    for (let i = 0; i < 30 && !(acildi = reklamEkrani()); i++) await bekle(0.5);
+    for (let i = 0; i < 30 && !(acildi = await reklamEkrani()); i++) await bekle(0.5);
     if (!acildi) throw new Error(`${ad}: reklam ekranı açılmadı`);
     await bekle(6);
     d.goruntu(`${ad}-reklam`);
-    const agac = d.ekranAgaci();
+    const agac = await d.ekranAgaci();
     d.yaz(`${ad}-reklam.xml`, agac);
     let testReklami = /Test (Ad|mode)/i.test(agac);
     console.log(`${ad}: reklam açık, "Test Ad" yazısı ${testReklami ? 'görünüyor' : 'ekran ağacında yok (görüntüye bak); kapatmak için yalnız geri tuşu'}`);
     // Ödüllü reklam en çok 60 saniye sayılır; kapatma düğmesi ödül kazanılınca gelir.
-    for (let i = 0; i < 24 && reklamEkrani(); i++) {
+    for (let i = 0; i < 24 && (await reklamEkrani()); i++) {
       await bekle(5);
-      const a = d.ekranAgaci();
+      const a = await d.ekranAgaci();
       testReklami ||= /Test (Ad|mode)/i.test(a);
       if (/reward granted|reward earned/i.test(a) || i >= 6) {
         d.goruntu(`${ad}-reklam-sonu`);
         d.yaz(`${ad}-reklam-sonu.xml`, a);
-        const k = testReklami && /<node[^>]*(?:content-desc|text)="[^"]*(?:close|Close)[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(a);
-        if (k) kabuk(`input tap ${(+k[1] + +k[3]) >> 1} ${(+k[2] + +k[4]) >> 1}`);
-        else kabuk('input keyevent 4');
+        await d.reklamiKapat(a, testReklami);
         await bekle(2);
       }
     }
-    if (reklamEkrani()) throw new Error(`${ad}: reklam kapanmadı`);
+    if (await reklamEkrani()) throw new Error(`${ad}: reklam kapanmadı`);
     await bekle(5); // yoldaki haber için oyunun kendi beklemesi 3 sn
   };
 
@@ -73,7 +72,7 @@ export default async function reklamAkisi(d, { ucak }) {
   await s.oku(KAYIT);
   s.kapat();
   // Tarayıcı kaydı diske birkaç saniye sonra yazar; hemen kapatılırsa kayıt gider.
-  kabuk('input keyevent KEYCODE_HOME');
+  await d.anaEkran();
   await bekle(12);
   let geldi = false;
   for (let tur = 1; tur <= 3 && !geldi; tur++) {
@@ -96,7 +95,7 @@ export default async function reklamAkisi(d, { ucak }) {
     }
   }
   if (!geldi) return 'reklam-yok';
-  if (!/configured as a test device/.test(d.gunlukBak())) throw new Error('emülatörün test cihazı olduğu günlükte yok; gerçek reklam riski, reklam açılmadı');
+  if (!d.testCihaziMi()) throw new Error('emülatörün test cihazı olduğu günlükte yok; gerçek reklam riski, reklam açılmadı');
 
   // Mağaza: "Watch an ad +25". Sayaç ekranda okunur.
   d.adimAdi('5-magaza-para');
@@ -120,7 +119,7 @@ export default async function reklamAkisi(d, { ucak }) {
   if (!(await s.olana(`!!document.querySelector('.yardim-dugme.reklamli[data-yardim="karistir"]')`, REKLAM_BEKLEME_SN))) return reklamYok('6-yardimci');
   if (!(await s.dokunOlana('.yardim-dugme[data-yardim="karistir"]', `!!document.querySelector('#yardimci-reklam-izle')`, 5))) throw new Error('reklamdan önce soru çıkmadı');
   await bekle(1);
-  if (reklamEkrani()) throw new Error('soru cevaplanmadan reklam açıldı');
+  if (await reklamEkrani()) throw new Error('soru cevaplanmadan reklam açıldı');
   d.goruntu('6-yardimci-soru');
   if (!(await s.dokunOlana('#yardimci-reklam-izle', reklamEkrani, 15))) throw new Error('6-yardimci: reklam ekranı açılmadı');
   await reklamiBitir('6-yardimci');
@@ -156,12 +155,12 @@ const magazaAc = async (s) => {
 const magazaKapat = async (s) => {
   if (!(await s.dokunOlana('#magaza-kapat', `!document.querySelector('#magaza')`, 5))) throw new Error('Mağaza kapanmadı');
 };
-const bolumeBasla = async (s) => {
+export const bolumeBasla = async (s) => {
   if (!(await s.dokunOlana('#giris-basla', `document.querySelector('.giris').classList.contains('gizli')`, 5))) throw new Error('"Play" düğmesinden sonra bölüm başlamadı');
 };
 
 // Bir sütuna dokunur; hamle sayacı ekranda artmalı.
-async function sutunaDokun(d, s, ad) {
+export async function sutunaDokun(d, s, ad) {
   const HAMLE = `Number([...document.querySelectorAll('.sayac-deger')].map((e) => /^(\\d+)\\/\\d+$/.exec(e.textContent)?.[1]).find(Boolean) ?? NaN)`; // "3/60"
   const once = await s.oku(HAMLE);
   if (!(await s.dokunOlana('.sutun', `${HAMLE} > ${once}`, 4))) throw new Error(`${ad}: sütuna dokununca hamle artmadı (${once})`);

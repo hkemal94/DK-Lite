@@ -104,52 +104,71 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
         });
         ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression: kod, returnByValue: true, awaitPromise: true } }));
       });
-    // Parmak: düğmenin ortası. Üstünde başka şey varsa dokunmaz, hata verir.
-    const dokun = async (secici) => {
-      const y = await oku(`(() => { const d = document.querySelector(${JSON.stringify(secici)}); if (!d) return null; const r = d.getBoundingClientRect();
-        const x = r.x + r.width / 2, y = r.y + r.height / 2; const u = document.elementFromPoint(x, y); return { x, y, k: devicePixelRatio, acik: !!u && (d.contains(u) || u.contains(d)) }; })()`);
-      if (!y) throw new Error(`düğme yok: ${secici}`);
-      if (!y.acik) throw new Error(`düğmenin üstü kapalı: ${secici}`);
+    const dokunNokta = ({ x, y, k }) => {
       const ust = Number(/class="android\.webkit\.WebView"[^>]*bounds="\[\d+,(\d+)\]/.exec(ekranAgaci())?.[1] ?? 0);
-      kabuk(`input tap ${Math.round(y.x * y.k)} ${Math.round(y.y * y.k + ust)}`);
+      kabuk(`input tap ${Math.round(x * k)} ${Math.round(y * k + ust)}`);
     };
-    // Dokunur, `kosul` (sayfada okunan ifade ya da işlev) gerçekleşene kadar bekler. Simülatör çok yavaşsa parmağın basması ile
-    // kalkması arasına yarım saniye girer; tarayıcı bunu "uzun basma" sayar, düğmeye tıklanmamış olur (24 Aralık 2026). Yalnız
-    // uzun basma olduysa yeniden dokunulur. Kısa dokunuştan sonra koşul gerçekleşmezse oyunun hatasıdır.
-    // Uzun basmayı tarayıcının kendi işareti (contextmenu) gösterir. Olayların saatinden okunmaz: "input tap" basmaya ve kalkmaya
-    // aynı saati yazar, fark hep 0 çıkar (25 Aralık 2026, Android 16). Yazılan süre sayfanın iki olayı gördüğü anların arasıdır.
-    const dokunOlana = async (secici, kosul, sn) => {
-      const oldu = typeof kosul === 'function' ? () => bekleOlana(kosul, sn) : () => olana(kosul, sn);
-      for (let i = 0; i < 3; i++) {
-        await oku(`(() => { const b = (window.denemeBasma ??= {}); b.sure = -1; b.uzun = false; if (b.kurulu) return; b.kurulu = true;
-          addEventListener('pointerdown', () => (b.an = performance.now()), true);
-          addEventListener('contextmenu', () => (b.uzun = true), true);
-          for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => (b.sure = Math.round(performance.now() - b.an)), true); })()`);
-        await dokun(secici);
-        if (await oldu()) {
-          if (typeof kosul !== 'function') console.log(`${secici}: oldu; basma ${await oku('window.denemeBasma.sure')} ms`);
-          return true;
-        }
-        const { sure, uzun } = await oku('({ sure: denemeBasma.sure, uzun: denemeBasma.uzun })');
-        console.log(`${secici}: sonuç gelmedi; ${sure < 0 ? 'dokunuş sayfaya ulaşmadı' : `basma ${sure} ms, ${uzun ? 'uzun basma sayıldı' : 'kısa dokunuş'}`}`);
-        if (!uzun) return false;
-      }
-      return false;
-    };
-    const olana = async (kosul, sn) => {
-      for (let i = 0; i < sn * 2; i++) {
-        if (await oku(kosul)) return true;
-        await bekle(0.5);
-      }
-      return false;
-    };
-    return { oku, dokun, dokunOlana, olana, kapat: () => ws.close() };
+    return { oku, ...sayfaAraclari(oku, dokunNokta), kapat: () => ws.close() };
   };
   const ekranAgaci = () => {
     kabuk('uiautomator dump /sdcard/ekran.xml');
     return kabuk('cat /sdcard/ekran.xml');
   };
-  return { hatalar, sorun, goruntu, gunlukBak, ac, sayfa, ekranAgaci, surec, yaz, adimAdi: (a) => (adim = a) };
+  // Reklam akışının (reklam-akisi.mjs) telefona özel işleri; iPhone'daki karşılıkları araclar/ios/ortak.mjs'te.
+  const reklamEkrani = () => /AdActivity/.test(kabuk('dumpsys activity activities | grep -E "topResumedActivity|mResumedActivity|ResumedActivity:"'));
+  const anaEkran = () => kabuk('input keyevent KEYCODE_HOME');
+  const testCihaziMi = () => /configured as a test device/.test(gunlukBak());
+  // Kapatma düğmesine yalnız "Test Ad" yazısı okunduysa basılır; yoksa telefonun geri tuşu.
+  const reklamiKapat = (agac, testReklami) => {
+    const k = testReklami && /<node[^>]*(?:content-desc|text)="[^"]*(?:close|Close)[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(agac);
+    if (k) kabuk(`input tap ${(+k[1] + +k[3]) >> 1} ${(+k[2] + +k[4]) >> 1}`);
+    else kabuk('input keyevent 4');
+  };
+  return { hatalar, sorun, goruntu, gunlukBak, ac, sayfa, ekranAgaci, surec, yaz, reklamEkrani, anaEkran, testCihaziMi, reklamiKapat, adimAdi: (a) => (adim = a) };
+}
+
+// Oyunun sayfasında parmakla iş yapmak; Android ve iPhone denemesinde aynıdır (araclar/ios/ortak.mjs). `oku` sayfada kod okur,
+// `dokunNokta` verilen noktaya ({ x, y } sayfa pikseli, k: ekranın piksel katı) telefonun kendi dokunuşuyla dokunur.
+export function sayfaAraclari(oku, dokunNokta) {
+  // Parmak: düğmenin ortası. Üstünde başka şey varsa dokunmaz, hata verir.
+  const dokun = async (secici) => {
+    const y = await oku(`(() => { const d = document.querySelector(${JSON.stringify(secici)}); if (!d) return null; const r = d.getBoundingClientRect();
+      const x = r.x + r.width / 2, y = r.y + r.height / 2; const u = document.elementFromPoint(x, y); return { x, y, k: devicePixelRatio, acik: !!u && (d.contains(u) || u.contains(d)) }; })()`);
+    if (!y) throw new Error(`düğme yok: ${secici}`);
+    if (!y.acik) throw new Error(`düğmenin üstü kapalı: ${secici}`);
+    await dokunNokta(y);
+  };
+  // Dokunur, `kosul` (sayfada okunan ifade ya da işlev) gerçekleşene kadar bekler. Simülatör çok yavaşsa parmağın basması ile
+  // kalkması arasına yarım saniye girer; tarayıcı bunu "uzun basma" sayar, düğmeye tıklanmamış olur (24 Aralık 2026). Yalnız
+  // uzun basma olduysa yeniden dokunulur. Kısa dokunuştan sonra koşul gerçekleşmezse oyunun hatasıdır.
+  // Uzun basmayı tarayıcının kendi işareti (contextmenu) gösterir. Olayların saatinden okunmaz: "input tap" basmaya ve kalkmaya
+  // aynı saati yazar, fark hep 0 çıkar (25 Aralık 2026, Android 16). Yazılan süre sayfanın iki olayı gördüğü anların arasıdır.
+  const dokunOlana = async (secici, kosul, sn) => {
+    const oldu = typeof kosul === 'function' ? () => bekleOlana(kosul, sn) : () => olana(kosul, sn);
+    for (let i = 0; i < 3; i++) {
+      await oku(`(() => { const b = (window.denemeBasma ??= {}); b.sure = -1; b.uzun = false; if (b.kurulu) return; b.kurulu = true;
+        addEventListener('pointerdown', () => (b.an = performance.now()), true);
+        addEventListener('contextmenu', () => (b.uzun = true), true);
+        for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => (b.sure = Math.round(performance.now() - b.an)), true); })()`);
+      await dokun(secici);
+      if (await oldu()) {
+        if (typeof kosul !== 'function') console.log(`${secici}: oldu; basma ${await oku('window.denemeBasma.sure')} ms`);
+        return true;
+      }
+      const { sure, uzun } = await oku('({ sure: denemeBasma.sure, uzun: denemeBasma.uzun })');
+      console.log(`${secici}: sonuç gelmedi; ${sure < 0 ? 'dokunuş sayfaya ulaşmadı' : `basma ${sure} ms, ${uzun ? 'uzun basma sayıldı' : 'kısa dokunuş'}`}`);
+      if (!uzun) return false;
+    }
+    return false;
+  };
+  const olana = async (kosul, sn) => {
+    for (let i = 0; i < sn * 2; i++) {
+      if (await oku(kosul)) return true;
+      await bekle(0.5);
+    }
+    return false;
+  };
+  return { dokun, dokunOlana, olana };
 }
 
 // Emülatörün başka bir uygulaması (ör. Pixel Launcher) emülatör yüklüyken yanıt vermeyebilir; Android'in "isn't responding"

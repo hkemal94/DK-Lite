@@ -123,6 +123,7 @@ import { isaretSvg } from './isaretler';
 import { urunSimgesi } from './urunSimgesi';
 import { efektCal, geriBildirim, musteriSesi, muzikGuncelle, sesAyarlariniBagla, sesBeklet, titret } from './ses';
 import { gorunumUygula } from './gorunum';
+import { IPHONE } from './platform';
 import { DESTEK_EPOSTASI, hukukiSayfa, HUKUKI_SAYFALAR, type HukukiSayfaId } from './hukuki';
 import { ayarOku, ayarYaz, bolumKazanildi, hepsiBitti, kayitOku, nasilGosterildi, nasilGosterildiMi, ogreticiBitti, ogreticiBittiMi, sonsuzKazanildi, sonsuzOku, sonsuzSeriBitti, type Ayarlar, type Kayit } from './kayit';
 import { ayAdi, pulSayfasiCiz } from './pul/sayfa';
@@ -1045,7 +1046,7 @@ export class Oyun {
         this.ayarlar.titresim = acik;
         kaydet();
         if (acik) titret('eslesme'); // açınca küçük bir örnek (sipariş titreşimi)
-      }, t("Web'de iPhone (Safari) titreşimi desteklemez.")),
+      }, IPHONE ? undefined : t("Web'de iPhone (Safari) titreşimi desteklemez.")),
     );
     const orta = document.createElement('div');
     orta.className = 'ayar-liste';

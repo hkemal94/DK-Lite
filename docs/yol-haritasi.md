@@ -16,6 +16,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 25 Aralık (öneri; `ajans/ios-iskelet`; `docs/ios.md`; Kemal: "Oyunu iOS'a da çıkarmamız lazım", önce DK Lite): **iPhone projesi kuruldu, bulutta deneniyor.** Oyun iPhone uygulaması olarak derleniyor; her değişiklikte iki iPhone simülatöründe açılıp oynanıyor. Reklam Google'ın deneme reklamı (DENEME). Apple hesabı, gerçek reklam kimliği ve mağaza paketi yok. Android ve web sürümünde değişen yok.
 - 24 Aralık (öneri; `ajans/play-goruntuleri-1-0-4`; yalnız görsel ve belge): **Google Play için yeni ekran görüntüleri (taslak).** Giriş, oyun ve Mağaza kareleri 1.0.4'ten yeniden çekildi, üç dilde: yeni kar tanesi, balonlarda tam görünen adet, 1600'lük kostüm fiyatı. Öbür üç kare aynı. Play'e yüklenmedi; Kemal onaylayınca Kol girer. Oyunda değişen yok.
 - 25 Aralık (öneri; `ajans/deneme-dokunus`; tasarım belgesi 1.24; yalnız deneme aracı): **Açılış denemesi boşa giden dokunuşu ayırt eder.** Simülatör takılıp dokunuş "uzun basma" sayılırsa yeniden dokunur ve bunu yazar; oyun kısa dokunuşa cevap vermezse kırmızı kalır. Oyunda değişen yok.
 - 24 Aralık (öneri; `ajans/surum-1-0-4`; tasarım belgesi 1.25): **Sürüm 1.0.4 (5) hazır, testçilere gidecek.** Altı hata düzeltmesi (#170) ve yeniden denenen reklam isteği (#169) bu sürümde. Üç dilde sürüm notu ve yükleme sırası `docs/magaza/surum-listesi.md`'de. Paket henüz üretilmedi; zamanı Kemal'in kararı. Oyunda bu PR'la değişen yalnız Hakkında'daki sürüm.

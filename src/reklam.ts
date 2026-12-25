@@ -2,7 +2,7 @@
 // Oyun ücretsiz; yalnız isteğe bağlı ödüllü reklam, zorunlu reklam yok. Dört ödül, dört ayrı reklam
 // birimi: 1 yardımcı, para, 1 can, ikinci şans (+5 hamle). Reklam yalnız oyuncu düğmeye basınca açılır.
 //
-// - Play paketinde (Capacitor, telefonda) reklam AdMob'dan gelir (@capacitor-community/admob).
+// - Telefon paketinde (Capacitor; Android ve iPhone) reklam AdMob'dan gelir (@capacitor-community/admob).
 //   Açılışta önce Google'ın onay aracı (UMP) çalışır: AB'deki oyuncuya onay formu çıkar; onay
 //   bilgisi "reklam istenebilir" demeden reklam kütüphanesi başlatılmaz, reklam istenmez.
 // - Kişiselleştirilmiş reklam hiçbir ülkede istenmez (Kemal, 24 Aralık 2026; tasarım belgesi 1.19): her istek "npa",
@@ -21,6 +21,7 @@
 
 import { Capacitor } from '@capacitor/core';
 import AYAR from './veri/oyun-ayarlari.json';
+import { IPHONE } from './platform';
 import { saatGeriAlindiysa } from './saat';
 import { sesBeklet } from './ses';
 import { simdi } from './tarih';
@@ -38,8 +39,9 @@ export const TELEFONDA: boolean = Capacitor.isNativePlatform();
 // Mağaza derlemesi mi (derleme anında sabitlenir; .env.magaza → VITE_REKLAM=gercek).
 const GERCEK: boolean = import.meta.env.VITE_REKLAM === 'gercek';
 
-// Google'ın herkese açık Android test ödüllü reklam birimi (geliştirme ve web).
-const TEST_BIRIMI = 'ca-app-pub-3940256099942544/5224354917';
+// Google'ın herkese açık test ödüllü reklam birimi (geliştirme ve web; iPhone'unki ayrı). iPhone'un gerçek birimleri henüz
+// yok (DENEME; docs/ios.md).
+const TEST_BIRIMI = IPHONE ? 'ca-app-pub-3940256099942544/1712485313' : 'ca-app-pub-3940256099942544/5224354917';
 const BIRIMLER: Record<OdulTuru, string> = GERCEK
   ? {
       yardimci: import.meta.env.VITE_ADMOB_ODUL_YARDIMCI ?? '',
