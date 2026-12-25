@@ -5,7 +5,7 @@
 # (Apple hesabı yok). Eklendiğinde bu dosyayı çağırır ve "Paket kapısı" işini bekler (needs); kapıyı atlatan ayar eklenmez.
 # Deneme reklam kimliğiyle mağaza paketi zaten çıkmaz: araclar/ios/magaza-kapisi.sh, aşağıda her seferinde sınanır.
 #
-# Para: yalnız standart GitHub makineleri (macos-15, ubuntu-latest); herkese açık depoda ücretsiz
+# Para: yalnız standart GitHub makineleri (macos-15, macos-26, ubuntu-latest); herkese açık depoda ücretsiz
 # (https://docs.github.com/en/billing/concepts/product-billing/github-actions). Adında "large" geçen makine kullanılmaz.
 name: iPhone denemesi
 
@@ -30,7 +30,7 @@ env:
 jobs:
   derle:
     name: Derle ve paketi denetle
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
@@ -84,14 +84,14 @@ jobs:
   dene:
     name: ${{ matrix.telefon }}, iOS ${{ matrix.ios }}
     needs: derle
-    runs-on: macos-15
+    runs-on: ${{ matrix.makine }}
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { ad: kucuk, telefon: 'iPhone SE (3rd generation)', ios: '18.6' } # küçük ekran, ana ekran düğmeli, çentiksiz
-          - { ad: yeni, telefon: 'iPhone 17', ios: '26.2' } # çentikli, altta çizgi
+          - { ad: kucuk, makine: macos-15, telefon: 'iPhone SE (3rd generation)', ios: '18.6' } # küçük ekran, ana ekran düğmeli, çentiksiz
+          - { ad: yeni, makine: macos-26, telefon: 'iPhone 17', ios: '26.2' } # çentikli, altta çizgi
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
