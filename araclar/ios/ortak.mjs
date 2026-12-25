@@ -44,6 +44,12 @@ export function cokmeKayitlari(sonra, uygulama) {
     .filter((d) => d.startsWith('com.apple.WebKit') || readFileSync(join(COKME, d), 'utf8').includes(uygulama));
 }
 
+// Sayfanın gördüğü dokunuş olayları ve saatleri; yalnız yazılır, hiçbir şeyi değiştirmez.
+const OLAY_DEFTERI = `(() => { if (window.denemeOlay) return true; const o = (window.denemeOlay = []);
+  for (const t of ['touchstart', 'touchmove', 'touchend', 'touchcancel', 'pointerdown', 'pointerup', 'pointercancel', 'mousemove', 'mousedown', 'mouseup', 'click', 'contextmenu'])
+    addEventListener(t, (e) => o.push(t + ' ' + Math.round(e.timeStamp) + '/' + Math.round(performance.now()) + ' ' + (e.target.id || e.target.className || e.target.tagName) + (e.defaultPrevented ? ' engelli' : '')), { capture: true, passive: true });
+  return true; })()`;
+
 export function denemeKur({ uygulama }, cihaz, cikti) {
   mkdirSync(cikti, { recursive: true });
   const hatalar = [];
@@ -113,8 +119,16 @@ export function denemeKur({ uygulama }, cihaz, cikti) {
     return JSON.parse(c.json)[0];
   };
   const sayfa = async () => {
-    await oku('1');
-    return { oku, ...sayfaAraclari(oku, ({ x, y }) => parmak(`/dokun?x=${x}&y=${y}`)), kapat: () => {} };
+    await oku(OLAY_DEFTERI);
+    const a = sayfaAraclari(oku, ({ x, y }) => parmak(`/dokun?x=${x}&y=${y}`));
+    // Dokunuş sonuç vermezse sayfanın gördüğü olaylar yazılır: tarayıcı mı tıklama üretmedi, oyun mu cevap vermedi.
+    const dokunOlana = async (secici, kosul, sn) => {
+      await oku('(denemeOlay.length = 0)');
+      const oldu = await a.dokunOlana(secici, kosul, sn);
+      if (!oldu) console.log(`sayfanın gördüğü olaylar: ${(await oku('denemeOlay')).join(' · ') || 'yok'}`);
+      return oldu;
+    };
+    return { oku, ...a, dokunOlana, kapat: () => {} };
   };
   // Sayfa kendiliğinden yeniden yüklendiyse (tarayıcısı çöktüyse) açılışta konan iz gider.
   const ayniSayfaMi = () => oku('window.denemeIzi === 1');

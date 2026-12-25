@@ -1,0 +1,34 @@
+name: iPhone dokunuş ölçümü (geçici)
+on:
+  push:
+    branches: ['ajans/ios-dokunus-olcum']
+permissions:
+  contents: read
+  actions: read
+env:
+  DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+jobs:
+  olc:
+    runs-on: ${{ matrix.m }}
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { m: macos-26, t: 'iPhone 17', i: '26.2' }
+          - { m: macos-15, t: 'iPhone SE (3rd generation)', i: '18.6' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@v7
+        with:
+          name: ios-simulator
+          run-id: 51848604088
+          github-token: ${{ github.token }}
+      - run: |
+          tar -xf urun.tar
+          C=$(xcrun simctl create deneme '${{ matrix.t }}' 'iOS${{ matrix.i }}')
+          xcrun simctl boot "$C"; xcrun simctl bootstatus "$C" -b
+          xcrun simctl install "$C" Products/Release-iphonesimulator/App.app
+          node araclar/ios/olcum.mjs Products/*.xctestrun "$C" cikti
