@@ -5,6 +5,8 @@ declare const __SURUM__: string;
 
 // Derleme ayarları (docs/deneme-girisi.md).
 interface ImportMetaEnv {
+  // "ios": iPhone derlemesi (src/platform.ts). Boş: web ve Android.
+  readonly VITE_PLATFORM?: string;
   // "kapali": mağaza derlemesi, gizli deneme girişi yok. Boş: web deneme sürümü, giriş açık.
   readonly VITE_DENEME_GIRISI?: string;
   // "kapali": mağaza derlemesi, "?denetim" kapısı yok (src/denetim.ts). Boş: web sürümü, kapı açık.

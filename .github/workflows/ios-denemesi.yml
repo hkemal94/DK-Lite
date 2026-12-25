@@ -1,0 +1,99 @@
+# Oyun iPhone'da açılıyor mu (25 Aralık 2026; docs/ios.md). Android'deki "Açılış denemesi"nin iPhone hâli: oyun iPhone
+# simülatöründe açılır, parmakla dokunur gibi oynanır, reklam ve ödül denenir (araclar/ios/acilis-denemesi.mjs).
+#
+# KAPI (Kemal'in Android kuralının aynısı): hiçbir iPhone paketi bu denemeden geçmeden çıkmaz. İmza ve mağaza adımı henüz YOK
+# (Apple hesabı yok). Eklendiğinde bu dosyayı çağırır ve "Paket kapısı" işini bekler (needs); kapıyı atlatan ayar eklenmez.
+# Deneme reklam kimliğiyle mağaza paketi zaten çıkmaz: araclar/ios/magaza-kapisi.sh, aşağıda her seferinde sınanır.
+#
+# Para: yalnız standart GitHub makineleri (macos-15, ubuntu-latest); herkese açık depoda ücretsiz
+# (https://docs.github.com/en/billing/concepts/product-billing/github-actions). Adında "large" geçen makine kullanılmaz.
+name: iPhone denemesi
+
+on:
+  workflow_call:
+  push:
+    branches: ['ajans/**']
+    paths: &yollar ['ios/**', 'src/**', 'public/**', 'index.html', 'package*.json', 'capacitor.config.json', 'vite.config.ts', '.env.ios', 'android/app/build.gradle', 'android/app/src/main/res/values/strings.xml', 'araclar/ios/**', 'araclar/android/ortak.mjs', 'araclar/android/reklam-akisi.mjs', 'araclar/android/deneme-ayari.mjs', '.github/workflows/ios-denemesi.yml']
+  pull_request:
+    paths: *yollar
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Aynı gönderi hem dal hem PR için tetiklenir; ikisi ayrı koşudur, yalnız eskileri iptal olur.
+concurrency:
+  group: ios-${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+env:
+  # App Store'un istediği araç: Xcode 26 ve iOS 26 SDK (https://developer.apple.com/news/upcoming-requirements/).
+  DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+
+jobs:
+  derle:
+    name: Simülatör için derle
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:ios
+      - run: npm run ios:hazirla
+      - name: Derle (Release, imzasız)
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild build-for-testing -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath dd ARCHS=arm64 CODE_SIGNING_ALLOWED=NO 2>&1 \
+            | tee derleme.log | grep -E "error:|warning: .*App/App|BUILD|Resolved|@ [0-9]" 
+          tar -C dd/Build -cf urun.tar Products
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: ios-simulator
+          path: |
+            urun.tar
+            derleme.log
+            ios/App/App.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+          retention-days: 3
+
+  telefon:
+    name: Telefon için derle ve denetle
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:ios
+      - run: npm run ios:hazirla
+      - name: Derle (Release, gerçek iPhone, imzasız)
+        run: |
+          set -o pipefail
+          xcodebuild build -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO 2>&1 \
+            | tee derleme.log | grep -E "error:|warning: .*App/App|BUILD"
+      - name: Paketin içi
+        run: node araclar/ios/paket-denetimi.mjs dd/Build/Products/Release-iphoneos/App.app
+      - name: Mağaza kapısı deneme kimliğini durduruyor mu
+        run: |
+          if xcodebuild archive -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath dd -archivePath magaza.xcarchive CODE_SIGNING_ALLOWED=NO > arsiv.log 2>&1; then
+            echo "::error::Mağaza paketi deneme reklam kimliğiyle çıktı; kapı çalışmıyor"; exit 1
+          fi
+          grep "MAGAZA KAPISI" arsiv.log || { tail -40 arsiv.log; echo "::error::Arşiv başka nedenle durdu"; exit 1; }
+          test ! -e magaza.xcarchive/Products/Applications
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: ios-telefon-gunluk
+          path: '*.log'
+          retention-days: 3

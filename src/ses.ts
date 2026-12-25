@@ -5,11 +5,12 @@
 // Efektler Web Audio ile çalar, <audio> ile değil: <audio> iPhone'da ve Android'de telefonun ses odağını
 // alır, oyuncunun dinlediği müziği durdurur ya da kısar. Web Audio "ambient" oturumda başka uygulamanın
 // sesiyle birlikte çalar. Web Audio yoksa <audio>'ya dönülmez, oyun sessiz kalır.
-// Titreşim navigator.vibrate varsa çalışır (iPhone Safari web'de desteklemez).
+// Titreşim navigator.vibrate varsa çalışır (iPhone Safari web'de desteklemez; iPhone paketinde TitresimPlugin.swift).
 import type { KisiSesi } from './ayarlar';
 import type { Ayarlar } from './kayit';
 import { baskaMuzikCaliyor } from './baskaMuzik';
 import { muzikCal, muzikSustur } from './muzik';
+import { IPHONE, iphoneTitret } from './platform';
 
 export type SesOlayi = 'dokunma' | 'eslesme' | 'kazanma';
 export type MusteriAni = 'memnun' | 'gitti';
@@ -139,7 +140,7 @@ export function sesKur(): void {
     } else if (Date.now() - gizlendi < 1000) sesBeklet('arka', false);
     else void sor();
   });
-  bekleme.add('arka'); // ilk cevap gelene kadar ses açılmaz (yalnız Android paketinde birkaç milisaniye)
+  bekleme.add('arka'); // ilk cevap gelene kadar ses açılmaz (yalnız telefon paketinde birkaç milisaniye)
   void sor();
 }
 
@@ -210,6 +211,7 @@ export function musteriSesi(kisi: KisiSesi | undefined, an: MusteriAni): void {
 
 // Titreşim: ayarda kapalıysa ya da telefon desteklemiyorsa hiçbir şey olmaz.
 export function titret(olay: TitresimOlayi): void {
+  if (IPHONE && ayar?.titresim) return iphoneTitret(TITRESIM[olay]);
   if (!ayar || !ayar.titresim || typeof navigator === 'undefined' || !('vibrate' in navigator)) return;
   try {
     navigator.vibrate(TITRESIM[olay]);
