@@ -38,7 +38,7 @@ Ekran yalnız dik, yalnız iPhone (iPad hedefi yok).
 - **Başka müzik:** `MuzikBilgisiPlugin.swift`. Oyunun sesi "ambient": sessiz anahtarına uyar, çalan müziği kesmez. Reklam
   kütüphanesinin ses ayarını değiştirmesi de kapalı.
 - **Titreşim:** iPhone'un tarayıcısında yok; `TitresimPlugin.swift` Android'dekiyle aynı deseni çalar. Gücü `DENEME`.
-- **Dokunuş:** iPhone'un tarayıcısı ilk dokunuşu bazen boşa götürüyordu (simülatörde 16 açılışın 2'si); iPhone paketinde
+- **Dokunuş:** iPhone'un tarayıcısı ilk dokunuşu bazen boşa götürüyordu (iki simülatörde 32 açılışın 5'i); iPhone paketinde
   düğmenin tıklamasını oyun kendisi verir (`src/main.ts`).
 - **Dil:** `Info.plist`'teki dil listesi olmasa Türkçe iPhone'da oyun İngilizce açılırdı.
 

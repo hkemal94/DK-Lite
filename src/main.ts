@@ -76,8 +76,8 @@ document.addEventListener(
     }
     if (IPHONE && e.touches.length === 0) {
       // iPhone'un tarayıcısı, dokunuş biterken ekranda bir şey değişirse (ör. her saniye yenilenen can sayacı) dokunuşu "fareyle
-      // üstüne gelme" sayar ve tıklama üretmez: oyuncunun ilk dokunuşu boşa gider (25 Aralık 2026, simülatörde 16 ilk dokunuşun
-      // 2'si). Bu yüzden iPhone paketinde düğmenin tıklaması tarayıcıdan beklenmez, burada verilir.
+      // üstüne gelme" sayar ve tıklama üretmez: oyuncunun ilk dokunuşu boşa gider (25 Aralık 2026, simülatörde 32 ilk dokunuşun
+      // 5'i). Bu yüzden iPhone paketinde düğmenin tıklaması tarayıcıdan beklenmez, burada verilir.
       const dugme = (e.target as HTMLElement | null)?.closest<HTMLElement>('button, [role="button"], a');
       if (dugme) {
         e.preventDefault();

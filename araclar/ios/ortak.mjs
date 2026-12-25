@@ -37,7 +37,7 @@ export async function parmagiBaslat(xctestrun, cihaz, cikti) {
 
 // Çökme kayıtları: simülatördeki uygulamanınki de Mac'in kendi klasörüne düşer. Oyunun süreci ve tarayıcısı (WebKit) sayılır.
 const COKME = join(homedir(), 'Library/Logs/DiagnosticReports');
-export function cokmeKayitlari(sonra, uygulama) {
+function cokmeKayitlari(sonra, uygulama) {
   if (!existsSync(COKME)) return [];
   return readdirSync(COKME)
     .filter((d) => d.endsWith('.ips') && statSync(join(COKME, d)).mtimeMs > sonra)
@@ -83,6 +83,14 @@ export function denemeKur({ uygulama }, cihaz, cikti) {
     } catch {
       return 0;
     }
+  };
+
+  // Oyun çöktü mü: süreci öldü mü, sayfasını çizen tarayıcı süreci ölüp sayfa baştan mı yüklendi. Çökme kaydına (.ips)
+  // güvenilmez: GitHub'ın Mac'i her çökmede yazmıyor (25 Aralık 2026); varsa ayrıca saklanır.
+  const cokmeBak = async () => {
+    if (!surec()) return 'uygulama çöktü (süreci yok)';
+    if (!(await ayniSayfaMi().catch(() => false))) return 'oyunun sayfası çöktü ya da kendiliğinden yeniden yüklendi';
+    return '';
   };
 
   // Uygulamanın günlüğü ve çökme kaydı.
@@ -162,7 +170,7 @@ export function denemeKur({ uygulama }, cihaz, cikti) {
     console.log(`kapatma düğmesi: köşedeki adsız düğme (${kose.x}, ${kose.y})`);
     await parmak(`/dokun?x=${kose.x}&y=${kose.y}`);
   };
-  return { hatalar, sorun, goruntu, gunlukBak, ac, sayfa, ayniSayfaMi, ekranAgaci, surec, yaz, ustEkran, reklamEkrani, anaEkran, testCihaziMi, reklamiKapat, adimAdi: (a) => (adim = a) };
+  return { hatalar, sorun, goruntu, gunlukBak, ac, sayfa, ayniSayfaMi, cokmeBak, ekranAgaci, surec, yaz, ustEkran, reklamEkrani, anaEkran, testCihaziMi, reklamiKapat, adimAdi: (a) => (adim = a) };
 }
 
 // İnternetsiz: simülatörün uçak modu yok, Mac'in internetini kullanır. Mac'in güvenlik duvarı bütün yeni bağlantıları reddeder;

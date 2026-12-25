@@ -5,7 +5,7 @@
 import { appendFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import AYAR from './deneme-ayari.mjs';
-import { bekle, cokmeKayitlari, denemeKur, internet, parmagiBaslat, parmak } from './ortak.mjs';
+import { bekle, calistir, denemeKur, internet, parmagiBaslat, parmak } from './ortak.mjs';
 
 const [XCTESTRUN, CIHAZ, KLASOR = 'cikti'] = process.argv.slice(2);
 const CIKTI = resolve(KLASOR);
@@ -31,6 +31,8 @@ async function adim(ad, is) {
     }
     d.gunlukBak();
   }
+  const cokme = await d.cokmeBak();
+  if (cokme) d.sorun(cokme);
   ozet.push([ad, d.hatalar.length > once ? 'HATA' : sonuc === 'reklam-yok' ? 'Google reklam vermedi; ödül akışı DENENMEDİ' : 'temiz']);
   return sonuc;
 }
@@ -79,7 +81,7 @@ await adim('internetsiz açılış', async () => {
     await internet(true);
   }
 });
-// Oyuncunun ilk dokunuşu her açılışta işlemeli: hata yalnız bazı açılışlarda çıkar (25 Aralık 2026: 16 açılışın 2'sinde ilk
+// Oyuncunun ilk dokunuşu her açılışta işlemeli: hata yalnız bazı açılışlarda çıkar (25 Aralık 2026: 32 açılışın 5'inde ilk
 // dokunuş boşa gitti; src/main.ts → IPHONE). Açılıştan hemen sonra, simülatör en meşgulken dokunulur.
 if (!d.hatalar.length) await adim(`ilk dokunuş, ${ILK_DOKUNUS} açılış`, async () => {
   let bos = 0;
@@ -100,16 +102,24 @@ let reklam = null;
 if (AYAR.reklam && !d.hatalar.length) reklam = await adim('reklam ve ödül', async () => (await import(AYAR.reklam)).default(d, { ucak: (ac) => internet(!ac) }));
 else if (AYAR.reklam) ozet.push(['reklam ve ödül', 'denenmedi (öncesi geçmedi)']);
 
-// Denemenin gözü: oyun bilerek çökertilir, çökme kaydı görülmeli. Görülmezse yukarıdaki "temiz"lerin anlamı yoktur.
+// Denemenin gözü: önce oyunun sayfası, sonra oyunun kendisi bilerek çökertilir; ikisi de görülmeli. Görülmezse yukarıdaki
+// "temiz"lerin anlamı yoktur.
 if (!d.hatalar.length) {
-  d.adimAdi('göz');
-  const an = Date.now();
-  process.kill(d.surec(), 'SIGABRT');
-  let goruldu = [];
-  for (let i = 0; i < 30 && !(goruldu = cokmeKayitlari(an, AYAR.uygulama)).length; i++) await bekle(2);
-  if (goruldu.length) console.log(`bilerek çökertme görüldü: ${goruldu.join(', ')}`);
-  else d.sorun('bilerek çökertilen oyunun çökme kaydı görülmedi; deneme çökmeyi göremiyor');
-  ozet.push(['deneme çökmeyi görüyor mu', goruldu.length ? 'evet' : 'HAYIR']);
+  await d.ac('goz', 5);
+  const gozler = [
+    ['sayfa', () => calistir('pkill', ['-ABRT', '-f', 'RuntimeRoot/.*com.apple.WebKit.WebContent'])],
+    ['oyun', () => process.kill(d.surec(), 'SIGABRT')],
+  ];
+  for (const [ne, cokert] of gozler) {
+    const once = await d.cokmeBak();
+    cokert();
+    let goruldu = '';
+    for (let i = 0; i < 20 && !(goruldu = await d.cokmeBak()); i++) await bekle(1);
+    console.log(`bilerek çökertme (${ne}): önce "${once || 'sağlam'}", sonra "${goruldu || 'görülmedi'}"`);
+    if (once && ne === 'sayfa') d.sorun(`çökertmeden önce: ${once}`);
+    if (!goruldu || goruldu === once) d.sorun(`bilerek çökertme görülmedi (${ne}); deneme çökmeyi göremiyor`);
+  }
+  ozet.push(['deneme çökmeyi görüyor mu', d.hatalar.length ? 'HAYIR' : 'evet']);
 }
 await parmak('/son').catch(() => {});
 await Promise.race([new Promise((r) => surucu.on('exit', r)), bekle(30)]);
