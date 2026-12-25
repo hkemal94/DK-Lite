@@ -1,0 +1,155 @@
+// iPhone simülatörü denemelerinin ortak parçaları (25 Aralık 2026; docs/ios.md). Oyuna özel bir şey yok; başka oyun deposuna
+// olduğu gibi kopyalanır (oyunun ayarı: deneme-ayari.mjs). Android'dekiyle (araclar/android/ortak.mjs) aynı işleri verir.
+// İki kapı: 9333 oyunun sayfasını okur (DenemeKapisi.swift, yalnız simülatörde), 9334 parmaktır (Deneme/Surucu.swift, XCUITest).
+import { execFileSync, spawn } from 'node:child_process';
+import { copyFileSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+import { bekle, sayfaAraclari } from '../android/ortak.mjs';
+
+export { bekle };
+export const calistir = (k, a, sn = 120) => execFileSync(k, a, { maxBuffer: 1 << 28, timeout: sn * 1000, stdio: ['ignore', 'pipe', 'pipe'] }).toString();
+const simctl = (...a) => calistir('xcrun', ['simctl', ...a]);
+
+async function iste(kapi, yol, govde, sn = 15) {
+  const c = await fetch(`http://127.0.0.1:${kapi}${yol}`, { method: govde === undefined ? 'GET' : 'POST', body: govde, headers: { connection: 'close' }, signal: AbortSignal.timeout(sn * 1000) });
+  return c.json();
+}
+export const parmak = async (yol) => {
+  const c = await iste(9334, yol, undefined, 90);
+  if (c.hata) throw new Error(`parmak ${yol}: ${c.hata}`);
+  return c;
+};
+
+// Parmağı başlatır: Apple'ın deneme aracı, "/son" gelene kadar açık kalır.
+export async function parmagiBaslat(xctestrun, cihaz, cikti) {
+  const g = openSync(join(cikti, 'parmak.log'), 'w');
+  const p = spawn('xcodebuild', ['test-without-building', '-xctestrun', xctestrun, '-destination', `id=${cihaz}`, '-only-testing:Deneme/Surucu/testSur', '-resultBundlePath', join(cikti, 'parmak.xcresult')], { stdio: ['ignore', g, g] });
+  let kapandi = false;
+  p.on('exit', () => (kapandi = true));
+  for (let i = 0; i < 150; i++) {
+    if (kapandi) break;
+    if (await iste(9334, '/hazir').then((c) => c.tamam, () => false)) return p;
+    await bekle(2);
+  }
+  throw new Error('simülatörün parmağı (XCUITest) açılmadı; parmak.log');
+}
+
+// Çökme kayıtları: simülatördeki uygulamanınki de Mac'in kendi klasörüne düşer. Oyunun süreci ve tarayıcısı (WebKit) sayılır.
+const COKME = join(homedir(), 'Library/Logs/DiagnosticReports');
+export function cokmeKayitlari(sonra, uygulama) {
+  if (!existsSync(COKME)) return [];
+  return readdirSync(COKME)
+    .filter((d) => d.endsWith('.ips') && statSync(join(COKME, d)).mtimeMs > sonra)
+    .filter((d) => d.startsWith('com.apple.WebKit') || readFileSync(join(COKME, d), 'utf8').includes(uygulama));
+}
+
+export function denemeKur({ uygulama }, cihaz, cikti) {
+  mkdirSync(cikti, { recursive: true });
+  const hatalar = [];
+  let adim = 'hazirlik';
+  let pid = 0;
+  let acildi = Date.now();
+  const gorulen = new Set();
+  const yaz = (ad, veri) => writeFileSync(join(cikti, ad), veri);
+  const sorun = (m) => {
+    hatalar.push(`${adim}: ${m}`);
+    console.log(`::error::${adim}: ${m}`);
+  };
+  const goruntu = (ad) => simctl('io', cihaz, 'screenshot', join(cikti, `${ad}.png`));
+  const surec = () => {
+    try {
+      process.kill(pid, 0);
+      return pid;
+    } catch {
+      return 0;
+    }
+  };
+
+  // Uygulamanın günlüğü ve çökme kaydı.
+  const gunlukBak = () => {
+    const sn = Math.ceil((Date.now() - acildi) / 1000) + 5;
+    let g = '';
+    try {
+      g = simctl('spawn', cihaz, 'log', 'show', '--last', `${sn}s`, '--style', 'compact', '--predicate', 'processImagePath ENDSWITH "/App.app/App"');
+    } catch (e) {
+      console.log(`günlük okunamadı: ${e.message.split('\n')[0]}`);
+    }
+    yaz(`${adim}.log`, g);
+    for (const d of cokmeKayitlari(acildi, uygulama)) {
+      if (gorulen.has(d)) continue;
+      gorulen.add(d);
+      copyFileSync(join(COKME, d), join(cikti, d));
+      sorun(`çökme kaydı: ${d}`);
+    }
+    return g;
+  };
+
+  // Uygulamayı kapatıp soğuk açar. `ek`: açılış ayarı (ör. telefonun dili). Dönen: süreç numarası.
+  const ac = async (ad, sn, ek = []) => {
+    adim = ad;
+    console.log(`== ${ad}`);
+    try {
+      simctl('terminate', cihaz, uygulama);
+    } catch {
+      // zaten kapalı
+    }
+    await bekle(2);
+    acildi = Date.now();
+    pid = Number(/: (\d+)/.exec(simctl('launch', cihaz, uygulama, ...ek))?.[1]);
+    let hazir = false;
+    for (let i = 0; i < 60 && !(hazir = await iste(9333, '/', `!!document.querySelector('#kok')?.firstElementChild`, 5).then((c) => c.json === '[true]', () => false)); i++) await bekle(0.5);
+    if (hazir) console.log(`ekran ${((Date.now() - acildi) / 1000).toFixed(1)} saniyede geldi`);
+    else sorun('30 saniyede ekran gelmedi');
+    if (hazir) await iste(9333, '/', `(window.denemeIzi = 1)`);
+    await bekle(sn);
+    if (!surec()) sorun('uygulama yaşamıyor');
+    return pid;
+  };
+
+  const oku = async (kod) => {
+    const c = await iste(9333, '/', kod);
+    if (c.hata) throw new Error(`sayfa hatası: ${c.hata}`);
+    return JSON.parse(c.json)[0];
+  };
+  const sayfa = async () => {
+    await oku('1');
+    return { oku, ...sayfaAraclari(oku, ({ x, y }) => parmak(`/dokun?x=${x}&y=${y}`)), kapat: () => {} };
+  };
+  // Sayfa kendiliğinden yeniden yüklendiyse (tarayıcısı çöktüyse) açılışta konan iz gider.
+  const ayniSayfaMi = () => oku('window.denemeIzi === 1');
+
+  // Reklam akışının (araclar/android/reklam-akisi.mjs) telefona özel işleri.
+  const ustEkran = async () => (await iste(9333, '/', 'ust-ekran')).deger ?? '';
+  const reklamEkrani = async () => /^(GAD|GMA)/.test(await ustEkran());
+  const ekranAgaci = async () => (await parmak('/agac')).agac;
+  const anaEkran = () => parmak('/ana');
+  const testCihaziMi = () => true; // Google: "iOS simulators are automatically configured as test devices"; kimlik de deneme kimliği
+  const reklamiKapat = async (agac, testReklami) => {
+    if (!testReklami) return console.log('"Test" yazısı okunmadı; reklama dokunulmadı');
+    for (const ad of ['Close Advertisement', 'Close', 'close', 'Close ad', 'close button']) if ((await parmak(`/dugme?ad=${encodeURIComponent(ad)}`)).var) return console.log(`kapatma düğmesi: ${ad}`);
+    console.log(`kapatma düğmesi bulunamadı:\n${agac.split('\n').filter((s) => /Button|Close/i.test(s)).slice(0, 20).join('\n')}`);
+  };
+  return { hatalar, sorun, goruntu, gunlukBak, ac, sayfa, ayniSayfaMi, ekranAgaci, surec, yaz, ustEkran, reklamEkrani, anaEkran, testCihaziMi, reklamiKapat, adimAdi: (a) => (adim = a) };
+}
+
+// İnternetsiz: simülatörün uçak modu yok, Mac'in internetini kullanır. Mac'in güvenlik duvarı bütün yeni bağlantıları reddeder;
+// bilgisayarın kendi içi (deneme kapıları) açık kalır. Bağlantı gerçekten kesildi mi diye bakılır.
+export async function internet(acik) {
+  if (acik) calistir('sudo', ['pfctl', '-d']);
+  else {
+    writeFileSync('/tmp/internetsiz.conf', 'set skip on lo0\nblock return out quick all\n');
+    // Kurallar önce yüklenir, sonra açık bağlantılar düşürülür.
+    for (const a of [['-f', '/tmp/internetsiz.conf'], ['-E'], ['-F', 'states']]) {
+      try {
+        calistir('sudo', ['pfctl', ...a]);
+      } catch (e) {
+        if (!/already enabled/.test(e.stderr)) throw e;
+      }
+    }
+  }
+  await bekle(2);
+  const ulasildi = await fetch('https://www.google.com/generate_204', { signal: AbortSignal.timeout(10000) }).then(() => true, () => false);
+  if (ulasildi !== acik) throw new Error(`internet ${acik ? 'geri gelmedi' : 'kesilmedi'}; deneme yapılamadı`);
+  console.log(acik ? 'internet açık' : 'internet kapalı (denendi: google.com cevap vermiyor)');
+}

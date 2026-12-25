@@ -4,7 +4,7 @@
 // izni istenmiyor mu, simülatörün deneme kapısı pakete girmemiş mi.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { degerler } from './hazirla.mjs';
 
 const APP = process.argv[2];
@@ -36,17 +36,26 @@ for (const y of bildirimler) {
   console.log(`${y}: izleme ${!!p.NSPrivacyTracking}; toplanan ${(p.NSPrivacyCollectedDataTypes ?? []).map((x) => x.NSPrivacyCollectedDataType.replace('NSPrivacyCollectedDataType', '')).join(', ') || 'yok'}; gerekçeli kayıt ${kayit.join(', ') || 'yok'}`);
   if (p.NSPrivacyTracking) sorunlar.push(`${y}: "izleme var" diyor`);
 }
-// Apple'ın gerekçe istediği işlevler uygulamanın kendi dosyasında (Capacitor dahil) kullanılıyor mu; varsa bildirimde olmalı.
-const ikili = readFileSync(join(APP, b.CFBundleExecutable)).toString('latin1');
+// Apple'ın gerekçe istediği işlevler (developer.apple.com → "Describing use of required reason API"): bizim ve eklentilerin
+// derlenmiş parçalarında (.o) kullanılıyorsa bildirimde olmalı. Google'ın kitaplığı uygulamaya karışır ama kendi bildirimini
+// getirir; onunki yalnız yazılır.
+const URUN = dirname(APP);
+const ARA = join(URUN, '../../Intermediates.noindex/App.build/Release-iphoneos/App.build/Objects-normal/arm64');
+const parcalar = [URUN, ARA].flatMap((k) => (existsSync(k) ? readdirSync(k).filter((d) => d.endsWith('.o')).map((d) => join(k, d)) : []));
+if (parcalar.length < 4) sorunlar.push(`derlenmiş parçalar bulunamadı (${parcalar.length}); gizlilik kayıtları denetlenemedi`);
 const GEREKCELI = {
-  UserDefaults: /NSUserDefaults/, FileTimestamp: /NSFileModificationDate|NSFileCreationDate|_fstat\b|_stat\b/, SystemBootTime: /systemUptime|mach_absolute_time/,
-  DiskSpace: /NSFileSystemFreeSize|volumeAvailableCapacity/,
+  UserDefaults: /NSUserDefaults/,
+  FileTimestamp: /NSFileModificationDate|NSFileCreationDate|contentModificationDateKey|creationDateKey|\x00_(?:f|l)?stat(?:at)?\x00|_getattrlist/,
+  SystemBootTime: /systemUptime|_mach_absolute_time/,
+  DiskSpace: /NSFileSystemFreeSize|NSFileSystemSize|volumeAvailableCapacity|_statv?fs\x00/,
 };
-const bildirilen = bildirimler.flatMap((y) => (plist(join(APP, y)).NSPrivacyAccessedAPITypes ?? []).map((x) => x.NSPrivacyAccessedAPIType)).join();
+const bizimBildirim = bildirimler.filter((y) => !y.startsWith('Frameworks/')).flatMap((y) => (plist(join(APP, y)).NSPrivacyAccessedAPITypes ?? []).map((x) => x.NSPrivacyAccessedAPIType)).join();
+const ikili = readFileSync(join(APP, b.CFBundleExecutable)).toString('latin1');
+console.log(`bakılan parçalar: ${parcalar.map((y) => basename(y)).join(', ')}`);
 for (const [ad, desen] of Object.entries(GEREKCELI)) {
-  const var_ = desen.test(ikili);
-  console.log(`gerekçeli işlev ${ad}: ${var_ ? 'kullanılıyor' : 'yok'}, bildirimde ${bildirilen.includes(ad) ? 'var' : 'yok'}`);
-  if (var_ && !bildirilen.includes(ad)) sorunlar.push(`${ad} kullanılıyor ama gizlilik bildiriminde yok`);
+  const bizde = parcalar.filter((y) => desen.test(readFileSync(y).toString('latin1'))).map((y) => basename(y));
+  console.log(`gerekçeli işlev ${ad}: bizde ${bizde.join(', ') || 'yok'}; bütün uygulamada (Google dahil) ${desen.exec(ikili)?.[0].replaceAll('\0', '') ?? 'yok'}`);
+  if (bizde.length && !bizimBildirim.includes(ad)) sorunlar.push(`${ad} kullanılıyor (${bizde.join(', ')}) ama gizlilik bildiriminde yok`);
 }
 if (ikili.includes('DenemeKapisi') || ikili.includes('ust-ekran')) sorunlar.push('simülatörün deneme kapısı telefon paketine girmiş');
 
