@@ -30,6 +30,12 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.26 Gizlilik metnine üç ek (25 Aralık 2026; öneri, `ajans/1-0-5-gizlilik-ekleri`; 1.0.5'e girer)
+
+- Google Play sürümünün gizlilik metnine üç bilgi girdi, üç dilde: telefonda saklanan ödül sayaçları; AdMob'un analiz amacı ve tanılama bilgileri; Google'ın Play Console'da gösterdiği çökme ve performans bilgileri. Oyunun davranışı aynı, yalnız metin.
+- Dayanak: `src/reklam.ts` (`dk-lite-reklam`), Google'ın [AdMob veri açıklaması](https://developers.google.com/admob/android/next-gen/privacy/play-data-disclosure) ve [Android vitals](https://support.google.com/googleplay/android-developer/answer/9844486) sayfası (25 Aralık 2026'da okundu).
+- Metin **TASLAK**, hukukçu bakmadı. kems.company'deki gizlilik sayfaları aynı cümlelerle ayrıca güncellenir.
+
 ### 1.25 Sürüm 1.0.4 (24 Aralık 2026; öneri, `ajans/surum-1-0-4`)
 
 - Sürüm **1.0.4 (versionCode 5)**, kapalı testin ikinci güncellemesi: 1.22, 1.23 ve 1.24'teki işler. Ne zaman yükleneceğine Kemal karar verir. Üçüncüsü 1.0.5, testçi raporlarıyla (Kemal, 24 Aralık; 2 Ocak civarı).
