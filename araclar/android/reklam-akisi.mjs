@@ -80,14 +80,14 @@ export default async function reklamAkisi(d, { ucak }) {
     await d.ac(`4-reklam-${tur}`, 8);
     s = await d.sayfa();
     if (!(await s.oku(`localStorage.getItem('dk-lite-ogretici') === '1'`))) throw new Error('deneme kaydı saklanmadı (deneme betiğinin sorunu)');
-    await s.dokun('#giris-magaza');
+    await magazaAc(s);
     await bekle(1);
     geldi = await s.olana(`!!document.querySelector('#para-reklam')`, 5);
     for (let i = 0; i < REKLAM_BEKLEME_SN / 10 && !geldi; i++) {
       // Düğme pencere açılırken çizilir; reklam sonradan geldiyse Mağaza yeniden açılır.
-      await s.dokun('#magaza-kapat');
+      await magazaKapat(s);
       await bekle(10);
-      await s.dokun('#giris-magaza');
+      await magazaAc(s);
       geldi = await s.olana(`!!document.querySelector('#para-reklam')`, 2);
     }
     if (!geldi) {
@@ -103,7 +103,7 @@ export default async function reklamAkisi(d, { ucak }) {
   const once = await s.oku(PARA);
   d.goruntu('5-magaza-para-once');
   if (!(await s.oku(`document.querySelector('#para-reklam').innerText`)).includes('Watch an ad')) throw new Error('düğmede "Watch an ad" yazmıyor');
-  await s.dokun('#para-reklam');
+  if (!(await s.dokunOlana('#para-reklam', reklamEkrani, 15))) throw new Error('5-magaza-para: reklam ekranı açılmadı');
   await reklamiBitir('5-magaza-para');
   const sonra = await s.oku(PARA);
   d.goruntu('5-magaza-para-sonra');
@@ -113,16 +113,16 @@ export default async function reklamAkisi(d, { ucak }) {
 
   // Bölüm: sayısı 0 olan yardımcı → soru → reklam → yardımcı kullanıldı, oyun sürüyor.
   d.adimAdi('6-yardimci');
-  await s.dokun('#magaza-kapat');
+  await magazaKapat(s);
   await bekle(1);
-  await s.dokun('#giris-basla');
+  await bolumeBasla(s);
   await bekle(3);
   if (!(await s.olana(`!!document.querySelector('.yardim-dugme.reklamli[data-yardim="karistir"]')`, REKLAM_BEKLEME_SN))) return reklamYok('6-yardimci');
   if (!(await s.dokunOlana('.yardim-dugme[data-yardim="karistir"]', `!!document.querySelector('#yardimci-reklam-izle')`, 5))) throw new Error('reklamdan önce soru çıkmadı');
   await bekle(1);
   if (reklamEkrani()) throw new Error('soru cevaplanmadan reklam açıldı');
   d.goruntu('6-yardimci-soru');
-  await s.dokun('#yardimci-reklam-izle');
+  if (!(await s.dokunOlana('#yardimci-reklam-izle', reklamEkrani, 15))) throw new Error('6-yardimci: reklam ekranı açılmadı');
   await reklamiBitir('6-yardimci');
   d.goruntu('6-yardimci-sonra');
   const durum = await s.oku(`({ soru: !!document.querySelector('#yardimci-reklam'), verilen: ${SAYAC('yardimci')}, dugme: document.querySelector('.yardim-dugme[data-yardim="karistir"]').className })`);
@@ -136,7 +136,7 @@ export default async function reklamAkisi(d, { ucak }) {
   await ucak(true);
   await d.ac('7-reklamsiz-oyun', 8);
   s = await d.sayfa();
-  await s.dokun('#giris-basla');
+  await bolumeBasla(s);
   await bekle(3);
   if (await s.oku(`!!document.querySelector('.yardim-dugme.reklamli')`)) throw new Error('internet yokken reklamlı yardımcı görünüyor');
   await sutunaDokun(d, s, 'internetsiz');
@@ -149,11 +149,21 @@ export default async function reklamAkisi(d, { ucak }) {
   return 'tamam';
 }
 
+// Her dokunuşun sonucu beklenir (ortak.mjs → dokunOlana): dokunuş boşa giderse nerede olduğu ve basma süresi yazılır.
+const magazaAc = async (s) => {
+  if (!(await s.dokunOlana('#giris-magaza', `!!document.querySelector('#magaza')`, 5))) throw new Error('"Shop" düğmesinden sonra Mağaza açılmadı');
+};
+const magazaKapat = async (s) => {
+  if (!(await s.dokunOlana('#magaza-kapat', `!document.querySelector('#magaza')`, 5))) throw new Error('Mağaza kapanmadı');
+};
+const bolumeBasla = async (s) => {
+  if (!(await s.dokunOlana('#giris-basla', `document.querySelector('.giris').classList.contains('gizli')`, 5))) throw new Error('"Play" düğmesinden sonra bölüm başlamadı');
+};
+
 // Bir sütuna dokunur; hamle sayacı ekranda artmalı.
 async function sutunaDokun(d, s, ad) {
   const HAMLE = `Number([...document.querySelectorAll('.sayac-deger')].map((e) => /^(\\d+)\\/\\d+$/.exec(e.textContent)?.[1]).find(Boolean) ?? NaN)`; // "3/60"
   const once = await s.oku(HAMLE);
-  await s.dokun('.sutun');
-  if (!(await s.olana(`${HAMLE} > ${once}`, 4))) throw new Error(`${ad}: sütuna dokununca hamle artmadı (${once})`);
+  if (!(await s.dokunOlana('.sutun', `${HAMLE} > ${once}`, 4))) throw new Error(`${ad}: sütuna dokununca hamle artmadı (${once})`);
   console.log(`${ad}: oyun oynanıyor, hamle ${once} → ${await s.oku(HAMLE)}`);
 }
