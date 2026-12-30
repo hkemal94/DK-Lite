@@ -45,7 +45,7 @@ const SAHNELER = [
   ['03-bolumler', kayit(17, 510), "o.listeAc('giris')", 900],
   ['04-gunluk', { ...kayit(44, 1320), 'dk-lite-gunluk-bolum': JSON.stringify(['2026-12-08', '2026-12-10', '2026-12-12', '2026-12-13']) }, 'o.gunlukTakvimAc()', 900],
   ['05-magaza', kayit(100, 2220, { kostum: 'maras' }), "o.magazaAc('kostum')", 900],
-  ['06-album', kayit(300, 2220), "o.albumAc('kart')", 900],
+  ['06-album', kayit(300, 2220), "o.albumAc('urun')", 900],
 ];
 
 (async () => {

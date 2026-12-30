@@ -197,8 +197,8 @@ Bilgisayarla sayıldı (her harf, boşluk, işaret, "•" bir karakter).
 ## Ekran görüntüleri
 
 **24 Aralık 2026, 1.0.4'ten yeniden çekildi (Play'de taslakta; 1.0.5 ile birlikte incelemeye gider):** `01-giris`, `02-oyun`, `05-magaza`, üç dilde. Neyin değiştiği ve
-Play'de nasıl değiştirileceği: `gorseller/README.md`. `06-album.jpg`'de "10 / 20"
-(lokasyon kartı sayısı) yazıyor; mağaza yazılarında sayı istenmediği için Kemal'e soruldu. Öne çıkan görselde yazı yok.
+Play'de nasıl değiştirileceği: `gorseller/README.md`. `06-album.jpg`'de 30 Aralık'tan beri "26 / 45" (1.1.0; önceden "10 / 20")
+(ürün sayısı) yazıyor; mağaza yazılarında sayı istenmediği için Kemal'e soruldu. Öne çıkan görselde yazı yok.
 
 Oyunun gerçek ekranları; üstüne yazı, çerçeve eklenmedi. 360 × 640 telefon görünümünde, 3 kat yoğunlukla çekildi
 (1080 × 1920, JPEG). Web derlemesinden `araclar/magaza-goruntuleri.cjs`
@@ -210,10 +210,10 @@ yıldız, bölüm) çekim için kurulmuş kayıttan, oyunun kurallarıyla mümk�
 |---|---|
 | `01-giris.jpg` | Giriş ekranı (Aralık süsü) |
 | `02-oyun.jpg` | 23. bölüm oynanırken |
-| `03-bolumler.jpg` | Bölümler, Liman sayfası |
+| `03-bolumler.jpg` | Bölümler, ilk sayfa (1–30) |
 | `04-gunluk.jpg` | Günlük Bölüm takvimi |
 | `05-magaza.jpg` | Mağaza → Kostüm |
-| `06-album.jpg` | Albüm → Lokasyon kartları |
+| `06-album.jpg` | Albüm → Ürünler |
 
 14 Aralık'ta görülen küçük kusurlar (Maraş kartının adı, Albüm'ün alt kenarı) oyunda 0.82'de düzeldi; yeni görüntülerde yok.
 
