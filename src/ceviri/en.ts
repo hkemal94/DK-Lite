@@ -134,14 +134,9 @@ export const EN: Record<string, string> = {
   'Bölümü bırak?': 'Leave level?',
   'Bölüm yarıda kalır: 1 can gider ve galibiyet serisi sıfırlanır.': 'The level ends here: you lose 1 life and your win streak resets.',
   'Bölüm yarıda kalır. Sınırsız canın var, can gitmez; galibiyet serisi sıfırlanır.': 'The level ends here. You have unlimited lives, so no life is lost; your win streak resets.',
-  'Mahalle kilitli': 'Area locked',
-  'Sonraki mahalle: ?': 'Next area: ?',
-  '{0} yıldız daha topla. Yıldızı az olan bölümleri yeniden oyna:': 'Collect {0} more {0|star|stars}. Replay levels with few stars:',
-  'Lokasyon {0}': 'Location {0}',
   // Albüm, mağaza
   'Ürünler': 'Products',
   'Rozetler': 'Badges',
-  'Kartlar': 'Cards',
   // Pul koleksiyonu (Albüm → Pullar)
   'Pullar': 'Stamps',
   'Büyük pul': 'Big stamp',
@@ -245,7 +240,6 @@ export const EN: Record<string, string> = {
   'Kış': 'Winter',
   'Kışlık': 'Winter outfit',
   'Yazlık': 'Summer outfit',
-  'Yeni kart!': 'New card!',
   'Alındı': 'Earned',
   'Kilitli': 'Locked',
   // Rozetler
@@ -264,7 +258,6 @@ export const EN: Record<string, string> = {
   // Sonsuz bölümler (tasarım belgesi 0.50; modun adı "Sürekli Mod", çalışma adı; Kemal, 17 Kasım)
   'Sürekli Mod': 'Endless Mode',
   'Aşama {0}': 'Stage {0}',
-  'Sonraki lokasyon: Aşama {0}': 'Next location: Stage {0}',
   'Seri puanı': 'Run score',
   '{0} · seri bitti': '{0} · run over',
   'En iyi seri': 'Best run',

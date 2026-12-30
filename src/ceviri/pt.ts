@@ -140,14 +140,9 @@ export const PT: Record<string, string> = {
   'Bölümü bırak?': 'Sair da fase?',
   'Bölüm yarıda kalır: 1 can gider ve galibiyet serisi sıfırlanır.': 'A fase termina aqui: você perde 1 vida e a sequência de vitórias zera.',
   'Bölüm yarıda kalır. Sınırsız canın var, can gitmez; galibiyet serisi sıfırlanır.': 'A fase termina aqui. Você tem vidas ilimitadas, então não perde vida; a sequência de vitórias zera.',
-  'Mahalle kilitli': 'Bairro bloqueado',
-  'Sonraki mahalle: ?': 'Próximo bairro: ?',
-  '{0} yıldız daha topla. Yıldızı az olan bölümleri yeniden oyna:': 'Junte mais {0} {0|estrela|estrelas}. Jogue de novo as fases com poucas estrelas:',
-  'Lokasyon {0}': 'Local {0}',
   // Albüm, mağaza
   'Ürünler': 'Produtos',
   'Rozetler': 'Emblemas',
-  'Kartlar': 'Cartões',
   // Pul koleksiyonu (Albüm → Pullar)
   'Pullar': 'Selos',
   'Büyük pul': 'Selo grande',
@@ -251,7 +246,6 @@ export const PT: Record<string, string> = {
   'Kış': 'Inverno',
   'Kışlık': 'Roupa de inverno',
   'Yazlık': 'Roupa de verão',
-  'Yeni kart!': 'Cartão novo!',
   'Alındı': 'Ganho',
   'Kilitli': 'Bloqueado',
   // Rozetler
@@ -270,7 +264,6 @@ export const PT: Record<string, string> = {
   // Sonsuz bölümler (tasarım belgesi 0.50; modun adı "Sürekli Mod", çalışma adı)
   'Sürekli Mod': 'Modo Infinito',
   'Aşama {0}': 'Etapa {0}',
-  'Sonraki lokasyon: Aşama {0}': 'Próximo local: Etapa {0}',
   'Seri puanı': 'Pontos da sequência',
   '{0} · seri bitti': '{0} · sequência encerrada',
   'En iyi seri': 'Melhor sequência',

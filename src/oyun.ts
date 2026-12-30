@@ -39,14 +39,7 @@ import {
   YARDIMCI_FIYATI,
   YILDIZ_PARASI,
   KART_PARASI,
-  LOKASYONLAR,
-  lokasyonAdi,
   type Tema,
-  bolumMahallesi,
-  mahalleAcikMi,
-  mahalleGereken,
-  toplamYildiz,
-  mahalleYildizi,
   SAYFADA_BOLUM,
   YAS_EGILIM_KATI,
   YAS_SEVDIKLERI,
@@ -149,7 +142,7 @@ import {
 } from './gunlukBolum';
 import { EV_SVG, haritaCiz } from './harita';
 import { DESENLI_MUSTERILER } from './musteriCesitleri';
-import { kaydet as koleksiyonKaydet, koleksiyon, paraEkle, paraHarca } from './koleksiyon';
+import { kaydet as koleksiyonKaydet, koleksiyon, otuzlukOdulVer, paraEkle, paraHarca } from './koleksiyon';
 import { gunlukAcildi, gunlukAcildiMi, gunlukAlindi, gunlukBugun, rastgeleYardimci, seriGuncelle, seriOku, yardimciAdet, yardimciEkle, yardimciHarca } from './yardim';
 import { BASLANGIC_URUNLERI, DENEME_KODU, HEDIYE_SIRASI, hediyeBolumu, urunSirasi } from './ayarlar';
 import { DENEME_GIRISI, denemeAcikMi, denemeAyarla, denemeKoduDogruMu } from './deneme';
@@ -368,8 +361,6 @@ const GUNLUK_YAZISI: Record<GunlukOdul, string> = {
   sinirsiz: t('{0} dk ∞', GUNLUK_SINIRSIZ_DK),
   sandik: t('Sandık'),
 };
-// Mahalle adları (künyedeki yerler; harita.ts'deki sırayla).
-const MAHALLE_ADLARI = LOKASYONLAR.map((_, m) => lokasyonAdi(m));
 const KALP_SVG =
   '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 21 C5 15 2 12 2 8 C2 5 4.5 3 7 3 C9 3 11 4.5 12 6 C13 4.5 15 3 17 3 C19.5 3 22 5 22 8 C22 12 19 15 12 21 Z" fill="#e2475b" stroke="#5a3a22" stroke-width="2" stroke-linejoin="round"/></svg>';
 const UZGUN_SVG =
@@ -598,8 +589,8 @@ export class Oyun {
       kol.para += this.kayit.yildizlar.reduce((a, y) => a + (y > 0 ? y : 0), 0) * YILDIZ_PARASI;
       koleksiyonKaydet();
     }
-    // Lokasyon kartları gelmeden önce bitirilen lokasyonların kartı ve parası (sessizce).
-    this.kartBak();
+    // Otuzluk ödülü gelmeden önce bitirilen otuzlukların parası (sessizce; verilmiş olan ikinci kez verilmez).
+    otuzlukOdulVer(this.kayit.yildizlar);
     this.iskeletKur();
     musteriResimleriniYukle();
     // Oyun açılınca önce giriş ekranı gelir (Kemal, 22 Ekim). Arkada kaldığı
@@ -1638,58 +1629,6 @@ export class Oyun {
     this.girisEl.className = 'giris desenli gizli';
   }
 
-  // Kilitli mahalle penceresi (Kemal, 6 Kasım): adı "?"; kaç yıldız kaldığı ve yıldızı
-  // düşük bölümler (dokununca o bölüm başlar; "geri dönsün yeniden oynasın").
-  private mahalleKilitPenceresi(m: number) {
-    this.kok.querySelector('#mahalle-kilit')?.remove();
-    const yildiz = toplamYildiz(this.kayit.yildizlar);
-    const gereken = mahalleGereken(m);
-    const ort = odulOrtusu('mahalle-kilit', t('Mahalle kilitli'));
-    const kutu = ort.firstElementChild as HTMLDivElement;
-    kutu.classList.add('mahalle-kilit-kutu');
-    kutu.appendChild(kapatDugme('mahalle-kilit-kapat', () => ort.remove()));
-    const simge = document.createElement('div');
-    simge.className = 'mahalle-kilit-simge';
-    simge.innerHTML = KILIT_SVG;
-    const sonraki = document.createElement('div');
-    sonraki.className = 'odul-ad mahalle-sonraki';
-    sonraki.textContent = t('Sonraki mahalle: ?');
-    const cubuk = document.createElement('div');
-    cubuk.className = 'mahalle-cubuk';
-    const dolu = document.createElement('div');
-    dolu.className = 'mahalle-cubuk-dolu';
-    dolu.style.width = `${Math.min(100, (100 * yildiz) / gereken)}%`;
-    const yazi = document.createElement('span');
-    yazi.textContent = `★ ${yildiz} / ${gereken}`;
-    cubuk.append(dolu, yazi);
-    const not = document.createElement('div');
-    not.className = 'odul-not mahalle-not';
-    const kalan = Math.max(0, gereken - yildiz);
-    not.textContent = t('{0} yıldız daha topla. Yıldızı az olan bölümleri yeniden oyna:', kalan);
-    const liste = document.createElement('div');
-    liste.className = 'mahalle-bolumler';
-    // Açık mahallelerin hepsinden yıldızı az olan bölümler.
-    const adaylar: { no: number; y: number }[] = [];
-    for (let no = 1; no <= Math.min(m * SAYFADA_BOLUM, this.kayit.acik, BOLUM_SAYISI); no++) {
-      const y = this.kayit.yildizlar[no - 1] ?? 0;
-      if (y < YILDIZ_ESIKLERI.length) adaylar.push({ no, y });
-    }
-    adaylar.sort((a, b) => a.y - b.y || a.no - b.no);
-    for (const { no, y } of adaylar.slice(0, 8)) {
-      const d = document.createElement('button');
-      d.className = 'mahalle-bolum';
-      d.dataset.no = String(no);
-      d.innerHTML = `<b>${no}</b><span>${'★'.repeat(y)}${'☆'.repeat(YILDIZ_ESIKLERI.length - y)}</span>`;
-      d.addEventListener('click', () => {
-        ort.remove();
-        this.bolumBaslat(no);
-      });
-      liste.appendChild(d);
-    }
-    kutu.append(simge, sonraki, cubuk, not, liste);
-    this.kok.appendChild(ort);
-  }
-
   // Ana sayfaya dönüş (duraklatma menüsü ve Bölümler ekranındaki ev düğmesi). Bölüm sürüyorsa geri tuşundaki gibi
   // bekler: giriş ekranında "Devam Et" kaldığı yerden sürdürür; can ve seri gitmez (Kemal, 16 Aralık 2026;
   // önceden "Bölümü bırak?" sorusu ve 1 can).
@@ -1764,12 +1703,6 @@ export class Oyun {
   // "Can yok" penceresi çıkar (Kemal, 5 Kasım).
   private bolumBaslat(no: number, onayli = false) {
     if (no < 0 || no > BOLUM_SAYISI || no > this.acikSinir()) return;
-    // Mahalle kilidi: önceki mahallede yeterli yıldız yoksa bölüm başlamaz.
-    const mahalle = bolumMahallesi(no);
-    if (!mahalleAcikMi(this.kayit.yildizlar, mahalle)) {
-      this.mahalleKilitPenceresi(mahalle);
-      return;
-    }
     // Sonsuz bölüm sürerken başka bölüme geçmek seriyi bitirir: önce sorar.
     if (this.sonsuz && this.basladi && !this.bitti && !onayli) {
       this.birakSor(t('Bölüm {0}', no), () => this.bolumBaslat(no, true));
@@ -3738,7 +3671,8 @@ export class Oyun {
     const buyukPul = !!pulAyi && ceyrekTamamMi(tamamlananAylar(gunlukYildizlar()), pulAyi);
     // Yeni rozetler (kayıt güncellendikten sonra bakılır).
     const yeniRozetler = this.rozetBak(kazandi && no > 0 && this.bosaTop === 0);
-    const yeniKartlar = this.kartBak();
+    // Otuzluk ödülü (Kemal, 30 Aralık 2026; tasarım belgesi 1.28): 30 bölümlük dilim bitince para; kart penceresi yok.
+    const otuzlukPara = otuzlukOdulVer(this.kayit.yildizlar);
 
     // Sonuç penceresi (Kemal, 5 Kasım akşamı: fiş "olmamış"; "Sonuç penceresi"):
     // ayarlar gibi krem pencere, üstte mor şeritte bölüm numarası; büyük yıldızlar,
@@ -3885,9 +3819,16 @@ export class Oyun {
     }
     kutu.appendChild(bilgi);
     // Kazanılanlar: yeni ürün ve sandık (ayrıca kendi pencereleriyle de gösterilir).
-    if (sandik || yeniUrunler.length > 0) {
+    if (sandik || yeniUrunler.length > 0 || otuzlukPara > 0) {
       const kaz = document.createElement('div');
       kaz.className = 'sonuc-kazanilan';
+      if (otuzlukPara > 0) {
+        const k = document.createElement('span');
+        k.className = 'sonuc-kazanc otuzluk-odul';
+        k.innerHTML = PARA_SVG;
+        k.append(`+${otuzlukPara}`);
+        kaz.appendChild(k);
+      }
       if (sandik) {
         const k = document.createElement('span');
         k.className = 'sonuc-kazanc';
@@ -3974,7 +3915,6 @@ export class Oyun {
     if (pulAyi) oduller.push(() => this.pulPenceresi(pulAyi, buyukPul));
     if (yeniUrunler.length > 0) oduller.push(() => this.yeniUrunPenceresi(yeniUrunler));
     for (const r of yeniRozetler) oduller.push(() => this.rozetPenceresi(r));
-    for (const m of yeniKartlar) oduller.push(() => this.kartPenceresi(m));
     this.odulSirasi(oduller, true);
   }
 
@@ -4165,89 +4105,12 @@ export class Oyun {
     });
   }
 
-  // Lokasyonu bitirilmiş mi (30 bölümün hepsi kazanıldı).
-  private lokasyonBitti(m: number): boolean {
-    for (let no = m * SAYFADA_BOLUM + 1; no <= (m + 1) * SAYFADA_BOLUM; no++) if ((this.kayit.yildizlar[no - 1] ?? 0) === 0) return false;
-    return true;
-  }
-
-  // Lokasyon kartları (Kemal, 9 Kasım: "kartların bir mantığı olsun"; seçim "Lokasyon kartı + ödül"):
-  // lokasyon bitince kartı açılır ve KART_PARASI verir. Kartta o lokasyonda kazanılan ürünler ve
-  // yıldızı yazar; bütün yıldızlar toplanınca kart altın olur.
-  private kartBak(): number[] {
-    const k = koleksiyon();
-    const yeni: number[] = [];
-    for (let m = 0; m * SAYFADA_BOLUM < BOLUM_SAYISI; m++) {
-      if (k.kartlar.includes(m) || !this.lokasyonBitti(m)) continue;
-      k.kartlar.push(m);
-      k.para += KART_PARASI;
-      yeni.push(m);
-    }
-    if (yeni.length) koleksiyonKaydet();
-    return yeni;
-  }
-
-  private kartCiz(m: number): HTMLDivElement {
-    const acik = this.lokasyonBitti(m);
-    const yildiz = mahalleYildizi(this.kayit.yildizlar, m);
-    const enCok = SAYFADA_BOLUM * YILDIZ_ESIKLERI.length;
-    const k = document.createElement('div');
-    k.className = 'kartpostal' + (acik ? '' : ' kapali') + (acik && yildiz >= enCok ? ' altin' : '');
-    k.dataset.durak = String(m);
-    k.style.setProperty('--durak', LOKASYONLAR[m % LOKASYONLAR.length].renk);
-    if (!acik) {
-      k.innerHTML = '<span>?</span>';
-      return k;
-    }
-    const ad = document.createElement('div');
-    ad.className = 'kartpostal-ad';
-    ad.textContent = MAHALLE_ADLARI[m];
-    // Bu lokasyonda kazanılan ürünler (en çok 3; yoksa ilk dondurma).
-    const urunler = HEDIYE_SIRASI.filter((id) => {
-      const hb = hediyeBolumu(id);
-      return hb >= m * SAYFADA_BOLUM && hb < (m + 1) * SAYFADA_BOLUM;
-    });
-    const urunSira = document.createElement('div');
-    urunSira.className = 'kartpostal-urunler';
-    for (const id of (urunler.length ? urunler : [BASLANGIC_URUNLERI[0]]).slice(0, 3)) {
-      const u = document.createElement('div');
-      u.className = 'kartpostal-urun';
-      u.innerHTML = urunSimgesi(urunSirasi(id));
-      urunSira.appendChild(u);
-    }
-    const y = document.createElement('div');
-    y.className = 'kartpostal-yildiz';
-    y.textContent = `★ ${yildiz}/${enCok}`;
-    k.append(urunSira, ad, y);
-    return k;
-  }
-
-  private kartPenceresi(m: number): HTMLDivElement {
-    const ort = odulOrtusu('kart-odul', t('Yeni kart!'));
-    ort.dataset.kart = String(m);
-    const kutu = ort.firstElementChild as HTMLDivElement;
-    const sahne = document.createElement('div');
-    sahne.className = 'odul-sahne';
-    const isik = document.createElement('div');
-    isik.className = 'odul-isik';
-    const kart = this.kartCiz(m);
-    kart.classList.add('kart-buyuk');
-    sahne.append(isik, kart);
-    const not = document.createElement('div');
-    not.className = 'odul-not rozet-odul-not';
-    not.innerHTML = `${PARA_SVG}<span>+${KART_PARASI}</span>`;
-    kutu.append(sahne, not, odulTamam());
-    return ort;
-  }
-
   // Rozetler (Kemal onayladı, 9 Kasım): yeni kazanılanları verir, ödülünü işler, döndürür.
   private rozetBak(kusursuz: boolean): string[] {
     const k = koleksiyon();
     const uc = this.kayit.yildizlar.filter((y) => y >= 3).length;
     const urun = this.acikUrunler().length;
     const toplamUrun = BASLANGIC_URUNLERI.length + HEDIYE_SIRASI.length;
-    let tamLokasyon = false;
-    for (let m = 0; m * SAYFADA_BOLUM < BOLUM_SAYISI; m++) if (mahalleYildizi(this.kayit.yildizlar, m) >= SAYFADA_BOLUM * 3) tamLokasyon = true;
     const kosul: Record<string, boolean> = {
       'ilk-adim': ogreticiBittiMi(),
       'musteri-100': k.musteri >= 100,
@@ -4256,7 +4119,6 @@ export class Oyun {
       'yildiz3-50': uc >= 50,
       'seri-5': k.enUzunSeri >= 5,
       'seri-10': k.enUzunSeri >= 10,
-      'lokasyon-tam': tamLokasyon,
       'urun-10': urun >= 10,
       'urun-hepsi': urun >= toplamUrun,
       'gunluk-7': k.gunlukSeri >= 7,
@@ -4264,7 +4126,8 @@ export class Oyun {
     };
     const yeni: string[] = [];
     for (const r of ROZETLER) {
-      if (k.rozetler.includes(r.id) || !kosul[r.id]) continue;
+      // Kalkan rozet (`eski`) artık verilmez; kazanmış olanın kaydında durur.
+      if (r.eski || k.rozetler.includes(r.id) || !kosul[r.id]) continue;
       k.rozetler.push(r.id);
       k.para += r.odul.para;
       if (r.odul.yardimci) yardimciEkle(rastgeleYardimci());
@@ -4327,9 +4190,9 @@ export class Oyun {
     this.kok.appendChild(ort);
   }
 
-  // Albüm (Kemal, 9 Kasım): sekmeler Ürünler · Rozetler · Kartpostallar. Açılmamış ürünler
+  // Albüm (Kemal, 9 Kasım): sekmeler Ürünler · Rozetler · Pullar (Kartlar 30 Aralık 2026'da kalktı, 1.28). Açılmamış ürünler
   // yalnız "?" (Kemal: "kaçıncı bölümde açılacakları yazmasın, sürpriz olsun").
-  private albumAc(sekme: 'urun' | 'rozet' | 'kart' | 'pul' = 'urun') {
+  private albumAc(sekme: 'urun' | 'rozet' | 'pul' = 'urun') {
     const eskiAlbum = this.kok.querySelector('#album');
     const ort = odulOrtusu('album', t('Albüm'));
     ort.classList.add('album-ortu');
@@ -4338,7 +4201,7 @@ export class Oyun {
     kutu.appendChild(kapatDugme('album-kapat', () => ort.remove()));
     const sekmeler = document.createElement('div');
     sekmeler.className = 'album-sekmeler';
-    const sekmeDugme = (ad: string, s2: 'urun' | 'rozet' | 'kart' | 'pul') => {
+    const sekmeDugme = (ad: string, s2: 'urun' | 'rozet' | 'pul') => {
       const d = document.createElement('button');
       d.className = 'album-sekme' + (s2 === sekme ? ' secili' : '');
       d.dataset.sekme = s2;
@@ -4346,8 +4209,8 @@ export class Oyun {
       d.addEventListener('click', () => this.albumAc(s2));
       return d;
     };
-    // Pullar (tasarım belgesi 0.49): pul koleksiyonu, Albüm'ün dördüncü sekmesi (src/pul/).
-    sekmeler.append(sekmeDugme(t('Ürünler'), 'urun'), sekmeDugme(t('Rozetler'), 'rozet'), sekmeDugme(t('Kartlar'), 'kart'), sekmeDugme(t('Pullar'), 'pul'));
+    // Pullar (tasarım belgesi 0.49): pul koleksiyonu, Albüm'ün üçüncü sekmesi (src/pul/).
+    sekmeler.append(sekmeDugme(t('Ürünler'), 'urun'), sekmeDugme(t('Rozetler'), 'rozet'), sekmeDugme(t('Pullar'), 'pul'));
     if (sekme === 'pul') {
       const p = pulSayfasiCiz(kazanilanAylar(), buAy());
       const sayac = document.createElement('div');
@@ -4358,7 +4221,7 @@ export class Oyun {
       return;
     }
     const izgara = document.createElement('div');
-    izgara.className = 'album-izgara' + (sekme === 'kart' ? ' kart-izgara' : '');
+    izgara.className = 'album-izgara';
     const sayac = document.createElement('div');
     sayac.className = 'album-sayac';
     let acikSayi = 0;
@@ -4389,8 +4252,10 @@ export class Oyun {
     } else if (sekme === 'rozet') {
       const alinan = koleksiyon().rozetler;
       for (const r of ROZETLER) {
-        toplam++;
         const a = alinan.includes(r.id);
+        // Kalkan rozet yalnız kazanmış olanda görünür (Kemal, 30 Aralık 2026; 1.28).
+        if (r.eski && !a) continue;
+        toplam++;
         if (a) acikSayi++;
         // Yalnız simge; dokununca açıklaması (Kemal, 9 Kasım: "üzerine basıldığında açıklamaları görünsün").
         const k = document.createElement('button');
@@ -4404,18 +4269,10 @@ export class Oyun {
         k.addEventListener('click', () => this.rozetBilgi(r.id, a));
         izgara.appendChild(k);
       }
-    } else {
-      for (let m = 0; m * SAYFADA_BOLUM < BOLUM_SAYISI; m++) {
-        toplam++;
-        if (this.lokasyonBitti(m)) acikSayi++;
-        izgara.appendChild(this.kartCiz(m));
-      }
     }
     sayac.textContent = `${acikSayi} / ${toplam}`;
     kutu.append(sekmeler, sayac, izgara);
     pencereYerlestir(this.kok, ort, eskiAlbum);
-    // Kartlar sığmıyorsa (küçük telefon) ızgaranın alt kenarı solar: devamı olduğu görünür (stil.css).
-    if (sekme === 'kart') izgara.classList.toggle('kayiyor', izgara.scrollHeight > izgara.clientHeight + 1);
   }
 
   // ---------- Günlük bölüm (tasarım belgesi 0.55; Kemal, 1 Aralık 2026) ----------
@@ -5104,7 +4961,6 @@ export class Oyun {
         bolumSec: (no) => this.bolumBaslat(no),
         geri: () => this.haritaGeri(),
         anaSayfa: () => this.anaSayfayaDonSor(),
-        kilitliMahalle: (m) => this.mahalleKilitPenceresi(m),
         bittiYazisi: hepsiBitti(this.kayit) ? HEPSI_BITTI_YAZISI : null,
         sonsuz: hepsiBitti(this.kayit)
           ? { ...sonsuzOku(), suruyor: this.sonsuz && this.basladi && !this.bitti }

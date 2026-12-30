@@ -4,7 +4,6 @@
   "bolumSayisi": 600,
   "lokasyon": {
     "bolumSayisi": 30,
-    "acmaYildizi": 75,
     "liste": [
       {
         "ad": "Liman",

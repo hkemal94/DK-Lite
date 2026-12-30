@@ -802,43 +802,13 @@ export const YAS_EGILIM_KATI = 2; // onaylı (Kemal, 7 Aralık 2026)
 // değil. Mağaza derlemesinde (VITE_DENEME_GIRISI=kapali) kullanılmadığı için pakete girmez.
 export const DENEME_KODU = 'komuta';
 
-// ---------- Mahalle kilidi (Kemal, 6 Kasım 2026) ----------
-// "Diğer mahalleye gitme butonuna kilit koy, toplam bir yıldız sayısını geçmeden
-// açılmasın." Seçim: o mahallede 75 yıldız (en çok 90); 0. bölüm sayılmaz. 9 Kasım'dan beri
-// toplam yıldızla (aşağıda mahalleAcikMi).
-export const MAHALLE_ACMA_YILDIZ: number = AYAR.lokasyon.acmaYildizi;
-// Lokasyonların adı ve rengi. Adlar Kemal'in (6–14: Kemal, 1 Aralık 2026, künyeden; 15–17'nin adları
-// belgede, lokasyonlar açılınca listeye girer). Adı konmamış lokasyon "Lokasyon N" yazılır.
+// ---------- Otuzluklar: arka plan rengi (Kemal, 30 Aralık 2026; tasarım belgesi 1.28) ----------
+// Bölümler ekranı 30 bölümlük sayfalardan oluşur; her sayfanın kendi zemin rengi var. 30 Aralık 2026'ya kadar her
+// sayfa bir "lokasyon"du: adı başlıkta yazardı, sonraki sayfa toplam yıldızla açılırdı (6 ve 9 Kasım 2026), bitince
+// lokasyon kartı gelirdi. Kemal'in kararıyla (30 Aralık 2026) adlar ekrandan, yıldız kilidi ve kartlar oyundan
+// kalktı; bölümü geçen ilerler. Renkler kaldı: liste biterse baştan döner (601–1200, 20 rengin ikinci turu).
+// Listedeki "ad" ekranda görünmez; rengin hangi yerden geldiğini söyleyen iç nottur.
 export const LOKASYONLAR: { ad: string; renk: string; resim?: string }[] = AYAR.lokasyon.liste;
-// Lokasyonun ekranda görünen adı. Yer adları çevrilmez; yalnız "Lokasyon N" (adı konmamış) çevrilir.
-export function lokasyonAdi(m: number): string {
-  const ad = LOKASYONLAR[m % LOKASYONLAR.length]?.ad ?? '';
-  const n = /^Lokasyon (\d+)$/.exec(ad);
-  return n ? t('Lokasyon {0}', Number(n[1])) : ad;
-}
-// Bölümün mahallesi (0: Liman; 0. bölüm de Liman).
-export function bolumMahallesi(no: number): number {
-  return no <= 0 ? 0 : Math.floor((no - 1) / SAYFADA_BOLUM);
-}
-// Mahallede toplanan yıldız.
-export function mahalleYildizi(yildizlar: number[], m: number): number {
-  let t = 0;
-  for (let no = m * SAYFADA_BOLUM + 1; no <= Math.min(BOLUM_SAYISI, (m + 1) * SAYFADA_BOLUM); no++) t += yildizlar[no - 1] ?? 0;
-  return t;
-}
-// Yıldızlar toplanarak ilerler (Kemal, 9 Kasım: "yıldız kilitlerini toplayarak ilerletelim"):
-// m. mahalle (0 = Liman, hep açık) bütün bölümlerden toplam m × MAHALLE_ACMA_YILDIZ yıldızla açılır.
-// Bir mahallede fazla toplanan yıldız sonrakine sayılır.
-export function toplamYildiz(yildizlar: number[]): number {
-  return yildizlar.reduce((a, y) => a + (y > 0 ? y : 0), 0);
-}
-export function mahalleGereken(m: number): number {
-  return m * MAHALLE_ACMA_YILDIZ;
-}
-export function mahalleAcikMi(yildizlar: number[], m: number): boolean {
-  if (denemeAcikMi()) return true; // deneme modunda bütün lokasyonlar açık (src/deneme.ts)
-  return toplamYildiz(yildizlar) >= mahalleGereken(m);
-}
 
 // ---------- Hamle ve puanlama (Kemal, 9 Kasım 2026) ----------
 // "Bölümlerde hamle sayısının hiç önemi yok sürekli bir şeylere basarak da bölüm geçilebiliyor."
@@ -881,11 +851,14 @@ export const KOSTUMLER: string[] = AYAR.magaza.kostumler.map((x) => x.id);
 export type Kostum = string;
 export const KOSTUM_ADLARI: Record<Kostum, string> = Object.fromEntries(AYAR.magaza.kostumler.map((x) => [x.id, x.ad]));
 export const KOSTUM_FIYATI: number = AYAR.magaza.kostumFiyati;
-// Lokasyon kartı açılınca verilen para (Kemal, 9 Kasım: "Lokasyon kartı + ödül"). Onaylı (Kemal, 7 Aralık 2026).
+// Otuzluk ödülü: 30 bölümlük dilim bitince verilen para. 30 Aralık 2026'ya kadar lokasyon kartıyla birlikte gelirdi (Kemal,
+// 9 Kasım: "Lokasyon kartı + ödül"; onaylı 7 Aralık 2026); kart kalktı, para sürer (Kemal, 30 Aralık 2026; 1.28).
+// Veren: src/koleksiyon.ts → otuzlukOdulVer.
 export const KART_PARASI: number = AYAR.para.kart;
 // Rozetler (Kemal onayladı, 9 Kasım). Ödül: para; bazılarında yardımcı ya da can.
 export type RozetOdulu = { para: number; yardimci?: boolean; can?: boolean };
-export const ROZETLER: { id: string; ad: string; odul: RozetOdulu }[] = [
+// `eski`: kalkan rozet (Kemal, 30 Aralık 2026; 1.28). Artık verilmez; yalnız kazanmış olanın Albüm'ünde görünür.
+export const ROZETLER: { id: string; ad: string; odul: RozetOdulu; eski?: boolean }[] = [
   { id: 'ilk-adim', ad: '0. bölümü bitir', odul: { para: 50 } },
   { id: 'musteri-100', ad: '100 müşteriye hizmet', odul: { para: 100 } },
   { id: 'musteri-1000', ad: '1000 müşteriye hizmet', odul: { para: 200, yardimci: true } },
@@ -893,7 +866,7 @@ export const ROZETLER: { id: string; ad: string; odul: RozetOdulu }[] = [
   { id: 'yildiz3-50', ad: '50 bölüm 3 yıldız', odul: { para: 200, can: true } },
   { id: 'seri-5', ad: '5 bölüm üst üste', odul: { para: 100 } },
   { id: 'seri-10', ad: '10 bölüm üst üste', odul: { para: 200, yardimci: true } },
-  { id: 'lokasyon-tam', ad: 'Bir lokasyonda bütün yıldızlar', odul: { para: 150 } },
+  { id: 'lokasyon-tam', ad: 'Bir lokasyonda bütün yıldızlar', odul: { para: 150 }, eski: true },
   { id: 'urun-10', ad: '10 ürün aç', odul: { para: 100 } },
   { id: 'urun-hepsi', ad: 'Bütün ürünleri aç', odul: { para: 200, yardimci: true } },
   { id: 'gunluk-7', ad: '7 gün art arda', odul: { para: 150 } },
