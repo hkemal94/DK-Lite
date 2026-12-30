@@ -9,7 +9,7 @@
 import { arkaPlanSec } from './arkaPlan';
 import { dikTutKur, telefonYan } from './dikTut';
 import { EK_HAMLE_BOLUMDE, gizlilikSecenegiGerekli, gizlilikSecenekleriAc, odulAlinabilir, odulIste, oyununUstuKapali, REKLAM_PARASI, reklamDinle, TELEFONDA, type OdulTuru } from './reklam';
-import { tarihDegerleri, yuzde, t, dilAl, dilSec, DILLER } from './dil';
+import { tarihDegerleri, yuzde, t, dilAl, dilSec, dilEtiketi, DILLER } from './dil';
 import {
   ACELECI_EK_PUAN_ORANI,
   ACELECI_SABIR_ORANI,
@@ -148,9 +148,10 @@ import {
   tarihYaz,
 } from './gunlukBolum';
 import { EV_SVG, haritaCiz } from './harita';
+import { SIMGE, buyukDugme, buyukDugmeYaz, geriDugme, kagitKur, kucukDugme, sayfaKur, sekmeler, uclu, yaziDugme } from './ekran';
 import { DESENLI_MUSTERILER } from './musteriCesitleri';
 import { kaydet as koleksiyonKaydet, koleksiyon, paraEkle, paraHarca } from './koleksiyon';
-import { gunlukAcildi, gunlukAcildiMi, gunlukAlindi, gunlukBugun, rastgeleYardimci, seriGuncelle, seriOku, yardimciAdet, yardimciEkle, yardimciHarca } from './yardim';
+import { gunlukAcildi, gunlukAcildiMi, gunlukAlindi, gunlukBugun, gunlukSonSira, rastgeleYardimci, seriGuncelle, seriOku, yardimciAdet, yardimciEkle, yardimciHarca } from './yardim';
 import { BASLANGIC_URUNLERI, DENEME_KODU, HEDIYE_SIRASI, hediyeBolumu, urunSirasi } from './ayarlar';
 import { DENEME_GIRISI, denemeAcikMi, denemeAyarla, denemeKoduDogruMu } from './deneme';
 import { bolumdeYeniUrunler, CAN_DOLUM_DK, CAN_EN_COK, GUNLUK_CESIT, GUNLUK_HAMLE_SINIRI, SANDIK_ARALIGI, sandikOdulSec, SINIRSIZ_CAN_DK, SONSUZ_SANDIK_ARALIGI, sonsuzKatsayi, type SandikOdulu } from './ayarlar';
@@ -232,9 +233,10 @@ const RAF_ALT = {
 };
 const DONDURMACI_RESMI = 'gorseller/tezgah/dondurmaci.webp';
 const LOGO_RESMI = 'gorseller/logo-yazi.webp';
-// Külahlı logo (Kemal'in logosu; Dondurmacı Kızlar deposundan, 14 Ekim). Kemal, 5 Kasım:
-// "Logoyu da külahlı logo yap". Giriş ekranında ve bölüm sonu fişinde.
-const LOGO_KULAHLI_RESMI = 'gorseller/logo-kulahli.webp';
+// 2.0.0: "Lite" hapı resmin içinde olan yeni logo; Ada'nın temiz çizimleri (gülen: ana ekran, şaşkın: Kaybettin).
+const LOGO_LITE_RESMI = 'gorseller/logo-lite.webp';
+const ADA_GULEN_RESMI = 'gorseller/ada-gulen.webp';
+const ADA_SASKIN_RESMI = 'gorseller/ada-saskin.webp';
 const DUZADA_GAMES_RESMI = 'gorseller/duzada-games-yatay-ters.svg';
 // Arka planlar artık resim değil, desenli mor zemin (Kemal, 5 Kasım: "Desenli mor zemin");
 // desen stil.css'te (.desenli).
@@ -283,9 +285,6 @@ const SERI_AFISI_MS = 1800;
 const UC_YILDIZ_AFISI_MS = 3500;
 // İsteği tamamlanan müşterinin başında çıkan kalp ve sabrı biten müşterinin
 // üzgün yüzü (çizgi film tarzı, kalın hat).
-// Ayarlar düğmesindeki dişli.
-const DISLI_SVG =
-  '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm8.3 4.7.1-1.2-.1-1.2 2-1.6-2-3.4-2.4 1a8 8 0 0 0-2-1.2L15.5 3h-4l-.4 2.6a8 8 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6-.1 1.2.1 1.2-2 1.6 2 3.4 2.4-1c.6.5 1.3.9 2 1.2l.4 2.6h4l.4-2.6c.7-.3 1.4-.7 2-1.2l2.4 1 2-3.4-2-1.6Z" fill="currentColor"/></svg>';
 // Üst şeritteki sayaçların simgeleri (yuvarlak, dolu, kalın; arayüz dili 5 Kasım).
 // Hamle sayacının simgesi: dokunan parmak.
 const HAMLE_SIMGE_SVG =
@@ -307,8 +306,6 @@ const SAG_OK_SVG =
 // Tek seçim listesinde seçilinin tiki.
 const TIK_SVG =
   '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const GERI_OK_SVG =
-  '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ILERI_SVG =
   '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // Aceleci müşterinin şimşeği ve kilitli sütunun kilidi (ekibin basit çizimleri).
@@ -530,6 +527,7 @@ export class Oyun {
   // Bölüm başındaki "3 yıldız için" afişinin oyun saatinde çıkacağı an (tasarım belgesi 0.98); Infinity: yok.
   private ucYildizAfisAn = Infinity;
   private duraklatUcYildizEl!: HTMLDivElement; // duraklatmadaki 3 yıldız şartları
+  private duraklatDevamEl!: HTMLButtonElement; // Mola'daki büyük düğme (altında bölümün adı)
   private ucYildizAfisEl: HTMLDivElement | null = null;
   // Hamle (tasarım belgesi 0.37): yapılan hamle, boşa giden top, sınır (yoksa Infinity).
   private hamle = 0;
@@ -857,156 +855,129 @@ export class Oyun {
     this.listeEl.id = 'liste';
     this.kok.appendChild(this.listeEl);
 
-    // Duraklatma seçenekleri: Devam et, Baştan başla, Bölümler.
+    // Mola (2.0.0 ekran düzeni; tasarım belgesi 2.00): Kâğıt kalıbı. Oyun arkada kararır, alttan tenteli kâğıt çıkar.
+    // Büyük düğme "Devam et"; altında Baştan, Ayarlar, Ana sayfa. Bölümler burada yok; Nasıl oynanır Ayarlar'da.
     this.duraklatMenuEl = document.createElement('div');
-    this.duraklatMenuEl.className = 'son gizli';
+    this.duraklatMenuEl.className = 'son m2-kagit-ortu gizli';
     this.duraklatMenuEl.id = 'duraklat-menu';
-    const menuKutu = document.createElement('div');
-    menuKutu.className = 'son-kutu duraklat-kutu pencere';
-    // 3 yıldızın şartları, kısa hâli (Kemal, 19 Aralık 2026; tasarım belgesi 0.98); duraklatınca doldurulur.
+    const mola = kagitKur(t('Mola'), 'duraklat-kutu');
+    const menuKutu = mola.kagit;
+    // 3 yıldızın şartları, kısa hâli (Kemal, 19 Aralık 2026; tasarım belgesi 0.98); duraklatınca bölümün gerçek sınırlarıyla doldurulur.
     this.duraklatUcYildizEl = document.createElement('div');
     this.duraklatUcYildizEl.className = 'uc-yildiz-kisa gizli';
     this.duraklatUcYildizEl.id = 'menu-uc-yildiz';
+    this.duraklatDevamEl = buyukDugme('menu-devam', t('Devam et'), '', 'mor', () => this.devamEt());
+    // Ana sayfa (Kemal, 16 Aralık 2026): geri tuşu gibi, bölüm giriş ekranının arkasında bekler; can ve seri gitmez, soru sorulmaz.
     menuKutu.append(
-      pencereBaslik(t('Duraklatıldı')),
-      kapatDugme('menu-kapat', () => this.devamEt()),
       this.duraklatUcYildizEl,
+      this.duraklatDevamEl,
+      uclu(
+        kucukDugme('menu-bastan', SIMGE.bastan, t('Baştan'), () => this.bastanBasla()),
+        // Ayarlar (Kemal, 22 Aralık 2026; 1.07): ana ekrandakiyle aynı sayfa; oyun duraklı kalır, kapanınca Mola geri gelir.
+        kucukDugme('menu-ayarlar', SIMGE.ayarlar, t('Ayarlar'), () => {
+          this.duraklatMenuKapat();
+          this.ayarDuraktan = true;
+          this.ayarlarAc();
+        }),
+        kucukDugme('menu-ana-sayfa', SIMGE.ev, t('Ana sayfa'), () => this.anaSayfayaDonSor()),
+      ),
     );
-    const menuDugme = (yazi: string, sinif: string, id: string, is: () => void) => {
-      const d = document.createElement('button');
-      d.className = 'dugme ' + sinif;
-      d.id = id;
-      d.textContent = yazi;
-      d.addEventListener('click', is);
-      return d;
-    };
-    menuKutu.append(
-      menuDugme(t('Devam Et'), 'yesil', 'menu-devam', () => this.devamEt()),
-      menuDugme(t('Baştan Başla'), 'krem', 'menu-bastan', () => this.bastanBasla()),
-      menuDugme(t('Bölümler'), 'krem', 'menu-bolumler', () => {
-        this.duraklatMenuKapat();
-        this.listeAc('duraklat');
-      }),
-      // Nasıl oynanır (Kemal, 16 Aralık 2026; 0.96): oyun duraklı kalır; sayfa kapanınca menü geri gelir.
-      menuDugme(t('Nasıl oynanır'), 'krem', 'menu-nasil', () => {
-        this.duraklatMenuKapat();
-        this.nasilOynanirAc('duraklat');
-      }),
-      // Ayarlar (Kemal, 22 Aralık 2026; 1.07): giriş ekranındakinin aynısı; oyun duraklı kalır, kapanınca menü geri gelir.
-      menuDugme(t('Ayarlar'), 'krem', 'menu-ayarlar', () => {
-        this.duraklatMenuKapat();
-        this.ayarDuraktan = true;
-        this.ayarlarAc();
-      }),
-    );
-    // Ana sayfa (Kemal, 16 Aralık 2026; 6 Kasım'daki "1 can gider" kuralının yerine): geri tuşu gibi, bölüm giriş
-    // ekranının arkasında bekler, girişte "Devam Et" ile sürer; can ve seri gitmez, soru sorulmaz.
-    const evDugme = menuDugme(t('Ana Sayfa'), 'krem ikonlu', 'menu-ana-sayfa', () => this.anaSayfayaDonSor());
-    evDugme.insertAdjacentHTML('afterbegin', EV_SVG);
-    menuKutu.appendChild(evDugme);
     this.duraklatMenuEl.appendChild(menuKutu);
     this.kok.appendChild(this.duraklatMenuEl);
 
-    // Giriş ekranı: oyunun adı yerine yer tutucu (ad Kemal'in), "Başla" ve "Bölümler".
+    // Ana ekran (2.0.0 ekran düzeni; tasarım belgesi 2.00): Sahne kalıbı. Sol üstte can ve para, sağ üstte Albüm ve
+    // Ayarlar; ortada yeni logo ve Ada; altta büyük "Oyna" düğmesi, onun altında Bölümler, Günlük, Mağaza; en altta imza.
     this.girisEl = document.createElement('div');
     this.girisEl.className = 'giris desenli gizli';
     this.girisEl.id = 'giris';
     // Arka plan: Kabotaj ve Hıdırellez C, kış ayları D, gerisi A; ?arkaPlan=a|c|d öncelikli (src/arkaPlan.ts,
     // tasarım belgesi 0.72). Giriş ekranı her çizildiğinde etkinlikDugmesiCiz yeniden seçer.
     this.girisEl.dataset.arkaPlan = arkaPlanSec(bugunTarih(), etkinlikBul(bugunTarih())?.tur);
-    const girisKutu = document.createElement('div');
-    girisKutu.className = 'giris-kutu';
+    // Üst sıra: solda can ve para hapları, sağda Albüm ve Ayarlar.
+    const girisUst = document.createElement('div');
+    girisUst.className = 'giris-ust';
+    const girisSol = document.createElement('div');
+    girisSol.className = 'giris-ust-sol';
+    const girisCan = canGostergesi(false);
+    girisCan.classList.add('giris-can', 'm2-hap');
+    const girisPara = paraGostergesi();
+    girisPara.classList.add('giris-para', 'm2-hap');
+    girisSol.append(girisCan, girisPara);
+    const girisSag = document.createElement('div');
+    girisSag.className = 'giris-ust-sag';
+    const koseDugme = (id: string, ad: string, simge: string, is: () => void) => {
+      const d = document.createElement('button');
+      d.className = 'm2-kose';
+      d.id = id;
+      d.setAttribute('aria-label', ad);
+      d.innerHTML = simge;
+      d.addEventListener('click', is);
+      return d;
+    };
+    girisSag.append(
+      koseDugme('giris-album', t('Albüm'), SIMGE.album, () => this.albumAc()),
+      koseDugme('ayarlar-ac', t('Ayarlar'), SIMGE.ayarlar, () => this.ayarlarAc()),
+    );
+    girisUst.append(girisSol, girisSag);
+    // Etkinlik (tasarım belgesi 0.63): yalnız etkinlik sürerken, sağ üstte küçük rozet; etkinlik penceresini açar.
+    this.etkinlikDugmeEl = document.createElement('button');
+    this.etkinlikDugmeEl.className = 'm2-hap giris-etkinlik gizli';
+    this.etkinlikDugmeEl.id = 'giris-etkinlik';
+    this.etkinlikDugmeEl.addEventListener('click', () => this.etkinlikAc());
+    // Logo: yeni külahlı logo, "Lite" hapı resmin içinde (Kemal, 30 Aralık 2026).
     const ad = document.createElement('div');
     ad.className = 'giris-ad';
+    ad.setAttribute('role', 'img');
     ad.setAttribute('aria-label', OYUN_ADI);
     const adLogo = document.createElement('img');
-    adLogo.src = LOGO_KULAHLI_RESMI;
+    adLogo.src = LOGO_LITE_RESMI;
     adLogo.alt = '';
     adLogo.draggable = false;
-    const lite = document.createElement('span');
-    lite.className = 'giris-lite';
-    lite.textContent = 'Lite';
     // Ayın küçük süsü (tasarım belgesi 0.63): logonun sol üstünde; aylık tema yoksa boş.
     this.girisSusEl = document.createElement('div');
     this.girisSusEl.className = 'giris-sus';
     this.girisSusEl.setAttribute('aria-hidden', 'true');
-    ad.append(adLogo, lite, this.girisSusEl);
-    const basla = document.createElement('button');
-    basla.className = 'dugme yesil';
-    basla.id = 'giris-basla';
-    basla.textContent = t('Başla');
-    // Kaldığı bölüm (açılan en ileri bölüm) baştan başlar; oynanmamış numaralı bölüm
-    // kalmadıysa sonsuz bölümler açılır (tasarım belgesi 0.50; öneri, karar değil).
-    this.girisBaslaEl = basla;
-    basla.addEventListener('click', () => {
+    ad.append(adLogo, this.girisSusEl);
+    // Ada (temiz çizim): logonun altından ekranın altına iner; alt yanı düğmelerin arkasında kalır.
+    const ada = document.createElement('div');
+    ada.className = 'giris-ada';
+    ada.setAttribute('aria-hidden', 'true');
+    const adaResmi = document.createElement('img');
+    adaResmi.src = ADA_GULEN_RESMI;
+    adaResmi.alt = '';
+    adaResmi.draggable = false;
+    ada.appendChild(adaResmi);
+    // Büyük düğme: kaldığı bölüm (açılan en ileri bölüm) baştan başlar; bekleyen bölüm varsa sürer; oynanmamış
+    // numaralı bölüm kalmadıysa sonsuz bölümler açılır (tasarım belgesi 0.50).
+    const basla = buyukDugme('giris-basla', t('Oyna'), '', 'sari', () => {
       if (this.askida) return this.bekleyeneDon();
       if (hepsiBitti(this.kayit)) this.sonsuzBaslat();
       else this.bolumBaslat(ogreticiBittiMi() ? this.kayit.acik : 0);
     });
-    const bolumler = document.createElement('button');
-    bolumler.className = 'dugme krem';
-    bolumler.id = 'giris-bolumler';
-    bolumler.textContent = t('Bölümler');
-    bolumler.addEventListener('click', () => this.listeAc('giris'));
-    // Günlük bölüm (tasarım belgesi 0.55; Kemal, 1 Aralık 2026): takvim penceresini açar. Bugün
-    // kazanıldıysa yazının önünde küçük yıldız. Düğmenin adı sade işlev adı ([Kemal]).
-    this.gunlukDugmeEl = document.createElement('button');
-    this.gunlukDugmeEl.className = 'dugme krem';
-    this.gunlukDugmeEl.id = 'giris-gunluk-bolum';
-    this.gunlukDugmeEl.addEventListener('click', () => this.gunlukTakvimAc());
-    this.gunlukDugmesiCiz();
-    // Etkinlik (tasarım belgesi 0.63): yalnız etkinlik ayında görünür; etkinlik penceresini açar.
-    this.etkinlikDugmeEl = document.createElement('button');
-    this.etkinlikDugmeEl.className = 'dugme krem ikonlu giris-etkinlik gizli';
-    this.etkinlikDugmeEl.id = 'giris-etkinlik';
-    this.etkinlikDugmeEl.addEventListener('click', () => this.etkinlikAc());
-    const album = document.createElement('button');
-    album.className = 'dugme krem';
-    album.id = 'giris-album';
-    album.textContent = t('Albüm');
-    album.addEventListener('click', () => this.albumAc());
-    // Mağaza (Kemal, 9 Kasım): albümle yan yana.
-    const magaza = document.createElement('button');
-    magaza.className = 'dugme krem';
-    magaza.id = 'giris-magaza';
-    magaza.textContent = t('Mağaza');
-    magaza.addEventListener('click', () => this.magazaAc());
-    const ikili = document.createElement('div');
-    ikili.className = 'giris-ikili';
-    ikili.append(album, magaza);
-    girisKutu.append(ad, basla, bolumler, this.gunlukDugmeEl, this.etkinlikDugmeEl, ikili);
-    this.girisEl.appendChild(girisKutu);
-    // Sağ üstte ayarlar dişlisi (Kemal, 30 Ekim: ayarlar "Şimdi, basit").
-    const disli = document.createElement('button');
-    disli.className = 'kose-dugme ayar-dugme yuvarlak mor';
-    disli.id = 'ayarlar-ac';
-    disli.setAttribute('aria-label', t('Ayarlar'));
-    disli.innerHTML = DISLI_SVG;
-    disli.addEventListener('click', () => this.ayarlarAc());
-    this.girisEl.appendChild(disli);
-    // Sol üstte can ve sonraki canın süresi.
-    const girisCan = canGostergesi(false);
-    girisCan.classList.add('giris-can');
-    this.girisEl.appendChild(girisCan);
-    // Can'ın altında para (adı [Kemal]; yalnız simge ve sayı).
-    const girisPara = paraGostergesi();
-    girisPara.classList.add('giris-para');
-    this.girisEl.appendChild(girisPara);
+    this.girisBaslaEl = basla;
+    // Günlük (tasarım belgesi 0.55): Günlük sayfasını açar. Bugün kazanıldıysa küçük yıldız, ödül bekliyorsa işaret.
+    this.gunlukDugmeEl = kucukDugme('giris-gunluk-bolum', SIMGE.gunluk, t('Günlük'), () => this.gunlukTakvimAc());
+    const girisAlt = document.createElement('div');
+    girisAlt.className = 'giris-alt';
+    girisAlt.append(
+      basla,
+      uclu(
+        kucukDugme('giris-bolumler', SIMGE.bolumler, t('Bölümler'), () => this.listeAc('giris')),
+        this.gunlukDugmeEl,
+        kucukDugme('giris-magaza', SIMGE.magaza, t('Mağaza'), () => this.magazaAc()),
+      ),
+    );
     // En altta küçük "Düzada Games" imzası (Kemal, 22 Aralık 2026); yalnız görünür, dokunulmaz.
-    const imza = document.createElement('div');
-    imza.className = 'dg-imza';
-    const imzaResmi = document.createElement('img');
-    imzaResmi.src = DUZADA_GAMES_RESMI;
-    imzaResmi.alt = 'Düzada Games'; // özel ad
-    imzaResmi.draggable = false;
-    imza.appendChild(imzaResmi);
-    this.girisEl.appendChild(imza);
+    girisAlt.appendChild(imzaCiz());
+    this.girisEl.append(girisUst, this.etkinlikDugmeEl, ad, ada, girisAlt);
     this.kok.appendChild(this.girisEl);
+    this.girisBaslaYaz();
+    this.gunlukDugmesiCiz();
     // Seçili arka plan teması ya da ayın teması.
     this.temaUygula();
 
     this.ayarlarEl = document.createElement('div');
-    this.ayarlarEl.className = 'son ayarlar gizli';
+    this.ayarlarEl.className = 'son ayarlar m2-kagit-ortu gizli';
     this.ayarlarEl.id = 'ayarlar';
     this.kok.appendChild(this.ayarlarEl);
   }
@@ -1015,13 +986,14 @@ export class Oyun {
   // (Müzik, Efekt sesi, Titreşim), sonra Görünüm, Bozulma, Dil birer satır (dokununca alt sayfa),
   // en altta Hakkında. Alt sayfa en çok bir seviye; Hakkında'nın metin sayfaları onun altında.
   private ayarlarAc() {
-    this.ayarlarEl.className = 'son ayarlar';
+    const acikti = this.ayarAcikti();
+    this.ayarlarEl.className = 'son ayarlar m2-kagit-ortu';
     this.ayarlarEl.innerHTML = '';
-    const kutu = document.createElement('div');
-    kutu.className = 'son-kutu ayar-kutu pencere';
-    // Başlık şeridi ve köşede kırmızı ✕ (Kemal, 5 Kasım: "Köşede ✕"); alttaki "Kapat" kalktı.
-    kutu.append(pencereBaslik(t('Ayarlar')), kapatDugme('ayarlar-kapat', () => this.ayarlarKapat()));
-    // İçerik kendi içinde kayar (küçük telefonda, büyük yazıda); başlık ve ✕ yerinde kalır.
+    // 2.0.0 ekran düzeni (tasarım belgesi 2.00): Kâğıt kalıbı; ana ekrandan da Mola'dan da aynı sayfa. Sol üstteki ok kapatır.
+    const { kagit: kutu, ust: kagitUst } = kagitKur(t('Ayarlar'), 'ayar-kutu');
+    if (acikti) kutu.classList.add('yerinde');
+    kagitUst.prepend(geriDugme('ayarlar-kapat', () => this.ayarlarKapat(), true));
+    // İçerik kendi içinde kayar (küçük telefonda, büyük yazıda); başlık ve geri oku yerinde kalır.
     const icerik = document.createElement('div');
     icerik.className = 'ayar-icerik';
     kutu.appendChild(icerik);
@@ -1045,16 +1017,21 @@ export class Oyun {
         this.ayarlar.titresim = acik;
         kaydet();
         if (acik) titret('eslesme'); // açınca küçük bir örnek (sipariş titreşimi)
-      }, t("Web'de iPhone (Safari) titreşimi desteklemez.")),
+        // Not yalnız web'de: Android paketinde titreşim çalışır, orada bu söz yersiz (2.0.0).
+      }, TELEFONDA ? undefined : t("Web'de iPhone (Safari) titreşimi desteklemez.")),
     );
     const orta = document.createElement('div');
     orta.className = 'ayar-liste';
     orta.append(
+      // Nasıl oynanır (0.66) 2.0.0'da Ayarlar'ın ilk sayfasında (önceden Hakkında'da ve Mola'da).
+      ayarGit('ayarlar-nasil', t('Nasıl oynanır'), '', () => this.nasilOynanirAc()),
       ayarGit('ayarlar-gorunum', t('Görünüm'), '', () => this.gorunumAc()),
       ayarGit('ayarlar-bozulma', t('Bozulma'), ERIME_BICIMLERI[this.erimeSirasi]?.yazi ?? '', () => this.bozulmaAc()),
     );
     // Dil (Kemal, 9 Kasım): seçince oyun yeni dilde yeniden açılır. Süren bölüm silineceği için duraklatmada görünmez (1.07).
     if (!this.ayarDuraktan) orta.append(ayarGit('ayarlar-dil', t('Dil'), DILLER.find((x) => x.dil === dilAl())?.ad ?? '', () => this.dilAc()));
+    // Hakkında aynı listenin son satırı (hukuki metinler ve lisanslar onun içinde).
+    orta.append(ayarGit('ayarlar-hakkinda', t('Hakkında'), '', () => this.hakkindaAc()));
     icerik.append(ust, orta);
     // Gizli deneme anahtarı açıksa küçük satır (Kemal, 5 Aralık 2026; src/deneme.ts).
     // Duraklatmada yok: deneme modu ve tarihi süren bölümün altından kilidi, günü değiştirir (1.07).
@@ -1109,19 +1086,14 @@ export class Oyun {
       tr.append(tYazi, giris, bugunD);
       icerik.appendChild(tr);
     }
-    // Hakkında en altta tek satır (hukuki metinler ve lisanslar onun içinde).
-    const alt = document.createElement('div');
-    alt.className = 'ayar-liste';
-    alt.appendChild(ayarGit('ayarlar-hakkinda', t('Hakkında'), '', () => this.hakkindaAc()));
-    icerik.appendChild(alt);
     this.ayarlarEl.appendChild(kutu);
   }
 
   // Ayarlar'ı (ve alt sayfalarını) kapatır; duraklatma menüsünden açıldıysa menü geri gelir, oyun duraklı kalır.
   private ayarlarKapat() {
-    this.ayarlarEl.className = 'son ayarlar gizli';
+    this.ayarlarEl.className = 'son ayarlar m2-kagit-ortu gizli';
     this.ayarlarEl.innerHTML = '';
-    if (this.ayarDuraktan && this.duraklatildi) this.duraklatMenuEl.className = 'son';
+    if (this.ayarDuraktan && this.duraklatildi) this.duraklatMenuEl.className = 'son m2-kagit-ortu';
     this.ayarDuraktan = false;
   }
 
@@ -1286,27 +1258,35 @@ export class Oyun {
     icerik.appendChild(alan);
   }
 
+  // Ayarlar kâğıdı zaten açıksa (alt sayfaya geçiş, anahtar değişimi) kâğıt yeniden alttan çıkmaz.
+  private ayarAcikti(): boolean {
+    return !this.ayarlarEl.classList.contains('gizli') && this.ayarlarEl.querySelector('.m2-kagit') !== null;
+  }
+
   // Alt sayfa kabı: Ayarlar'ın yerine açılır; köşede geri (bir üst sayfa) ve ✕ (Ayarlar kapanır).
   // geri yoksa (Nasıl oynanır ilk açılışta ya da duraklatmadan; 0.96) yalnız ✕ durur; kapanınca sonra() çalışır.
   private altSayfa(baslik: string, geri: (() => void) | null, ekSinif: string, sonra?: () => void): HTMLDivElement {
-    this.ayarlarEl.className = 'son ayarlar';
+    const acikti = this.ayarAcikti();
+    this.ayarlarEl.className = 'son ayarlar m2-kagit-ortu';
     this.ayarlarEl.innerHTML = '';
-    const kutu = document.createElement('div');
-    kutu.className = `son-kutu ayar-kutu pencere ${ekSinif}`;
-    kutu.appendChild(pencereBaslik(baslik));
-    if (geri) {
-      const geriD = document.createElement('button');
-      geriD.className = 'kose-dugme yuvarlak mor geri-x';
-      geriD.id = 'ayarlar-geri';
-      geriD.setAttribute('aria-label', t('Geri'));
-      geriD.innerHTML = GERI_OK_SVG;
-      geriD.addEventListener('click', geri);
-      kutu.appendChild(geriD);
-    }
-    kutu.appendChild(kapatDugme('ayarlar-kapat', () => {
+    const { kagit: kutu, ust, baslikEl } = kagitKur(baslik, `ayar-kutu ${ekSinif}`);
+    if (acikti) kutu.classList.add('yerinde');
+    if (baslik.length > 16) baslikEl.classList.add('uzun');
+    const kapat = () => {
       this.ayarlarKapat();
       sonra?.();
-    }));
+    };
+    if (geri) {
+      // Solda bir üst sayfaya dönen ok, sağda Ayarlar'ı tümden kapatan küçük ✕.
+      ust.prepend(geriDugme('ayarlar-geri', geri, true));
+      const x = document.createElement('button');
+      x.className = 'm2-geri cizgi m2-kapat';
+      x.id = 'ayarlar-kapat';
+      x.setAttribute('aria-label', t('Kapat'));
+      x.innerHTML = SIMGE.kapat;
+      x.addEventListener('click', kapat);
+      ust.appendChild(x);
+    } else ust.prepend(geriDugme('ayarlar-kapat', kapat, true));
     const icerik = document.createElement('div');
     icerik.className = 'ayar-icerik';
     kutu.appendChild(icerik);
@@ -1323,8 +1303,6 @@ export class Oyun {
     sirket.textContent = 'Kems Company'; // özel ad
     const liste = document.createElement('div');
     liste.className = 'ayar-liste hakkinda-liste';
-    // Nasıl oynanır (0.66) sade menüde Hakkında'nın içinde, hukuki sayfaların üstünde.
-    liste.appendChild(ayarGit('ayarlar-nasil', t('Nasıl oynanır'), '', () => this.nasilOynanirAc()));
     for (const id of HUKUKI_SAYFALAR) liste.appendChild(ayarGit(`hakkinda-${id}`, hukukiSayfa(id).baslik, '', () => this.metinSayfasiAc(id)));
     // Reklam onayını değiştirme (yalnız Play paketinde ve Google'ın formu gerekiyorsa, Avrupa'da; tasarım belgesi 0.81).
     if (gizlilikSecenegiGerekli())
@@ -1347,9 +1325,10 @@ export class Oyun {
   // Üç yerden açılır (Kemal, 16 Aralık 2026; 0.96): Hakkında (geri Hakkında'ya), ilk açılışta bir kez kendiliğinden
   // ve duraklatma menüsünden. Son ikisinde geri düğmesi yok; ✕ ya da altta "Tamam" kapatır, duraklatmadan
   // açıldıysa menü geri gelir (oyun bu sırada duraklı kalır).
-  private nasilOynanirAc(nereden: 'hakkinda' | 'acilis' | 'duraklat' = 'hakkinda') {
-    const sonra = nereden === 'duraklat' ? () => { if (this.duraklatildi) this.duraklatMenuEl.className = 'son'; } : undefined;
-    const kutu = this.altSayfa(t('Nasıl oynanır'), nereden === 'hakkinda' ? () => this.hakkindaAc() : null, 'nasil-kutu', sonra);
+  private nasilOynanirAc(nereden: 'ayarlar' | 'acilis' = 'ayarlar') {
+    // 2.0.0: Ayarlar'ın satırı (geri Ayarlar'a döner; Mola'dan gelindiyse Ayarlar kapanınca Mola geri gelir) ya da
+    // ilk açılışta bir kez kendiliğinden (geri oku ve "Tamam" kapatır).
+    const kutu = this.altSayfa(t('Nasıl oynanır'), nereden === 'ayarlar' ? () => this.ayarlarAc() : null, 'nasil-kutu');
     const gorsel = document.createElement('div');
     gorsel.className = 'nasil-gorsel';
     gorsel.setAttribute('aria-hidden', 'true');
@@ -1373,7 +1352,7 @@ export class Oyun {
       liste.appendChild(li);
     }
     kutu.append(gorsel, liste);
-    if (nereden !== 'hakkinda') {
+    if (nereden !== 'ayarlar') {
       const tamam = odulTamam();
       tamam.id = 'nasil-tamam';
       tamam.addEventListener('click', () => this.ayarlarEl.querySelector<HTMLButtonElement>('#ayarlar-kapat')?.click());
@@ -1547,7 +1526,7 @@ export class Oyun {
     const pencereler = [...this.kok.querySelectorAll<HTMLElement>('.odul-ortu')];
     const ust = pencereler[pencereler.length - 1];
     if (ust) {
-      if (ust.id === 'birak-onay' || ust.id === 'cikis-onay') {
+      if (ust.id === 'cikis-onay') {
         ust.remove();
         return true;
       }
@@ -1582,7 +1561,10 @@ export class Oyun {
       return true;
     }
     if (this.bitti) {
-      this.anaSayfayaDon();
+      // Kaybettin'de Ayrıntı kâğıdı açıksa önce o kapanır.
+      const ayrinti = this.sonEl.querySelector<HTMLElement>('.ayrinti-ortu:not(.gizli) [data-geri]');
+      if (ayrinti) ayrinti.click();
+      else this.anaSayfayaDon();
       return true;
     }
     this.bolumuBeklet();
@@ -1609,7 +1591,8 @@ export class Oyun {
     // Bölüm başındaki galibiyet serisi afişi menünün üstünde kalmasın (1.08).
     this.sahne.querySelector('.seri-afis:not(.uc-yildiz-afis)')?.remove();
     this.ucYildizKisaDoldur(this.duraklatUcYildizEl);
-    this.duraklatMenuEl.className = 'son';
+    buyukDugmeYaz(this.duraklatDevamEl, t('Devam et'), this.bolumAdi());
+    this.duraklatMenuEl.className = 'son m2-kagit-ortu';
   }
 
   private devamEt() {
@@ -1618,19 +1601,37 @@ export class Oyun {
   }
 
   private duraklatMenuKapat() {
-    this.duraklatMenuEl.className = 'son gizli';
+    this.duraklatMenuEl.className = 'son m2-kagit-ortu gizli';
   }
 
   // `ilk`: uygulama yeni açılıyor. Giriş ekranı belirmeden, ilk karede dolu gelir; yoksa saydamken arkada bekleyen
   // bölüm görünür (Kemal, 26 Aralık 2026; tasarım belgesi 1.27). Oyundan dönüşte yumuşak belirme kalır.
   private girisAc(ilk = false) {
     this.girisAcik = true;
-    this.girisBaslaEl.textContent = this.askida ? t('Devam Et') : t('Başla');
+    this.girisBaslaYaz();
     this.girisEl.className = 'giris desenli' + (ilk ? ' ilk' : '');
     this.temaUygula();
     this.gunlukDugmesiCiz();
     this.etkinlikDugmesiCiz();
     this.gunlukBak();
+  }
+
+  // Büyük düğmelerin alt yazısı: oynanan bölümün kısa adı.
+  private bolumAdi(): string {
+    const b = this.bolum;
+    if (this.sonsuz) return t('Aşama {0}', b.no);
+    if (b.gunluk) return kisaTarih(b.gunluk);
+    if (b.etkinlik) return t('Etkinlik {0}', b.etkinlik.sira);
+    return t('Bölüm {0}', b.no);
+  }
+
+  // Ana ekrandaki büyük düğme: "Oyna / Bölüm N"; bekleyen bölüm varsa "Devam et / (o bölüm)"; numaralı bölümler
+  // bittiyse sıradaki aşama.
+  private girisBaslaYaz() {
+    if (!this.girisBaslaEl) return;
+    if (this.askida && this.bolum) return buyukDugmeYaz(this.girisBaslaEl, t('Devam et'), this.bolumAdi());
+    const alt = hepsiBitti(this.kayit) ? t('Aşama {0}', sonsuzOku().asama) : t('Bölüm {0}', ogreticiBittiMi() ? Math.min(this.kayit.acik, BOLUM_SAYISI) : 0);
+    buyukDugmeYaz(this.girisBaslaEl, t('Oyna'), alt);
   }
 
   private girisKapat() {
@@ -1708,34 +1709,44 @@ export class Oyun {
   // Bölümü yarıda bırakmadan önce sorar (sonsuz bölümden başka bölüme geçerken, bölüm sürerken Sürekli Mod'a geçerken).
   // Sonsuz bölümde yarıda bırakmak kaybetmektir: seri biter. Ana Sayfa artık sormaz, bölüm bekler (16 Aralık 2026).
   // `yazi` verilirse o yazar (dil değişince can ve seri gitmez, yalnız bölüm silinir).
-  private birakSor(evetYazisi: string, evet: () => void, yazi?: string) {
-    const ort = odulOrtusu('birak-onay', t('Bölümü bırak?'));
-    const kutu = ort.firstElementChild as HTMLDivElement;
+  // 2.0.0 ekran düzeni (tasarım belgesi 2.00): Kâğıt kalıbı. Büyük düğme vazgeçer, bırakma işi altta yazı düğmesidir.
+  // `bastan`: Mola'daki "Baştan" sorusu ("Baştan mı?"; "1 can gider, N canın kalır").
+  private birakSor(evetYazisi: string, evet: () => void, yazi?: string, bastan = false) {
+    this.kok.querySelector('#birak-onay')?.remove();
+    const ort = document.createElement('div');
+    ort.className = 'odul-ortu m2-kagit-ortu';
+    ort.id = 'birak-onay';
+    const { kagit: kutu } = kagitKur(bastan ? t('Baştan mı?') : t('Bölümü bırak?'), 'birak-kutu');
     const not = document.createElement('div');
-    not.className = 'odul-not birak-not';
-    not.textContent = yazi ?? (this.sonsuz
-      ? sinirsizMi()
-        ? t('Seri biter, yeni seri Aşama 1\'den başlar. Sınırsız canın var, can gitmez.')
-        : t('Seri biter, yeni seri Aşama 1\'den başlar. 1 can gider.')
-      : sinirsizMi()
-        ? t('Bölüm yarıda kalır. Sınırsız canın var, can gitmez; galibiyet serisi sıfırlanır.')
-        : t('Bölüm yarıda kalır: 1 can gider ve galibiyet serisi sıfırlanır.'));
-    const sira = document.createElement('div');
-    sira.className = 'son-dugmeler';
-    const vazgec = document.createElement('button');
-    vazgec.className = 'dugme krem';
-    vazgec.textContent = t('Vazgeç');
-    vazgec.addEventListener('click', () => ort.remove());
-    const git = document.createElement('button');
-    git.className = 'dugme kirmizi';
-    git.id = 'birak-evet';
-    git.textContent = evetYazisi;
-    git.addEventListener('click', () => {
+    not.className = 'm2-not birak-not';
+    const sinirsiz = sinirsizMi();
+    const satir = (metin: string, kalpli = false) => {
+      const d = document.createElement('div');
+      if (kalpli) d.insertAdjacentHTML('afterbegin', KALP_DUZ_SVG);
+      d.append(metin);
+      not.appendChild(d);
+    };
+    if (yazi) satir(yazi);
+    else if (this.sonsuz) satir(sinirsiz ? t('Seri biter, yeni seri Aşama 1\'den başlar. Sınırsız canın var, can gitmez.') : t('Seri biter, yeni seri Aşama 1\'den başlar. 1 can gider.'), true);
+    else if (bastan) {
+      satir(sinirsiz ? t('Sınırsız canın var, can gitmez.') : t('1 can gider, {0} canın kalır.', Math.max(0, canDurumu().can - 1)), true);
+      // Bugünkü kural değişmedi: yarıda kalan bölüm galibiyet serisini de sıfırlar; seri varsa söylenir.
+      if (seriOku() > 0) satir(t('Galibiyet serisi sıfırlanır.'));
+    } else satir(sinirsiz ? t('Bölüm yarıda kalır. Sınırsız canın var, can gitmez; galibiyet serisi sıfırlanır.') : t('Bölüm yarıda kalır: 1 can gider ve galibiyet serisi sıfırlanır.'), true);
+    // Soru Mola'nın üstünde açıldıysa Mola kâğıdı arkada görünmez; vazgeçince geri gelir.
+    this.duraklatMenuEl.classList.add('arkada');
+    const kapat = () => {
       ort.remove();
+      this.duraklatMenuEl.classList.remove('arkada');
+    };
+    const vazgec = buyukDugme('birak-vazgec', bastan && this.duraklatildi ? t('Vazgeç') : '', bastan && this.duraklatildi ? t('Oyuna dön') : t('Vazgeç'), 'mor', kapat);
+    vazgec.dataset.geri = ''; // telefonun geri tuşu "Vazgeç" gibidir
+    const git = yaziDugme('birak-evet', evetYazisi, () => {
+      kapat();
       evet();
     });
-    sira.append(vazgec, git);
-    kutu.append(not, sira);
+    kutu.append(not, vazgec, git);
+    ort.appendChild(kutu);
     this.kok.appendChild(ort);
   }
 
@@ -1745,7 +1756,7 @@ export class Oyun {
     if (this.sonsuz) return this.sonsuzBaslat();
     const { no, gunluk, etkinlik } = this.bolum;
     const basla = () => (gunluk ? this.gunlukBaslat(gunluk) : etkinlik ? this.etkinlikBaslat(etkinlik.sira) : this.bolumBaslat(no));
-    if (this.basladi && !this.bitti) this.birakSor(t('Baştan Başla'), basla);
+    if (this.basladi && !this.bitti) this.birakSor(t('Yine de baştan başla'), basla, undefined, true);
     else basla();
   }
 
@@ -1861,7 +1872,7 @@ export class Oyun {
   private sonsuzBaslat(onayli = false) {
     if (!hepsiBitti(this.kayit)) return;
     if (this.basladi && !this.bitti && !onayli) {
-      this.birakSor(t('Baştan Başla'), () => this.sonsuzBaslat(true));
+      this.birakSor(t('Yine de baştan başla'), () => this.sonsuzBaslat(true), undefined, true);
       return;
     }
     this.suruyorsaBirak();
@@ -1926,7 +1937,14 @@ export class Oyun {
     sartlar.forEach((yazi, i) => {
       if (i > 0) sira.append(' ');
       const sart = document.createElement('i');
-      sart.textContent = i < sartlar.length - 1 ? `${yazi} ·` : yazi;
+      sart.textContent = yazi;
+      // Ayraç ayrı parçada: Mola kâğıdında (2.0.0) şartlar aralıkla ayrılır, satır sonunda asılı nokta kalmaz.
+      if (i < sartlar.length - 1) {
+        const ayrac = document.createElement('em');
+        ayrac.className = 'ayrac';
+        ayrac.textContent = ' ·';
+        sart.appendChild(ayrac);
+      }
       sira.appendChild(sart);
     });
     el.append(b, sira);
@@ -3653,6 +3671,8 @@ export class Oyun {
   private bitir(sonuc: Sonuc) {
     this.bitti = sonuc;
     this.sayaclariCiz();
+    // Bölüm başındaki "3 yıldız için" afişi sonuç ekranının üstünde kalmasın.
+    this.ucYildizAfisiKaldir();
     this.sonEl.className = 'son';
     this.sonEl.dataset.sonuc = sonuc;
     this.sonEl.innerHTML = '';
@@ -3743,22 +3763,29 @@ export class Oyun {
     // Sonuç penceresi (Kemal, 5 Kasım akşamı: fiş "olmamış"; "Sonuç penceresi"):
     // ayarlar gibi krem pencere, üstte mor şeritte bölüm numarası; büyük yıldızlar,
     // sonuç yazısı, puan, satılan ürünler tek sıra, müşteri sayıları, kazanılanlar.
+    const bolumBasligi = sonsuz ? t('Aşama {0}', no) : gunluk ? uzunTarih(gunluk) : etk && etkE ? `${etkinlikAdi(etkE)} · ${etk.sira}/${ETKINLIK_BOLUM_SAYISI}` : t('Bölüm {0}', no);
+    // Kaybettin (2.0.0 ekran düzeni; tasarım belgesi 2.00): Sahne kalıbı, tek cümle; bugünkü sonuç penceresinin bütün
+    // satırları "Ayrıntı" kâğıdında (Kâğıt kalıbı). Kazanınca bugünkü sonuç penceresi aynen sürer.
+    const ayrinti = kazandi ? null : kagitKur(bolumBasligi, 'sonuc-kutu kaybetti ayrinti-kagit');
     const kutu = document.createElement('div');
-    kutu.className = 'son-kutu pencere sonuc-kutu' + (kazandi ? ' kazandi' : ' kaybetti');
-    const sonucBaslik = pencereBaslik(
-      sonsuz ? t('Aşama {0}', no) : gunluk ? uzunTarih(gunluk) : etk && etkE ? `${etkinlikAdi(etkE)} · ${etk.sira}/${ETKINLIK_BOLUM_SAYISI}` : t('Bölüm {0}', no),
-    );
-    // Uzun başlık (Portekizcede tarih ve etkinlik adı, 15 Aralık 2026) köşedeki ev düğmesine binmesin: yazı biraz küçülür.
-    if ((sonucBaslik.textContent ?? '').length > 18) sonucBaslik.classList.add('uzun');
-    kutu.appendChild(sonucBaslik);
-    // Sol üst köşede ana sayfa (ev) düğmesi.
-    const ev = document.createElement('button');
-    ev.className = 'kose-dugme yuvarlak mor ev-dugme sonuc-ev';
-    ev.id = 'sonuc-ana-sayfa';
-    ev.setAttribute('aria-label', t('Ana Sayfa'));
-    ev.innerHTML = EV_SVG;
-    ev.addEventListener('click', () => this.anaSayfayaDon());
-    kutu.appendChild(ev);
+    if (ayrinti) {
+      kutu.className = 'ayrinti-govde';
+      if (bolumBasligi.length > 18) ayrinti.baslikEl.classList.add('uzun');
+    } else {
+      kutu.className = 'son-kutu pencere sonuc-kutu kazandi';
+      const sonucBaslik = pencereBaslik(bolumBasligi);
+      // Uzun başlık (Portekizcede tarih ve etkinlik adı, 15 Aralık 2026) köşedeki ev düğmesine binmesin: yazı biraz küçülür.
+      if ((sonucBaslik.textContent ?? '').length > 18) sonucBaslik.classList.add('uzun');
+      kutu.appendChild(sonucBaslik);
+      // Sol üst köşede ana sayfa (ev) düğmesi.
+      const ev = document.createElement('button');
+      ev.className = 'kose-dugme yuvarlak mor ev-dugme sonuc-ev';
+      ev.id = 'sonuc-ana-sayfa';
+      ev.setAttribute('aria-label', t('Ana Sayfa'));
+      ev.innerHTML = EV_SVG;
+      ev.addEventListener('click', () => this.anaSayfayaDon());
+      kutu.appendChild(ev);
+    }
     if (kazandi) {
       const yildizlar = document.createElement('div');
       yildizlar.className = 'yildizlar sonuc-yildizlar';
@@ -3773,7 +3800,7 @@ export class Oyun {
     const baslik = document.createElement('div');
     baslik.className = 'son-baslik sonuc-yazi';
     baslik.textContent = SONUC_YAZISI[sonuc];
-    kutu.appendChild(baslik);
+    if (!ayrinti) kutu.appendChild(baslik);
     // Puan: içe gömük kutuda büyük.
     const puanKutu = document.createElement('div');
     puanKutu.className = 'sonuc-puan';
@@ -3958,14 +3985,73 @@ export class Oyun {
     } else {
       dugmeler.append(dugme(t('Tekrar Oyna'), 'yesil', () => this.bolumBaslat(no), TEKRAR_SVG));
     }
-    kutu.appendChild(dugmeler);
     // Bölüm haritasına dönüş için küçük bir yol.
     const listeYolu = document.createElement('button');
     listeYolu.className = 'dugme krem kucuk liste-yolu';
     listeYolu.textContent = t('Bölümler');
     listeYolu.addEventListener('click', () => this.listeAc('yerinde'));
-    kutu.appendChild(listeYolu);
-    this.sonEl.appendChild(kutu);
+    if (ayrinti) {
+      // Büyük düğme bugünkü "Tekrar Oyna"nın işini yapar; yanındaki küçük düğme bugünkü ikinci düğmedir
+      // (günlükte Takvim, etkinlikte Etkinlik, ötekilerde Bölümler). Süresi biten etkinlikte tekrar yok: büyük düğme Etkinlik.
+      const etkSurer = etk ? etkinlikBul(bugunTarih())?.id === etk.id : true;
+      const tekrar = etk ? (etkSurer ? () => this.etkinlikBaslat(etk.sira) : null) : gunluk ? () => this.gunlukBaslat(gunluk) : sonsuz ? () => this.sonsuzBaslat() : () => this.bolumBaslat(no);
+      const ad = sonsuz ? t('Aşama {0}', sonsuzOku().asama) : this.bolumAdi();
+      const buyuk = (renk: 'mor' | 'sari', id: string) =>
+        tekrar ? buyukDugme(id, t('Tekrar dene'), ad, renk, tekrar) : buyukDugme(id, '', t('Etkinlik'), renk, () => this.etkinlikAc());
+      const yan =
+        etk && tekrar
+          ? kucukDugme('sonuc-yan', SIMGE.yildiz, t('Etkinlik'), () => this.etkinlikAc())
+          : gunluk
+            ? kucukDugme('sonuc-yan', SIMGE.gunluk, t('Takvim'), () => {
+                const { yil, ay } = tarihOku(gunluk);
+                this.gunlukTakvimAc(yil, ay, gunluk);
+              })
+            : kucukDugme('sonuc-yan', SIMGE.bolumler, t('Bölümler'), () => this.listeAc('yerinde'));
+      this.sonEl.className = 'son kayip-sahne';
+      const ust = document.createElement('div');
+      ust.className = 'kayip-ust';
+      const canG = canGostergesi(false);
+      canG.classList.add('m2-hap');
+      const paraG = paraGostergesi();
+      paraG.classList.add('m2-hap');
+      ust.append(canG, paraG);
+      baslik.classList.add('kayip-baslik');
+      baslik.setAttribute('role', 'heading');
+      const altYazi = document.createElement('div');
+      altYazi.className = 'kayip-alt-yazi';
+      altYazi.textContent = t('Bir daha deneyelim');
+      const ada = document.createElement('div');
+      ada.className = 'kayip-ada';
+      ada.setAttribute('aria-hidden', 'true');
+      const adaResmi = document.createElement('img');
+      adaResmi.src = ADA_SASKIN_RESMI;
+      adaResmi.alt = '';
+      adaResmi.draggable = false;
+      ada.appendChild(adaResmi);
+      // Ayrıntı kâğıdı: sahnenin üstünde, alttan çıkar; sol üstteki ok ve telefonun geri tuşu kapatır.
+      const ayrintiOrt = document.createElement('div');
+      ayrintiOrt.className = 'm2-kagit-ortu ayrinti-ortu gizli';
+      ayrintiOrt.id = 'sonuc-ayrinti-kagit';
+      ayrinti.ust.prepend(geriDugme('ayrinti-geri', () => ayrintiOrt.classList.add('gizli'), true));
+      ayrinti.kagit.append(kutu, buyuk('mor', ''));
+      ayrintiOrt.appendChild(ayrinti.kagit);
+      const alt = document.createElement('div');
+      alt.className = 'kayip-alt';
+      alt.append(
+        buyuk('sari', 'sonuc-tekrar'),
+        uclu(
+          yan,
+          kucukDugme('sonuc-ana-sayfa', SIMGE.ev, t('Ana sayfa'), () => this.anaSayfayaDon()),
+          kucukDugme('sonuc-ayrinti', SIMGE.ayrinti, t('Ayrıntı'), () => ayrintiOrt.classList.remove('gizli')),
+        ),
+        imzaCiz(),
+      );
+      this.sonEl.append(ust, baslik, altYazi, ada, alt, ayrintiOrt);
+      this.canCiz();
+    } else {
+      kutu.append(dugmeler, listeYolu);
+      this.sonEl.appendChild(kutu);
+    }
     if (kazandi) this.konfeti();
     const oduller: (() => HTMLDivElement)[] = [];
     if (sandik) oduller.push(() => paraSatiri(this.sandikPenceresi(sandik, sandikYardimci, sandikCanYerine), sandikParasi));
@@ -4101,7 +4187,8 @@ export class Oyun {
     al.addEventListener('click', () => {
       ort.remove();
       gunlukAlindi(sira);
-      this.kok.querySelector('#takvim-odul')?.remove();
+      // Günlük sayfası açıksa şeridi yenilenir ("Al" yerine ✓).
+      this.kok.querySelector('.gunluk-serit')?.replaceWith(this.gunlukSeridi());
       this.gunlukDugmesiCiz();
       const kol = koleksiyon();
       kol.gunlukSeri = Math.max(kol.gunlukSeri, sira + 1);
@@ -4331,29 +4418,24 @@ export class Oyun {
   // yalnız "?" (Kemal: "kaçıncı bölümde açılacakları yazmasın, sürpriz olsun").
   private albumAc(sekme: 'urun' | 'rozet' | 'kart' | 'pul' = 'urun') {
     const eskiAlbum = this.kok.querySelector('#album');
-    const ort = odulOrtusu('album', t('Albüm'));
+    // 2.0.0 ekran düzeni (tasarım belgesi 2.00): Sayfa kalıbı. Sayaç başlığın sağında, sekmeler hap biçiminde.
+    const sayfa = sayfaKur('album', t('Albüm'), 'album-kapat', () => sayfa.ort.remove());
+    const { ort, govde: kutu } = sayfa;
     ort.classList.add('album-ortu');
-    const kutu = ort.firstElementChild as HTMLDivElement;
-    kutu.classList.add('album-kutu');
-    kutu.appendChild(kapatDugme('album-kapat', () => ort.remove()));
-    const sekmeler = document.createElement('div');
-    sekmeler.className = 'album-sekmeler';
-    const sekmeDugme = (ad: string, s2: 'urun' | 'rozet' | 'kart' | 'pul') => {
-      const d = document.createElement('button');
-      d.className = 'album-sekme' + (s2 === sekme ? ' secili' : '');
-      d.dataset.sekme = s2;
-      d.textContent = ad;
-      d.addEventListener('click', () => this.albumAc(s2));
-      return d;
-    };
+    sayfa.kutu.classList.add('album-kutu');
     // Pullar (tasarım belgesi 0.49): pul koleksiyonu, Albüm'ün dördüncü sekmesi (src/pul/).
-    sekmeler.append(sekmeDugme(t('Ürünler'), 'urun'), sekmeDugme(t('Rozetler'), 'rozet'), sekmeDugme(t('Kartlar'), 'kart'), sekmeDugme(t('Pullar'), 'pul'));
+    const sekmeSira = sekmeler<'urun' | 'rozet' | 'kart' | 'pul'>(
+      [['urun', t('Ürünler')], ['rozet', t('Rozetler')], ['kart', t('Kartlar')], ['pul', t('Pullar')]],
+      sekme,
+      (s2) => this.albumAc(s2),
+    );
     if (sekme === 'pul') {
       const p = pulSayfasiCiz(kazanilanAylar(), buAy());
       const sayac = document.createElement('div');
       sayac.className = 'album-sayac';
       sayac.textContent = `${p.kazanilan} / ${p.toplam}`;
-      kutu.append(sekmeler, sayac, p.el);
+      sayfa.sag.appendChild(sayac);
+      kutu.append(sekmeSira, p.el);
       pencereYerlestir(this.kok, ort, eskiAlbum);
       return;
     }
@@ -4412,7 +4494,8 @@ export class Oyun {
       }
     }
     sayac.textContent = `${acikSayi} / ${toplam}`;
-    kutu.append(sekmeler, sayac, izgara);
+    sayfa.sag.appendChild(sayac);
+    kutu.append(sekmeSira, izgara);
     pencereYerlestir(this.kok, ort, eskiAlbum);
     // Kartlar sığmıyorsa (küçük telefon) ızgaranın alt kenarı solar: devamı olduğu görünür (stil.css).
     if (sekme === 'kart') izgara.classList.toggle('kayiyor', izgara.scrollHeight > izgara.clientHeight + 1);
@@ -4458,7 +4541,11 @@ export class Oyun {
       y.textContent = '★';
       el.appendChild(y);
     }
-    el.append(t('Etkinlik'));
+    // 2.0.0: rozet etkinliğin adını yazar (takvimdeki günün adı; etkinlik.ts).
+    const ad = document.createElement('span');
+    ad.className = 'giris-etkinlik-ad';
+    ad.textContent = etkinlikAdi(e);
+    el.appendChild(ad);
     el.setAttribute('aria-label', `${t('Etkinlik')}: ${etkinlikAdi(e)}`);
   }
 
@@ -4583,14 +4670,14 @@ export class Oyun {
   private gunlukDugmesiCiz() {
     const el = this.gunlukDugmeEl;
     if (!el) return;
-    el.textContent = '';
+    // 2.0.0: küçük düğme (simge ve "Günlük"); bugün kazanıldıysa köşede yıldız, ödül bekliyorsa hediye işareti.
+    el.querySelectorAll('.gunluk-dugme-yildiz, .gunluk-dugme-odul').forEach((x) => x.remove());
     if (gunlukYildizlar().includes(bugunTarih())) {
       const y = document.createElement('span');
       y.className = 'gunluk-dugme-yildiz';
       y.textContent = '★';
       el.appendChild(y);
     }
-    el.append(t('Günlük Bölüm'));
     // Günlük Ödül alınmadıysa köşede Bölümler'deki hediye işareti (29 Aralık 2026; tasarım belgesi 1.27).
     if (this.gunlukOdulBekliyor()) {
       const h = document.createElement('span');
@@ -4611,10 +4698,10 @@ export class Oyun {
     if (yil === undefined || ay === undefined) ({ yil, ay } = tarihOku(secili));
     const gun = secili;
     const eski = this.kok.querySelector('#gunluk-bolum');
-    const ort = odulOrtusu('gunluk-bolum', t('Günlük Bölüm'));
-    const kutu = ort.firstElementChild as HTMLDivElement;
+    // 2.0.0 ekran düzeni (tasarım belgesi 2.00): Sayfa kalıbı. Üstte Günlük Ödül şeridi, ortada takvim, altta büyük "Oyna".
+    const sayfa = sayfaKur('gunluk-bolum', t('Günlük'), 'gunluk-bolum-kapat', () => sayfa.ort.remove());
+    const { ort, govde: kutu } = sayfa;
     kutu.classList.add('takvim-kutu');
-    kutu.appendChild(kapatDugme('gunluk-bolum-kapat', () => ort.remove()));
     const yildizlar = gunlukYildizlar();
     const git = (a: { yil: number; ay: number }) => this.gunlukTakvimAc(a.yil, a.ay, gun);
     // Üst: önceki ay, ayın adı ve yıldız sayısı, sonraki ay.
@@ -4636,10 +4723,11 @@ export class Oyun {
     ayYazi.textContent = `${ayAdi(ay)} ${yil}`;
     const sayi = document.createElement('span');
     sayi.className = 'takvim-sayi';
-    sayi.textContent = `★ ${aydakiYildizlar(yildizlar, yil, ay)} / ${ayinGunSayisi(yil, ay)}`;
-    baslik.append(ayYazi, sayi);
+    sayi.textContent = `${aydakiYildizlar(yildizlar, yil, ay)} / ${ayinGunSayisi(yil, ay)}`;
+    sayi.setAttribute('aria-label', `★ ${sayi.textContent}`);
+    baslik.append(ayYazi);
     const sonAyda = yil > b.yil || (yil === b.yil && ay >= b.ay);
-    ust.append(ok(true, oncekiAyaGidilirMi(yil, ay), () => git(oncekiAy(yil!, ay!))), baslik, ok(false, !sonAyda, () => git(sonrakiAy(yil!, ay!))));
+    ust.append(ok(true, oncekiAyaGidilirMi(yil, ay), () => git(oncekiAy(yil!, ay!))), baslik, ok(false, !sonAyda, () => git(sonrakiAy(yil!, ay!))), sayi);
     // Izgara: haftanın günleri, sonra günler.
     const izgara = document.createElement('div');
     izgara.className = 'takvim-izgara';
@@ -4671,9 +4759,6 @@ export class Oyun {
     secim.className = 'takvim-secim';
     const secimUst = document.createElement('div');
     secimUst.className = 'takvim-secim-ust';
-    const tarihYazi = document.createElement('strong');
-    tarihYazi.textContent = uzunTarih(gun);
-    secimUst.appendChild(tarihYazi);
     const kazanildi = yildizlar.includes(gun);
     if (kazanildi || gun === bugun) {
       const r = document.createElement('small');
@@ -4691,20 +4776,14 @@ export class Oyun {
       r.append(t('Etkinlik'));
       secimUst.appendChild(r);
     }
-    secim.appendChild(secimUst);
     if (this.acikUrunler().length < GUNLUK_CESIT) {
       const not = document.createElement('p');
       not.className = 'takvim-not';
       not.textContent = t('{0} ürün açılınca oynanır.', GUNLUK_CESIT);
       secim.appendChild(not);
     } else {
-      const oyna = document.createElement('button');
-      oyna.className = 'dugme yesil ikonlu';
-      oyna.id = 'gunluk-oyna';
-      oyna.innerHTML = kazanildi ? TEKRAR_SVG : ILERI_SVG;
-      oyna.append(kazanildi ? t('Tekrar Oyna') : t('Oyna'));
-      oyna.addEventListener('click', () => this.gunlukBaslat(gun));
-      secim.appendChild(oyna);
+      // Büyük düğme: üstte "Oyna" (kazanılmış günde "Tekrar oyna"), altında seçili gün.
+      sayfa.alt.appendChild(buyukDugme('gunluk-oyna', kazanildi ? t('Tekrar oyna') : t('Oyna'), kisaTarih(gun), 'mor', () => this.gunlukBaslat(gun)));
     }
     // Ayın pulu: ay tamamsa resmiyle; değilse soluk (kenar net, resim siluet; 1 Aralık 2026) ve nasıl geldiği.
     // Pul koleksiyonu 2027 Ocak'tan başlar (Kemal, 7 Aralık 2026); önceki aylarda pul kutusu yok.
@@ -4721,24 +4800,57 @@ export class Oyun {
         : t('Ayın pulu kazanıldı.')
       : t('Ayın bütün günlerini kazan, ayın pulu gelsin.');
     pul.appendChild(pulYazi);
-    // Bugünün Günlük Ödülü alınmadıysa en üstte bekler (Kemal, 29 Aralık 2026; tasarım belgesi 1.27); alınınca satır kalkar.
-    if (this.gunlukOdulBekliyor()) {
-      const satir = document.createElement('div');
-      satir.className = 'takvim-odul';
-      satir.id = 'takvim-odul';
-      const ad = document.createElement('strong');
-      ad.textContent = t('Günlük Ödül');
-      const al = document.createElement('button');
-      al.className = 'dugme yesil kucuk';
+    // Günlük Ödül şeridi (2.0.0; önceden takvimin üstündeki "Al" satırı): yedi günün dizisi, bugünün ödülü sarı.
+    // Alınmadıysa şeride ya da "Al"a dokununca Günlük Ödül penceresi açılır; alınınca şerit kalır, "Al" yerine ✓ gelir.
+    // Yeni oyuncuda (0. bölüm bitmeden) şerit yok: günlük ödül ondan sonra başlar.
+    if (ogreticiBittiMi()) kutu.appendChild(this.gunlukSeridi());
+    kutu.append(ust, izgara);
+    if (pulVar) kutu.appendChild(pul);
+    // Seçili günün rozetleri (Bugün, Kazanıldı, Etkinlik) ve varsa "ürün açılınca oynanır" notu büyük düğmenin üstünde.
+    if (secimUst.childElementCount > 0) secim.prepend(secimUst);
+    if (secim.childElementCount > 0) sayfa.alt.prepend(secim);
+    pencereYerlestir(this.kok, ort, eski);
+  }
+
+  // Günlük sayfasının üstündeki ödül şeridi.
+  private gunlukSeridi(): HTMLElement {
+    const bekleyen = gunlukBugun();
+    const sira = bekleyen ?? gunlukSonSira() ?? -1;
+    const bekliyor = bekleyen !== null;
+    const serit = document.createElement(bekliyor ? 'button' : 'div');
+    serit.className = 'gunluk-serit' + (bekliyor ? ' bekliyor' : '');
+    if (bekliyor) serit.id = 'takvim-odul';
+    const ust = document.createElement('div');
+    ust.className = 'gunluk-serit-ust';
+    const ad = document.createElement('strong');
+    // Can hediye sınırındayken bugünün "+1 can"ı yerine 1 yardımcı (Kemal, 16 Aralık 2026): şerit de öyle yazar.
+    const o: GunlukOdul | null = sira < 0 ? null : bekliyor && GUNLUK_ODULLER[sira] === 'bir-can' && canDurumu().can >= HEDIYE_CAN_EN_COK ? 'yardimci' : GUNLUK_ODULLER[sira];
+    ad.textContent = o ? t('{0}. gün ödülü: {1}', sira + 1, GUNLUK_YAZISI[o].toLocaleLowerCase(dilEtiketi())) : t('Günlük Ödül');
+    ust.appendChild(ad);
+    if (bekliyor) {
+      const al = document.createElement('span');
+      al.className = 'gunluk-serit-al';
       al.id = 'takvim-odul-al';
       al.textContent = t('Al');
-      al.addEventListener('click', () => this.gunlukOdulAc());
-      satir.append(ad, al);
-      kutu.appendChild(satir);
+      ust.appendChild(al);
+      serit.addEventListener('click', () => this.gunlukOdulAc());
+    } else if (sira >= 0) {
+      const tik = document.createElement('span');
+      tik.className = 'gunluk-serit-tik';
+      tik.textContent = '✓';
+      tik.setAttribute('aria-label', t('Alındı'));
+      ust.appendChild(tik);
     }
-    kutu.append(ust, izgara, secim);
-    if (pulVar) kutu.appendChild(pul);
-    pencereYerlestir(this.kok, ort, eski);
+    const gunler = document.createElement('div');
+    gunler.className = 'gunluk-serit-gunler';
+    GUNLUK_ODULLER.forEach((_, i) => {
+      const g = document.createElement('span');
+      g.className = 'gunluk-serit-gun' + (bekliyor ? (i < sira ? ' alindi' : i === sira ? ' bugun' : '') : i <= sira ? ' alindi' : '');
+      g.textContent = String(i + 1);
+      gunler.appendChild(g);
+    });
+    serit.append(ust, gunler);
+    return serit;
   }
 
   // Ay tamamlanınca: ayın pulu; çeyrek de tamamsa yanında büyük pul. Pullar soluktan renkliye açılır (src/pul/acilis.ts).
@@ -4768,35 +4880,26 @@ export class Oyun {
   // `uyari`: pencere açılınca altında kısa uyarı (satın alınca "Alındı."; Kemal, 16 Aralık 2026).
   private magazaAc(sekme: 'tema' | 'kostum' | 'yardim' = 'tema', uyari = '') {
     const eskiMagaza = this.kok.querySelector('#magaza');
-    const ort = odulOrtusu('magaza', t('Mağaza'));
+    // 2.0.0 ekran düzeni (tasarım belgesi 2.00): Sayfa kalıbı. Para başlığın sağında; reklamla para altta büyük düğme.
+    // Satılanlar, fiyatlar, reklam kuralı ve günlük sınırlar aynı.
+    const sayfa = sayfaKur('magaza', t('Mağaza'), 'magaza-kapat', () => sayfa.ort.remove());
+    const { ort, govde: kutu } = sayfa;
     ort.classList.add('album-ortu');
-    const kutu = ort.firstElementChild as HTMLDivElement;
-    kutu.classList.add('album-kutu', 'magaza-kutu');
-    kutu.appendChild(kapatDugme('magaza-kapat', () => ort.remove()));
-    const sekmeler = document.createElement('div');
-    sekmeler.className = 'album-sekmeler';
-    const sekmeDugme = (ad: string, s2: 'tema' | 'kostum' | 'yardim') => {
-      const d = document.createElement('button');
-      d.className = 'album-sekme' + (s2 === sekme ? ' secili' : '');
-      d.dataset.sekme = s2;
-      d.textContent = ad;
-      d.addEventListener('click', () => this.magazaAc(s2));
-      return d;
-    };
-    sekmeler.append(sekmeDugme(t('Temalar'), 'tema'), sekmeDugme(t('Kostüm'), 'kostum'), sekmeDugme(t('Yardım'), 'yardim'));
+    sayfa.kutu.classList.add('album-kutu', 'magaza-kutu');
+    const sekmeSira = sekmeler<'tema' | 'kostum' | 'yardim'>(
+      [['tema', t('Temalar')], ['kostum', t('Kostüm')], ['yardim', t('Yardım')]],
+      sekme,
+      (s2) => this.magazaAc(s2),
+    );
     const paraG = paraGostergesi();
-    // Paranın yanında ödüllü reklamla para (tasarım belgesi 0.81).
-    const para = document.createElement('div');
-    para.className = 'magaza-para';
-    para.appendChild(paraG);
+    paraG.classList.add('m2-hap');
+    sayfa.sag.appendChild(paraG);
+    // Ödüllü reklamla para (tasarım belgesi 0.81): alınabiliyorsa altta büyük düğme.
     if (odulAlinabilir('para')) {
-      const d = odulDugmesi('para-reklam', `+${REKLAM_PARASI}`, 'para', () => {
+      sayfa.alt.appendChild(odulBuyukDugmesi('para-reklam', t('+{0} altın', REKLAM_PARASI), 'para', () => {
         paraEkle(REKLAM_PARASI);
         yenile();
-      });
-      d.classList.add('para-reklam');
-      d.lastElementChild!.insertAdjacentHTML('beforeend', PARA_SVG);
-      para.appendChild(d);
+      }));
     }
     const izgara = document.createElement('div');
     izgara.className = 'album-izgara magaza-izgara';
@@ -4813,7 +4916,7 @@ export class Oyun {
       if (is) d.addEventListener('click', is);
       // Para yetmiyorsa düğme soluk kalır ama dokununca kısa uyarı çıkar (Ajan Kolu'nun 16 Aralık web denemesi:
       // önceden hiçbir şey olmuyordu; tasarım belgesi 0.92).
-      else if (fiyat !== null && k.para < fiyat) d.addEventListener('click', () => magazaUyari(kutu, t('Yeterli para yok.')));
+      else if (fiyat !== null && k.para < fiyat) d.addEventListener('click', () => magazaUyari(sayfa.kutu, t('Yeterli para yok.')));
       else d.disabled = true;
       kart.append(gorsel, a, d);
       izgara.appendChild(kart);
@@ -4899,9 +5002,9 @@ export class Oyun {
           }
         : null);
     }
-    kutu.append(sekmeler, para, izgara);
+    kutu.append(sekmeSira, izgara);
     pencereYerlestir(this.kok, ort, eskiMagaza);
-    if (uyari) magazaUyari(kutu, uyari);
+    if (uyari) magazaUyari(sayfa.kutu, uyari);
     this.canCiz();
   }
 
@@ -5034,6 +5137,8 @@ export class Oyun {
       if (sure) sure.textContent = sinirsiz ? sureYazisi(d.sinirsizBitis - simdi) : kalan > 0 ? sureYazisi(kalan) : t('Dolu');
       el.dataset.can = String(d.can);
       el.classList.toggle('sinirsiz', sinirsiz);
+      // 2.0.0: canlar doluyken beyaz hapta süre yazısı gizlenir (stil.css).
+      el.classList.toggle('dolu', !sinirsiz && kalan <= 0);
       el.classList.toggle('bos', !sinirsiz && d.can === 0);
       // Hediyeyle gelen 6. can: kalp altın rengi.
       el.classList.toggle('hediye', !sinirsiz && d.can > CAN_EN_COK);
@@ -5127,7 +5232,7 @@ export class Oyun {
   // oyun sırasında açıldıysa oyun kaldığı yerden sürer.
   private haritaGeri() {
     this.listeKapat();
-    if (this.haritaDonus === 'duraklat' && this.duraklatildi) this.duraklatMenuEl.className = 'son';
+    if (this.haritaDonus === 'duraklat' && this.duraklatildi) this.duraklatMenuEl.className = 'son m2-kagit-ortu';
     // Bölümler'den giriş ekranına dönüş de bir giriş sayılır (Kemal, 8 Aralık 2026): Günlük Ödül bugün daha
     // açılmadıysa (ör. bu arada gün döndüyse) açılır.
     if (this.haritaDonus === 'giris' && this.girisAcik) this.gunlukBak();
@@ -5413,6 +5518,27 @@ function odulDugmesi(id: string, yazi: string, tur: OdulTuru, ver: () => void): 
   return d;
 }
 
+// Ödüllü reklamın büyük düğme hâli (2.0.0; Mağaza'nın altı). Kural odulDugmesi ile aynı: telefonda üstte "Reklam izle",
+// altında ödül; web'de reklam yok, düğme yalnız ödülü yazar ve hemen verir. Reklam gelmezse kapanır.
+function odulBuyukDugmesi(id: string, yazi: string, tur: OdulTuru, ver: () => void): HTMLButtonElement {
+  const d = buyukDugme(id, TELEFONDA ? t('Reklam izle') : '', yazi, 'mor', () => {});
+  d.classList.add('odul-reklam');
+  if (TELEFONDA) {
+    d.classList.add('reklamli-dugme');
+    d.setAttribute('aria-label', t('Reklam izle: {0}', yazi));
+  }
+  d.addEventListener('click', async () => {
+    if (d.disabled) return;
+    d.disabled = true;
+    if (await odulIste(tur)) ver();
+    else {
+      d.classList.add('kapali');
+      buyukDugmeYaz(d, '', t('Reklam şu an yok.'));
+    }
+  });
+  return d;
+}
+
 // Mağazada kısa uyarı ("Yeterli para yok.", satın alınca "Alındı."): pencerenin altında belirir, biraz sonra kendiliğinden kaybolur.
 // Aynı anda tek uyarı; yeniden dokununca süresi baştan başlar.
 function magazaUyari(kutu: HTMLElement, yazi: string): void {
@@ -5432,6 +5558,18 @@ function magazaUyari(kutu: HTMLElement, yazi: string): void {
   el.dataset.zaman = String(window.setTimeout(() => el.remove(), MAGAZA_UYARI_MS));
 }
 const MAGAZA_UYARI_MS = 1800;
+
+// Küçük "Düzada Games" imzası (Kemal, 22 Aralık 2026): Sahne ekranlarının en altında; yalnız görünür, dokunulmaz.
+function imzaCiz(): HTMLDivElement {
+  const imza = document.createElement('div');
+  imza.className = 'dg-imza';
+  const resim = document.createElement('img');
+  resim.src = DUZADA_GAMES_RESMI;
+  resim.alt = 'Düzada Games'; // özel ad
+  resim.draggable = false;
+  imza.appendChild(resim);
+  return imza;
+}
 
 function odulTamam(): HTMLButtonElement {
   const d = document.createElement('button');
@@ -5463,6 +5601,9 @@ function canGostergesi(kucuk: boolean): HTMLDivElement {
 // Kalp (can) çizimi: ekibin basit şekli, çizgi film hattıyla. Sandık: Canva resmi.
 const KALP_BUYUK_SVG =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5C5.2 16 2 12.6 2 8.6 2 5.6 4.4 3.3 7.2 3.3c1.9 0 3.6 1 4.8 2.6 1.2-1.6 2.9-2.6 4.8-2.6 2.8 0 5.2 2.3 5.2 5.3 0 4-3.2 7.4-10 12.9Z" fill="#e0483f" stroke="#5a3a22" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.2 6.6c.8-.9 2-1.2 3-.9" fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="1.6" stroke-linecap="round"/></svg>';
+// Düz kalp (2.0.0 ekranlarında can hapı ve "1 can gider" satırı).
+const KALP_DUZ_SVG =
+  '<svg class="m2-kalp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.8C5.6 15.6 2.6 12.4 2.6 8.7c0-2.8 2.2-4.9 4.8-4.9 1.8 0 3.4.9 4.6 2.5 1.2-1.6 2.8-2.5 4.6-2.5 2.6 0 4.8 2.1 4.8 4.9 0 3.7-3 6.9-9.4 12.1Z" fill="#e5393b"/></svg>';
 const SANDIK_RESMI = 'gorseller/sandik.webp';
 const SANDIK_ACIK_RESMI = 'gorseller/sandik-acik.webp';
 

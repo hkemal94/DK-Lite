@@ -94,6 +94,12 @@ export function gunlukBugun(simdi = new Date()): number | null {
   return 0;
 }
 
+// Bugün alınan ödülün sırası (0–6); bugün alınmadıysa null. Yalnız okur (2.0.0: Günlük sayfasındaki şerit).
+export function gunlukSonSira(simdi = new Date()): number | null {
+  const k = oku();
+  return k.gunlukTarih === gunYazisi(simdi) && k.gunlukSira >= 0 ? k.gunlukSira : null;
+}
+
 export function gunlukAlindi(sira: number, simdi = new Date()): void {
   const k = oku();
   k.gunlukSira = sira;

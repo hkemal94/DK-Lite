@@ -341,6 +341,25 @@ export const PT: Record<string, string> = {
   'Bant döner; müşteri istediği topu önünden geçerken alır.': 'A esteira gira; o cliente pega a bola que quer quando ela passa.',
   'Üstteki "Bozulma: 2 tur": bantta kimsenin almadığı top, bant iki tur dönünce erir ve gider. "Bozulma yok"ta hiç erimez. Ayarlar\'dan değiştirebilirsin.': '"Derrete: 2 voltas" no alto: a bola que ninguém pega derrete e some depois de a esteira dar duas voltas. Com "Sem derreter" ela nunca derrete. Você pode mudar em Ajustes.',
   'Müşteriler bitince bölüm biter. Yıldızlar puana, hamleye ve boşa giden topa göre gelir; sabrı bitip giden her müşteri 1 yıldız götürür. Yıldız kalmazsa, {0} müşteri giderse ya da bant dolarsa bölüm kaybedilir ve 1 can gider.': 'A fase termina quando acabam os clientes. As estrelas dependem dos pontos, das jogadas e das bolas desperdiçadas; cada cliente que perde a paciência e vai embora leva 1 estrela. Se não sobrar nenhuma estrela, se {0} clientes forem embora ou se a esteira encher, você perde a fase e 1 vida.',
+  // 2.0.0 ekran düzeni (tasarım belgesi 2.00): çizimdeki sözlerin çevirisi ve gereken kısa arayüz yazıları; aday, Kemal görür.
+  'Mola': 'Pausa',
+  'Devam et': 'Continuar',
+  'Baştan': 'Recomeçar',
+  'Ana sayfa': 'Início',
+  'Günlük': 'Diário',
+  'Etkinlik {0}': 'Evento {0}',
+  'Baştan mı?': 'Recomeçar?',
+  'Sınırsız canın var, can gitmez.': 'Você tem vidas ilimitadas: nenhuma vida é perdida.',
+  '1 can gider, {0} canın kalır.': 'Você perde 1 vida e fica com {0}.',
+  'Galibiyet serisi sıfırlanır.': 'Sua sequência de vitórias zera.',
+  'Oyuna dön': 'Voltar ao jogo',
+  'Yine de baştan başla': 'Recomeçar mesmo assim',
+  'Tekrar dene': 'Tentar de novo',
+  'Bir daha deneyelim': 'Vamos tentar mais uma vez',
+  'Ayrıntı': 'Detalhes',
+  'Tekrar oyna': 'Jogar de novo',
+  '{0}. gün ödülü: {1}': 'Prêmio do dia {0}: {1}',
+  '+{0} altın': '+{0} ouro',
 };
 
 // Etkinlik temalarının adları (ayar dosyası takvim.etkinlikTemalari). Ayrı sözlükte: "19 Mayıs" hem özel günün

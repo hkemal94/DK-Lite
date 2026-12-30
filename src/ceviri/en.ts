@@ -332,6 +332,25 @@ export const EN: Record<string, string> = {
   'Bant döner; müşteri istediği topu önünden geçerken alır.': 'The belt turns; a customer takes the scoop they want as it passes.',
   'Üstteki "Bozulma: 2 tur": bantta kimsenin almadığı top, bant iki tur dönünce erir ve gider. "Bozulma yok"ta hiç erimez. Ayarlar\'dan değiştirebilirsin.': '"Spoil: 2 laps" at the top: a scoop nobody takes melts away after the belt turns twice. With "No spoiling" it never melts. You can change it in Settings.',
   'Müşteriler bitince bölüm biter. Yıldızlar puana, hamleye ve boşa giden topa göre gelir; sabrı bitip giden her müşteri 1 yıldız götürür. Yıldız kalmazsa, {0} müşteri giderse ya da bant dolarsa bölüm kaybedilir ve 1 can gider.': 'The level ends when all customers are done. Stars depend on score, moves and wasted scoops; every customer who runs out of patience and leaves takes away 1 star. If no stars are left, {0} {0|customer leaves|customers leave} or the belt fills up, the level is lost and costs 1 life.',
+  // 2.0.0 ekran düzeni (tasarım belgesi 2.00): çizimdeki sözlerin çevirisi ve gereken kısa arayüz yazıları; aday, Kemal görür.
+  'Mola': 'Break',
+  'Devam et': 'Continue',
+  'Baştan': 'Restart',
+  'Ana sayfa': 'Home',
+  'Günlük': 'Daily',
+  'Etkinlik {0}': 'Event {0}',
+  'Baştan mı?': 'Restart?',
+  'Sınırsız canın var, can gitmez.': 'You have unlimited lives, so no life is lost.',
+  '1 can gider, {0} canın kalır.': 'You lose 1 life and keep {0}.',
+  'Galibiyet serisi sıfırlanır.': 'Your win streak resets.',
+  'Oyuna dön': 'Back to game',
+  'Yine de baştan başla': 'Restart anyway',
+  'Tekrar dene': 'Try again',
+  'Bir daha deneyelim': "Let's try once more",
+  'Ayrıntı': 'Details',
+  'Tekrar oyna': 'Play again',
+  '{0}. gün ödülü: {1}': 'Day {0} reward: {1}',
+  '+{0} altın': '+{0} gold',
 };
 
 // Etkinlik temalarının adları (Kemal, 5 Aralık 2026: önerilen adların hepsi; ayar dosyası takvim.etkinlikTemalari).
