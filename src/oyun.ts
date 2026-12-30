@@ -236,6 +236,9 @@ const LOGO_RESMI = 'gorseller/logo-yazi.webp';
 // 2.0.0: "Lite" hapı resmin içinde olan yeni logo; Ada'nın temiz çizimleri (gülen: ana ekran, şaşkın: Kaybettin).
 const LOGO_LITE_RESMI = 'gorseller/logo-lite.webp';
 const ADA_GULEN_RESMI = 'gorseller/ada-gulen.webp';
+// Ana ekranın arkası: gün batımlı liman (Kemal onayladı, 30 Aralık 2026). Geniş ekranda (tablet) tam resim.
+const LIMAN_RESMI = 'gorseller/liman.webp';
+const LIMAN_TAM_RESMI = 'gorseller/liman-tam.webp';
 const ADA_SASKIN_RESMI = 'gorseller/ada-saskin.webp';
 const DUZADA_GAMES_RESMI = 'gorseller/duzada-games-yatay-ters.svg';
 // Arka planlar artık resim değil, desenli mor zemin (Kemal, 5 Kasım: "Desenli mor zemin");
@@ -893,6 +896,22 @@ export class Oyun {
     // Arka plan: Kabotaj ve Hıdırellez C, kış ayları D, gerisi A; ?arkaPlan=a|c|d öncelikli (src/arkaPlan.ts,
     // tasarım belgesi 0.72). Giriş ekranı her çizildiğinde etkinlikDugmesiCiz yeniden seçer.
     this.girisEl.dataset.arkaPlan = arkaPlanSec(bugunTarih(), etkinlikBul(bugunTarih())?.tur);
+    // Arkada liman resmi, üstünde aşağıda mora geçen gölge (düğmeler okunsun diye). Geniş ekranda resim ve gölge
+    // bütün ekranı kaplar (stil.css).
+    const arka = document.createElement('picture');
+    arka.className = 'giris-arka';
+    arka.setAttribute('aria-hidden', 'true');
+    const arkaGenis = document.createElement('source');
+    arkaGenis.media = '(min-width: 481px)';
+    arkaGenis.srcset = LIMAN_TAM_RESMI;
+    const arkaResmi = document.createElement('img');
+    arkaResmi.src = LIMAN_RESMI;
+    arkaResmi.alt = '';
+    arkaResmi.draggable = false;
+    arka.append(arkaGenis, arkaResmi);
+    const golge = document.createElement('div');
+    golge.className = 'giris-golge';
+    golge.setAttribute('aria-hidden', 'true');
     // Üst sıra: solda can ve para hapları, sağda Albüm ve Ayarlar.
     const girisUst = document.createElement('div');
     girisUst.className = 'giris-ust';
@@ -969,7 +988,7 @@ export class Oyun {
     );
     // En altta küçük "Düzada Games" imzası (Kemal, 22 Aralık 2026); yalnız görünür, dokunulmaz.
     girisAlt.appendChild(imzaCiz());
-    this.girisEl.append(girisUst, this.etkinlikDugmeEl, ad, ada, girisAlt);
+    this.girisEl.append(arka, girisUst, this.etkinlikDugmeEl, ad, ada, girisAlt, golge);
     this.kok.appendChild(this.girisEl);
     this.girisBaslaYaz();
     this.gunlukDugmesiCiz();
