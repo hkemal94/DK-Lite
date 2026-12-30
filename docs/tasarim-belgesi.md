@@ -30,6 +30,26 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.28 1200 bölüm; yıldız kilidi, yer adları ve lokasyon kartları kalktı (Kemal, 30 Aralık 2026; öneri, `ajans/1200-bolum`)
+
+Sürüm adı 1.1.0 olacak; sürüm numarası bu öneride **değişmedi**. Yeni ürün bu öneride **yok** (10 ürün ayrı öneriyle gelir).
+
+- **1200 bölüm.** Bölümler 1'den 1200'e numaralı. 0–600'ün dizilimi (sütunlar, saklı sıra, istekler) birebir aynı; bunu her derlemede `araclar/dizilim-denetimi.mjs` karşılaştırır (özet: `docs/denemeler/dizilim-ozeti-0-600.json`). Bir ayar 0–600'ü değiştirirse derleme durur.
+- **601–1200'de yeni kural yok**, bugünkü altı öğenin (Meraklı müşteri, kilitli bant yeri, çabuk bozulan ürün, yön değiştiren bant, bağlı sütunlar, sıralı sipariş) karışımları. 30'luk dilimler sırayla Nefes, Orta, Orta, Zirve; beş kez döner. Her dilim üç onluk (sakin, orta, sıkı), her onlukta üç takım bölümden bölüme döner. Altısı birden yalnız Zirve'nin son onluğunda, üç bölümde bir. Ayar: `bolumler.yeniOgeler.birlikte.dilimler` (60 yeni dilim, **DENEME**). Müşteri sayısı, bant yeri, sabır ve bant hızı 571–600'deki gibi sürer.
+- **Yıldız kilidi kalktı.** Bölümü geçen ilerler; sonraki sayfanın okunda kilit ve yıldız sayacı yok. Eski kilitte bekleyen oyuncu kaldığı bölümden sürer. `lokasyon.acmaYildizi` ayarı silindi.
+- **Yer adları Bölümler'den kalktı.** Başlık "Bölümler", altında sayfanın bölümleri ve geçilen bölüm ("601–630 · 12/30"); altta sayfa numarası ("21 / 40"). 30 bölümde bir değişen zemin rengi kaldı; 20 renk 601'den sonra ikinci tur döner. Sürekli Mod sayfasında da yer adı yazmaz, renk şeridi durur.
+- **Lokasyon kartları kalktı, 30 bölümde bir 150 altın sürer** (`para.kart`, tek sayı). Kart penceresi yerine bölüm sonu fişinde "+150" görünür. Albüm'de Kartlar sekmesi yok (Ürünler, Rozetler, Pullar). Ödülü verilen otuzluklar kayıtta eski `kartlar` listesinde durur; kartını almış oyuncuya aynı otuzluk için ikinci kez altın verilmez.
+- **"Bir lokasyonda bütün yıldızlar" rozeti** artık verilmez; kazanmış olanın Albüm'ünde durur, kazanmamış olan görmez (rozet sayısı 11 görünür).
+- **Sürekli Mod 1200. bölüm bitince açılır** (tek kural; kod aynı, sayı değişti). 600'ü bitirip Sürekli Mod'u açmış bir kayıt olursa (deneme girişiyle oynanmış olabilir) mod 1200 bitene dek kapanır; süren seri ve rekor kayıtta silinmeden durur, oyun hata vermez.
+- **Eski oyuncunun kaydı:** ilerleme, yıldızlar, altın, temalar, kostümler, rozetler, pullar aynı; geçiş kodu yok, kayıt okunurken 1200'e uzar. `araclar/kayit-gecisi-denetimi.mjs` her derlemede bakar (45 denetim). Geri dönüş: yeni sürümün kaydını 1.0.5'in okuma kodu hatasız okur ama yalnız ilk 600 bölümü tanır; eski sürüm kaydı yeniden yazarsa 601 sonrasının yıldızı gider. Play'de eski sürüm yenisinin üstüne kurulamaz; bu yol yalnız web'de eski sayfa önbellekten açılırsa var.
+- **Ayarlar:** "Web'de iPhone (Safari) titreşimi desteklemez." notu yalnız tarayıcıda görünür, Android uygulamasında görünmez.
+- **Mağaza yazısı** (öneri, Play'e girilmedi): iki satır üç dilde düzeldi (`docs/magaza/magaza-girisi.md`).
+- **Ölçüm (30 Aralık, bilgisayarda):**
+  - Bölüm kurma: 601–1200'ün hepsi kazanma yolu bulunarak kuruluyor; en çok 11. denemede, en uzun 1,1 sn (bölüm 1170). Derlemedeki tavan 15 deneme.
+  - Zamansız bot (`araclar/zamansiz-bot.mjs`; çözücünün kurallarıyla, her bölüm 20 kez, hamlelerin %20'si rastgele; 0.74'teki botun kendisi değil, aynı tarifle yeniden yazıldı): 571–600 %34; 601–1200 toplam %35, otuzluklar %25–43. Türler: rahat %45, normal %37, zor %26, çok zor %16. En düşük otuzluk 1171–1200 (%25); Zirve dilimleri %25–33, Nefes %31–37, Orta %32–43. Otuzlukların müşteri ve bant sayıları aynı; fark tek tek dizilimlerden geliyor (aynı bölümde bot ya çoğunu kazanıyor ya hiçbirini). Bağlı sütun bağını erken koparmak (6 → 4 müşteri) denendi, sonucu değiştirmedi; **ayar yumuşatılmadı**, 1171–1200 Kemal'in telefon denemesine bırakıldı.
+  - Zamanlı oto-oyuncu (tarayıcıda, sabır ve bozulma açık; her otuzluğun 10., 18. ve 30. bölümü, birer kez): 481–600'de 12 bölümün 2'sini, 601–1200'de 60 bölümün 11'ini bitirdi. Normal (18.) bölümler 4'te 2 ve 20'de 9; çok zor bölümler 8'de 0 ve 40'ta 2. Nefes 15'te 3, Orta 30'da 7, Zirve 15'te 1. Kayıpların hepsi müşterinin sabrı bitmesiyle. 571–600'den zor çıkan dilim görülmedi; örnek küçük. Ayrıntı: `docs/denemeler/1200-bolum-2026-12-30.md`.
+- Görüntüler ve denetimler PR'da. **Gerçek telefonda denenmedi.**
+
 ### 1.27 Sürüm 1.0.5: açılış, Baştan Başla sorusu, Günlük Ödül günde bir kez (Kemal, 26 ve 29 Aralık 2026; öneri, `ajans/1-0-5-duzeltmeler`)
 
 Can, ödül, fiyat ve süreler aynı. Sürüm **1.0.5 (versionCode 6)**.
