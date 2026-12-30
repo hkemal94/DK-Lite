@@ -5,9 +5,9 @@
 // günler ve künyedeki ada günleri) kısa bir etkinlik, kendi ürünü ve temasıyla ("her özel günü kendimizce
 // kutlayalım"). Günler, süreler ve renkler ayar dosyasında (`takvim`), onaylı (Kemal, 7 Aralık 2026).
 //
-// Görünüm: oyun ekranının zemini (renk ve soluk süs deseni), tentenin ve bandın renkleri, üst şeridin altında
-// süs dizisi, giriş ekranında küçük süs. Tentenin çizgileri aylık temada ayın renklerini alır (Kemal, 5 Aralık;
-// 0.40'taki "mor-sarı değişmez" kuralının yerine; tezgâhın önündeki çizgiler marka renginde kalır). Mağazadan
+// Görünüm: oyun ekranının zemini (renk ve soluk süs deseni), bandın renkleri, üst şeridin altında süs dizisi, giriş
+// ekranında küçük süs. Tentenin çizgileri ayın renklerini almaz (2.0.0; Kemal, 30 Aralık 2026): tente her yerde aynı,
+// çizgiler seçili rengin (stil.css → --tente-1, --tente-2). Mağazadan
 // başka tema seçilmişse o tema geçerli; aylık tema yalnız "Dükkân" (başlangıç) temasında görünür (Kemal).
 // Etkinliğin teması etkinlik bölümlerinde ve o günün günlük bölümünde; ödül teması seçilmişse onun görünüşü.
 import AYAR from './veri/oyun-ayarlari.json';

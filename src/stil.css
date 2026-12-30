@@ -146,7 +146,8 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
   pointer-events: none;
 }
 
-/* Dükkânın mor-sarı çizgili tentesi; alt kenarı dalgalı. */
+/* Dükkânın çizgili tentesi; alt kenarı dalgalı. Üst tente, tezgâhın önü ve kâğıtların tentesi aynıdır (2.0.0; Kemal,
+   30 Aralık 2026): aynı gölge (--tente-golge), seçili rengin çizgileri (--tente-1, --tente-2). Ay teması tenteyi değiştirmez. */
 .tente {
   position: absolute;
   left: 0;
@@ -154,7 +155,7 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
   top: 0;
   height: var(--tente);
   z-index: 4;
-  background: repeating-linear-gradient(90deg, var(--bant) 0 28px, var(--sari) 28px 56px);
+  background: var(--tente-golge), repeating-linear-gradient(90deg, var(--tente-1) 0 28px, var(--tente-2) 28px 56px);
   filter: drop-shadow(0 3px 0 var(--hat));
   -webkit-mask: radial-gradient(circle at 50% 0, #000 13px, transparent 14px) bottom / 28px 14px repeat-x,
     linear-gradient(#000, #000) top / 100% calc(100% - 14px) no-repeat;
@@ -197,7 +198,7 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
   z-index: 1;
 }
 
-/* Tezgâhın önü: mor-sarı dikey çizgiler, ortada dükkânın logosu. */
+/* Tezgâhın önü: tenteyle aynı çizgiler ve gölge, ortada dükkânın logosu. */
 .tezgah-onu {
   position: absolute;
   z-index: 1;
@@ -207,8 +208,8 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
   border-radius: 0 0 18px 18px;
   /* üç boyutlu: aşağı doğru koyulaşan gölge */
   background:
-    linear-gradient(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.28)),
-    repeating-linear-gradient(90deg, var(--bant) 0 22px, var(--sari) 22px 44px);
+    var(--tente-golge),
+    repeating-linear-gradient(90deg, var(--tente-1) 0 22px, var(--tente-2) 22px 44px);
   border: 3px solid var(--hat);
   border-top: none;
   box-shadow: 0 5px 0 rgba(90, 58, 34, 0.35);
@@ -3091,8 +3092,7 @@ html[lang|='pt'] .album-sekme { font-size: 12px; padding: 4px 6px; }
   background-size: 160px 160px, 100% 100%;
 }
 #kok[data-ay-tema] .bant { --bant: var(--ay-bant); --sari: var(--ay-bant-2); --bant-yan: var(--ay-bant-yan); }
-/* Tente de ayın renklerinde (Kemal, 5 Aralık 2026; 0.40'taki "mor-sarı değişmez" kuralının yerine). Tezgâhın önü marka renginde kalır. */
-#kok[data-ay-tema] .tente:not(.tente-kenar) { --bant: var(--ay-bant); --sari: var(--ay-bant-2); }
+/* Tente ayın renklerini almaz (2.0.0; Kemal, 30 Aralık 2026; 5 Aralık kararının yerine): çizgiler seçili rengin. */
 .takvim-gun.etkinlik-gunu { box-shadow: inset 0 -3px 0 #ffc928; }
 #kok[data-ay-tema] .bar { --duvar-1: var(--ay-zemin-acik); --duvar-2: var(--ay-zemin); }
 .tente-sus { display: none; position: absolute; left: 0; right: 0; height: 18px; z-index: 0; pointer-events: none; }
@@ -3403,6 +3403,11 @@ button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
    (aydınlık sarı, mor, karanlık) eklenince yalnız bu değişkenler değişir; ör. #kok[data-menu="mor"] { --m-zemin: … }.
    ========================================================================================================== */
 :root {
+  /* Tente (üstte, tezgâhın önünde, kâğıtlarda): iki çizgi rengi ve ortak gölge. Renkler seçili renge göre değişir. */
+  --tente-1: #6b35a3;
+  --tente-2: #fdc52b;
+  --tente-golge: linear-gradient(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.28));
+  --tente-dilim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 38' preserveAspectRatio='none'%3E%3Cpath d='M0 0h40v18a20 20 0 0 1-40 0zM40 0h40v18a20 20 0 0 1-40 0z'/%3E%3C/svg%3E") left top / 20% 100% repeat-x;
   --m-baslik: var(--m-gece); /* Sayfa'daki başlık ve yazı; koyu renkte açık olur (--m-gece koyu kalır: sarı üstü yazı, Sahne'nin altı) */
   --zemin-desen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%237a3fa8' fill-opacity='0.1'%3E%3Cg transform='translate(34 46) rotate(-16)'%3E%3Ccircle cx='0' cy='-8' r='11'/%3E%3Cpath d='M-10 -2h20l-10 26z'/%3E%3C/g%3E%3Cg transform='translate(118 118) rotate(14)'%3E%3Ccircle cx='0' cy='-8' r='11'/%3E%3Cpath d='M-10 -2h20l-10 26z'/%3E%3C/g%3E%3Cpath d='M112 22l4 10 10 4-10 4-4 10-4-10-10-4 10-4z'/%3E%3Cpath d='M36 116l3 7 7 3-7 3-3 7-3-7-7-3 7-3z'/%3E%3Ccircle cx='80' cy='80' r='4'/%3E%3Ccircle cx='150' cy='70' r='3'/%3E%3Ccircle cx='10' cy='150' r='3'/%3E%3C/g%3E%3C/svg%3E"); /* oyun zeminindeki soluk külah deseni */
   --m-zemin: #fdf7ea; /* Sayfa zemini */
@@ -3688,12 +3693,14 @@ body:has(.son.kayip-sahne:not(.gizli)):not(:has(.giris:not(.gizli))):not(:has(.l
 }
 @keyframes kagit-cik { from { transform: translateY(40px); opacity: 0.4; } to { transform: none; opacity: 1; } }
 .hareket-az .m2-kagit, .m2-kagit.yerinde { animation: none; }
-/* Tente: on dilim, mor ve sarı sırayla; dilimlerin altı yuvarlak. Marka renkleri, tema ile değişmez. */
+/* Tente: on dilim, iki renk sırayla; dilimlerin altı yuvarlak. Çizgiler seçili rengin, gölge üst tenteyle aynı. */
 .m2-tente {
   flex: none;
   height: 38px;
   margin: 0 -26px -4px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 38' preserveAspectRatio='none'%3E%3Cpath d='M0 0h40v18a20 20 0 0 1-40 0z' fill='%236b35a3'/%3E%3Cpath d='M40 0h40v18a20 20 0 0 1-40 0z' fill='%23fdc52b'/%3E%3C/svg%3E") left top / 20% 100% repeat-x;
+  background: var(--tente-golge), repeating-linear-gradient(90deg, var(--tente-1) 0 10%, var(--tente-2) 10% 20%);
+  -webkit-mask: var(--tente-dilim);
+  mask: var(--tente-dilim);
 }
 .m2-kagit-ust { flex: none; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; min-height: 44px; margin: 0 -12px; }
 .m2-kagit-ust > .m2-geri:first-child { grid-column: 1; }
@@ -3954,7 +3961,7 @@ button.gunluk-serit { cursor: pointer; }
 .odul-ortu.m2-odul { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end; padding: 0; background: var(--m-karartma); }
 .odul-ortu.m2-odul > .odul-kutu { position: relative; width: auto; max-width: none; margin: 0; padding: 50px 24px 22px; gap: 14px; border: 0; border-radius: 0; background: var(--m-kagit); color: var(--m-yazi); box-shadow: 0 -10px 28px rgba(20, 10, 40, 0.28); animation: kagit-cik 0.26s cubic-bezier(0.2, 0.9, 0.3, 1); display: flex; flex-direction: column; align-items: center; }
 .hareket-az .odul-ortu.m2-odul > .odul-kutu { animation: none; }
-.odul-ortu.m2-odul > .odul-kutu::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 38px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 38' preserveAspectRatio='none'%3E%3Cpath d='M0 0h40v18a20 20 0 0 1-40 0z' fill='%236b35a3'/%3E%3Cpath d='M40 0h40v18a20 20 0 0 1-40 0z' fill='%23fdc52b'/%3E%3C/svg%3E") left top / 20% 100% repeat-x; }
+.odul-ortu.m2-odul > .odul-kutu::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 38px; background: var(--tente-golge), repeating-linear-gradient(90deg, var(--tente-1) 0 10%, var(--tente-2) 10% 20%); -webkit-mask: var(--tente-dilim); mask: var(--tente-dilim); }
 .odul-ortu.m2-odul .pencere-baslik { position: static; transform: none; width: auto; max-width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--m-yazi); font-size: 27px; font-weight: 700; line-height: 1.15; text-align: center; text-shadow: none; }
 .odul-ortu.m2-odul .odul-ad { color: var(--m-yazi); }
 .odul-ortu.m2-odul .odul-not { color: var(--m-yazi); }
@@ -3971,8 +3978,10 @@ button.gunluk-serit { cursor: pointer; }
    Mağazada satılan üç renk (src/veri/oyun-ayarlari.json → magaza.temalar). Renk, menülerin "--m-" değişkenlerini ve oyun
    ekranının zeminini değiştirir. Krem başlangıç rengidir: menüler yukarıdaki krem takım, oyun zemini ayın teması.
    Eski temalar (magaza.eskiTemalar) yalnız oyun ekranını değiştirir, menüleri krem kalır. Tonlar ekibin, aday (Kemal görür). */
-#kok[data-tema="renk-krem"] { --m-zemin: #fdf7ea; }
+#kok[data-tema="renk-krem"] { --m-zemin: #fdf7ea; --tente-1: #6b35a3; --tente-2: #fdc52b; }
 #kok[data-tema="renk-mor"] {
+  --tente-1: #6b35a3;
+  --tente-2: #f1e7fb;
   --m-zemin: #f1e7fb;
   --m-kagit: #ecdff9;
   --m-hucre: #dbc9f1;
@@ -3992,7 +4001,7 @@ button.gunluk-serit { cursor: pointer; }
   --m-soluk: #c6b4e0;
   --m-cizgi: rgba(255, 255, 255, 0.16);
 }
-#kok[data-tema="renk-koyu-mor"] { --m-karartma: rgba(12, 6, 26, 0.62); }
+#kok[data-tema="renk-koyu-mor"] { --m-karartma: rgba(12, 6, 26, 0.62); --tente-1: #3e2068; --tente-2: #fdc52b; }
 #kok[data-tema="renk-koyu-mor"] .manzara.desenli {
   background-color: #2b1650;
   background-image: var(--zemin-desen), radial-gradient(ellipse 100% 55% at 50% 22%, #4a2a80 0%, #33195e 45%, #21103f 100%);
