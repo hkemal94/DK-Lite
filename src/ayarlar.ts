@@ -787,6 +787,8 @@ export const KISI_SESI: Record<number, KisiSesi> = {
   3: 'cocuk', 7: 'cocuk', 10: 'cocuk', 13: 'cocuk', 14: 'cocuk', 20: 'cocuk',
   1: 'kadin', 4: 'kadin', 6: 'kadin', 9: 'kadin', 11: 'kadin', 12: 'kadin', 16: 'kadin', 18: 'kadin', 19: 'kadin', 21: 'kadin',
   2: 'erkek', 5: 'erkek', 8: 'erkek', 15: 'erkek', 17: 'erkek',
+  // 2.0.0'ın üç yeni kişisi (Kemal, 30 Aralık 2026). Yaş grubu verilmedi: KISI_YAS'ta yoklar, eğilimsiz gelirler.
+  22: 'erkek', 23: 'kadin', 24: 'erkek',
 };
 export const YAS_SEVDIKLERI: Record<YasGrubu, string[]> = {
   cocuk: ['muzlu-sut', 'pasta', 'kek', 'profiterol'],

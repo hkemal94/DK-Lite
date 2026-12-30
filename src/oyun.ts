@@ -149,7 +149,6 @@ import {
 } from './gunlukBolum';
 import { haritaCiz } from './harita';
 import { SIMGE, buyukDugme, buyukDugmeYaz, geriDugme, kagitKur, kucukDugme, sayfaKur, sekmeler, uclu, yaziDugme } from './ekran';
-import { DESENLI_MUSTERILER } from './musteriCesitleri';
 import { kaydet as koleksiyonKaydet, koleksiyon, paraEkle, paraHarca } from './koleksiyon';
 import { gunlukAcildi, gunlukAcildiMi, gunlukAlindi, gunlukBugun, gunlukSonSira, rastgeleYardimci, seriGuncelle, seriOku, yardimciAdet, yardimciEkle, yardimciHarca } from './yardim';
 import { BASLANGIC_URUNLERI, DENEME_KODU, HEDIYE_SIRASI, hediyeBolumu, urunSirasi } from './ayarlar';
@@ -168,24 +167,12 @@ import {
   sureYazisi,
 } from './can';
 
-// Müşteriler: 10 farklı kişi, belden yukarısı (Canva, parlak çizgi film). Kaynak: docs/lisanslar.md.
-// Renk çeşitleri (Kemal, 5 Kasım 2026: "daha da çeşitlenme imkanı var mı? ... renkler"):
-// her kişinin kıyafetinin mavi kısımları kırmızı, mor, yeşil ve pembe olan hâlleri
-// (araclar/musteri_renk.py üretir). 2. müşteride mavi yok, onun çeşidi yok.
+// Müşteriler (2.0.0; Kemal onayladı, 30 Aralık 2026): 24 kişi, Ada'nın çizgisiyle yeni çizim. 01–21 önceki aynı
+// numaralı kişiler, 22–24 yeni. Eski renk ve desen çeşitleri kalktı: her kişi tek hâliyle gelir.
 // Gelen müşterinin görünüşü bunlardan rastgele seçilir; ekranda olan kişi bir daha gelmez.
-const MUSTERI_RENKLERI = ['', 'kirmizi', 'mor', 'yesil', 'pembe'];
-const RENKSIZ_MUSTERILER = [2];
-// Yeni 10 kişi (11–20; Kemal: "etnik kökenler ve saçlar"; Canva) renk çeşitsiz, kendi hâliyle gelir.
-const KISI_SAYISI = 21; // 21: yazmalı nene (6 Kasım)
-const RENKLI_KISI_SAYISI = 10;
-const MUSTERI_RESIMLERI = MUSTERI_RENKLERI.flatMap((renk) =>
-  Array.from({ length: renk === '' ? KISI_SAYISI : RENKLI_KISI_SAYISI }, (_, i) => i + 1)
-    .filter((no) => renk === '' || !RENKSIZ_MUSTERILER.includes(no))
-    .map((no) => `gorseller/musteriler/musteri-${String(no).padStart(2, '0')}${renk ? '-' + renk : ''}.webp`),
-);
-// Parça parça renk ve desenler (Kemal: "Desenler ve renkler"; araclar/musteri_desen.py üretir).
-MUSTERI_RESIMLERI.push(...DESENLI_MUSTERILER.map((d) => `gorseller/musteriler/${d}`));
-// Resimdeki kişinin sesi (dosya adındaki numaradan; renk ve desen çeşitleri aynı kişi).
+const KISI_SAYISI = 24;
+const MUSTERI_RESIMLERI = Array.from({ length: KISI_SAYISI }, (_, i) => `gorseller/musteriler/musteri-${String(i + 1).padStart(2, '0')}.webp`);
+// Resimdeki kişinin sesi (dosya adındaki numaradan).
 const kisiSesi = (yol: string) => KISI_SESI[Number(yol.match(/musteri-(\d+)/)?.[1])];
 // Müşteri resimlerinin önceden yüklenmesi (16 Aralık 2026, iPhone denemesi: balon ve sabır çubuğu çıktı, müşteri
 // geç geldi; tasarım belgesi 0.96). Önceden her resim müşteri gelince indiriliyordu; yavaş bağlantıda balon önce,
@@ -223,20 +210,15 @@ function musteriResimleriniYukle() {
 // Bar (Kemal, 30 Ekim: "bantın ortasını bir bar gibi tasarla"; "Ahşap kafe barı";
 // yan ürünler "Raflara gitsin"): arkada iki ahşap raf, rafların iki yanında kafe
 // eşyaları ve tatlılar; ortada dondurmacı; önde ahşap bar tezgâhı.
-const RAF_UST = {
-  sol: ['bar/kahve-makinesi', 'bar/bardaklar', 'bar/seker-kavanozu'],
-  sag: ['bar/kulah-yigini', 'bar/saksi', 'bar/kase'],
-};
-const RAF_ALT = {
-  sol: ['urunler/meyve', 'urunler/pasta', 'bar/surup-kirmizi'],
-  sag: ['bar/surup-sari', 'urunler/kek', 'urunler/limonata'],
-};
 const DONDURMACI_RESMI = 'gorseller/tezgah/dondurmaci.webp';
 const LOGO_RESMI = 'gorseller/logo-yazi.webp';
 // 2.0.0: "Lite" hapı resmin içinde olan yeni logo; Ada'nın temiz çizimleri (gülen: ana ekran, şaşkın: Kaybettin).
 const LOGO_LITE_RESMI = 'gorseller/logo-lite.webp';
 const ADA_GULEN_RESMI = 'gorseller/ada-gulen.webp';
 // Ana ekranın arkası: gün batımlı liman (Kemal onayladı, 30 Aralık 2026). Geniş ekranda (tablet) tam resim.
+// Dükkân sahnesi: arka resim ve Ada'nın önüne gelen tezgâh şeridi (aynı resmin alt %20'si).
+const DUKKAN_ARKA_RESMI = 'gorseller/dukkan/normal.webp';
+const DUKKAN_ON_RESMI = 'gorseller/dukkan/normal-on.webp';
 const LIMAN_RESMI = 'gorseller/liman.webp';
 const LIMAN_TAM_RESMI = 'gorseller/liman-tam.webp';
 const ADA_SEVINEN_RESMI = 'gorseller/ada-sevinen.webp';
@@ -767,21 +749,14 @@ export class Oyun {
     };
     const bar = document.createElement('div');
     bar.className = 'bar';
-    for (const [sinif, raf] of [['raf raf-ust', RAF_UST], ['raf raf-alt', RAF_ALT]] as const) {
-      const r = document.createElement('div');
-      r.className = sinif;
-      for (const yan of ['sol', 'sag'] as const) {
-        const grup = document.createElement('div');
-        grup.className = 'raf-yan';
-        for (const ad of raf[yan]) grup.appendChild(resim(`gorseller/${ad}.webp`));
-        r.appendChild(grup);
-      }
-      bar.appendChild(r);
-    }
+    // Dükkân sahnesi (2.0.0; Kemal onayladı, 30 Aralık 2026): arkada sahne resmi, ortada Ada, önde tezgâh şeridi.
+    // Önceki raflar ve üstlerindeki eşyalar kalktı; hepsi sahne resminin içinde.
+    bar.style.backgroundImage = `url("${DUKKAN_ARKA_RESMI}")`;
     this.dondurmaciEl = resim(dondurmaciResmi(), 'dondurmaci');
     bar.appendChild(this.dondurmaciEl);
     const barTezgah = document.createElement('div');
     barTezgah.className = 'bar-tezgah';
+    barTezgah.style.backgroundImage = `url("${DUKKAN_ON_RESMI}")`;
     bar.appendChild(barTezgah);
     this.bantEl.appendChild(bar);
 
