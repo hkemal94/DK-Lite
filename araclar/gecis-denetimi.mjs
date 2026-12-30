@@ -37,7 +37,7 @@ try {
     root: KOK,
     logLevel: 'silent',
     configFile: false,
-    build: { lib: { entry: { koleksiyon: join(KOK, 'src/koleksiyon.ts') }, formats: ['es'] }, outDir: gecici, emptyOutDir: true, minify: false },
+    build: { lib: { entry: { koleksiyon: join(KOK, 'src/koleksiyon.ts'), ayTemasi: join(KOK, 'src/ayTemasi.ts'), etkinlik: join(KOK, 'src/etkinlik.ts') }, formats: ['es'] }, outDir: gecici, emptyOutDir: true, minify: false },
   });
   let n = 0;
   // Her çağrı oyunu baştan açmak gibidir (bellekteki kayıt sıfırlanır).
@@ -135,7 +135,32 @@ try {
   // 12. Saklama çalışmıyor: çökmez, bellekte sürer.
   a = await koleksiyonAc({}, true);
   esit(a.kol.temalar, [KREM], 'saklama kapalı: çökmez');
-  // EKLER (rozetler, etkinlik) bu satırın altına gelir.
+
+  // ---------- Etkinlik takvimi (2.0.0): yalnız Yılbaşı, Sevgililer Günü, Bayram, Anneler Günü ----------
+  const modul = (ad) => import(pathToFileURL(join(gecici, `${ad}.js`)).href);
+  const ay = await modul('ayTemasi');
+  const KALAN = ['yilbasi', 'sevgililer-gunu', 'ramazan-bayrami', 'kurban-bayrami', 'anneler-gunu'];
+  bekle(ay.ETKINLIKLER.length > 0 && ay.ETKINLIKLER.every((e) => KALAN.includes(e.tur)), 'takvimde kalkması gereken etkinlik var');
+  for (const tur of KALAN) bekle(ay.ETKINLIKLER.some((e) => e.tur === tur), `takvimde ${tur} yok`);
+  for (const [gun, tur] of [['2026-12-15', null], ['2026-12-30', 'yilbasi'], ['2027-02-14', 'sevgililer-gunu'], ['2027-03-08', 'ramazan-bayrami'], ['2027-04-23', null], ['2027-05-09', 'anneler-gunu'],
+    ['2027-05-17', 'kurban-bayrami'], ['2027-05-19', 'kurban-bayrami'], ['2027-07-01', null], ['2027-08-30', null], ['2027-09-15', null], ['2027-10-29', null], ['2027-11-24', null], ['2027-12-10', null]]) {
+    esit(ay.etkinlikBul(gun)?.tur ?? null, tur, `${gun} gününün etkinliği`);
+  }
+  // Bayram: Ramazan ve Kurban ayrı etkinlik (ayrı sayılır), tek tema.
+  const ramazan = ay.ETKINLIKLER.find((e) => e.tur === 'ramazan-bayrami'), kurban = ay.ETKINLIKLER.find((e) => e.tur === 'kurban-bayrami');
+  bekle(ramazan.id !== kurban.id, 'Ramazan ve Kurban ayrı etkinlik olmalı');
+  esit(kurban.tema, ramazan.tema, 'Ramazan ve Kurban tek tema');
+  // Kalkan etkinliğin verisi: kayıt okunur, çökmez; kazanılan tema silinmez.
+  esit(ay.etkinlikIdIle('surek-gelenegi-2026-12-01'), null, 'kalkan etkinlik takvimde bulunmaz');
+  for (const id of ['etk-surek-gelenegi', 'etk-deniz-senligi', 'etk-cumhuriyet-bayrami', 'etk-kurban-bayrami', 'etk-kadinlar-gunu']) bekle(ay.etkinlikTemasiMi(id) && !!ay.etkinlikTemasi(id)?.ad, `kalkan etkinliğin teması (${id}) tanınmalı`);
+  telefon({ 'dk-lite-etkinlik': JSON.stringify({ 'surek-gelenegi-2026-12-01': 5, 'cumhuriyet-bayrami-2026-10-29': 3, 'yilbasi-2027-01-01': 2, bozuk: 'x', eksi: -4, cok: 99 }) });
+  const etk = await modul('etkinlik');
+  esit([etk.etkinlikKazanilan('surek-gelenegi-2026-12-01'), etk.etkinlikBittiMi('surek-gelenegi-2026-12-01'), etk.etkinlikKazanilan('cumhuriyet-bayrami-2026-10-29'), etk.etkinlikKazanilan('yilbasi-2027-01-01'), etk.etkinlikKazanilan('bozuk'), etk.etkinlikKazanilan('eksi'), etk.etkinlikKazanilan('cok')],
+    [5, true, 3, 2, 0, 0, 5], 'kalkan etkinliğin kaydı okunur');
+  esit(etk.etkinlikKazanildi('yilbasi-2027-01-01', 3), { ilkKez: true, sonBolum: false }, 'süren etkinlik eski kayıtla ilerler');
+  esit(JSON.parse(globalThis.window.localStorage.getItem('dk-lite-etkinlik'))['surek-gelenegi-2026-12-01'], 5, 'kalkan etkinliğin kaydı yazarken silinmez');
+  for (const bozuk of ['{bozuk', '[]', '7', 'null']) { telefon({ 'dk-lite-etkinlik': bozuk }); esit(etk.etkinlikKazanilan('yilbasi-2027-01-01'), 0, `bozuk etkinlik kaydı (${bozuk}) çökmez`); }
+  // EKLER (rozetler) bu satırın altına gelir.
 } finally {
   rmSync(gecici, { recursive: true, force: true });
 }
@@ -145,4 +170,4 @@ if (sorunlar.length) {
   for (const s of sorunlar) console.error('  - ' + s);
   process.exit(1);
 }
-console.log(`Kayıt geçişi temiz (${sayi} deneme): renkler ve eski temalar.`);
+console.log(`Kayıt geçişi temiz (${sayi} deneme): renkler ve eski temalar, etkinlik takvimi.`);

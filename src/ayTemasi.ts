@@ -5,6 +5,10 @@
 // günler ve künyedeki ada günleri) kısa bir etkinlik, kendi ürünü ve temasıyla ("her özel günü kendimizce
 // kutlayalım"). Günler, süreler ve renkler ayar dosyasında (`takvim`), onaylı (Kemal, 7 Aralık 2026).
 //
+// 2.0.0 (Kemal, 30 Aralık 2026): etkinlik takvimi sadeleşti. Yalnız Yılbaşı, Sevgililer Günü, Bayram (Ramazan ve Kurban
+// ayrı etkinlik, tek tema) ve Anneler Günü kalır. Kalkan etkinliklerin temaları (etkinlikTemalari) kazananda durur;
+// kalkan etkinliğin kaydı (src/etkinlik.ts) okunur, silinmez.
+//
 // Görünüm: oyun ekranının zemini (renk ve soluk süs deseni), bandın renkleri, üst şeridin altında süs dizisi, giriş
 // ekranında küçük süs. Tentenin çizgileri ayın renklerini almaz (2.0.0; Kemal, 30 Aralık 2026): tente her yerde aynı,
 // çizgiler seçili rengin (stil.css → --tente-1, --tente-2). Mağazadan

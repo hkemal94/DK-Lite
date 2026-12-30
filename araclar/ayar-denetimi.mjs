@@ -311,6 +311,11 @@ const temaIdleri = new Set();
   if (!SUSLER.includes(x.sus)) sorun(`${yer}.sus`, `yalnız ${SUSLER.join(', ')}`);
   renkler(x.renk, yer);
 });
+// Kalkan etkinliklerin temaları (2.0.0): kazanmış olanın kaydında durur, listeden silinemez.
+for (const tur of ['yilbasi', 'sevgililer-gunu', 'kadinlar-gunu', 'ramazan-bayrami', 'cocuk-bayrami', 'emek-gunu', 'hidirellez', 'anneler-gunu', 'dirlik-kulup-gunu', 'genclik-bayrami', 'kurban-bayrami', 'babalar-gunu',
+  'deniz-senligi', 'zafer-bayrami', 'bag-bozumu', 'cumhuriyet-bayrami', 'zeytin-hasadi', 'ogretmenler-gunu', 'surek-gelenegi']) {
+  if (!temaIdleri.has(`etk-${tur}`)) sorun('takvim.etkinlikTemalari', `"etk-${tur}" silinemez: 1.0.x oyuncusu kazanmış olabilir`);
+}
 const turler = new Set();
 (tk.gunler ?? []).forEach((x, i) => {
   const yer = `takvim.gunler[${i}]`;
