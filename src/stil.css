@@ -3991,3 +3991,25 @@ button.gunluk-serit { cursor: pointer; }
   .harita-kutu.kutulu .durak-ilerleme { font-size: 11px; white-space: nowrap; letter-spacing: -0.2px; }
   .harita-kutu.kutulu .bolum-izgara { gap: 12px 8px; padding: 24px 10px 20px; }
 }
+
+/* ---------- 2.0.0: Sürekli Mod sayfası ve Mağaza'da seçili renk (tasarım belgesi 2.00 eki) ----------
+   Sürekli Mod: Bölümler'in son sayfası; aşamanın rengindeki kartın içinde beyaz 2.0.0 kartı, büyük mor düğme. */
+.harita-kutu.kutulu[data-sonsuz] .bolum-kaydir { padding: 16px; }
+.harita-kutu.kutulu .sonsuz-kart {
+  width: min(100%, 340px);
+  gap: 14px;
+  background: var(--m-kart);
+  border: 1px solid var(--m-kart-kenar);
+  border-radius: 24px;
+  box-shadow: 0 6px 18px rgba(40, 14, 60, 0.18);
+  padding: 40px 20px 20px;
+  color: var(--m-baslik);
+}
+.harita-kutu.kutulu .sonsuz-asama { font-size: 28px; font-weight: 700; }
+.harita-kutu.kutulu .sonsuz-satirlar { gap: 8px; font-size: 15px; }
+.harita-kutu.kutulu .sonsuz-satir { border-bottom: 1px solid var(--m-cizgi); padding-bottom: 6px; }
+.harita-kutu.kutulu .sonsuz-satir b { font-weight: 700; }
+.harita-kutu.kutulu .sonsuz-not { font-size: 13px; line-height: 1.35; color: var(--m-soluk); opacity: 1; }
+.harita-kutu.kutulu .sonsuz-oyna { width: 100%; }
+/* Seçili renk ya da tema: mor çerçeve (yalnız "Seçili" yazısına kalmasın). */
+.m2-sayfa .magaza-urun.secili, .m2-sayfa .album-urun.secili { outline: 3px solid var(--m-mor); outline-offset: -3px; }

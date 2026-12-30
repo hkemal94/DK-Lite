@@ -357,6 +357,8 @@ const DURUMLAR = [
   ['oyun-tema-gece', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ temalar: ['mor', 'gece'], tema: 'gece' }) }, 'o.bolumBaslat(1)', 2500],
   // 2.0.0 renkleri (30 Aralık 2026): Mağaza'da üç renk; Mor ve Koyu mor'da Sayfa, Kâğıt, oyun ve Albüm; eski oyuncuda Temalar sekmesi.
   ['magaza-renkler-yeni-oyuncu', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ surum: 2, para: 2400, temalar: ['renk-krem'], tema: 'renk-krem' }) }, "o.magazaAc('tema')", 500],
+  // Seçili tema üç renkten biri değilse (eski kayıt) o da "Seçili" kartıyla görünür; yeni renk seçiliyken çerçeveli.
+  ['magaza-eski-tema-secili', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ surum: 2, para: 640, temalar: ['renk-krem', 'renk-mor', 'renk-koyu-mor', 'mor', 'gece'], tema: 'gece' }) }, "o.magazaAc('tema')", 500],
   ['album-yeni-oyuncu-temasiz', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ surum: 2, temalar: ['renk-krem'], tema: 'renk-krem' }) }, "o.albumAc('tema')", 500],
   ...['renk-mor', 'renk-koyu-mor'].flatMap((r) => {
     const k = { ...kayitKur({ acik: 40, kadar: 39 }), 'dk-lite-koleksiyon': JSON.stringify({ surum: 2, para: 640, temalar: ['renk-krem', 'renk-mor', 'renk-koyu-mor', 'mor', 'gece', 'etk-yilbasi'], tema: r, rozetler: ['bolum-bronz', 'musteri-bronz', 'musteri-gumus', 'ilk-adim', 'lokasyon-tam'] }) };

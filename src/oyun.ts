@@ -4843,7 +4843,10 @@ export class Oyun {
       this.magazaAc(sekme, t('Alındı.'));
     };
     if (sekme === 'tema') {
-      for (const tm of TEMALAR) {
+      // Seçili tema üç renkten biri değilse (eski kayıttan gelen ya da etkinlikten kazanılan tema) o da "Seçili" kartıyla
+      // görünür: yoksa üç renkte de "Seç" yazar, hangisinin seçili olduğu anlaşılmaz. Satılmaz; değiştirmek Albüm → Temalar'da.
+      const seciliOzel = !(TEMALAR as readonly string[]).includes(k.tema);
+      for (const tm of seciliOzel ? [...TEMALAR, k.tema] : TEMALAR) {
         const ornek = document.createElement('div');
         ornek.className = 'tema-ornek';
         ornek.dataset.tema = tm;
