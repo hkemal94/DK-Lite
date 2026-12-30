@@ -592,7 +592,7 @@ export const BUZ_DOKUNUS = 2;
 // Salep de sıcak içilir (Kemal, 30 Aralık 2026; 930'dan sonra gelir).
 export const BUZSUZ_URUNLER = ['cay', 'kahve', 'salep'];
 // Bantta külaha konmayan dondurmalar (30 Aralık 2026; 1.28): çubuğu ya da kâğıt helvası kendi tutacağıdır, külahın
-// üstünde yanlış duruyordu. Türleri yine 'dondurma' (seçim ve renk körlüğü işareti kuralları için). Ekibin önerisi.
+// üstünde yanlış duruyordu. Türleri yine 'dondurma' (seçim ve renk körlüğü işareti kuralları için). Onaylı (Kemal, 30 Aralık 2026).
 export const KULAHSIZ_URUNLER = ['meyveli-buz', 'kagit-helva'];
 
 // Gizli top (Çiftlik, 61. bölümden): rengi görünmez ("?"); sütunun en üstüne gelince açılır.

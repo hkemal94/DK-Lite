@@ -30,18 +30,30 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.29 Sürüm 1.1.0 (7); reklamlar teker teker yüklenir (30 Aralık 2026; öneri, `ajans/1200-bolum`)
+
+- **Sürüm 1.1.0 (versionCode 7).** 1.28'deki işler ve aşağıdaki reklam düzeltmesi. Sürüm notu taslağı: `docs/magaza/surum-listesi.md`.
+- **Hata (Android 15 emülatör denemesinde bir kez görüldü, 30 Aralık):** Mağaza'da "Reklam izle +25" düğmesi vardı, basınca reklam açılmadı, düğmede "Reklam şu an yok." yazdı.
+  - **Neden:** reklam eklentisi (`@capacitor-community/admob` 9.0.1) yüklenen reklamları iş parçacığı güvenli olmayan bir tabloda, reklam birimine göre saklıyor; Google'ın kitaplığı "yüklendi" haberini arka plan iş parçacıklarında veriyor. Mağaza paketinde dört ayrı birim açılışta aynı anda yükleniyordu; iki haber aynı ana gelince biri tablodan düşüyordu. Oyun o reklamı hazır sanıyor, düğmeye basılınca eklenti "No Reward Video Ad can be shown" diye reddediyordu. (Deneme paketi de mağaza paketidir: dört ayrı gerçek birim, test cihazında test reklamı.)
+  - **Düzeltme (`src/reklam.ts`):** reklamlar teker teker yüklenir, reklam ekrandayken yüklenmez; tabloya aynı anda iki yazı gelmez. Oyuncu için fark: dört ödül düğmesi açılıştan sonra birkaç saniye arayla, sırayla hazır olur (yardımcı, para, can, ek hamle).
+  - **Eklenti yine reddederse** (ya da Google göstermezse): ödül verilmez, günün sayacı artmaz, düğme "Reklam şu an yok." yazar, yerine hemen yeni reklam istenir. Yardımcı sorusunda pencere artık sessizce kapanmaz: aynı yazı çıkar, oyuncu Vazgeç'le döner (yeni yazı yok; var olan cümle).
+  - Hazır reklam ödül türüne göre değil reklam birimine göre tutulur (geliştirme derlemesinde dört ödül aynı test birimidir).
+  - **Kalan zayıflık (eklentide; oyunda kapatılamaz):** reklam kapanırken eklenti tablodan siliyor; tam o anda başka bir reklamın yüklenmesi biterse aynı kayıp yine olabilir. Oyun buna karşı yalnız yukarıdaki yolu izler (mesaj ve hemen yeniden yükleme).
+- **Denemeler:** `araclar/android/reklam-yarisi.mjs` (emülatörde çok kez açılış; eklentinin cevabı yazılır), `araclar/telefon-denetimi.cjs` 3f (dört reklam yeri: ödül bir kez, yarıda kapanınca ve reddedilince ödül yok, çift dokunuş, sırayla yükleme), açılış denemesi (dört reklam yerinin dördü de açılır ve ödül verir).
+- **Paketin içindeki kimlikler** (`araclar/android/aab-denetimi.mjs`): manifestte tek uygulama kimliği, oyunda dört ayrı reklam birimi; hepsi gerçek ve aynı hesaptan, Google'ın test kimliği yok. Tutmazsa paket üretilmez.
+
 ### 1.28 1200 bölüm; yıldız kilidi, yer adları ve lokasyon kartları kalktı (Kemal, 30 Aralık 2026; öneri, `ajans/1200-bolum`)
 
-Sürüm adı 1.1.0 olacak; sürüm numarası bu öneride **değişmedi**.
+Sürüm **1.1.0 (versionCode 7)**; numara 1.29'da yükseldi.
 
 - **1200 bölüm.** Bölümler 1'den 1200'e numaralı. 0–600'ün dizilimi (sütunlar, saklı sıra, istekler) birebir aynı; bunu her derlemede `araclar/dizilim-denetimi.mjs` karşılaştırır (özet: `docs/denemeler/dizilim-ozeti-0-600.json`). Bir ayar 0–600'ü değiştirirse derleme durur.
 - **601–1200'de yeni kural yok**, bugünkü altı öğenin (Meraklı müşteri, kilitli bant yeri, çabuk bozulan ürün, yön değiştiren bant, bağlı sütunlar, sıralı sipariş) karışımları. 30'luk dilimler sırayla Nefes, Orta, Orta, Zirve; beş kez döner. Her dilim üç onluk (sakin, orta, sıkı), her onlukta üç takım bölümden bölüme döner. Altısı birden yalnız Zirve'nin son onluğunda, üç bölümde bir. Ayar: `bolumler.yeniOgeler.birlikte.dilimler` (60 yeni dilim, **DENEME**). Müşteri sayısı, bant yeri, sabır ve bant hızı 571–600'deki gibi sürer.
 - **10 yeni ürün** (Kemal, 30 Aralık; adlar ve bölümler onaylı): 615 Karpuz, 655 Milkshake, 700 Trileçe, 750 Nane çikolata, 805 Krep, 865 Meyveli buz, 930 Salep, 1000 Yaban mersini, 1075 Elmalı turta, 1155 Kâğıt helva. Ürün o bölüm kazanılınca açılır, bir sonraki bölümde gelir. Toplam 45 ürün; listenin sonuna eklendi, 0–600 değişmedi. Salep sıcak içilir, buzlu gelmez. Karpuz, Nane çikolata, Meyveli buz, Yaban mersini, Kâğıt helva "dondurma" türünde.
-  - **Külah (ekibin önerisi, Kemal bakacak):** Meyveli buz ve Kâğıt helva bantta külaha konmaz (`KULAHSIZ_URUNLER`); külahın üstünde çubuklu buz ve kâğıt helva yanlış duruyordu. Öbür dondurmalar külahta.
-  - **Renkler (ekibin önerisi):** ürünlerin `renk` değerleri çizimlerden seçildi, Kemal onaylamadı.
-  - **Renk körlüğü işaretleri:** beş yeni şekil (üst yarım, yan kum saati, köşe, çerçeve, üç çizgi) ve boşta duran "kum saati, koyu". Dondurma türündekiler açık zeminde, şekilleri ayrı. 45 işaret küçük boyda ölçüldü: en yakın ikili eskisiyle aynı (fark 0,12).
+  - **Külah, onaylı (Kemal, 30 Aralık 2026):** Meyveli buz ve Kâğıt helva bantta külaha konmaz (`KULAHSIZ_URUNLER`); külahın üstünde çubuklu buz ve kâğıt helva yanlış duruyordu. Öbür dondurmalar külahta.
+  - **Renkler, onaylı (Kemal, 30 Aralık 2026):** ürünlerin `renk` değerleri çizimlerden seçildi.
+  - **Renk körlüğü işaretleri, onaylı (Kemal, 30 Aralık 2026; on yeni ürünün on işareti):** beş yeni şekil (üst yarım, yan kum saati, köşe, çerçeve, üç çizgi) ve boşta duran "kum saati, koyu". Dondurma türündekiler açık zeminde, şekilleri ayrı. 45 işaret küçük boyda ölçüldü: en yakın ikili eskisiyle aynı (fark 0,12).
   - **"Bütün ürünleri aç" rozeti** 45 ürünle kazanılır; 35 ürünle kazanmış olan kaybetmez.
-  - Resimler Kemal ile Kol'dan geldi, olduğu gibi kondu (dosya başına 16–32 KB; eski ürün resimleri 9 KB dolayında). Kaynak aracı `docs/lisanslar.md`'de eksik yazıyor.
+  - Resimler Kemal ile Kol'dan geldi, olduğu gibi kondu (dosya başına 16–32 KB; eski ürün resimleri 9 KB dolayında). Kaynağı: Google Flow, Nano Banana 3 (`docs/lisanslar.md`).
 - **Yıldız kilidi kalktı.** Bölümü geçen ilerler; sonraki sayfanın okunda kilit ve yıldız sayacı yok. Eski kilitte bekleyen oyuncu kaldığı bölümden sürer. `lokasyon.acmaYildizi` ayarı silindi.
 - **Yer adları Bölümler'den kalktı.** Başlık "Bölümler", altında sayfanın bölümleri ve geçilen bölüm ("601–630 · 12/30"); altta sayfa numarası ("21 / 40"). 30 bölümde bir değişen zemin rengi kaldı; 20 renk 601'den sonra ikinci tur döner. Sürekli Mod sayfasında da yer adı yazmaz, renk şeridi durur.
 - **Lokasyon kartları kalktı, 30 bölümde bir 150 altın sürer** (`para.kart`, tek sayı). Kart penceresi yerine bölüm sonu fişinde "+150" görünür. Albüm'de Kartlar sekmesi yok (Ürünler, Rozetler, Pullar). Ödülü verilen otuzluklar kayıtta eski `kartlar` listesinde durur; kartını almış oyuncuya aynı otuzluk için ikinci kez altın verilmez.
