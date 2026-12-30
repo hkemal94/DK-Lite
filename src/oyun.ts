@@ -33,6 +33,8 @@ import {
   GUNLUK_PARA,
   ROZETLER,
   SANDIK_PARA,
+  AY_TEMALI,
+  ESKI_TEMALAR,
   TEMALAR,
   TEMA_ADLARI,
   TEMA_FIYATI,
@@ -4379,9 +4381,15 @@ export class Oyun {
     this.kok.appendChild(ort);
   }
 
+  // Sahip olunan ama mağazada satılmayan temalar: önce eski temalar (1.0.x), sonra etkinlik temaları.
+  private ozelTemalar(): Tema[] {
+    const sahip = koleksiyon().temalar;
+    return [...ESKI_TEMALAR.filter((x) => sahip.includes(x)), ...ETKINLIK_TEMALARI.map((x) => x.id).filter((x) => sahip.includes(x))];
+  }
+
   // Albüm (Kemal, 9 Kasım): sekmeler Ürünler · Rozetler · Kartpostallar. Açılmamış ürünler
   // yalnız "?" (Kemal: "kaçıncı bölümde açılacakları yazmasın, sürpriz olsun").
-  private albumAc(sekme: 'urun' | 'rozet' | 'kart' | 'pul' = 'urun') {
+  private albumAc(sekme: AlbumSekmesi = 'urun') {
     const eskiAlbum = this.kok.querySelector('#album');
     // 2.0.0 ekran düzeni (tasarım belgesi 2.00): Sayfa kalıbı. Sayaç başlığın sağında, sekmeler hap biçiminde.
     const sayfa = sayfaKur('album', t('Albüm'), 'album-kapat', () => sayfa.ort.remove());
@@ -4389,8 +4397,13 @@ export class Oyun {
     ort.classList.add('album-ortu');
     sayfa.kutu.classList.add('album-kutu');
     // Pullar (tasarım belgesi 0.49): pul koleksiyonu, Albüm'ün dördüncü sekmesi (src/pul/).
-    const sekmeSira = sekmeler<'urun' | 'rozet' | 'kart' | 'pul'>(
-      [['urun', t('Ürünler')], ['rozet', t('Rozetler')], ['kart', t('Kartlar')], ['pul', t('Pullar')]],
+    // Temalar (2.0.0): yalnız mağazada satılmayan bir teması olanda (eski temalar, etkinlik temaları) görünür.
+    const ozelTemalar = this.ozelTemalar();
+    if (sekme === 'tema' && !ozelTemalar.length) sekme = 'urun';
+    const sekmeListesi: [AlbumSekmesi, string][] = [['urun', t('Ürünler')], ['rozet', t('Rozetler')], ['kart', t('Kartlar')], ['pul', t('Pullar')]];
+    if (ozelTemalar.length) sekmeListesi.push(['tema', t('Temalar')]);
+    const sekmeSira = sekmeler<AlbumSekmesi>(
+      sekmeListesi,
       sekme,
       (s2) => this.albumAc(s2),
     );
@@ -4401,6 +4414,35 @@ export class Oyun {
       sayac.textContent = `${p.kazanilan} / ${p.toplam}`;
       sayfa.sag.appendChild(sayac);
       kutu.append(sekmeSira, p.el);
+      pencereYerlestir(this.kok, ort, eskiAlbum);
+      return;
+    }
+    if (sekme === 'tema') {
+      const izgara = document.createElement('div');
+      izgara.className = 'album-izgara magaza-izgara album-temalar';
+      const k = koleksiyon();
+      for (const id of ozelTemalar) {
+        const et = etkinlikTemasi(id);
+        const ornek = document.createElement('div');
+        ornek.className = 'tema-ornek';
+        ornek.dataset.tema = id;
+        if (et) ornekBoya(ornek, et);
+        const secili = k.tema === id;
+        const kart = document.createElement('div');
+        kart.className = 'album-urun magaza-urun' + (secili ? ' secili' : '') + (et ? ' etkinlik-temasi' : '');
+        kart.dataset.temaKarti = id;
+        const ad = document.createElement('div');
+        ad.className = 'album-ad';
+        ad.textContent = et ? et.ad : TEMA_ADLARI[id];
+        const d = document.createElement('button');
+        d.className = 'magaza-al' + (secili ? ' kapali' : '');
+        d.innerHTML = `<span>${secili ? t('Seçili') : t('Seç')}</span>`;
+        if (secili) d.disabled = true;
+        else d.addEventListener('click', () => this.temaSec(id, () => this.albumAc('tema')));
+        kart.append(ornek, ad, d);
+        izgara.appendChild(kart);
+      }
+      kutu.append(sekmeSira, izgara);
       pencereYerlestir(this.kok, ort, eskiAlbum);
       return;
     }
@@ -4471,8 +4513,9 @@ export class Oyun {
   // Giriş ekranındaki düğme: bugün kazanıldıysa yazının önünde küçük yıldız.
   // ---------- Aylık tema ve etkinlik (tasarım belgesi 0.63; Kemal, 5 Aralık 2026) ----------
 
-  // Görünüş: mağazadan seçilen tema; "Dükkân" (başlangıç) seçiliyse ayın teması (etkinlik ayında etkinliğin
-  // teması); etkinlikten kazanılan tema seçiliyse onun görünüşü. Yalnız görünüm, oynanış aynı.
+  // Görünüş: seçili renk (Krem, Mor, Koyu mor) ya da sahibinin Albüm'den seçtiği eski tema. Başlangıç rengi (Krem) ya da
+  // eski başlangıç teması ("Dükkân") seçiliyse ayın teması (etkinlik ayında etkinliğin teması); etkinlikten kazanılan
+  // tema seçiliyse onun görünüşü. Yalnız görünüm, oynanış aynı. Tentenin çizgileri seçili rengindir, ay teması değiştirmez.
   private temaUygula() {
     const tema = koleksiyon().tema;
     this.kok.dataset.tema = tema;
@@ -4480,7 +4523,7 @@ export class Oyun {
     // Etkinlik bölümünde ve etkinlik günündeki günlük bölümde etkinliğin teması; giriş ekranında ve öbür
     // bölümlerde ayın teması (bütün ay).
     const ayin = this.girisAcik ? null : this.oyunGorunusu;
-    const g: AyGorunusu | null = et ? { anahtar: et.id, sus: et.sus, renk: et.renk } : tema === 'mor' ? ayin ?? ayGorunusu(bugunTarih()) : null;
+    const g: AyGorunusu | null = et ? { anahtar: et.id, sus: et.sus, renk: et.renk } : AY_TEMALI.includes(tema) ? ayin ?? ayGorunusu(bugunTarih()) : null;
     gorunusUygula(this.kok, g);
     // Kar süsü giriş ekranında gösterilmez (Kemal, 9 Aralık 2026: kar tanesine benzemiyordu; tasarım belgesi 0.72).
     // Oyun ekranının deseninde ve etkinlik düğmesinde kalır.
@@ -4627,7 +4670,7 @@ export class Oyun {
     ad.textContent = et?.ad ?? '';
     const not = document.createElement('div');
     not.className = 'odul-not';
-    not.textContent = t('Mağaza → Temalar\'dan seçebilirsin.');
+    not.textContent = t('Albüm → Temalar\'dan seçebilirsin.');
     kutu.append(sahne, ad, not, odulTamam());
     return ort;
   }
@@ -4840,7 +4883,8 @@ export class Oyun {
     return ort;
   }
 
-  // Mağaza (Kemal, 9 Kasım): arka plan temaları, kızın kostümleri, yardımcılar, can.
+  // Mağaza (Kemal, 9 Kasım): renkler (2.0.0: Krem, Mor, Koyu mor), kızın kostümleri, yardımcılar, can.
+  // Eski temalar ve etkinlikten kazanılan temalar satılmaz; sahibi Albüm → Temalar'dan seçer.
   // Kaplamalar (ürün, müşteri, oyun teması) sonraya; oyuncu görmez (Kemal: "yalnızca biz bilelim").
   // `uyari`: pencere açılınca altında kısa uyarı (satın alınca "Alındı."; Kemal, 16 Aralık 2026).
   private magazaAc(sekme: 'tema' | 'kostum' | 'yardim' = 'tema', uyari = '') {
@@ -4852,7 +4896,7 @@ export class Oyun {
     ort.classList.add('album-ortu');
     sayfa.kutu.classList.add('album-kutu', 'magaza-kutu');
     const sekmeSira = sekmeler<'tema' | 'kostum' | 'yardim'>(
-      [['tema', t('Temalar')], ['kostum', t('Kostüm')], ['yardim', t('Yardım')]],
+      [['tema', t('Renkler')], ['kostum', t('Kostüm')], ['yardim', t('Yardım')]],
       sekme,
       (s2) => this.magazaAc(s2),
     );
@@ -4912,16 +4956,6 @@ export class Oyun {
                 this.temaSec(tm, alindi);
               }
             : null);
-      }
-      // Etkinliklerden kazanılan temalar (tasarım belgesi 0.63): satılmaz; kazanılmış olan seçilebilir.
-      for (const et of ETKINLIK_TEMALARI) {
-        if (!k.temalar.includes(et.id)) continue;
-        const ornek = document.createElement('div');
-        ornek.className = 'tema-ornek';
-        ornek.dataset.tema = et.id;
-        ornekBoya(ornek, et);
-        if (k.tema === et.id) urunKart('secili etkinlik-temasi', ornek, et.ad, t('Seçili'), null, null);
-        else urunKart('etkinlik-temasi', ornek, et.ad, t('Seç'), null, () => this.temaSec(et.id, yenile));
       }
     } else if (sekme === 'kostum') {
       for (const ks of KOSTUMLER) {
@@ -5623,6 +5657,7 @@ function paraSatiri(ort: HTMLDivElement, para: number): HTMLDivElement {
 // Rozet simgeleri (Kemal, 9 Kasım: "yalnızca birer ikon ekleyelim"): beyaz, sade çizimler.
 const SV = (ic: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>`;
 const YILDIZ_YOL = 'M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z';
+type AlbumSekmesi = 'urun' | 'rozet' | 'kart' | 'pul' | 'tema';
 const ROZET_SIMGE: Record<string, string> = {
   // bayrak: ilk adım
   'ilk-adim': SV('<path d="M6 3v18" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M7 4h11l-3 4 3 4H7z" fill="#fff"/>'),

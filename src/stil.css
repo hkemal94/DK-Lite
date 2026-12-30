@@ -1182,7 +1182,7 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
   opacity: 1;
   background-color: #dccbef;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%237a3fa8' fill-opacity='0.1'%3E%3Cg transform='translate(34 46) rotate(-16)'%3E%3Ccircle cx='0' cy='-8' r='11'/%3E%3Cpath d='M-10 -2h20l-10 26z'/%3E%3C/g%3E%3Cg transform='translate(118 118) rotate(14)'%3E%3Ccircle cx='0' cy='-8' r='11'/%3E%3Cpath d='M-10 -2h20l-10 26z'/%3E%3C/g%3E%3Cpath d='M112 22l4 10 10 4-10 4-4 10-4-10-10-4 10-4z'/%3E%3Cpath d='M36 116l3 7 7 3-7 3-3 7-3-7-7-3 7-3z'/%3E%3Ccircle cx='80' cy='80' r='4'/%3E%3Ccircle cx='150' cy='70' r='3'/%3E%3Ccircle cx='10' cy='150' r='3'/%3E%3C/g%3E%3C/svg%3E"),
+    var(--zemin-desen),
     radial-gradient(ellipse 100% 55% at 50% 22%, #f6effc 0%, #e4d4f4 45%, #c9ade6 100%);
   background-size: 160px 160px, 100% 100%;
   background-position: center top, center;
@@ -3403,6 +3403,8 @@ button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
    (aydınlık sarı, mor, karanlık) eklenince yalnız bu değişkenler değişir; ör. #kok[data-menu="mor"] { --m-zemin: … }.
    ========================================================================================================== */
 :root {
+  --m-baslik: var(--m-gece); /* Sayfa'daki başlık ve yazı; koyu renkte açık olur (--m-gece koyu kalır: sarı üstü yazı, Sahne'nin altı) */
+  --zemin-desen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%237a3fa8' fill-opacity='0.1'%3E%3Cg transform='translate(34 46) rotate(-16)'%3E%3Ccircle cx='0' cy='-8' r='11'/%3E%3Cpath d='M-10 -2h20l-10 26z'/%3E%3C/g%3E%3Cg transform='translate(118 118) rotate(14)'%3E%3Ccircle cx='0' cy='-8' r='11'/%3E%3Cpath d='M-10 -2h20l-10 26z'/%3E%3C/g%3E%3Cpath d='M112 22l4 10 10 4-10 4-4 10-4-10-10-4 10-4z'/%3E%3Cpath d='M36 116l3 7 7 3-7 3-3 7-3-7-7-3 7-3z'/%3E%3Ccircle cx='80' cy='80' r='4'/%3E%3Ccircle cx='150' cy='70' r='3'/%3E%3Ccircle cx='10' cy='150' r='3'/%3E%3C/g%3E%3C/svg%3E"); /* oyun zeminindeki soluk külah deseni */
   --m-zemin: #fdf7ea; /* Sayfa zemini */
   --m-kagit: #f7f0e3; /* Kâğıt zemini */
   --m-hucre: #f1e5cd; /* kapalı kutu, takvim günü, seçili olmayan sekme */
@@ -3762,12 +3764,12 @@ body:has(.son.kayip-sahne:not(.gizli)):not(:has(.giris:not(.gizli))):not(:has(.l
 /* ---------- Sayfa: krem düz zemin, sol üstte geri ---------- */
 .odul-ortu.m2-sayfa { display: block; background: var(--m-zemin); animation: belir 0.2s ease-out; }
 .odul-ortu.m2-sayfa::before { display: none; }
-.m2-sayfa-kutu { position: absolute; inset: 0; display: flex; flex-direction: column; color: var(--m-gece); }
+.m2-sayfa-kutu { position: absolute; inset: 0; display: flex; flex-direction: column; color: var(--m-baslik); }
 .m2-sayfa-ust { flex: none; display: flex; align-items: center; gap: 14px; padding: 18px 20px 8px; }
-.m2-sayfa-baslik { flex: 1 1 auto; min-width: 0; font-size: 28px; font-weight: 700; line-height: 1.1; color: var(--m-gece); overflow-wrap: anywhere; }
-.m2-sayfa-sag { flex: none; display: flex; align-items: center; font-size: 17px; font-weight: 700; color: var(--m-gece); font-variant-numeric: tabular-nums; }
-.m2-sayfa-sag .m2-hap { background: none; box-shadow: none; padding: 0; height: auto; color: var(--m-gece); font-size: 17px; }
-.m2-sayfa-sag .album-sayac { margin: 0; color: var(--m-gece); font-weight: 700; }
+.m2-sayfa-baslik { flex: 1 1 auto; min-width: 0; font-size: 28px; font-weight: 700; line-height: 1.1; color: var(--m-baslik); overflow-wrap: anywhere; }
+.m2-sayfa-sag { flex: none; display: flex; align-items: center; font-size: 17px; font-weight: 700; color: var(--m-baslik); font-variant-numeric: tabular-nums; }
+.m2-sayfa-sag .m2-hap { background: none; box-shadow: none; padding: 0; height: auto; color: var(--m-baslik); font-size: 17px; }
+.m2-sayfa-sag .album-sayac { margin: 0; color: var(--m-baslik); font-weight: 700; }
 .m2-sayfa-govde { flex: 1 1 auto; min-height: 0; overflow-y: auto; touch-action: pan-y; display: flex; flex-direction: column; align-items: stretch; gap: 16px; padding: 10px 20px 14px; }
 .m2-sayfa-govde > * { flex: none; }
 .m2-sayfa-alt { flex: none; display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 6px 26px 20px; }
@@ -3796,7 +3798,7 @@ body:has(#kok > .m2-sayfa) { background: var(--m-zemin) !important; }
   border: 0;
   border-radius: 999px;
   background: var(--m-hucre);
-  color: var(--m-gece);
+  color: var(--m-baslik);
   box-shadow: none;
   font-size: 14.5px;
   font-weight: 500;
@@ -3836,7 +3838,7 @@ body:has(#kok > .m2-sayfa) { background: var(--m-zemin) !important; }
   box-shadow: 0 2px 0 rgba(62, 32, 104, 0.08);
 }
 .m2-sayfa .album-simge { width: 64px; height: 64px; }
-.m2-sayfa .album-ad { font-size: 13px; font-weight: 500; line-height: 1.15; color: var(--m-gece); letter-spacing: 0; max-width: 100%; overflow-wrap: anywhere; }
+.m2-sayfa .album-ad { font-size: 13px; font-weight: 500; line-height: 1.15; color: var(--m-baslik); letter-spacing: 0; max-width: 100%; overflow-wrap: anywhere; }
 .yazi-buyuk .m2-sayfa .album-ad { font-size: 14.5px; }
 @media (max-width: 370px) { .yazi-buyuk .m2-sayfa .album-ad { font-size: 13px; letter-spacing: -0.01em; } }
 .m2-sayfa .album-urun.kapali { background: var(--m-hucre); border-color: rgba(62, 32, 104, 0.07); box-shadow: none; }
@@ -3861,7 +3863,7 @@ body:has(#kok > .m2-sayfa) { background: var(--m-zemin) !important; }
 
 /* Günlük */
 .m2-sayfa .takvim-kutu { gap: 10px; }
-.gunluk-serit { font: inherit; display: flex; flex-direction: column; gap: 10px; width: 100%; margin: 0 0 14px; padding: 14px; border: 0; border-radius: 18px; background: var(--m-hucre); color: var(--m-gece); text-align: left; -webkit-tap-highlight-color: transparent; }
+.gunluk-serit { font: inherit; display: flex; flex-direction: column; gap: 10px; width: 100%; margin: 0 0 14px; padding: 14px; border: 0; border-radius: 18px; background: var(--m-hucre); color: var(--m-baslik); text-align: left; -webkit-tap-highlight-color: transparent; }
 button.gunluk-serit { cursor: pointer; }
 .gunluk-serit-ust { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 26px; }
 .gunluk-serit-ust strong { font-size: 15px; font-weight: 700; line-height: 1.2; min-width: 0; }
@@ -3874,15 +3876,15 @@ button.gunluk-serit { cursor: pointer; }
 .yazi-buyuk .gunluk-serit-ust strong { font-size: 17px; }
 .m2-sayfa .takvim-ust { display: flex; align-items: center; justify-content: flex-start; gap: 0; align-self: stretch; }
 .m2-sayfa .takvim-baslik { order: 0; flex: 0 1 auto; align-items: flex-start; }
-.m2-sayfa .takvim-baslik strong { font-size: 18px; font-weight: 700; color: var(--m-gece); }
+.m2-sayfa .takvim-baslik strong { font-size: 18px; font-weight: 700; color: var(--m-baslik); }
 .m2-sayfa .takvim-ok { order: 1; width: 44px; height: 44px; border: 0; border-radius: 12px; background: none; box-shadow: none; display: grid; place-items: center; cursor: pointer; }
 .m2-sayfa #takvim-geri { margin-left: 0; }
-.m2-sayfa .takvim-ok svg { stroke: var(--m-gece); }
+.m2-sayfa .takvim-ok svg { stroke: var(--m-baslik); }
 .m2-sayfa .takvim-ok:disabled { opacity: 0.22; }
-.m2-sayfa .takvim-sayi { order: 3; margin-left: auto; font-size: 15.5px; font-weight: 700; color: var(--m-gece); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.m2-sayfa .takvim-sayi { order: 3; margin-left: auto; font-size: 15.5px; font-weight: 700; color: var(--m-baslik); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .m2-sayfa .takvim-izgara { gap: 8px; }
 .m2-sayfa .takvim-gun-adi { color: var(--m-soluk); font-weight: 500; }
-.m2-sayfa .takvim-gun { font: inherit; aspect-ratio: 1 / 1; min-width: 0; padding: 0; border: 0; border-radius: 11px; background: var(--m-hucre); color: var(--m-gece); box-shadow: none; outline: 0; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer; }
+.m2-sayfa .takvim-gun { font: inherit; aspect-ratio: 1 / 1; min-width: 0; padding: 0; border: 0; border-radius: 11px; background: var(--m-hucre); color: var(--m-baslik); box-shadow: none; outline: 0; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer; }
 .m2-sayfa .takvim-gun.yildizli { background: var(--m-sari); color: var(--m-gece); font-size: 17px; box-shadow: none; }
 .m2-sayfa .takvim-gun.bugun { outline: 0; box-shadow: inset 0 0 0 2px var(--m-mor); }
 .m2-sayfa .takvim-gun.secili { background: var(--m-mor); color: #fff; font-weight: 700; box-shadow: none; }
@@ -3891,10 +3893,10 @@ button.gunluk-serit { cursor: pointer; }
 .m2-sayfa .takvim-gun.etkinlik-gunu:not(.secili):not(.yildizli) { box-shadow: inset 0 -3px 0 var(--m-sari); }
 .m2-sayfa .takvim-gun.etkinlik-gunu.bugun:not(.secili) { box-shadow: inset 0 0 0 2px var(--m-mor); }
 .m2-sayfa .takvim-pul { margin-top: 6px; padding: 0; }
-.m2-sayfa .takvim-pul span { color: var(--m-gece); font-weight: 400; font-size: 13.5px; }
+.m2-sayfa .takvim-pul span { color: var(--m-baslik); font-weight: 400; font-size: 13.5px; }
 .m2-sayfa-alt .takvim-secim { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
-.m2-sayfa-alt .takvim-rozet { background: var(--m-hucre); color: var(--m-gece); font-size: 13px; font-weight: 500; padding: 3px 12px; }
-.m2-sayfa-alt .takvim-not { color: var(--m-gece); font-size: 14.5px; font-weight: 400; }
+.m2-sayfa-alt .takvim-rozet { background: var(--m-hucre); color: var(--m-baslik); font-size: 13px; font-weight: 500; padding: 3px 12px; }
+.m2-sayfa-alt .takvim-not { color: var(--m-baslik); font-size: 14.5px; font-weight: 400; }
 
 /* Kısa telefonda (568, 640) Günlük: takvim kaymadan sığsın diye hücreler basık, boşluklar dar. */
 @media (max-height: 700px) {
@@ -3964,3 +3966,46 @@ button.gunluk-serit { cursor: pointer; }
 .bar::before { display: none; }
 .bar-tezgah { height: 20.4%; z-index: 2; border-top: 0; box-shadow: none; background-color: transparent; background-size: 100% 100%; background-position: center bottom; background-repeat: no-repeat; }
 .bar .dondurmaci { bottom: 9%; height: 80%; z-index: 1; filter: none; }
+
+/* ---------- Renkler (2.0.0; Kemal, 30 Aralık 2026): Krem, Mor, Koyu mor ----------
+   Mağazada satılan üç renk (src/veri/oyun-ayarlari.json → magaza.temalar). Renk, menülerin "--m-" değişkenlerini ve oyun
+   ekranının zeminini değiştirir. Krem başlangıç rengidir: menüler yukarıdaki krem takım, oyun zemini ayın teması.
+   Eski temalar (magaza.eskiTemalar) yalnız oyun ekranını değiştirir, menüleri krem kalır. Tonlar ekibin, aday (Kemal görür). */
+#kok[data-tema="renk-krem"] { --m-zemin: #fdf7ea; }
+#kok[data-tema="renk-mor"] {
+  --m-zemin: #f1e7fb;
+  --m-kagit: #ecdff9;
+  --m-hucre: #dbc9f1;
+  --m-soluk: #75618f;
+}
+/* Koyu takım yalnız Sayfa, Kâğıt ve ödül pencerelerinde: Sahne (Ana ekran, bölüm sonu) resmin üstündeki beyaz hapları ve yazılarıyla aynı kalır. */
+#kok[data-tema="renk-koyu-mor"] :is(.m2-sayfa, .m2-kagit, .odul-ortu.m2-odul) {
+  --m-zemin: #2b1650;
+  --m-kagit: #331b5c;
+  --m-hucre: #45297a;
+  --m-kart: #4c3084;
+  --m-kart-kenar: rgba(255, 255, 255, 0.16);
+  --m-mor: #8f5bd0;
+  --m-mor-alt: #5d3499;
+  --m-yazi: #f6efff;
+  --m-baslik: #f6efff;
+  --m-soluk: #c6b4e0;
+  --m-cizgi: rgba(255, 255, 255, 0.16);
+}
+#kok[data-tema="renk-koyu-mor"] { --m-karartma: rgba(12, 6, 26, 0.62); }
+#kok[data-tema="renk-koyu-mor"] .manzara.desenli {
+  background-color: #2b1650;
+  background-image: var(--zemin-desen), radial-gradient(ellipse 100% 55% at 50% 22%, #4a2a80 0%, #33195e 45%, #21103f 100%);
+  background-size: 160px 160px, 100% 100%;
+}
+#kok[data-tema="renk-koyu-mor"] .bant { --bant: #4b2585; --sari: #fdc52b; --bant-yan: #2c1552; }
+#kok[data-tema="renk-koyu-mor"] .ust { background: rgba(43, 22, 80, 0.95); }
+/* Mağazadaki renk örnekleri: üstte tentenin iki rengi, altta zemin. */
+.tema-ornek[data-tema^="renk-"] { --tema-simge: none; }
+.tema-ornek[data-tema="renk-krem"] { background: linear-gradient(180deg, #6b35a3 0 22%, #fdc52b 22% 30%, #fdf7ea 30%); }
+.tema-ornek[data-tema="renk-mor"] { background: linear-gradient(180deg, #6b35a3 0 22%, #f1e7fb 22% 30%, #dbc9f1 30%); }
+.tema-ornek[data-tema="renk-koyu-mor"] { background: linear-gradient(180deg, #3e2068 0 22%, #fdc52b 22% 30%, #2b1650 30%); }
+/* Albüm'de beş sekme (Temalar yalnız sahibinde): adlar tek satırda kalsın. */
+.m2-sekmeler.album-sekmeler.bes { display: flex; gap: 5px; }
+.m2-sekmeler.bes .m2-sekme, .m2-sekmeler.bes .m2-sekme.album-sekme, .yazi-buyuk .m2-sekmeler.bes .m2-sekme { flex: 1 1 auto; min-width: 0; padding-left: 4px; padding-right: 4px; font-size: 13px; letter-spacing: -0.01em; white-space: nowrap; }
+@media (max-width: 370px) { .m2-sekmeler.album-sekmeler.bes { gap: 3px; } .m2-sekmeler.bes .m2-sekme, .m2-sekmeler.bes .m2-sekme.album-sekme, .yazi-buyuk .m2-sekmeler.bes .m2-sekme { font-size: 11px; padding-left: 2px; padding-right: 2px; letter-spacing: -0.02em; } }

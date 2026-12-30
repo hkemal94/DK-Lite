@@ -103,8 +103,17 @@ if (!pozitif(rk.para?.miktar)) sorun('reklam.para.miktar', 'pozitif tam sayı ol
 if (!pozitif(rk.ekHamle?.bolumdeEnCok)) sorun('reklam.ekHamle.bolumdeEnCok', 'pozitif tam sayı olmalı');
 tekId(m.temalar, 'magaza.temalar');
 tekId(m.kostumler, 'magaza.kostumler');
-(m.temalar ?? []).slice(1).forEach((x) => {
-  if (!css.includes(`data-tema="${x.id}"`)) sorun(`magaza.temalar (${x.id})`, 'bu temanın görünüşü stil.css\'te yok (yeni tema için ekipten CSS gerekir)');
+(m.temalar ?? []).forEach((x) => {
+  if (!css.includes(`data-tema="${x.id}"`)) sorun(`magaza.temalar (${x.id})`, 'bu rengin görünüşü stil.css\'te yok (yeni renk için ekipten CSS gerekir)');
+});
+// Eski temalar (2.0.0): satılmaz ama sahibinde durur; listeden silinirse sahibinin teması kayıttan düşer.
+tekId(m.eskiTemalar, 'magaza.eskiTemalar');
+for (const id of ['mor', 'gece', 'sonbahar', 'deniz', 'pamuk-seker', 'kis']) {
+  if (!(m.eskiTemalar ?? []).some((x) => x.id === id)) sorun('magaza.eskiTemalar', `"${id}" silinemez: 1.0.x oyuncusunun kaydında olabilir`);
+}
+(m.eskiTemalar ?? []).forEach((x) => {
+  if ((m.temalar ?? []).some((y) => y.id === x.id)) sorun(`magaza.eskiTemalar (${x.id})`, 'kimlik satılan renklerle çakışmamalı');
+  if (!css.includes(`data-tema="${x.id}"`)) sorun(`magaza.eskiTemalar (${x.id})`, 'bu temanın görünüşü stil.css\'te yok');
 });
 (m.kostumler ?? []).forEach((x, i) => {
   const resim = i === 0 ? 'gorseller/tezgah/dondurmaci.webp' : `gorseller/tezgah/dondurmaci-${x.id}.webp`;
@@ -296,7 +305,7 @@ const temaIdleri = new Set();
 (tk.etkinlikTemalari ?? []).forEach((x, i) => {
   const yer = `takvim.etkinlikTemalari[${i}]`;
   if (typeof x.id !== 'string' || !/^etk-[a-z0-9-]+$/.test(x.id)) sorun(`${yer}.id`, '"etk-" ile başlayan küçük harfli kimlik olmalı');
-  if (temaIdleri.has(x.id) || (m.temalar ?? []).some((y) => y.id === x.id)) sorun(`${yer}.id`, 'kimlik tek olmalı (mağaza temalarıyla da çakışmasın)');
+  if (temaIdleri.has(x.id) || [...(m.temalar ?? []), ...(m.eskiTemalar ?? [])].some((y) => y.id === x.id)) sorun(`${yer}.id`, 'kimlik tek olmalı (mağaza temalarıyla da çakışmasın)');
   temaIdleri.add(x.id);
   if (typeof x.ad !== 'string' || !x.ad.trim()) sorun(`${yer}.ad`, 'boş olamaz');
   if (!SUSLER.includes(x.sus)) sorun(`${yer}.sus`, `yalnız ${SUSLER.join(', ')}`);

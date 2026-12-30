@@ -121,7 +121,7 @@ export function sayfaKur(id: string, baslik: string, geriId: string, geri: () =>
 // Hap biçimli sekmeler (Mağaza, Albüm).
 export function sekmeler<T extends string>(liste: [T, string][], secili: T, sec: (s: T) => void): HTMLDivElement {
   const s = document.createElement('div');
-  s.className = 'm2-sekmeler album-sekmeler';
+  s.className = 'm2-sekmeler album-sekmeler' + (liste.length >= 5 ? ' bes' : '');
   s.style.setProperty('--sekme', String(liste.length));
   for (const [kod, ad] of liste) {
     const d = document.createElement('button');

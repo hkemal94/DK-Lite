@@ -88,6 +88,7 @@ for (const yol of dosyalar(join(KOK, 'src'))) {
 const ayar = JSON.parse(oku('src/veri/oyun-ayarlari.json'));
 for (const u of ayar.urunler ?? []) bak(u.ad, 'oyun-ayarlari.json → urunler');
 for (const x of ayar.magaza?.temalar ?? []) bak(x.ad, 'oyun-ayarlari.json → magaza.temalar');
+for (const x of ayar.magaza?.eskiTemalar ?? []) bak(x.ad, 'oyun-ayarlari.json → magaza.eskiTemalar');
 for (const x of ayar.magaza?.kostumler ?? []) bak(x.ad, 'oyun-ayarlari.json → magaza.kostumler');
 for (const x of ayar.takvim?.gunler ?? []) bak(x.ad, 'oyun-ayarlari.json → takvim.gunler');
 for (const x of ayar.takvim?.etkinlikTemalari ?? []) bak(x.ad, 'oyun-ayarlari.json → takvim.etkinlikTemalari (etkinlik teması sözlüğü)', true);

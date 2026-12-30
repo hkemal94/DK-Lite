@@ -456,6 +456,20 @@
     "kostumFiyati": 1600,
     "temalar": [
       {
+        "id": "renk-krem",
+        "ad": "Krem"
+      },
+      {
+        "id": "renk-mor",
+        "ad": "Mor"
+      },
+      {
+        "id": "renk-koyu-mor",
+        "ad": "Koyu mor"
+      }
+    ],
+    "eskiTemalar": [
+      {
         "id": "mor",
         "ad": "Dükkân"
       },

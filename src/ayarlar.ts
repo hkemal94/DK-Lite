@@ -872,11 +872,21 @@ export const GUNLUK_7_PARA: number = AYAR.para.gunluk7; // 7. gün ayrıca
 export const YARDIMCI_FIYATI: number = AYAR.magaza.yardimciFiyati;
 export const CAN_FIYATI: number = AYAR.magaza.canFiyati;
 export const TEMA_FIYATI: number = AYAR.magaza.temaFiyati;
-// Arka plan temaları: oyun ekranının zemini ve tente. 'mor' başta açık (bugünkü görünüş).
-// Temalar: görünüşleri stil.css'te (#kok[data-tema="..."]); yeni tema için CSS de gerekir.
+// Renkler (2.0.0; Kemal, 30 Aralık 2026): mağazada üç renk satılır: Krem (başta açık, bedava), Mor ve Koyu mor.
+// Görünüşleri stil.css'te (#kok[data-tema="..."]); yeni renk için CSS de gerekir.
 export const TEMALAR: string[] = AYAR.magaza.temalar.map((x) => x.id);
 export type Tema = string;
-export const TEMA_ADLARI: Record<Tema, string> = Object.fromEntries(AYAR.magaza.temalar.map((x) => [x.id, x.ad]));
+export const VARSAYILAN_TEMA: Tema = TEMALAR[0];
+// Eski temalar (1.0.x): artık satılmaz, yeni oyuncuya görünmez; sahibi Albüm → Temalar'da görür ve kullanır.
+// 'mor' eski başlangıç temasıdır ("Dükkân"); yeni Mor'un kimliği ayrıdır ('renk-mor').
+export const ESKI_TEMALAR: string[] = AYAR.magaza.eskiTemalar.map((x) => x.id);
+export const ESKI_VARSAYILAN_TEMA: Tema = 'mor';
+// Geçişte verilenler: güncellemeden önce kaydı olana yeni Mor hediye; Gece teması olana Koyu mor açık.
+export const GECIS_HEDIYE_TEMASI: Tema = 'renk-mor';
+export const GECE_KARSILIGI: { eski: Tema; yeni: Tema } = { eski: 'gece', yeni: 'renk-koyu-mor' };
+// Ayın teması yalnız başlangıç renginde (Krem) ve eski başlangıç temasında (Dükkân) görünür.
+export const AY_TEMALI: Tema[] = [VARSAYILAN_TEMA, ESKI_VARSAYILAN_TEMA];
+export const TEMA_ADLARI: Record<Tema, string> = Object.fromEntries([...AYAR.magaza.temalar, ...AYAR.magaza.eskiTemalar].map((x) => [x.id, x.ad]));
 // Dondurmacı kızın kostümleri (Kemal, 9 Kasım: "Kızın kostümleri olsun satılan"; "kızlar olsun
 // çalışan"). İlki başta açık; resmi gorseller/tezgah/dondurmaci-<id>.webp (ilki dondurmaci.webp).
 export const KOSTUMLER: string[] = AYAR.magaza.kostumler.map((x) => x.id);
@@ -905,7 +915,7 @@ export const ROZETLER: { id: string; ad: string; odul: RozetOdulu }[] = [
 // Seçili dile çeviri (dil.ts; çeviriler src/ceviri/): ürün, yardımcı, tema, rozet adları ve bozulma yazıları.
 for (const u of URUNLER) u.ad = t(u.ad);
 for (const y of YARDIMCI_IDLERI) YARDIMCI_ADLARI[y] = t(YARDIMCI_ADLARI[y]);
-for (const tm of TEMALAR) TEMA_ADLARI[tm] = t(TEMA_ADLARI[tm]);
+for (const tm of [...TEMALAR, ...ESKI_TEMALAR]) TEMA_ADLARI[tm] = t(TEMA_ADLARI[tm]);
 for (const k of KOSTUMLER) KOSTUM_ADLARI[k] = t(KOSTUM_ADLARI[k]);
 for (const r of ROZETLER) r.ad = t(r.ad);
 for (const b of ERIME_BICIMLERI) {

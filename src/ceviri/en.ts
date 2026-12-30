@@ -307,7 +307,12 @@ export const EN: Record<string, string> = {
   'Ödül alındı': 'Reward claimed',
   'Etkinlik tamam. Bölümleri yeniden oynayabilirsin.': 'Event complete. You can replay the levels.',
   'Yeni tema!': 'New theme!',
-  "Mağaza → Temalar'dan seçebilirsin.": 'Pick it in Shop → Themes.',
+  // 2.0.0 renkler (aday; Kemal görür)
+  "Albüm → Temalar'dan seçebilirsin.": 'Pick it in Album → Themes.',
+  'Renkler': 'Colors',
+  'Krem': 'Cream',
+  'Mor': 'Purple',
+  'Koyu mor': 'Dark purple',
   'Deneme tarihi': 'Test date',
   // Ayarlar ve Hakkında (çıkışa hazırlık, 8 Aralık 2026)
   'Müzik': 'Music',

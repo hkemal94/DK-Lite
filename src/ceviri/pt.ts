@@ -316,7 +316,12 @@ export const PT: Record<string, string> = {
   'Ödül alındı': 'Prêmio recebido',
   'Etkinlik tamam. Bölümleri yeniden oynayabilirsin.': 'Evento concluído. Você pode jogar as fases de novo.',
   'Yeni tema!': 'Tema novo!',
-  "Mağaza → Temalar'dan seçebilirsin.": 'Escolha em Loja → Temas.',
+  // 2.0.0 renkler (aday; Kemal görür)
+  "Albüm → Temalar'dan seçebilirsin.": 'Escolha em Álbum → Temas.',
+  'Renkler': 'Cores',
+  'Krem': 'Creme',
+  'Mor': 'Roxo',
+  'Koyu mor': 'Roxo-escuro',
   'Deneme tarihi': 'Data de teste',
   // Ayarlar ve Hakkında (çıkışa hazırlık, 8 Aralık 2026)
   'Müzik': 'Música',
