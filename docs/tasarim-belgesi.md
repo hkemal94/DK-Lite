@@ -47,6 +47,12 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 - **Telefonun geri tuşu** her yeni ekranda bir adım geri gider (Ayrıntı → Kaybettin, alt sayfa → Ayarlar → Mola, soru → Mola).
 - **Yeni kısa yazılar aday** (üç dilde; Kemal görür): Mola, Devam et, Baştan, Ana sayfa, Günlük, Baştan mı?, Oyuna dön, Yine de baştan başla, Tekrar dene, Bir daha deneyelim, Ayrıntı, Tekrar oyna, "N. gün ödülü: …", "+N altın", "1 can gider, N canın kalır.", "Sınırsız canın var, can gitmez.", "Galibiyet serisi sıfırlanır.", "Etkinlik …".
 - **Eksik görseller** (çizimdeki resimler örnekti, oyuna konmadı): ana ekranın gün batımı manzarası (şimdi 5 Kasım kararındaki desenli mor zemin), Ada'nın yanındaki dondurma kulesi (şimdi yok; Ada'nın elindeki külah ve logonun külahı duruyor), Mağaza'daki tema resimleri (şimdi oyunun küçük tema simgeleri).
+- **Ek (Kemal'in 30 Aralık onayları; denemede).**
+  - *Ana ekran:* arkada gün batımlı liman, Ada ayrı katman, aşağıda mora geçen gölge, logo 9,6 em; dondurma kulesi yok. Geniş ekranda (tablet) liman bütün ekranı kaplar. Kenar payı yanlarda 16.
+  - *Bölüm sonu:* kazanınca da Sahne: yıldızlar, tek cümle, sevinen Ada; büyük "Sıradaki / Bölüm N", altında Tekrar, Ana sayfa, Bölümler. Günlükte büyük düğme Takvim; son bölümde Bölümler; sonsuzda "Sıradaki / Aşama N" (Tekrar yok, bugünkü kural). Sayılar başlığın altındaki "Ayrıntı" yazısıyla açılan kâğıtta; hiçbiri kalkmadı. "Yeni ürün" ve "Rozet" pencereleri Kâğıt kalıbında, altta büyük düğme. Yeni yazılar aday: Sıradaki, Tekrar.
+  - *Müşteriler:* 24 kişi yeni çizim; 01–21 aynı kişiler, 22–24 yeni (ses: 22 erkek, 23 kadın, 24 erkek; yaş grubu verilmedi, eğilimsiz gelirler). Eski renk ve desen çeşitleri kalktı.
+  - *Dükkân:* arkada sahne resmi, ortada Ada, önde tezgâh şeridi; arada boşluk yok. Eski raflar ve eşyaları kalktı. Tema renkleri dükkânın duvarını artık değiştirmez.
+  - Sırada (yapılmadı): renkler (Krem, Mor, Koyu mor ve eski temaların korunması), tentenin her yerde aynı olması, 24 rozet, etkinlik takviminin sadeleşmesi.
 - **Denetimler.** `araclar/ekran-denetimi.cjs` yeni ekranları da ölçer (yeni durumlar, 320x568 ve 430x932 boyları); `hata-denetimi`, `telefon-denetimi` ve emülatör denemesinin giriş yazıları yeni ekrana göre güncellendi, aradıkları şart aynı. Gerçek telefonda ve emülatörde denenmedi.
 
 ### 1.27 Sürüm 1.0.5: açılış, Baştan Başla sorusu, Günlük Ödül günde bir kez (Kemal, 26 ve 29 Aralık 2026; öneri, `ajans/1-0-5-duzeltmeler`)
