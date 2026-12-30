@@ -37,15 +37,15 @@
     "durum": "taslak",
     "sira": "Ajans",
     "kanit": "docs/magaza/surum-listesi.md",
-    "not": "Ödüllü reklam testçilerdeki 1.0.3'te: reklamdan önce soru, günde 5 ödül sınırı, hiçbir ülkede kişiselleştirilmiş reklam istenmez. 24 Aralık'ta gerçek telefonda bir ödüllü reklam izlendi; dört ödülün hepsi denenmedi. Hindistan kuralına Mayıs 2027'den önce yeniden bakılacak.",
-    "tarih": "2026-12-24"
+    "not": "Ödüllü reklam testçilerdeki pakette: reklamdan önce soru, günde 5 ödül sınırı, hiçbir ülkede kişiselleştirilmiş reklam istenmez. 24 Aralık'ta gerçek telefonda bir ödüllü reklam izlendi; dört ödülün hepsi denenmedi. Hindistan kuralına Mayıs 2027'den önce yeniden bakılacak.",
+    "tarih": "2026-12-30"
    },
    "reklam-onay-formu": {
     "durum": "taslak",
     "sira": "Ajans",
     "kanit": "https://github.com/hkemal94/DK-Lite/pull/112",
-    "not": "Avrupa onay mesajı AdMob'da yayında, form oyunda (23 Aralık). Türkiye'deki ayrı reklam penceresi sıradaki pakette kalkıyor. Gerçek telefonda denenmedi.",
-    "tarih": "2026-12-24"
+    "not": "Avrupa onay mesajı AdMob'da yayında, form oyunda (23 Aralık). Türkiye'deki ayrı reklam penceresi 1.0.3'te kalktı. Gerçek telefonda denenmedi.",
+    "tarih": "2026-12-30"
    },
    "hukuki-sayfalar": {
     "durum": "taslak",
@@ -83,8 +83,8 @@
     "durum": "taslak",
     "sira": "Ajans",
     "kanit": "docs/magaza/gorseller/README.md",
-    "not": "Play'de üç dilde altışar görüntü var (23 Aralık, Kol). Giriş, oyun ve Mağaza görüntüleri 1.0.4'ten yeniden çekildi (24 Aralık, taslak); Kemal onaylayınca Kol girer.",
-    "tarih": "2026-12-24"
+    "not": "Play'de üç dilde altışar görüntü var (23 Aralık, Kol). Giriş, oyun ve Mağaza görüntüleri 1.0.4'ten yeniden çekildi; Play'de taslakta, 1.0.5 ile incelemeye gider.",
+    "tarih": "2026-12-30"
    },
    "one-cikan-gorsel": {
     "durum": "yapildi",
@@ -125,15 +125,15 @@
    },
    "android-paketi": {
     "durum": "yapildi",
-    "kanit": "https://github.com/hkemal94/DK-Lite/actions/runs/51586731935",
-    "not": "1.0.3 (4) imzalandı ve kapalı testte yayında; gerçek telefonda açıldı (24 Aralık). 1.0.1 ve 1.0.2 açılışta çöküyordu.",
-    "tarih": "2026-12-24"
+    "kanit": "https://github.com/hkemal94/DK-Lite/actions/runs/51742751656",
+    "not": "1.0.4 (5) imzalandı ve kapalı testte yayında; Kemal telefonunda denedi, sorun yok. Sıradaki 1.0.5 (6), imzalı paketi henüz yok. 1.0.1 ve 1.0.2 açılışta çöküyordu.",
+    "tarih": "2026-12-30"
    },
    "acilis-denemesi": {
     "durum": "yapildi",
-    "not": "1.0.3 paketi Android 13–16 simülatöründe denendi, dördü de yeşil. Her pakette yeniden çalışır; yeşil olmadan imzalanmaz (Kemal, 24 Aralık).",
-    "tarih": "2026-12-24",
-    "kanit": "https://github.com/hkemal94/DK-Lite/actions/runs/51586731935"
+    "not": "1.0.4 paketi Android 13–16 simülatöründe denendi, dördü de yeşil. Her pakette yeniden çalışır; yeşil olmadan imzalanmaz (Kemal, 24 Aralık).",
+    "tarih": "2026-12-30",
+    "kanit": "https://github.com/hkemal94/DK-Lite/actions/runs/51742751656"
    },
    "yukleme-anahtari": {
     "durum": "yapildi",
@@ -168,22 +168,22 @@
    "kemal-telefonu": {
     "durum": "yapildi",
     "kanit": "docs/magaza/kapali-test.md",
-    "not": "24 Ara: 1.0.3 dahili uygulama paylaşımıyla Kemal'in telefonunda açıldı, ödüllü reklam izlendi. 1.0.4 de testçilerden önce aynı yolla açılır.",
-    "tarih": "2026-12-24"
+    "not": "24 Ara: 1.0.3 dahili uygulama paylaşımıyla Kemal'in telefonunda açıldı, ödüllü reklam izlendi. 1.0.4'ü de telefonunda denedi, sorun yok.",
+    "tarih": "2026-12-30"
    },
    "kapali-test": {
     "durum": "taslak",
     "sira": "Kol",
     "kanit": "docs/magaza/kapali-test.md",
-    "not": "Sürüyor: 1.0.3 (4) 24 Aralık'ta kapalı testte yayınlandı, oyun açılıyor. 25 testçi; 14 gün 6 Ocak 2027'de dolar. 1.0.1 ve 1.0.2 açılışta çöktüğü için ilk günlerin kullanımı az görünebilir, başvuru kayabilir.",
-    "tarih": "2026-12-24"
+    "not": "Sürüyor: 1.0.4 (5) 28 Aralık'tan beri kapalı testte; Kemal telefonunda denedi, sorun yok. 14 gün 7 Ocak 2027 civarında dolar. 1.0.1 ve 1.0.2 açılışta çöktüğü için ilk günlerin kullanımı az görünebilir, başvuru kayabilir.",
+    "tarih": "2026-12-30"
    },
    "acik-yayin": {
     "durum": "yapilmadi",
     "sira": "sonra",
     "kanit": "docs/magaza/surum-listesi.md",
-    "not": "Başvuru 14 gün dolunca (6 Ocak 2027). Önce: hukukçu okuması, yeni mağaza yazısı ve görüntüleri, sıradaki paket. Tek sayfa: docs/magaza/surum-listesi.md",
-    "tarih": "2026-12-24"
+    "not": "Başvuru 14 gün dolunca (7 Ocak 2027 civarı). Önce: hukukçu okuması, yeni mağaza yazısı ve görüntüleri, sıradaki paket. Tek sayfa: docs/magaza/surum-listesi.md",
+    "tarih": "2026-12-30"
    },
    "magaza-baglantisi": {
     "durum": "yapilmadi",
@@ -225,7 +225,7 @@
      "id": "hakkinda",
      "ad": "Hakkında / künye",
      "durum": "var",
-     "not": "Ayarlar → Hakkında (tasarım belgesi 0.65, ajans/cikis-hazirligi): Kems Company, Gizlilik politikası, Kullanım koşulları, KVKK aydınlatma metni, Lisanslar ve emeği geçenler, Destek, Sürüm (mağazadakiyle aynı, bugün 1.0.2; gizli deneme anahtarı burada). docs/ekran/cikis-hazirligi/hakkinda-390x844.png"
+     "not": "Ayarlar → Hakkında (tasarım belgesi 0.65, ajans/cikis-hazirligi): Kems Company, Gizlilik politikası, Kullanım koşulları, KVKK aydınlatma metni, Lisanslar ve emeği geçenler, Destek, Sürüm (mağazadakiyle aynı; gizli deneme anahtarı burada). docs/ekran/cikis-hazirligi/hakkinda-390x844.png"
     }
    ]
   },
@@ -411,7 +411,7 @@
      "id": "magazaGorselleri",
      "ad": "Mağaza görselleri",
      "durum": "yarim",
-     "not": "Play'de üç dilde altışar görüntü ve öne çıkan görsel var (23 Aralık 2026, Kol). Giriş, oyun ve Mağaza görüntüleri 1.0.4'ten yeniden çekildi (24 Aralık, taslak), Play'e girilmedi. App Store görüntüleri 15 Aralık'tan, yüklenmedi"
+     "not": "Play'de üç dilde altışar görüntü ve öne çıkan görsel var (23 Aralık 2026, Kol). Giriş, oyun ve Mağaza görüntüleri 1.0.4'ten yeniden çekildi; Play'de taslakta, 1.0.5 ile incelemeye gider. App Store görüntüleri 15 Aralık'tan, yüklenmedi"
     },
     {
      "id": "aciklama",
@@ -435,7 +435,7 @@
      "id": "kapaliTest",
      "ad": "Google Play kapalı test",
      "durum": "yarim",
-     "not": "Sürüyor: 1.0.3 (4) 24 Aralık'ta kapalı testte yayınlandı, oyun açılıyor. 25 testçi; 14 gün 6 Ocak 2027'de dolar. 1.0.1 ve 1.0.2 açılışta çöktüğü için ilk günlerin kullanımı az görünebilir, başvuru kayabilir. Adımlar docs/magaza/surum-listesi.md"
+     "not": "Sürüyor: 1.0.4 (5) 28 Aralık'tan beri kapalı testte; Kemal telefonunda denedi, sorun yok. 14 gün 7 Ocak 2027 civarında dolar. 1.0.1 ve 1.0.2 açılışta çöktüğü için ilk günlerin kullanımı az görünebilir, başvuru kayabilir. Adımlar docs/magaza/surum-listesi.md"
     },
     {
      "id": "playBeyanlar",

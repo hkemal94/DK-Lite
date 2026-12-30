@@ -1,6 +1,6 @@
 # Mağaza ekran görüntüleri
 
-**Google Play'de 23 Aralık 2026'daki set var (Kol).** 24 Aralık'ta 01, 02 ve 05 yeniden çekildi; **taslak, Play'e girilmedi.** App Store'a yüklenmedi.
+**Google Play'de 23 Aralık 2026'daki set var (Kol).** 24 Aralık'ta 01, 02 ve 05 yeniden çekildi; **Play'de taslakta, 1.0.5 ile birlikte incelemeye gider.** App Store'a yüklenmedi.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 8 Aralık 2026 (`ajans/magaza-hazirligi`).
 
 Oyunun gerçek ekranları; üstüne yazı, çerçeve, telefon kasası eklenmedi. Bilgisayarda tarayıcıda, telefon

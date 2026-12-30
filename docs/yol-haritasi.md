@@ -1,7 +1,7 @@
 # DK Lite · Yol haritası
 
-**Kısaca:** 1.0.3 kapalı testte, 25 testçide açılıyor; bulunan hataların düzeltildiği 1.0.4 (5) sürümü ana dalda; imzalı paket henüz yok, Kemal gün seçince üretilir.  
-**Sırada:** Kemal 1.0.4'ün ne zaman testçilere gideceğini seçecek; testçi raporlarıyla 1.0.5; hukukçu metinleri okuyacak; 6 Ocak'tan sonra herkese açma başvurusu.
+**Kısaca:** 1.0.4 28 Aralık'tan beri kapalı testte, Kemal telefonunda denedi, sorun yok. Sıradaki sürüm 1.0.5 (6) hazırlanıyor; hedef 2 Ocak.  
+**Sırada:** 1.0.5'in emülatör denemesi, imzalı paketi ve incelemesi (yeni ekran görüntüleriyle birlikte); hukukçu metinleri okuyacak; 7 Ocak civarında 14 gün dolunca herkese açma başvurusu.
 
 Yazan: Oyun Şefi (Kems Ajans). Onay Kemal'in. KKM'nin oyun sayfası bu
 dosyayı okur. Kararların ayrıntısı tasarım belgesinde: `docs/tasarim-belgesi.md`.
@@ -16,6 +16,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 30 Aralık (öneri; `ajans/1-0-5-deneme-ve-belgeler`; yalnız deneme aracı ve belge): **Açılış denemesi iki parçalı reklamı bitirebilir.** 28 Aralık'ta Android 16'da Google iki parçalı test reklamı verdi, ikinci parça kendiliğinden başlamadı; deneme yalnız geri tuşuna bastığı için takıldı. Artık "Next Ad" okuna basar, ödülün geldiğini aynı kuralla doğrular. Yayın kuralları (Kemal, 28 Aralık) `docs/magaza/surum-listesi.md`'ye girdi; mağaza belgeleri 1.0.4'ün testte olduğunu yazıyor. Oyunda değişen yok.
 - 25 Aralık (öneri; `ajans/1-0-5-gizlilik-ekleri`; tasarım belgesi 1.26): **Gizlilik metnine üç ek** (1.0.5'e girer; 1.0.4 paketi üretilmeden birleşmez): ödül sayaçları, AdMob'un analiz ve tanılama bilgileri, Play'in çökme kayıtları. Üç dilde, hukukçu bakmadı. kems.company'deki sayfalar da aynı cümlelerle güncellenecek. Oyunun davranışı aynı.
 - 24 Aralık (öneri; `ajans/play-goruntuleri-1-0-4`; yalnız görsel ve belge): **Google Play için yeni ekran görüntüleri (taslak).** Giriş, oyun ve Mağaza kareleri 1.0.4'ten yeniden çekildi, üç dilde: yeni kar tanesi, balonlarda tam görünen adet, 1600'lük kostüm fiyatı. Öbür üç kare aynı. Play'e yüklenmedi; Kemal onaylayınca Kol girer. Oyunda değişen yok.
 - 25 Aralık (öneri; `ajans/deneme-dokunus`; tasarım belgesi 1.24; yalnız deneme aracı): **Açılış denemesi boşa giden dokunuşu ayırt eder.** Simülatör takılıp dokunuş "uzun basma" sayılırsa yeniden dokunur ve bunu yazar; oyun kısa dokunuşa cevap vermezse kırmızı kalır. Oyunda değişen yok.

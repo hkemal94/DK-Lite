@@ -4,9 +4,10 @@
 //
 // Gerçek reklam riski: Google, emülatörü kendiliğinden test cihazı sayar
 // (https://developers.google.com/admob/android/next-gen/test-ads). Yine de günlükte "configured as a test device" görülmeden
-// reklam düğmesine basılmaz; reklamın kendisine hiç dokunulmaz ("Test Ad" yazısı görünse bile), kapatmak için telefonun geri
-// tuşu kullanılır; kapatma düğmesine yalnız "Test Ad" yazısı okunduysa basılır.
+// reklam düğmesine basılmaz; reklamın içeriğine hiç dokunulmaz ("Test Ad" yazısı görünse bile), kapatmak için telefonun geri
+// tuşu kullanılır; kapatma düğmesine ve iki parçalı reklamın "Next Ad" okuna yalnız "Test Ad" yazısı görüldüyse basılır.
 import { bekle, kabuk } from './ortak.mjs';
+import { griSerit, reklamiKapat } from './reklam-ekrani.mjs';
 
 const KAYIT = `(() => {
   const L = localStorage, bugun = new Date().toLocaleDateString('sv');
@@ -47,23 +48,20 @@ export default async function reklamAkisi(d, { ucak }) {
     d.goruntu(`${ad}-reklam`);
     const agac = d.ekranAgaci();
     d.yaz(`${ad}-reklam.xml`, agac);
-    let testReklami = /Test (Ad|mode)/i.test(agac);
-    console.log(`${ad}: reklam açık, "Test Ad" yazısı ${testReklami ? 'görünüyor' : 'ekran ağacında yok (görüntüye bak); kapatmak için yalnız geri tuşu'}`);
-    // Ödüllü reklam en çok 60 saniye sayılır; kapatma düğmesi ödül kazanılınca gelir.
-    for (let i = 0; i < 24 && reklamEkrani(); i++) {
-      await bekle(5);
-      const a = d.ekranAgaci();
-      testReklami ||= /Test (Ad|mode)/i.test(a);
-      if (/reward granted|reward earned/i.test(a) || i >= 6) {
-        d.goruntu(`${ad}-reklam-sonu`);
-        d.yaz(`${ad}-reklam-sonu.xml`, a);
-        const k = testReklami && /<node[^>]*(?:content-desc|text)="[^"]*(?:close|Close)[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(a);
-        if (k) kabuk(`input tap ${(+k[1] + +k[3]) >> 1} ${(+k[2] + +k[4]) >> 1}`);
-        else kabuk('input keyevent 4');
-        await bekle(2);
-      }
-    }
-    if (reklamEkrani()) throw new Error(`${ad}: reklam kapanmadı`);
+    console.log(`${ad}: reklam açık; ekran ağacı ${agac ? 'okundu' : 'okunamadı (görüntüden bakılır)'}`);
+    const kapandi = await reklamiKapat({
+      acik: reklamEkrani,
+      serit: () => griSerit(d.hamGoruntu()),
+      agac: d.ekranAgaci,
+      dokun: (x, y) => kabuk(`input tap ${x} ${y}`),
+      geri: () => kabuk('input keyevent 4'),
+      bekle,
+      kanit: (ek, a) => {
+        d.goruntu(`${ad}-reklam-${ek}`);
+        if (a !== undefined) d.yaz(`${ad}-reklam-${ek}.xml`, a);
+      },
+    });
+    if (!kapandi) throw new Error(`${ad}: reklam kapanmadı`);
     await bekle(5); // yoldaki haber için oyunun kendi beklemesi 3 sn
   };
 
