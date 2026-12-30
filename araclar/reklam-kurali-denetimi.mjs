@@ -60,7 +60,8 @@ const DURUMLAR = [
 try {
   await build({
     entryPoints: [join(KOK, 'src/reklam.ts')], bundle: true, format: 'esm', outfile: join(gecici, 'reklam.mjs'), logLevel: 'error',
-    define: { 'import.meta.env': '{}' },
+    // Mağaza paketindeki gibi dört ayrı reklam birimi (uydurma kimlikler): reklamlar birime göre yüklenir (tasarım belgesi 1.29).
+    define: { 'import.meta.env': JSON.stringify({ VITE_REKLAM: 'gercek', VITE_ADMOB_ODUL_YARDIMCI: 'deneme/1', VITE_ADMOB_ODUL_PARA: 'deneme/2', VITE_ADMOB_ODUL_CAN: 'deneme/3', VITE_ADMOB_ODUL_EK_HAMLE: 'deneme/4' }) },
     plugins: [{
       name: 'taklit',
       setup(b) {
@@ -79,9 +80,12 @@ try {
     Intl.DateTimeFormat = () => ({ resolvedOptions: () => ({ timeZone: dilim }) });
     const m = await import(`${paket}?${i}`);
     await m.reklamBaslat();
-    await new Promise((r) => setTimeout(r, 0));
+    // Reklamlar teker teker istenir (30 Aralık 2026; tasarım belgesi 1.29): istekler durulana kadar beklenir.
+    const durul = async () => { for (let n = -1, ayni = 0; ayni < 5; ayni = n === g.istekler.length ? ayni + 1 : 0) { n = g.istekler.length; await new Promise((r) => setTimeout(r, 0)); } };
+    await durul();
     Intl.DateTimeFormat = asilSaat;
     const npa = g.istekler.map((o) => o.npa);
+    if (beklenen !== null && new Set(g.istekler.map((o) => o.adId)).size !== 4) hatalar.push(`${ad}: dört ayrı reklam birimi istenmedi`);
     if (beklenen === null ? npa.length : npa.length !== 4 || npa.some((n) => n !== beklenen))
       hatalar.push(`${ad}: beklenen ${beklenen === null ? 'istek yok' : `npa=${beklenen} (4 istek)`}, gelen ${JSON.stringify(npa)}`);
     if (g.gosterilen) hatalar.push(`${ad}: oyuncu basmadan reklam gösterildi`);
@@ -90,7 +94,7 @@ try {
       if (m.odulAlinabilir('para')) hatalar.push(`${ad}: internet yokken ödül düğmesi açık`);
       Object.assign(g, { internetYok: false, bilgi: FORMSUZ });
       for (const is of g.sonra.splice(0)) is();
-      await an();
+      await durul();
       if (g.istekler.length !== 4 || !m.odulAlinabilir('para')) hatalar.push(`${ad}: internet gelince ödül düğmesi açılmadı`);
     } else if (i === 0) {
       let cevap = null;
@@ -99,9 +103,11 @@ try {
       if (cevap !== null || !m.oyununUstuKapali()) hatalar.push('ödül kazanılınca oyun reklam kapanmadan sürdü');
       g.dinleyen?.();
       await an();
-      if (cevap !== true || m.oyununUstuKapali()) hatalar.push('reklam kapanınca ödül verilmedi ya da oyun beklemede kaldı');
+      // odulIste artık üç sonuçtan birini döner: 'odul', 'kapandi' (yarıda), 'yok' (açılmadı).
+      if (cevap !== 'odul' || m.oyununUstuKapali()) hatalar.push('reklam kapanınca ödül verilmedi ya da oyun beklemede kaldı');
+      await durul();
       g.yaridaKapat = true;
-      if ((await m.odulIste('yardimci')) || m.oyununUstuKapali()) hatalar.push('yarıda kapanan reklam ödül verdi ya da oyun beklemede kaldı');
+      if ((await m.odulIste('yardimci')) === 'odul' || m.oyununUstuKapali()) hatalar.push('yarıda kapanan reklam ödül verdi ya da oyun beklemede kaldı');
     }
   }
 } finally {

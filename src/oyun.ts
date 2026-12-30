@@ -5432,7 +5432,8 @@ function odulBuyukDugmesi(id: string, yazi: string, tur: OdulTuru, ver: () => vo
   d.addEventListener('click', async () => {
     if (d.disabled) return;
     d.disabled = true;
-    if (await odulIste(tur)) ver();
+    // odulIste 'odul' | 'kapandi' | 'yok' döner; dolu yazı hep doğru sayılır, o yüzden açık karşılaştırma (yarıda kapanan ödül vermez).
+    if ((await odulIste(tur)) === 'odul') ver();
     else {
       d.classList.add('kapali');
       buyukDugmeYaz(d, '', t('Reklam şu an yok.'));
