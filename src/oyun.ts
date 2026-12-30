@@ -888,6 +888,13 @@ export class Oyun {
     arkaResmi.alt = '';
     arkaResmi.draggable = false;
     arka.append(arkaGenis, arkaResmi);
+    // Resim gelmezse (bağlantı koptu, dosya eksik): geniş ekranın resmi yerine önce dar resim denenir; o da gelmezse
+    // resim gizlenir, arkada katmanın düz zemini kalır (stil.css → .giris-arka). Kırık resim simgesi ve oyun ekranı görünmez.
+    resimGelmezseGizle(arkaResmi, () => {
+      if (!arkaGenis.isConnected) return false;
+      arkaGenis.remove();
+      return true;
+    });
     const golge = document.createElement('div');
     golge.className = 'giris-golge';
     golge.setAttribute('aria-hidden', 'true');
@@ -931,6 +938,7 @@ export class Oyun {
     adLogo.src = LOGO_LITE_RESMI;
     adLogo.alt = '';
     adLogo.draggable = false;
+    resimGelmezseGizle(adLogo);
     // Ayın küçük süsü (tasarım belgesi 0.63): logonun sol üstünde; aylık tema yoksa boş.
     this.girisSusEl = document.createElement('div');
     this.girisSusEl.className = 'giris-sus';
@@ -944,6 +952,7 @@ export class Oyun {
     adaResmi.src = ADA_GULEN_RESMI;
     adaResmi.alt = '';
     adaResmi.draggable = false;
+    resimGelmezseGizle(adaResmi);
     ada.appendChild(adaResmi);
     // Büyük düğme: kaldığı bölüm (açılan en ileri bölüm) baştan başlar; bekleyen bölüm varsa sürer; oynanmamış
     // numaralı bölüm kalmadıysa sonsuz bölümler açılır (tasarım belgesi 0.50).
@@ -4014,6 +4023,7 @@ export class Oyun {
     adaResmi.src = kazandi ? ADA_SEVINEN_RESMI : ADA_SASKIN_RESMI;
     adaResmi.alt = '';
     adaResmi.draggable = false;
+    resimGelmezseGizle(adaResmi);
     ada.appendChild(adaResmi);
     // Ayrıntı kâğıdı: sahnenin üstünde, alttan çıkar; sol üstteki ok ve telefonun geri tuşu kapatır.
     ayrinti.kagit.append(kutu, buyuk('mor', ''));
@@ -5678,6 +5688,15 @@ function paraSatiri(ort: HTMLDivElement, para: number): HTMLDivElement {
 // Rozet simgeleri (Kemal, 9 Kasım: "yalnızca birer ikon ekleyelim"): beyaz, sade çizimler.
 const SV = (ic: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>`;
 const YILDIZ_YOL = 'M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z';
+// Yüklenemeyen resim kırık resim simgesi göstermesin: gizlenir. `yedek` verilirse önce o denenir (true dönerse
+// tarayıcı resmi yeniden ister; ör. geniş ekranın kaynağı kaldırılınca dar resim).
+function resimGelmezseGizle(resim: HTMLImageElement, yedek?: () => boolean): void {
+  resim.addEventListener('error', () => {
+    if (yedek?.()) return;
+    resim.style.visibility = 'hidden';
+  });
+}
+
 type AlbumSekmesi = 'urun' | 'rozet' | 'kart' | 'pul' | 'tema';
 const ROZET_SIMGE: Record<string, string> = {
   // bayrak: ilk adım

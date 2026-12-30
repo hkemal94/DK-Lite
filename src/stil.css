@@ -3923,7 +3923,8 @@ button.gunluk-serit { cursor: pointer; }
    Ölçüler onaylı örnekten (360 x 768): Ada'nın yüksekliği 591, solu 14, üstü 341; logo 9,6 em; gölge %60'ta saydam,
    %78'de koyu mor. Kenar payı: yanlarda 16, üstte ve altta çubuklara ek en az 12. */
 .giris.desenli, .giris.desenli[data-arka-plan] { background: var(--m-gece); }
-.giris-arka { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+/* Katmanın kendi düz zemini var: resim gelmezse (ya da gelene kadar) arkadaki oyun ekranı görünmez, geniş ekranda da. */
+.giris-arka { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--m-sahne); }
 .giris-arka img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .giris-golge { position: absolute; inset: 0; z-index: 2; pointer-events: none; --golge-bas: 307px; --golge-son: 169px; background: linear-gradient(to bottom, rgba(62, 32, 104, 0) calc(100% - var(--golge-bas)), rgba(62, 32, 104, 0.9) calc(100% - var(--golge-son)), rgba(62, 32, 104, 0.96) 100%); }
 /* Gölge düğmelere bağlı: örnekteki %60 ve %78, 768 yükseklikte alttan 307 ve 169 piksel; uzun ekranda da Ada'nın yüzü açık kalır. */

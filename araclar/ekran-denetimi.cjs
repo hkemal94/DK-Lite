@@ -593,6 +593,56 @@ function olc() {
       await sayfa.close();
     }
   }
+  // Ana ekranın resimleri gelmezse (Kemal, 30 Aralık 2026): arkadan oyun ekranı görünmez, kırık resim simgesi çıkmaz.
+  // Resim istekleri engellenerek üç genişlikte bakılır (telefon, tablet, bilgisayar); geniş ekranın resmi tek başına
+  // gelmezse dar resim gelir. BOYUT ve DIL'den bağımsız, Türkçe bir kez çalışır (DURUM verilmişse adı uyarsa).
+  const resimsizFiltre = process.env.DURUM ? new RegExp(process.env.DURUM) : null;
+  if (DILLER.includes('tr')) for (const [durum, engel] of [['giris-resimsiz', /gorseller\/(liman|ada-|logo-)/], ['giris-genis-resimsiz', /gorseller\/liman-tam/]]) {
+    if (resimsizFiltre && !resimsizFiltre.test(durum)) continue;
+    for (const [en, boy] of [[390, 844], [820, 1180], [1366, 768]]) {
+      const klasor = `${en}x${boy}`;
+      fs.mkdirSync(path.join(CIKTI, klasor), { recursive: true });
+      const baglam = await tarayici.newContext({ viewport: { width: en, height: boy }, deviceScaleFactor: 1, isMobile: en < 1000, hasTouch: en < 1000 });
+      const sayfa = await baglam.newPage();
+      const hatalar = [];
+      sayfa.on('pageerror', (e) => hatalar.push(e.message));
+      await sayfa.route(engel, (r) => r.abort());
+      await sayfa.goto(ADRES);
+      await sayfa.evaluate((k) => { localStorage.clear(); for (const [a, d] of Object.entries(k)) localStorage.setItem(a, d); }, { ...kayitKur(), 'dk-lite-dil': 'tr' });
+      await sayfa.reload();
+      await sayfa.waitForTimeout(1500);
+      const sorunlar = [...hatalar.map((h) => `sayfa hatası: ${h}`), ...(await sayfa.evaluate((genisYalniz) => {
+        const s = [];
+        const gorunur = (el) => { for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e); if (c.display === 'none' || c.visibility === 'hidden' || Number(c.opacity) < 0.05) return false; } const r = el.getBoundingClientRect(); return r.width > 1 && r.height > 1; };
+        // Kırık resim simgesi: ana ekranda yüklenememiş ama görünen resim.
+        for (const r of document.querySelectorAll('#giris img')) if (gorunur(r) && r.complete && r.naturalWidth === 0) s.push(`kırık resim görünüyor: ${r.currentSrc || r.src}`);
+        // Oyun ekranı görünmesin: ekranı baştan sona kaplayan, zemini saydam olmayan bir giriş katmanı olmalı.
+        const opak = [...document.querySelectorAll('#giris, #giris .giris-arka')].some((el) => {
+          const r = el.getBoundingClientRect();
+          const m = getComputedStyle(el).backgroundColor.match(/rgba?\(([^)]+)\)/);
+          const alfa = m ? (m[1].split(',').length > 3 ? Number(m[1].split(',')[3]) : 1) : 0;
+          return gorunur(el) && alfa >= 1 && r.left <= 0 && r.top <= 0 && r.right >= innerWidth && r.bottom >= innerHeight;
+        });
+        if (!opak) s.push('giriş katmanının düz zemini ekranı kaplamıyor: arkadan oyun ekranı görünür');
+        for (const [x, y] of [[4, 4], [innerWidth - 4, 4], [4, innerHeight - 4], [innerWidth - 4, innerHeight - 4], [innerWidth / 2, innerHeight / 2]]) {
+          // Katmanlar dokunuşa kapalı olduğu için (pointer-events: none) ölçerken açılır: en üstteki öğe giriş ekranının olmalı.
+          for (const k of document.querySelectorAll('#giris .giris-arka, #giris .giris-golge')) k.style.pointerEvents = 'auto';
+          const el = document.elementFromPoint(x, y);
+          if (!el || !el.closest('#giris')) s.push(`(${Math.round(x)}, ${Math.round(y)}) noktasında giriş ekranı değil oyun ekranı üstte`);
+        }
+        const liman = document.querySelector('#giris .giris-arka img');
+        // Yalnız geniş resim engellenince dar resim gelmiş olmalı; hepsi engellenince resim gizli olmalı.
+        if (genisYalniz && !(liman && gorunur(liman) && liman.naturalWidth > 0)) s.push('geniş ekranın resmi gelmeyince dar resim denenmedi');
+        if (!genisYalniz && liman && gorunur(liman)) s.push('gelmeyen liman resmi gizlenmedi');
+        return s;
+      }, durum === 'giris-genis-resimsiz'))];
+      await sayfa.screenshot({ path: path.join(CIKTI, klasor, `${durum}.png`) });
+      toplam += sorunlar.length;
+      rapor.push(`${klasor} ${durum}: ${sorunlar.length ? sorunlar.length + ' sorun' : 'temiz'}`);
+      for (const x of sorunlar) rapor.push(`    - ${x}`);
+      await baglam.close();
+    }
+  }
   await tarayici.close();
   const yazi = rapor.join('\n') + `\n\nToplam sorun: ${toplam}\n`;
   fs.writeFileSync(path.join(CIKTI, 'rapor.txt'), yazi);
