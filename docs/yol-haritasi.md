@@ -1,7 +1,7 @@
 # DK Lite · Yol haritası
 
-**Kısaca:** 1.0.4 28 Aralık'tan beri kapalı testte, Kemal telefonunda denedi, sorun yok. Sıradaki sürüm 1.0.5 (6) hazırlanıyor; hedef 2 Ocak.  
-**Sırada:** 1.0.5'in emülatör denemesi, imzalı paketi ve incelemesi (yeni ekran görüntüleriyle birlikte); hukukçu metinleri okuyacak; 7 Ocak civarında 14 gün dolunca herkese açma başvurusu.
+**Kısaca:** 1.0.4 28 Aralık'tan beri kapalı testte, Kemal telefonunda denedi, sorun yok. Sıradaki paket 1.1.0 (7): 1200 bölüm, 10 yeni ürün ve 1.0.5'in üç düzeltmesi; hedef 2 Ocak.  
+**Sırada:** 1.1.0'ın emülatör denemesi, imzalı paketi ve incelemesi (yeni ekran görüntüleriyle birlikte); hukukçu metinleri okuyacak; 7 Ocak civarında 14 gün dolunca herkese açma başvurusu.
 
 Yazan: Oyun Şefi (Kems Ajans). Onay Kemal'in. KKM'nin oyun sayfası bu
 dosyayı okur. Kararların ayrıntısı tasarım belgesinde: `docs/tasarim-belgesi.md`.
@@ -16,6 +16,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 30 Aralık (öneri; `ajans/1200-bolum`; tasarım belgesi 1.29): **Sürüm 1.1.0 (7); hazır görünen reklamın açılmaması düzeldi.** Android 15 denemesinde bir kez Mağaza'daki reklam düğmesi boşa çıktı. Neden: dört reklam aynı anda yüklenirken reklam eklentisi birini kaybedebiliyordu. Artık reklamlar teker teker yüklenir; eklenti yine reddederse düğme "Reklam şu an yok." yazar ve yenisi hemen istenir. Açılış denemesi dört reklam yerinin dördünü de açıp ödülü sayar; paketin içindeki reklam kimlikleri derlemede denetlenir (1 uygulama, 4 ayrı birim, test kimliği yok). Meyveli buz ve kâğıt helvanın külahsız oluşu, ürün renkleri ve on yeni renk körlüğü işareti onaylı (Kemal, 30 Aralık). Gerçek telefonda denenmedi.
 - 30 Aralık (öneri; `ajans/1200-bolum`; tasarım belgesi 1.28): **1200 bölüm ve 10 yeni ürün.** Bölümler 1–1200; ilk 600 birebir aynı, 601–1200 bugünkü kuralların karışımları (Nefes, Orta, Orta, Zirve dalgası; DENEME). Yıldız kilidi, Bölümler'deki yer adları ve lokasyon kartları kalktı; 30 bölümde bir zemin rengi ve 150 altın sürer. Sürekli Mod 1200 bitince açılır. Eski kayıt olduğu gibi çalışır (yeni denetim: kayıt geçişi). Ayarlar'daki iPhone titreşim notu uygulamada görünmez. 10 yeni ürün 615–1155 arasında gelir (toplam 45). Sürüm numarası değişmedi (ad 1.1.0 olacak). Kalan: Albüm mağaza görüntüsü, sürüm notu, simülatörde açılış denemesi, Kemal'in telefonu. Gerçek telefonda denenmedi.
 - 30 Aralık (öneri; `ajans/1-0-5-duzeltmeler`; tasarım belgesi 1.27): **Sürüm 1.0.5 (6): üç düzeltme.** Uygulama açılırken menüden önce oyun ekranı görünmez. Mola'da "Baştan Başla" önce sorar; Vazgeç'te can gitmez. Günlük Ödül günde bir kez kendiliğinden açılır; kapatılırsa Günlük Bölüm takviminin üstünde bekler, düğmede küçük işaret durur. Gerçek telefonda denenmedi; paket henüz üretilmedi.
 - 30 Aralık (öneri; `ajans/1-0-5-deneme-ve-belgeler`; yalnız deneme aracı ve belge): **Açılış denemesi iki parçalı reklamı bitirebilir.** 28 Aralık'ta Android 16'da Google iki parçalı test reklamı verdi, ikinci parça kendiliğinden başlamadı; deneme yalnız geri tuşuna bastığı için takıldı. Artık "Next Ad" okuna basar, ödülün geldiğini aynı kuralla doğrular. Yayın kuralları (Kemal, 28 Aralık) `docs/magaza/surum-listesi.md`'ye girdi; mağaza belgeleri 1.0.4'ün testte olduğunu yazıyor. Oyunda değişen yok.
