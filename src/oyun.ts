@@ -1830,11 +1830,11 @@ export class Oyun {
   // ---------- 3 yıldızın şartları (Kemal, 19 Aralık 2026; tasarım belgesi 0.98) ----------
   // Yeni sayı yok: sınırlar bugünkü kuraldan, bölümün kendi sayılarından hesaplanır (YILDIZ_ESIKLERI,
   // hedef hamle, ISABET_ESIKLERI; 0.95: giden müşteri). Puan şartı ürünlerden gelen puana göredir (seri ek puanı
-  // yıldızı kolaylaştırmaz); ekrandaki puan seri ek puanını da içerdiği için sınıra o ana kadarki seri puanı eklenir.
+  // yıldızı kolaylaştırmaz). Sınır bölüm başında, duraklatmada ve sonuçta aynı sayıdır (Kemal, 30 Aralık 2026; 1.30).
   private ucYildizSinirlari() {
     const enUst = YILDIZ_ESIKLERI[YILDIZ_ESIKLERI.length - 1];
     return {
-      puan: Math.ceil(enUst * this.enYuksekPuan() - 1e-9) + this.seriPuani,
+      puan: Math.ceil(enUst * this.enYuksekPuan() - 1e-9),
       hamle: this.bolum.hedefHamle,
       bosa: Math.round(ISABET_ESIKLERI[0] * 100),
     };
@@ -3752,11 +3752,11 @@ export class Oyun {
       const grup = document.createElement('span');
       grup.className = 'sonuc-uc-grup';
       grup.appendChild(puanUc);
-      // Sınır kazanılan seri puanını da içerir, bölüm başındakinden büyük çıkar: kısa not (Kemal, 22 Aralık 2026; 0.99).
+      // Büyük yazan puan seri puanını da içerir, yıldıza sayılmaz: sınırın altında yıldıza sayılan puan yazar (1.30).
       if (this.seriPuani > 0) {
         const not = document.createElement('span');
         not.className = 'sonuc-uc-not';
-        not.textContent = t('seri puanı dahil');
+        not.textContent = t('seri puanı hariç {0}', this.puan - this.seriPuani);
         grup.appendChild(not);
       }
       puanKutu.appendChild(grup);
@@ -3801,8 +3801,12 @@ export class Oyun {
     if (no > 0 || this.hamle > 0) {
       bilgiSatir(t('Hamle'), `${this.hamle} / ${this.bolum.hedefHamle}`, this.hamle > this.bolum.hedefHamle ? 'uyari hamle-satir' : 'hamle-satir',
         ucYildiz(`≤ ${sinir.hamle}`, this.hamleYildizi() >= 3, `${t('Hamle')} ≤ ${sinir.hamle}`));
-      bilgiSatir(t('Boşa giden top'), this.hamle > 0 ? `${this.bosaTop} (${yuzde(Math.round((100 * this.bosaTop) / this.hamle))})` : '0', this.bosaTop > 0 ? 'uyari bosa-satir' : 'bosa-satir',
-        ucYildiz(`≤ ${yuzde(sinir.bosa)}`, this.isabetYildizi() >= 3, `${t('Boşa giden top')} ≤ ${yuzde(sinir.bosa)}`));
+      // Şart tamamsa satır kırmızı değil; sınırı az geçen oran yukarı yuvarlanır, sınırla aynı sayı görünmez (1.30).
+      const bosaTamam = this.isabetYildizi() >= 3;
+      const bosaOran = this.hamle > 0 ? (100 * this.bosaTop) / this.hamle : 0;
+      const bosaYuzde = yuzde(bosaTamam ? Math.round(bosaOran) : Math.ceil(bosaOran));
+      bilgiSatir(t('Boşa giden top'), this.hamle > 0 ? `${this.bosaTop} (${bosaYuzde})` : '0', bosaTamam ? 'bosa-satir' : 'uyari bosa-satir',
+        ucYildiz(`≤ ${yuzde(sinir.bosa)}`, bosaTamam, `${t('Boşa giden top')} ≤ ${yuzde(sinir.bosa)}`));
     }
     if (kazanilanPara > 0) bilgiSatir(t('Para'), `+${kazanilanPara}`, 'para-satir');
     if (no > 0) bilgiSatir(t('Galibiyet serisi'), String(seri), seri === 0 ? 'seri-satir sifir' : 'seri-satir');

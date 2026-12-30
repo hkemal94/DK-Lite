@@ -30,6 +30,11 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.30 Üç yıldızın puan sınırı her yerde aynı; tutan şart kırmızı yazmaz (Kemal, 30 Aralık 2026; öneri)
+
+- **Puan sınırı:** bölüm başında, duraklatmada ve bölüm sonunda aynı sayı yazar. Önceden bölüm sonunda sınıra seri puanı da eklendiği için sayı büyüyordu (0.99'daki "seri puanı dahil" notunun yerine geçer). Yıldız hesabı değişmedi: seri puanı yıldıza sayılmaz. Seri puanı varsa sınırın altında yıldıza sayılan puan yazar: "seri puanı hariç 300" (EN "300 without streak points", PT "300 sem pontos de sequência").
+- **Boşa giden top:** satır yalnız sınır aşılınca kırmızı olur. Sınırı az geçen oran yukarı yuvarlanır (%30,4 → %31); tutmayan şart sınırla aynı sayıyı göstermez.
+
 ### 1.29 Sürüm 1.1.0 (7); reklamlar teker teker yüklenir (30 Aralık 2026; öneri, `ajans/1200-bolum`)
 
 - **Sürüm 1.1.0 (versionCode 7).** 1.28'deki işler ve aşağıdaki reklam düzeltmesi. Sürüm notu taslağı: `docs/magaza/surum-listesi.md`.
