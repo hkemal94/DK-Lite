@@ -147,7 +147,7 @@ import {
   tarihOku,
   tarihYaz,
 } from './gunlukBolum';
-import { EV_SVG, haritaCiz } from './harita';
+import { haritaCiz } from './harita';
 import { SIMGE, buyukDugme, buyukDugmeYaz, geriDugme, kagitKur, kucukDugme, sayfaKur, sekmeler, uclu, yaziDugme } from './ekran';
 import { DESENLI_MUSTERILER } from './musteriCesitleri';
 import { kaydet as koleksiyonKaydet, koleksiyon, paraEkle, paraHarca } from './koleksiyon';
@@ -239,6 +239,7 @@ const ADA_GULEN_RESMI = 'gorseller/ada-gulen.webp';
 // Ana ekranın arkası: gün batımlı liman (Kemal onayladı, 30 Aralık 2026). Geniş ekranda (tablet) tam resim.
 const LIMAN_RESMI = 'gorseller/liman.webp';
 const LIMAN_TAM_RESMI = 'gorseller/liman-tam.webp';
+const ADA_SEVINEN_RESMI = 'gorseller/ada-sevinen.webp';
 const ADA_SASKIN_RESMI = 'gorseller/ada-saskin.webp';
 const DUZADA_GAMES_RESMI = 'gorseller/duzada-games-yatay-ters.svg';
 // Arka planlar artık resim değil, desenli mor zemin (Kemal, 5 Kasım: "Desenli mor zemin");
@@ -301,8 +302,6 @@ const BANT_SIMGE_SVG =
 // Pencere köşesindeki kapat işareti ve düğmelerdeki küçük ikonlar.
 const KAPAT_SVG =
   '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg>';
-const TEKRAR_SVG =
-  '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M19.5 3.5v5h-5Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 // Ayarlar → Hakkında: satır sonundaki ok ve alt sayfanın geri oku (8 Aralık 2026).
 const SAG_OK_SVG =
   '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -3783,28 +3782,13 @@ export class Oyun {
     // ayarlar gibi krem pencere, üstte mor şeritte bölüm numarası; büyük yıldızlar,
     // sonuç yazısı, puan, satılan ürünler tek sıra, müşteri sayıları, kazanılanlar.
     const bolumBasligi = sonsuz ? t('Aşama {0}', no) : gunluk ? uzunTarih(gunluk) : etk && etkE ? `${etkinlikAdi(etkE)} · ${etk.sira}/${ETKINLIK_BOLUM_SAYISI}` : t('Bölüm {0}', no);
-    // Kaybettin (2.0.0 ekran düzeni; tasarım belgesi 2.00): Sahne kalıbı, tek cümle; bugünkü sonuç penceresinin bütün
-    // satırları "Ayrıntı" kâğıdında (Kâğıt kalıbı). Kazanınca bugünkü sonuç penceresi aynen sürer.
-    const ayrinti = kazandi ? null : kagitKur(bolumBasligi, 'sonuc-kutu kaybetti ayrinti-kagit');
+    // Bölüm sonu (2.0.0 ekran düzeni; tasarım belgesi 2.00): kazanınca da kaybedince de Sahne kalıbı. Tek cümle ve Ada;
+    // eski sonuç penceresinin bütün satırları "Ayrıntı" kâğıdında (Kâğıt kalıbı).
+    const ayrinti = kagitKur(bolumBasligi, `sonuc-kutu ${kazandi ? 'kazandi' : 'kaybetti'} ayrinti-kagit`);
     const kutu = document.createElement('div');
-    if (ayrinti) {
-      kutu.className = 'ayrinti-govde';
-      if (bolumBasligi.length > 18) ayrinti.baslikEl.classList.add('uzun');
-    } else {
-      kutu.className = 'son-kutu pencere sonuc-kutu kazandi';
-      const sonucBaslik = pencereBaslik(bolumBasligi);
-      // Uzun başlık (Portekizcede tarih ve etkinlik adı, 15 Aralık 2026) köşedeki ev düğmesine binmesin: yazı biraz küçülür.
-      if ((sonucBaslik.textContent ?? '').length > 18) sonucBaslik.classList.add('uzun');
-      kutu.appendChild(sonucBaslik);
-      // Sol üst köşede ana sayfa (ev) düğmesi.
-      const ev = document.createElement('button');
-      ev.className = 'kose-dugme yuvarlak mor ev-dugme sonuc-ev';
-      ev.id = 'sonuc-ana-sayfa';
-      ev.setAttribute('aria-label', t('Ana Sayfa'));
-      ev.innerHTML = EV_SVG;
-      ev.addEventListener('click', () => this.anaSayfayaDon());
-      kutu.appendChild(ev);
-    }
+    kutu.className = 'ayrinti-govde';
+    if (bolumBasligi.length > 18) ayrinti.baslikEl.classList.add('uzun');
+    let yildizSirasi: HTMLDivElement | null = null;
     if (kazandi) {
       const yildizlar = document.createElement('div');
       yildizlar.className = 'yildizlar sonuc-yildizlar';
@@ -3814,12 +3798,11 @@ export class Oyun {
         y.style.animationDelay = `${0.25 + k * 0.35}s`;
         yildizlar.appendChild(y);
       }
-      kutu.appendChild(yildizlar);
+      yildizSirasi = yildizlar;
     }
     const baslik = document.createElement('div');
     baslik.className = 'son-baslik sonuc-yazi';
     baslik.textContent = SONUC_YAZISI[sonuc];
-    if (!ayrinti) kutu.appendChild(baslik);
     // Puan: içe gömük kutuda büyük.
     const puanKutu = document.createElement('div');
     puanKutu.className = 'sonuc-puan';
@@ -3959,118 +3942,105 @@ export class Oyun {
       kutu.appendChild(durum);
     }
 
-    // Düğmeler yazının yanında küçük ikonla: Tekrar oyna ↻, Devam et → (arayüz dili).
-    const dugme = (yazi: string, sinif: string, is: () => void, ikon = '') => {
-      const d = document.createElement('button');
-      d.className = 'dugme ikonlu ' + sinif;
-      d.innerHTML = ikon;
-      d.append(yazi);
-      d.addEventListener('click', is);
-      return d;
+    // Düğmeler. Büyük düğme: kaybedince bugünkü "Tekrar Oyna"nın, kazanınca bugünkü "Devam Et"in işini yapar
+    // (günlükte Takvim; etkinlikte sıradaki etkinlik bölümü ya da Etkinlik penceresi; son bölümde Bölümler).
+    // Altında küçük düğmeler: kazanınca Tekrar, Ana sayfa, Bölümler; kaybedince ikinci yol, Ana sayfa, Ayrıntı.
+    const takvim = () => {
+      if (!gunluk) return;
+      const { yil, ay } = tarihOku(gunluk);
+      this.gunlukTakvimAc(yil, ay, gunluk);
     };
-    const dugmeler = document.createElement('div');
-    dugmeler.className = 'son-dugmeler';
-    if (etk) {
-      // Etkinlik: kazanınca sıradaki etkinlik bölümü (ay sürüyorsa); dizi bittiyse etkinlik penceresi.
-      const pencere = () => this.etkinlikAc();
-      const surer = etkinlikBul(bugunTarih())?.id === etk.id;
-      const sonraki = etk.sira + 1;
-      if (kazandi && surer && sonraki <= ETKINLIK_BOLUM_SAYISI && sonraki <= etkinlikKazanilan(etk.id) + 1)
-        dugmeler.append(dugme(t('Etkinlik'), 'krem', pencere), dugme(t('Devam Et'), 'yesil', () => this.etkinlikBaslat(sonraki), ILERI_SVG));
-      else if (kazandi || !surer) dugmeler.append(dugme(t('Etkinlik'), 'yesil', pencere, ILERI_SVG));
-      else dugmeler.append(dugme(t('Etkinlik'), 'krem', pencere), dugme(t('Tekrar Oyna'), 'yesil', () => this.etkinlikBaslat(etk.sira), TEKRAR_SVG));
-    } else if (gunluk) {
-      // Günlük: kazanınca takvime dönülür; kaybedince aynı gün baştan ya da takvim.
-      const takvim = () => {
-        const { yil, ay } = tarihOku(gunluk);
-        this.gunlukTakvimAc(yil, ay, gunluk);
-      };
-      if (kazandi) dugmeler.append(dugme(t('Takvim'), 'yesil', takvim, ILERI_SVG));
-      else dugmeler.append(dugme(t('Takvim'), 'krem', takvim), dugme(t('Tekrar Oyna'), 'yesil', () => this.gunlukBaslat(gunluk), TEKRAR_SVG));
-    } else if (sonsuz) {
-      // Kazanınca sıradaki aşama; kaybedince yeni seri Aşama 1'den (yeni dizilim).
-      dugmeler.append(
-        kazandi
-          ? dugme(t('Devam Et'), 'yesil', () => this.sonsuzBaslat(), ILERI_SVG)
-          : dugme(t('Tekrar Oyna'), 'yesil', () => this.sonsuzBaslat(), TEKRAR_SVG),
-      );
-    } else if (kazandi) {
-      const sonBolum = no >= BOLUM_SAYISI;
-      dugmeler.append(
-        dugme(t('Tekrar Oyna'), 'krem', () => this.bolumBaslat(no), TEKRAR_SVG),
-        // Sonraki bölüm; son bölümdeyse bölüm haritası.
-        dugme(t('Devam Et'), 'yesil', () => (sonBolum ? this.listeAc('yerinde') : this.bolumBaslat(no + 1)), ILERI_SVG),
+    const etkSurer = etk ? etkinlikBul(bugunTarih())?.id === etk.id : true;
+    const tekrar = etk ? (etkSurer ? () => this.etkinlikBaslat(etk.sira) : null) : gunluk ? () => this.gunlukBaslat(gunluk) : sonsuz ? () => this.sonsuzBaslat() : () => this.bolumBaslat(no);
+    const ad = sonsuz ? t('Aşama {0}', sonsuzOku().asama) : this.bolumAdi();
+    const ayrintiOrt = document.createElement('div');
+    ayrintiOrt.className = 'm2-kagit-ortu ayrinti-ortu gizli';
+    ayrintiOrt.id = 'sonuc-ayrinti-kagit';
+    ayrinti.ust.prepend(geriDugme('ayrinti-geri', () => ayrintiOrt.classList.add('gizli'), true));
+    const ayrintiAc = () => ayrintiOrt.classList.remove('gizli');
+    let buyuk: (renk: 'mor' | 'sari', id: string) => HTMLButtonElement;
+    let kucukler: HTMLButtonElement[];
+    if (kazandi) {
+      const etkSonraki = etk ? etk.sira + 1 : 0;
+      const etkDevam = !!etk && etkSurer && etkSonraki <= ETKINLIK_BOLUM_SAYISI && etkSonraki <= etkinlikKazanilan(etk.id) + 1;
+      const sonBolum = !sonsuz && !gunluk && !etk && no >= BOLUM_SAYISI;
+      buyuk = (renk, id) =>
+        etk
+          ? etkDevam && etkE
+            ? buyukDugme(id, t('Sıradaki'), `${etkinlikAdi(etkE)} ${etkSonraki}/${ETKINLIK_BOLUM_SAYISI}`, renk, () => this.etkinlikBaslat(etkSonraki))
+            : buyukDugme(id, '', t('Etkinlik'), renk, () => this.etkinlikAc())
+          : gunluk
+            ? buyukDugme(id, '', t('Takvim'), renk, takvim)
+            : sonsuz
+              ? buyukDugme(id, t('Sıradaki'), t('Aşama {0}', sonsuzOku().asama), renk, () => this.sonsuzBaslat())
+              : sonBolum
+                ? buyukDugme(id, '', t('Bölümler'), renk, () => this.listeAc('yerinde'))
+                : buyukDugme(id, t('Sıradaki'), t('Bölüm {0}', no + 1), renk, () => this.bolumBaslat(no + 1));
+      // Tekrar: numaralı bölümde ve günlükte aynı bölüm baştan (bugün de var). Etkinlikte yerinde Etkinlik penceresi;
+      // sonsuzda kazanılan aşama yeniden oynanmaz (bugünkü kural), o düğme yok.
+      kucukler = [];
+      if (etk) {
+        if (etkDevam) kucukler.push(kucukDugme('sonuc-yan', SIMGE.yildiz, t('Etkinlik'), () => this.etkinlikAc()));
+      } else if (!sonsuz && tekrar) kucukler.push(kucukDugme('sonuc-yan', SIMGE.bastan, t('Tekrar'), tekrar));
+      kucukler.push(
+        kucukDugme('sonuc-ana-sayfa', SIMGE.ev, t('Ana sayfa'), () => this.anaSayfayaDon()),
+        kucukDugme('sonuc-bolumler', SIMGE.bolumler, t('Bölümler'), () => this.listeAc('yerinde')),
       );
     } else {
-      dugmeler.append(dugme(t('Tekrar Oyna'), 'yesil', () => this.bolumBaslat(no), TEKRAR_SVG));
-    }
-    // Bölüm haritasına dönüş için küçük bir yol.
-    const listeYolu = document.createElement('button');
-    listeYolu.className = 'dugme krem kucuk liste-yolu';
-    listeYolu.textContent = t('Bölümler');
-    listeYolu.addEventListener('click', () => this.listeAc('yerinde'));
-    if (ayrinti) {
-      // Büyük düğme bugünkü "Tekrar Oyna"nın işini yapar; yanındaki küçük düğme bugünkü ikinci düğmedir
-      // (günlükte Takvim, etkinlikte Etkinlik, ötekilerde Bölümler). Süresi biten etkinlikte tekrar yok: büyük düğme Etkinlik.
-      const etkSurer = etk ? etkinlikBul(bugunTarih())?.id === etk.id : true;
-      const tekrar = etk ? (etkSurer ? () => this.etkinlikBaslat(etk.sira) : null) : gunluk ? () => this.gunlukBaslat(gunluk) : sonsuz ? () => this.sonsuzBaslat() : () => this.bolumBaslat(no);
-      const ad = sonsuz ? t('Aşama {0}', sonsuzOku().asama) : this.bolumAdi();
-      const buyuk = (renk: 'mor' | 'sari', id: string) =>
-        tekrar ? buyukDugme(id, t('Tekrar dene'), ad, renk, tekrar) : buyukDugme(id, '', t('Etkinlik'), renk, () => this.etkinlikAc());
+      // Süresi biten etkinlikte tekrar yok: büyük düğme Etkinlik.
+      buyuk = (renk, id) => (tekrar ? buyukDugme(id, t('Tekrar dene'), ad, renk, tekrar) : buyukDugme(id, '', t('Etkinlik'), renk, () => this.etkinlikAc()));
       const yan =
         etk && tekrar
           ? kucukDugme('sonuc-yan', SIMGE.yildiz, t('Etkinlik'), () => this.etkinlikAc())
           : gunluk
-            ? kucukDugme('sonuc-yan', SIMGE.gunluk, t('Takvim'), () => {
-                const { yil, ay } = tarihOku(gunluk);
-                this.gunlukTakvimAc(yil, ay, gunluk);
-              })
+            ? kucukDugme('sonuc-yan', SIMGE.gunluk, t('Takvim'), takvim)
             : kucukDugme('sonuc-yan', SIMGE.bolumler, t('Bölümler'), () => this.listeAc('yerinde'));
-      this.sonEl.className = 'son kayip-sahne';
-      const ust = document.createElement('div');
-      ust.className = 'kayip-ust';
-      const canG = canGostergesi(false);
-      canG.classList.add('m2-hap');
-      const paraG = paraGostergesi();
-      paraG.classList.add('m2-hap');
-      ust.append(canG, paraG);
-      baslik.classList.add('kayip-baslik');
-      baslik.setAttribute('role', 'heading');
-      const altYazi = document.createElement('div');
+      kucukler = [
+        yan,
+        kucukDugme('sonuc-ana-sayfa', SIMGE.ev, t('Ana sayfa'), () => this.anaSayfayaDon()),
+        kucukDugme('sonuc-ayrinti', SIMGE.ayrinti, t('Ayrıntı'), ayrintiAc),
+      ];
+    }
+    this.sonEl.className = 'son kayip-sahne' + (kazandi ? ' kazanc-sahne' : '');
+    const ust = document.createElement('div');
+    ust.className = 'kayip-ust';
+    const canG = canGostergesi(false);
+    canG.classList.add('m2-hap');
+    const paraG = paraGostergesi();
+    paraG.classList.add('m2-hap');
+    ust.append(canG, paraG);
+    baslik.classList.add('kayip-baslik');
+    baslik.setAttribute('role', 'heading');
+    // Başlığın altı: kaybedince tek cümle; kazanınca sayılara giden "Ayrıntı" yazı düğmesi (çizimde üç küçük düğme
+    // Tekrar, Ana sayfa, Bölümler olduğu için Ayrıntı buraya geldi).
+    let altYazi: HTMLElement;
+    if (kazandi) {
+      altYazi = yaziDugme('sonuc-ayrinti', t('Ayrıntı'), ayrintiAc);
+      altYazi.classList.add('kazanc-ayrinti');
+    } else {
+      altYazi = document.createElement('div');
       altYazi.className = 'kayip-alt-yazi';
       altYazi.textContent = t('Bir daha deneyelim');
-      const ada = document.createElement('div');
-      ada.className = 'kayip-ada';
-      ada.setAttribute('aria-hidden', 'true');
-      const adaResmi = document.createElement('img');
-      adaResmi.src = ADA_SASKIN_RESMI;
-      adaResmi.alt = '';
-      adaResmi.draggable = false;
-      ada.appendChild(adaResmi);
-      // Ayrıntı kâğıdı: sahnenin üstünde, alttan çıkar; sol üstteki ok ve telefonun geri tuşu kapatır.
-      const ayrintiOrt = document.createElement('div');
-      ayrintiOrt.className = 'm2-kagit-ortu ayrinti-ortu gizli';
-      ayrintiOrt.id = 'sonuc-ayrinti-kagit';
-      ayrinti.ust.prepend(geriDugme('ayrinti-geri', () => ayrintiOrt.classList.add('gizli'), true));
-      ayrinti.kagit.append(kutu, buyuk('mor', ''));
-      ayrintiOrt.appendChild(ayrinti.kagit);
-      const alt = document.createElement('div');
-      alt.className = 'kayip-alt';
-      alt.append(
-        buyuk('sari', 'sonuc-tekrar'),
-        uclu(
-          yan,
-          kucukDugme('sonuc-ana-sayfa', SIMGE.ev, t('Ana sayfa'), () => this.anaSayfayaDon()),
-          kucukDugme('sonuc-ayrinti', SIMGE.ayrinti, t('Ayrıntı'), () => ayrintiOrt.classList.remove('gizli')),
-        ),
-        imzaCiz(),
-      );
-      this.sonEl.append(ust, baslik, altYazi, ada, alt, ayrintiOrt);
-      this.canCiz();
-    } else {
-      kutu.append(dugmeler, listeYolu);
-      this.sonEl.appendChild(kutu);
     }
+    const ada = document.createElement('div');
+    ada.className = 'kayip-ada';
+    ada.setAttribute('aria-hidden', 'true');
+    const adaResmi = document.createElement('img');
+    adaResmi.src = kazandi ? ADA_SEVINEN_RESMI : ADA_SASKIN_RESMI;
+    adaResmi.alt = '';
+    adaResmi.draggable = false;
+    ada.appendChild(adaResmi);
+    // Ayrıntı kâğıdı: sahnenin üstünde, alttan çıkar; sol üstteki ok ve telefonun geri tuşu kapatır.
+    ayrinti.kagit.append(kutu, buyuk('mor', ''));
+    ayrintiOrt.appendChild(ayrinti.kagit);
+    const alt = document.createElement('div');
+    alt.className = 'kayip-alt';
+    const kucukSira = uclu(...kucukler);
+    if (kucukler.length === 2) kucukSira.classList.add('iki');
+    alt.append(buyuk('sari', kazandi ? 'sonuc-devam' : 'sonuc-tekrar'), kucukSira, imzaCiz());
+    if (yildizSirasi) this.sonEl.append(ust, yildizSirasi, baslik, altYazi, ada, alt, ayrintiOrt);
+    else this.sonEl.append(ust, baslik, altYazi, ada, alt, ayrintiOrt);
+    this.canCiz();
     if (kazandi) this.konfeti();
     const oduller: (() => HTMLDivElement)[] = [];
     if (sandik) oduller.push(() => paraSatiri(this.sandikPenceresi(sandik, sandikYardimci, sandikCanYerine), sandikParasi));
@@ -4384,6 +4354,7 @@ export class Oyun {
   private rozetPenceresi(id: string): HTMLDivElement {
     const r = ROZETLER.find((x) => x.id === id)!;
     const ort = odulOrtusu('rozet-odul', t('Rozet!'));
+    ort.classList.add('m2-odul');
     ort.dataset.rozet = id;
     const kutu = ort.firstElementChild as HTMLDivElement;
     const sahne = document.createElement('div');
@@ -5167,6 +5138,7 @@ export class Oyun {
   // "Yeni ürün!" penceresi: arkasında dönen ışık, ortada ürün(ler), "Sonraki bölümde gelir".
   private yeniUrunPenceresi(idler: string[]): HTMLDivElement {
     const ort = odulOrtusu('yeni-urun', t('Yeni ürün!'));
+    ort.classList.add('m2-odul');
     ort.dataset.urunler = idler.join(',');
     const kutu = ort.firstElementChild as HTMLDivElement;
     const liste = document.createElement('div');

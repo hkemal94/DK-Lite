@@ -358,6 +358,8 @@ export const PT: Record<string, string> = {
   'Bir daha deneyelim': 'Vamos tentar mais uma vez',
   'Ayrıntı': 'Detalhes',
   'Tekrar oyna': 'Jogar de novo',
+  'Sıradaki': 'Próxima',
+  'Tekrar': 'Repetir',
   '{0}. gün ödülü: {1}': 'Prêmio do dia {0}: {1}',
   '+{0} altın': '+{0} ouro',
 };

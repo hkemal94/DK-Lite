@@ -349,6 +349,8 @@ export const EN: Record<string, string> = {
   'Bir daha deneyelim': "Let's try once more",
   'Ayrıntı': 'Details',
   'Tekrar oyna': 'Play again',
+  'Sıradaki': 'Next',
+  'Tekrar': 'Replay',
   '{0}. gün ödülü: {1}': 'Day {0} reward: {1}',
   '+{0} altın': '+{0} gold',
 };

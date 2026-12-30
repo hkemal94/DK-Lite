@@ -3936,3 +3936,25 @@ button.gunluk-serit { cursor: pointer; }
   .giris.desenli, .giris.desenli[data-arka-plan] { background: none; overflow: visible; }
   .giris-arka, .giris-golge { position: fixed; }
 }
+
+/* ---------- Bölüm sonu, kazanınca (2.0.0): aynı Sahne; üstte yıldızlar, altında "Sıradaki" ---------- */
+.kayip-ust { padding-left: 16px; padding-right: 16px; }
+.kazanc-sahne .sonuc-yildizlar { position: relative; z-index: 2; flex: none; margin: clamp(6px, 1.6vh, 16px) 0 0; }
+.kazanc-sahne .sonuc-yildizlar .yildiz polygon { stroke: rgba(255, 255, 255, 0.55); stroke-opacity: 1; }
+.kazanc-sahne .sonuc-yildizlar .yildiz.kazanildi polygon { stroke: #e9a400; }
+.son.kazanc-sahne .kayip-baslik { margin-top: 6px; }
+.kazanc-ayrinti.m2-yazi-dugme { position: relative; z-index: 2; flex: none; margin: 0; color: rgba(255, 255, 255, 0.94); }
+.kazanc-sahne .kayip-ada img { top: 0; height: min(max(135%, calc(100% + 150px)), calc(min(100vw, 480px) * 1.5)); }
+.m2-uclu.iki { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.son.kayip-sahne .konfeti { z-index: 4; }
+
+/* ---------- Ödül pencereleri yeni düzende (Yeni ürün, Rozet): Kâğıt kalıbı, altta büyük düğme ---------- */
+.odul-ortu.m2-odul { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end; padding: 0; background: var(--m-karartma); }
+.odul-ortu.m2-odul > .odul-kutu { position: relative; width: auto; max-width: none; margin: 0; padding: 50px 24px 22px; gap: 14px; border: 0; border-radius: 0; background: var(--m-kagit); color: var(--m-yazi); box-shadow: 0 -10px 28px rgba(20, 10, 40, 0.28); animation: kagit-cik 0.26s cubic-bezier(0.2, 0.9, 0.3, 1); display: flex; flex-direction: column; align-items: center; }
+.hareket-az .odul-ortu.m2-odul > .odul-kutu { animation: none; }
+.odul-ortu.m2-odul > .odul-kutu::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 38px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 38' preserveAspectRatio='none'%3E%3Cpath d='M0 0h40v18a20 20 0 0 1-40 0z' fill='%236b35a3'/%3E%3Cpath d='M40 0h40v18a20 20 0 0 1-40 0z' fill='%23fdc52b'/%3E%3C/svg%3E") left top / 20% 100% repeat-x; }
+.odul-ortu.m2-odul .pencere-baslik { position: static; transform: none; width: auto; max-width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--m-yazi); font-size: 27px; font-weight: 700; line-height: 1.15; text-align: center; text-shadow: none; }
+.odul-ortu.m2-odul .odul-ad { color: var(--m-yazi); }
+.odul-ortu.m2-odul .odul-not { color: var(--m-yazi); }
+.odul-ortu.m2-odul .odul-tamam { align-self: stretch; width: auto; min-height: 76px; margin: 2px 2px 0; border: 0; border-radius: 999px; background: var(--m-mor); color: #fff; box-shadow: 0 6px 0 #4b2380, 0 12px 18px rgba(40, 14, 60, 0.18); font-size: 23px; font-weight: 700; }
+.odul-ortu.m2-odul .odul-tamam:active { transform: translateY(3px); box-shadow: 0 3px 0 #4b2380; }
