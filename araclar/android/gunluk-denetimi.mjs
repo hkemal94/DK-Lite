@@ -3,7 +3,8 @@
 // derlemede çalışır (npm run denetimler). Günlük satırları 24 Aralık'ta emülatörde (Android 13–16) Android'in hata pencereleri
 // gizliyken bilerek yapılan çökme ve donmadan alındı; "Java çökmesi" satırı aynı biçimde yazıldı.
 import AYAR from './deneme-ayari.mjs';
-import { gunluktekiSorunlar, yabanciPencereler } from './ortak.mjs';
+import { gunluktekiSorunlar, izinPenceresi, yabanciPencereler } from './ortak.mjs';
+import { sesAcik } from './reklam-akisi.mjs';
 
 const OYUN = AYAR.uygulama;
 const BASKA = 'com.google.android.apps.nexuslauncher';
@@ -37,8 +38,38 @@ yabanci([pencere(BASKA), pencere(BASKA), pencere(OYUN)].join('\n'), BASKA);
 yabanci(pencere('com.android.systemui', 'Error'), 'com.android.systemui');
 yabanci(`  Window #4 Window{b99557a u0 ${OYUN}/${OYUN}.MainActivity}:`, '');
 
+// Google'ın Avrupa izni penceresi yalnız başlığı ve düğmesi birlikte görünürse tanınır (30 Aralık 2026; düğümler Cards Club'ın o
+// günkü gerçek ekran ağacından kısaltıldı).
+const dugum = (sinif, yazi, tik, sinir) => `<node index="0" text="${yazi}" resource-id="" class="${sinif}" package="${OYUN}" content-desc="" clickable="${tik}" bounds="${sinir}" />`;
+const BASLIK = dugum('android.widget.TextView', 'Publisher Test Ads asks for your consent to use your personal data to:', false, '[118,511][963,627]');
+const CONSENT = dugum('android.widget.Button', 'Consent', true, '[97,1603][984,1708]');
+const HAYIR = dugum('android.widget.Button', 'Do not consent', true, '[97,1745][984,1850]');
+const izin = (ad, agac, dugme, beklenen) => {
+  const s = JSON.stringify(izinPenceresi(agac, dugme));
+  if (s !== JSON.stringify(beklenen)) hatalar.push(`izin penceresi, ${ad}: ${s}`);
+};
+izin('kabul', BASLIK + CONSENT + HAYIR, 'Consent', { x: 541, y: 1656 });
+izin('ret', BASLIK + CONSENT + HAYIR, 'Do not consent', { x: 541, y: 1798 });
+izin('"Do not consent" kabul sayılmaz', BASLIK + HAYIR, 'Consent', null);
+izin('başlıksız', CONSENT + HAYIR, 'Consent', null);
+izin('oyunun girişi', dugum('android.widget.Button', 'Play', true, '[393,1737][690,1868]'), 'Consent', null);
+izin('boş ağaç', '', 'Consent', null);
+
+// Oyunun sesi günlükten: en yeni ses akışı başlatılmış ve durdurulmamışsa açık (satırlar 30 Aralık 2026, Android 15 denemesinden).
+const sesSatiri = (ne, no, surec = 7033) => `12-30 12:10:50.070  ${surec}  7074 D AAudio  : AAudioStream_request${ne}(s#${no}) called${ne === 'Start' ? ' --------------' : ''}`;
+const ses = (ad, satirlar, beklenen) => {
+  const s = sesAcik(satirlar.join('\n'), 7033);
+  if (s !== beklenen) hatalar.push(`ses, ${ad}: ${s}`);
+};
+ses('oyun çalıyor', [sesSatiri('Start', 1)], true);
+ses('reklam açıkken (oyunun akışı durdu, reklamınki çalıyor)', [sesSatiri('Start', 1), sesSatiri('Stop', 1), sesSatiri('Start', 2)], true);
+ses('reklam kapandı, oyunun sesi gelmedi', [sesSatiri('Start', 1), sesSatiri('Stop', 1), sesSatiri('Start', 2), sesSatiri('Stop', 2)], false);
+ses('reklam kapandı, oyunun sesi geldi; eski akışın geç gelen durma satırı sayılmaz', [sesSatiri('Start', 1), sesSatiri('Stop', 1), sesSatiri('Start', 2), sesSatiri('Stop', 2), sesSatiri('Start', 3), sesSatiri('Stop', 2)], true);
+ses('başka uygulamanın satırı', [sesSatiri('Start', 1, 999)], null);
+ses('ses satırı yok', ['12-30 12:10:50.070  7033  7074 D Baska: satir'], null);
+
 if (hatalar.length) {
   console.error('gunluk-denetimi:\n  - ' + hatalar.join('\n  - '));
   process.exit(1);
 }
-console.log('Açılış denemesi çökmeyi ve yanıt vermemeyi günlükten yakalıyor; yalnız yabancı pencereyi kapatıyor');
+console.log('Açılış denemesi çökmeyi ve yanıt vermemeyi günlükten yakalıyor; yalnız yabancı pencereyi kapatıyor; izin penceresini ve oyunun sesini tanıyor');

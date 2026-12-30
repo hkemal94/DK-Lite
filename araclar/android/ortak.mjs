@@ -23,6 +23,20 @@ export function gunluktekiSorunlar(g, uygulama) {
   };
 }
 
+// Google'ın Avrupa izni penceresi (reklam kütüphanesinin kendi penceresi; deneme makinesi Avrupa'dan bağlanırsa ilk açılışta
+// oyunun girişini örter; Cards Club'da 30 Aralık 2026'da görüldü, tanıma oradan alındı). Ekran ağacında pencerenin başlığı
+// ("… asks for your consent …") ile "Consent" düğmesi BİRLİKTE varsa düğmenin ortasını döner; biri eksikse null (başka pencereye
+// basılmaz). `dugme`: "Consent" (kabul) ya da "Do not consent" (ret). Denemesi: gunluk-denetimi.mjs.
+export function izinPenceresi(agac, dugme = 'Consent') {
+  const dugumler = agac.match(/<node [^>]*>/g) ?? [];
+  const oz = (n, ad) => new RegExp(` ${ad}="([^"]*)"`).exec(n)?.[1] ?? '';
+  const baslik = dugumler.some((n) => /asks for your consent/.test(oz(n, 'text')));
+  const bulunan = dugumler.find((n) => oz(n, 'text') === dugme && oz(n, 'class') === 'android.widget.Button' && oz(n, 'clickable') === 'true');
+  const k = bulunan && /\[(\d+),(\d+)\]\[(\d+),(\d+)\]/.exec(oz(bulunan, 'bounds'))?.slice(1).map(Number);
+  if (!baslik || !k) return null;
+  return { x: Math.round((k[0] + k[2]) / 2), y: Math.round((k[1] + k[3]) / 2) };
+}
+
 export function denemeKur({ uygulama, etkinlik }, cikti) {
   mkdirSync(cikti, { recursive: true });
   const hatalar = [];
