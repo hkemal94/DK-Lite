@@ -3,7 +3,9 @@
 //   1. can 0 iken yarıda bırakılan bölüm "Devam Et" ile oynanmaz (Bölümler, Günlük Bölüm, etkinlik);
 //   2. hızlı iki kaydırma bölüm açmaz, Mağaza'da satın aldırmaz; hızlı gerçek dokunuşların hepsi sayılır, büyütme engeli durur;
 //   3. telefonun saati geri alınınca can sayacı ve ödül düğmeleri takılmaz; saati geri alıp yerine getirmek can ya da ödül vermez;
-//   4. iki ve üç çeşitli balonda ×N rozetinin üstünü kuyruk ya da yandaki simge örtmez.
+//   4. iki ve üç çeşitli balonda ×N rozetinin üstünü kuyruk ya da yandaki simge örtmez;
+//   5. Mola'daki "Baştan Başla" önce sorar: Vazgeç ve geri tuşu Mola'ya döner, onayda yalnız 1 can gider (1.27);
+//   6. Günlük Ödül günde bir kez kendiliğinden açılır, kapatılırsa Günlük Bölüm takviminde bekler (1.27).
 // Pencere başlığı ile köşe düğmesi: araclar/ekran-denetimi.cjs (BOYUT='800x1280').
 // Çalıştırma: araclar/telefon-denetimi.cjs ile aynı derleme ve önizleme; sonra
 //   node araclar/hata-denetimi.cjs            (ADRES=… başka adres, CIKTI=klasör: görüntüleri kaydeder)
@@ -274,7 +276,137 @@ function hazirla({ k, baslangic }) {
     await p.context().close();
   }
 
+  // 5. "Baştan Başla" (Kemal, 29 Aralık 2026). Numaralı, günlük, etkinlik, son can, sınırsız can, Sürekli Mod, 0. bölüm.
+  const HEPSI = require('../src/veri/oyun-ayarlari.json').bolumSayisi;
+  const sinirsiz = { 'dk-lite-can': JSON.stringify({ can: 5, sonDolum: BASLANGIC, sinirsizBitis: BASLANGIC + SAAT }) };
+  const seriKayit = (o) => { const k = kayit(o); k['dk-lite-yardim'] = JSON.stringify({ ...JSON.parse(k['dk-lite-yardim']), seri: 4 }); return k; };
+  const BASTAN = [
+    ['numaralı', seriKayit(), 'o.bolumBaslat(28)', 'son', 4, '1 can gider'],
+    ['günlük', seriKayit(), "o.gunlukBaslat('2026-12-10')", 'son', 4, '1 can gider'],
+    ['etkinlik', seriKayit(), 'o.etkinlikBaslat(1)', 'son', 4, '1 can gider'],
+    ['son can', seriKayit({ can: 1 }), 'o.bolumBaslat(28)', 'can-yok', 0, '1 can gider'],
+    ['sınırsız can', seriKayit({ ek: sinirsiz }), 'o.bolumBaslat(28)', 'son', 5, 'can gitmez'],
+    ['Sürekli Mod', seriKayit({ acik: HEPSI, ek: { 'dk-lite-kayit': JSON.stringify({ acik: HEPSI, yildizlar: new Array(HEPSI).fill(3) }) } }), 'o.sonsuzBaslat()', 'son', 4, '1 can gider'],
+  ];
+  for (const [ad, k, is, son, canSon, yazi] of BASTAN) {
+    const p = await ac({ k });
+    await p.evaluate(`(() => { const o = window.dkLite; ${is}; document.querySelectorAll('.odul-ortu').forEach((e) => e.remove()); })()`);
+    await p.waitForTimeout(600);
+    const kimlik = () => p.evaluate(() => { const c = window.dkLite.bolum; return JSON.stringify([c.no, c.gunluk ?? '', c.etkinlik?.sira ?? 0, c.asama ?? 0]); });
+    const bakis = () => p.evaluate(() => ({
+      can: JSON.parse(localStorage.getItem('dk-lite-can') ?? '{"can":5}').can,
+      seri: JSON.parse(localStorage.getItem('dk-lite-yardim')).seri,
+      soru: document.querySelectorAll('#birak-onay').length,
+      mola: !document.querySelector('#menu-bastan').closest('.son').classList.contains('gizli'),
+      durdu: window.dkLite.duraklatildi, hamle: window.dkLite.hamle,
+    }));
+    const bolum = await kimlik();
+    await dokun(p, '#duraklat', 500);
+    await p.evaluate(() => { window.dkLite.hamle = 7; }); // yeni başlayan bölümde 0 olur
+    const once = await bakis();
+    const ayni = (d, ne) => bekle(!d.soru && d.mola && d.durdu && d.can === once.can && d.seri === 4 && d.hamle === 7, `Baştan Başla, ${ad}: ${ne} Mola'ya olduğu gibi dönmedi ${JSON.stringify(d)}`);
+    await dokun(p, '#menu-bastan', 500);
+    const d = await bakis();
+    bekle(d.soru === 1 && d.can === once.can && d.seri === 4, `Baştan Başla, ${ad}: sormadan başladı ${JSON.stringify(d)}`);
+    if (d.soru === 1) {
+      bekle((await p.locator('#birak-onay').innerText()).includes(yazi), `Baştan Başla, ${ad}: "${yazi}" yazmıyor`);
+      await cek(p, `bastan-basla-${ad.replaceAll(' ', '-')}`);
+      await p.locator('#birak-onay .dugme', { hasText: 'Vazgeç' }).tap();
+      await p.waitForTimeout(300);
+      ayni(await bakis(), 'Vazgeç');
+      await dokun(p, '#menu-bastan', 500);
+      await p.evaluate(() => window.dkLite.geriTusu());
+      await p.waitForTimeout(300);
+      ayni(await bakis(), 'geri tuşu');
+      await dokun(p, '#menu-bastan', 500);
+      await dokun(p, '#birak-evet', 700);
+      const e = await bakis();
+      bekle(!e.soru && e.can === canSon && e.seri === 0, `Baştan Başla, ${ad}: onaydan sonra soru ${e.soru}, can ${e.can} (${canSon} olmalı), seri ${e.seri}`);
+      if (son === 'son') bekle((await durum(p)).oynuyor && !e.durdu && !e.mola && e.hamle === 0 && (await kimlik()) === bolum, `Baştan Başla, ${ad}: aynı bölüm baştan başlamadı`);
+      else bekle((await p.locator('.can-yok-ortu').isVisible()) && (await durum(p)).giris, `Baştan Başla, ${ad}: "Can yok" çıkmadı`);
+    }
+    await p.context().close();
+  }
+  {
+    const p = await ac();
+    await p.evaluate(() => window.dkLite.bolumBaslat(0));
+    await p.waitForTimeout(600);
+    await dokun(p, '#duraklat', 500);
+    await dokun(p, '#menu-bastan', 600);
+    bekle((await p.locator('#birak-onay').count()) === 0 && !(await p.evaluate(() => window.dkLite.duraklatildi)) && (await oku(p, 'dk-lite-can')).can === 5, '0. bölümde Baştan Başla sordu ya da can götürdü');
+    await p.context().close();
+  }
+
+  // 6. Günlük Ödül (Kemal, 29 Aralık 2026). Kayıt 1.0.4'ten kalma gibi: "kendiliğinden açıldı" alanı yok.
+  try {
+    const eski = () => { const k = kayit(); k['dk-lite-yardim'] = JSON.stringify({ ...JSON.parse(k['dk-lite-yardim']), gunlukSira: 1, gunlukTarih: '2026-12-09' }); return k; };
+    const acik = (p) => p.locator('#gunluk').count();
+    const isaret = (p) => p.locator('#giris-gunluk-bolum .gunluk-dugme-odul').count();
+    const kapat = async (p) => { await p.locator('#gunluk-kapat').tap(); await p.waitForTimeout(300); };
+    const p = await ac({ k: eski() });
+    bekle((await acik(p)) === 1, 'Günlük Ödül ilk girişte açılmadı');
+    await kapat(p);
+    bekle((await isaret(p)) === 1, 'ödül beklerken Günlük Bölüm düğmesinde işaret yok');
+    await cek(p, 'odul-bekliyor-giris');
+    await dokun(p, '#giris-bolumler', 600);
+    await p.evaluate(() => window.dkLite.haritaGeri());
+    await p.waitForTimeout(300);
+    bekle((await acik(p)) === 0, "Bölümler'den dönünce Günlük Ödül yeniden açıldı");
+    await dokun(p, '#giris-basla', 900);
+    await dokun(p, '#duraklat');
+    await dokun(p, '#menu-ana-sayfa');
+    bekle((await acik(p)) === 0 && (await durum(p)).giris, 'oyundan dönünce Günlük Ödül yeniden açıldı');
+    await kaydir(p, SAAT, true);
+    bekle((await acik(p)) === 0, 'aynı gün yeniden açılışta Günlük Ödül yeniden açıldı');
+    bekle((await isaret(p)) === 1, 'yeniden açılışta işaret yok');
+    // Takvimden alınır; kapatılırsa satır kalır.
+    await dokun(p, '#giris-gunluk-bolum', 500);
+    await cek(p, 'odul-takvimde');
+    await dokun(p, '#takvim-odul-al', 500);
+    bekle((await p.locator('#gunluk').getAttribute('data-gun')) === '3', 'takvimdeki "Al" 3. günün penceresini açmadı');
+    await kapat(p);
+    bekle((await p.locator('#takvim-odul').count()) === 1, 'pencere kapanınca takvimdeki satır kalktı');
+    const para = (await oku(p, 'dk-lite-koleksiyon')).para;
+    await dokun(p, '#takvim-odul-al', 500);
+    await dokun(p, '#gunluk .gunluk-al', 500);
+    bekle((await oku(p, 'dk-lite-koleksiyon')).para > para && (await oku(p, 'dk-lite-yardim')).gunlukTarih === '2026-12-10', 'takvimden ödül alınmadı');
+    while (await p.locator('.odul-ortu:not(#gunluk-bolum) .odul-tamam').count()) { await p.locator('.odul-ortu:not(#gunluk-bolum) .odul-tamam').last().tap(); await p.waitForTimeout(300); }
+    bekle((await p.locator('#gunluk-bolum').count()) === 1 && (await p.locator('#takvim-odul').count()) === 0 && (await isaret(p)) === 0, 'ödül alınınca satır ya da işaret kalktı görünmüyor');
+    await p.evaluate(() => document.querySelector('#gunluk-bolum-kapat').click());
+    await p.evaluate(() => window.dkLite.gunlukTakvimAc());
+    bekle((await p.locator('#takvim-odul').count()) === 0, 'ödül alındı, takvim yeniden açılınca satır var');
+    // Ertesi gün: uygulama yeniden açılınca; daha sonraki gün: açık kalan oyunda Bölümler'den dönünce.
+    await kaydir(p, GUN, true);
+    bekle((await acik(p)) === 1 && (await p.locator('#gunluk').getAttribute('data-gun')) === '4', 'ertesi gün Günlük Ödül 4. günle açılmadı');
+    await kapat(p);
+    await kaydir(p, GUN, false);
+    await p.evaluate(() => { window.dkLite.listeAc('giris'); window.dkLite.haritaGeri(); });
+    bekle((await acik(p)) === 1, 'gün dönünce Günlük Ödül açılmadı');
+    await kapat(p);
+    // Telefonun tarihi değişip yerine gelince aynı gün yeniden açılmaz; pencere hiçbir yönde takılı kalmaz.
+    for (const yon of [-10, 10]) {
+      await kaydir(p, yon * GUN, true);
+      bekle((await acik(p)) === 1, `tarih ${yon} gün oynayınca pencere takılı kaldı`);
+      await kapat(p);
+      await kaydir(p, -yon * GUN, true);
+      bekle((await acik(p)) === 0, `tarih ${yon} gün oynayıp yerine gelince pencere aynı gün yeniden açıldı`);
+    }
+    await kaydir(p, GUN, true);
+    bekle((await acik(p)) === 1, 'tarih yerine geldikten sonraki gün pencere açılmadı');
+    await p.context().close();
+    // Yeni oyuncu: 0. bölümden önce ne pencere ne satır ne işaret.
+    const k = eski();
+    delete k['dk-lite-ogretici'];
+    k['dk-lite-kayit'] = JSON.stringify({ acik: 1, yildizlar: [] });
+    const q = await ac({ k });
+    await q.evaluate(() => window.dkLite.gunlukTakvimAc());
+    bekle((await acik(q)) + (await isaret(q)) + (await q.locator('#takvim-odul').count()) === 0, '0. bölüm bitmeden Günlük Ödül göründü');
+    await q.context().close();
+  } catch (e) {
+    hatalar.push(`Günlük Ödül denemesi yarıda kaldı: ${e.message.split('\n')[0]}`);
+  }
+
   await b.close();
   if (hatalar.length) { console.error('hata-denetimi:\n  - ' + [...new Set(hatalar)].join('\n  - ')); process.exit(1); }
-  console.log('Hata denetimi: can 0, hızlı kaydırma ve dokunuş, geri alınan saat, balon rozetleri doğru.');
+  console.log('Hata denetimi: can 0, hızlı kaydırma ve dokunuş, geri alınan saat, balon rozetleri, Baştan Başla sorusu, Günlük Ödül doğru.');
 })();

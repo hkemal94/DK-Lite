@@ -11,6 +11,7 @@ interface YardimKaydi {
   seri: number; // art arda kazanılan bölüm
   gunlukSira: number; // en son alınan günlük ödülün sırası (0–6); -1: hiç alınmadı
   gunlukTarih: string; // en son alındığı gün (YYYY-AA-GG, telefonun saatine göre)
+  gunlukAcilan: string[]; // ödül penceresinin kendiliğinden açıldığı son günler (1.0.4 ve öncesinin kaydında bu alan yok)
 }
 
 let bellek: YardimKaydi | null = null;
@@ -18,13 +19,14 @@ let bellek: YardimKaydi | null = null;
 function oku(): YardimKaydi {
   if (bellek) return bellek;
   const adet = Object.fromEntries(YARDIMCI_IDLERI.map((y) => [y, BASLANGIC_YARDIMCI])) as Record<Yardimci, number>;
-  const k: YardimKaydi = { adet, seri: 0, gunlukSira: -1, gunlukTarih: '' };
+  const k: YardimKaydi = { adet, seri: 0, gunlukSira: -1, gunlukTarih: '', gunlukAcilan: [] };
   try {
     const h = JSON.parse(window.localStorage.getItem(ANAHTAR) ?? 'null') as Partial<YardimKaydi> | null;
     if (h && h.adet) for (const y of YARDIMCI_IDLERI) if (Number.isFinite(h.adet[y])) adet[y] = Math.max(0, Math.floor(h.adet[y]));
     if (h && Number.isFinite(h.seri)) k.seri = Math.max(0, Math.floor(h.seri!));
     if (h && Number.isFinite(h.gunlukSira)) k.gunlukSira = Math.floor(h.gunlukSira!);
     if (h && typeof h.gunlukTarih === 'string') k.gunlukTarih = h.gunlukTarih;
+    if (h && Array.isArray(h.gunlukAcilan)) k.gunlukAcilan = h.gunlukAcilan.filter((g) => typeof g === 'string');
   } catch {
     // Okunamadı; baştan başlar.
   }
@@ -96,5 +98,20 @@ export function gunlukAlindi(sira: number, simdi = new Date()): void {
   const k = oku();
   k.gunlukSira = sira;
   k.gunlukTarih = gunYazisi(simdi);
+  yaz();
+}
+
+// Günlük Ödül penceresi günde bir kez kendiliğinden açılır (Kemal, 29 Aralık 2026; tasarım belgesi 1.27). Yalnız
+// pencerenin açılmasını tutar; ödülün alınıp alınmadığı yukarıdadır. Tek gün değil son günler saklanır: telefonun tarihi
+// değiştirilip yerine getirilince aynı gün yeniden açılmaz, yanlış tarih düzeltilince de pencere takılı kalmaz.
+const SAKLANAN_GUN = 10; // teknik değer
+
+export function gunlukAcildiMi(simdi = new Date()): boolean {
+  return oku().gunlukAcilan.includes(gunYazisi(simdi));
+}
+
+export function gunlukAcildi(simdi = new Date()): void {
+  const k = oku();
+  k.gunlukAcilan = [...k.gunlukAcilan, gunYazisi(simdi)].slice(-SAKLANAN_GUN);
   yaz();
 }

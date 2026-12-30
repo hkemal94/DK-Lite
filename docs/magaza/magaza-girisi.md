@@ -1,6 +1,6 @@
 # Google Play · Mağaza girişi paketi (tek yer)
 
-**Kısa ve uzun açıklama onaylı (Kemal, 24 Aralık 2026).** Play'de 23 Aralık'ta girilen eski metin duruyor; yenisini Kol girer.
+**Kısa ve uzun açıklama onaylı (Kemal, 24 Aralık 2026).** Play'de bu metin duruyor (30 Aralık'ta Kol baktı: üç dilde uzunluk, TR ve EN kısa açıklama aynı).
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026 (`ajans/play-paketi`).
 
 Bu dosya Play'in "Ana mağaza girişi" ve ilgili alanlar için gereken her şeyi bir yerde toplar. Kararlar: mağaza
@@ -15,11 +15,11 @@ güncellendi; eski dosya geçmiş olarak duruyor, **Play'e bu dosyadakiler giril
 | Uygulama adı (TR) | 30 | **Dondurmacı Kızlar Lite** (22) | **Kesin** (Kemal, 23 Aralık 2026); varsayılan dil Türkçe. 14 Aralık'ta Play'de arandı, birebir aynı ad çıkmadı; Türkiye'den son kontrol Kol'da |
 | Uygulama adı (EN) | 30 | **DK Lite: Ice Cream Puzzle** (25) | **Kesin** (Kemal, 23 Aralık 2026). 14 Aralık'ta Play'de arandı, birebir aynı ad çıkmadı; "Ice Cream Puzzle" sözü başka oyunlarda yaygın |
 | Uygulama adı (PT-BR) | 30 | **DK Lite: Puzzle de Sorvete** (26) | **Kesin** (Kemal, 23 Aralık 2026). Portekizce ek için Play araması Kol'da |
-| Kısa açıklama TR / EN / PT-BR | 80 | Aşağıda (77 / 75 / 68) | **Onaylı** (Kemal, 24 Aralık 2026); Play'e girilecek (Kol) |
-| Uzun açıklama TR / EN / PT-BR | 4000 | Aşağıda (sayılar tabloda) | **Onaylı** (Kemal, 24 Aralık 2026); Play'e girilecek (Kol) |
+| Kısa açıklama TR / EN / PT-BR | 80 | Aşağıda (77 / 75 / 68) | **Onaylı** (Kemal, 24 Aralık 2026); Play'de |
+| Uzun açıklama TR / EN / PT-BR | 4000 | Aşağıda (sayılar tabloda) | **Onaylı** (Kemal, 24 Aralık 2026); Play'de |
 | Uygulama simgesi | 512 × 512, 32-bit PNG, kenarsız | `gorseller/ikon-512.png` | Hazır: göz kırpan Ada, sarı zemin (Kemal, 23 Aralık 2026); 408 KB, saydam yer yok, köşeleri Play yuvarlar |
 | Öne çıkan görsel | 1024 × 500, JPEG ya da 24-bit PNG | `gorseller/google-play-one-cikan-1024x500.jpg` | Hazır (Kemal 10 Aralık'ta seçti; yazısız) |
-| Telefon ekran görüntüleri TR | 2–8, 9:16 | `gorseller/google-play-1080x1920/tr/` (6) | Play'de eskisi var (23 Aralık); 01, 02 ve 05 yeniden çekildi (24 Aralık, taslak), Kemal onaylayınca Kol girer |
+| Telefon ekran görüntüleri TR | 2–8, 9:16 | `gorseller/google-play-1080x1920/tr/` (6) | Play'de eskisi yayında (23 Aralık); yeni 01, 02 ve 05 Play'de taslakta, 1.0.5 ile incelemeye gider |
 | Telefon ekran görüntüleri EN | 2–8, 9:16 | `gorseller/google-play-1080x1920/en/` (6) | Aynı: 01, 02, 05 yeni |
 | Telefon ekran görüntüleri PT-BR | 2–8, 9:16 | `gorseller/google-play-1080x1920/pt/` (6) | Aynı: 01, 02, 05 yeni |
 | Tablet ekran görüntüleri | isteğe bağlı | Yok | Gerekmez (yalnız telefon) |
@@ -32,7 +32,7 @@ güncellendi; eski dosya geçmiş olarak duruyor, **Play'e bu dosyadakiler giril
 | Reklam içeriyor mu | zorunlu | **Evet** (ödüllü, isteğe bağlı) | `play-console-beyanlari.md` → 3, B |
 | Uygulama içeriği beyanları | zorunlu | `BENIOKU.md` → 2. tablo, B sütunu | Hazır |
 | Ücretsiz / ücretli | — | Ücretsiz | Karar (8 Aralık) |
-| Paket (`.aab`) | zorunlu | `android-paketi.md` | 1.0.3 (4) kapalı testte yayında (24 Aralık) |
+| Paket (`.aab`) | zorunlu | `android-paketi.md` | 1.0.4 (5) kapalı testte yayında (28 Aralık); sıradaki 1.0.5 (6) |
 | Sağlayıcı hakkında (tacir beyanı) | — | Play hesabındaki ad, adres, telefon görünür | Aşağıda not |
 
 Sınırlar ve biçimler Play Console Yardım'dan bilinen hâli; Kemal Play Console'da doğrulamalı.
@@ -195,7 +195,7 @@ Bilgisayarla sayıldı (her harf, boşluk, işaret, "•" bir karakter).
 
 ## Ekran görüntüleri
 
-**24 Aralık 2026, 1.0.4'ten yeniden çekildi (taslak; Play'e girilmedi):** `01-giris`, `02-oyun`, `05-magaza`, üç dilde. Neyin değiştiği ve
+**24 Aralık 2026, 1.0.4'ten yeniden çekildi (Play'de taslakta; 1.0.5 ile birlikte incelemeye gider):** `01-giris`, `02-oyun`, `05-magaza`, üç dilde. Neyin değiştiği ve
 Play'de nasıl değiştirileceği: `gorseller/README.md`. `06-album.jpg`'de "10 / 20"
 (lokasyon kartı sayısı) yazıyor; mağaza yazılarında sayı istenmediği için Kemal'e soruldu. Öne çıkan görselde yazı yok.
 

@@ -1,7 +1,7 @@
 // Android paketinin bilgisayarda denetimi (23 Aralık 2026; tasarım belgesi 1.15): oyun kendini Play paketinde sansın diye
 // Android köprüsü ve AdMob taklit edilir. Gerçek telefonun ve gerçek reklamın yerine geçmez. Bakılanlar:
 //   ilk açılış ve Google'ın onay formu (Türkiye'de soru yok, 24 Aralık 2026), internetsiz açılış ve ödül düğmeleri, internet gelince reklam, ödül ve yarıda
-//   kapanan reklam, arka plana gidip dönme (ses, süre), geri tuşu; iki telefon boyunda. Reklamdan önce soru: yardımcıda
+//   kapanan reklam, arka plana gidip dönme (ses, süre), geri tuşu, açılışta ilk karede dolu gelen giriş ekranı; iki telefon boyunda. Reklamdan önce soru: yardımcıda
 //   pencere, öbür ödül düğmelerinde görünür "Reklam izle" yazısı (üç dilde); web'de reklam sözü yok (24 Aralık 2026).
 // Çalıştırma:
 //   VITE_DENETIM_KAPISI=acik npx vite build --mode magaza --outDir /tmp/dkl-telefon
@@ -157,6 +157,33 @@ function taklit({ kayit, secenek }) {
       await p.waitForTimeout(700);
       bekle((await p.evaluate(() => window.dkLite.bolum.no)) === 0 && (await akiyor(p)), 'öğretici bölüm başlamadı');
       await p.context().close();
+    }
+    // 1d. Açılışta giriş ekranı belirmeden, göründüğü ilk karede dolu gelir (Kemal, 26 Aralık 2026; 1.27): saydamken arkadaki
+    // bölüm görünüyordu. Kare kare burada ölçülür: emülatörde sayfaya ancak açılış bittikten sonra bağlanılıyor. Oyundan
+    // dönüşteki belirme kalır.
+    {
+      const c = await b.newContext({ viewport: boy, hasTouch: true, isMobile: true, locale: 'tr-TR' });
+      await c.addInitScript(taklit, { kayit: kayit(), secenek: {} });
+      await c.addInitScript(() => {
+        window.KARELER = [];
+        const bak = () => {
+          const g = document.querySelector('#giris');
+          if (g) window.KARELER.push(g.checkVisibility() ? Number(getComputedStyle(g).opacity) : 0);
+          requestAnimationFrame(bak);
+        };
+        requestAnimationFrame(bak);
+      });
+      const p = await c.newPage();
+      await p.goto(ADRES);
+      await p.waitForTimeout(500);
+      const ilk = await p.evaluate(() => window.KARELER.slice());
+      bekle(ilk.length > 5 && ilk.every((o) => o === 1), `açılışta giriş ekranı saydam başladı: ${ilk.slice(0, 6).join(' ')}`);
+      await basla(p);
+      await p.evaluate(() => { window.KARELER = []; window.dkLite.bolumuBeklet(); });
+      await p.waitForTimeout(500);
+      const donus = await p.evaluate(() => window.KARELER.slice());
+      bekle(donus.some((o) => o > 0 && o < 1) && donus.at(-1) === 1, 'oyundan girişe dönüşteki belirme kayboldu');
+      await c.close();
     }
     // 1c. Reklam isteği hiç cevap vermezse: süre dolunca yeniden istenir, düğme gelir. Süreden sonra gelen reklam da sayılır.
     for (const gec of [false, true]) {
@@ -386,6 +413,19 @@ function taklit({ kayit, secenek }) {
       await p.evaluate(() => window.dkLite.duraklat());
       await geri(p);
       bekle(await akiyor(p), 'geri tuşu duraklatmayı kapatmadı');
+      // "Baştan Başla" sorusunda geri tuşu Vazgeç gibidir: Mola'ya döner, can gitmez; ikincisi oyunu sürdürür (1.27).
+      const can = () => p.evaluate(() => JSON.parse(localStorage.getItem('dk-lite-can') ?? '{"can":5}').can);
+      const canOnce = await can();
+      await dokun(p, '#duraklat');
+      await p.waitForTimeout(400);
+      await dokun(p, '#menu-bastan');
+      await p.waitForTimeout(400);
+      bekle(await varMi(p, '#birak-onay'), 'Baştan Başla sormadı');
+      await cek(p, 'bastan-basla-sorusu');
+      await geri(p);
+      bekle(!(await varMi(p, '#birak-onay')) && (await varMi(p, '#menu-bastan')) && (await can()) === canOnce, "geri tuşu Baştan Başla sorusundan Mola'ya dönmedi");
+      await geri(p);
+      bekle(await akiyor(p), "sorudan sonra geri tuşu Mola'yı kapatmadı");
       const no = await p.evaluate(() => window.dkLite.bolum.no);
       await geri(p);
       bekle((await varMi(p, '#giris-basla')) && !(await akiyor(p)), 'geri tuşu girişe dönmedi ya da oyun durmadı');
