@@ -1974,9 +1974,20 @@ export class Oyun {
   private async yardimciReklamla(y: Yardimci, soru?: HTMLElement) {
     if (!soru && (!this.oynuyor() || this.bolum.no === 0)) return;
     this.duraklatildi = true;
-    const tamam = await odulIste('yardimci');
+    const sonuc = await odulIste('yardimci');
+    const izle = soru?.querySelector<HTMLButtonElement>('#yardimci-reklam-izle');
+    const vazgec = soru?.querySelector<HTMLButtonElement>('#yardimci-reklam-vazgec');
+    if (sonuc === 'yok' && soru && izle && vazgec) {
+      // Reklam açılamadı: pencere sessizce kapanmaz, öbür ödül düğmeleri gibi "Reklam şu an yok." yazar; oyuncu Vazgeç'le döner.
+      izle.classList.add('kapali');
+      izle.textContent = t('Reklam şu an yok.');
+      vazgec.disabled = false;
+      this.yardimCiz();
+      return;
+    }
     soru?.remove();
     this.duraklatildi = false;
+    const tamam = sonuc === 'odul';
     if (tamam) {
       yardimciEkle(y, 1);
       this.yardimKullan(y);
@@ -5260,7 +5271,7 @@ function odulDugmesi(id: string, yazi: string, tur: OdulTuru, ver: () => void): 
   d.addEventListener('click', async () => {
     if (d.disabled) return;
     d.disabled = true;
-    if (await odulIste(tur)) ver();
+    if ((await odulIste(tur)) === 'odul') ver();
     else {
       d.classList.add('kapali');
       d.textContent = t('Reklam şu an yok.');
