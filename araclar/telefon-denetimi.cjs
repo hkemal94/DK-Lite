@@ -414,7 +414,7 @@ function taklit({ kayit, secenek }) {
       await p.waitForTimeout(150);
       await p.evaluate(is);
       await olana((id) => !!document.getElementById(id), id);
-      await p.waitForTimeout(300);
+      await p.waitForTimeout(900); // yardımcının soru penceresi açılırken gelen dokunuşu saymaz (YANLIS_DOKUNUS_MS)
       const once = await durum();
       bekle(once.enCokYolda === 1, `${ad}: reklamlar teker teker yüklenmedi (aynı anda ${once.enCokYolda})`);
       bekle(await varMi(p, '#' + id), `${ad}: reklam düğmesi yok`);

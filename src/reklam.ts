@@ -261,11 +261,12 @@ export async function odulIste(tur: OdulTuru): Promise<OdulSonucu> {
 }
 
 // ---------- Yüklemek ----------
-// Reklamlar TEKER TEKER yüklenir, reklam ekrandayken yüklenmez (30 Aralık 2026; tasarım belgesi 1.29). Neden: eklenti
+// Reklamlar TEKER TEKER yüklenir, reklam ekrandayken yüklenmez (30 Aralık 2026; tasarım belgesi 1.29). Önlem: eklenti
 // (@capacitor-community/admob 9.0.1) yüklenen reklamları iş parçacığı güvenli olmayan bir tabloda saklıyor, Google'ın kitaplığı
-// "yüklendi" haberini arka plan iş parçacıklarında veriyor. Dört birim aynı anda yüklenirken iki haber aynı ana gelince biri
-// tablodan düşüyordu: oyun reklamı hazır sanıyor, düğmeye basılınca eklenti "No Reward Video Ad can be shown" diye reddediyor,
-// reklam açılmıyordu. Sırayla yüklenince tabloya aynı anda iki yazı gelmez. Denemesi: araclar/android/reklam-yarisi.mjs.
+// "yüklendi" haberini arka plan iş parçacıklarında veriyor. Dört birim aynı anda yüklenirken iki haber aynı ana gelirse biri
+// tablodan düşebilir: oyun reklamı hazır sanar, eklenti "No Reward Video Ad can be shown" diye reddeder. Android 15 denemesinde
+// bir kez görülen açılmayan reklamın en güçlü adayı budur; emülatörde üretilemedi, kanıtlanmadı. Sırayla yüklenince tabloya aynı
+// anda iki yazı gelmez.
 let yuklemeSirasi: Promise<void> = Promise.resolve();
 
 function yukle(birim: string): Promise<void> {

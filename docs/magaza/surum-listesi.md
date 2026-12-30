@@ -82,19 +82,19 @@ altındaki 1.0.5 notunun üç satırı da buna eklenir.
 • Bölüm sayısı 1200 oldu: 601–1200 yeni.
 • 10 yeni ürün hediye olarak geliyor.
 • Yıldız kilidi kalktı: bölümü geçen ilerler.
-• Hazır görünen reklamın bazen açılmaması düzeldi.
+• Ödüllü reklamlar daha güvenilir yüklenir.
 </tr-TR>
 <en-US>
 • Now 1200 levels: 601–1200 are new.
 • 10 new products arrive as gifts.
 • The star lock is gone: clear a level and move on.
-• Fixed: an ad that looked ready sometimes did not open.
+• Rewarded ads load more reliably.
 </en-US>
 <pt-BR>
 • Agora são 1200 fases: 601–1200 são novas.
 • 10 novos produtos chegam como presente.
 • A trava de estrelas acabou: passou de fase, avançou.
-• Corrigido: um anúncio que parecia pronto às vezes não abria.
+• Os anúncios com recompensa carregam de forma mais confiável.
 </pt-BR>
 ```
 
