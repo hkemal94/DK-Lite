@@ -74,7 +74,7 @@ Aşağıda **YENİ** = sıradaki sürüm; şimdi **1.1.0 (7)** (1.0.5'in üç d�
 
 **Kanalı DURAKLATMA, testçi listesine dokunma:** 14 günün kesintisiz sayımı bozulabilir.
 
-**1.1.0'ın sürüm notu: TASLAK, Kemal onaylamadı** ("yenilikler" alanı; üç dil, dil başına en çok 500 harf). 1.0.5 ayrı yüklenmediyse
+**1.1.0'ın sürüm notu: Kemal onayladı (30 Aralık 2026; reklam satırı çıktı)** ("yenilikler" alanı; üç dil, dil başına en çok 500 harf). 1.0.5 ayrı yüklenmediyse
 altındaki 1.0.5 notunun üç satırı da buna eklenir.
 
 ```
@@ -82,19 +82,16 @@ altındaki 1.0.5 notunun üç satırı da buna eklenir.
 • Bölüm sayısı 1200 oldu: 601–1200 yeni.
 • 10 yeni ürün hediye olarak geliyor.
 • Yıldız kilidi kalktı: bölümü geçen ilerler.
-• Ödüllü reklamlar daha güvenilir yüklenir.
 </tr-TR>
 <en-US>
 • Now 1200 levels: 601–1200 are new.
 • 10 new products arrive as gifts.
 • The star lock is gone: clear a level and move on.
-• Rewarded ads load more reliably.
 </en-US>
 <pt-BR>
 • Agora são 1200 fases: 601–1200 são novas.
 • 10 novos produtos chegam como presente.
 • A trava de estrelas acabou: passou de fase, avançou.
-• Os anúncios com recompensa carregam de forma mais confiável.
 </pt-BR>
 ```
 
