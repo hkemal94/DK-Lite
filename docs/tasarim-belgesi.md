@@ -30,6 +30,25 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 2.00 Sürüm 2.0.0: yeni ekran düzeni, ilk bölüm: sekiz ekran (Kemal'in onayladığı çizimler, 30 Aralık 2026; öneri, `ajans/2-0-0-yeni-ekranlar-1`)
+
+**Denemede; Kemal deneyip onaylamadı. 2.0.0 için; 1.0.x yayını bitmeden birleşmez.** Oynanış, zorluk, para, can, reklam kuralları ve günlük sınırlar aynı. Mağazada satılanlar ve fiyatlar aynı. Eski kayıtlar olduğu gibi okunur. Sürüm numarası bu işte değişmedi.
+
+- **Üç kalıp.** Sahne: resim ekranı doldurur (Ana ekran, Kaybettin). Kâğıt: oyun arkada kararır, alttan mor-sarı tenteli krem kâğıt çıkar (Mola, Ayarlar, "Baştan mı?", Kaybettin'in Ayrıntı'sı). Sayfa: düz krem, sol üstte geri (Günlük, Mağaza, Albüm). Büyük düğme her ekranda aynı yerde, iki satır: üstte iş, altta nereye.
+- **Ana ekran.** Sol üstte can ve altın, sağ üstte Albüm ve Ayarlar. Altta "Oyna / Bölüm N" (bekleyen bölüm varsa "Devam et"), altında Bölümler, Günlük, Mağaza; en altta Düzada Games. Etkinlik yalnız etkinlik sürerken, sağ üstte adıyla bir rozet. Yeni logo ("Lite" resmin içinde) ve Ada'nın temiz çizimi.
+- **Günlük.** Günlük Ödül, 1.0.5'teki "Al" satırından sayfanın en üstündeki şeride taşındı: yedi gün yan yana, bugünkü sarı, alınanlar mor; bekliyorsa "Al". Ödüller ve günde bir kez kendiliğinden açılma aynı. Altında ayın takvimi, en altta "Oyna / tarih". Günün altındaki sarı çizgi eskisi gibi etkinlik gününü gösterir (alttaki "Etkinlik" etiketiyle).
+- **Mağaza.** Üç sekme aynı: Temalar, Kostüm, Yardım (yardımcılar, +5 hamle, +1 can burada). Altın sağ üstte; reklamla altın alttaki büyük düğmede (telefonda üst satırı "Reklam izle").
+- **Albüm.** Dört sekme aynı: Ürünler, Rozetler, Kartlar, Pullar; sayaç sağ üstte. İçerik eksiksiz.
+- **Mola.** Devam et, Baştan, Ayarlar, Ana sayfa. Bölümler yok. "3 yıldız için" şartı bölümün kendi verisinden yazılır. "Nasıl oynanır" Ayarlar'da. Dört şart (puan, hamle, boşa giden top, giden müşteri) eksiksiz yazılır; aralarında nokta yok, satır sonunda asılı işaret kalmaz.
+- **Ayarlar.** Ana ekrandan da Mola'dan da aynı kâğıt. Müzik, Efekt sesi, Ses seviyesi, Titreşim; altında Nasıl oynanır, Görünüm, Bozulma, Dil, Hakkında. Oyun duraklıyken Dil satırı eskisi gibi gizli. Titreşimin altındaki "Web'de iPhone (Safari) titreşimi desteklemez." notu yalnız web'de görünür; Android paketinde çıkmaz (1.0.x'te orada da yazıyordu).
+- **"Baştan mı?"** Önce sorar: "1 can gider, N canın kalır." (sınırsız canda "can gitmez"; seri varsa "Galibiyet serisi sıfırlanır."). Büyük düğme "Vazgeç / Oyuna dön"; altında "Yine de baştan başla". Kural 1.27'deki gibi.
+- **Kaybettin.** Tek cümle ve Ada; "Tekrar dene / Bölüm N", altında Bölümler (günlükte Takvim, etkinlikte Etkinlik), Ana sayfa, Ayrıntı. Sayılar (puan, ürünler, müşteri, hamle, boşa giden top, seri, can, kazanılanlar) Ayrıntı kâğıdında; hiçbiri kalkmadı. Kazandın ekranı bu bölümde değişmedi.
+- **Renkler.** Yalnız "aydınlık krem" takımı. Yeni renkler `src/stil.css`'te `--m-…` değişkenlerinde; başka takım sonra eklenebilir. Renk seçme ekranı yok. Kırmızı ve kiremit üstünde yazı beyaz.
+- **Telefonun geri tuşu** her yeni ekranda bir adım geri gider (Ayrıntı → Kaybettin, alt sayfa → Ayarlar → Mola, soru → Mola).
+- **Yeni kısa yazılar aday** (üç dilde; Kemal görür): Mola, Devam et, Baştan, Ana sayfa, Günlük, Baştan mı?, Oyuna dön, Yine de baştan başla, Tekrar dene, Bir daha deneyelim, Ayrıntı, Tekrar oyna, "N. gün ödülü: …", "+N altın", "1 can gider, N canın kalır.", "Sınırsız canın var, can gitmez.", "Galibiyet serisi sıfırlanır.", "Etkinlik …".
+- **Eksik görseller** (çizimdeki resimler örnekti, oyuna konmadı): ana ekranın gün batımı manzarası (şimdi 5 Kasım kararındaki desenli mor zemin), Ada'nın yanındaki dondurma kulesi (şimdi yok; Ada'nın elindeki külah ve logonun külahı duruyor), Mağaza'daki tema resimleri (şimdi oyunun küçük tema simgeleri).
+- **Denetimler.** `araclar/ekran-denetimi.cjs` yeni ekranları da ölçer (yeni durumlar, 320x568 ve 430x932 boyları); `hata-denetimi`, `telefon-denetimi` ve emülatör denemesinin giriş yazıları yeni ekrana göre güncellendi, aradıkları şart aynı. Gerçek telefonda ve emülatörde denenmedi.
+
 ### 1.27 Sürüm 1.0.5: açılış, Baştan Başla sorusu, Günlük Ödül günde bir kez (Kemal, 26 ve 29 Aralık 2026; öneri, `ajans/1-0-5-duzeltmeler`)
 
 Can, ödül, fiyat ve süreler aynı. Sürüm **1.0.5 (versionCode 6)**.
