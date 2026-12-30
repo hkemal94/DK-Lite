@@ -353,6 +353,14 @@ function taklit({ kayit, secenek }) {
         await p.context().close();
       }
     }
+    // 3d. Ayarlar'daki "Web'de iPhone (Safari) titreşimi desteklemez." notu yalnız web'de; Android paketinde çıkmaz (2.0.0).
+    for (const web of [false, true]) {
+      const p = await ac({ web });
+      await dokun(p, '#ayarlar-ac', 500);
+      const yazi = await p.locator('.ayarlar').innerText();
+      bekle(yazi.includes('Titreşim') && yazi.includes('Safari') === web, web ? "web'de Safari titreşim notu yok" : 'Android paketinde Safari titreşim notu görünüyor');
+      await p.context().close();
+    }
     {
       const p = await ac({ web: true, k: canYok });
       await p.evaluate(() => window.dkLite.magazaAc());
