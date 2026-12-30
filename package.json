@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "denetimler": "node araclar/ayar-denetimi.mjs && node araclar/etiket-denetimi.mjs && node araclar/ceviri-denetimi.mjs && node araclar/isaret-denetimi.mjs && node araclar/reklam-kurali-denetimi.mjs && node araclar/muzik-denetimi.mjs && node araclar/android/gunluk-denetimi.mjs && node araclar/android/reklam-ekrani-denetimi.mjs && node araclar/hukuki-sayfalari.mjs --denetle && tsc --noEmit",
+    "denetimler": "node araclar/ayar-denetimi.mjs && node araclar/etiket-denetimi.mjs && node araclar/ceviri-denetimi.mjs && node araclar/isaret-denetimi.mjs && node araclar/reklam-kurali-denetimi.mjs && node araclar/muzik-denetimi.mjs && node araclar/android/gunluk-denetimi.mjs && node araclar/android/reklam-ekrani-denetimi.mjs && node araclar/hukuki-sayfalari.mjs --denetle && node araclar/dizilim-denetimi.mjs && node araclar/kayit-gecisi-denetimi.mjs && tsc --noEmit",
     "build": "npm run denetimler && vite build && node araclar/paket-denetimi.mjs && node araclar/reklam-denetimi.mjs web",
     "build:magaza": "npm run denetimler && vite build --mode magaza && node araclar/paket-denetimi.mjs && node araclar/deneme-denetimi.mjs && node araclar/reklam-denetimi.mjs magaza",
     "ayar-denetimi": "node araclar/ayar-denetimi.mjs",
+    "dizilim-denetimi": "node araclar/dizilim-denetimi.mjs",
+    "kayit-gecisi-denetimi": "node araclar/kayit-gecisi-denetimi.mjs",
     "etiket-denetimi": "node araclar/etiket-denetimi.mjs",
     "preview": "vite preview --host",
     "ceviri-denetimi": "node araclar/ceviri-denetimi.mjs",

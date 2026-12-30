@@ -1158,7 +1158,6 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
     0 0 0 rgba(90, 58, 34, 0.35);
 }
 
-
 /* ======================================================================
    Tüm arayüz güncellemesi (5 Kasım 2026; docs/arayuz-dili.md).
    Kemal: "Sadece butonlar için değil tüm arayüz için bir güncelleme bekliyordum";
@@ -1626,7 +1625,6 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
 .bolum-kutu-rozet img { width: 22px; height: 22px; object-fit: contain; }
 .bolum-kutu.kilitli .bolum-kutu-rozet { background: var(--sari); }
 
-
 /* ---------- Can ve sandık (5 Kasım 2026) ---------- */
 /* Can göstergesi: kalbin içinde sayı; büyük olanında yanında süre ("Dolu" ya da 12:34). */
 .can-gosterge {
@@ -1715,7 +1713,6 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
   100% { transform: translateY(0) scale(1); opacity: 1; }
 }
 .fis-satir.can-satir .fis-sag { font-weight: 700; }
-
 
 /* ---------- Kemal'in geri bildirimi (5 Kasım 2026 akşamı) ----------
    "Butonlarda yazının üzerindeki beyaz, üst tarafındaki beyaz line'ı beğenmedim":
@@ -2379,58 +2376,8 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 #birak-onay .son-dugmeler .dugme { min-width: 0; flex: 1; }
 
 /* ---------- Mahalle kilidi (Kemal, 6 Kasım) ---------- */
-.sonraki-kutu { position: relative; display: inline-flex; flex-direction: column; align-items: center; }
+
 .sayfa-ok { position: relative; }
-.ok-kilit { display: none; }
-.sayfa-ok.kilitli-ok { background: #8a7a9c; }
-.sayfa-ok.kilitli-ok .geri-ok { opacity: 0.45; }
-.sayfa-ok.kilitli-ok .ok-kilit {
-  display: flex;
-  position: absolute;
-  right: -8px;
-  top: -8px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #ffc83d;
-  border: 2px solid var(--hat);
-  align-items: center;
-  justify-content: center;
-  color: var(--hat);
-}
-.ok-kilit svg { width: 13px; height: 13px; }
-.ok-sayac {
-  position: absolute;
-  top: 100%;
-  margin-top: 2px;
-  white-space: nowrap;
-  font-size: 12px;
-  font-weight: 800;
-  color: #ffd23f;
-  text-shadow: 0 1px 0 var(--mor);
-}
-.ok-sayac[hidden] { display: none; }
-.mahalle-kilit-simge { display: flex; justify-content: center; }
-.mahalle-kilit-simge svg { width: 64px; height: 64px; filter: drop-shadow(0 3px 0 rgba(40, 14, 60, 0.35)); }
-.mahalle-cubuk { position: relative; height: 26px; border-radius: 99px; background: #eadcc4; border: 2px solid var(--hat); overflow: hidden; }
-.mahalle-cubuk-dolu { position: absolute; inset: 0 auto 0 0; background: linear-gradient(#ffd96a, #f2b616); }
-.mahalle-cubuk span { position: relative; display: block; text-align: center; line-height: 22px; font-weight: 800; color: var(--mor); }
-.mahalle-not { text-align: center; line-height: 1.35; font-size: 13px; }
-.mahalle-bolumler { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
-.mahalle-bolum {
-  border-radius: 12px;
-  border: 2px solid var(--hat);
-  background: #fff;
-  box-shadow: 0 3px 0 #d8c39f;
-  padding: 4px 0 5px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  cursor: pointer;
-  font: inherit;
-}
-.mahalle-bolum b { font-size: 17px; color: var(--mor); }
-.mahalle-bolum span { font-size: 10px; color: #e2a400; letter-spacing: -1px; }
 
 /* Işık haleleri pencerenin başlığına taşmaz (Kemal, 6 Kasım: "Sarı hale üstteki yazıya geliyor"):
    hale kenarlara doğru tamamen silinir, sahnesinin içinde kalacak boyda; başlık her zaman üstte. */
@@ -2445,10 +2392,9 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 .pencere-baslik { z-index: 10; }
 .odul-kutu > *:not(.pencere-baslik):not(.kapat-x):not(.sonuc-ev) { position: relative; }
 /* Ekran denetiminin bulduğu sorunlar (6 Kasım) */
-.sonraki-kutu { flex-direction: row; gap: 6px; }
-.ok-sayac { position: static; margin: 0; }
+
 .sayfa-alt { gap: 14px; }
-.mahalle-sonraki { text-align: center; font-size: 17px; margin-top: -6px; }
+
 /* Her ekranda aynı ölçü: pencerelerin eni tablette de telefondaki kadar; büyük başlık köşedeki düğmeye biniyordu
    (geniş telefon 23 Aralık 2026, tablet 24 Aralık 2026; tasarım belgesi 1.23). */
 .pencere-baslik { padding-left: 20px; padding-right: 20px; font-size: 20px; }
@@ -2486,7 +2432,6 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 
 /* Lokasyon 6–10 (9 Kasım; renkleri ekip seçti): lacivert, hardal, mercan, lavanta, çam yeşili */
 /* Lokasyon 11–13 (Kemal, 9 Kasım: "3 lokasyon daha"); renkleri ekip seçti: turkuaz, bordo, tarçın. */
-
 
 /* ---------- Arka plan temaları (mağaza; Kemal, 9 Kasım) ---------- */
 #kok[data-tema="gece"] .manzara.desenli {
@@ -2532,19 +2477,6 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 .rozet-odul-not svg, .para-satiri svg { width: 24px; height: 24px; }
 .para-satiri { margin-top: -6px; font-size: 17px; }
 .sonuc-bilgi .para-satir .sonuc-sag { color: #d98a00; }
-.kart-izgara { grid-template-columns: repeat(3, 1fr); width: 100%; }
-.kartpostal { position: relative; height: 104px; border-radius: 12px; border: 3px solid var(--hat); overflow: hidden; display: flex; align-items: flex-end; padding: 6px 8px; box-shadow: 0 3px 0 rgba(40, 14, 60, 0.3); background: #8a4cbc; }
-.kartpostal.kapali { background: #e9dcc6; align-items: center; justify-content: center; }
-.kartpostal.kapali span { font-size: 30px; font-weight: 800; color: #b9a3d6; }
-.kartpostal-ad { position: relative; z-index: 2; color: #fff; font-weight: 800; font-size: 14px; text-shadow: 0 2px 0 rgba(40, 14, 60, 0.6); }
-.kartpostal-urun { position: absolute; right: 6px; top: 6px; width: 46px; height: 46px; }
-.kartpostal-urun img { width: 100%; height: 100%; object-fit: contain; }
-.kartpostal-bas { position: absolute; right: 50px; bottom: -6px; width: 44px; }
-
-
-
-
-
 
 .magaza-para { align-self: center; margin-top: -4px; display: flex; align-items: center; gap: 6px; }
 /* Ödüllü reklam (tasarım belgesi 0.81): paranın yanındaki küçük "+25" düğmesi. */
@@ -2620,17 +2552,6 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 
 /* Lokasyon kartları (Kemal, 9 Kasım: 3'erli, ekrana sığsın; "Lokasyon kartı + ödül"): üstte o lokasyonda
    kazanılan ürünler, ortada ad, altta yıldız. Bütün yıldızlar toplanınca altın çerçeve ve parıltı. */
-.kartpostal:not(.kapali) { flex-direction: column; align-items: center; justify-content: space-between; padding: 6px 4px 5px; gap: 2px; }
-.kartpostal-urunler { position: relative; z-index: 2; display: flex; justify-content: center; gap: 1px; height: 30px; }
-.kartpostal-urunler .kartpostal-urun { position: static; width: 27px; height: 30px; }
-.kartpostal-ad { text-align: center; line-height: 1.1; font-size: 13px; max-width: 100%; overflow-wrap: anywhere; }
-.kartpostal-yildiz { position: relative; z-index: 2; font-size: 11.5px; font-weight: 800; color: #fff; background: rgba(40, 14, 60, 0.35); border-radius: 99px; padding: 1px 7px; white-space: nowrap; }
-.kartpostal.altin { border-color: #b8860b; box-shadow: 0 0 0 2px #ffd23f, 0 3px 0 rgba(40, 14, 60, 0.3); }
-.kartpostal.altin .kartpostal-yildiz { background: #ffd23f; color: #5a3a22; }
-.kartpostal.altin::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.45) 45%, transparent 60%); pointer-events: none; }
-.kart-buyuk { width: 140px; height: 150px; position: relative; animation: odul-zipla 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) 0.25s backwards; }
-.kart-buyuk .kartpostal-urunler { height: 46px; } .kart-buyuk .kartpostal-urunler .kartpostal-urun { width: 40px; height: 46px; }
-.kart-buyuk .kartpostal-ad { font-size: 17px; } .kart-buyuk .kartpostal-yildiz { font-size: 13px; }
 
 /* Kış teması (Kemal, 9 Kasım; seçim "Kış"): buz mavisi zemin, kar taneleri (çizimi src/karTanesi.ts). */
 #kok[data-tema="kis"] .manzara.desenli {
@@ -2645,9 +2566,6 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 /* Albüm → Kartlar (14 Aralık 2026: ızgara alttan kesiliyordu): kartın boyu ekranın boyuna göre; 20 kart
    (7 sıra) boyu yeten telefonda (390×844) kaydırmadan sığar. Küçük telefonda kart 74 px'in altına inmez, ızgara
    kayar; alt kenar hafifçe solar (kesik görünmesin, aşağıda devamı olduğu anlaşılsın). */
-.kart-izgara .kartpostal { height: clamp(74px, calc((100dvh - var(--guvenli-ust) - var(--guvenli-alt) - 280px) / 7), 90px); min-height: 0; }
-.kart-izgara.kayiyor { -webkit-mask-image: linear-gradient(#000 calc(100% - 22px), transparent); mask-image: linear-gradient(#000 calc(100% - 22px), transparent); padding-bottom: 20px; }
-.kart-buyuk.kartpostal { height: 150px; }
 
 /* ---------- Dolu ama derli toplu (Kemal, 9 Kasım: "Ekranlarda boşluk kalmaması ve dolu olması benim
    için önemli"; sonra "bu kadar altlara kadar yayılmak zorunda değil, kompakt olsun her şey").
@@ -2676,21 +2594,11 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 .tema-ornek[data-tema="deniz"] { --tema-simge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f2a516'%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Cpath d='M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5M4.6 4.6l2.5 2.5M16.9 16.9l2.5 2.5M4.6 19.4l2.5-2.5M16.9 7.1l2.5-2.5' stroke='%23f2a516' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"); }
 .tema-ornek[data-tema="pamuk-seker"] { --tema-simge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e8619f'%3E%3Cellipse cx='12' cy='12' rx='5.5' ry='4.5'/%3E%3Cpath d='M6.6 12 2 8.5v7zM17.4 12 22 8.5v7z'/%3E%3C/svg%3E"); }
 .tema-ornek[data-tema="kis"] { --tema-simge: var(--kar-simge); }
-.kartpostal.kapali[data-durak] { background: #e9dcc6; }
-@media (max-height: 700px) { .kart-izgara .kartpostal { height: 74px; min-height: 74px; padding-top: 4px; padding-bottom: 4px; } .kart-izgara .kartpostal-urunler { height: 24px; } .kart-izgara .kartpostal-urunler .kartpostal-urun { width: 22px; height: 24px; } .kart-izgara { gap: 6px; } }
+
 /* Uzun lokasyon adları (1 Aralık 2026; ör. "Liman İdare Binası"): albümde iki satıra kırılan ad yıldız
    etiketini kırpmasın. Yalnız yazı biraz küçüldü; küçük telefonda ürün simgeleri de biraz alçaldı. */
-.kart-izgara .kartpostal:not(.kapali) { gap: 1px; }
-.kart-izgara .kartpostal-ad { font-size: 11.5px; line-height: 1.02; text-wrap: balance; }
-@media (max-height: 700px) { .kart-izgara .kartpostal-urunler { height: 20px; } .kart-izgara .kartpostal-urunler .kartpostal-urun { width: 19px; height: 20px; } .kart-izgara .kartpostal-ad { font-size: 11px; line-height: 1; } .kart-izgara .kartpostal-yildiz { font-size: 10.5px; padding: 0 6px; } }
+
 /* Kart kısaldıkça içindekiler de küçülür (küçük telefondaki gibi; aşağıdaki max-height: 700px kuralları). */
-.kart-izgara .kartpostal { container: kart / size; }
-@container kart (max-height: 86px) {
-  .kart-izgara .kartpostal-urunler { height: 20px; }
-  .kart-izgara .kartpostal-urunler .kartpostal-urun { width: 19px; height: 20px; }
-  .kart-izgara .kartpostal-ad { font-size: 11px; line-height: 1; }
-  .kart-izgara .kartpostal-yildiz { font-size: 10.5px; padding: 0 6px; }
-}
 
 /* Lokasyon zemini ve kart rengi ayar dosyasından (--durak; KKM panelinden değişir). Açık ve koyu tonlar
    ana renkten türetilir; lokasyonun resmi varsa (--durak-resim) zemine o konur. */
@@ -2701,7 +2609,6 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
   background-position: center top, center;
 }
 .harita-kutu.kutulu.resimli { background-image: var(--durak-resim); background-size: cover; background-position: center; }
-.kartpostal:not(.kapali) { background: var(--durak, #8a4cbc); }
 
 /* ---------- Sonsuz bölümler (tasarım belgesi 0.50; 16 Kasım 2026) ----------
    Bölümler ekranında son lokasyondan sonraki sayfa: zemin aşamanın lokasyonu, ortada krem kart. */
@@ -2745,7 +2652,6 @@ button.album-rozet { font: inherit; cursor: pointer; padding: 8px 2px; }
 .sonsuz-serit { display: flex; justify-content: center; align-items: center; gap: 5px; flex-wrap: wrap; }
 .sonsuz-nokta { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--hat); opacity: 0.55; }
 .sonsuz-nokta.simdiki { width: 22px; height: 22px; opacity: 1; box-shadow: 0 0 0 3px var(--sari); }
-.sonsuz-sonraki { text-align: center; font-size: 13px; font-weight: 700; margin-top: -4px; }
 
 /* Üç çeşit isteyen müşterinin tanıtımı (Kemal, 30 Kasım 2026); adı [Kemal], yer tutucu soluk ve küçük. */
 .tanitim-uc { padding: 8px 12px; gap: 8px; }
@@ -3353,7 +3259,7 @@ button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
 .sonuc-uc.tutmadi { background: #f8dcd8; color: #a92e28; }
 .sonuc-puan.uc-yildizli { flex-wrap: wrap; row-gap: 2px; }
 .sonuc-puan.uc-yildizli .sonuc-uc { min-width: 0; }
-/* Sınırın hemen altında "seri puanı dahil" (Kemal, 22 Aralık 2026; tasarım belgesi 0.99). */
+/* Sınırın hemen altında "seri puanı hariç {0}" (Kemal, 30 Aralık 2026; tasarım belgesi 1.30). */
 .sonuc-uc-grup { display: flex; flex-direction: column; align-items: center; gap: 1px; align-self: center; min-width: 0; }
 .sonuc-uc-not { font-size: 11px; font-weight: 600; line-height: 1.25; color: #6b4a2a; text-align: center; }
 .yazi-buyuk .sonuc-uc-not { font-size: 12.5px; }

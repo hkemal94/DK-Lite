@@ -20,19 +20,20 @@ Bu belge panelin düzenleyeceği dosyayı anlatır. Panelin kendisi KKM deposund
 ## Alanlar
 
 ### `bolumSayisi`
-Toplam bölüm (0. bölüm hariç). Şu an 600. Lokasyon sayısı × lokasyondaki bölümden fazla olamaz.
+Toplam bölüm (0. bölüm hariç). Şu an 1200 (30 Aralık 2026; tasarım belgesi 1.28; önce 600). 0–600'ün dizilimi kilitlidir:
+bu sayıyı ya da başka bir ayarı değiştirmek o bölümleri değiştirirse derleme durur (`araclar/dizilim-denetimi.mjs`).
 
 ### `lokasyon`
 - `bolumSayisi`: bir lokasyonda kaç bölüm (30).
-- `acmaYildizi`: her lokasyon için gereken yıldız (75). m. lokasyon toplam `m × acmaYildizi` yıldızla açılır.
-  Bir lokasyondaki en çok yıldızdan (bölüm × 3) büyük olamaz.
-- `liste`: sırayla lokasyonlar. Her biri:
-  - `ad`: görünen ad (adlar Kemal'in). "Lokasyon 11" gibi adlar İngilizcede "Location 11" olur; yer adları çevrilmez.
+- `acmaYildizi` alanı kalktı (30 Aralık 2026; 1.28): yıldız kilidi yok, bölümü geçen ilerler.
+- `liste`: 30 bölümlük sayfaların zemin renkleri, sırayla; biterse baştan döner (601–1200 aynı 20 rengin ikinci turu).
+  Yer adları ve lokasyon kartları 30 Aralık 2026'da oyundan kalktı; `ad` ekranda görünmez, rengin iç notudur. Her biri:
+  - `ad`: eskiden görünen ad (adlar Kemal'in). "Lokasyon 11" gibi adlar İngilizcede "Location 11" olur; yer adları çevrilmez.
     Onaylı adlar (Kemal, 1 Aralık 2026; tasarım belgesi 0.53): 6 Kuzey Plajı, 7 Kemsköy Caddesi, 8 Deniz Feneri,
     9 Dirlik Stadı, 10 Merkez Pazarı, 11 Liman İdare Binası, 12 Sahil Yolu, 13 Sahil Merdiveni, 14 Güney Burnu,
     15 Düzada İlkokulu (oyunda 5 Aralık 2026; rengi `#56708a` onaylı), 16 Küçükçetmi Çiftliği (oyunda 5 Aralık 2026; rengi `#6f7d33` onaylı), 17 Ada Tepesi (oyunda 5 Aralık 2026; rengi `#8c5a2b` onaylı).
     18–20 (Kemal, 5 Aralık 2026; tasarım belgesi 0.60): 18 Liman Balık Hali (oyunda; rengi `#1d6f6a` onaylı), 19 Kuzey Sırtı (oyunda; rengi `#6b7f99` onaylı), 20 Sade Meze (oyunda; rengi `#7a2f3f` onaylı; 22 Aralık 2026'ya kadar "Sade Meyhane", 1.04).
-  - `renk`: `#rrggbb`. Bölümler ekranının zemini ve albümdeki kartın rengi; açık ve koyu tonlar oyunda türetilir.
+  - `renk`: `#rrggbb`. Bölümler ekranının zemini; açık ve koyu tonlar oyunda türetilir.
   - `resim` (isteğe bağlı): zemine konacak resim, `public/` altındaki yol (ör. `gorseller/lokasyon/liman.webp`).
     Resim dosyası depoda olmalı; panel resmi yüklüyorsa aynı PR'a koyar.
 
@@ -59,7 +60,7 @@ Sırayla `{ "urun": id, "bolum": n }`. Ürün, `bolum` ilk kez kazanılınca aç
 
 ### `para`
 `yildiz` (yeni yıldız başına), `sandik` ([en az, en çok]), `gunluk`, `gunluk7` (7. gün ayrıca), `kart`
-(lokasyon kartı açılınca). Hepsi onaylı (Kemal, 7 Aralık 2026).
+(30 bölümlük dilim bitince; adı lokasyon kartından kaldı, kart kalktı, para sürer: Kemal, 30 Aralık 2026). Hepsi onaylı (Kemal, 7 Aralık 2026).
 
 ### `magaza`
 - `yardimciFiyati`, `canFiyati`, `temaFiyati`, `kostumFiyati`: pozitif tam sayı.

@@ -8,7 +8,7 @@ Kemal telefonunda denedi, sorun yok. Play 28 Aralık'ta 12 testçiyle kesintisiz
 1.0.4'ün lansman öncesi raporu 28 Aralık'ta henüz çıkmamıştı, Kol yeniden bakıyor. 1.0.1 ve 1.0.2 açılışta çöktüğü için ilk günlerin
 kullanımı az görünebilir, başvuru kayabilir.
 
-**Sıradaki: 1.0.5 (6), hazırlanıyor, hedef 2 Ocak 2027.** İmzalı paket henüz yok. Üç dilde yeni giriş, oyun ve Mağaza görüntüleri Play'de taslakta;
+**Sıradaki: 1.1.0 (7), hazırlanıyor, hedef 2 Ocak 2027** (1.0.5'in üç düzeltmesi içinde). İmzalı paket henüz yok. Üç dilde yeni giriş, oyun ve Mağaza görüntüleri Play'de taslakta;
 1.0.5 ile birlikte incelemeye gider.
 
 **Sürüm numarası:** Google Play aynı sürüm kodunu iki kez kabul etmez. Test sürerken en az üç güncelleme çıkar (Kemal, 24 Aralık): 1.0.3 ve
@@ -60,7 +60,7 @@ Her sürümde bu sırayla. Adımın ayrıntısı bağlantıda; burada yeniden ya
 
 ## Sıradaki paketi yüklemek (Kol; sürüm numarası yükselten PR birleşince, bu sırayla)
 
-Aşağıda **YENİ** = sıradaki sürüm; şimdi **1.0.5 (6)**. Kemal "yükle" demeden başlanmaz.
+Aşağıda **YENİ** = sıradaki sürüm; şimdi **1.1.0 (7)** (1.0.5'in üç düzeltmesi de içinde). Kemal "yükle" demeden başlanmaz.
 
 1. **AdMob → test modu: YENİ sürümü EKLE** (öncekiler listede kalır). Paket yüklenmeden önce yapılır; yoksa testçiler gerçek reklam görür.
 2. GitHub → Actions → **"Android paketi"** → Run workflow → `main`. Önce paketi Android 13, 14, 15 ve 16 emülatöründe dener (açılış, geri tuşu, uçak modu,
@@ -73,6 +73,30 @@ Aşağıda **YENİ** = sıradaki sürüm; şimdi **1.0.5 (6)**. Kemal "yükle" d
 7. Yüklemeden birkaç saat sonra: Play Console → **Lansman öncesi rapor** (gerçek cihazlar) ve **Kilitlenmeler ve ANR'ler**'e bak.
 
 **Kanalı DURAKLATMA, testçi listesine dokunma:** 14 günün kesintisiz sayımı bozulabilir.
+
+**1.1.0'ın sürüm notu: TASLAK, Kemal onaylamadı** ("yenilikler" alanı; üç dil, dil başına en çok 500 harf). 1.0.5 ayrı yüklenmediyse
+altındaki 1.0.5 notunun üç satırı da buna eklenir.
+
+```
+<tr-TR>
+• Bölüm sayısı 1200 oldu: 601–1200 yeni.
+• 10 yeni ürün hediye olarak geliyor.
+• Yıldız kilidi kalktı: bölümü geçen ilerler.
+• Ödüllü reklamlar daha güvenilir yüklenir.
+</tr-TR>
+<en-US>
+• Now 1200 levels: 601–1200 are new.
+• 10 new products arrive as gifts.
+• The star lock is gone: clear a level and move on.
+• Rewarded ads load more reliably.
+</en-US>
+<pt-BR>
+• Agora são 1200 fases: 601–1200 são novas.
+• 10 novos produtos chegam como presente.
+• A trava de estrelas acabou: passou de fase, avançou.
+• Os anúncios com recompensa carregam de forma mais confiável.
+</pt-BR>
+```
 
 **1.0.5'in sürüm notu** ("yenilikler" alanı; üç dil, dil başına en çok 500 harf):
 

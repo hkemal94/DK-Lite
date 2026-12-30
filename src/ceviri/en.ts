@@ -72,7 +72,7 @@ export const EN: Record<string, string> = {
   'Giden müşteri yok': 'No customers lost',
   '3 yıldız için {0}: tuttu': 'For 3 stars {0}: met',
   '3 yıldız için {0}: tutmadı': 'For 3 stars {0}: not met',
-  'seri puanı dahil': 'includes streak points',
+  'seri puanı hariç {0}': '{0} without streak points',
   'Galibiyet serisi': 'Win streak',
   '−1 (kalan {0})': '−1 ({0} left)',
   'gitmedi (sınırsız)': 'not lost (unlimited)',
@@ -134,14 +134,9 @@ export const EN: Record<string, string> = {
   'Bölümü bırak?': 'Leave level?',
   'Bölüm yarıda kalır: 1 can gider ve galibiyet serisi sıfırlanır.': 'The level ends here: you lose 1 life and your win streak resets.',
   'Bölüm yarıda kalır. Sınırsız canın var, can gitmez; galibiyet serisi sıfırlanır.': 'The level ends here. You have unlimited lives, so no life is lost; your win streak resets.',
-  'Mahalle kilitli': 'Area locked',
-  'Sonraki mahalle: ?': 'Next area: ?',
-  '{0} yıldız daha topla. Yıldızı az olan bölümleri yeniden oyna:': 'Collect {0} more {0|star|stars}. Replay levels with few stars:',
-  'Lokasyon {0}': 'Location {0}',
   // Albüm, mağaza
   'Ürünler': 'Products',
   'Rozetler': 'Badges',
-  'Kartlar': 'Cards',
   // Pul koleksiyonu (Albüm → Pullar)
   'Pullar': 'Stamps',
   'Büyük pul': 'Big stamp',
@@ -228,6 +223,17 @@ export const EN: Record<string, string> = {
   'Çam balı': 'Pine honey',
   'Kola': 'Cola',
   'Keçi sütlü': "Goat's milk",
+  // 1200 bölümün 10 ürünü (Kemal, 30 Aralık 2026; tasarım belgesi 1.28).
+  'Karpuz': 'Watermelon',
+  'Milkshake': 'Milkshake',
+  'Trileçe': 'Tres leches',
+  'Nane çikolata': 'Mint chocolate',
+  'Krep': 'Crêpe',
+  'Meyveli buz': 'Fruit ice pop',
+  'Salep': 'Salep',
+  'Yaban mersini': 'Blueberry',
+  'Elmalı turta': 'Apple pie',
+  'Kâğıt helva': 'Wafer sandwich',
   'Sıcak tahin helvası': 'Warm tahini halva',
   // Yardımcılar
   'Bandı boşalt': 'Clear belt',
@@ -245,7 +251,6 @@ export const EN: Record<string, string> = {
   'Kış': 'Winter',
   'Kışlık': 'Winter outfit',
   'Yazlık': 'Summer outfit',
-  'Yeni kart!': 'New card!',
   'Alındı': 'Earned',
   'Kilitli': 'Locked',
   // Rozetler
@@ -264,7 +269,6 @@ export const EN: Record<string, string> = {
   // Sonsuz bölümler (tasarım belgesi 0.50; modun adı "Sürekli Mod", çalışma adı; Kemal, 17 Kasım)
   'Sürekli Mod': 'Endless Mode',
   'Aşama {0}': 'Stage {0}',
-  'Sonraki lokasyon: Aşama {0}': 'Next location: Stage {0}',
   'Seri puanı': 'Run score',
   '{0} · seri bitti': '{0} · run over',
   'En iyi seri': 'Best run',

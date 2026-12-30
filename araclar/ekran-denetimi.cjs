@@ -134,8 +134,13 @@ const DURUMLAR = [
   ['duraklat-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.bolumBaslat(1); o.duraklat()', 900],
   ['album', kayitKur({ acik: 25 }), 'o.albumAc()', 500],
   ['bolumler-liman', kayitKur({ acik: 31, yildiz: 2, kadar: 30 }), "o.listeAc('giris')", 600],
-  ['bolumler-ileri-kilit', kayitKur({ acik: 121, yildiz: 2, kadar: 120 }), "o.listeAc('giris')", 600],
-  ['mahalle-kilit', kayitKur({ acik: 31, yildiz: 2, kadar: 30 }), 'o.mahalleKilitPenceresi(1)', 500],
+  // Yıldız kilidi kalktı (Kemal, 30 Aralık 2026; tasarım belgesi 1.28): az yıldızla da sayfa açık, sonraki okta kilit yok.
+  ['bolumler-az-yildiz', kayitKur({ acik: 121, yildiz: 1, kadar: 120 }), "o.listeAc('giris')", 600],
+  ['bolumler-az-yildiz-sonraki-sayfa', kayitKur({ acik: 121, yildiz: 1, kadar: 120 }), "o.listeAc('giris'); document.querySelectorAll('.sayfa-ok')[1].click()", 700],
+  // Otuzluk ödülü: 30. bölüm bitince fişte sade "+150" (kart penceresi yok).
+  ['sonuc-otuzluk-odul', kayitKur({ acik: 30, kadar: 29 }), "o.bolumBaslat(30); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
+  // Kalkan "Bir lokasyonda bütün yıldızlar" rozeti yalnız kazanmış olanda görünür.
+  ['album-rozet-eski', { ...kayitKur({ acik: 40, kadar: 39 }), 'dk-lite-koleksiyon': JSON.stringify({ para: 640, rozetler: ['ilk-adim', 'lokasyon-tam'], kartlar: [0] }) }, "o.albumAc('rozet')", 500],
   ['oyun-1', kayitKur(), 'o.bolumBaslat(1)', 2500],
   ['oyun-23-coklu-istek', kayitKur({ acik: 23, kadar: 22 }), 'o.bolumBaslat(23)', 2500],
   ['oyun-91-aceleci', kayitKur({ acik: 91, kadar: 90 }), "o.bolumBaslat(91); document.querySelector('#tanitim .odul-tamam')?.click()", 4000],
@@ -144,8 +149,6 @@ const DURUMLAR = [
   ['bolumler-lokasyon-14', kayitKur({ acik: 391, yildiz: 3, kadar: 390 }), "o.listeAc('giris')", 600],
   ['tanitim-391', kayitKur({ acik: 391, kadar: 390 }), 'o.bolumBaslat(391)', 900],
   ['oyun-391-uc-cesit', kayitKur({ acik: 391, kadar: 390 }), "o.bolumBaslat(391); document.querySelector('#tanitim .odul-tamam')?.click()", 3000],
-  ['kart-odul-14', kayitKur({ acik: 420, kadar: 420 }), "o.odulSirasi([() => o.kartPenceresi(13)], false, o.kok)", 900],
-  ['album-kart-14', kayitKur({ acik: 420, kadar: 420 }), "o.albumAc('kart')", 500],
   // Uzun lokasyon adı (1 Aralık 2026): 11. lokasyon "Liman İdare Binası" kart penceresinde.
   ['bolumler-lokasyon-11', kayitKur({ acik: 301, yildiz: 3, kadar: 300 }), "o.listeAc('giris')", 600],
   ['bolumler-lokasyon-7', kayitKur({ acik: 181, yildiz: 3, kadar: 180 }), "o.listeAc('giris')", 600],
@@ -163,16 +166,12 @@ const DURUMLAR = [
   ['oyun-436-kilit-aciliyor', kayitKur({ acik: 436, kadar: 435 }), "o.bolumBaslat(436); document.querySelector('#tanitim .odul-tamam')?.click(); setTimeout(() => { o.bantTuru = 0.985; }, 2000)", 2450],
   ['yeni-urun-425', kayitKur({ acik: 425, kadar: 424 }), "o.bolumBaslat(425); o.bitir('kazandin')", 2500],
   ['oyun-426-kakaolu-sut', kayitKur({ acik: 426, kadar: 425 }), 'o.bolumBaslat(426)', 2500],
-  ['kart-odul-15', kayitKur({ acik: 450, kadar: 450 }), "o.odulSirasi([() => o.kartPenceresi(14)], false, o.kok)", 900],
-  ['album-kart-15', kayitKur({ acik: 450, kadar: 450 }), "o.albumAc('kart')", 500],
   // 16. lokasyon ve çabuk bozulan ürün (5 Aralık 2026; tasarım belgesi 0.57).
   ['bolumler-lokasyon-16', kayitKur({ acik: 451, yildiz: 3, kadar: 450 }), "o.listeAc('giris')", 600],
   ['tanitim-451', kayitKur({ acik: 451, kadar: 450 }), 'o.bolumBaslat(451)', 900],
   ['oyun-456-bozulan-bantta', kayitKur({ acik: 456, kadar: 455 }), "o.bolumBaslat(456); setTimeout(() => { const b = o.bolum.bozulanCesit; const s = o.sutunlar.findIndex((x) => x[x.length - 1] === b); if (s >= 0) o.gonder(s); }, 300)", 4000],
   ['oyun-456-bozulan-sutunda', kayitKur({ acik: 456, kadar: 455 }), "o.bolumBaslat(456); setTimeout(() => { const b = o.bolum.bozulanCesit; o.sutunlar.forEach((s, i) => { const j = s.length - 1; if (s[j] === b) o.ozel[i][j].yas = 1.2; }); }, 500)", 1500],
   ['yeni-urun-455', kayitKur({ acik: 455, kadar: 454 }), "o.bolumBaslat(455); o.bitir('kazandin')", 2500],
-  ['kart-odul-16', kayitKur({ acik: 510, kadar: 510 }), "o.odulSirasi([() => o.kartPenceresi(15)], false, o.kok)", 900],
-  ['album-kart-16', kayitKur({ acik: 510, kadar: 510 }), "o.albumAc('kart')", 500],
   // 17. lokasyon Ada Tepesi: yeni öğe yok, üçünün birlikteliği (5 Aralık 2026; tasarım belgesi 0.58).
   ['bolumler-lokasyon-17', kayitKur({ acik: 481, yildiz: 3, kadar: 480 }), "o.listeAc('giris')", 600],
   ['oyun-481-merakli-kilit', kayitKur({ acik: 481, kadar: 480 }), 'o.bolumBaslat(481)', 3000],
@@ -183,8 +182,6 @@ const DURUMLAR = [
   ['oyun-486-cam-bali', kayitKur({ acik: 486, kadar: 485 }), 'o.bolumBaslat(486)', 3000],
   ['oyun-510-final', kayitKur({ acik: 510, kadar: 509 }), 'o.bolumBaslat(510)', 3000],
   ['sonuc-510-kazandi', kayitKur({ acik: 510, kadar: 509 }), "o.bolumBaslat(510); o.bitir('kazandin')", 2500],
-  ['kart-odul-17', kayitKur({ acik: 510, kadar: 510 }), "o.odulSirasi([() => o.kartPenceresi(16)], false, o.kok)", 900],
-  ['album-kart-17', kayitKur({ acik: 510, kadar: 510 }), "o.albumAc('kart')", 500],
   // 18. lokasyon Liman Balık Hali ve yön değiştiren bant (5 Aralık 2026; tasarım belgesi 0.60).
   ['bolumler-lokasyon-18', kayitKur({ acik: 511, yildiz: 3, kadar: 510 }), "o.listeAc('giris')", 600],
   ['tanitim-511', kayitKur({ acik: 511, kadar: 510 }), 'o.bolumBaslat(511)', 900],
@@ -195,8 +192,6 @@ const DURUMLAR = [
   ['oyun-516-kola', kayitKur({ acik: 516, kadar: 515 }), 'o.bolumBaslat(516)', 3000],
   ['oyun-521-dort-oge', kayitKur({ acik: 521, kadar: 520 }), 'o.bolumBaslat(521)', 3000],
   ['oyun-540-final', kayitKur({ acik: 540, kadar: 539 }), 'o.bolumBaslat(540)', 3000],
-  ['kart-odul-18', kayitKur({ acik: 540, kadar: 540 }), "o.odulSirasi([() => o.kartPenceresi(17)], false, o.kok)", 900],
-  ['album-kart-18', kayitKur({ acik: 540, kadar: 540 }), "o.albumAc('kart')", 500],
   // 19. lokasyon Kuzey Sırtı ve bağlı sütunlar (5 Aralık 2026; tasarım belgesi 0.61).
   ['bolumler-lokasyon-19', kayitKur({ acik: 541, yildiz: 3, kadar: 540 }), "o.listeAc('giris')", 600],
   ['tanitim-541', kayitKur({ acik: 541, kadar: 540 }), 'o.bolumBaslat(541)', 900],
@@ -207,8 +202,6 @@ const DURUMLAR = [
   ['oyun-546-keci-sutlu', kayitKur({ acik: 546, kadar: 545 }), 'o.bolumBaslat(546)', 3000],
   ['oyun-551-dort-oge', kayitKur({ acik: 551, kadar: 550 }), 'o.bolumBaslat(551)', 3000],
   ['oyun-570-final', kayitKur({ acik: 570, kadar: 569 }), 'o.bolumBaslat(570)', 3000],
-  ['kart-odul-19', kayitKur({ acik: 570, kadar: 570 }), "o.odulSirasi([() => o.kartPenceresi(18)], false, o.kok)", 900],
-  ['album-kart-19', kayitKur({ acik: 570, kadar: 570 }), "o.albumAc('kart')", 500],
   // 20. lokasyon Sade Meze (22 Aralık 2026'ya kadar Sade Meyhane) ve sıralı sipariş (5 Aralık 2026; tasarım belgesi 0.62).
   ['bolumler-lokasyon-20', kayitKur({ acik: 571, yildiz: 3, kadar: 570 }), "o.listeAc('giris')", 600],
   ['tanitim-571', kayitKur({ acik: 571, kadar: 570 }), 'o.bolumBaslat(571)', 900],
@@ -232,7 +225,7 @@ const DURUMLAR = [
   ['oyun-571-giden-buyuk', { ...kayitKur({ acik: 571, kadar: 570 }), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.bolumBaslat(571); document.querySelector('#tanitim .odul-tamam')?.click(); setTimeout(() => { o.kacan = 2; o.sayaclariCiz(); }, 200)", 2500],
   ['oyun-gunluk-giden-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, `o.gunlukBaslat('${bugun()}'); setTimeout(() => { o.kacan = 1; o.sayaclariCiz(); }, 200)`, 2500],
   ['sonuc-yildizsiz', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, "o.bolumBaslat(4); o.kacan = 1; o.hamle = 999; o.puan = o.enYuksekPuan(); o.bitir('yildizsiz')", 1800],
-  // Fişte sınırın altında "seri puanı dahil" (Kemal, 22 Aralık 2026; tasarım belgesi 0.99).
+  // Fişte sınırın altında "seri puanı hariç {0}" (Kemal, 30 Aralık 2026; tasarım belgesi 1.30).
   ['sonuc-seri-notu', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, "o.bolumBaslat(4); o.seriPuani = 44; o.puan = o.enYuksekPuan() + 44; o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   ['sonuc-seri-notu-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, "o.bolumBaslat(4); o.seriPuani = 44; o.puan = o.enYuksekPuan() + 44; o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   ['sonuc-kazandi-giden', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, "o.bolumBaslat(4); o.kacan = 1; o.puan = o.enYuksekPuan(); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
@@ -251,9 +244,21 @@ const DURUMLAR = [
   ['sonuc-uc-yildiz-sonsuz-buyuk', { ...kayitKur({ acik: SON, kadar: SON }), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.sonsuzBaslat(); o.hamle = 120; o.bosaTop = 20; o.puan = o.enYuksekPuan(); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   ['sonuc-uc-yildiz-etkinlik-buyuk', tarihli('2026-12-10', { 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }), "o.etkinlikBaslat(1); o.hamle = 30; o.bosaTop = 4; o.kacan = 1; o.puan = o.enYuksekPuan(); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   ['sonuc-600-kazandi', kayitKur({ acik: 600, kadar: 599 }), "o.bolumBaslat(600); o.bitir('kazandin')", 2500],
-  ['kart-odul-20', kayitKur({ acik: 600, kadar: 600 }), "o.odulSirasi([() => o.kartPenceresi(19)], false, o.kok)", 900],
-  ['album-kart-20', kayitKur({ acik: 600, kadar: 600 }), "o.albumAc('kart')", 500],
-  ['kart-odul-11', kayitKur({ acik: 420, kadar: 420 }), "o.odulSirasi([() => o.kartPenceresi(10)], false, o.kok)", 900],
+  // 1200 bölüm (Kemal, 30 Aralık 2026; tasarım belgesi 1.28): 601'in sayfası (20 rengin ikinci turu), son sayfa, son bölüm
+  // ve bitişi ("Bütün bölümler bitti"; Sürekli Mod bundan sonra açılır). SON ayar dosyasından.
+  ['bolumler-601', kayitKur({ acik: 601, yildiz: 3, kadar: 600 }), "o.listeAc('giris')", 600],
+  ['bolumler-son-sayfa', kayitKur({ acik: SON - 15, yildiz: 2, kadar: SON - 16 }), "o.listeAc('giris')", 600],
+  ['oyun-601', kayitKur({ acik: 601, kadar: 600 }), 'o.bolumBaslat(601)', 3000],
+  // 1200 bölümün 10 ürünü (30 Aralık 2026; 1.28): en uzun adlı üçünün "Yeni ürün!" penceresi (Portekizcede Menta com
+  // chocolate, Picolé de frutas, Sanduíche de wafer), o bölümler oyunda, bölüm sonu fişinde ürün sayaçları.
+  ['tanitim-751-nane-cikolata', kayitKur({ acik: 751, kadar: 750 }), 'o.bolumBaslat(751)', 900],
+  ['tanitim-866-meyveli-buz', kayitKur({ acik: 866, kadar: 865 }), 'o.bolumBaslat(866)', 900],
+  ['tanitim-1156-kagit-helva', kayitKur({ acik: 1156, kadar: 1155 }), 'o.bolumBaslat(1156)', 900],
+  ['oyun-1156-kagit-helva', kayitKur({ acik: 1156, kadar: 1155 }), "o.bolumBaslat(1156); document.querySelector('#tanitim .odul-tamam')?.click()", 4000],
+  ['sonuc-1156-kazandi', kayitKur({ acik: 1156, kadar: 1155 }), "o.bolumBaslat(1156); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
+  ['sonuc-1155-yeni-urun', kayitKur({ acik: 1155, kadar: 1154 }), "o.bolumBaslat(1155); o.bitir('kazandin')", 2500],
+  ['oyun-son-bolum', kayitKur({ acik: SON, kadar: SON - 1 }), `o.bolumBaslat(${SON})`, 3000],
+  ['sonuc-son-bolum-kazandi', kayitKur({ acik: SON, kadar: SON - 1 }), `o.bolumBaslat(${SON}); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())`, 2500],
   // Ayarlar duraklatmadan (Kemal, 22 Aralık 2026; 1.07): aynı ekran, Dil satırı yok; kapanınca menü geri gelir.
   ['duraklat-ayarlar', kayitKur(), "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-ayarlar').click()", 900],
   ['duraklat-ayarlar-kapat', kayitKur(), "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-ayarlar').click(); document.querySelector('#ayarlar-kapat').click()", 900],
@@ -290,8 +295,6 @@ const DURUMLAR = [
   ['hamle-bitti-odul', { ...kayitKur({ acik: 12, kadar: 11 }), 'dk-lite-yardim': JSON.stringify({ adet: { 'bant-bosalt': 0, karistir: 1, 'sabir-durdur': 0, 'fazla-bant': 1, 'ek-sutun': 1, 'ek-hamle': 0 }, seri: 0, gunlukSira: 2, gunlukTarih: bugun() }) }, 'o.bolumBaslat(12); o.hamleBittiGoster()', 700],
   ['album-rozet', { ...kayitKur({ acik: 40, kadar: 39 }), 'dk-lite-koleksiyon': JSON.stringify({ para: 640, rozetler: ['ilk-adim', 'seri-5', 'urun-10'] }) }, "o.albumAc('rozet')", 500],
   ['rozet-bilgi', { ...kayitKur({ acik: 40, kadar: 39 }), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, "o.albumAc('rozet'); document.querySelector('[data-rozet=\"musteri-1000\"]').click()", 600],
-  ['album-kart', kayitKur({ acik: 70, kadar: 69 }), "o.albumAc('kart')", 500],
-  ['album-kart-altin', kayitKur({ acik: 100, yildiz: 3, kadar: 99 }), "o.albumAc('kart')", 500],
   // Pul koleksiyonu (tasarım belgesi 0.49): Albüm → Pullar. Pullar günlük bölümün yıldızlarından gelir (0.55).
   // Koleksiyon Ocak 2027'den başlar (Kemal, 7 Aralık 2026; 1.0): ikincisinde tarih 31 Aralık 2027 ve
   // 2027'nin son çeyreği tam (onaylı dört pul resimli).
@@ -320,7 +323,6 @@ const DURUMLAR = [
   ['pul-odul-buyuk-q3', tarihli('2027-09-30', { 'dk-lite-gunluk-bolum': JSON.stringify([...ayinGunleri(2027, 7), ...ayinGunleri(2027, 8), ...ayinGunleri(2027, 9, '2027-09-30')]) }, kayitKur()), "o.gunlukBaslat('2027-09-30'); o.bitir('kazandin')", 3000],
   ['pul-odul-buyuk', tarihli('2027-12-01', { 'dk-lite-gunluk-bolum': JSON.stringify([...ayinGunleri(2027, 10), ...ayinGunleri(2027, 11), ...ayinGunleri(2027, 12, '2027-12-01')]) }, kayitKur()), "o.gunlukBaslat('2027-12-01'); o.bitir('kazandin')", 3000],
   ['takvim-sonuctan', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, `o.gunlukBaslat('${bugun()}'); o.bitir('kacti'); document.querySelector('#son .son-dugmeler .dugme').click()`, 1800],
-  ['kart-odul', kayitKur({ acik: 40, kadar: 39 }), "o.odulSirasi([() => o.kartPenceresi(0)], false, o.kok)", 900],
   ['oyun-tema-kis', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ temalar: ['mor', 'kis'], tema: 'kis', kostumler: ['klasik', 'kislik'], kostum: 'kislik' }) }, 'o.bolumBaslat(1)', 2500],
   ['magaza-kostum-yeni', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 900, kostumler: ['klasik', 'yazlik'], kostum: 'yazlik' }) }, "o.magazaAc('kostum'); document.querySelector('#magaza .album-izgara').scrollTop = 999", 500],
   ['magaza-tema', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 640, temalar: ['mor', 'gece'], tema: 'gece' }) }, "o.magazaAc('tema')", 500],
@@ -452,7 +454,7 @@ function olc() {
   let kapsamlar = ortular.length ? [ortular[ortular.length - 1]] : [...document.querySelectorAll('.son:not(.gizli) .pencere, .harita-ekran:not(.gizli), .giris:not(.gizli)')].filter(gorunur);
   if (!kapsamlar.length) kapsamlar = [document.querySelector('.sahne')];
 
-  const SECICI = 'button, .giden-sayac, .pencere-baslik, .odul-ad, .odul-not, .son-baslik, .sonuc-bilgi > div, .sonuc-puan, .gunluk-gun, .album-urun, .mahalle-cubuk, .istek, .sutun, .yardim-dugme, .can-gosterge, .sayac, .bolum-no, .erime-dugme, .liste-baslik, .durak-ilerleme, .sayfa-yazi, .ok-sayac, .seri-afis, .sonuc-sag, .sonuc-puan-deger, .sonuc-uc, .uc-yildiz-kisa';
+  const SECICI = 'button, .giden-sayac, .pencere-baslik, .odul-ad, .odul-not, .son-baslik, .sonuc-bilgi > div, .sonuc-puan, .gunluk-gun, .album-urun, .istek, .sutun, .yardim-dugme, .can-gosterge, .sayac, .bolum-no, .erime-dugme, .liste-baslik, .durak-ilerleme, .sayfa-yazi, .ok-sayac, .seri-afis, .sonuc-sag, .sonuc-puan-deger, .sonuc-uc, .uc-yildiz-kisa';
   for (const kap of kapsamlar) {
     const els = [...kap.querySelectorAll(SECICI)].filter(gorunur);
     for (const el of els) {
@@ -487,20 +489,6 @@ function olc() {
         const w = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
         const h = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
         if (w > 2 && h > 2) sorunlar.push(`üst üste: ${ad(a)} ↔ ${ad(b)} (${Math.round(w)}x${Math.round(h)})`);
-      }
-    }
-    // Lokasyon kartı (1 Aralık 2026): ad, ürünler ve yıldız etiketi kartın içinde kalsın, birbirine binmesin
-    // (kart taşanı kestiği için yukarıdaki denetimler bunu görmüyordu).
-    for (const kart of [...kap.querySelectorAll('.kartpostal:not(.kapali)')].filter(gorunur)) {
-      const kr = kart.getBoundingClientRect();
-      const parcalar = ['.kartpostal-urunler', '.kartpostal-ad', '.kartpostal-yildiz'].map((s) => kart.querySelector(s)).filter(Boolean);
-      for (const p of parcalar) {
-        const r = p.getBoundingClientRect();
-        if (r.top < kr.top + 1 || r.bottom > kr.bottom - 1 || r.left < kr.left - 1 || r.right > kr.right + 1) sorunlar.push(`kartın dışına taşıyor: ${ad(p)} (${ad(kart)})`);
-      }
-      for (let i = 0; i + 1 < parcalar.length; i++) {
-        const ust = parcalar[i].getBoundingClientRect(), alt = parcalar[i + 1].getBoundingClientRect();
-        if (ust.bottom > alt.top + 1) sorunlar.push(`kartta üst üste: ${ad(parcalar[i])} ↔ ${ad(parcalar[i + 1])}`);
       }
     }
     // Işık halesi başlığa binmesin: hale görünen kısmı (daire) ile başlık kutusu.

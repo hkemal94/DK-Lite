@@ -32,7 +32,7 @@ güncellendi; eski dosya geçmiş olarak duruyor, **Play'e bu dosyadakiler giril
 | Reklam içeriyor mu | zorunlu | **Evet** (ödüllü, isteğe bağlı) | `play-console-beyanlari.md` → 3, B |
 | Uygulama içeriği beyanları | zorunlu | `BENIOKU.md` → 2. tablo, B sütunu | Hazır |
 | Ücretsiz / ücretli | — | Ücretsiz | Karar (8 Aralık) |
-| Paket (`.aab`) | zorunlu | `android-paketi.md` | 1.0.4 (5) kapalı testte yayında (28 Aralık); sıradaki 1.0.5 (6) |
+| Paket (`.aab`) | zorunlu | `android-paketi.md` | 1.0.4 (5) kapalı testte yayında (28 Aralık); sıradaki 1.1.0 (7) |
 | Sağlayıcı hakkında (tacir beyanı) | — | Play hesabındaki ad, adres, telefon görünür | Aşağıda not |
 
 Sınırlar ve biçimler Play Console Yardım'dan bilinen hâli; Kemal Play Console'da doğrulamalı.
@@ -59,10 +59,10 @@ Nasıl oynanır
 
 Oyunda neler var
 • Bölümler Düzada adasının farklı yerlerinde geçer. İlk bölüm kısa bir öğreticidir.
-• Lokasyonlar ilerledikçe yeni öğeler gelir: kilitli sütun, kilitli bant yeri, çabuk bozulan ürün, yön değiştiren bant, bağlı sütunlar, sırayla sipariş veren müşteri.
+• İlerledikçe yeni öğeler gelir: kilitli sütun, kilitli bant yeri, çabuk bozulan ürün, yön değiştiren bant, bağlı sütunlar, sırayla sipariş veren müşteri.
 • Her gün yeni bir Günlük Bölüm ve takvim; ayın günlerini tamamlayınca pul koleksiyonuna pul eklenir.
 • Numaralı bölümler bitince Sürekli Mod.
-• Albüm: açılan ürünler, rozetler, lokasyon kartları ve pullar.
+• Albüm: açılan ürünler, rozetler ve pullar.
 • Mağaza: oyunda kazanılan parayla temalar, dondurmacının kostümleri ve yardımcılar.
 • Aylara göre değişen tema ve özel günlerde kısa etkinlikler.
 • 5 can; eksilince her 15 dakikada 1 can dolar.
@@ -102,7 +102,7 @@ What's inside
 • New elements arrive as you go: locked columns, locked belt spots, fast-spoiling items, a belt that changes direction, linked columns and customers who order in sequence.
 • A new Daily Level every day with a calendar; completing a month adds a stamp to your collection.
 • Endless Mode once the numbered levels are done.
-• Album: unlocked products, badges, location cards and stamps.
+• Album: unlocked products, badges and stamps.
 • Shop: themes, outfits for the shop assistant and helpers, bought with coins earned in play.
 • A theme that changes with the month, and short events on special days.
 • 5 lives; when you lose some, 1 life refills every 15 minutes.
@@ -145,7 +145,7 @@ O que tem no jogo
 • Novos elementos aparecem conforme você avança: colunas bloqueadas, espaços bloqueados na esteira, itens que derretem rápido, esteira que muda de direção, colunas ligadas e clientes que pedem em ordem.
 • Uma Fase Diária nova todo dia, com calendário; completar um mês adiciona um selo à sua coleção.
 • Modo Infinito quando as fases numeradas acabam.
-• Álbum: produtos desbloqueados, emblemas, cartões dos locais e selos.
+• Álbum: produtos desbloqueados, emblemas e selos.
 • Loja: temas, roupas para a sorveteira e ajudas, comprados com moedas ganhas no jogo.
 • Um tema que muda com o mês e eventos curtos em datas especiais.
 • 5 vidas; quando você perde alguma, 1 vida recarrega a cada 15 minutos.
@@ -173,6 +173,7 @@ Bilgisayarla sayıldı (her harf, boşluk, işaret, "•" bir karakter).
 
 ## Metinde neyi değiştirdim, neden
 
+- **30 Aralık 2026 (öneri; tasarım belgesi 1.28; 1200 bölüm güncellemesi):** yer adları ve lokasyon kartları oyundan kalktığı için iki satır değişti, üç dilde: "Lokasyonlar ilerledikçe yeni öğeler gelir" → "İlerledikçe yeni öğeler gelir" (İngilizce ve Portekizcede "lokasyon" zaten yoktu, aynı kaldı); "Albüm: … lokasyon kartları …" satırından kartlar çıktı. **Play'e girilmedi:** güncelleme yayına çıkarken Kemal onaylar, Kol girer. `06-album.jpg` görüntüsü de (Albüm → Lokasyon kartları) o zaman yeniden çekilir; bu öneride çekilmedi.
 - **24 Aralık 2026 (Kemal; tasarım belgesi 1.19):** kısa açıklama, ilk cümle, ses ve internet satırları yenilendi. **Bölüm ve lokasyon
   sayısı hiçbir mağaza yazısında geçmez** ("600 bölüm olarak kalmayacak, yazılara girmesine gerek yok").
 
