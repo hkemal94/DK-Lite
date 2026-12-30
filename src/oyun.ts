@@ -1036,7 +1036,7 @@ export class Oyun {
         this.ayarlar.titresim = acik;
         kaydet();
         if (acik) titret('eslesme'); // açınca küçük bir örnek (sipariş titreşimi)
-      }, t("Web'de iPhone (Safari) titreşimi desteklemez.")),
+      }, TELEFONDA ? undefined : t("Web'de iPhone (Safari) titreşimi desteklemez.")),
     );
     const orta = document.createElement('div');
     orta.className = 'ayar-liste';
