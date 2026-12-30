@@ -12,4 +12,5 @@ export default {
   // Paketin içinde kurucusuyla durması gereken, uygulamanın kendi sınıfları (öbürlerini aab-denetimi kendisi bulur).
   siniflar: ['company.kems.dklite.MuzikBilgisiPlugin'],
   reklam: './reklam-akisi.mjs', // reklamsız oyunda null
+  reklamBirimi: 4, // paketin içinde olması gereken ayrı reklam birimi sayısı (aab-denetimi.mjs): yardımcı, para, can, ek hamle
 };

@@ -41,20 +41,34 @@ function taklit({ kayit, secenek }) {
         await bekle(g.onayGecikme);
         if (!g.internet) throw new Error('internet yok');
         // form: Avrupa'daki oyuncu; Google'ın formu cevap bekler.
+        if (g.form && g.izin !== undefined) return { status: 'OBTAINED', isConsentFormAvailable: true, canRequestAds: g.izin, privacyOptionsRequirementStatus: 'REQUIRED' };
         if (g.form) return { status: 'REQUIRED', isConsentFormAvailable: true, canRequestAds: false, privacyOptionsRequirementStatus: 'REQUIRED' };
         return { status: 'NOT_REQUIRED', isConsentFormAvailable: false, canRequestAds: true, privacyOptionsRequirementStatus: 'NOT_REQUIRED' };
       },
       showConsentForm: () => new Promise((r) => {
         g.formAcik = true;
-        g.formuCevapla = () => { g.formAcik = false; r({ status: 'OBTAINED', canRequestAds: true, privacyOptionsRequirementStatus: 'REQUIRED' }); };
+        // izin: Google'ın "reklam istenebilir" cevabı (false: reklam istenmez).
+        g.formuCevapla = (izin = true) => { g.formAcik = false; g.izin = izin; r({ status: 'OBTAINED', canRequestAds: izin, privacyOptionsRequirementStatus: 'REQUIRED' }); };
       }),
+      // Hakkında → Gizlilik seçenekleri: oyuncu seçimini değiştirir; sonra onay bilgisi yeniden sorulur.
+      showPrivacyOptionsForm: async () => { g.gizlilikFormu = (g.gizlilikFormu ?? 0) + 1; g.izin = g.yeniIzin ?? g.izin; },
       initialize: async () => {},
+      // Sırayla yükleme (30 Aralık 2026): aynı anda kaç istek yolda ve reklam ekrandayken istek geldi mi, sayılır.
       prepareRewardVideoAd: async (o) => { if (!g.internet) throw new Error('internet yok'); g.istek++; g.npa.push(o.npa);
+        if (g.acik) g.gosterimdeIstek = (g.gosterimdeIstek ?? 0) + 1;
         if (g.istek <= g.takili) return new Promise((r) => (g.gecGelen ??= []).push(r)); // cevap vermeyen istek
+        g.yolda = (g.yolda ?? 0) + 1;
+        g.enCokYolda = Math.max(g.enCokYolda ?? 0, g.yolda);
+        await bekle(30);
+        g.yolda--;
         return {}; },
       // Eklentinin yaptığı gibi (RewardedAdShowCallback.java): ödül kazanılınca cevap döner, reklam sonra kapanır.
       showRewardVideoAd: async () => {
         g.gosterim++;
+        // red: eklenti reklamı tablosunda bulamaz (yüklenirken kaybolmuş); reklam ekranı hiç açılmaz, haber gelmez.
+        if (g.reklam === 'red') throw new Error('No Reward Video Ad can be shown. It was not prepared or maybe it failed to be prepared.');
+        g.acik = true;
+        asilZaman(() => (g.acik = false), g.reklam === 'yarida' ? 400 : 1900);
         // Reklam ayrı bir ekran: oyunun ekranı durur ("pause"), sonra reklam görünür (Showed). reklam: 'ustte' ayrı ekran değil.
         g.kayip = /kayip|gec|ustte/.test(g.reklam);
         if (g.reklam !== 'ustte') g.haber('pause');
@@ -146,6 +160,26 @@ function taklit({ kayit, secenek }) {
       bekle(!(await varMi(p, '#hakkinda-gizlilik-secenekleri')), "Türkiye: Hakkında'da boş Gizlilik seçenekleri var");
       await p.context().close();
     }
+    // 1e. Avrupa, form "reklam istenemez" cevabıyla kapanırsa (30 Aralık 2026): reklam istenmez, ödül düğmesi yoktur, oyun takılmadan
+    // oynanır. Oyuncu Gizlilik seçenekleri'nden seçimini değiştirince reklamlar yüklenir, düğme gelir.
+    {
+      const p = await ac({ form: true, saatDilimi: 'Europe/Berlin' });
+      await basla(p);
+      await p.waitForFunction(() => window.TAKLIT.formAcik, null, { timeout: 4000 });
+      await p.evaluate(() => window.TAKLIT.formuCevapla(false));
+      await p.waitForTimeout(1500);
+      bekle((await p.evaluate(() => window.TAKLIT.istek)) === 0, 'ret: izin yokken reklam istendi');
+      bekle((await p.locator('.yardim-dugme.reklamli').count()) === 0, 'ret: izin yokken ödül düğmesi var');
+      bekle(await akiyor(p), 'ret: izin yokken oyun akmıyor');
+      await p.evaluate(() => window.dkLite.magazaAc());
+      bekle(!(await varMi(p, '#para-reklam')), "ret: izin yokken Mağaza'da reklam düğmesi var");
+      await p.evaluate(() => { document.querySelector('#magaza').remove(); window.TAKLIT.yeniIzin = true; window.dkLite.hakkindaAc(); });
+      await p.evaluate(() => document.querySelector('#hakkinda-gizlilik-secenekleri').click());
+      await p.waitForFunction(() => window.TAKLIT.istek >= 4 && !window.TAKLIT.yolda, null, { timeout: 8000 }).catch(() => {});
+      bekle((await p.evaluate(() => window.TAKLIT.gizlilikFormu)) === 1 && (await p.evaluate(() => window.TAKLIT.istek)) === 4, 'ret: seçim değişince reklamlar istenmedi');
+      bekle((await p.locator('.yardim-dugme.reklamli').count()) > 0, 'ret: seçim değişince ödül düğmesi gelmedi');
+      await p.context().close();
+    }
     // 1b. Yeni oyuncu: Nasıl oynanır, sonra giriş.
     {
       const p = await ac({ k: { 'dk-lite-yardim': kayit()['dk-lite-yardim'] } });
@@ -193,7 +227,8 @@ function taklit({ kayit, secenek }) {
       bekle((await dugme.count()) === 0, 'cevap vermeyen reklam isteğinde ödül düğmesi var');
       await p.waitForTimeout(1300);
       if (gec) await p.evaluate(() => window.TAKLIT.gecGelen.slice(0, 4).forEach((r) => r({})));
-      bekle(await dugme.waitFor({ timeout: 4000 }).then(() => true, () => false), gec ? 'geç gelen reklam kullanılmadı' : 'cevap vermeyen reklam isteği yeniden denenmedi');
+      // Reklamlar teker teker istenir (30 Aralık 2026): cevap vermeyen dört isteğin süresi sırayla dolar.
+      bekle(await dugme.waitFor({ timeout: 8000 }).then(() => true, () => false), gec ? 'geç gelen reklam kullanılmadı' : 'cevap vermeyen reklam isteği yeniden denenmedi');
       await p.context().close();
     }
     // 2. İnternetsiz açılış: oyun oynanır, ödül düğmesi görünmez; internet gelince görünür.
@@ -361,6 +396,73 @@ function taklit({ kayit, secenek }) {
       bekle(yazi.includes('Titreşim') && yazi.includes('Safari') === web, web ? "web'de Safari titreşim notu yok" : 'Android paketinde Safari titreşim notu görünüyor');
       await p.context().close();
     }
+    // 3f. DÖRT reklam yerinin her biri (30 Aralık 2026): ödül tam bir kez (düğmeye art arda iki kez basılsa da), yarıda kapanınca
+    // ve eklenti göstermeyi reddedince ödül yok, günün sayacı artmaz; reddedilince düğme "Reklam şu an yok." yazar, yerine hemen
+    // yenisi istenir, oyun takılmaz. Reklamlar teker teker yüklenir, reklam ekrandayken yüklenmez.
+    const ODULLER = { 'yardimci-reklam-izle': 'yardimci', 'para-reklam': 'para', 'can-reklam': 'can', 'hamle-reklam': 'ekHamle' };
+    for (const reklam of ['odul', 'yarida', 'red']) await Promise.all(PENCERELER.map(async ([id, k, is]) => {
+      const ad = `${id} (${reklam})`;
+      const tur = ODULLER[id];
+      const p = await ac({ reklam, k: k ?? kayit() });
+      const bolumde = id === 'yardimci-reklam-izle' || id === 'hamle-reklam';
+      if (bolumde) await basla(p);
+      const durum = () => p.evaluate((tur) => {
+        const L = (a) => JSON.parse(localStorage.getItem(a) ?? '{}');
+        return {
+          sayi: L('dk-lite-reklam').sayi?.[tur] ?? 0,
+          yardimci: Object.values(L('dk-lite-yardim').adet ?? {}).reduce((a, c) => a + c, 0) + [...(window.dkLite.kullanilan?.values() ?? [])].reduce((a, c) => a + c, 0),
+          para: Number([...document.querySelectorAll('.para-gosterge .para-sayi')].pop()?.textContent ?? NaN),
+          can: L('dk-lite-can').can ?? -1,
+          hamle: window.dkLite.ekHamleReklam ?? 0,
+          gosterim: window.TAKLIT.gosterim, istek: window.TAKLIT.istek, enCokYolda: window.TAKLIT.enCokYolda, gosterimdeIstek: window.TAKLIT.gosterimdeIstek ?? 0,
+        };
+      }, tur);
+      // Dört reklam sırayla yüklenir; hepsi gelmeden düğmeler çizilmez.
+      // Beklemeler saate değil olaya bağlı: makine yoğunken de aynı sonucu verir.
+      const olana = (f, a) => p.waitForFunction(f, a, { timeout: 20000 }).catch(() => {});
+      await olana(() => window.TAKLIT.istek >= 4 && !window.TAKLIT.yolda);
+      await p.waitForTimeout(150);
+      await p.evaluate(is);
+      await olana((id) => !!document.getElementById(id), id);
+      await p.waitForTimeout(300);
+      const once = await durum();
+      bekle(once.enCokYolda === 1, `${ad}: reklamlar teker teker yüklenmedi (aynı anda ${once.enCokYolda})`);
+      bekle(await varMi(p, '#' + id), `${ad}: reklam düğmesi yok`);
+      // Art arda iki dokunuş: reklam bir kez istenir.
+      await p.evaluate((id) => { const d = document.getElementById(id); d.click(); d.click(); }, id);
+      await olana(() => window.TAKLIT.gosterim >= 1);
+      const basildi = Date.now();
+      // Reddedilince yenisi oyunun bir dakikalık yeniden denemesini beklemeden istenir.
+      if (reklam === 'red') {
+        await olana((n) => window.TAKLIT.istek > n, once.istek);
+        const hemen = await durum();
+        bekle(hemen.istek === once.istek + 1 && Date.now() - basildi < 15000, `${ad}: reddedilen reklamın yerine hemen yenisi istenmedi (${once.istek} → ${hemen.istek}, ${Date.now() - basildi} ms)`);
+      }
+      // Reklam kapanır, yerine yenisi yüklenir; sonra bir süre daha beklenir (geç gelen ikinci ödül ya da istek görülsün).
+      await olana((n) => !window.TAKLIT.acik && !window.TAKLIT.yolda && window.TAKLIT.istek > n, once.istek);
+      await p.waitForTimeout(reklam === 'odul' ? 2500 : 1200);
+      const sonra = await durum();
+      bekle(sonra.gosterim === 1, `${ad}: reklam ${sonra.gosterim} kez istendi`);
+      const odul = { yardimci: sonra.yardimci - once.yardimci, para: sonra.para - once.para, can: sonra.can - once.can, ekHamle: sonra.hamle - once.hamle }[tur];
+      bekle(odul === (reklam === 'odul' ? (tur === 'para' ? 25 : 1) : 0), `${ad}: ödül ${odul}`);
+      bekle(sonra.sayi === (reklam === 'odul' ? 1 : 0), `${ad}: günün sayacı ${sonra.sayi}`);
+      bekle(sonra.gosterim === 1, `${ad}: reklam ${sonra.gosterim} kez gösterildi`);
+      bekle(sonra.gosterimdeIstek === 0, `${ad}: reklam ekrandayken yeni reklam istendi`);
+      bekle(sonra.istek === once.istek + 1 && sonra.enCokYolda === 1, `${ad}: reklamdan sonra yenisi bir kez ve tek başına istenmedi (${once.istek} → ${sonra.istek})`);
+      if (reklam === 'red') {
+        const yazi = await p.locator('#' + id).innerText().catch(() => '');
+        bekle(yazi.includes('Reklam şu an yok.'), `${ad}: reddedilince düğmede "${yazi}" yazıyor`);
+        if (id === 'yardimci-reklam-izle') {
+          bekle(!(await akiyor(p)), `${ad}: pencere açıkken oyun aktı`);
+          await dokun(p, '#yardimci-reklam-vazgec');
+          await p.waitForTimeout(200);
+          bekle(!(await varMi(p, '#yardimci-reklam')), `${ad}: Vazgeç pencereyi kapatmadı`);
+        }
+      }
+      if (id === 'yardimci-reklam-izle') bekle(await akiyor(p), `${ad}: reklamdan sonra oyun sürmedi`);
+      bekle((await ses(p)) !== 'suspended' || !bolumde, `${ad}: reklamdan sonra ses gelmedi`);
+      await p.context().close();
+    }));
     {
       const p = await ac({ web: true, k: canYok });
       await p.evaluate(() => window.dkLite.magazaAc());

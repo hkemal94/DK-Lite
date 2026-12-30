@@ -13,7 +13,7 @@ Test sürerken en az üç güncelleme çıkar (1.0.3, 1.0.4, 1.0.5); üretim ba�
 
 ## Durum
 
-**TASLAK · Kemal onaylayacak.** **1.0.4 (5) incelemeden geçti, 28 Aralık 2026'dan beri kapalı testte** (Alpha kanalı, 178 ülke). Sıradaki 1.0.5 (6). 1.0.1 (2) ve 1.0.2 (3) açılışta çöküyordu (tasarım belgesi 1.21).
+**TASLAK · Kemal onaylayacak.** **1.0.4 (5) incelemeden geçti, 28 Aralık 2026'dan beri kapalı testte** (Alpha kanalı, 178 ülke). Sıradaki 1.1.0 (7). 1.0.1 (2) ve 1.0.2 (3) açılışta çöküyordu (tasarım belgesi 1.21).
 **Play 28 Aralık'ta 12 testçiyle kesintisiz 4 gün gösteriyordu; 14 gün 7 Ocak 2027 civarında dolar.**
 Sıradaki paket aynı kanala yüklenir (`surum-listesi.md` → "Sıradaki paketi yüklemek"); kişiler yeniden katılmaz, gün sayımı sürer.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 10 Aralık 2026 (`ajans/magaza-kapali-test`); Kemal'in cevapları aynı gün işlendi

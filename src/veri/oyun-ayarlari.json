@@ -1,10 +1,9 @@
 {
   "aciklama": "DK Lite oyun ayarları. KKM'deki panel bu dosyayı düzenler; değişiklik öneri (PR) olarak gelir, Kemal birleştirince oyuna girer. Biçimi: docs/ayar-dosyasi.md. Sayılar onaylı (Kemal, 7 Aralık 2026; DK Lite 1.0).",
   "surum": 1,
-  "bolumSayisi": 600,
+  "bolumSayisi": 1200,
   "lokasyon": {
     "bolumSayisi": 30,
-    "acmaYildizi": 75,
     "liste": [
       {
         "ad": "Liman",
@@ -298,6 +297,66 @@
       "ad": "Sıcak tahin helvası",
       "tur": "tatli",
       "renk": "#c79a62"
+    },
+    {
+      "id": "karpuz",
+      "ad": "Karpuz",
+      "tur": "dondurma",
+      "renk": "#e2574c"
+    },
+    {
+      "id": "milkshake",
+      "ad": "Milkshake",
+      "tur": "icecek",
+      "renk": "#e7a3ad"
+    },
+    {
+      "id": "trilece",
+      "ad": "Trileçe",
+      "tur": "tatli",
+      "renk": "#f1dcae"
+    },
+    {
+      "id": "nane-cikolata",
+      "ad": "Nane çikolata",
+      "tur": "dondurma",
+      "renk": "#6fc7ae"
+    },
+    {
+      "id": "krep",
+      "ad": "Krep",
+      "tur": "tatli",
+      "renk": "#d9a55c"
+    },
+    {
+      "id": "meyveli-buz",
+      "ad": "Meyveli buz",
+      "tur": "dondurma",
+      "renk": "#f08a4b"
+    },
+    {
+      "id": "salep",
+      "ad": "Salep",
+      "tur": "icecek",
+      "renk": "#e9dccb"
+    },
+    {
+      "id": "yaban-mersini",
+      "ad": "Yaban mersini",
+      "tur": "dondurma",
+      "renk": "#6f74b8"
+    },
+    {
+      "id": "elmali-turta",
+      "ad": "Elmalı turta",
+      "tur": "tatli",
+      "renk": "#c58a3e"
+    },
+    {
+      "id": "kagit-helva",
+      "ad": "Kâğıt helva",
+      "tur": "dondurma",
+      "renk": "#d8b06a"
     }
   ],
   "baslangicUrunleri": [
@@ -433,6 +492,46 @@
     {
       "urun": "sicak-tahin-helvasi",
       "bolum": 575
+    },
+    {
+      "urun": "karpuz",
+      "bolum": 615
+    },
+    {
+      "urun": "milkshake",
+      "bolum": 655
+    },
+    {
+      "urun": "trilece",
+      "bolum": 700
+    },
+    {
+      "urun": "nane-cikolata",
+      "bolum": 750
+    },
+    {
+      "urun": "krep",
+      "bolum": 805
+    },
+    {
+      "urun": "meyveli-buz",
+      "bolum": 865
+    },
+    {
+      "urun": "salep",
+      "bolum": 930
+    },
+    {
+      "urun": "yaban-mersini",
+      "bolum": 1000
+    },
+    {
+      "urun": "elmali-turta",
+      "bolum": 1075
+    },
+    {
+      "urun": "kagit-helva",
+      "bolum": 1155
     }
   ],
   "yeniUrun": {
@@ -944,7 +1043,7 @@
         "ucluBolum": 581
       },
       "birlikte": {
-        "aciklama": "Öğelerin birlikteliği (17. lokasyondan; Kemal 5 Aralık 2026): Meraklı müşteri ('ucCesit'), kilitli bant yeri ('kilitliBant'), çabuk bozulan ürün ('cabukBozulan') ve 18. lokasyondan sonraki yeni öğeler ('yonBant' yön değiştiren bant, 'bagliSutun' bağlı sütunlar, 'siraliSiparis' sıralı sipariş) aynı bölümlerde, sırayla. Her dilim 'bolumden' başlar, sonraki dilime kadar sürer; 'ogeler' listesindeki takımlar bölümden bölüme sırayla döner (dilimin ilk bölümü ilk takımı alır). Takımda olmayan öğe o bölümde gelmez; takımdaki Meraklı müşteri bölümde en az bir kez gelir. Sürekli Mod son dilimi alır. Takımlar ve dilimler onaylı (Kemal, 7 Aralık 2026).",
+        "aciklama": "Öğelerin birlikteliği (17. lokasyondan; Kemal 5 Aralık 2026): Meraklı müşteri ('ucCesit'), kilitli bant yeri ('kilitliBant'), çabuk bozulan ürün ('cabukBozulan') ve 18. lokasyondan sonraki yeni öğeler ('yonBant' yön değiştiren bant, 'bagliSutun' bağlı sütunlar, 'siraliSiparis' sıralı sipariş) aynı bölümlerde, sırayla. Her dilim 'bolumden' başlar, sonraki dilime kadar sürer; 'ogeler' listesindeki takımlar bölümden bölüme sırayla döner (dilimin ilk bölümü ilk takımı alır). Takımda olmayan öğe o bölümde gelmez; takımdaki Meraklı müşteri bölümde en az bir kez gelir. Sürekli Mod son dilimi alır. Takımlar ve dilimler onaylı (Kemal, 7 Aralık 2026). 601–1200 (Kemal, 30 Aralık 2026; tasarım belgesi 1.28): yeni öğe yok, bugünkü altı öğenin karışımları. 30'luk dilimler sırayla Nefes, Orta, Orta, Zirve (beş kez); her dilim üç onluktan oluşur (sakin, orta, sıkı), her onlukta üç takım bölümden bölüme döner. Sürekli Mod son dilimin 1200. bölüme düşen takımını alır (altısı birden). 601 sonrası dilimler DENEME.",
         "dilimler": [
           {
             "bolumden": 481,
@@ -1063,6 +1162,1201 @@
                 "yonBant",
                 "bagliSutun",
                 "siraliSiparis"
+              ]
+            ]
+          },
+          {
+            "bolumden": 601,
+            "ogeler": [
+              [
+                "ucCesit"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit"
+              ],
+              [
+                "kilitliBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 611,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun"
+              ],
+              [
+                "ucCesit",
+                "cabukBozulan"
+              ]
+            ]
+          },
+          {
+            "bolumden": 621,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun"
+              ],
+              [
+                "ucCesit",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 631,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit"
+              ],
+              [
+                "cabukBozulan",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 641,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun"
+              ],
+              [
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 651,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "cabukBozulan",
+                "bagliSutun"
+              ]
+            ]
+          },
+          {
+            "bolumden": 661,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit"
+              ],
+              [
+                "cabukBozulan",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 671,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun"
+              ],
+              [
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 681,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "cabukBozulan",
+                "bagliSutun"
+              ]
+            ]
+          },
+          {
+            "bolumden": 691,
+            "ogeler": [
+              [
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant"
+              ],
+              [
+                "ucCesit",
+                "cabukBozulan"
+              ]
+            ]
+          },
+          {
+            "bolumden": 701,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ],
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "cabukBozulan",
+                "bagliSutun"
+              ]
+            ]
+          },
+          {
+            "bolumden": 711,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan",
+                "yonBant",
+                "bagliSutun"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 721,
+            "ogeler": [
+              [
+                "ucCesit"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit"
+              ],
+              [
+                "kilitliBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 731,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun"
+              ],
+              [
+                "ucCesit",
+                "cabukBozulan"
+              ]
+            ]
+          },
+          {
+            "bolumden": 741,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun"
+              ],
+              [
+                "ucCesit",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 751,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit"
+              ],
+              [
+                "cabukBozulan",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 761,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun"
+              ],
+              [
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 771,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "cabukBozulan",
+                "bagliSutun"
+              ]
+            ]
+          },
+          {
+            "bolumden": 781,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit"
+              ],
+              [
+                "cabukBozulan",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 791,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun"
+              ],
+              [
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 801,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "cabukBozulan",
+                "bagliSutun"
+              ]
+            ]
+          },
+          {
+            "bolumden": 811,
+            "ogeler": [
+              [
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant"
+              ],
+              [
+                "ucCesit",
+                "cabukBozulan"
+              ]
+            ]
+          },
+          {
+            "bolumden": 821,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ],
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "cabukBozulan",
+                "bagliSutun"
+              ]
+            ]
+          },
+          {
+            "bolumden": 831,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan",
+                "yonBant",
+                "bagliSutun"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 841,
+            "ogeler": [
+              [
+                "ucCesit"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit"
+              ],
+              [
+                "kilitliBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 851,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun"
+              ],
+              [
+                "ucCesit",
+                "cabukBozulan"
+              ]
+            ]
+          },
+          {
+            "bolumden": 861,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun"
+              ],
+              [
+                "ucCesit",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 871,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit"
+              ],
+              [
+                "cabukBozulan",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 881,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun"
+              ],
+              [
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 891,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "cabukBozulan",
+                "bagliSutun"
+              ]
+            ]
+          },
+          {
+            "bolumden": 901,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit"
+              ],
+              [
+                "cabukBozulan",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 911,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun"
+              ],
+              [
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 921,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "cabukBozulan",
+                "bagliSutun"
+              ]
+            ]
+          },
+          {
+            "bolumden": 931,
+            "ogeler": [
+              [
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant"
+              ],
+              [
+                "ucCesit",
+                "cabukBozulan"
+              ]
+            ]
+          },
+          {
+            "bolumden": 941,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ],
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "cabukBozulan",
+                "bagliSutun"
+              ]
+            ]
+          },
+          {
+            "bolumden": 951,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan",
+                "yonBant",
+                "bagliSutun"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 961,
+            "ogeler": [
+              [
+                "ucCesit"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit"
+              ],
+              [
+                "kilitliBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 971,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun"
+              ],
+              [
+                "ucCesit",
+                "cabukBozulan"
+              ]
+            ]
+          },
+          {
+            "bolumden": 981,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun"
+              ],
+              [
+                "ucCesit",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 991,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit"
+              ],
+              [
+                "cabukBozulan",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 1001,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun"
+              ],
+              [
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 1011,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "cabukBozulan",
+                "bagliSutun"
+              ]
+            ]
+          },
+          {
+            "bolumden": 1021,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit"
+              ],
+              [
+                "cabukBozulan",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 1031,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun"
+              ],
+              [
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 1041,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "cabukBozulan",
+                "bagliSutun"
+              ]
+            ]
+          },
+          {
+            "bolumden": 1051,
+            "ogeler": [
+              [
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant"
+              ],
+              [
+                "ucCesit",
+                "cabukBozulan"
+              ]
+            ]
+          },
+          {
+            "bolumden": 1061,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ],
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "cabukBozulan",
+                "bagliSutun"
+              ]
+            ]
+          },
+          {
+            "bolumden": 1071,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan",
+                "yonBant",
+                "bagliSutun"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 1081,
+            "ogeler": [
+              [
+                "ucCesit"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit"
+              ],
+              [
+                "kilitliBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 1091,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun"
+              ],
+              [
+                "ucCesit",
+                "cabukBozulan"
+              ]
+            ]
+          },
+          {
+            "bolumden": 1101,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun"
+              ],
+              [
+                "ucCesit",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 1111,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit"
+              ],
+              [
+                "cabukBozulan",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 1121,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun"
+              ],
+              [
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 1131,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "cabukBozulan",
+                "bagliSutun"
+              ]
+            ]
+          },
+          {
+            "bolumden": 1141,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit"
+              ],
+              [
+                "cabukBozulan",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 1151,
+            "ogeler": [
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun"
+              ],
+              [
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ]
+            ]
+          },
+          {
+            "bolumden": 1161,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "cabukBozulan",
+                "bagliSutun"
+              ]
+            ]
+          },
+          {
+            "bolumden": 1171,
+            "ogeler": [
+              [
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant"
+              ],
+              [
+                "ucCesit",
+                "cabukBozulan"
+              ]
+            ]
+          },
+          {
+            "bolumden": 1181,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
+              ],
+              [
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan",
+                "yonBant"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "cabukBozulan",
+                "bagliSutun"
+              ]
+            ]
+          },
+          {
+            "bolumden": 1191,
+            "ogeler": [
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan",
+                "yonBant",
+                "bagliSutun"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "kilitliBant",
+                "cabukBozulan"
+              ],
+              [
+                "siraliSiparis",
+                "ucCesit",
+                "bagliSutun",
+                "yonBant"
               ]
             ]
           }

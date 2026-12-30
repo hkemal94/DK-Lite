@@ -1,5 +1,5 @@
 // Para, mağaza, rozetler ve sayaçlar (tasarım belgesi 0.39). Telefonda saklanır.
-import { ESKI_TEMALAR, ESKI_VARSAYILAN_TEMA, GECE_KARSILIGI, GECIS_HEDIYE_TEMASI, KOSTUMLER, TEMALAR, VARSAYILAN_TEMA, type Kostum, type Tema } from './ayarlar';
+import { BOLUM_SAYISI, ESKI_TEMALAR, ESKI_VARSAYILAN_TEMA, GECE_KARSILIGI, GECIS_HEDIYE_TEMASI, KART_PARASI, KOSTUMLER, SAYFADA_BOLUM, TEMALAR, VARSAYILAN_TEMA, type Kostum, type Tema } from './ayarlar';
 import { etkinlikTemasiMi } from './ayTemasi';
 import { rozetGecisi } from './rozet';
 
@@ -21,7 +21,9 @@ export interface KoleksiyonKaydi {
   enUzunSeri: number;
   gunlukSeri: number; // art arda alınan günlük ödül (en çok)
   eskiYildizParasi: boolean; // para gelmeden önce toplanan yıldızların parası verildi mi
-  kartlar: number[]; // açılan lokasyon kartları (ödülü verildi)
+  // Ödülü verilmiş otuzluklar (0: 1–30, 1: 31–60 …). 30 Aralık 2026'ya kadar "açılan lokasyon kartları"ydı; alanın adı
+  // eski kayıtlar okunabilsin diye aynı kaldı: kartını almış oyuncuya aynı otuzluk için ikinci kez para verilmez.
+  kartlar: number[];
   // 2.0.0 rozet sayaçları (src/rozet.ts); eski oyuncuda sıfırdan başlar.
   gunSerisi: number; // art arda gün: süren seri (günlük ödülün alındığı günler)
   gunSerisiEnCok: number; // en uzun seri
@@ -118,4 +120,24 @@ export function paraHarca(n: number): boolean {
   k.para -= n;
   kaydet();
   return true;
+}
+
+// Otuzluk ödülü (Kemal, 30 Aralık 2026; tasarım belgesi 1.28): lokasyon kartları kalktı, her 30 bölümlük dilim
+// bitince gelen para (ayar dosyası `para.kart`) sürer. Bitmiş ama ödülü verilmemiş her otuzluğun parasını verir,
+// verilen toplamı döndürür. Verilenler kayıttaki `kartlar` listesinde durur; eski sürümde kartını almış oyuncunun
+// listesi aynen okunur, aynı otuzluk için ikinci kez verilmez.
+export function otuzlukOdulVer(yildizlar: number[]): number {
+  const k = koleksiyon();
+  let verilen = 0;
+  for (let m = 0; (m + 1) * SAYFADA_BOLUM <= BOLUM_SAYISI; m++) {
+    if (k.kartlar.includes(m)) continue;
+    let bitti = true;
+    for (let no = m * SAYFADA_BOLUM + 1; no <= (m + 1) * SAYFADA_BOLUM; no++) if ((yildizlar[no - 1] ?? 0) === 0) bitti = false;
+    if (!bitti) continue;
+    k.kartlar.push(m);
+    k.para += KART_PARASI;
+    verilen += KART_PARASI;
+  }
+  if (verilen > 0) kaydet();
+  return verilen;
 }

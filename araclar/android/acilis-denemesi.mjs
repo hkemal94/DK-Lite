@@ -7,7 +7,7 @@
 // Biri tutmazsa çıkış kodu 1. Çıkış kodu 3: oyunda hata yok ama Google reklam vermedi; bu da geçmiş sayılmaz.
 import { appendFileSync } from 'node:fs';
 import AYAR from './deneme-ayari.mjs';
-import { bekle, denemeKur, emulatorDursun, pencereleriGizle, kabuk, adb, yabanciPencereleriKapat, yoneticiOl } from './ortak.mjs';
+import { bekle, denemeKur, emulatorDursun, izinPenceresi, pencereleriGizle, kabuk, adb, yabanciPencereleriKapat, yoneticiOl } from './ortak.mjs';
 
 const d = denemeKur(AYAR, process.argv[2] ?? 'cikti');
 const ozet = [];
@@ -51,8 +51,22 @@ async function acilis(ad, sn) {
   const once = d.hatalar.length;
   await d.ac(ad, sn);
   let eksik = AYAR.girisYazilari;
+  let izin = false;
   for (let i = 0; i < 3 && eksik.length; i++) {
-    const agac = d.ekranAgaci();
+    let agac = d.ekranAgaci();
+    // Google'ın Avrupa izni penceresi girişi örter (deneme makinesi Avrupa'dan bağlandıysa). Yalnız ilk açılışta ve bir kez:
+    // "Consent"e basılır, pencere ayrı adla saklanır, sonra giriş yazıları aynen aranır. Sonraki açılışlarda çıkarsa cevap
+    // hatırlanmıyor demektir; basılmaz, hata yazılır (Cards Club'daki yöntem, 30 Aralık 2026).
+    const pencere = izinPenceresi(agac);
+    if (pencere && ad.startsWith('1') && !izin) {
+      izin = true;
+      console.log(`${ad}: Avrupa izni penceresi çıktı; "Consent"e basılıyor`);
+      d.yaz(`${ad}-izin-penceresi.xml`, agac);
+      d.goruntu(`${ad}-izin-penceresi`);
+      kabuk(`input tap ${pencere.x} ${pencere.y}`);
+      await bekle(6);
+      agac = d.ekranAgaci();
+    } else if (pencere) d.sorun(ad.startsWith('1') ? '"Consent"e basıldı ama Avrupa izni penceresi kapanmadı' : 'Avrupa izni penceresi yeniden çıktı: ilk açılışta verilen cevap hatırlanmıyor');
     d.yaz(`${ad}.xml`, agac);
     // Yazı tam olarak ya da iki satırlı düğmenin ilk satırı olarak (ardından boşluk ya da satır sonu) geçmeli.
     eksik = AYAR.girisYazilari.filter((y) => ![`text="${y}"`, `text="${y} `, `text="${y}&#10;`, `text="${y}\n`].some((x) => agac.includes(x)));
@@ -62,7 +76,7 @@ async function acilis(ad, sn) {
   d.gunlukBak();
   if (eksik.length) d.sorun(`giriş ekranında yazmıyor: ${eksik.join(', ')}`);
   else if (!(await geriCalisiyor(ad))) d.sorun('telefonun geri tuşu çalışmadı');
-  ozet.push([ad, d.hatalar.length === once ? 'temiz' : 'HATA']);
+  ozet.push([ad, (d.hatalar.length === once ? 'temiz' : 'HATA') + (izin ? ' · Avrupa izni penceresi çıktı, "Consent"e basıldı' : ad.startsWith('1') ? ' · izin penceresi çıkmadı' : '')]);
 }
 
 await acilis('1-ilk-acilis', 40);
@@ -89,7 +103,7 @@ if (AYAR.reklam && !d.hatalar.length) {
   const { default: akis } = await import(AYAR.reklam);
   const once = d.hatalar.length;
   try {
-    reklamYok = (await akis(d, { ucak })) === 'reklam-yok';
+    reklamYok = (await akis(d, { ucak, satir: (ad, sonuc) => ozet.push([ad, sonuc]) })) === 'reklam-yok';
   } catch (e) {
     d.goruntu('reklam-hata');
     d.gunlukBak();

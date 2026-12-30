@@ -7,7 +7,7 @@
 
 import { t } from './dil';
 import { denemeAcikMi } from './deneme';
-import { BOLUM_SAYISI, LOKASYONLAR, SAYFADA_BOLUM, lokasyonAdi, YILDIZ_ESIKLERI, bolumdeYeniUrunler, bolumTuru, mahalleAcikMi, mahalleGereken, SONSUZ_LOKASYON_ARALIGI, sonsuzLokasyonu, toplamYildiz } from './ayarlar';
+import { BOLUM_SAYISI, LOKASYONLAR, SAYFADA_BOLUM, YILDIZ_ESIKLERI, bolumdeYeniUrunler, bolumTuru, sonsuzLokasyonu } from './ayarlar';
 import { ogreticiBittiMi, type Kayit } from './kayit';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -20,7 +20,9 @@ const NS = 'http://www.w3.org/2000/svg';
 // sayısını geçerse duraklar baştan tekrar eder.
 // 150 bölüm = 5 mahalle × 30 (Kemal: "Künyedeki yerleri kullan, bir mahalleye de 30'ar bölüm").
 // 6–14: adlar künyeden (Kemal, 1 Aralık 2026; 9 Kasım'dan beri "Lokasyon 6" … yazıyordu).
-// Lokasyonların adı ve rengi ayar dosyasında (LOKASYONLAR).
+// 30 Aralık 2026 (Kemal; tasarım belgesi 1.28): yer adları ekrandan kalktı, başlık "Bölümler", altında sayfanın
+// bölümleri ("601–630") ve geçilen bölüm sayısı; yıldız kilidi kalktı, bütün sayfalar gezilir. Her sayfanın zemin
+// rengi kaldı: renkler ayar dosyasında (LOKASYONLAR), liste biterse baştan döner.
 // Kaldığın bölümün üstünde dondurmacının başı.
 const DONDURMACI_BAS = 'gorseller/dondurmaci-bas.webp';
 
@@ -32,22 +34,6 @@ function svgOge<K extends keyof SVGElementTagNameMap>(ad: K, nitelik: Record<str
 }
 
 // Kilitli kutudaki küçük kilit (yuvarlak, kalın; arayüz dili).
-// Uzun lokasyon adı başlığa sığsın (1 Aralık 2026; ör. "Liman İdare Binası"): ad, soldaki ev düğmesiyle
-// sağdaki can göstergesinin arasına sığmazsa yazı küçülür (tek satır kalır). Ölçü yazı tipinden, ekran
-// açılmadan da çalışır.
-let olcer: CanvasRenderingContext2D | null = null;
-function basligiSigdir(el: HTMLElement): void {
-  el.style.fontSize = '';
-  const s = getComputedStyle(el);
-  const boy = parseFloat(s.fontSize);
-  olcer ??= document.createElement('canvas').getContext('2d');
-  if (!olcer || !boy) return;
-  olcer.font = `${s.fontWeight} ${boy}px ${s.fontFamily}`;
-  const genislik = olcer.measureText(el.textContent ?? '').width;
-  const yer = Math.max(120, window.innerWidth - 204); // iki yandaki düğmeler ve pay
-  if (genislik > yer) el.style.fontSize = `${Math.max(14, Math.floor((boy * yer) / genislik))}px`;
-}
-
 const KILIT_SVG =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><rect x="5" y="10" width="14" height="11" rx="3" fill="currentColor"/></svg>';
 
@@ -59,10 +45,9 @@ export interface HaritaSecenekleri {
   bolumSec: (no: number) => void;
   geri: () => void;
   anaSayfa: () => void;
-  kilitliMahalle: (m: number) => void; // kilitli sonraki mahalle okuna basınca
   bittiYazisi: string | null; // bütün bölümler bittiyse gösterilen yazı
-  // Sonsuz bölümler (tasarım belgesi 0.50): oynanmamış numaralı bölüm kalmadıysa son lokasyondan
-  // sonra bir sayfa daha (yeni yıldız kilidi yok). null: henüz açık değil.
+  // Sonsuz bölümler (tasarım belgesi 0.50): oynanmamış numaralı bölüm kalmadıysa son sayfadan
+  // sonra bir sayfa daha. null: henüz açık değil.
   sonsuz: SonsuzGiris | null;
   sonsuzSec: () => void;
 }
@@ -97,7 +82,7 @@ export function haritaCiz(
   const baslik = document.createElement('div');
   baslik.className = 'liste-baslik';
   baslik.textContent = t('Bölümler');
-  // Başlığın altında sayfadaki ilerleme ("12/20" gibi: geçilen bölüm / sayfadaki bölüm).
+  // Başlığın altında sayfanın bölümleri ve ilerleme ("601–630 · 12/30": geçilen bölüm / sayfadaki bölüm).
   const ilerleme = document.createElement('div');
   ilerleme.className = 'durak-ilerleme';
   const baslikKutu = document.createElement('div');
@@ -136,10 +121,7 @@ export function haritaCiz(
   // Sonsuz bölümler açıksa son lokasyondan sonra bir sayfa; açılınca o sayfa gelir (kaldığın yer).
   const sonsuzSayfa = s.sonsuz ? numaraliSayfa : -1;
   const sayfaSayisi = numaraliSayfa + (s.sonsuz ? 1 : 0);
-  const sayfaAcik = (m: number) => m === sonsuzSayfa || mahalleAcikMi(kayit.yildizlar, m);
   let sayfa = s.sonsuz ? sonsuzSayfa : Math.floor((acik - 1) / SAYFADA_BOLUM);
-  // Kaldığın bölümün mahallesi kilitliyse (yıldız yetmedi) açık son mahalleden açılır.
-  while (sayfa > 0 && !sayfaAcik(sayfa)) sayfa--;
   const alt = document.createElement('div');
   alt.className = 'sayfa-alt';
   const okDugme = (yon: -1 | 1) => {
@@ -152,10 +134,6 @@ export function haritaCiz(
     d.addEventListener('click', () => {
       const yeni = sayfa + yon;
       if (yeni < 0 || yeni >= sayfaSayisi) return;
-      if (yon > 0 && !sayfaAcik(yeni)) {
-        s.kilitliMahalle(yeni);
-        return;
-      }
       sayfa = yeni;
       ciz();
       kaydir.scrollTop = 0;
@@ -166,17 +144,7 @@ export function haritaCiz(
   const sonraki = okDugme(1);
   const sayfaYazi = document.createElement('span');
   sayfaYazi.className = 'sayfa-yazi';
-  // Kilitli okun kilidi ve altındaki yıldız sayacı.
-  const kilit = document.createElement('span');
-  kilit.className = 'ok-kilit';
-  kilit.innerHTML = KILIT_SVG;
-  sonraki.appendChild(kilit);
-  const sonrakiSayac = document.createElement('span');
-  sonrakiSayac.className = 'ok-sayac';
-  const sonrakiKutu = document.createElement('span');
-  sonrakiKutu.className = 'sonraki-kutu';
-  sonrakiKutu.append(sonraki, sonrakiSayac);
-  alt.append(onceki, sayfaYazi, sonrakiKutu);
+  alt.append(onceki, sayfaYazi, sonraki);
 
   // Zemin rengi (ve varsa resmi) ayar dosyasından; m: lokasyonun sırası.
   const zeminKur = (m: number) => {
@@ -189,19 +157,15 @@ export function haritaCiz(
   const oklariKur = () => {
     onceki.disabled = sayfa === 0;
     sonraki.disabled = sayfa >= sayfaSayisi - 1;
-    // Sonraki mahalle kilitliyse: okta kilit ve altında yıldız sayacı (Kemal, 6 Kasım).
-    const sonrakiKilitli = sayfa < sayfaSayisi - 1 && !sayfaAcik(sayfa + 1);
-    sonraki.classList.toggle('kilitli-ok', sonrakiKilitli);
-    sonrakiSayac.hidden = !sonrakiKilitli;
-    sonrakiSayac.textContent = `★ ${toplamYildiz(kayit.yildizlar)}/${mahalleGereken(sayfa + 1)}`;
     alt.dataset.sayfa = String(sayfa + 1);
   };
-  // Sonsuz sayfası: başlıkta modun adı ("Sürekli Mod", çalışma adı; Kemal, 17 Kasım), altında aşamanın lokasyonu;
-  // zemin her SONSUZ_LOKASYON_ARALIGI aşamada sıradaki lokasyonun rengi (Kemal, S5).
+  // Sonsuz sayfası: başlıkta modun adı ("Sürekli Mod", çalışma adı; Kemal, 17 Kasım); zemin her
+  // SONSUZ_LOKASYON_ARALIGI aşamada sıradaki renk (Kemal, S5). Yer adı yazmaz (30 Aralık 2026; 1.28).
   const sonsuzCiz = (g: SonsuzGiris) => {
     const lokasyon = sonsuzLokasyonu(g.asama);
     baslik.textContent = t('Sürekli Mod');
-    ilerleme.textContent = lokasyonAdi(lokasyon);
+    ilerleme.textContent = '';
+    ilerleme.hidden = true;
     sayfaYazi.textContent = t('Aşama {0}', g.asama);
     zeminKur(lokasyon);
     kutu.dataset.sonsuz = '1';
@@ -231,20 +195,15 @@ export function haritaCiz(
     satir(t('Seri puanı'), String(g.seriPuani), 'sonsuz-seri-puani');
     satir(t('En iyi seri'), t('{0} aşama', g.enIyiSeri), 'sonsuz-en-iyi-seri');
     satir(t('En iyi puan'), String(g.enIyiPuan), 'sonsuz-en-iyi-puan');
-    // Lokasyon şeridi: 13 lokasyon sırayla döner; bulunulan lokasyon büyük ve halkalı.
+    // Renk şeridi: renkler sırayla döner; bulunulan renk büyük ve halkalı.
     const serit = document.createElement('div');
     serit.className = 'sonsuz-serit';
     LOKASYONLAR.forEach((l, m) => {
       const n = document.createElement('span');
       n.className = 'sonsuz-nokta' + (m === lokasyon ? ' simdiki' : '');
       n.style.background = l.renk;
-      n.title = lokasyonAdi(m);
       serit.appendChild(n);
     });
-    const sonraki = document.createElement('div');
-    sonraki.className = 'sonsuz-sonraki';
-    const sonrakiAsama = (Math.floor((g.asama - 1) / SONSUZ_LOKASYON_ARALIGI) + 1) * SONSUZ_LOKASYON_ARALIGI + 1;
-    sonraki.textContent = t('Sonraki lokasyon: Aşama {0}', sonrakiAsama);
     const not = document.createElement('div');
     not.className = 'sonsuz-not';
     not.textContent = t('Kaybedince seri biter, Aşama 1\'den yeniden başlar.');
@@ -253,7 +212,7 @@ export function haritaCiz(
     oyna.id = 'sonsuz-oyna';
     oyna.textContent = g.suruyor ? t('Devam Et') : g.asama > 1 ? t('Devam Et') : t('Başla');
     oyna.addEventListener('click', () => (g.suruyor ? s.geri() : s.sonsuzSec()));
-    sonsuzKart.append(bas, asama, satirlar, serit, sonraki, not, oyna);
+    sonsuzKart.append(bas, asama, satirlar, serit, not, oyna);
   };
 
   // Sonsuz sayfasının kartı (yalnız o sayfada görünür).
@@ -264,7 +223,6 @@ export function haritaCiz(
   let simdiki: HTMLButtonElement | null = null;
   const ciz = () => {
   izgara.innerHTML = '';
-  baslik.style.fontSize = '';
   simdiki = null;
   const sonsuzda = sayfa === sonsuzSayfa && !!s.sonsuz;
   izgara.hidden = sonsuzda;
@@ -275,14 +233,16 @@ export function haritaCiz(
   }
   const ilk = sayfa * SAYFADA_BOLUM + 1;
   const son = Math.min(BOLUM_SAYISI, ilk + SAYFADA_BOLUM - 1);
-  sayfaYazi.textContent = `${ilk}–${son}`;
-  baslik.textContent = lokasyonAdi(sayfa);
-  basligiSigdir(baslik);
+  // Altta kaçıncı sayfa olduğu (bölüm aralığı başlığın altına taşındı).
+  sayfaYazi.textContent = `${sayfa + 1} / ${numaraliSayfa}`;
+  baslik.textContent = t('Bölümler');
   delete kutu.dataset.sonsuz;
   zeminKur(sayfa);
   let gecilen = 0;
   for (let n = ilk; n <= son; n++) if ((kayit.yildizlar[n - 1] ?? 0) > 0) gecilen++;
-  ilerleme.textContent = `${gecilen}/${son - ilk + 1}`;
+  // Başlığın altında sayfanın bölümleri ve geçilen bölüm sayısı: "601–630 · 12/30".
+  ilerleme.hidden = false;
+  ilerleme.textContent = `${ilk}–${son} · ${gecilen}/${son - ilk + 1}`;
   oklariKur();
   // Liman'ın başında 0. bölüm (ipuçlu başlangıç): hep açık, tekrar oynanabilir.
   if (sayfa === 0) {
@@ -388,11 +348,6 @@ export function haritaCiz(
 
   // Açılınca kaldığı bölüm ekranın ortasına gelsin (ekrana eklendikten sonra).
   requestAnimationFrame(() => {
-    // İlk çizimde ekran henüz eklenmemişti; başlık şimdi sığdırılır, yazı tipi geç yüklenirse yeniden.
-    if (!kutu.dataset.sonsuz) {
-      basligiSigdir(baslik);
-      document.fonts?.ready.then(() => !kutu.dataset.sonsuz && baslik.isConnected && basligiSigdir(baslik));
-    }
     const k = simdiki as HTMLButtonElement | null;
     if (!k) return;
     const hedef = k.offsetTop - kaydir.clientHeight / 2 + k.offsetHeight / 2;

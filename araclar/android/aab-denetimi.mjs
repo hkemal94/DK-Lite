@@ -4,8 +4,11 @@
 //   node araclar/android/aab-denetimi.mjs [paket.aab] [--ayrinti]
 // Bakılanlar: manifestteki bütün ekran, hizmet, alıcı, sağlayıcı ve androidx.startup sınıfları; Capacitor eklentileri;
 // Room veritabanları (…_Impl) ve WorkManager'ın adıyla kurduğu sınıflar.
+// AdMob kimlikleri (30 Aralık 2026): PAKETİN İÇİNDEN okunur. Manifestte tek uygulama kimliği, oyunun içinde dört ayrı reklam
+// birimi olmalı; hepsi gerçek, hepsi aynı yayıncıdan, .env.magaza'dakilerle aynı; Google'ın test kimliği hiç olmamalı. Kimliklerin
+// kendisi yazılmaz, yalnız sayıları. (Kütüphanelerin kodunda, dex'te, Google'ın örnek kimlikleri durur; oraya bakılmaz.)
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import AYAR from './deneme-ayari.mjs';
@@ -83,9 +86,29 @@ const sorunlar = [...gereken]
   .filter(([ad]) => !siniflar.get(ad))
   .map(([ad, neden]) => `${ad} (${neden}): ${siniflar.has(ad) ? 'parametresiz kurucusu silinmiş' : 'pakette yok'}`);
 if (gereken.size < 5) sorunlar.push(`yalnız ${gereken.size} sınıf bulundu; denetim boşa çalışıyor`);
+
+const TEST_YAYINCI = '3940256099942544'; // Google'ın test yayıncısı (test uygulama ve birim kimlikleri)
+const kimlikler = (yazi) => [...new Set(yazi.match(/ca-app-pub-\d{16}[/~]\d{10}/g) ?? [])];
+const yayinci = (k) => k.slice('ca-app-pub-'.length, 'ca-app-pub-'.length + 16);
+const varliklar = icerik.filter((y) => /^base\/assets\/.*\.(js|html|css|json|xml|txt)$/.test(y)).map((y) => oku(y).toString('latin1')).join('\n');
+const uygulamaKimlikleri = kimlikler(manifest);
+const birimler = kimlikler(varliklar);
+const hepsi = [...uygulamaKimlikleri, ...birimler];
+const testSayisi = hepsi.filter((k) => yayinci(k) === TEST_YAYINCI).length + (manifest.includes(TEST_YAYINCI) || varliklar.includes(TEST_YAYINCI) ? 1 : 0);
+if (uygulamaKimlikleri.length !== 1 || !uygulamaKimlikleri[0].includes('~')) sorunlar.push(`manifestte ${uygulamaKimlikleri.length} AdMob uygulama kimliği var (tek olmalı)`);
+if (birimler.length !== AYAR.reklamBirimi || birimler.some((k) => !k.includes('/'))) sorunlar.push(`oyunun içinde ${birimler.length} reklam birimi var (${AYAR.reklamBirimi} ayrı birim olmalı)`);
+if (testSayisi) sorunlar.push("pakette Google'ın test reklam kimliği var");
+if (new Set(hepsi.map(yayinci)).size > 1) sorunlar.push('uygulama kimliği ve reklam birimleri aynı AdMob hesabından değil');
+// .env.magaza ile aynı mı (dosyadaki dört birim; uygulama kimliği android/app/build.gradle'da).
+const env = readFileSync(join(KOK, '.env.magaza'), 'utf8');
+const beklenen = kimlikler(env);
+if (beklenen.length !== AYAR.reklamBirimi || beklenen.some((k) => !birimler.includes(k))) sorunlar.push('paketteki reklam birimleri .env.magaza ile aynı değil');
+const gradle = kimlikler(readFileSync(join(KOK, 'android/app/build.gradle'), 'utf8')).filter((k) => yayinci(k) !== TEST_YAYINCI);
+if (gradle.length !== 1 || gradle[0] !== uygulamaKimlikleri[0]) sorunlar.push("manifestteki uygulama kimliği android/app/build.gradle'daki mağaza kimliği değil");
 if (sorunlar.length) {
   console.error(`aab-denetimi: uygulama açılışta ya da kullanırken çöker, paketi YÜKLEME:\n  ${sorunlar.join('\n  ')}`);
   process.exit(1);
 }
 console.log(`Pakette adıyla kurulan ${gereken.size} sınıfın hepsi ve kurucuları yerinde`);
+console.log(`AdMob kimlikleri (paketin içinden): ${uygulamaKimlikleri.length} uygulama kimliği ve ${birimler.length} ayrı reklam birimi, hepsi gerçek ve aynı yayıncıdan; test kimliği ${testSayisi}`);
 if (process.argv.includes('--ayrinti')) console.log([...gereken.keys()].join('\n'));

@@ -64,6 +64,51 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
   - *Denetim:* `araclar/gecis-denetimi.mjs` (her derlemede): renk geçişi, etkinlik takvimi, 24 rozet. `araclar/ekran-denetimi.cjs`: yeni renk durumları ve `giris-resimsiz`, `giris-genis-resimsiz` (390, 820, 1366 genişlik).
 - **Denetimler.** `araclar/ekran-denetimi.cjs` yeni ekranları da ölçer (yeni durumlar, 320x568 ve 430x932 boyları); `hata-denetimi`, `telefon-denetimi` ve emülatör denemesinin giriş yazıları yeni ekrana göre güncellendi, aradıkları şart aynı. Gerçek telefonda ve emülatörde denenmedi.
 
+### 1.30 Üç yıldızın puan sınırı her yerde aynı; tutan şart kırmızı yazmaz (Kemal, 30 Aralık 2026; öneri)
+
+- **Puan sınırı:** bölüm başında, duraklatmada ve bölüm sonunda aynı sayı yazar. Önceden bölüm sonunda sınıra seri puanı da eklendiği için sayı büyüyordu (0.99'daki "seri puanı dahil" notunun yerine geçer). Yıldız hesabı değişmedi: seri puanı yıldıza sayılmaz. Seri puanı varsa sınırın altında yıldıza sayılan puan yazar: "seri puanı hariç 300" (EN "300 without streak points", PT "300 sem pontos de sequência").
+- **Boşa giden top:** satır yalnız sınır aşılınca kırmızı olur. Sınırı az geçen oran yukarı yuvarlanır (%30,4 → %31); tutmayan şart sınırla aynı sayıyı göstermez.
+
+### 1.29 Sürüm 1.1.0 (7); reklamlar teker teker yüklenir (30 Aralık 2026; öneri, `ajans/1200-bolum`)
+
+- **Sürüm 1.1.0 (versionCode 7).** 1.28'deki işler ve aşağıdaki reklam düzeltmesi. Sürüm notu taslağı: `docs/magaza/surum-listesi.md`.
+- **Hata (Android 15 emülatör denemesinde bir kez görüldü, 30 Aralık):** Mağaza'da "Reklam izle +25" düğmesi vardı, basınca reklam açılmadı, düğmede "Reklam şu an yok." yazdı.
+  - **Neden:** reklam eklentisi (`@capacitor-community/admob` 9.0.1) yüklenen reklamları iş parçacığı güvenli olmayan bir tabloda, reklam birimine göre saklıyor; Google'ın kitaplığı "yüklendi" haberini arka plan iş parçacıklarında veriyor. Mağaza paketinde dört ayrı birim açılışta aynı anda yükleniyordu; iki haber aynı ana gelince biri tablodan düşüyordu. Oyun o reklamı hazır sanıyor, düğmeye basılınca eklenti "No Reward Video Ad can be shown" diye reddediyordu. (Deneme paketi de mağaza paketidir: dört ayrı gerçek birim, test cihazında test reklamı.)
+  - **Düzeltme (`src/reklam.ts`):** reklamlar teker teker yüklenir, reklam ekrandayken yüklenmez; tabloya aynı anda iki yazı gelmez. Oyuncu için fark: dört ödül düğmesi açılıştan sonra birkaç saniye arayla, sırayla hazır olur (yardımcı, para, can, ek hamle).
+  - **Eklenti yine reddederse** (ya da Google göstermezse): ödül verilmez, günün sayacı artmaz, düğme "Reklam şu an yok." yazar, yerine hemen yeni reklam istenir. Yardımcı sorusunda pencere artık sessizce kapanmaz: aynı yazı çıkar, oyuncu Vazgeç'le döner (yeni yazı yok; var olan cümle).
+  - Hazır reklam ödül türüne göre değil reklam birimine göre tutulur (geliştirme derlemesinde dört ödül aynı test birimidir).
+  - **Kalan zayıflık (eklentide; oyunda kapatılamaz):** reklam kapanırken eklenti tablodan siliyor; tam o anda başka bir reklamın yüklenmesi biterse aynı kayıp yine olabilir. Oyun buna karşı yalnız yukarıdaki yolu izler (mesaj ve hemen yeniden yükleme).
+- **Denemeler:** `araclar/android/reklam-yarisi.mjs` (emülatörde çok kez açılış; eklentinin cevabı yazılır), `araclar/telefon-denetimi.cjs` 3f (dört reklam yeri: ödül bir kez, yarıda kapanınca ve reddedilince ödül yok, çift dokunuş, sırayla yükleme), açılış denemesi (dört reklam yerinin dördü de açılır ve ödül verir).
+- **Paketin içindeki kimlikler** (`araclar/android/aab-denetimi.mjs`): manifestte tek uygulama kimliği, oyunda dört ayrı reklam birimi; hepsi gerçek ve aynı hesaptan, Google'ın test kimliği yok. Tutmazsa paket üretilmez.
+
+### 1.28 1200 bölüm; yıldız kilidi, yer adları ve lokasyon kartları kalktı (Kemal, 30 Aralık 2026; öneri, `ajans/1200-bolum`)
+
+Sürüm **1.1.0 (versionCode 7)**; numara 1.29'da yükseldi.
+
+- **1200 bölüm.** Bölümler 1'den 1200'e numaralı. 0–600'ün dizilimi (sütunlar, saklı sıra, istekler) birebir aynı; bunu her derlemede `araclar/dizilim-denetimi.mjs` karşılaştırır (özet: `docs/denemeler/dizilim-ozeti-0-600.json`). Bir ayar 0–600'ü değiştirirse derleme durur.
+- **601–1200'de yeni kural yok**, bugünkü altı öğenin (Meraklı müşteri, kilitli bant yeri, çabuk bozulan ürün, yön değiştiren bant, bağlı sütunlar, sıralı sipariş) karışımları. 30'luk dilimler sırayla Nefes, Orta, Orta, Zirve; beş kez döner. Her dilim üç onluk (sakin, orta, sıkı), her onlukta üç takım bölümden bölüme döner. Altısı birden yalnız Zirve'nin son onluğunda, üç bölümde bir. Ayar: `bolumler.yeniOgeler.birlikte.dilimler` (60 yeni dilim, **DENEME**). Müşteri sayısı, bant yeri, sabır ve bant hızı 571–600'deki gibi sürer.
+- **10 yeni ürün** (Kemal, 30 Aralık; adlar ve bölümler onaylı): 615 Karpuz, 655 Milkshake, 700 Trileçe, 750 Nane çikolata, 805 Krep, 865 Meyveli buz, 930 Salep, 1000 Yaban mersini, 1075 Elmalı turta, 1155 Kâğıt helva. Ürün o bölüm kazanılınca açılır, bir sonraki bölümde gelir. Toplam 45 ürün; listenin sonuna eklendi, 0–600 değişmedi. Salep sıcak içilir, buzlu gelmez. Karpuz, Nane çikolata, Meyveli buz, Yaban mersini, Kâğıt helva "dondurma" türünde.
+  - **Külah, onaylı (Kemal, 30 Aralık 2026):** Meyveli buz ve Kâğıt helva bantta külaha konmaz (`KULAHSIZ_URUNLER`); külahın üstünde çubuklu buz ve kâğıt helva yanlış duruyordu. Öbür dondurmalar külahta.
+  - **Renkler, onaylı (Kemal, 30 Aralık 2026):** ürünlerin `renk` değerleri çizimlerden seçildi.
+  - **Renk körlüğü işaretleri, onaylı (Kemal, 30 Aralık 2026; on yeni ürünün on işareti):** beş yeni şekil (üst yarım, yan kum saati, köşe, çerçeve, üç çizgi) ve boşta duran "kum saati, koyu". Dondurma türündekiler açık zeminde, şekilleri ayrı. 45 işaret küçük boyda ölçüldü: en yakın ikili eskisiyle aynı (fark 0,12).
+  - **"Bütün ürünleri aç" rozeti** 45 ürünle kazanılır; 35 ürünle kazanmış olan kaybetmez.
+  - Resimler Kemal ile Kol'dan geldi, olduğu gibi kondu (dosya başına 16–32 KB; eski ürün resimleri 9 KB dolayında). Kaynağı: Google Flow, Nano Banana 3 (`docs/lisanslar.md`).
+- **Yıldız kilidi kalktı.** Bölümü geçen ilerler; sonraki sayfanın okunda kilit ve yıldız sayacı yok. Eski kilitte bekleyen oyuncu kaldığı bölümden sürer. `lokasyon.acmaYildizi` ayarı silindi.
+- **Yer adları Bölümler'den kalktı.** Başlık "Bölümler", altında sayfanın bölümleri ve geçilen bölüm ("601–630 · 12/30"); altta sayfa numarası ("21 / 40"). 30 bölümde bir değişen zemin rengi kaldı; 20 renk 601'den sonra ikinci tur döner. Sürekli Mod sayfasında da yer adı yazmaz, renk şeridi durur.
+- **Lokasyon kartları kalktı, 30 bölümde bir 150 altın sürer** (`para.kart`, tek sayı). Kart penceresi yerine bölüm sonu fişinde "+150" görünür. Albüm'de Kartlar sekmesi yok (Ürünler, Rozetler, Pullar). Ödülü verilen otuzluklar kayıtta eski `kartlar` listesinde durur; kartını almış oyuncuya aynı otuzluk için ikinci kez altın verilmez.
+- **"Bir lokasyonda bütün yıldızlar" rozeti** artık verilmez; kazanmış olanın Albüm'ünde durur, kazanmamış olan görmez (rozet sayısı 11 görünür).
+- **Sürekli Mod 1200. bölüm bitince açılır** (tek kural; kod aynı, sayı değişti). 600'ü bitirip Sürekli Mod'u açmış bir kayıt olursa (deneme girişiyle oynanmış olabilir) mod 1200 bitene dek kapanır; süren seri ve rekor kayıtta silinmeden durur, oyun hata vermez.
+- **Eski oyuncunun kaydı:** ilerleme, yıldızlar, altın, temalar, kostümler, rozetler, pullar aynı; geçiş kodu yok, kayıt okunurken 1200'e uzar. `araclar/kayit-gecisi-denetimi.mjs` her derlemede bakar (45 denetim). Geri dönüş: yeni sürümün kaydını 1.0.5'in okuma kodu hatasız okur ama yalnız ilk 600 bölümü tanır; eski sürüm kaydı yeniden yazarsa 601 sonrasının yıldızı gider. Play'de eski sürüm yenisinin üstüne kurulamaz; bu yol yalnız web'de eski sayfa önbellekten açılırsa var.
+- **Deneme aracı (Android):** reklam düğmesine dokunmadan önce reklam eklentisinin "gösterilemedi / yüklenemedi" haberi dinlenir; reklam ekranı açılmazsa hata iletisine kod ve ileti yazılır (`araclar/android/reklam-akisi.mjs`). Deneme gevşemedi; oyunun davranışı aynı.
+- **Ayarlar:** "Web'de iPhone (Safari) titreşimi desteklemez." notu yalnız tarayıcıda görünür, Android uygulamasında görünmez.
+- **Mağaza yazısı** (öneri, Play'e girilmedi): iki satır üç dilde düzeldi (`docs/magaza/magaza-girisi.md`).
+- **Ölçüm (30 Aralık, bilgisayarda):**
+  - Bölüm kurma: 601–1200'ün hepsi kazanma yolu bulunarak kuruluyor; en çok 11. denemede, en uzun 1,1 sn (bölüm 1170). Derlemedeki tavan 15 deneme.
+  - Zamansız bot (`araclar/zamansiz-bot.mjs`; çözücünün kurallarıyla, her bölüm 20 kez, hamlelerin %20'si rastgele; 0.74'teki botun kendisi değil, aynı tarifle yeniden yazıldı): 571–600 %34; 601–1200 toplam %35, otuzluklar %25–43. Türler: rahat %45, normal %37, zor %26, çok zor %16. En düşük otuzluk 1171–1200 (%25); Zirve dilimleri %25–33, Nefes %31–37, Orta %32–43. Otuzlukların müşteri ve bant sayıları aynı; fark tek tek dizilimlerden geliyor (aynı bölümde bot ya çoğunu kazanıyor ya hiçbirini). Bağlı sütun bağını erken koparmak (6 → 4 müşteri) denendi, sonucu değiştirmedi; **ayar yumuşatılmadı**, 1171–1200 Kemal'in telefon denemesine bırakıldı.
+  - Yukarıdaki bot ölçümü ve aşağıdaki oto-oyuncu ölçümü 10 ürün eklenmeden önce yapıldı. Ürünlü hâlde zamansız bot: 601–1200 %33, otuzluklar %26–50, en düşük 691–720 (%26). Zamanlı oto-oyuncu ürünlü hâlde yeniden ölçülmedi. Ürünlü kurulum: hepsi kuruldu, en çok 11. denemede, en uzun 1,0 sn (bölüm 1170).
+  - Zamanlı oto-oyuncu (tarayıcıda, sabır ve bozulma açık; her otuzluğun 10., 18. ve 30. bölümü, birer kez): 481–600'de 12 bölümün 2'sini, 601–1200'de 60 bölümün 11'ini bitirdi. Normal (18.) bölümler 4'te 2 ve 20'de 9; çok zor bölümler 8'de 0 ve 40'ta 2. Nefes 15'te 3, Orta 30'da 7, Zirve 15'te 1. Kayıpların hepsi müşterinin sabrı bitmesiyle. 571–600'den zor çıkan dilim görülmedi; örnek küçük. Ayrıntı: `docs/denemeler/1200-bolum-2026-12-30.md`.
+- Görüntüler ve denetimler PR'da. **Gerçek telefonda denenmedi.**
+
 ### 1.27 Sürüm 1.0.5: açılış, Baştan Başla sorusu, Günlük Ödül günde bir kez (Kemal, 26 ve 29 Aralık 2026; öneri, `ajans/1-0-5-duzeltmeler`)
 
 Can, ödül, fiyat ve süreler aynı. Sürüm **1.0.5 (versionCode 6)**.
