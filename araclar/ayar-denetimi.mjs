@@ -32,9 +32,10 @@ const lok = a.lokasyon ?? {};
 if (!pozitif(lok.bolumSayisi)) sorun('lokasyon.bolumSayisi', 'pozitif tam sayı olmalı');
 // Yıldız kilidi 30 Aralık 2026'da kalktı (tasarım belgesi 1.28): `acmaYildizi` alanı artık yok.
 if ('acmaYildizi' in lok) sorun('lokasyon.acmaYildizi', 'bu alan kalktı (yıldız kilidi yok); silinmeli');
-const gerekenLokasyon = Math.ceil((a.bolumSayisi || 0) / (lok.bolumSayisi || 1));
-if (!Array.isArray(lok.liste) || lok.liste.length < gerekenLokasyon)
-  sorun('lokasyon.liste', `${gerekenLokasyon} lokasyon gerekiyor (bölüm sayısı ÷ lokasyondaki bölüm), ${lok.liste?.length ?? 0} var`);
+// Liste yalnız zemin renkleridir ve biterse baştan döner (Kemal, 30 Aralık 2026; tasarım belgesi 1.28: yer adları ve
+// kartlar kalktı, 601–1200 aynı 20 rengin ikinci turu). Eskiden her 30 bölüme ayrı bir lokasyon şarttı (adı ve kartı
+// vardı); o kural bu yüzden kalktı. En az bir renk olmalı.
+if (!Array.isArray(lok.liste) || lok.liste.length < 1) sorun('lokasyon.liste', 'en az bir renk olmalı');
 (lok.liste ?? []).forEach((l, i) => {
   if (!l.ad || typeof l.ad !== 'string') sorun(`lokasyon.liste[${i}]`, 'adı boş');
   if (!renk(l.renk)) sorun(`lokasyon.liste[${i}] (${l.ad})`, `renk "#rrggbb" biçiminde olmalı ("${l.renk}")`);

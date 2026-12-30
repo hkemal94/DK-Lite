@@ -244,6 +244,13 @@ const DURUMLAR = [
   ['sonuc-uc-yildiz-sonsuz-buyuk', { ...kayitKur({ acik: SON, kadar: SON }), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.sonsuzBaslat(); o.hamle = 120; o.bosaTop = 20; o.puan = o.enYuksekPuan(); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   ['sonuc-uc-yildiz-etkinlik-buyuk', tarihli('2026-12-10', { 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }), "o.etkinlikBaslat(1); o.hamle = 30; o.bosaTop = 4; o.kacan = 1; o.puan = o.enYuksekPuan(); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   ['sonuc-600-kazandi', kayitKur({ acik: 600, kadar: 599 }), "o.bolumBaslat(600); o.bitir('kazandin')", 2500],
+  // 1200 bölüm (Kemal, 30 Aralık 2026; tasarım belgesi 1.28): 601'in sayfası (20 rengin ikinci turu), son sayfa, son bölüm
+  // ve bitişi ("Bütün bölümler bitti"; Sürekli Mod bundan sonra açılır). SON ayar dosyasından.
+  ['bolumler-601', kayitKur({ acik: 601, yildiz: 3, kadar: 600 }), "o.listeAc('giris')", 600],
+  ['bolumler-son-sayfa', kayitKur({ acik: SON - 15, yildiz: 2, kadar: SON - 16 }), "o.listeAc('giris')", 600],
+  ['oyun-601', kayitKur({ acik: 601, kadar: 600 }), 'o.bolumBaslat(601)', 3000],
+  ['oyun-son-bolum', kayitKur({ acik: SON, kadar: SON - 1 }), `o.bolumBaslat(${SON})`, 3000],
+  ['sonuc-son-bolum-kazandi', kayitKur({ acik: SON, kadar: SON - 1 }), `o.bolumBaslat(${SON}); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())`, 2500],
   // Ayarlar duraklatmadan (Kemal, 22 Aralık 2026; 1.07): aynı ekran, Dil satırı yok; kapanınca menü geri gelir.
   ['duraklat-ayarlar', kayitKur(), "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-ayarlar').click()", 900],
   ['duraklat-ayarlar-kapat', kayitKur(), "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-ayarlar').click(); document.querySelector('#ayarlar-kapat').click()", 900],
