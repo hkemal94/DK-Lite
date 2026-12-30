@@ -101,7 +101,7 @@ const bolum = (kaynak, bas) => {
   return kaynak.slice(i, kaynak.indexOf('];', i) + 2 || kaynak.indexOf('};', i) + 2);
 };
 for (const [bas, alan] of [
-  ['export const ROZETLER', /\bad:\s*('(?:\\.|[^'\\])*')/g],
+  ['export const ESKI_ROZETLER', /\bad:\s*('(?:\\.|[^'\\])*')/g],
   ['export const ERIME_BICIMLERI', /\b(?:yazi|kisa):\s*('(?:\\.|[^'\\])*')/g],
 ]) {
   for (const m of bolum(ayarlarTs, bas).matchAll(alan)) bak(coz(m[1]), `src/ayarlar.ts → ${bas.split(' ').pop()}`);

@@ -33,6 +33,12 @@ export function etkinlikKazanilan(id: string): number {
   return oku()[id] ?? 0;
 }
 
+// Tamamlanan etkinlik sayısı (bütün bölümleri kazanılan): toplam, yıllar birikir; aynı bayramın iki yılı iki kez,
+// Ramazan ve Kurban ayrı sayılır. Takvimden kalkan etkinliklerden tamamlanmış olanlar da sayılır (rozet: src/rozet.ts).
+export function tamamlananEtkinlikSayisi(): number {
+  return Object.values(oku()).filter((n) => n >= ETKINLIK_BOLUM_SAYISI).length;
+}
+
 export const etkinlikBittiMi = (id: string) => etkinlikKazanilan(id) >= ETKINLIK_BOLUM_SAYISI;
 
 export interface EtkinlikSonucu {

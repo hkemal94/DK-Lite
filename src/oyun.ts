@@ -31,7 +31,7 @@ import {
   HEDIYE_CAN_EN_COK,
   GUNLUK_7_PARA,
   GUNLUK_PARA,
-  ROZETLER,
+  ESKI_ROZETLER,
   SANDIK_PARA,
   AY_TEMALI,
   ESKI_TEMALAR,
@@ -119,7 +119,8 @@ import {
   type Etkinlik,
 } from './ayTemasi';
 import { karDegiskenleri } from './karTanesi';
-import { etkinlikBittiMi, etkinlikKazanildi, etkinlikKazanilan } from './etkinlik';
+import { etkinlikBittiMi, etkinlikKazanildi, etkinlikKazanilan, tamamlananEtkinlikSayisi } from './etkinlik';
+import { KARSILIKSIZ_ESKI_ROZETLER, YENI_ROZETLER, gunSerisiIsle, rozetAdi, rozetOdulu, rozetResmi, yeniKazanilanlar, yeniRozetMi, type RozetSayaclari } from './rozet';
 import { taklitTarih, taklitTarihAyarla } from './tarih';
 import { isaretSvg } from './isaretler';
 import { urunSimgesi } from './urunSimgesi';
@@ -584,6 +585,8 @@ export class Oyun {
     }
     // Lokasyon kartları gelmeden önce bitirilen lokasyonların kartı ve parası (sessizce).
     this.kartBak();
+    // 2.0.0 rozetleri: sayısı zaten dolmuş yeni rozet ilk açılışta ödülüyle gelir (sessizce; Albüm'de açık görünür).
+    this.rozetBak();
     this.iskeletKur();
     musteriResimleriniYukle();
     // Oyun açılınca önce giriş ekranı gelir (Kemal, 22 Ekim). Arkada kaldığı
@@ -3752,7 +3755,12 @@ export class Oyun {
     const pulAyi = gunlukSonuc?.ayTamam ? gunluk.slice(0, 7) : '';
     const buyukPul = !!pulAyi && ceyrekTamamMi(tamamlananAylar(gunlukYildizlar()), pulAyi);
     // Yeni rozetler (kayıt güncellendikten sonra bakılır).
-    const yeniRozetler = this.rozetBak(kazandi && no > 0 && this.bosaTop === 0);
+    // Boşa top göndermeden bitirilen bölüm sayılır (2.0.0 rozeti; sayaç 2.0.0'da sıfırdan başlar).
+    if (kazandi && no > 0 && this.bosaTop === 0) {
+      koleksiyon().temizBolum += 1;
+      koleksiyonKaydet();
+    }
+    const yeniRozetler = this.rozetBak();
     const yeniKartlar = this.kartBak();
 
     // Sonuç penceresi (Kemal, 5 Kasım akşamı: fiş "olmamış"; "Sonuç penceresi"):
@@ -4158,13 +4166,14 @@ export class Oyun {
       this.gunlukDugmesiCiz();
       const kol = koleksiyon();
       kol.gunlukSeri = Math.max(kol.gunlukSeri, sira + 1);
+      gunSerisiIsle(kol, bugunTarih()); // art arda gün rozeti (src/rozet.ts)
       koleksiyonKaydet();
       const para = GUNLUK_PARA + (sira === GUNLUK_ODULLER.length - 1 ? GUNLUK_7_PARA : 0);
       paraEkle(para);
       // Can bu arada sınırın altına indiyse can verilir; hâlâ sınırdaysa yardımcı (pencerede yazdığı gibi).
       const o = GUNLUK_ODULLER[sira] === 'bir-can' && canDurumu().can >= HEDIYE_CAN_EN_COK ? 'yardimci' : GUNLUK_ODULLER[sira];
       const pencere = this.gunlukOdulVer(o);
-      const adimlar = [() => paraSatiri(pencere(), para), ...this.rozetBak(false).map((r) => () => this.rozetPenceresi(r))];
+      const adimlar = [() => paraSatiri(pencere(), para), ...this.rozetBak().map((r) => () => this.rozetPenceresi(r))];
       this.odulSirasi(adimlar, false, this.kok);
       this.canCiz();
     });
@@ -4293,43 +4302,55 @@ export class Oyun {
     return ort;
   }
 
-  // Rozetler (Kemal onayladı, 9 Kasım): yeni kazanılanları verir, ödülünü işler, döndürür.
-  private rozetBak(kusursuz: boolean): string[] {
+  // Oyundaki bütün ürünlerin sayısı ("Bütün ürünleri aç" rozetinin hedefi; yeni ürün eklenince kendiliğinden büyür).
+  private toplamUrun(): number {
+    return BASLANGIC_URUNLERI.length + HEDIYE_SIRASI.length;
+  }
+
+  // Rozet sayaçları (2.0.0; src/rozet.ts): her konunun bugünkü sayısı.
+  private rozetSayaclari(): RozetSayaclari {
     const k = koleksiyon();
-    const uc = this.kayit.yildizlar.filter((y) => y >= 3).length;
-    const urun = this.acikUrunler().length;
-    const toplamUrun = BASLANGIC_URUNLERI.length + HEDIYE_SIRASI.length;
-    let tamLokasyon = false;
-    for (let m = 0; m * SAYFADA_BOLUM < BOLUM_SAYISI; m++) if (mahalleYildizi(this.kayit.yildizlar, m) >= SAYFADA_BOLUM * 3) tamLokasyon = true;
-    const kosul: Record<string, boolean> = {
-      'ilk-adim': ogreticiBittiMi(),
-      'musteri-100': k.musteri >= 100,
-      'musteri-1000': k.musteri >= 1000,
-      'yildiz3-10': uc >= 10,
-      'yildiz3-50': uc >= 50,
-      'seri-5': k.enUzunSeri >= 5,
-      'seri-10': k.enUzunSeri >= 10,
-      'lokasyon-tam': tamLokasyon,
-      'urun-10': urun >= 10,
-      'urun-hepsi': urun >= toplamUrun,
-      'gunluk-7': k.gunlukSeri >= 7,
-      kusursuz: kusursuz || k.rozetler.includes('kusursuz'),
+    return {
+      bolum: this.kayit.yildizlar.filter((y) => y > 0).length,
+      musteri: k.musteri,
+      yildiz: this.kayit.yildizlar.filter((y) => y >= 3).length,
+      ustuste: k.enUzunSeri,
+      urun: this.acikUrunler().length,
+      urunToplam: this.toplamUrun(),
+      gun: k.gunSerisiEnCok,
+      temiz: k.temizBolum,
+      etkinlik: tamamlananEtkinlikSayisi(),
     };
-    const yeni: string[] = [];
-    for (const r of ROZETLER) {
-      if (k.rozetler.includes(r.id) || !kosul[r.id]) continue;
-      k.rozetler.push(r.id);
-      k.para += r.odul.para;
-      if (r.odul.yardimci) yardimciEkle(rastgeleYardimci());
-      if (r.odul.can) canEkle(1);
-      yeni.push(r.id);
+  }
+
+  // Rozetler (2.0.0: 24 rozet): sayısı dolmuş, henüz alınmamış rozetleri verir, ödülünü işler, döndürür.
+  // Alınmış rozetin ödülü ikinci kez verilmez (eski oyuncunun karşılığı olan rozetleri kayıtta açık gelir).
+  private rozetBak(): string[] {
+    const k = koleksiyon();
+    const yeni = yeniKazanilanlar(k.rozetler, this.rozetSayaclari());
+    for (const id of yeni) {
+      const odul = rozetOdulu(id);
+      k.rozetler.push(id);
+      k.para += odul.para;
+      if (odul.yardimci) yardimciEkle(rastgeleYardimci());
+      if (odul.can) canEkle(1);
     }
     if (yeni.length) koleksiyonKaydet();
     return yeni;
   }
 
+  // Rozetin adı ve ödül satırı (yeni 24 rozet ve eski oyuncuda kalan iki eski rozet).
+  private rozetYazisi(id: string): { ad: string; odul: string } {
+    if (!yeniRozetMi(id)) return { ad: ESKI_ROZETLER.find((x) => x.id === id)?.ad ?? '', odul: '' };
+    const o = rozetOdulu(id);
+    const parcalar = [`+${o.para}`];
+    if (o.yardimci) parcalar.push(t('Yardımcı'));
+    if (o.can) parcalar.push(t('+1 can'));
+    return { ad: rozetAdi(id, this.toplamUrun()), odul: parcalar.join(' · ') };
+  }
+
   private rozetPenceresi(id: string): HTMLDivElement {
-    const r = ROZETLER.find((x) => x.id === id)!;
+    const r = this.rozetYazisi(id);
     const ort = odulOrtusu('rozet-odul', t('Rozet!'));
     ort.classList.add('m2-odul');
     ort.dataset.rozet = id;
@@ -4344,12 +4365,9 @@ export class Oyun {
     const ad = document.createElement('div');
     ad.className = 'odul-ad';
     ad.textContent = r.ad;
-    const parcalar = [`+${r.odul.para}`];
-    if (r.odul.yardimci) parcalar.push(t('Yardımcı'));
-    if (r.odul.can) parcalar.push(t('+1 can'));
     const not = document.createElement('div');
     not.className = 'odul-not rozet-odul-not';
-    not.innerHTML = `${PARA_SVG}<span>${parcalar.join(' · ')}</span>`;
+    if (r.odul) not.innerHTML = `${PARA_SVG}<span>${r.odul}</span>`;
     kutu.append(sahne, ad, not, odulTamam());
     return ort;
   }
@@ -4357,7 +4375,7 @@ export class Oyun {
   // Rozete dokununca: adı (ne yapınca kazanılır), ödülü ve alındı mı.
   private rozetBilgi(id: string, alindi: boolean) {
     this.kok.querySelector('#rozet-bilgi')?.remove();
-    const r = ROZETLER.find((x) => x.id === id)!;
+    const r = this.rozetYazisi(id);
     const ort = odulOrtusu('rozet-bilgi', alindi ? t('Alındı') : t('Kilitli'));
     const kutu = ort.firstElementChild as HTMLDivElement;
     const sahne = document.createElement('div');
@@ -4368,12 +4386,9 @@ export class Oyun {
     const ad = document.createElement('div');
     ad.className = 'odul-ad';
     ad.textContent = r.ad;
-    const parcalar = [`+${r.odul.para}`];
-    if (r.odul.yardimci) parcalar.push(t('Yardımcı'));
-    if (r.odul.can) parcalar.push(t('+1 can'));
     const not = document.createElement('div');
     not.className = 'odul-not rozet-odul-not';
-    not.innerHTML = `${PARA_SVG}<span>${parcalar.join(' · ')}</span>`;
+    if (r.odul) not.innerHTML = `${PARA_SVG}<span>${r.odul}</span>`;
     const tamam = odulTamam();
     tamam.addEventListener('click', () => ort.remove());
     ort.addEventListener('click', (e) => { if (e.target === ort) ort.remove(); });
@@ -4477,10 +4492,16 @@ export class Oyun {
       }
     } else if (sekme === 'rozet') {
       const alinan = koleksiyon().rozetler;
-      for (const r of ROZETLER) {
-        toplam++;
+      // 24 rozet: her satır bir konu, soldan sağa bronz, gümüş, altın. Karşılığı olmayan iki eski rozet yalnız kazanmış
+      // olanda, en altta; sayaca girmez.
+      const liste = [...YENI_ROZETLER.map((r) => r.id), ...KARSILIKSIZ_ESKI_ROZETLER.filter((id) => alinan.includes(id))];
+      for (const id of liste) {
+        const r = { id, ad: this.rozetYazisi(id).ad };
         const a = alinan.includes(r.id);
-        if (a) acikSayi++;
+        if (yeniRozetMi(id)) {
+          toplam++;
+          if (a) acikSayi++;
+        }
         // Yalnız simge; dokununca açıklaması (Kemal, 9 Kasım: "üzerine basıldığında açıklamaları görünsün").
         const k = document.createElement('button');
         k.className = 'album-urun album-rozet' + (a ? '' : ' kapali');
@@ -5690,6 +5711,16 @@ const ROZET_RENK: Record<string, string> = {
 };
 function rozetCiz(id: string, alindi: boolean): HTMLDivElement {
   const d = document.createElement('div');
+  // 2.0.0'ın 24 rozeti onaylı çizimdir; kazanılmamış hâli aynı resim, gri ve soluk (stil.css → .rozet-resimli.kapali).
+  if (yeniRozetMi(id)) {
+    d.className = 'rozet rozet-resimli' + (alindi ? '' : ' kapali');
+    const resim = document.createElement('img');
+    resim.src = rozetResmi(id);
+    resim.alt = '';
+    resim.draggable = false;
+    d.appendChild(resim);
+    return d;
+  }
   d.className = 'rozet' + (alindi ? '' : ' kapali');
   d.style.setProperty('--rozet', ROZET_RENK[id] ?? '#ffd23f');
   // Kilitliyken simge bulanık, sansürlü gibi (Kemal, 9 Kasım: "kilitliyken ... sansürlü gibi blurlu olsun").

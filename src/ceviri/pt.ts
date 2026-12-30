@@ -367,6 +367,15 @@ export const PT: Record<string, string> = {
   'Tekrar': 'Repetir',
   '{0}. gün ödülü: {1}': 'Prêmio do dia {0}: {1}',
   '+{0} altın': '+{0} ouro',
+  // 2.0.0 rozetleri: konu ve hedef cümlesi (aday; Kemal görür)
+  '{0} bölüm geç': 'Passe {0} fases',
+  '{0} müşteriye hizmet et': 'Atenda {0} clientes',
+  '{0} bölümü üç yıldızla bitir': 'Termine {0} fases com 3 estrelas',
+  'Üst üste {0} bölüm kazan': 'Vença {0} fases seguidas',
+  '{0} ürün aç': 'Desbloqueie {0} produtos',
+  '{0} gün art arda günlük ödül al': 'Pegue o prêmio diário {0} dias seguidos',
+  'Boşa top göndermeden {0} bölüm bitir': 'Termine {0} {0|fase|fases} sem desperdiçar bolas',
+  '{0} etkinlik tamamla': 'Conclua {0} {0|evento|eventos}',
 };
 
 // Etkinlik temalarının adları (ayar dosyası takvim.etkinlikTemalari). Ayrı sözlükte: "19 Mayıs" hem özel günün

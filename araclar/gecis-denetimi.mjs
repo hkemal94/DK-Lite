@@ -1,11 +1,12 @@
 // Kayıt geçişi denetimi (2.0.0; Kemal, 30 Aralık 2026; tasarım belgesi 2.00).
 // 1.0.x kaydı 2.0.0'da açılınca ne olur: renkler (Krem, Mor, Koyu mor) ve eski temalar. Oyunun kendi kodunu kurar
 // (src/koleksiyon.ts) ve sahte bir telefon kaydıyla dener; ekran açmaz.
+// Rozetler (24 rozet: hedef, ödül, eski 12 rozetin karşılığı, ödülün ikilenmemesi) ve etkinlik takvimi de burada.
 // Bakılanlar: yeni oyuncu · eski oyuncu, başlangıç teması seçili · başka tema seçili · Gece sahibi · etkinlik teması
 // seçili · geçiş iki kez çalışınca aynı sonuç · bozuk ve eksik alanlar · koleksiyon kaydı hiç yazılmamış eski oyuncu.
 // Çalıştırma: node araclar/gecis-denetimi.mjs   (sorun varsa çıkış kodu 1; npm run denetimler de çalıştırır)
 import { build } from 'vite';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -37,7 +38,7 @@ try {
     root: KOK,
     logLevel: 'silent',
     configFile: false,
-    build: { lib: { entry: { koleksiyon: join(KOK, 'src/koleksiyon.ts'), ayTemasi: join(KOK, 'src/ayTemasi.ts'), etkinlik: join(KOK, 'src/etkinlik.ts') }, formats: ['es'] }, outDir: gecici, emptyOutDir: true, minify: false },
+    build: { lib: { entry: { koleksiyon: join(KOK, 'src/koleksiyon.ts'), ayTemasi: join(KOK, 'src/ayTemasi.ts'), etkinlik: join(KOK, 'src/etkinlik.ts'), rozet: join(KOK, 'src/rozet.ts') }, formats: ['es'] }, outDir: gecici, emptyOutDir: true, minify: false },
   });
   let n = 0;
   // Her çağrı oyunu baştan açmak gibidir (bellekteki kayıt sıfırlanır).
@@ -160,7 +161,69 @@ try {
   esit(etk.etkinlikKazanildi('yilbasi-2027-01-01', 3), { ilkKez: true, sonBolum: false }, 'süren etkinlik eski kayıtla ilerler');
   esit(JSON.parse(globalThis.window.localStorage.getItem('dk-lite-etkinlik'))['surek-gelenegi-2026-12-01'], 5, 'kalkan etkinliğin kaydı yazarken silinmez');
   for (const bozuk of ['{bozuk', '[]', '7', 'null']) { telefon({ 'dk-lite-etkinlik': bozuk }); esit(etk.etkinlikKazanilan('yilbasi-2027-01-01'), 0, `bozuk etkinlik kaydı (${bozuk}) çökmez`); }
-  // EKLER (rozetler) bu satırın altına gelir.
+
+  // ---------- 24 rozet (2.0.0) ----------
+  const rz = await modul('rozet');
+  const say = (ek = {}) => ({ bolum: 0, musteri: 0, yildiz: 0, ustuste: 0, urun: 9, urunToplam: 35, gun: 0, temiz: 0, etkinlik: 0, ...ek });
+  esit(rz.YENI_ROZETLER.length, 24, 'rozet sayısı');
+  // Onaylı hedefler ve ödüller.
+  const HEDEF = { bolum: [30, 300, 1200], musteri: [100, 1000, 10000], yildiz: [10, 50, 300], ustuste: [5, 10, 25], urun: [10, 25, 35], gun: [7, 30, 100], temiz: [1, 10, 50], etkinlik: [1, 3, 7] };
+  const KADEME = ['bronz', 'gumus', 'altin'];
+  let toplamPara = 0;
+  for (const [konu, h] of Object.entries(HEDEF)) KADEME.forEach((kd, i) => {
+    const id = `${konu}-${kd}`;
+    esit(rz.rozetHedefi(id, 35), h[i], `${id} hedefi`);
+    bekle(!rz.rozetTamam(id, say({ [konu]: h[i] - 1 })) && rz.rozetTamam(id, say({ [konu]: h[i] })), `${id}: hedefin bir eksiğinde kapalı, hedefte açık olmalı`);
+    esit(rz.rozetOdulu(id), [{ para: 100 }, { para: 200, yardimci: true }, { para: 300, can: true }][i], `${id} ödülü`);
+    toplamPara += rz.rozetOdulu(id).para;
+    bekle(rz.rozetAdi(id, 35).length > 3 && !rz.rozetAdi(id, 35).includes('{'), `${id} adı boş ya da yer tutuculu`);
+    bekle(existsSync(join(KOK, 'public', rz.rozetResmi(id))), `${id} resmi yok: public/${rz.rozetResmi(id)}`);
+  });
+  esit(toplamPara, 4800, '24 rozetin toplam altını');
+  // "Hepsi" ürün sayısını koddan okur: 10 ürün eklenince hedef 45; bölümün altını oyundaki bölüm sayısına bakmaz.
+  esit([rz.rozetHedefi('urun-altin', 45), rz.rozetTamam('urun-altin', say({ urun: 35, urunToplam: 45 })), rz.rozetTamam('urun-altin', say({ urun: 45, urunToplam: 45 }))], [45, false, true], 'ürünün altını bütün ürünler');
+  esit(rz.rozetHedefi('bolum-altin', 45), 1200, 'bölümün altını 1200');
+  // Eski oyuncu: karşılığı olan 10 rozet açık gelir, hiçbiri silinmez, iki kez çalışınca aynı.
+  const ESKI12 = ['ilk-adim', 'musteri-100', 'musteri-1000', 'yildiz3-10', 'yildiz3-50', 'seri-5', 'seri-10', 'lokasyon-tam', 'urun-10', 'urun-hepsi', 'gunluk-7', 'kusursuz'];
+  const gecen = rz.rozetGecisi(ESKI12);
+  esit(gecen, [...ESKI12, 'musteri-bronz', 'musteri-gumus', 'yildiz-bronz', 'yildiz-gumus', 'ustuste-bronz', 'ustuste-gumus', 'urun-bronz', 'urun-altin', 'gun-bronz', 'temiz-bronz'], 'eski 12 rozetin geçişi');
+  esit(rz.rozetGecisi(gecen), gecen, 'rozet geçişi iki kez çalışınca aynı');
+  esit(rz.rozetGecisi(['ilk-adim', 'lokasyon-tam']), ['ilk-adim', 'lokasyon-tam'], 'karşılığı olmayan iki rozet olduğu gibi kalır');
+  esit(rz.rozetGecisi([]), [], 'rozetsiz kayıt');
+  // Kayıttan geçince de aynı (koleksiyonCoz), ikinci açılışta değişmez.
+  k = iki({ rozetler: ['musteri-100', 'kusursuz', 'ilk-adim'], musteri: 400, tema: 'mor', temalar: ['mor'] }, true, 'eski rozetli kayıt');
+  esit(k.rozetler, ['musteri-100', 'kusursuz', 'ilk-adim', 'musteri-bronz', 'temiz-bronz'], 'kayıttaki eski rozetlerin karşılığı açılır');
+  esit([k.gunSerisi, k.gunSerisiEnCok, k.gunSerisiGunu, k.temizBolum], [0, 0, '', 0], 'art arda gün ve boşa topsuz bölüm sayacı sıfırdan başlar');
+  // Ödül iki kez verilmez: karşılığı açık gelen rozet "yeni kazanılan" sayılmaz; sayısı dolmuş yeni rozet sayılır.
+  const eskiOyuncu = say({ bolum: 40, musteri: 1500, yildiz: 60, ustuste: 12, urun: 35, gun: 0, temiz: 0 });
+  esit(rz.yeniKazanilanlar(gecen, eskiOyuncu), ['bolum-bronz', 'urun-gumus'], 'eski oyuncunun ilk açılışta ödülüyle gelen rozetleri');
+  esit(rz.yeniKazanilanlar([...gecen, 'bolum-bronz', 'urun-gumus'], eskiOyuncu), [], 'ikinci bakışta yeni rozet yok (ödül ikilenmez)');
+  // 7 gün ve boşa topsuz bronzu olanın bronzu durur; gümüş için sayaç sıfırdan başlar.
+  bekle(gecen.includes('gun-bronz') && gecen.includes('temiz-bronz') && !rz.rozetTamam('gun-gumus', eskiOyuncu) && !rz.rozetTamam('temiz-gumus', eskiOyuncu), 'gün ve boşa topsuz: bronz durur, gümüş sıfırdan');
+  // "Bütün ürünler" rozetini kazanmış olan, 10 ürün eklenince altını kaybetmez ve ikinci kez ödül almaz.
+  const urunEklendi = say({ urun: 35, urunToplam: 45 });
+  bekle(gecen.includes('urun-altin') && !rz.yeniKazanilanlar(gecen, urunEklendi).includes('urun-altin'), 'bütün ürünler: altın kalır, ödülü ikinci kez verilmez');
+  // Yeni oyuncu: hiçbir rozet hazır gelmez.
+  esit(rz.yeniKazanilanlar([], say()), [], 'yeni oyuncuda hazır rozet yok');
+  // Bozuk sayaç çökmez, rozet vermez.
+  esit(rz.yeniKazanilanlar([], say({ musteri: NaN, bolum: undefined, urunToplam: 0, urun: 0 })), [], 'bozuk sayaç rozet vermez');
+  // Art arda gün: dünden sonra bugün artar; aynı gün ve geri alınan tarih saymaz; gün kaçınca 1'den; en uzun seri durur.
+  const g = { gunSerisi: 0, gunSerisiEnCok: 0, gunSerisiGunu: '' };
+  const adim = (gun) => { rz.gunSerisiIsle(g, gun); return [g.gunSerisi, g.gunSerisiEnCok]; };
+  esit(adim('2026-12-30'), [1, 1], 'gün serisi: ilk gün');
+  esit(adim('2026-12-30'), [1, 1], 'gün serisi: aynı gün ikinci kez sayılmaz');
+  esit(adim('2026-12-31'), [2, 2], 'gün serisi: ertesi gün');
+  esit(adim('2027-01-01'), [3, 3], 'gün serisi: yıl dönümü');
+  esit(adim('2026-12-25'), [3, 3], 'gün serisi: geri alınan tarih sayılmaz');
+  esit(adim('2027-01-03'), [1, 3], 'gün serisi: gün kaçınca 1, en uzun seri durur');
+  esit(adim('bozuk'), [1, 3], 'gün serisi: bozuk tarih sayılmaz');
+  g.gunSerisiGunu = 'bozuk'; esit(adim('2027-03-01'), [1, 3], 'gün serisi: kayıttaki bozuk tarih çökmez');
+  esit(adim('2027-03-02'), [2, 3], 'gün serisi: ay başı');
+  // Etkinlik rozeti toplam sayar: yıllar birikir, Ramazan ve Kurban ayrı, yarım kalan sayılmaz, kalkan etkinlikten tamamlanan sayılır.
+  telefon({ 'dk-lite-etkinlik': JSON.stringify({ 'yilbasi-2027-01-01': 5, 'yilbasi-2028-01-01': 5, 'ramazan-bayrami-2027-03-09': 5, 'kurban-bayrami-2027-05-16': 5, 'anneler-gunu-2027-05-09': 4, 'surek-gelenegi-2026-12-01': 5, bozuk: 'x' }) });
+  esit(etk.tamamlananEtkinlikSayisi(), 5, 'tamamlanan etkinlik sayısı');
+  telefon({});
+  esit(etk.tamamlananEtkinlikSayisi(), 0, 'etkinlik kaydı yokken 0');
 } finally {
   rmSync(gecici, { recursive: true, force: true });
 }
@@ -170,4 +233,4 @@ if (sorunlar.length) {
   for (const s of sorunlar) console.error('  - ' + s);
   process.exit(1);
 }
-console.log(`Kayıt geçişi temiz (${sayi} deneme): renkler ve eski temalar, etkinlik takvimi.`);
+console.log(`Kayıt geçişi temiz (${sayi} deneme): renkler ve eski temalar, etkinlik takvimi, 24 rozet.`);

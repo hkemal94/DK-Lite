@@ -358,6 +358,15 @@ export const EN: Record<string, string> = {
   'Tekrar': 'Replay',
   '{0}. gün ödülü: {1}': 'Day {0} reward: {1}',
   '+{0} altın': '+{0} gold',
+  // 2.0.0 rozetleri: konu ve hedef cümlesi (aday; Kemal görür)
+  '{0} bölüm geç': 'Clear {0} levels',
+  '{0} müşteriye hizmet et': 'Serve {0} customers',
+  '{0} bölümü üç yıldızla bitir': 'Finish {0} levels with 3 stars',
+  'Üst üste {0} bölüm kazan': 'Win {0} levels in a row',
+  '{0} ürün aç': 'Unlock {0} products',
+  '{0} gün art arda günlük ödül al': 'Claim the daily reward {0} days in a row',
+  'Boşa top göndermeden {0} bölüm bitir': 'Finish {0} {0|level|levels} without wasting a scoop',
+  '{0} etkinlik tamamla': 'Complete {0} {0|event|events}',
 };
 
 // Etkinlik temalarının adları (Kemal, 5 Aralık 2026: önerilen adların hepsi; ayar dosyası takvim.etkinlikTemalari).

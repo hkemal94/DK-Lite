@@ -4018,3 +4018,12 @@ button.gunluk-serit { cursor: pointer; }
 .m2-sekmeler.album-sekmeler.bes { display: flex; gap: 5px; }
 .m2-sekmeler.bes .m2-sekme, .m2-sekmeler.bes .m2-sekme.album-sekme, .yazi-buyuk .m2-sekmeler.bes .m2-sekme { flex: 1 1 auto; min-width: 0; padding-left: 4px; padding-right: 4px; font-size: 13px; letter-spacing: -0.01em; white-space: nowrap; }
 @media (max-width: 370px) { .m2-sekmeler.album-sekmeler.bes { gap: 3px; } .m2-sekmeler.bes .m2-sekme, .m2-sekmeler.bes .m2-sekme.album-sekme, .yazi-buyuk .m2-sekmeler.bes .m2-sekme { font-size: 11px; padding-left: 2px; padding-right: 2px; letter-spacing: -0.02em; } }
+
+/* ---------- 24 rozet (2.0.0; Kemal, 30 Aralık 2026): onaylı çizimler ----------
+   Kazanılmamış hâli aynı resim, gri ve soluk (çizimin notu: grayscale 1, opacity 0.38). Eski oyuncuda kalan iki eski
+   rozet (0. bölüm, lokasyon) eski yuvarlak çizimiyle durur. */
+.rozet.rozet-resimli, .rozet.rozet-resimli.kapali { background: none; border: 0; border-radius: 0; box-shadow: none; filter: none; }
+.rozet.rozet-resimli img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.rozet.rozet-resimli.kapali img { filter: grayscale(1); opacity: 0.38; }
+.album-kutu .album-rozet .album-simge:has(.rozet-resimli), .album-urun.album-rozet.kapali .album-simge:has(.rozet-resimli) { width: 76px; height: 76px; }
+.rozet-buyuk.rozet-resimli { width: 132px; height: 132px; }

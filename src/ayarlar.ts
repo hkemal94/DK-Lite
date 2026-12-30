@@ -895,21 +895,11 @@ export const KOSTUM_ADLARI: Record<Kostum, string> = Object.fromEntries(AYAR.mag
 export const KOSTUM_FIYATI: number = AYAR.magaza.kostumFiyati;
 // Lokasyon kartı açılınca verilen para (Kemal, 9 Kasım: "Lokasyon kartı + ödül"). Onaylı (Kemal, 7 Aralık 2026).
 export const KART_PARASI: number = AYAR.para.kart;
-// Rozetler (Kemal onayladı, 9 Kasım). Ödül: para; bazılarında yardımcı ya da can.
-export type RozetOdulu = { para: number; yardimci?: boolean; can?: boolean };
-export const ROZETLER: { id: string; ad: string; odul: RozetOdulu }[] = [
-  { id: 'ilk-adim', ad: '0. bölümü bitir', odul: { para: 50 } },
-  { id: 'musteri-100', ad: '100 müşteriye hizmet', odul: { para: 100 } },
-  { id: 'musteri-1000', ad: '1000 müşteriye hizmet', odul: { para: 200, yardimci: true } },
-  { id: 'yildiz3-10', ad: '10 bölüm 3 yıldız', odul: { para: 100 } },
-  { id: 'yildiz3-50', ad: '50 bölüm 3 yıldız', odul: { para: 200, can: true } },
-  { id: 'seri-5', ad: '5 bölüm üst üste', odul: { para: 100 } },
-  { id: 'seri-10', ad: '10 bölüm üst üste', odul: { para: 200, yardimci: true } },
-  { id: 'lokasyon-tam', ad: 'Bir lokasyonda bütün yıldızlar', odul: { para: 150 } },
-  { id: 'urun-10', ad: '10 ürün aç', odul: { para: 100 } },
-  { id: 'urun-hepsi', ad: 'Bütün ürünleri aç', odul: { para: 200, yardimci: true } },
-  { id: 'gunluk-7', ad: '7 gün art arda', odul: { para: 150 } },
-  { id: 'kusursuz', ad: 'Boşa top göndermeden bitir', odul: { para: 100 } },
+// Rozetler: 2.0.0'ın 24 rozeti src/rozet.ts'te (hedefler, ödüller, adlar). Burada yalnız 1.0.x'in yeni takımda karşılığı
+// olmayan iki rozeti durur: kazanmış olanda Rozetler'in en altında görünür, yeni oyuncu kazanamaz.
+export const ESKI_ROZETLER: { id: string; ad: string }[] = [
+  { id: 'ilk-adim', ad: '0. bölümü bitir' },
+  { id: 'lokasyon-tam', ad: 'Bir lokasyonda bütün yıldızlar' },
 ];
 
 // Seçili dile çeviri (dil.ts; çeviriler src/ceviri/): ürün, yardımcı, tema, rozet adları ve bozulma yazıları.
@@ -917,7 +907,7 @@ for (const u of URUNLER) u.ad = t(u.ad);
 for (const y of YARDIMCI_IDLERI) YARDIMCI_ADLARI[y] = t(YARDIMCI_ADLARI[y]);
 for (const tm of [...TEMALAR, ...ESKI_TEMALAR]) TEMA_ADLARI[tm] = t(TEMA_ADLARI[tm]);
 for (const k of KOSTUMLER) KOSTUM_ADLARI[k] = t(KOSTUM_ADLARI[k]);
-for (const r of ROZETLER) r.ad = t(r.ad);
+for (const r of ESKI_ROZETLER) r.ad = t(r.ad);
 for (const b of ERIME_BICIMLERI) {
   b.yazi = t(b.yazi);
   b.kisa = t(b.kisa);
