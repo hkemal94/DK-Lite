@@ -367,6 +367,7 @@ const DURUMLAR = [
       [`album-tema-${r}`, k, "o.albumAc('tema')", 500],
       [`takvim-${r}`, k, 'o.gunlukTakvimAc()', 600],
       [`ayarlar-${r}`, k, 'o.ayarlarAc()', 400],
+      [`bolumler-${r}`, k, "o.listeAc('giris')", 600],
       [`mola-${r}`, k, 'o.bolumBaslat(5); o.duraklat()', 900],
       [`oyun-${r}`, k, 'o.bolumBaslat(12)', 2500],
       [`rozet-odul-${r}`, k, "o.odulSirasi([() => o.rozetPenceresi('urun-altin')], false, o.kok)", 900],

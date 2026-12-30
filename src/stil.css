@@ -3895,7 +3895,7 @@ button.gunluk-serit { cursor: pointer; }
   --m-soluk: #75618f;
 }
 /* Koyu takım yalnız Sayfa, Kâğıt ve ödül pencerelerinde: Sahne (Ana ekran, bölüm sonu) resmin üstündeki beyaz hapları ve yazılarıyla aynı kalır. */
-#kok[data-tema="renk-koyu-mor"] :is(.m2-sayfa, .m2-kagit, .odul-ortu.m2-odul) {
+#kok[data-tema="renk-koyu-mor"] :is(.m2-sayfa, .m2-kagit, .odul-ortu.m2-odul, .liste.harita-ekran) {
   --m-zemin: #2b1650;
   --m-kagit: #331b5c;
   --m-hucre: #45297a;
@@ -3934,3 +3934,60 @@ button.gunluk-serit { cursor: pointer; }
 .rozet.rozet-resimli.kapali img { filter: grayscale(1); opacity: 0.38; }
 .album-kutu .album-rozet .album-simge:has(.rozet-resimli), .album-urun.album-rozet.kapali .album-simge:has(.rozet-resimli) { width: 76px; height: 76px; }
 .rozet-buyuk.rozet-resimli { width: 132px; height: 132px; }
+
+/* ---------- 2.0.0: Bölümler ekranı Sayfa düzeninde (tasarım belgesi 2.00 eki) ----------
+   Üstte geri, ana sayfa, başlık ve can; ortada 30 bölümün kartı (zemini o otuzluğun rengi); altta sayfa okları.
+   Yanlarda 16 pay. Zemin ve yazılar seçili rengin (Krem, Mor, Koyu mor). */
+.liste.harita-ekran.desenli { background: var(--m-zemin); }
+.harita-kutu.kutulu, .harita-kutu.kutulu.resimli { background: none; }
+.harita-kutu.kutulu .harita-ust {
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 0;
+  padding: calc(18px + var(--guvenli-ust)) 16px 10px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.harita-kutu.kutulu :is(.harita-geri, .harita-ev).kose-dugme {
+  position: static;
+  transform: none;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: var(--m-mor);
+  box-shadow: none;
+  display: grid;
+  place-items: center;
+}
+.harita-kutu.kutulu :is(.harita-geri, .harita-ev).kose-dugme:active { transform: scale(0.94); }
+.harita-kutu.kutulu .durak-baslik { flex: 1 1 auto; min-width: 0; align-items: flex-start; }
+.harita-kutu.kutulu .liste-baslik { color: var(--m-baslik); font-size: 26px; font-weight: 700; line-height: 1.1; text-shadow: none; }
+.harita-kutu.kutulu .durak-ilerleme { margin-top: 2px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--m-soluk); font-size: 13px; font-weight: 600; }
+.harita-kutu.kutulu .harita-can { position: static; transform: none; flex: none; }
+.harita-kutu.kutulu .liste-durum { width: auto; align-self: stretch; margin: 0 16px 8px; padding: 8px 12px; border-radius: 14px; background: var(--m-hucre); color: var(--m-baslik); }
+.harita-kutu.kutulu .bolum-kaydir {
+  width: auto;
+  align-self: stretch;
+  margin: 0 16px;
+  border-radius: 24px;
+  background-color: var(--durak, #8a4cbc);
+  background-image: var(--durak-resim, none);
+  background-size: cover;
+  background-position: center;
+}
+.harita-kutu.kutulu .bolum-izgara { gap: 14px 10px; padding: 26px 12px 24px; }
+.harita-kutu.kutulu .sayfa-alt { padding: 12px 16px calc(14px + var(--guvenli-alt)); background: none; border: 0; }
+.harita-kutu.kutulu .sayfa-ok { border: 0; background: var(--m-mor); box-shadow: none; padding: 0; display: grid; place-items: center; }
+.harita-kutu.kutulu .sayfa-yazi { color: var(--m-baslik); text-shadow: none; font-weight: 700; }
+.harita-kutu[data-sonsuz] .liste-baslik { font-size: 22px; max-width: none; text-align: left; }
+@media (max-width: 380px) {
+  .harita-kutu.kutulu .harita-ust { gap: 6px; }
+  .harita-kutu.kutulu :is(.harita-geri, .harita-ev).kose-dugme { width: 40px; height: 40px; }
+  .harita-kutu.kutulu .liste-baslik { font-size: 20px; }
+  .harita-kutu[data-sonsuz] .liste-baslik { font-size: 17px; }
+  .harita-kutu.kutulu .durak-ilerleme { font-size: 11px; white-space: nowrap; letter-spacing: -0.2px; }
+  .harita-kutu.kutulu .bolum-izgara { gap: 12px 8px; padding: 24px 10px 20px; }
+}
