@@ -1,5 +1,6 @@
 // DK Lite'ta ödüllü reklam akışı, oyuncu gibi (24 Aralık 2026; tasarım belgesi 1.21): Mağaza'da para, bölümde sorulu yardımcı,
-// uçak modunda reklamsız oyun. Dokunuşlar ekrana; oyunun sayfası yalnız okunur. Başta tek seferlik kayıt kurulur (5. bölüm
+// uçak modunda reklamsız oyun. Dokunuşlar ekrana; oyunun sayfası yalnız okunur (tek ek: reklam eklentisinin "gösterilemedi"
+// haberini dinleyen kulak, 30 Aralık 2026; oyunun davranışını değiştirmez). Başta tek seferlik kayıt kurulur (5. bölüm
 // açık, yardımcılar 0), yoksa öğretici bölümü bitirip yardımcıları tüketmek gerekirdi.
 //
 // Gerçek reklam riski: Google, emülatörü kendiliğinden test cihazı sayar
@@ -20,6 +21,30 @@ const KAYIT = `(() => {
 const PARA = `Number([...document.querySelectorAll('.para-gosterge .para-sayi')].pop()?.textContent ?? NaN)`;
 const SAYAC = (tur) => `(JSON.parse(localStorage.getItem('dk-lite-reklam') ?? '{}').sayi ?? {})[${JSON.stringify(tur)}] ?? 0`;
 
+// Reklam eklentisinin "gösterilemedi" ve "yüklenemedi" haberleri (30 Aralık 2026). Oyun bu hatayı yutuyor (src/reklam.ts),
+// günlükte nedeni kalmıyor; deneme reklam düğmesine dokunmadan önce sayfada eklentiyi dinler. Kurulamadıysa false döner.
+// Yalnız tanı içindir: denemenin geçme koşulunu değiştirmez.
+const REKLAM_OLAYLARI = ['onRewardedVideoAdFailedToShow', 'onRewardedVideoAdFailedToLoad'];
+export const DINLE = `(() => {
+  window.__reklamHata = [];
+  const A = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
+  if (!A || typeof A.addListener !== 'function') return false;
+  if (!window.__reklamDinleniyor) {
+    window.__reklamDinleniyor = true;
+    for (const olay of ${JSON.stringify(REKLAM_OLAYLARI)}) A.addListener(olay, (h) => window.__reklamHata.push({ olay, kod: h && h.code, ileti: h && h.message }));
+  }
+  return true;
+})()`;
+const HATALAR = `JSON.stringify(window.__reklamHata || null)`;
+// Reklam ekranı açılmadığında hata iletisine eklenecek neden. `kuruldu`: kulak sayfada kurulabildi mi; `hatalar`: sayfada
+// toplanan haberler; `gunluk`: telefonun günlüğü (kulak kurulamadıysa eklentinin haberi buradan aranır).
+export function acilmamaNedeni(kuruldu, hatalar, gunluk) {
+  if (kuruldu && hatalar && hatalar.length) return hatalar.map((h) => `${h.olay}: kod ${h.kod ?? 'yok'}, ileti "${h.ileti ?? ''}"`).join('; ');
+  const satirlar = (gunluk ?? '').match(/.*(onRewardedVideoAdFailedTo(Show|Load)|FailedToShow|AdError|onAdFailedToShowFullScreenContent|The ad (has already been shown|can not be shown|was not ready)).*/gi) ?? [];
+  const gunlukten = satirlar.length ? ` Günlükte: ${satirlar.slice(-3).map((x) => x.trim()).join(' | ')}` : ' Günlükte de ilgili satır yok.';
+  return (kuruldu ? 'eklenti neden bildirmedi (gösterilemedi ya da yüklenemedi haberi gelmedi).' : 'eklenti sayfadan dinlenemedi (window.Capacitor.Plugins.AdMob yok).') + gunlukten;
+}
+
 // Reklam isteği başarısız olursa oyun bir dakika sonra yeniden ister, bir istek en çok bir dakika sürer (src/reklam.ts):
 // iki yeni denemeye yetecek bekleme.
 const REKLAM_BEKLEME_SN = 150;
@@ -38,6 +63,21 @@ export default async function reklamAkisi(d, { ucak }) {
     return 'reklam-yok';
   };
   const reklamEkrani = () => /AdActivity/.test(kabuk('dumpsys activity activities | grep -E "topResumedActivity|mResumedActivity|ResumedActivity:"'));
+
+  // Reklam ekranı açılmadı: eklentinin bildirdiği kod ve ileti hata iletisine yazılır. Deneme yine kırmızıdır.
+  const acilmadi = async (ad, dinleniyor) => {
+    d.goruntu(`${ad}-acilmadi`);
+    let hatalar = null, dugme = '';
+    try {
+      hatalar = JSON.parse((await s.oku(HATALAR)) ?? 'null');
+      dugme = (await s.oku(`(document.querySelector('#para-reklam, #yardimci-reklam-izle') || {}).innerText || ''`)) ?? '';
+    } catch (e) {
+      dugme = `(sayfa okunamadı: ${e.message})`;
+    }
+    const g = d.gunlukBak();
+    d.yaz(`${ad}-acilmadi.log`, g);
+    return `${ad}: reklam ekranı açılmadı. Neden: ${acilmamaNedeni(dinleniyor, hatalar, g)} Düğmede: "${String(dugme).replace(/\s+/g, ' ').trim()}"`;
+  };
 
   // Reklam açıldıktan sonra: görüntüsünü alır, kapanana kadar bekler.
   const reklamiBitir = async (ad) => {
@@ -101,7 +141,8 @@ export default async function reklamAkisi(d, { ucak }) {
   const once = await s.oku(PARA);
   d.goruntu('5-magaza-para-once');
   if (!(await s.oku(`document.querySelector('#para-reklam').innerText`)).includes('Watch an ad')) throw new Error('düğmede "Watch an ad" yazmıyor');
-  if (!(await s.dokunOlana('#para-reklam', reklamEkrani, 15))) throw new Error('5-magaza-para: reklam ekranı açılmadı');
+  let dinleniyor = (await s.oku(DINLE)) === true;
+  if (!(await s.dokunOlana('#para-reklam', reklamEkrani, 15))) throw new Error(await acilmadi('5-magaza-para', dinleniyor));
   await reklamiBitir('5-magaza-para');
   const sonra = await s.oku(PARA);
   d.goruntu('5-magaza-para-sonra');
@@ -120,7 +161,8 @@ export default async function reklamAkisi(d, { ucak }) {
   await bekle(1);
   if (reklamEkrani()) throw new Error('soru cevaplanmadan reklam açıldı');
   d.goruntu('6-yardimci-soru');
-  if (!(await s.dokunOlana('#yardimci-reklam-izle', reklamEkrani, 15))) throw new Error('6-yardimci: reklam ekranı açılmadı');
+  dinleniyor = (await s.oku(DINLE)) === true;
+  if (!(await s.dokunOlana('#yardimci-reklam-izle', reklamEkrani, 15))) throw new Error(await acilmadi('6-yardimci', dinleniyor));
   await reklamiBitir('6-yardimci');
   d.goruntu('6-yardimci-sonra');
   const durum = await s.oku(`({ soru: !!document.querySelector('#yardimci-reklam'), verilen: ${SAYAC('yardimci')}, dugme: document.querySelector('.yardim-dugme[data-yardim="karistir"]').className })`);
