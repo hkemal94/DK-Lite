@@ -25,6 +25,15 @@ const KAYIT = `(() => {
   return true;
 })()`;
 const PARA = `Number([...document.querySelectorAll('.para-gosterge .para-sayi')].pop()?.textContent ?? NaN)`;
+// Can kaydını yazar ve oyunun bu sayfadaki sonraki can yazışlarını tutar (oyun belleğindeki canı her saniye kayda geri yazar; yoksa
+// yazılan değer bir saniyede silinir). Uygulama yeniden açılınca oyun bu kaydı okur. Yalnız deneme içindir.
+export const CAN_YAZ = (can) => `(() => {
+  const asil = Storage.prototype.setItem;
+  asil.call(localStorage, 'dk-lite-can', JSON.stringify({ can: ${can}, sonDolum: Date.now(), sinirsizBitis: 0 }));
+  Storage.prototype.setItem = function (k, v) { if (k !== 'dk-lite-can') asil.call(this, k, v); };
+  return true;
+})()`;
+export const EKRANDA_CAN = `[...document.querySelectorAll('.can-gosterge')].map((e) => e.dataset.can).join()`;
 const CAN = `JSON.parse(localStorage.getItem('dk-lite-can') ?? '{}').can ?? -1`;
 const SAYAC = (tur) => `(JSON.parse(localStorage.getItem('dk-lite-reklam') ?? '{}').sayi ?? {})[${JSON.stringify(tur)}] ?? 0`;
 
@@ -52,20 +61,24 @@ export function acilmamaNedeni(kuruldu, hatalar, gunluk) {
   return (kuruldu ? 'eklenti neden bildirmedi (gösterilemedi ya da yüklenemedi haberi gelmedi).' : 'eklenti sayfadan dinlenemedi (window.Capacitor.Plugins.AdMob yok).') + gunlukten;
 }
 
-// Oyunun sesi açık mı, telefonun günlüğünden: tarayıcı her ses akışına numara verir ("s#3"). En yeni akış başlatılmış ve
-// durdurulmamışsa ses açıktır. Reklam kapanınca reklamın akışı durur, oyununki yeniden başlar. Dönen: true, false ya da
-// null (günlükte ses satırı yok; bu Android sürümünde okunamıyor).
-export function sesAcik(gunluk, surec) {
-  let enYeni = -1, acik = null;
+// Oyunun sesi açık mı, telefonun günlüğünden: tarayıcı her ses akışına numara verir ("s#3"). Her akışın SON olayına bakılır; son
+// olayı "Start" olan en az bir akış varsa ses açıktır (oyun reklamdan sonra eski akışını yeniden başlatabilir; arada kısa süren başka
+// akışlar olabilir). `reklamda` = [a, b]: numarası a'dan büyük, b'den büyük olmayan akışlar reklam ekranı açıkken başlamıştır,
+// reklamındır, oyunun sesi sayılmaz. Dönen: true, false ya da null (günlükte ses satırı yok; bu Android sürümünde okunamıyor).
+export function sesAkislari(gunluk, surec) {
+  const son = new Map();
   for (const satir of gunluk.split('\n')) {
     const m = /AAudioStream_request(Start|Stop)\(s#(\d+)\) called/.exec(satir);
-    if (!m || satir.split(/\s+/)[2] !== String(surec)) continue;
-    const no = Number(m[2]);
-    if (m[1] === 'Start' && no >= enYeni) [enYeni, acik] = [no, true];
-    else if (m[1] === 'Stop' && no === enYeni) acik = false;
+    if (m && satir.trim().split(/\s+/)[2] === String(surec)) son.set(Number(m[2]), m[1]);
   }
-  return acik;
+  return son;
 }
+export function sesAcik(gunluk, surec, reklamda = null) {
+  const son = sesAkislari(gunluk, surec);
+  if (!son.size) return null;
+  return [...son].some(([no, olay]) => olay === 'Start' && !(reklamda && no > reklamda[0] && no <= reklamda[1]));
+}
+const enBuyukAkis = (gunluk, surec) => Math.max(-1, ...sesAkislari(gunluk, surec).keys());
 
 // Ek hamlenin reklam birimi (.env.magaza; hiçbir yere yazılmaz).
 const EK_HAMLE_BIRIMI = /^VITE_ADMOB_ODUL_EK_HAMLE=(ca-app-pub-\d+\/\d+)\s*$/m.exec(readFileSync(new URL('../../.env.magaza', import.meta.url), 'utf8'))?.[1];
@@ -76,8 +89,11 @@ const REKLAM_BEKLEME_SN = 150;
 
 export default async function reklamAkisi(d, { ucak, satir = () => {} }) {
   // Reklam kapandıktan sonra oyunun sesi geri geldi mi. `once`: reklamdan önce ses açık mıydı (değilse sınanamaz).
-  const sesGeldi = (ad, once) => {
-    const sonra = sesAcik(d.gunlukBak(), d.surec());
+  // `reklamda`: [reklamdan önceki en büyük akış numarası, reklam ekranı açıkken görülen en büyük numara].
+  const akisNo = () => enBuyukAkis(d.gunlukBak(), d.surec());
+  let reklamdakiAkis = -1; // reklamiBitir reklam açıkken yazar
+  const sesGeldi = (ad, once, reklamda) => {
+    const sonra = sesAcik(d.gunlukBak(), d.surec(), reklamda);
     if (once !== true || sonra === null) return console.log(`${ad}: ses günlükten okunamadı (önce ${once}, sonra ${sonra}); ses DENENMEDİ`), 'denenmedi';
     if (!sonra) throw new Error(`${ad}: reklamdan sonra oyunun sesi geri gelmedi`);
     console.log(`${ad}: reklamdan sonra oyunun sesi geri geldi`);
@@ -118,6 +134,7 @@ export default async function reklamAkisi(d, { ucak, satir = () => {} }) {
     for (let i = 0; i < 30 && !(acildi = reklamEkrani()); i++) await bekle(0.5);
     if (!acildi) throw new Error(`${ad}: reklam ekranı açılmadı`);
     await bekle(6);
+    reklamdakiAkis = akisNo();
     d.goruntu(`${ad}-reklam`);
     const agac = d.ekranAgaci();
     d.yaz(`${ad}-reklam.xml`, agac);
@@ -172,42 +189,59 @@ export default async function reklamAkisi(d, { ucak, satir = () => {} }) {
   // Mağaza, yarıda kapanan reklam: reklam açıkken oyunun simgesine basılır (Android reklam ekranını kapatır; tasarım belgesi 1.18).
   // Ödül gelmemeli, günün sayacı artmamalı, düğme "No ad available right now." yazmalı, oyunun sesi geri gelmeli. Reklamın içine
   // dokunulmaz. Reklam bu yolla kapanmazsa (Android sürümüne göre değişebilir) adım "yapılamadı" yazılır, reklam sonuna kadar izlenir.
+  // Reklam ekranı görünür görünmez kapatılır (kısa test reklamı 5 sn'de ödülü verir; 30 Aralık'ta bekleme yüzünden ödül hak edilmişti).
+  // Kapanıştan önce Google ödülü vermişse (günlükte "admob_reward_granted") tur yarıda sayılmaz: ödül TAM BİR KEZ gelmiş olmalı,
+  // yeni reklamla yeniden denenir (en çok 3 tur; günün kaydı deneme için silinir, bekleme süresi takılmasın).
   d.adimAdi('5a-yarida');
   let yarida = 'yapılamadı';
-  {
-    const [para, sayac, ses] = [await s.oku(PARA), await s.oku(SAYAC('para')), sesAcik(d.gunlukBak(), d.surec())];
+  const odulSayisi = () => (d.gunlukBak().match(/admob_reward_granted/g) ?? []).length;
+  const dugmeGelsin = async () => {
+    // Yerine yeni reklam yüklenince düğme geri gelir (Mağaza yeniden açılınca çizilir).
+    let geldi2 = false;
+    for (let i = 0; i < REKLAM_BEKLEME_SN / 10 && !geldi2; i++) {
+      await magazaKapat(s);
+      await bekle(i ? 10 : 3);
+      await magazaAc(s);
+      geldi2 = await s.olana(`!!document.querySelector('#para-reklam') && !document.querySelector('#para-reklam').classList.contains('kapali')`, 2);
+    }
+    return geldi2;
+  };
+  for (let tur = 1; tur <= 3 && yarida === 'yapılamadı'; tur++) {
+    const [para, sayac, ses, verilen, akisOnce] = [await s.oku(PARA), await s.oku(SAYAC('para')), sesAcik(d.gunlukBak(), d.surec()), odulSayisi(), akisNo()];
     const dinleniyor = (await s.oku(DINLE)) === true;
     if (!(await s.dokunOlana('#para-reklam', reklamEkrani, 15))) throw new Error(await acilmadi('5a-yarida', dinleniyor));
-    await bekle(4);
-    d.goruntu('5a-yarida-reklam');
+    const akisReklamda = akisNo(); // reklam ekranı açık: buraya kadar başlayan yeni akış reklamındır
     kabuk(`am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n ${AYAR.uygulama}/${AYAR.etkinlik}`);
     let kapandi = false;
     for (let i = 0; i < 24 && !(kapandi = !reklamEkrani()); i++) await bekle(0.5);
-    if (kapandi) {
-      await bekle(6); // yoldaki haber için oyunun kendi beklemesi 3 sn
-      d.goruntu('5a-yarida-sonra');
-      const [para2, sayac2, yazi] = [await s.oku(PARA), await s.oku(SAYAC('para')), await s.oku(`(document.querySelector('#para-reklam') || {}).innerText || ''`)];
-      console.log(`yarıda kapanan reklam: para ${para} → ${para2}, günün sayacı ${sayac} → ${sayac2}, düğmede "${yazi.replace(/\s+/g, ' ').trim()}"`);
+    if (!kapandi) {
+      console.log('::warning::5a-yarida: oyunun simgesine basınca reklam kapanmadı; yarıda kapatma emülatörde YAPILAMADI (sahte eklentiyle denenir)');
+      break; // reklam açık: aşağıdaki adım sonuna kadar izler
+    }
+    const hakEdildi = odulSayisi() - verilen;
+    await bekle(6); // yoldaki haber için oyunun kendi beklemesi 3 sn
+    d.goruntu(`5a-yarida-sonra-${tur}`);
+    const [para2, sayac2, yazi] = [await s.oku(PARA), await s.oku(SAYAC('para')), await s.oku(`(document.querySelector('#para-reklam') || {}).innerText || ''`)];
+    console.log(`5a-yarida, tur ${tur}: kapanmadan önce Google'ın verdiği ödül ${hakEdildi}; para ${para} → ${para2}, günün sayacı ${sayac} → ${sayac2}, düğmede "${yazi.replace(/\s+/g, ' ').trim()}"`);
+    if (hakEdildi > 0) {
+      // Reklam kapanmadan ödül hak edildi: yarıda değil. Ödül tam bir kez gelmiş olmalı.
+      if (para2 !== para + 25 || sayac2 !== sayac + 1) throw new Error(`kapanmadan ödülü hak edilen reklam ödülü bir kez vermedi: para ${para} → ${para2}, sayaç ${sayac} → ${sayac2}`);
+      await s.oku(`(localStorage.removeItem('dk-lite-reklam'), true)`);
+    } else {
       if (para2 !== para || sayac2 !== sayac) throw new Error(`yarıda kapanan reklam ödül verdi: para ${para} → ${para2}, sayaç ${sayac} → ${sayac2}`);
       if (!yazi.includes('No ad available')) throw new Error(`yarıda kapanan reklamdan sonra düğmede "${yazi}" yazıyor`);
-      yarida = `ödül yok, sayaç artmadı; ses ${sesGeldi('5a-yarida', ses)}`;
-      // Yerine yeni reklam yüklenince düğme geri gelir (Mağaza yeniden açılınca çizilir).
-      let geldi2 = false;
-      for (let i = 0; i < REKLAM_BEKLEME_SN / 10 && !geldi2; i++) {
-        await magazaKapat(s);
-        await bekle(i ? 10 : 3);
-        await magazaAc(s);
-        geldi2 = await s.olana(`!!document.querySelector('#para-reklam') && !document.querySelector('#para-reklam').classList.contains('kapali')`, 2);
-      }
-      if (!geldi2) return reklamYok('5a-yarida');
-    } else console.log('::warning::5a-yarida: oyunun simgesine basınca reklam kapanmadı; yarıda kapatma emülatörde YAPILAMADI (sahte eklentiyle denenir)');
-    satir('reklam yarıda kapandı (Mağaza)', yarida);
+      yarida = `ödül yok, sayaç artmadı; ses ${sesGeldi('5a-yarida', ses, [akisOnce, akisReklamda])}`;
+    }
+    if (!(await dugmeGelsin())) return reklamYok('5a-yarida');
   }
+  if (yarida === 'yapılamadı') console.log('::warning::5a-yarida: gerçek yarıda kapatma olmadı (reklam kapanmadı ya da her turda ödül kapanıştan önce hak edildi); YAPILAMADI');
+  satir('reklam yarıda kapandı (Mağaza)', yarida);
 
   // Mağaza: "Watch an ad +25". Sayaç ekranda okunur.
   d.adimAdi('5-magaza-para');
   const once = await s.oku(PARA);
   const sesOnce = sesAcik(d.gunlukBak(), d.surec());
+  const akisOnce = akisNo();
   d.goruntu('5-magaza-para-once');
   if (!(await s.oku(`document.querySelector('#para-reklam').innerText`)).includes('Watch an ad')) throw new Error('düğmede "Watch an ad" yazmıyor');
   let dinleniyor = (await s.oku(DINLE)) === true;
@@ -219,38 +253,9 @@ export default async function reklamAkisi(d, { ucak, satir = () => {} }) {
   console.log(`para: ${once} → ${sonra}`);
   if (sonra !== once + 25) throw new Error(`reklamdan sonra para ${once} → ${sonra}, beklenen +25`);
   if ((await s.oku(SAYAC('para'))) !== 1) throw new Error(`para: günün sayacı 1 olmadı (${await s.oku(SAYAC('para'))})`);
-  satir('reklam yeri 1/4: para (Mağaza)', `açıldı, ödül bir kez (+25); ses ${sesGeldi('5-magaza-para', sesOnce)}`);
+  satir('reklam yeri 1/4: para (Mağaza)', `açıldı, ödül bir kez (+25); ses ${sesGeldi('5-magaza-para', sesOnce, [akisOnce, reklamdakiAkis])}`);
   await magazaKapat(s);
   await bekle(1);
-
-  // Can: can 0 iken "Play" → "No lives" penceresi → "Watch an ad +1 life". Reklam sırayla yüklendiği için düğme biraz sonra gelebilir.
-  // Can kaydı yalnız bu adım için 0 yapılır (oyun canı her seferinde kayıttan okur), adımın sonunda yeniden doldurulur: öbür adımlar
-  // canla oynar.
-  d.adimAdi('5c-can');
-  const canYaz = (can) => s.oku(`(localStorage.setItem('dk-lite-can', JSON.stringify({ can: ${can}, sonDolum: Date.now(), sinirsizBitis: 0 })), true)`);
-  await canYaz(0);
-  let canVar = false;
-  for (let i = 0; i < REKLAM_BEKLEME_SN / 10 && !canVar; i++) {
-    if (!(await s.dokunOlana('#giris-basla', `!!document.querySelector('#can-yok')`, 5))) throw new Error('can yokken "Play" düğmesinden sonra can penceresi açılmadı');
-    canVar = await s.olana(`!!document.querySelector('#can-reklam')`, 2);
-    if (!canVar) {
-      if (!(await s.dokunOlana('#can-yok .odul-tamam', `!document.querySelector('#can-yok')`, 5))) throw new Error('can penceresi kapanmadı');
-      await bekle(10);
-    }
-  }
-  if (!canVar) return reklamYok('5c-can');
-  const canOnce = await s.oku(CAN);
-  d.goruntu('5c-can-once');
-  if (!(await s.oku(`document.querySelector('#can-reklam').innerText`)).includes('Watch an ad')) throw new Error('can düğmesinde "Watch an ad" yazmıyor');
-  dinleniyor = (await s.oku(DINLE)) === true;
-  if (!(await s.dokunOlana('#can-reklam', reklamEkrani, 15))) throw new Error(await acilmadi('5c-can', dinleniyor));
-  await reklamiBitir('5c-can');
-  d.goruntu('5c-can-sonra');
-  const canSonra = { can: await s.oku(CAN), verilen: await s.oku(SAYAC('can')), pencere: await s.oku(`!!document.querySelector('#can-yok')`) };
-  console.log(`can: ${canOnce} → ${JSON.stringify(canSonra)}`);
-  if (canSonra.can !== canOnce + 1 || canSonra.verilen !== 1 || canSonra.pencere) throw new Error(`can ödülü bir kez gelmedi: ${canOnce} → ${JSON.stringify(canSonra)}`);
-  satir('reklam yeri 2/4: can', 'açıldı, ödül bir kez (+1 can)');
-  await canYaz(5);
 
   // Ek hamle: penceresi emülatörde açılamıyor; reklam birimi eklentiden doğrudan gösterilir (birim yüklü ve ödül veriyor mu).
   d.adimAdi('5d-ek-hamle');
@@ -271,7 +276,7 @@ export default async function reklamAkisi(d, { ucak, satir = () => {} }) {
   const ek = await s.oku('window.__ekHamle');
   console.log(`ek hamle: ${JSON.stringify(ek)}`);
   if (ek.durum !== 'odul') throw new Error(`ek hamlenin reklamı ödül vermedi: ${JSON.stringify(ek)}`);
-  satir('reklam yeri 3/4: ek hamle (birim, eklentiden doğrudan)', 'açıldı, ödül haberi geldi');
+  satir('reklam yeri 3/4: ek hamle', 'birim doğrudan gösterildi: açıldı, ödül haberi geldi (düğmesi sahte eklentiyle denenir)');
   d.gunlukBak();
 
   // Bölüm: sayısı 0 olan yardımcı → soru → reklam → yardımcı kullanıldı, oyun sürüyor.
@@ -293,7 +298,49 @@ export default async function reklamAkisi(d, { ucak, satir = () => {} }) {
   await sutunaDokun(d, s, 'reklamdan sonra');
   satir('reklam yeri 4/4: yardımcı (bölümde)', 'açıldı, ödül bir kez, oyun sürüyor');
   d.gunlukBak();
-  s.kapat();
+
+  // Can: can 0 iken "Play" → "No lives" penceresi → "Watch an ad +1 life". Oyun canı açılışta bir kez okur, sonra belleğinden sürer
+  // ve her saniye kayda geri yazar: can kaydı yazılır (CAN_YAZ, oyunun bu sayfadaki sonraki yazışları tutulur), uygulama yeniden
+  // açılır ve ekranda canın 0 göründüğü doğrulanır (30 Aralık 2026). Adımın sonunda kayıt yeniden doldurulur; sonraki adım (uçak modu)
+  // zaten yeniden açar.
+  d.adimAdi('5c-can');
+  const canYaz = async (can) => {
+    await s.oku(CAN_YAZ(can));
+    s.kapat();
+    kabuk('input keyevent KEYCODE_HOME'); // tarayıcı kaydı diske birkaç saniye sonra yazar
+    await bekle(12);
+  };
+  await canYaz(0);
+  await d.ac('5c-can', 8);
+  s = await d.sayfa();
+  if (!(await s.olana(`(() => { const c = ${EKRANDA_CAN}; return c !== '' && c.split(',').every((x) => x === '0'); })()`, 10)))
+    throw new Error(`can kaydı oyuna geçmedi: ekranda can "${await s.oku(EKRANDA_CAN)}" (deneme betiğinin sorunu)`);
+  let testCihazi = false;
+  for (let i = 0; i < 30 && !(testCihazi = /configured as a test device/.test(d.gunlukBak())); i++) await bekle(2);
+  if (!testCihazi) throw new Error('emülatörün test cihazı olduğu günlükte yok; gerçek reklam riski, reklam açılmadı');
+  let canVar = false;
+  for (let i = 0; i < REKLAM_BEKLEME_SN / 10 && !canVar; i++) {
+    if (!(await s.dokunOlana('#giris-basla', `!!document.querySelector('#can-yok')`, 5))) throw new Error('can yokken "Play" düğmesinden sonra can penceresi açılmadı');
+    canVar = await s.olana(`!!document.querySelector('#can-reklam')`, 2);
+    if (!canVar) {
+      if (!(await s.dokunOlana('#can-yok .odul-tamam', `!document.querySelector('#can-yok')`, 5))) throw new Error('can penceresi kapanmadı');
+      await bekle(10);
+    }
+  }
+  if (!canVar) return reklamYok('5c-can');
+  const canOnce = await s.oku(CAN);
+  d.goruntu('5c-can-once');
+  if (!(await s.oku(`document.querySelector('#can-reklam').innerText`)).includes('Watch an ad')) throw new Error('can düğmesinde "Watch an ad" yazmıyor');
+  dinleniyor = (await s.oku(DINLE)) === true;
+  if (!(await s.dokunOlana('#can-reklam', reklamEkrani, 15))) throw new Error(await acilmadi('5c-can', dinleniyor));
+  await reklamiBitir('5c-can');
+  d.goruntu('5c-can-sonra');
+  const canSonra = { can: await s.oku(CAN), verilen: await s.oku(SAYAC('can')), pencere: await s.oku(`!!document.querySelector('#can-yok')`) };
+  console.log(`can: ${canOnce} → ${JSON.stringify(canSonra)}`);
+  if (canSonra.can !== canOnce + 1 || canSonra.verilen !== 1 || canSonra.pencere) throw new Error(`can ödülü bir kez gelmedi: ${canOnce} → ${JSON.stringify(canSonra)}`);
+  satir('reklam yeri 2/4: can (ayrı açılışta)', 'açıldı, ödül bir kez (+1 can)');
+  await canYaz(5);
+  d.gunlukBak();
 
   // Uçak modunda: ödül düğmesi yok, oyun takılmadan oynanır.
   await ucak(true);

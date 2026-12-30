@@ -57,14 +57,21 @@ izin('boş ağaç', '', 'Consent', null);
 
 // Oyunun sesi günlükten: en yeni ses akışı başlatılmış ve durdurulmamışsa açık (satırlar 30 Aralık 2026, Android 15 denemesinden).
 const sesSatiri = (ne, no, surec = 7033) => `12-30 12:10:50.070  ${surec}  7074 D AAudio  : AAudioStream_request${ne}(s#${no}) called${ne === 'Start' ? ' --------------' : ''}`;
-const ses = (ad, satirlar, beklenen) => {
-  const s = sesAcik(satirlar.join('\n'), 7033);
+const ses = (ad, satirlar, beklenen, reklamda) => {
+  const s = sesAcik(satirlar.join('\n'), 7033, reklamda);
   if (s !== beklenen) hatalar.push(`ses, ${ad}: ${s}`);
 };
 ses('oyun çalıyor', [sesSatiri('Start', 1)], true);
-ses('reklam açıkken (oyunun akışı durdu, reklamınki çalıyor)', [sesSatiri('Start', 1), sesSatiri('Stop', 1), sesSatiri('Start', 2)], true);
-ses('reklam kapandı, oyunun sesi gelmedi', [sesSatiri('Start', 1), sesSatiri('Stop', 1), sesSatiri('Start', 2), sesSatiri('Stop', 2)], false);
-ses('reklam kapandı, oyunun sesi geldi; eski akışın geç gelen durma satırı sayılmaz', [sesSatiri('Start', 1), sesSatiri('Stop', 1), sesSatiri('Start', 2), sesSatiri('Stop', 2), sesSatiri('Start', 3), sesSatiri('Stop', 2)], true);
+ses('oyunun akışı durdu, yalnız reklamınki açık', [sesSatiri('Start', 1), sesSatiri('Stop', 1), sesSatiri('Start', 2)], false, [1, 2]);
+ses('reklam kapandı, oyunun sesi gelmedi', [sesSatiri('Start', 1), sesSatiri('Stop', 1), sesSatiri('Start', 2), sesSatiri('Stop', 2)], false, [1, 2]);
+ses('reklam kapandı, oyun yeni akış açtı; eski akışın geç gelen durma satırı sayılmaz', [sesSatiri('Start', 1), sesSatiri('Stop', 1), sesSatiri('Start', 2), sesSatiri('Stop', 2), sesSatiri('Start', 3), sesSatiri('Stop', 2)], true, [1, 2]);
+// Android 15 denemesinin kaydı (30 Aralık 2026): oyun reklamdan sonra ESKİ akışını (s#1) yeniden başlattı.
+ses('Android 15: oyun eski akışını yeniden başlattı', [sesSatiri('Stop', 1), sesSatiri('Start', 2), sesSatiri('Stop', 2), sesSatiri('Start', 1)], true, [1, 2]);
+// Android 14 denemesinin kaydı: reklamdan önce kısa süren bir akış (s#5) açılıp kapandı; oyunun akışı s#3, reklamınki s#6.
+const A14 = [sesSatiri('Start', 3), sesSatiri('Start', 5), sesSatiri('Stop', 5), sesSatiri('Stop', 3), sesSatiri('Start', 6), sesSatiri('Stop', 6), sesSatiri('Start', 3)];
+ses('Android 14: reklamdan önce', A14.slice(0, 3), true);
+ses('Android 14: reklamdan sonra', A14, true, [5, 6]);
+ses('Android 14: ses hiç dönmedi, yalnız reklamın akışı açık kaldı', A14.slice(0, 5), false, [5, 6]);
 ses('başka uygulamanın satırı', [sesSatiri('Start', 1, 999)], null);
 ses('ses satırı yok', ['12-30 12:10:50.070  7033  7074 D Baska: satir'], null);
 
