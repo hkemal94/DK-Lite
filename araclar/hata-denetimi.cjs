@@ -16,16 +16,20 @@ const CIKTI = process.env.CIKTI;
 const DK = 60e3;
 const SAAT = 60 * DK;
 const GUN = 24 * SAAT;
-// Sabit saat: 10 Aralık 2026, 12:00 (İstanbul); etkinlik ayı.
-const BASLANGIC = Date.parse('2026-12-10T12:00:00+03:00');
+// Sabit saat: 30 Aralık 2026, 12:00 (İstanbul); Yılbaşı etkinliği açık (2.0.0 takvimi).
+const BASLANGIC = Date.parse('2026-12-30T12:00:00+03:00');
+
+// 2.0.0 rozetleri kayıtta alınmış gelir: sayısı dolmuş rozet ilk açılışta ödül (altın, can) verdiği için, alınmamış olsa
+// aşağıdaki para ve can hesapları oynardı. Rozetlerin kendi denemesi: araclar/gecis-denetimi.mjs.
+const ROZETLER = ['bolum', 'musteri', 'yildiz', 'ustuste', 'urun', 'gun', 'temiz', 'etkinlik'].flatMap((k) => ['bronz', 'gumus', 'altin'].map((d) => `${k}-${d}`));
 
 const kayit = ({ acik = 30, can = 5, para = 0, ek = {} } = {}) => ({
   'dk-lite-ogretici': '1',
   'dk-lite-nasil': '1',
   'dk-lite-kayit': JSON.stringify({ acik, yildizlar: new Array(acik - 1).fill(3) }),
-  'dk-lite-yardim': JSON.stringify({ adet: { 'bant-bosalt': 1, karistir: 1, 'sabir-durdur': 1, 'fazla-bant': 1, 'ek-sutun': 1, 'ek-hamle': 0 }, seri: 0, gunlukSira: 2, gunlukTarih: '2026-12-10' }),
+  'dk-lite-yardim': JSON.stringify({ adet: { 'bant-bosalt': 1, karistir: 1, 'sabir-durdur': 1, 'fazla-bant': 1, 'ek-sutun': 1, 'ek-hamle': 0 }, seri: 0, gunlukSira: 2, gunlukTarih: '2026-12-30' }),
   'dk-lite-can': JSON.stringify({ can, sonDolum: BASLANGIC, sinirsizBitis: 0 }),
-  'dk-lite-koleksiyon': JSON.stringify({ para, eskiYildizParasi: true, temalar: ['mor'], tema: 'mor', kostumler: ['klasik'], kostum: 'klasik', rozetler: [], kartlar: [] }),
+  'dk-lite-koleksiyon': JSON.stringify({ para, eskiYildizParasi: true, temalar: ['mor'], tema: 'mor', kostumler: ['klasik'], kostum: 'klasik', rozetler: ROZETLER, kartlar: [] }),
   ...ek,
 });
 
@@ -282,7 +286,7 @@ function hazirla({ k, baslangic }) {
   const seriKayit = (o) => { const k = kayit(o); k['dk-lite-yardim'] = JSON.stringify({ ...JSON.parse(k['dk-lite-yardim']), seri: 4 }); return k; };
   const BASTAN = [
     ['numaralı', seriKayit(), 'o.bolumBaslat(28)', 'son', 4, '1 can gider'],
-    ['günlük', seriKayit(), "o.gunlukBaslat('2026-12-10')", 'son', 4, '1 can gider'],
+    ['günlük', seriKayit(), "o.gunlukBaslat('2026-12-30')", 'son', 4, '1 can gider'],
     ['etkinlik', seriKayit(), 'o.etkinlikBaslat(1)', 'son', 4, '1 can gider'],
     ['son can', seriKayit({ can: 1 }), 'o.bolumBaslat(28)', 'can-yok', 0, '1 can gider'],
     ['sınırsız can', seriKayit({ ek: sinirsiz }), 'o.bolumBaslat(28)', 'son', 5, 'can gitmez'],
@@ -339,7 +343,7 @@ function hazirla({ k, baslangic }) {
 
   // 6. Günlük Ödül (Kemal, 29 Aralık 2026). Kayıt 1.0.4'ten kalma gibi: "kendiliğinden açıldı" alanı yok.
   try {
-    const eski = () => { const k = kayit(); k['dk-lite-yardim'] = JSON.stringify({ ...JSON.parse(k['dk-lite-yardim']), gunlukSira: 1, gunlukTarih: '2026-12-09' }); return k; };
+    const eski = () => { const k = kayit(); k['dk-lite-yardim'] = JSON.stringify({ ...JSON.parse(k['dk-lite-yardim']), gunlukSira: 1, gunlukTarih: '2026-12-29' }); return k; };
     const acik = (p) => p.locator('#gunluk').count();
     const isaret = (p) => p.locator('#giris-gunluk-bolum .gunluk-dugme-odul').count();
     const kapat = async (p) => { await p.locator('#gunluk-kapat').tap(); await p.waitForTimeout(300); };
@@ -369,7 +373,7 @@ function hazirla({ k, baslangic }) {
     const para = (await oku(p, 'dk-lite-koleksiyon')).para;
     await dokun(p, '#takvim-odul-al', 500);
     await dokun(p, '#gunluk .gunluk-al', 500);
-    bekle((await oku(p, 'dk-lite-koleksiyon')).para > para && (await oku(p, 'dk-lite-yardim')).gunlukTarih === '2026-12-10', 'takvimden ödül alınmadı');
+    bekle((await oku(p, 'dk-lite-koleksiyon')).para > para && (await oku(p, 'dk-lite-yardim')).gunlukTarih === '2026-12-30', 'takvimden ödül alınmadı');
     while (await p.locator('.odul-ortu:not(#gunluk-bolum) .odul-tamam').count()) { await p.locator('.odul-ortu:not(#gunluk-bolum) .odul-tamam').last().tap(); await p.waitForTimeout(300); }
     bekle((await p.locator('#gunluk-bolum').count()) === 1 && (await p.locator('#takvim-odul').count()) === 0 && (await isaret(p)) === 0, 'ödül alınınca satır ya da işaret kalktı görünmüyor');
     await p.evaluate(() => document.querySelector('#gunluk-bolum-kapat').click());

@@ -31,6 +31,17 @@ Resimler beyaz zemini silinip tek tek kesildi ve küçültüldü (ekibin kendi
 işi; Canva'dan başka araç kullanılmadı). 15 Aralık 2026'da dondurmacı başı, tezgâhtaki dondurmacı ve kostümleri, ürünler, bar eşyaları ve külahtaki beyaz zemin artıkları ekibin aracıyla (`araclar/beyaz_artik_temizle.py`) temizlendi; kaynak ve koşullar aynı. Limon topunun rengi vanilyadan
 ayrılsın diye biraz daha sarı yapıldı.
 
+## 2.0.0 çizimleri (30 Aralık 2026)
+
+Kemal'in onayladığı çizimler. Müşteri, dükkân ve liman çizimleri Google Flow ile, Nano Banana 3 modeliyle yapıldı.
+
+| Klasör / dosya | Ne | Kaynak |
+|---|---|---|
+| `public/gorseller/musteriler/` | 24 müşteri, tam boy; 01–21 oyundaki aynı numaralı kişilerin yeni çizimi, 22–24 yeni. Eski renk çeşitleri kalktı | Google Flow, Nano Banana 3 |
+| `public/gorseller/dukkan/` | Dükkân sahnesi (Ada'nın arkası) ve öndeki tezgâh şeridi | Google Flow, Nano Banana 3 |
+| `public/gorseller/liman.webp`, `liman-tam.webp` | Ana ekranın arkası: gün batımlı liman (dar ve geniş ekran) | Google Flow, Nano Banana 3 |
+| `public/gorseller/rozetler/` | 24 rozet (8 konu; bronz, gümüş, altın). 512 pikselden 288'e küçültüldü, çizim değişmedi | Kemal'in onayladığı çizimler; hangi araçla yapıldığı kayıtta yazmıyor |
+
 ## Müşteri renk çeşitleri (5 Kasım 2026)
 
 `public/gorseller/musteriler/musteri-NN-<renk>.webp`: yukarıdaki müşteri çizimlerinden ekibin aracıyla (`araclar/musteri_renk.py`) yalnız kıyafetin mavi tonları çevrilerek üretildi; kaynak ve koşullar asıl çizimlerle aynı. `musteri-NN-dK.webp` (parça parça renk ve desenler) de aynı çizimlerden `araclar/musteri_desen.py` ile üretildi.
