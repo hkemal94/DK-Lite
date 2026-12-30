@@ -33,6 +33,7 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
     console.log(`::error::${adim}: ${m}`);
   };
   const surec = () => kabuk(`pidof ${uygulama}`).split(' ')[0];
+  const hamGoruntu = () => execFileSync('adb', ['exec-out', 'screencap'], { maxBuffer: 1 << 28, timeout: 90000 }); // sıkıştırılmamış noktalar
   const goruntu = (ad) => yaz(`${ad}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 28, timeout: 90000 }));
 
   // Günlükte bu uygulamanın çökmesi ya da yanıt vermemesi. Yanıt vermemede ana iş parçacığının yığını da yazılır.
@@ -110,8 +111,9 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
         const x = r.x + r.width / 2, y = r.y + r.height / 2; const u = document.elementFromPoint(x, y); return { x, y, k: devicePixelRatio, acik: !!u && (d.contains(u) || u.contains(d)) }; })()`);
       if (!y) throw new Error(`düğme yok: ${secici}`);
       if (!y.acik) throw new Error(`düğmenin üstü kapalı: ${secici}`);
-      const ust = Number(/class="android\.webkit\.WebView"[^>]*bounds="\[\d+,(\d+)\]/.exec(ekranAgaci())?.[1] ?? 0);
-      kabuk(`input tap ${Math.round(y.x * y.k)} ${Math.round(y.y * y.k + ust)}`);
+      sayfaUstu = ustunuOku(ekranAgaci()) ?? sayfaUstu; // ağaç okunamazsa oyun sayfasının son bilinen yeri
+      if (sayfaUstu === undefined) throw new Error('oyun sayfasının ekrandaki yeri okunamadı');
+      kabuk(`input tap ${Math.round(y.x * y.k)} ${Math.round(y.y * y.k + sayfaUstu)}`);
     };
     // Dokunur, `kosul` (sayfada okunan ifade ya da işlev) gerçekleşene kadar bekler. Simülatör çok yavaşsa parmağın basması ile
     // kalkması arasına yarım saniye girer; tarayıcı bunu "uzun basma" sayar, düğmeye tıklanmamış olur (24 Aralık 2026). Yalnız
@@ -145,11 +147,20 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
     };
     return { oku, dokun, dokunOlana, olana, kapat: () => ws.close() };
   };
+  // Ekran okunamazsa ("null root node", "could not get idle state") araç dosya yazmaz. Önce silinir, yoksa bir önceki ekranın ağacı
+  // okunurdu (28 Aralık 2026: reklam açıkken oyunun Mağaza ekranı okunmuş). Okunamadıysa boş döner.
   const ekranAgaci = () => {
-    kabuk('uiautomator dump /sdcard/ekran.xml');
-    return kabuk('cat /sdcard/ekran.xml');
+    kabuk('rm -f /sdcard/ekran.xml; uiautomator dump /sdcard/ekran.xml');
+    const agac = kabuk('cat /sdcard/ekran.xml 2>/dev/null');
+    sayfaUstu ??= ustunuOku(agac); // ilk okunan ekran oyunun girişidir
+    return agac;
   };
-  return { hatalar, sorun, goruntu, gunlukBak, ac, sayfa, ekranAgaci, surec, yaz, adimAdi: (a) => (adim = a) };
+  let sayfaUstu;
+  const ustunuOku = (agac) => {
+    const m = /class="android\.webkit\.WebView"[^>]*bounds="\[\d+,(\d+)\]/.exec(agac);
+    return m ? Number(m[1]) : undefined;
+  };
+  return { hatalar, sorun, goruntu, hamGoruntu, gunlukBak, ac, sayfa, ekranAgaci, surec, yaz, adimAdi: (a) => (adim = a) };
 }
 
 // Emülatörün başka bir uygulaması (ör. Pixel Launcher) emülatör yüklüyken yanıt vermeyebilir; Android'in "isn't responding"

@@ -1,7 +1,7 @@
 # DK Lite · Android paketi (Google Play)
 
 **TASLAK · Kemal onaylayacak.** Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 14 Aralık 2026 (`ajans/play-paketi`).
-Play Console'da uygulama oluşturuldu (23 Aralık 2026) ve imzalı 1.0.3 (4) kapalı testte (24 Aralık). 1.0.4 (5) sürümü ana dalda; imzalı paket henüz yok, Kemal gün seçince üretilir. **Paket emülatör denemesinden geçmeden imzalanmaz** (Kemal, 24 Aralık 2026; tasarım belgesi 1.21). Yükleme anahtarını yalnız Kemal hazırlar ve girer; öbür adımları Kemal ya da Kol yapar.
+Play Console'da uygulama oluşturuldu (23 Aralık 2026) ve imzalı 1.0.4 (5) kapalı testte (28 Aralık). Sıradaki 1.0.5 (6) hazırlanıyor, imzalı paketi henüz yok; hedef ve yükleme sırası `surum-listesi.md`'de. **Paket emülatör denemesinden geçmeden imzalanmaz** (Kemal, 24 Aralık 2026; tasarım belgesi 1.21). Yükleme anahtarını yalnız Kemal hazırlar ve girer; öbür adımları Kemal ya da Kol yapar.
 **23 Aralık 2026:** paket bugünkü kodla yeniden üretildi ve denetlendi (en altta "Ne denendi").
 
 ## Yöntem: Capacitor (seçildi)
@@ -27,7 +27,7 @@ istiyor; bu yüzden 9 seçildi (8'de kalınsaydı eklentinin eski 8.x sürümü 
 | Alan | Değer | Nerede |
 |---|---|---|
 | Paket adı (applicationId) | `company.kems.dklite` | `capacitor.config.json`, `android/app/build.gradle` |
-| Sürüm | `1.0.4` (versionCode 5, 24 Aralık 2026). Hakkında ekranı aynı sürümü buradan okur; ayrıca elle yazılmaz | `android/app/build.gradle` |
+| Sürüm | Testte `1.0.4` (versionCode 5); sıradaki `1.0.5` (versionCode 6). Hakkında ekranı aynı sürümü buradan okur; ayrıca elle yazılmaz | `android/app/build.gradle` |
 | Telefondaki ad (ikonun altı) | **DK Lite** (kısa ad; uzun ad ikonun altında kesilir). Oyunun Türkçe adı ve mağaza adı "Dondurmacı Kızlar Lite" (Kemal, 23 Aralık 2026) | `android/app/src/main/res/values/strings.xml` |
 | Ekran yönü | Dikey (web bildirgesi `portrait` ile aynı) | `AndroidManifest.xml` |
 | Tam ekran | Üstteki durum çubuğu ve alttaki gezinme çubuğu gizli; kenardan kaydırınca kısa süre görünür | `MainActivity.java` |
@@ -145,13 +145,17 @@ Kemal'in yükleme anahtarıyla imzalı paketi (1.0.0, eski simge) üretti: https
 4. çalıştırma imzalısını üretti: https://github.com/hkemal94/DK-Lite/actions/runs/51327313059
 
 **1.0.2 (versionCode 3):** 5. çalıştırma üretti (23 Aralık 2026): https://github.com/hkemal94/DK-Lite/actions/runs/51425271213 ;
-24 Aralık'ta kapalı testte yayında.
+24 Aralık'ta kapalı testte yayındaydı.
+
+**1.0.4 (versionCode 5):** 25 Aralık 2026'da emülatör denemesinden geçip imzalandı: https://github.com/hkemal94/DK-Lite/actions/runs/51742751656 ;
+28 Aralık'tan beri kapalı testte. Kemal telefonunda denedi, sorun yok.
 
 **Kapalı test için bakılanlar (23 Aralık 2026, `ajans/surum-1-0-2-hazirlik`):** imzalı 1.0.1 (2) paketinin içi Google'ın bugünkü şartlarıyla
 karşılaştırıldı, hepsi uygun (`surum-listesi.md`). Android taklidiyle bulunan hatalar düzeldi (tasarım belgesi 1.15); düzeltmeler
 1.0.2'de. Denetim: `araclar/telefon-denetimi.cjs`.
 
+**Denendi (24 Aralık'tan beri):** her paket imzalanmadan önce GitHub'da sanal telefonda (Android 13–16) açılır; açılış, geri tuşu, uçak modu, reklam ve ödül.
+
 **Denenmedi:**
-- Paket hiçbir telefonda ya da sanal telefonda açılmadı (ajansın bilgisayarında sanal telefon çalışmıyor): ikon, açılış ekranı, tam
-  ekran, dikey kilit, ses, titreşim, reklam ve onay formu.
+- Avrupa'nın onay formu gerçek telefonda; tablette dikey kilit.
 - Yükleme adımlarının ekran adları bilgiden yazıldı.

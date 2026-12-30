@@ -2,19 +2,19 @@
 
 ## Teste gitmeden dört hazırlık (Kemal, 24 Aralık 2026; her oyunda aynı)
 
-Dördü de hazır olmadan paket testçiye gitmez. Yeni sürümde 1 ve 4 yeniden yapılır.
+Dördü de hazır olmadan paket testçiye gitmez. Yeni sürümde 1 ve 4 yeniden yapılır. Paketten çıkışa bütün sıra: `surum-listesi.md` → "Yayın kuralları".
 
 1. **AdMob test modu:** yüklenecek sürüm AdMob'un test listesine eklenir. Yapıldı: 1.0.1, 1.0.2, 1.0.3. Sıradaki sürüm **yüklenmeden** eklenir.
 2. **Testçi listesi:** Google grubu Play'deki kanala bağlı. Yapıldı: 25 testçi. Adres buraya yazılmaz.
 3. **Testers Community siparişi:** ücretli, ödemeyi yalnız Kemal yapar. Yapıldı: test sürüyor.
-4. **Kemal'in telefonu:** aynı paket Play'in dahili uygulama paylaşımıyla açılır. Yapıldı: 1.0.3 (24 Aralık).
+4. **Kemal'in telefonu:** aynı paket Play'in dahili uygulama paylaşımıyla açılır. Yapıldı: 1.0.3 (24 Aralık). 1.0.4'ü de Kemal telefonunda denedi, sorun yok.
 
 Test sürerken en az üç güncelleme çıkar (1.0.3, 1.0.4, 1.0.5); üretim başvurusu ondan sonra.
 
 ## Durum
 
-**TASLAK · Kemal onaylayacak.** **1.0.3 (4) 24 Aralık 2026'da kapalı testte yayınlandı** (Alpha kanalı, 178 ülke). 1.0.1 (2) ve 1.0.2 (3) açılışta çöküyordu (tasarım belgesi 1.21).
-**25 testçi katıldı; 12 kişi şartı 23 Aralık'ta tamam, 14 gün 6 Ocak 2027'de dolar.**
+**TASLAK · Kemal onaylayacak.** **1.0.4 (5) incelemeden geçti, 28 Aralık 2026'dan beri kapalı testte** (Alpha kanalı, 178 ülke). Sıradaki 1.0.5 (6). 1.0.1 (2) ve 1.0.2 (3) açılışta çöküyordu (tasarım belgesi 1.21).
+**Play 28 Aralık'ta 12 testçiyle kesintisiz 4 gün gösteriyordu; 14 gün 7 Ocak 2027 civarında dolar.**
 Sıradaki paket aynı kanala yüklenir (`surum-listesi.md` → "Sıradaki paketi yüklemek"); kişiler yeniden katılmaz, gün sayımı sürer.
 Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 10 Aralık 2026 (`ajans/magaza-kapali-test`); Kemal'in cevapları aynı gün işlendi
 (`ajans/kemal-10-aralik`).
@@ -70,9 +70,9 @@ Kaynak: https://support.google.com/googleplay/android-developer/answer/14151465
    (Play "kullanılabilir" dedi), varsayılan dil Türkçe, oyun, ücretsiz; üç beyanı Kemal onayladı.
 4. **Uygulama içeriği ve mağaza girişi:** yapıldı (23 Aralık 2026, Kol girdi). `BENIOKU.md` → 2–4 (B sütunu); metin ve görseller `magaza-girisi.md`.
 5. **Kapalı test kanalı → Sürüm oluştur → Play App Signing:** yapıldı (23 Aralık 2026, 1.0.1 (2)); bugün Alpha kanalında
-   1.0.3 (4) yayında (24 Aralık). "Google tarafından oluşturulan anahtar" seçilir, `.aab`
+   1.0.4 (5) yayında (28 Aralık). "Google tarafından oluşturulan anahtar" seçilir, `.aab`
    yüklenir (`android-paketi.md` → "Play App Signing ve ilk yükleme").
-6. **Google Grubu → 15 kişi → katılım bağlantısı → 14 gün:** başladı: 25 kişi katıldı, 14 gün 6 Ocak 2027'de dolar. Aşağıdaki "Adımlar" 1–8.
+6. **Google Grubu → 15 kişi → katılım bağlantısı → 14 gün:** başladı; 14 gün 7 Ocak 2027 civarında dolar (yukarıda "Durum"). Aşağıdaki "Adımlar" 1–8.
 7. **Üretim erişimi başvurusu:** 14 günden sonra (aşağıda 9).
 
 Not: ödüllü reklam kodu oyunda (14 Aralık, 0.81). Kapalı teste reklamlı sürüm girecek (0.79); reklamlı paket
@@ -136,5 +136,5 @@ e-postasına yazabilirsin." İngilizcesi: "First closed test build. Please send 
 
 ## Ne denenmedi
 
-İki inceleme de geçti (1.0.1: 23 Aralık, 1.0.2: 24 Aralık). İkisi de telefonda açılışta çöktü (Play Console, 24 Aralık); artık her paket yüklenmeden önce emülatörde açılır (`surum-listesi.md`). Sonraki adımlar Google'ın yardım sayfasından ve Play Console'un bilinen
+Bugüne kadarki incelemeler geçti (sonuncusu 1.0.4). 1.0.1 ve 1.0.2 telefonda açılışta çöktü (Play Console, 24 Aralık); artık her paket yüklenmeden önce emülatörde açılır (`surum-listesi.md`). Sonraki adımlar Google'ın yardım sayfasından ve Play Console'un bilinen
 menülerinden yazıldı. Menü adları Türkçe arayüzde biraz farklı görünebilir.
