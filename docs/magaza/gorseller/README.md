@@ -30,10 +30,14 @@ Not: mağazaların istediği ölçüler zamanla değişebilir; yüklemeden önce
 `03-bolumler` aynı. `04-gunluk` ve `06-album`de tek fark, karartılmış arka plandaki soluk imza; değiştirilmedi. App Store klasörleri de
 eskidi (15 Aralık), hiç yüklenmedi; App Store'a sıra gelince yeniden çekilir.
 
+**30 Aralık 2026** (`ajans/magaza-goruntuleri-1-1-0`): `03-bolumler` ve `06-album` 1.1.0'dan yeniden çekildi, üç dilde (6 dosya).
+Bölümler'de yıldız kilidi ve yer adı kalktı; Albüm'de Kartlar sekmesi kalktığı için Ürünler (26 / 45) görünüyor. Play'e yüklenmedi;
+1.1.0 ile birlikte, Kemal onaylayınca. Yani Play'de 01, 02, 03, 05 ve 06 değişir; `04-gunluk` aynı.
+
 ### Play'de değiştirmek (Kol; Kemal onaylayınca)
 
 1. Play Console → Mağaza girişi → Telefon ekran görüntüleri. Türkçe, İngilizce ve Portekizce (Brezilya) ayrı ayrı yapılır.
-2. Her dilde eski 1., 2. ve 5. görüntüyü kaldır; `google-play-1080x1920/<dil>/` içinden `01-giris`, `02-oyun`, `05-magaza`'yı yükle.
+2. Her dilde eski 1., 2., 3., 5. ve 6. görüntüyü kaldır; `google-play-1080x1920/<dil>/` içinden `01-giris`, `02-oyun`, `03-bolumler`, `05-magaza`, `06-album`'ü yükle.
 3. Sırayı düzelt: 01 giriş, 02 oyun, 03 bölümler, 04 günlük, 05 mağaza, 06 albüm. Her dilde altı görüntü kalmalı.
 4. Kaydet, incelemeye gönder. Paket yüklemekten ayrı iştir; AdMob'a ve testçi listesine dokunulmaz.
 
