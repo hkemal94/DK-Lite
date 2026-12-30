@@ -96,6 +96,19 @@ const DURUMLAR = [
   ['ayarlar-bozulma', kayitKur(), 'o.bozulmaAc()', 400],
   ['ayarlar-dil', kayitKur(), 'o.dilAc()', 400],
   ['gunluk-odul-kapat', kayitKur({ gunlukAlindi: false }), "document.querySelector('#gunluk-kapat').click()", 500],
+  // Kapatılan ödül Günlük Bölüm takviminin üstünde bekler (Kemal, 29 Aralık 2026; tasarım belgesi 1.27). Mayıs 2027: altı
+  // haftalık, etkinlikli ve pullu ay, en uzun takvim. Ödül telefonun gerçek gününe bakar, ay deneme tarihiyle seçilir.
+  ...['', '-buyuk'].flatMap((x) => {
+    const ek = x ? { 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) } : {};
+    const bekleyen = "document.querySelector('#gunluk-kapat').click(); o.gunlukTakvimAc()";
+    return [
+      [`giris-odul-bekliyor${x}`, { ...kayitKur({ gunlukAlindi: false }), ...ek }, "document.querySelector('#gunluk-kapat').click()", 500],
+      [`takvim-odul${x}`, { ...kayitKur({ gunlukAlindi: false }), ...ek }, bekleyen, 600],
+      [`takvim-odul-mayis${x}`, tarihli('2027-05-12', ek, kayitKur({ acik: 30, kadar: 29, gunlukAlindi: false })), bekleyen, 600],
+    ];
+  }),
+  ['takvim-odul-pencere', kayitKur({ gunlukAlindi: false }), "document.querySelector('#gunluk-kapat').click(); o.gunlukTakvimAc(); document.querySelector('#takvim-odul-al').click()", 800],
+  ['takvim-odul-alindi', kayitKur({ gunlukAlindi: false }), "document.querySelector('#gunluk-kapat').click(); o.gunlukTakvimAc(); document.querySelector('#takvim-odul-al').click(); document.querySelector('#gunluk .gunluk-al').click(); document.querySelectorAll('.odul-ortu:not(#gunluk-bolum)').forEach((e) => e.remove())", 600],
   ['hakkinda-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.hakkindaAc()', 400],
   // İki aşamalı deneme girişi (13 Aralık 2026; yalnız web sürümünde): Sürüm sayfası, kod alanı açık, deneme açıkken.
   ['surum', kayitKur(), 'o.surumAc()', 400],
@@ -248,6 +261,11 @@ const DURUMLAR = [
   ['dil-bekleyen-bolum', kayitKur(), "o.bolumBaslat(1); o.bolumuBeklet(); o.dilAc(); document.querySelector('#ayarlar .ayar-tek:not(.secili)').click()", 900],
   ['duraklat-seri-afisi', kayitKur({ seri: 3 }), 'o.bolumBaslat(5); o.duraklat()', 500],
   ['duraklat', kayitKur(), 'o.bolumBaslat(1); o.duraklat()', 900],
+  // Mola'da "Baştan Başla" önce sorar (Kemal, 29 Aralık 2026; tasarım belgesi 1.27); sınırsız canda yazısı başka.
+  ...[['', {}], ['-buyuk', { 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }]].flatMap(([x, ek]) => [
+    [`bastan-basla-sorusu${x}`, { ...kayitKur(), ...ek }, "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-bastan').click()", 900],
+    [`bastan-basla-sinirsiz${x}`, { ...kayitKur(), ...ek, 'dk-lite-can': JSON.stringify({ can: 5, sonDolum: Date.now(), sinirsizBitis: Date.now() + 864e5 }) }, "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-bastan').click()", 900],
+  ]),
   // Duraklatmada "Ana Sayfa" (Kemal, 16 Aralık 2026): soru yok, bölüm bekler, girişte "Devam Et"; can gitmez.
   ['ana-sayfa-bekliyor', kayitKur(), "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-ana-sayfa').click()", 900],
   // "Bölümü bırak?" yalnız bölüm sürerken Sürekli Mod'a ya da sonsuz bölümden başka bölüme geçerken.

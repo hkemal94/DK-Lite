@@ -150,7 +150,7 @@ import {
 import { EV_SVG, haritaCiz } from './harita';
 import { DESENLI_MUSTERILER } from './musteriCesitleri';
 import { kaydet as koleksiyonKaydet, koleksiyon, paraEkle, paraHarca } from './koleksiyon';
-import { gunlukAlindi, gunlukBugun, rastgeleYardimci, seriGuncelle, seriOku, yardimciAdet, yardimciEkle, yardimciHarca } from './yardim';
+import { gunlukAcildi, gunlukAcildiMi, gunlukAlindi, gunlukBugun, rastgeleYardimci, seriGuncelle, seriOku, yardimciAdet, yardimciEkle, yardimciHarca } from './yardim';
 import { BASLANGIC_URUNLERI, DENEME_KODU, HEDIYE_SIRASI, hediyeBolumu, urunSirasi } from './ayarlar';
 import { DENEME_GIRISI, denemeAcikMi, denemeAyarla, denemeKoduDogruMu } from './deneme';
 import { bolumdeYeniUrunler, CAN_DOLUM_DK, CAN_EN_COK, GUNLUK_CESIT, GUNLUK_HAMLE_SINIRI, SANDIK_ARALIGI, sandikOdulSec, SINIRSIZ_CAN_DK, SONSUZ_SANDIK_ARALIGI, sonsuzKatsayi, type SandikOdulu } from './ayarlar';
@@ -605,7 +605,7 @@ export class Oyun {
     // Oyun açılınca önce giriş ekranı gelir (Kemal, 22 Ekim). Arkada kaldığı
     // bölüm hazır durur ama başlamaz; "Başla" ile başlar.
     this.yenidenBasla(this.kayit.acik);
-    this.girisAc();
+    this.girisAc(true);
     // Yeni oyuncuya ilk açılışta bir kez Nasıl oynanır (Kemal, 16 Aralık 2026; 0.96). Öğretici bölümden önce,
     // giriş ekranının üstünde; kapanınca giriş ekranı, "Başla" öğretici bölümü açar. Gösterildiği saklanır.
     if (!ogreticiBittiMi() && !nasilGosterildiMi()) {
@@ -882,7 +882,7 @@ export class Oyun {
     };
     menuKutu.append(
       menuDugme(t('Devam Et'), 'yesil', 'menu-devam', () => this.devamEt()),
-      menuDugme(t('Baştan Başla'), 'krem', 'menu-bastan', () => (this.sonsuz ? this.sonsuzBaslat() : this.bolum.gunluk ? this.gunlukBaslat(this.bolum.gunluk) : this.bolum.etkinlik ? this.etkinlikBaslat(this.bolum.etkinlik.sira) : this.bolumBaslat(this.bolum.no))),
+      menuDugme(t('Baştan Başla'), 'krem', 'menu-bastan', () => this.bastanBasla()),
       menuDugme(t('Bölümler'), 'krem', 'menu-bolumler', () => {
         this.duraklatMenuKapat();
         this.listeAc('duraklat');
@@ -1621,10 +1621,12 @@ export class Oyun {
     this.duraklatMenuEl.className = 'son gizli';
   }
 
-  private girisAc() {
+  // `ilk`: uygulama yeni açılıyor. Giriş ekranı belirmeden, ilk karede dolu gelir; yoksa saydamken arkada bekleyen
+  // bölüm görünür (Kemal, 26 Aralık 2026; tasarım belgesi 1.27). Oyundan dönüşte yumuşak belirme kalır.
+  private girisAc(ilk = false) {
     this.girisAcik = true;
     this.girisBaslaEl.textContent = this.askida ? t('Devam Et') : t('Başla');
-    this.girisEl.className = 'giris desenli';
+    this.girisEl.className = 'giris desenli' + (ilk ? ' ilk' : '');
     this.temaUygula();
     this.gunlukDugmesiCiz();
     this.etkinlikDugmesiCiz();
@@ -1735,6 +1737,16 @@ export class Oyun {
     sira.append(vazgec, git);
     kutu.append(not, sira);
     this.kok.appendChild(ort);
+  }
+
+  // Mola'daki "Baştan Başla" önce sorar: bölüm yarıda kalmış sayılır, 1 can gider (Kemal, 29 Aralık 2026; tasarım
+  // belgesi 1.27). Vazgeç Mola'ya döner. Sürekli Mod kendisi sorar; 0. bölüm can harcamaz, sormaz.
+  private bastanBasla() {
+    if (this.sonsuz) return this.sonsuzBaslat();
+    const { no, gunluk, etkinlik } = this.bolum;
+    const basla = () => (gunluk ? this.gunlukBaslat(gunluk) : etkinlik ? this.etkinlikBaslat(etkinlik.sira) : this.bolumBaslat(no));
+    if (this.basladi && !this.bitti) this.birakSor(t('Baştan Başla'), basla);
+    else basla();
   }
 
   private anaSayfayaDon() {
@@ -4022,18 +4034,30 @@ export class Oyun {
     return ort;
   }
 
-  // Günlük ödül (Kemal: "7 günlük takvim"): giriş ekranında, bugün alınmadıysa açılır.
+  // Bugünün günlük ödülü bekliyor mu. Yeni oyuncu önce 0. bölümü oynar; günlük ödül ondan sonra başlar.
+  private gunlukOdulBekliyor(): boolean {
+    return ogreticiBittiMi() && gunlukBugun() !== null;
+  }
+
+  // Giriş ekranında, bugün alınmadıysa günde bir kez kendiliğinden açılır (Kemal, 29 Aralık 2026; tasarım belgesi 1.27;
+  // 8 Aralık'taki "her dönüşte yeniden açılır" kuralının yerine). Kapatılırsa Günlük Bölüm takviminin üstünde bekler.
   private gunlukBak() {
-    // Yeni oyuncu önce 0. bölümü oynar; günlük ödül ondan sonra başlar.
-    if (!ogreticiBittiMi()) return;
+    if (!this.gunlukOdulBekliyor() || gunlukAcildiMi()) return;
+    gunlukAcildi();
+    this.gunlukDugmesiCiz();
+    this.gunlukOdulAc();
+  }
+
+  // Günlük ödül penceresi (Kemal: "7 günlük takvim").
+  private gunlukOdulAc() {
     const sira = gunlukBugun();
     if (sira === null || this.kok.querySelector('#gunluk')) return;
     const ort = odulOrtusu('gunluk', t('Günlük Ödül'));
     ort.dataset.gun = String(sira + 1);
     const kutu = ort.firstElementChild as HTMLDivElement;
     kutu.classList.add('gunluk-kutu');
-    // Kapatma (8 Aralık 2026): köşede ✕ ve pencerenin dışına dokunma. Ödül kaybolmaz; bugün alınmadığı
-    // için giriş ekranına bir sonraki dönüşte (ya da oyun yeniden açılınca) pencere yine gelir.
+    // Kapatma (8 Aralık 2026): köşede ✕ ve pencerenin dışına dokunma. Ödül kaybolmaz; gün bitene kadar
+    // Günlük Bölüm takviminin üstündeki satırdan alınır (29 Aralık 2026).
     // Geri tuşu da ✕ gibi kapatır ([data-geri]; ödül kaybolmaz).
     const kapat = () => ort.remove();
     const kapatD = kapatDugme('gunluk-kapat', kapat);
@@ -4077,6 +4101,8 @@ export class Oyun {
     al.addEventListener('click', () => {
       ort.remove();
       gunlukAlindi(sira);
+      this.kok.querySelector('#takvim-odul')?.remove();
+      this.gunlukDugmesiCiz();
       const kol = koleksiyon();
       kol.gunlukSeri = Math.max(kol.gunlukSeri, sira + 1);
       koleksiyonKaydet();
@@ -4565,6 +4591,14 @@ export class Oyun {
       el.appendChild(y);
     }
     el.append(t('Günlük Bölüm'));
+    // Günlük Ödül alınmadıysa köşede Bölümler'deki hediye işareti (29 Aralık 2026; tasarım belgesi 1.27).
+    if (this.gunlukOdulBekliyor()) {
+      const h = document.createElement('span');
+      h.className = 'bolum-kutu-rozet surpriz gunluk-dugme-odul';
+      h.setAttribute('aria-hidden', 'true');
+      h.textContent = '?';
+      el.appendChild(h);
+    }
   }
 
   // Takvim penceresi (kart oyunundaki günlük mücadelenin DOM hâli): ay ve yıldız sayısı, önceki /
@@ -4687,6 +4721,21 @@ export class Oyun {
         : t('Ayın pulu kazanıldı.')
       : t('Ayın bütün günlerini kazan, ayın pulu gelsin.');
     pul.appendChild(pulYazi);
+    // Bugünün Günlük Ödülü alınmadıysa en üstte bekler (Kemal, 29 Aralık 2026; tasarım belgesi 1.27); alınınca satır kalkar.
+    if (this.gunlukOdulBekliyor()) {
+      const satir = document.createElement('div');
+      satir.className = 'takvim-odul';
+      satir.id = 'takvim-odul';
+      const ad = document.createElement('strong');
+      ad.textContent = t('Günlük Ödül');
+      const al = document.createElement('button');
+      al.className = 'dugme yesil kucuk';
+      al.id = 'takvim-odul-al';
+      al.textContent = t('Al');
+      al.addEventListener('click', () => this.gunlukOdulAc());
+      satir.append(ad, al);
+      kutu.appendChild(satir);
+    }
     kutu.append(ust, izgara, secim);
     if (pulVar) kutu.appendChild(pul);
     pencereYerlestir(this.kok, ort, eski);
@@ -5079,8 +5128,8 @@ export class Oyun {
   private haritaGeri() {
     this.listeKapat();
     if (this.haritaDonus === 'duraklat' && this.duraklatildi) this.duraklatMenuEl.className = 'son';
-    // Bölümler'den giriş ekranına dönüş de bir giriş sayılır (Kemal, 8 Aralık 2026): Günlük Ödül bugün alınmadıysa
-    // (✕ ile kapatılmış olsa da) yeniden açılır; alındıysa gunlukBak bir şey yapmaz.
+    // Bölümler'den giriş ekranına dönüş de bir giriş sayılır (Kemal, 8 Aralık 2026): Günlük Ödül bugün daha
+    // açılmadıysa (ör. bu arada gün döndüyse) açılır.
     if (this.haritaDonus === 'giris' && this.girisAcik) this.gunlukBak();
   }
 

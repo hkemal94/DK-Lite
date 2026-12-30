@@ -1,7 +1,7 @@
 # DK Lite · Yol haritası
 
-**Kısaca:** 1.0.3 kapalı testte, 25 testçide açılıyor; bulunan hataların düzeltildiği 1.0.4 (5) sürümü ana dalda; imzalı paket henüz yok, Kemal gün seçince üretilir.  
-**Sırada:** Kemal 1.0.4'ün ne zaman testçilere gideceğini seçecek; testçi raporlarıyla 1.0.5; hukukçu metinleri okuyacak; 6 Ocak'tan sonra herkese açma başvurusu.
+**Kısaca:** 1.0.4 (5) kapalı testte; açılışı, Baştan Başla sorusunu ve Günlük Ödül'ü düzelten 1.0.5 (6) öneri PR'ında; imzalı paketi henüz yok.  
+**Sırada:** 1.0.5'in testçilere gitmesi (hedef 2 Ocak); hukukçu metinleri okuyacak; 6 Ocak'tan sonra herkese açma başvurusu.
 
 Yazan: Oyun Şefi (Kems Ajans). Onay Kemal'in. KKM'nin oyun sayfası bu
 dosyayı okur. Kararların ayrıntısı tasarım belgesinde: `docs/tasarim-belgesi.md`.
@@ -16,6 +16,7 @@ Tarih ve süre yazılmadı (KKM'de takvim: belirsiz). Sıra önerisi Oyun
 
 ## Neredeyiz
 
+- 30 Aralık (öneri; `ajans/1-0-5-duzeltmeler`; tasarım belgesi 1.27): **Sürüm 1.0.5 (6): üç düzeltme.** Uygulama açılırken menüden önce oyun ekranı görünmez. Mola'da "Baştan Başla" önce sorar; Vazgeç'te can gitmez. Günlük Ödül günde bir kez kendiliğinden açılır; kapatılırsa Günlük Bölüm takviminin üstünde bekler, düğmede küçük işaret durur. Gerçek telefonda denenmedi; paket henüz üretilmedi.
 - 25 Aralık (öneri; `ajans/1-0-5-gizlilik-ekleri`; tasarım belgesi 1.26): **Gizlilik metnine üç ek** (1.0.5'e girer; 1.0.4 paketi üretilmeden birleşmez): ödül sayaçları, AdMob'un analiz ve tanılama bilgileri, Play'in çökme kayıtları. Üç dilde, hukukçu bakmadı. kems.company'deki sayfalar da aynı cümlelerle güncellenecek. Oyunun davranışı aynı.
 - 24 Aralık (öneri; `ajans/play-goruntuleri-1-0-4`; yalnız görsel ve belge): **Google Play için yeni ekran görüntüleri (taslak).** Giriş, oyun ve Mağaza kareleri 1.0.4'ten yeniden çekildi, üç dilde: yeni kar tanesi, balonlarda tam görünen adet, 1600'lük kostüm fiyatı. Öbür üç kare aynı. Play'e yüklenmedi; Kemal onaylayınca Kol girer. Oyunda değişen yok.
 - 25 Aralık (öneri; `ajans/deneme-dokunus`; tasarım belgesi 1.24; yalnız deneme aracı): **Açılış denemesi boşa giden dokunuşu ayırt eder.** Simülatör takılıp dokunuş "uzun basma" sayılırsa yeniden dokunur ve bunu yazar; oyun kısa dokunuşa cevap vermezse kırmızı kalır. Oyunda değişen yok.

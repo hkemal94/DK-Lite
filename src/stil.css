@@ -1364,6 +1364,8 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
   100% { transform: scale(1); opacity: 1; }
 }
 .giris:not(.gizli), .liste:not(.gizli) { animation: belir 0.25s ease-out; }
+/* Uygulama açılırken giriş ekranı belirmez, ilk karede dolu gelir: arkadaki bölüm görünmez (26 Aralık 2026; 1.27). */
+.giris.ilk { animation: none; }
 @keyframes belir { from { opacity: 0; } }
 
 /* ---------- Bölüm sonu: külahlı logo, ikonlu düğmeler ---------- */
@@ -2807,6 +2809,11 @@ html[lang|='pt'] .album-sekme { font-size: 12px; padding: 4px 6px; }
 /* Günlük bölüm (tasarım belgesi 0.55): giriş ekranındaki düğme ve takvim penceresi. Kart oyunundaki
    günlük mücadele takviminin DK Lite arayüz diliyle hâli (krem kutular, kahve hat, mor-sarı). */
 .gunluk-dugme-yildiz { color: #e0a100; margin-right: 6px; }
+.dugme .gunluk-dugme-odul { right: 2px; }
+/* Takvimin üstünde bekleyen Günlük Ödül satırı (29 Aralık 2026; tasarım belgesi 1.27). */
+.takvim-odul { align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-radius: 14px; border: 2px solid var(--hat); background: #fff; box-shadow: 0 3px 0 #d8c39f; padding: 5px 6px 5px 12px; }
+.takvim-odul strong { font-size: 15px; font-weight: 800; color: var(--mor); }
+.takvim-odul .dugme { min-width: 84px; }
 .odul-ortu > .odul-kutu.takvim-kutu { width: min(340px, calc(100vw - 28px)); gap: 10px; max-height: calc(100% - 24px); }
 .takvim-ust { align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .takvim-ok { font: inherit; width: 36px; height: 36px; flex: none; border-radius: 50%; border: 2px solid var(--hat); background: #f3e2c4; box-shadow: 0 2px 0 #c9a774; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
@@ -3200,6 +3207,7 @@ button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
 .yazi-buyuk .odul-ad { font-size: 21px; }
 .yazi-buyuk .dugme.kucuk { font-size: 17px; }
 .yazi-buyuk .takvim-gun-adi { font-size: 12.5px; }
+.yazi-buyuk .takvim-odul strong { font-size: 17px; }
 .yazi-buyuk .pul-ceyrek figcaption, .yazi-buyuk .pul-yil h3 { font-size: 13.5px; }
 
 /* Animasyonları azalt: süs için dönen, nabız atan, sallanan hareketler durur; pencereler zıplamadan

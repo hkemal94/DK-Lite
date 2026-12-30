@@ -30,6 +30,18 @@ taşınmadı. Bölüm 0 belgenin geri kalanıyla çelişirse bölüm 0 geçerlid
 
 En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
+### 1.27 Sürüm 1.0.5: açılış, Baştan Başla sorusu, Günlük Ödül günde bir kez (Kemal, 26 ve 29 Aralık 2026; öneri, `ajans/1-0-5-duzeltmeler`)
+
+Can, ödül, fiyat ve süreler aynı. Sürüm **1.0.5 (versionCode 6)**.
+
+- **Açılışta oyun ekranı görünmez** (Kemal, 26 Aralık). Giriş ekranı 0,25 saniyede belirirken saydamdı, arkada bekleyen bölüm görünüyordu. Uygulama açılırken artık belirmeden, ilk karede dolu gelir. Oyundan girişe dönüşteki belirme kalır.
+- **Mola'daki (duraklatma menüsü, ekranda "Duraklatıldı") "Baştan Başla" önce sorar** (Kemal, 29 Aralık). Numaralı, günlük ve etkinlik bölümünde var olan "Bölümü bırak?" penceresi çıkar (yazılar aynı, sınırsız can hâli de var). Vazgeç ve telefonun geri tuşu Mola'ya döner, hiçbir şey gitmez; onayda 1 can gider ve galibiyet serisi sıfırlanır (kural aynı, 0.26). 0. bölüm can harcamaz, sormaz. Sürekli Mod zaten soruyordu; yine bir kez sorar.
+- **Günlük Ödül günde bir kez kendiliğinden açılır** (Kemal, 29 Aralık; 0.69'daki "her dönüşte yeniden açılır" kuralının yerine). Kapatılırsa Günlük Bölüm takviminin en üstünde "Günlük Ödül" satırı ve "Al" düğmesiyle bekler; "Al" aynı 7 günlük pencereyi açar, ödül oradan alınır, alınınca satır kalkar. Ödül o gün alınmazsa kural eskisi gibi: 1. güne dönülür.
+  - Açıldığı günler telefonda saklanır; uygulama kapanıp açılınca aynı gün ikinci kez açılmaz. Eski kayıt olduğu gibi çalışır. Telefonun tarihi değiştirilip yerine getirilince aynı gün yeniden açılmaz, pencere takılı da kalmaz.
+  - Ödül beklerken girişteki Günlük Bölüm düğmesinin köşesinde Bölümler'deki alınmamış hediye işareti ("?") durur. İşaret yeni değil, yeri yeni: ekibin önerisi, Kemal bakacak.
+- **Donmada boşa giden dokunuş (1.24) düzeltilmedi.** Oyunun kodunda süre eşiği yok; dokunuşu uzun basma sayan tarayıcının kendisi. Bilgisayardaki tarayıcıda 0,7 saniyelik donmayla üretilemedi, dokunuş hep sayıldı. Emülatörde yeniden üretilip orada denenmeden değiştirilmez. Sütunlar parmak basılınca çalıştığı için bundan etkilenmez.
+- Denetim: `araclar/telefon-denetimi.cjs` → 1d ve 5, `araclar/hata-denetimi.cjs` → 5 ve 6, `araclar/ekran-denetimi.cjs` (`bastan-basla-…`, `takvim-odul-…`, `giris-odul-bekliyor`). İlk kare tarayıcıda ölçülür: emülatörde sayfaya ancak açılış bittikten sonra bağlanılıyor. Gerçek telefonda denenmedi.
+
 ### 1.26 Gizlilik metnine üç ek (25 Aralık 2026; öneri, `ajans/1-0-5-gizlilik-ekleri`; 1.0.5'e girer)
 
 - Google Play sürümünün gizlilik metnine üç bilgi girdi, üç dilde: telefonda saklanan ödül sayaçları; AdMob'un analiz amacı ve tanılama bilgileri; Google'ın Play Console'da gösterdiği çökme ve performans bilgileri. Oyunun davranışı aynı, yalnız metin.
@@ -534,6 +546,8 @@ Ajan Kolu'nun web denemesi (16 Aralık, masaüstü Chrome, https://hkemal94.gith
 
 ### 0.69 Günlük Ödül her girişte; kazanınca sevinen kız kalktı (Kemal, 8 Aralık 2026 soru turu; öneri, `ajans/odul-ve-kutlama`)
 
+**29 Aralık 2026, Kemal (1.27): Günlük Ödül günde bir kez kendiliğinden açılır; aşağıdaki "her dönüşte" kuralı geçersiz.**
+
 - **Günlük Ödül** (0.65'teki ✕ maddesinin tamamlayıcısı): ✕ ya da pencerenin dışına dokunarak kapatılsa da ödül alınana kadar giriş ekranına her dönüşte yeniden açılır. Önceden bölümden girişe dönünce açılıyor, Bölümler açılıp kapanınca açılmıyordu; artık Bölümler'den girişe dönüş de (köşedeki geri düğmesi ya da telefonun geri tuşu) bir giriş sayılır. Oyun yeniden açılınca da açılır (değişmedi). "Al"a basıldıktan sonra o gün bir daha kendiliğinden açılmaz. Albüm, Mağaza, Ayarlar gibi giriş ekranının üstünde açılan pencereler kapanınca açılmaz (giriş ekranından çıkılmadı). Ödülün kendisi, akışı ve 7 günlük sıra aynı.
 - **Kazanınca sevinen kız kalktı:** bölüm kazanma penceresinin sol üstündeki sevinen dondurmacı görseli ve sallanma hareketi çıktı. Kutlama olarak zaten var olan yıldızlar (teker teker parlayarak gelir) ve konfeti kalır; yeni görsel eklenmedi. Kazanma titreşimi ve sesi (0.65, 0.66) aynı. Görsel dosyası (`public/gorseller/tezgah/dondurmaci-seviniyor.webp`) artık kullanılmadığı için silindi; `docs/lisanslar.md`'deki satırı kaldırıldı, kaynağı kostüm satırının notunda duruyor. 2. bölümdeki "fişin üstünde sevinen dondurmacı" satırı bu kararla geçersiz.
 - Bilgisayarda tarayıcıda telefon boyunda (390×844, 360×640) denendi; gerçek telefonda denenmedi. Görüntüler: `docs/ekran/odul-ve-kutlama/`.
@@ -871,7 +885,7 @@ Ajan Kolu'nun web denemesi (16 Aralık, masaüstü Chrome, https://hkemal94.gith
   - Sonsuz bölümde buzlu top, gizli top, aceleci müşteri, kilitli sütun ve hamle sınırı açık; "Yeni!" tanıtım penceresi çıkmaz.
   - Galibiyet serisi sonsuzda da sayılır ve yardımı geçerli (öneri, karar değil).
   - Uygulamayı kapatmak kaybetmek değildir; aynı aşama aynı dizilimle açılır (öneri, karar değil).
-  - Yarıda bırakmak (ana sayfa, Baştan Başla, sonsuz sürerken Bölümler'den başka bölüme geçmek) önce sorar; evet denirse 1 can gider, seri biter. Numaralı bölümlerde Baştan Başla ve Bölümler'den geçiş eskisi gibi sormaz.
+  - Yarıda bırakmak (ana sayfa, Baştan Başla, sonsuz sürerken Bölümler'den başka bölüme geçmek) önce sorar; evet denirse 1 can gider, seri biter. ~~Numaralı bölümlerde Baştan Başla ve~~ Bölümler'den geçiş eskisi gibi sormaz. **29 Aralık 2026, Kemal (1.27): Baştan Başla numaralı, günlük ve etkinlik bölümünde de sorar.**
   - Bölümler ekranı: 13. lokasyondan sonra bir sayfa; başlık "Sürekli Mod" (İngilizcesi "Endless Mode"; Kemal, 17 Kasım), altında aşamanın lokasyonu, zemin o lokasyonun rengi; ortada kart: aşama, seri puanı, en iyi seri, en iyi puan, 13 lokasyonun sırası, sonraki lokasyonun aşaması, "Başla" / "Devam Et". Giriş ekranında "Başla" sonsuzu açar (öneri, karar değil). Oyun ekranının kendisi lokasyonla değişmez (numaralı bölümlerde de değişmiyor; zemini mağazadaki tema verir).
   - Sonuç penceresi: başlıkta "Aşama N"; yıldız görünür; "Seri puanı" (eklenen ve katsayı) ve "En iyi seri" satırları. Kazanınca "Devam Et" sıradaki aşama; kaybedince "Tekrar Oyna" yeni seri Aşama 1.
   - Ayın görevi sayımı (`src/gorev.ts`) 1 Aralık 2026'da kalktı (0.55).
@@ -1833,7 +1847,7 @@ Açık:
 - ~~**Hindistan:** ilk açılışta olsun mu?~~ **Cevaplandı** (Kemal, 22 Aralık 2026; 1.04): açık. Mayıs 2027'den önce kural yeniden bakılacak.
 - **Mağaza taslakları** (0.67, `docs/magaza/`): açıklamanın onayı; App Store alt başlık, anahtar kelimeler, kategori; hedef yaş grubu ve "çocuklar için" kategorisi; ~~20. lokasyonun adı yaş anketinde "alkole gönderme" sayılsın mı~~ (**cevaplandı**, Kemal, 22 Aralık 2026; 1.04: adı "Sade Meze" oldu, cevap Hayır); Play öne çıkan görseli (1024×500).
 - ~~**Hukuki metinler** (0.65): metinlerin hukuki kontrolü (veri sorumlusu ve destek e-postası 14 Aralık 2026'da doldu, 0.79); emeği geçenler listesi.~~ **Cevaplandı** (Kemal, 9 ve 15 Aralık 2026): emeği geçenler yayına yakın doldurulur; hukukçuya gerekirse sonra sorulur (metinlerdeki "hukuki kontrol bekliyor" notu durur).
-- ~~**Günlük Ödül'e giriş ekranından erişim** (0.65, sade menü): ✕ ile kapatılan ödül bugün giriş ekranına dönünce ya da oyun yeniden açılınca yine gelir; giriş ekranında onu elle açan bir yer yok. (a) böyle kalsın, (b) giriş ekranına küçük bir rozet ya da düğme (yeri ve görünüşü Kemal'in), (c) dişlinin yanında küçük işaret.~~ **Cevaplandı** (Kemal, 8 Aralık 2026: "alınana kadar her girişte"): (a), ayrı düğme yok.
+- ~~**Günlük Ödül'e giriş ekranından erişim** (0.65, sade menü): ✕ ile kapatılan ödül bugün giriş ekranına dönünce ya da oyun yeniden açılınca yine gelir; giriş ekranında onu elle açan bir yer yok. (a) böyle kalsın, (b) giriş ekranına küçük bir rozet ya da düğme (yeri ve görünüşü Kemal'in), (c) dişlinin yanında küçük işaret.~~ **Cevaplandı** (Kemal, 8 Aralık 2026: "alınana kadar her girişte"): (a), ayrı düğme yok. **Yerine geçti** (Kemal, 29 Aralık 2026; 1.27): günde bir kez açılır, kapatılırsa Günlük Bölüm takviminde bekler.
 - ~~**Ses dosyaları** (0.65): dokunma, eşleşme, kazanma sesleri ve müzik nereden gelecek (altyapı hazır, listeler boş).~~ **Cevaplandı** (Kemal, 22 Aralık 2026; 0.99): dokuz sesi Kemal seçti; arka müzik adayları Kemal'de (22 Aralık).
 - **Gerçek parayla can satışı** (Kemal, 9 Kasım 2026: "Canı gerçek parayla satabiliriz sonrasında"): yayın döneminde. Kemal'e sorulacaklar: fiyat ve paketler, hangi mağazalar, oyun içi parayla can alma kalsın mı.
 - **Seslendirme:** hangi satırlarda? (1.0 sessiz, 0.64.)
