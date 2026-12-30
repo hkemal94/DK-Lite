@@ -1962,35 +1962,25 @@ export class Oyun {
     if (!this.oynuyor() || this.bolum.no === 0) return;
     this.duraklatildi = true;
     const acildi = performance.now();
-    const ort = odulOrtusu('yardimci-reklam', YARDIMCI_ADLARI[y]);
+    const { ort, kagit } = kagitOrtusu('yardimci-reklam', YARDIMCI_ADLARI[y]);
     ort.dataset.yardim = y;
-    const kutu = ort.firstElementChild as HTMLDivElement;
     const simge = document.createElement('div');
-    simge.className = 'yardim-buyuk hamle-simge';
+    simge.className = 'yardim-buyuk';
     simge.innerHTML = YARDIMCI_SVG[y];
-    const sira = document.createElement('div');
-    sira.className = 'son-dugmeler';
-    const izle = document.createElement('button');
-    izle.className = 'dugme yesil odul-reklam';
-    izle.id = 'yardimci-reklam-izle';
-    izle.innerHTML = `${REKLAM_SVG}<span>${t('Reklam izle, 1 tane al')}</span>`;
-    const vazgec = document.createElement('button');
-    vazgec.className = 'dugme krem';
-    vazgec.id = 'yardimci-reklam-vazgec';
-    vazgec.dataset.geri = '';
-    vazgec.textContent = t('Vazgeç');
-    vazgec.addEventListener('click', () => {
+    const izle = buyukDugme('yardimci-reklam-izle', '', t('Reklam izle, 1 tane al'), 'mor', () => {});
+    izle.classList.add('odul-reklam');
+    const vazgec = yaziDugme('yardimci-reklam-vazgec', t('Vazgeç'), () => {
       ort.remove();
       this.duraklatildi = false;
     });
+    vazgec.dataset.geri = '';
     izle.addEventListener('click', async () => {
       // Pencere açılırken gelen hızlı ikinci dokunuş reklamı açmaz.
       if (izle.disabled || performance.now() - acildi < YANLIS_DOKUNUS_MS) return;
       izle.disabled = vazgec.disabled = true;
       await this.yardimciReklamla(y, ort);
     });
-    sira.append(izle, vazgec);
-    kutu.append(simge, sira);
+    kagit.append(simge, izle, vazgec);
     this.kok.appendChild(ort);
   }
 
@@ -2005,7 +1995,7 @@ export class Oyun {
     if (sonuc === 'yok' && soru && izle && vazgec) {
       // Reklam açılamadı: pencere sessizce kapanmaz, öbür ödül düğmeleri gibi "Reklam şu an yok." yazar; oyuncu Vazgeç'le döner.
       izle.classList.add('kapali');
-      izle.textContent = t('Reklam şu an yok.');
+      buyukDugmeYaz(izle, '', t('Reklam şu an yok.'));
       vazgec.disabled = false;
       this.yardimCiz();
       return;
@@ -2447,55 +2437,41 @@ export class Oyun {
   private hamleBittiGoster() {
     if (this.kok.querySelector('#hamle-bitti')) return;
     this.duraklatildi = true;
-    const ort = odulOrtusu('hamle-bitti', t('Hamle bitti'));
-    const kutu = ort.firstElementChild as HTMLDivElement;
+    const { ort, kagit } = kagitOrtusu('hamle-bitti', t('Hamle bitti'));
     const adet = yardimciAdet('ek-hamle');
     const not = document.createElement('div');
-    not.className = 'odul-not hamle-not';
+    not.className = 'm2-not';
     // Elinde "+5 hamle" yoksa ikinci şans ödüllü reklamla (bölümde bir kez; tasarım belgesi 0.81).
     const reklamla = adet <= 0 && this.ekHamleReklam < EK_HAMLE_BOLUMDE && odulAlinabilir('ekHamle');
     not.textContent = adet > 0
       ? t('"+{0} hamle" yardımcısıyla devam edebilirsin (elinde {1}).', EK_HAMLE, adet)
       : t('Hamlen kalmadı. Bölümü bitirirsen 1 can gider.');
     const simge = document.createElement('div');
-    simge.className = 'yardim-buyuk hamle-simge';
+    simge.className = 'yardim-buyuk';
     simge.innerHTML = YARDIMCI_SVG['ek-hamle'];
-    const sira = document.createElement('div');
-    sira.className = 'son-dugmeler';
-    const bitir = document.createElement('button');
-    bitir.className = 'dugme ' + (adet > 0 || reklamla ? 'krem' : 'kirmizi');
-    bitir.id = 'hamle-bitir';
-    bitir.textContent = t('Bitir');
-    bitir.addEventListener('click', () => {
+    kagit.append(simge, not);
+    const bitir = () => {
       ort.remove();
       this.duraklatildi = false;
       this.bitir('hamle');
-    });
-    sira.appendChild(bitir);
+    };
+    const surdur = () => {
+      this.hamleSiniri += EK_HAMLE;
+      ort.remove();
+      this.duraklatildi = false;
+      this.hamleCiz();
+    };
+    // Büyük düğme oyunu sürdürür, "Bitir" altta yazı düğmesidir; sürdürecek hamle yoksa büyük düğme "Bitir" olur.
     if (adet > 0) {
-      const ek = document.createElement('button');
-      ek.className = 'dugme yesil';
-      ek.id = 'hamle-ek';
-      ek.textContent = t('+{0} hamle', EK_HAMLE);
-      ek.addEventListener('click', () => {
-        if (!yardimciHarca('ek-hamle')) return;
-        this.hamleSiniri += EK_HAMLE;
-        ort.remove();
-        this.duraklatildi = false;
-        this.hamleCiz();
-      });
-      sira.appendChild(ek);
+      kagit.append(buyukDugme('hamle-ek', '', t('+{0} hamle', EK_HAMLE), 'mor', () => {
+        if (yardimciHarca('ek-hamle')) surdur();
+      }), yaziDugme('hamle-bitir', t('Bitir'), bitir));
     } else if (reklamla) {
-      const ek = odulDugmesi('hamle-reklam', t('+{0} hamle', EK_HAMLE), 'ekHamle', () => {
+      kagit.append(odulBuyukDugmesi('hamle-reklam', t('+{0} hamle', EK_HAMLE), 'ekHamle', () => {
         this.ekHamleReklam++;
-        this.hamleSiniri += EK_HAMLE;
-        ort.remove();
-        this.duraklatildi = false;
-        this.hamleCiz();
-      });
-      sira.appendChild(ek);
-    }
-    kutu.append(simge, not, sira);
+        surdur();
+      }), yaziDugme('hamle-bitir', t('Bitir'), bitir));
+    } else kagit.append(buyukDugme('hamle-bitir', '', t('Bitir'), 'mor', bitir));
     this.kok.appendChild(ort);
   }
 
@@ -5000,29 +4976,23 @@ export class Oyun {
 
   // "Can yok" penceresi: sonraki canın dolmasına kalan süre.
   private canYokGoster() {
-    const ort = odulOrtusu('can-yok', t('Can yok'));
-    ort.classList.add('can-yok-ortu');
-    const kutu = ort.firstElementChild as HTMLDivElement;
+    const { ort, kagit } = kagitOrtusu('can-yok', t('Can yok'), 'can-yok-ortu');
     const g = canGostergesi(false);
     g.classList.add('can-yok-gosterge');
     const not = document.createElement('div');
-    not.className = 'odul-not';
+    not.className = 'm2-not';
     not.textContent = t('Her {0} dakikada 1 can dolar', CAN_DOLUM_DK_YAZI);
-    const tamam = odulTamam();
-    tamam.addEventListener('click', () => ort.remove());
-    kutu.append(g, not);
+    kagit.append(g, not);
     // Ödüllü reklamla 1 can (yalnız can 5'in altındayken; tasarım belgesi 0.81).
-    if (canDurumu().can < CAN_EN_COK && odulAlinabilir('can')) {
-      const sira = document.createElement('div');
-      sira.className = 'son-dugmeler can-yok-dugmeler';
-      tamam.classList.replace('yesil', 'krem');
-      sira.append(tamam, odulDugmesi('can-reklam', t('+1 can'), 'can', () => {
-        canReklamla();
-        ort.remove();
-        this.canCiz();
-      }));
-      kutu.appendChild(sira);
-    } else kutu.appendChild(tamam);
+    const reklamla = canDurumu().can < CAN_EN_COK && odulAlinabilir('can');
+    if (reklamla) kagit.append(odulBuyukDugmesi('can-reklam', t('+1 can'), 'can', () => {
+      canReklamla();
+      ort.remove();
+      this.canCiz();
+    }));
+    const tamam = reklamla ? yaziDugme('', t('Tamam'), () => ort.remove()) : buyukDugme('', '', t('Tamam'), 'mor', () => ort.remove());
+    tamam.classList.add('odul-tamam'); // telefonun geri tuşu da buna basar
+    kagit.append(tamam);
     this.kok.appendChild(ort);
     this.canCiz();
   }
@@ -5399,32 +5369,19 @@ function odulOrtusu(id: string, baslik: string): HTMLDivElement {
   return ort;
 }
 
-// Ödüllü reklam düğmesi (tasarım belgesi 0.81, 1.17): telefonda "Reklam izle" ve ödül yazar, basınca reklam
-// açılır, sonuna kadar izlenince "ver" çalışır. Web'de reklam yok: düğme ödülü hemen verir.
-// Reklam gelmezse düğme kapanır ve "Reklam şu an yok." yazar.
-function odulDugmesi(id: string, yazi: string, tur: OdulTuru, ver: () => void): HTMLButtonElement {
-  const d = document.createElement('button');
-  d.className = 'dugme yesil odul-reklam';
-  d.id = id;
-  if (TELEFONDA) d.classList.add('reklamli-dugme');
-  d.innerHTML = TELEFONDA
-    ? `<span class="reklam-izle">${REKLAM_SVG}${t('Reklam izle')}</span><span class="reklam-odulu">${yazi}</span>`
-    : `<span>${yazi}</span>`;
-  if (TELEFONDA) d.setAttribute('aria-label', t('Reklam izle: {0}', yazi));
-  d.addEventListener('click', async () => {
-    if (d.disabled) return;
-    d.disabled = true;
-    if ((await odulIste(tur)) === 'odul') ver();
-    else {
-      d.classList.add('kapali');
-      d.textContent = t('Reklam şu an yok.');
-    }
-  });
-  return d;
+// Kâğıt kalıbındaki pencere (2.0.0; "Can yok", "Hamle bitti", yardımcıda reklam sorusu): Mola ve "Baştan mı?" ile aynı kâğıt.
+function kagitOrtusu(id: string, baslik: string, sinif = ''): { ort: HTMLDivElement; kagit: HTMLDivElement } {
+  const ort = document.createElement('div');
+  ort.className = ('odul-ortu m2-kagit-ortu ' + sinif).trim();
+  ort.id = id;
+  const { kagit } = kagitKur(baslik, 'soru-kagit');
+  ort.appendChild(kagit);
+  return { ort, kagit };
 }
 
-// Ödüllü reklamın büyük düğme hâli (2.0.0; Mağaza'nın altı). Kural odulDugmesi ile aynı: telefonda üstte "Reklam izle",
-// altında ödül; web'de reklam yok, düğme yalnız ödülü yazar ve hemen verir. Reklam gelmezse kapanır.
+// Ödüllü reklam düğmesi (tasarım belgesi 0.81, 1.17; 2.0.0'da büyük düğme): telefonda üstte "Reklam izle", altında ödül;
+// basınca reklam açılır, sonuna kadar izlenince "ver" çalışır. Web'de reklam yok: düğme yalnız ödülü yazar ve hemen verir.
+// Reklam gelmezse düğme kapanır ve "Reklam şu an yok." yazar.
 function odulBuyukDugmesi(id: string, yazi: string, tur: OdulTuru, ver: () => void): HTMLButtonElement {
   const d = buyukDugme(id, TELEFONDA ? t('Reklam izle') : '', yazi, 'mor', () => {});
   d.classList.add('odul-reklam');

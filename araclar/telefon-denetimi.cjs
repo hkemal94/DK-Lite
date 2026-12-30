@@ -363,10 +363,10 @@ function taklit({ kayit, secenek }) {
         const sigar = () => p.evaluate((id) => {
           const d = document.getElementById(id);
           if (!d) return null;
-          // 2.0.0: Mağaza Sayfa kalıbında (.m2-sayfa-kutu), ödül düğmesi büyük düğme (.m2-buyuk); öbür pencereler eskisi gibi.
-          const kap = d.closest('.odul-kutu, .m2-sayfa-kutu');
+          // 2.0.0: Mağaza Sayfa kalıbında (.m2-sayfa-kutu), ödül düğmesi büyük düğme (.m2-buyuk); öbür üçü Kâğıt kalıbında (.m2-kagit).
+          const kap = d.closest('.odul-kutu, .m2-sayfa-kutu, .m2-kagit');
           const kutu = kap.getBoundingClientRect();
-          const tasan = [...kap.querySelectorAll('.dugme, .m2-buyuk, .pencere-baslik, .m2-sayfa-baslik')].some((e) => {
+          const tasan = [...kap.querySelectorAll('.dugme, .m2-buyuk, .m2-yazi-dugme, .pencere-baslik, .m2-sayfa-baslik, .m2-kagit-baslik')].some((e) => {
             const r = e.getBoundingClientRect();
             return e.scrollWidth > e.clientWidth + 1 || r.left < Math.min(kutu.left, 0) - 1 || r.right > innerWidth + 1 || ((e.classList.contains('dugme') || e.classList.contains('m2-buyuk')) && (r.left < kutu.left || r.right > kutu.right));
           });

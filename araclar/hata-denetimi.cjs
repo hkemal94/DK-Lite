@@ -5,7 +5,8 @@
 //   3. telefonun saati geri alınınca can sayacı ve ödül düğmeleri takılmaz; saati geri alıp yerine getirmek can ya da ödül vermez;
 //   4. iki ve üç çeşitli balonda ×N rozetinin üstünü kuyruk ya da yandaki simge örtmez;
 //   5. Mola'daki "Baştan Başla" önce sorar: Vazgeç ve geri tuşu Mola'ya döner, onayda yalnız 1 can gider (1.27);
-//   6. Günlük Ödül günde bir kez kendiliğinden açılır, kapatılırsa Günlük Bölüm takviminde bekler (1.27).
+//   6. Günlük Ödül günde bir kez kendiliğinden açılır, kapatılırsa Günlük Bölüm takviminde bekler (1.27); telefonun
+//      tarihi geri alınınca alınmış ödül yeniden açılmaz, yanlış ileri alınmış tarih düzeltilince de kilitli kalmaz (2.00).
 // Pencere başlığı ile köşe düğmesi: araclar/ekran-denetimi.cjs (BOYUT='800x1280').
 // Çalıştırma: araclar/telefon-denetimi.cjs ile aynı derleme ve önizleme; sonra
 //   node araclar/hata-denetimi.cjs            (ADRES=… başka adres, CIKTI=klasör: görüntüleri kaydeder)
@@ -387,17 +388,40 @@ function hazirla({ k, baslangic }) {
     await p.evaluate(() => { window.dkLite.listeAc('giris'); window.dkLite.haritaGeri(); });
     bekle((await acik(p)) === 1, 'gün dönünce Günlük Ödül açılmadı');
     await kapat(p);
-    // Telefonun tarihi değişip yerine gelince aynı gün yeniden açılmaz; pencere hiçbir yönde takılı kalmaz.
+    // Telefonun tarihi değişip yerine gelince aynı gün yeniden açılmaz; pencere takılı kalmaz. Bugün 1 Ocak, son ödül 30 Aralık:
+    // on gün geride ödül zaten alınmış sayılır, pencere de açılmaz (Kemal, 30 Aralık 2026); ileride açılır.
     for (const yon of [-10, 10]) {
       await kaydir(p, yon * GUN, true);
-      bekle((await acik(p)) === 1, `tarih ${yon} gün oynayınca pencere takılı kaldı`);
-      await kapat(p);
+      bekle((await acik(p)) === (yon > 0 ? 1 : 0), `tarih ${yon} gün oynayınca Günlük Ödül ${yon > 0 ? 'açılmadı' : 'yeniden açıldı'}`);
+      if (await acik(p)) await kapat(p);
       await kaydir(p, -yon * GUN, true);
       bekle((await acik(p)) === 0, `tarih ${yon} gün oynayıp yerine gelince pencere aynı gün yeniden açıldı`);
+      bekle((await isaret(p)) === 1, `tarih ${yon} gün oynayıp yerine gelince bekleyen ödül kayboldu`);
     }
     await kaydir(p, GUN, true);
     bekle((await acik(p)) === 1, 'tarih yerine geldikten sonraki gün pencere açılmadı');
     await p.context().close();
+    // Telefonun tarihi geri alınınca alınmış ödül yeniden açılmaz (Kemal, 30 Aralık 2026). Son ödül 30 Aralık'ta, 3. gün.
+    const AD = (g) => `son ödülden ${Math.abs(g)} gün ${g < 0 ? 'önce' : 'sonra'}`;
+    const TURLAR = {
+      // Geri, ileri, yine geri: son alınan güne kadar hiçbir gün ödül vermez; geçilince seri kaldığı yerden sürer.
+      'küçük oynama': [[-1, null], [0, null], [-3, null], [-2, null], [-1, null], [0, null], [1, 4]],
+      'yerine gelen saat': [[-40, null], [0, null], [1, 4]],
+      // Saati yanlışlıkla çok ileride kalmış oyuncu: düzelttiği gün ödül yok, ertesi gün var; kilitli kalmaz.
+      'düzeltilen saat': [[-40, null], [-39, 4]],
+    };
+    for (const [ad, adimlar] of Object.entries(TURLAR)) {
+      const r = await ac({ k: kayit() });
+      let simdi = 0;
+      for (const [gun, beklenen] of adimlar) {
+        await kaydir(r, (gun - simdi) * GUN, true);
+        simdi = gun;
+        const acilan = (await acik(r)) ? Number(await r.locator('#gunluk').getAttribute('data-gun')) : null;
+        bekle(acilan === beklenen && (await isaret(r)) === (beklenen ? 1 : 0), `${ad}, ${AD(gun)}: Günlük Ödül ${acilan ?? 'yok'}, beklenen ${beklenen ?? 'yok'}`);
+        if (acilan) await kapat(r);
+      }
+      await r.context().close();
+    }
     // Yeni oyuncu: 0. bölümden önce ne pencere ne satır ne işaret.
     const k = eski();
     delete k['dk-lite-ogretici'];

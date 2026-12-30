@@ -1669,7 +1669,6 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
 .giris-can { position: absolute; top: 20px; left: 20px; }
 .harita-can { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); }
 .can-yok-ortu { z-index: 45; }
-.can-yok-gosterge { margin: 6px 0 0 16px; transform: scale(1.35); }
 
 /* Sandık: kapak açılır, içinden kalp yükselir. */
 .sandik-sahne { position: relative; width: 170px; height: 150px; display: flex; align-items: flex-end; justify-content: center; }
@@ -2199,20 +2198,7 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 .yardim-adet.yardim-odul .reklam-simge { width: 12px; height: 12px; }
 /* Ödüllü reklam düğmelerindeki işaret. */
 .odul-reklam { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
-/* Telefonda düğmede iki satır: "Reklam izle" ve ödül (24 Aralık 2026; tasarım belgesi 1.17). */
-.odul-reklam.reklamli-dugme { flex-direction: column; gap: 0; line-height: 1.2; }
-.reklam-izle { display: inline-flex; align-items: center; gap: 3px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
-.reklam-izle .reklam-simge { width: 15px; height: 15px; }
-.reklam-odulu { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
-/* "Reklam şu an yok." dar düğmeye sığsın. */
-.odul-ortu .odul-kutu .dugme.odul-reklam.kapali, #hamle-bitti .son-dugmeler .odul-reklam.kapali { font-size: 12.5px; line-height: 1.2; white-space: normal; flex-shrink: 1; }
-/* Yardımcıda reklamdan önceki soru: iki düğme alt alta. */
-#yardimci-reklam .son-dugmeler { flex-direction: column; align-self: stretch; gap: 10px; }
-#yardimci-reklam .son-dugmeler .dugme { white-space: nowrap; font-size: 16px; padding-left: 8px; padding-right: 8px; }
 .reklam-simge { width: 18px; height: 18px; flex: none; }
-/* "Can yok" penceresinde "Tamam" ve "+1 can" yan yana, pencereden taşmadan. */
-.son-dugmeler.can-yok-dugmeler { flex-wrap: nowrap; align-self: stretch; padding: 0 4px; }
-.odul-kutu .can-yok-dugmeler .dugme { min-width: 0; flex: 1 1 0; padding-left: 8px; padding-right: 8px; }
 .yardim-adet {
   position: absolute;
   top: -8px;
@@ -2418,10 +2404,6 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 #sayac-hamle.iki-yildiz .sayac-deger { color: #d98a00; }
 #sayac-hamle.bir-yildiz .sayac-deger { color: #d6453d; }
 .ucan-ceza { color: #d6453d; font-weight: 800; font-size: 14px; text-shadow: 0 1px 0 #fff; }
-.hamle-simge { margin: 4px auto 0; }
-.hamle-not { text-align: center; line-height: 1.4; }
-#hamle-bitti .son-dugmeler { align-self: stretch; gap: 10px; }
-#hamle-bitti .son-dugmeler .dugme { flex: 1; min-width: 0; white-space: nowrap; }
 /* Sayaçlar 2x2 (müşteri, puan / hamle, bant) */
 .ust .sayaclar { display: grid; grid-template-columns: auto auto; gap: 4px 2px; align-items: center; }
 
@@ -4013,3 +3995,12 @@ button.gunluk-serit { cursor: pointer; }
 .harita-kutu.kutulu .sonsuz-oyna { width: 100%; }
 /* Seçili renk ya da tema: mor çerçeve (yalnız "Seçili" yazısına kalmasın). */
 .m2-sayfa .magaza-urun.secili, .m2-sayfa .album-urun.secili { outline: 3px solid var(--m-mor); outline-offset: -3px; }
+
+/* ---------- 2.0.0: "Can yok", "Hamle bitti" ve yardımcıda reklam sorusu Kâğıt kalıbında (tasarım belgesi 2.00 eki) ---------- */
+.m2-kagit.soru-kagit { gap: 18px; padding-bottom: 20px; }
+.soru-kagit > .yardim-buyuk { align-self: center; border: 0; background: var(--m-hucre); box-shadow: none; }
+.soru-kagit > .can-yok-gosterge { align-self: center; gap: 10px; height: auto; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--m-yazi); font-size: 24px; font-weight: 700; }
+.soru-kagit > .can-yok-gosterge .can-kalp { width: 62px; height: 58px; margin: 0; }
+.soru-kagit > .can-yok-gosterge .can-sayi { font-size: 25px; }
+.soru-kagit #yardimci-reklam-izle .m2-buyuk-alt { font-size: 20px; }
+.soru-kagit #yardimci-reklam-izle.kapali .m2-buyuk-alt { font-size: 17px; }
