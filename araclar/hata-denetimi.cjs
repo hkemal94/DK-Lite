@@ -71,7 +71,7 @@ function hazirla({ k, baslangic }) {
     await dokun(p, '#giris-basla', 900);
     await dokun(p, '#duraklat');
     await dokun(p, '#menu-ana-sayfa');
-    bekle((await p.locator('#giris-basla').innerText()) === 'Devam Et', `${ad}: bölüm beklemiyor`);
+    bekle((await p.locator('#giris-basla').innerText()).split('\n')[0] === 'Devam et', `${ad}: bölüm beklemiyor`);
     await yol(p);
     await p.waitForTimeout(500);
     const kalan = (await oku(p, 'dk-lite-can')).can;
@@ -82,8 +82,8 @@ function hazirla({ k, baslangic }) {
       bekle(await p.locator('.can-yok-ortu').isVisible(), `${ad}: "Can yok" çıkmadı`);
       await p.locator('.can-yok-ortu .odul-tamam').tap();
       await p.waitForTimeout(300);
-      const yazi = await p.locator('#giris-basla').innerText();
-      bekle(yazi === 'Başla', `${ad}: can 0 iken girişte "${yazi}" yazıyor`);
+      const yazi = (await p.locator('#giris-basla').innerText()).split('\n')[0];
+      bekle(yazi === 'Oyna', `${ad}: can 0 iken girişte "${yazi}" yazıyor`);
       await cek(p, `can0-giris-${ad}`);
       await dokun(p, '#giris-basla', 600);
       bekle((await durum(p)).giris, `${ad}: can 0 iken bölüm oynanıyor`);
@@ -311,7 +311,7 @@ function hazirla({ k, baslangic }) {
     if (d.soru === 1) {
       bekle((await p.locator('#birak-onay').innerText()).includes(yazi), `Baştan Başla, ${ad}: "${yazi}" yazmıyor`);
       await cek(p, `bastan-basla-${ad.replaceAll(' ', '-')}`);
-      await p.locator('#birak-onay .dugme', { hasText: 'Vazgeç' }).tap();
+      await p.locator('#birak-onay button', { hasText: 'Vazgeç' }).tap();
       await p.waitForTimeout(300);
       ayni(await bakis(), 'Vazgeç');
       await dokun(p, '#menu-bastan', 500);

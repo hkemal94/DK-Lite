@@ -32,6 +32,8 @@ const DILLER = process.env.DIL ? process.env.DIL.split(',') : ['tr', 'en', 'pt']
 const BOYUTLAR = [
   { ad: '360x640', width: 360, height: 640 },
   { ad: '390x844', width: 390, height: 844 },
+  { ad: '320x568', width: 320, height: 568, istenince: true }, // en küçük telefon (2.0.0 ekran düzeni); yalnız BOYUT='320x568' ile
+  { ad: '430x932', width: 430, height: 932, istenince: true }, // büyük telefon (2.0.0 ekran düzeni); yalnız BOYUT='430x932' ile
   { ad: '412x915', width: 412, height: 915, istenince: true }, // uzun Android telefonu (23 Aralık 2026); yalnız BOYUT='412x915' ile
   { ad: '800x1280', width: 800, height: 1280, istenince: true }, // tablet (24 Aralık 2026; tasarım belgesi 1.23); yalnız BOYUT='800x1280' ile
 ].filter((b) => (process.env.BOYUT ? b.ad === process.env.BOYUT : !b.istenince));
@@ -128,9 +130,9 @@ const DURUMLAR = [
   ['nasil-ilk-acilis', yeniOyuncu(), null, 600],
   ['nasil-ilk-acilis-buyuk', { ...yeniOyuncu(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, null, 600],
   ['nasil-ilk-acilis-kapat', yeniOyuncu(), "document.querySelector('#nasil-tamam').click()", 500],
-  ['nasil-duraklatma', kayitKur(), "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-nasil').click()", 900],
-  ['nasil-duraklatma-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-nasil').click()", 900],
-  ['nasil-duraklatma-kapat', kayitKur(), "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-nasil').click(); document.querySelector('#ayarlar-kapat').click()", 900],
+  ['nasil-duraklatma', kayitKur(), "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-ayarlar').click(); document.querySelector('#ayarlar-nasil').click()", 900],
+  ['nasil-duraklatma-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-ayarlar').click(); document.querySelector('#ayarlar-nasil').click()", 900],
+  ['nasil-duraklatma-kapat', kayitKur(), "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-ayarlar').click(); document.querySelector('#ayarlar-nasil').click(); document.querySelector('#ayarlar-kapat').click()", 900],
   ['duraklat-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.bolumBaslat(1); o.duraklat()', 900],
   ['album', kayitKur({ acik: 25 }), 'o.albumAc()', 500],
   ['bolumler-liman', kayitKur({ acik: 31, yildiz: 2, kadar: 30 }), "o.listeAc('giris')", 600],
@@ -276,6 +278,23 @@ const DURUMLAR = [
   ['geri-cikis-sorusu', kayitKur(), 'o.cikisSor()', 600],
   ['sonuc-kazandi', kayitKur({ seri: 2 }), "o.bolumBaslat(4); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   ['sonuc-kaybetti', kayitKur(), "o.bolumBaslat(4); o.bitir('kacti')", 1800],
+  // 2.0.0 ekran düzeni (tasarım belgesi 2.00): Kaybettin sahnesi (ödül pencereleri kapalı) ve Ayrıntı kâğıdı;
+  // Mola'dan "Baştan mı?" sorusu (seri varken, sınırsız canda); ana ekrandan Günlük, ödül şeridi alınmış ve bekliyor.
+  ...['', '-buyuk'].flatMap((x) => {
+    const ek = x ? { 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) } : {};
+    const kayip = "o.bolumBaslat(4); o.kacan = 3; o.hamle = 70; o.bosaTop = 9; o.bitir('kacti'); document.querySelectorAll('.odul-ortu').forEach((e) => e.remove())";
+    return [
+      [`kaybettin-sahne${x}`, { ...kayitKur(), ...ek }, kayip, 900],
+      [`kaybettin-ayrinti${x}`, { ...kayitKur(), ...ek }, `${kayip}; document.querySelector('#sonuc-ayrinti').click()`, 900],
+      [`kaybettin-ayrinti-yildizsiz${x}`, { ...kayitKur(), ...ek }, "o.bolumBaslat(4); o.kacan = 1; o.hamle = 999; o.puan = o.enYuksekPuan(); o.bitir('yildizsiz'); document.querySelectorAll('.odul-ortu').forEach((e) => e.remove()); document.querySelector('#sonuc-ayrinti').click()", 900],
+      [`kaybettin-gunluk${x}`, { ...kayitKur(), ...ek }, `o.gunlukBaslat('${bugun()}'); o.bitir('doldu'); document.querySelectorAll('.odul-ortu').forEach((e) => e.remove())`, 900],
+      [`kaybettin-sonsuz-ayrinti${x}`, { ...kayitKur({ acik: SON, kadar: SON }), ...ek }, "o.sonsuzBaslat(); o.bitir('kalmadi'); document.querySelectorAll('.odul-ortu').forEach((e) => e.remove()); document.querySelector('#sonuc-ayrinti').click()", 900],
+      [`bastan-mi${x}`, { ...kayitKur({ seri: 4 }), ...ek }, "o.bolumBaslat(4); o.duraklat(); document.querySelector('#menu-bastan').click()", 900],
+      [`bastan-mi-sinirsiz${x}`, { ...kayitKur(), ...ek, 'dk-lite-can': JSON.stringify({ can: 5, sonDolum: Date.now(), sinirsizBitis: Date.now() + 3600000 }) }, "o.bolumBaslat(4); o.duraklat(); document.querySelector('#menu-bastan').click()", 900],
+      [`gunluk-serit-bekliyor${x}`, { ...kayitKur({ gunlukAlindi: false }), ...ek }, "document.querySelector('#gunluk-kapat').click(); document.querySelector('#giris-gunluk-bolum').click()", 700],
+      [`giris-bekleyen-bolum${x}`, { ...kayitKur(), ...ek }, 'o.bolumBaslat(4); o.geriTusu()', 900],
+    ];
+  }),
   ['sandik', kayitKur({ acik: 10, kadar: 9 }), "o.bolumBaslat(10); o.bitir('kazandin')", 4500],
   // Canlar doluyken (6) sandıktan "+1 can" yerine 1 yardımcı (Kemal, 17 Aralık 2026; tasarım belgesi 0.97). Şans sabit: "+1 can".
   ['sandik-can-dolu', { ...kayitKur({ acik: 10, kadar: 9 }), 'dk-lite-can': JSON.stringify({ can: 6, sonDolum: Date.now(), sinirsizBitis: 0 }) }, "o.bolumBaslat(10); Math.random = () => 0.1; o.bitir('kazandin')", 4500],
@@ -319,10 +338,10 @@ const DURUMLAR = [
   ['pul-odul-buyuk-q2', tarihli('2027-06-30', { 'dk-lite-gunluk-bolum': JSON.stringify([...ayinGunleri(2027, 4), ...ayinGunleri(2027, 5), ...ayinGunleri(2027, 6, '2027-06-30')]) }, kayitKur()), "o.gunlukBaslat('2027-06-30'); o.bitir('kazandin')", 3000],
   ['pul-odul-buyuk-q3', tarihli('2027-09-30', { 'dk-lite-gunluk-bolum': JSON.stringify([...ayinGunleri(2027, 7), ...ayinGunleri(2027, 8), ...ayinGunleri(2027, 9, '2027-09-30')]) }, kayitKur()), "o.gunlukBaslat('2027-09-30'); o.bitir('kazandin')", 3000],
   ['pul-odul-buyuk', tarihli('2027-12-01', { 'dk-lite-gunluk-bolum': JSON.stringify([...ayinGunleri(2027, 10), ...ayinGunleri(2027, 11), ...ayinGunleri(2027, 12, '2027-12-01')]) }, kayitKur()), "o.gunlukBaslat('2027-12-01'); o.bitir('kazandin')", 3000],
-  ['takvim-sonuctan', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, `o.gunlukBaslat('${bugun()}'); o.bitir('kacti'); document.querySelector('#son .son-dugmeler .dugme').click()`, 1800],
+  ['takvim-sonuctan', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, `o.gunlukBaslat('${bugun()}'); o.bitir('kacti'); document.querySelector('#sonuc-yan').click()`, 1800],
   ['kart-odul', kayitKur({ acik: 40, kadar: 39 }), "o.odulSirasi([() => o.kartPenceresi(0)], false, o.kok)", 900],
   ['oyun-tema-kis', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ temalar: ['mor', 'kis'], tema: 'kis', kostumler: ['klasik', 'kislik'], kostum: 'kislik' }) }, 'o.bolumBaslat(1)', 2500],
-  ['magaza-kostum-yeni', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 900, kostumler: ['klasik', 'yazlik'], kostum: 'yazlik' }) }, "o.magazaAc('kostum'); document.querySelector('#magaza .album-izgara').scrollTop = 999", 500],
+  ['magaza-kostum-yeni', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 900, kostumler: ['klasik', 'yazlik'], kostum: 'yazlik' }) }, "o.magazaAc('kostum'); document.querySelector('#magaza .m2-sayfa-govde').scrollTop = 999", 500],
   ['magaza-tema', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 640, temalar: ['mor', 'gece'], tema: 'gece' }) }, "o.magazaAc('tema')", 500],
   ['magaza-kostum', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 900, kostumler: ['klasik', 'maras'], kostum: 'maras' }) }, "o.magazaAc('kostum')", 500],
   ['oyun-kostum-maras', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ kostumler: ['klasik', 'maras'], kostum: 'maras' }) }, 'o.bolumBaslat(1)', 2500],
@@ -449,10 +468,12 @@ function olc() {
 
   // Üstteki pencere(ler): en üstteki ödül/onay penceresi, yoksa açık sonuç / menü / ayarlar.
   const ortular = [...document.querySelectorAll('.odul-ortu')].filter(gorunur);
-  let kapsamlar = ortular.length ? [ortular[ortular.length - 1]] : [...document.querySelectorAll('.son:not(.gizli) .pencere, .harita-ekran:not(.gizli), .giris:not(.gizli)')].filter(gorunur);
+  let kapsamlar = ortular.length ? [ortular[ortular.length - 1]] : [...document.querySelectorAll('.son:not(.gizli) .pencere, .son:not(.gizli) .m2-kagit, .son.kayip-sahne:not(.gizli), .harita-ekran:not(.gizli), .giris:not(.gizli)')].filter(gorunur);
+  // Kaybettin sahnesinde Ayrıntı kâğıdı açıksa yalnız kâğıt ölçülür (sahne arkada kalır; ödül penceresindeki gibi).
+  if (kapsamlar.some((k) => k.classList.contains('m2-kagit'))) kapsamlar = kapsamlar.filter((k) => !k.classList.contains('kayip-sahne'));
   if (!kapsamlar.length) kapsamlar = [document.querySelector('.sahne')];
 
-  const SECICI = 'button, .giden-sayac, .pencere-baslik, .odul-ad, .odul-not, .son-baslik, .sonuc-bilgi > div, .sonuc-puan, .gunluk-gun, .album-urun, .mahalle-cubuk, .istek, .sutun, .yardim-dugme, .can-gosterge, .sayac, .bolum-no, .erime-dugme, .liste-baslik, .durak-ilerleme, .sayfa-yazi, .ok-sayac, .seri-afis, .sonuc-sag, .sonuc-puan-deger, .sonuc-uc, .uc-yildiz-kisa';
+  const SECICI = 'button, .m2-sayfa-baslik, .m2-sayfa-sag, .m2-kagit-baslik, .m2-not, .m2-hap, .kayip-alt-yazi, .gunluk-serit-gun, .takvim-sayi, .giden-sayac, .pencere-baslik, .odul-ad, .odul-not, .son-baslik, .sonuc-bilgi > div, .sonuc-puan, .gunluk-gun, .album-urun, .mahalle-cubuk, .istek, .sutun, .yardim-dugme, .can-gosterge, .sayac, .bolum-no, .erime-dugme, .liste-baslik, .durak-ilerleme, .sayfa-yazi, .ok-sayac, .seri-afis, .sonuc-sag, .sonuc-puan-deger, .sonuc-uc, .uc-yildiz-kisa';
   for (const kap of kapsamlar) {
     const els = [...kap.querySelectorAll(SECICI)].filter(gorunur);
     for (const el of els) {
@@ -470,6 +491,13 @@ function olc() {
         const lh = parseFloat(s0(el).lineHeight) || parseFloat(s0(el).fontSize) * 1.3;
         const ic = el.clientHeight - parseFloat(s0(el).paddingTop) - parseFloat(s0(el).paddingBottom);
         if (el.classList.contains('dugme') && ic > lh * 1.8) sorunlar.push(`düğme yazısı bölünüyor: ${ad(el)}`);
+        // 2.0.0 sekmeleri ve yazı düğmeleri: dokunma alanı yazıdan yüksek olduğu için yazının satırları sayılır.
+        if (el.classList.contains('m2-sekme') || el.classList.contains('m2-yazi-dugme') || el.classList.contains('m2-kucuk')) {
+          const alan = document.createRange();
+          alan.selectNodeContents(el.querySelector('.m2-kucuk-yazi') || el);
+          const satirlar = new Set([...alan.getClientRects()].filter((q) => q.width > 1).map((q) => Math.round(q.top / 4)));
+          if (satirlar.size > 1) sorunlar.push(`düğme yazısı bölünüyor: ${ad(el)}`);
+        }
       }
       // Kesilen yazı: yazının kendi kutusuna sığmaması.
       const s = getComputedStyle(el);
@@ -504,7 +532,7 @@ function olc() {
       }
     }
     // Işık halesi başlığa binmesin: hale görünen kısmı (daire) ile başlık kutusu.
-    const basliklar = [...kap.querySelectorAll('.pencere-baslik')].filter(gorunur);
+    const basliklar = [...kap.querySelectorAll('.pencere-baslik, .m2-kagit-baslik, .m2-sayfa-baslik')].filter(gorunur);
     const haleler = [...kap.querySelectorAll('.odul-isik, .sandik-isik')].filter(gorunur);
     for (const h of haleler) {
       const r = h.getBoundingClientRect();
@@ -555,6 +583,8 @@ function olc() {
       await sayfa.waitForTimeout(500);
       if (yap) await sayfa.evaluate(`(() => { const o = window.dkLite; ${yap}; })()`);
       await sayfa.waitForTimeout(bekle);
+      // 2.0.0: Kâğıt alttan çıkarken ölçülmez; çıkışı bitene kadar (en çok 2 sn) beklenir.
+      await sayfa.waitForFunction(() => !document.getAnimations().some((a) => a.animationName === 'kagit-cik' && a.playState === 'running'), null, { timeout: 2000 }).catch(() => {});
       const sorunlar = [...hatalar.map((h) => `sayfa hatası: ${h}`), ...(await sayfa.evaluate(olc))];
       await sayfa.screenshot({ path: path.join(CIKTI, klasor, `${durum}.png`) });
       toplam += sorunlar.length;

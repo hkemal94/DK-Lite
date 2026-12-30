@@ -3,7 +3,9 @@ export default {
   uygulama: 'company.kems.dklite',
   etkinlik: '.MainActivity',
   // Giriş ekranı gerçekten çizildi mi: ekranda bunların hepsi yazmalı (emülatörün dili İngilizce).
-  girisYazilari: ['Play', 'Levels', 'Daily Level'],
+  // 2.0.0 ekran düzeni: büyük düğme iki satır ("Play" ve altında bölüm), altında Levels, Daily, Shop. Büyük düğmenin
+  // yazısı ekran ağacında bölüm adıyla birlikte gelebilir; acilis-denemesi yazının başına bakar.
+  girisYazilari: ['Play', 'Levels', 'Daily', 'Shop'],
   // Girişte geri tuşuna basılınca değişmesi gereken durum: ilk açılıştaki "Nasıl oynanır" ya da en üstteki pencere
   // (açık olan kapanır; pencere yoksa çıkış sorusu gelir).
   geriDurumu: `[!!document.querySelector('#nasil-tamam'), [...document.querySelectorAll('.odul-ortu')].pop()?.id].join()`,

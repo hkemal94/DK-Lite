@@ -54,7 +54,8 @@ async function acilis(ad, sn) {
   for (let i = 0; i < 3 && eksik.length; i++) {
     const agac = d.ekranAgaci();
     d.yaz(`${ad}.xml`, agac);
-    eksik = AYAR.girisYazilari.filter((y) => !agac.includes(`text="${y}"`));
+    // Yazı tam olarak ya da iki satırlı düğmenin ilk satırı olarak (ardından boşluk ya da satır sonu) geçmeli.
+    eksik = AYAR.girisYazilari.filter((y) => ![`text="${y}"`, `text="${y} `, `text="${y}&#10;`, `text="${y}\n`].some((x) => agac.includes(x)));
     if (eksik.length) await bekle(5);
   }
   d.goruntu(ad);
