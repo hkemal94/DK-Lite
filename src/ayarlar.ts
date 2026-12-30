@@ -589,7 +589,11 @@ function dilimliOran(oge: { oran: number; dilimler?: { bolumden: number; oran: n
 export const buzluTopOrani = (no: number): number => dilimliOran(YENI_OGE.buzluTop, no);
 export const BUZ_DOKUNUS = 2;
 // Sıcak içilenler buzlu gelmez (Kemal, 6 Kasım: "sıcak içilen içeceklere buz olmasın çay gibi kahve gibi").
-export const BUZSUZ_URUNLER = ['cay', 'kahve'];
+// Salep de sıcak içilir (Kemal, 30 Aralık 2026; 930'dan sonra gelir).
+export const BUZSUZ_URUNLER = ['cay', 'kahve', 'salep'];
+// Bantta külaha konmayan dondurmalar (30 Aralık 2026; 1.28): çubuğu ya da kâğıt helvası kendi tutacağıdır, külahın
+// üstünde yanlış duruyordu. Türleri yine 'dondurma' (seçim ve renk körlüğü işareti kuralları için). Ekibin önerisi.
+export const KULAHSIZ_URUNLER = ['meyveli-buz', 'kagit-helva'];
 
 // Gizli top (Çiftlik, 61. bölümden): rengi görünmez ("?"); sütunun en üstüne gelince açılır.
 export const GIZLI_TOP_BOLUMU: number = YENI_OGE.gizliTop.bolum;

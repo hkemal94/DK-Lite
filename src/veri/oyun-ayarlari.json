@@ -297,6 +297,66 @@
       "ad": "Sıcak tahin helvası",
       "tur": "tatli",
       "renk": "#c79a62"
+    },
+    {
+      "id": "karpuz",
+      "ad": "Karpuz",
+      "tur": "dondurma",
+      "renk": "#e2574c"
+    },
+    {
+      "id": "milkshake",
+      "ad": "Milkshake",
+      "tur": "icecek",
+      "renk": "#e7a3ad"
+    },
+    {
+      "id": "trilece",
+      "ad": "Trileçe",
+      "tur": "tatli",
+      "renk": "#f1dcae"
+    },
+    {
+      "id": "nane-cikolata",
+      "ad": "Nane çikolata",
+      "tur": "dondurma",
+      "renk": "#6fc7ae"
+    },
+    {
+      "id": "krep",
+      "ad": "Krep",
+      "tur": "tatli",
+      "renk": "#d9a55c"
+    },
+    {
+      "id": "meyveli-buz",
+      "ad": "Meyveli buz",
+      "tur": "dondurma",
+      "renk": "#f08a4b"
+    },
+    {
+      "id": "salep",
+      "ad": "Salep",
+      "tur": "icecek",
+      "renk": "#e9dccb"
+    },
+    {
+      "id": "yaban-mersini",
+      "ad": "Yaban mersini",
+      "tur": "dondurma",
+      "renk": "#6f74b8"
+    },
+    {
+      "id": "elmali-turta",
+      "ad": "Elmalı turta",
+      "tur": "tatli",
+      "renk": "#c58a3e"
+    },
+    {
+      "id": "kagit-helva",
+      "ad": "Kâğıt helva",
+      "tur": "dondurma",
+      "renk": "#d8b06a"
     }
   ],
   "baslangicUrunleri": [
@@ -432,6 +492,46 @@
     {
       "urun": "sicak-tahin-helvasi",
       "bolum": 575
+    },
+    {
+      "urun": "karpuz",
+      "bolum": 615
+    },
+    {
+      "urun": "milkshake",
+      "bolum": 655
+    },
+    {
+      "urun": "trilece",
+      "bolum": 700
+    },
+    {
+      "urun": "nane-cikolata",
+      "bolum": 750
+    },
+    {
+      "urun": "krep",
+      "bolum": 805
+    },
+    {
+      "urun": "meyveli-buz",
+      "bolum": 865
+    },
+    {
+      "urun": "salep",
+      "bolum": 930
+    },
+    {
+      "urun": "yaban-mersini",
+      "bolum": 1000
+    },
+    {
+      "urun": "elmali-turta",
+      "bolum": 1075
+    },
+    {
+      "urun": "kagit-helva",
+      "bolum": 1155
     }
   ],
   "yeniUrun": {

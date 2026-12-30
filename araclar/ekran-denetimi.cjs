@@ -249,6 +249,14 @@ const DURUMLAR = [
   ['bolumler-601', kayitKur({ acik: 601, yildiz: 3, kadar: 600 }), "o.listeAc('giris')", 600],
   ['bolumler-son-sayfa', kayitKur({ acik: SON - 15, yildiz: 2, kadar: SON - 16 }), "o.listeAc('giris')", 600],
   ['oyun-601', kayitKur({ acik: 601, kadar: 600 }), 'o.bolumBaslat(601)', 3000],
+  // 1200 bölümün 10 ürünü (30 Aralık 2026; 1.28): en uzun adlı üçünün "Yeni ürün!" penceresi (Portekizcede Menta com
+  // chocolate, Picolé de frutas, Sanduíche de wafer), o bölümler oyunda, bölüm sonu fişinde ürün sayaçları.
+  ['tanitim-751-nane-cikolata', kayitKur({ acik: 751, kadar: 750 }), 'o.bolumBaslat(751)', 900],
+  ['tanitim-866-meyveli-buz', kayitKur({ acik: 866, kadar: 865 }), 'o.bolumBaslat(866)', 900],
+  ['tanitim-1156-kagit-helva', kayitKur({ acik: 1156, kadar: 1155 }), 'o.bolumBaslat(1156)', 900],
+  ['oyun-1156-kagit-helva', kayitKur({ acik: 1156, kadar: 1155 }), "o.bolumBaslat(1156); document.querySelector('#tanitim .odul-tamam')?.click()", 4000],
+  ['sonuc-1156-kazandi', kayitKur({ acik: 1156, kadar: 1155 }), "o.bolumBaslat(1156); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
+  ['sonuc-1155-yeni-urun', kayitKur({ acik: 1155, kadar: 1154 }), "o.bolumBaslat(1155); o.bitir('kazandin')", 2500],
   ['oyun-son-bolum', kayitKur({ acik: SON, kadar: SON - 1 }), `o.bolumBaslat(${SON})`, 3000],
   ['sonuc-son-bolum-kazandi', kayitKur({ acik: SON, kadar: SON - 1 }), `o.bolumBaslat(${SON}); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())`, 2500],
   // Ayarlar duraklatmadan (Kemal, 22 Aralık 2026; 1.07): aynı ekran, Dil satırı yok; kapanınca menü geri gelir.

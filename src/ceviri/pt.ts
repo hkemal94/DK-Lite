@@ -229,6 +229,17 @@ export const PT: Record<string, string> = {
   'Çam balı': 'Mel de pinheiro',
   'Kola': 'Cola',
   'Keçi sütlü': 'Leite de cabra',
+  // 1200 bölümün 10 ürünü (Kemal, 30 Aralık 2026; tasarım belgesi 1.28).
+  'Karpuz': 'Melancia',
+  'Milkshake': 'Milk-shake',
+  'Trileçe': 'Três leites',
+  'Nane çikolata': 'Menta com chocolate',
+  'Krep': 'Crepe',
+  'Meyveli buz': 'Picolé de frutas',
+  'Salep': 'Salep',
+  'Yaban mersini': 'Mirtilo',
+  'Elmalı turta': 'Torta de maçã',
+  'Kâğıt helva': 'Sanduíche de wafer',
   'Sıcak tahin helvası': 'Halva quente de tahine',
   // Yardımcılar
   'Bandı boşalt': 'Limpar esteira',

@@ -32,10 +32,16 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
 
 ### 1.28 1200 bölüm; yıldız kilidi, yer adları ve lokasyon kartları kalktı (Kemal, 30 Aralık 2026; öneri, `ajans/1200-bolum`)
 
-Sürüm adı 1.1.0 olacak; sürüm numarası bu öneride **değişmedi**. Yeni ürün bu öneride **yok** (10 ürün ayrı öneriyle gelir).
+Sürüm adı 1.1.0 olacak; sürüm numarası bu öneride **değişmedi**.
 
 - **1200 bölüm.** Bölümler 1'den 1200'e numaralı. 0–600'ün dizilimi (sütunlar, saklı sıra, istekler) birebir aynı; bunu her derlemede `araclar/dizilim-denetimi.mjs` karşılaştırır (özet: `docs/denemeler/dizilim-ozeti-0-600.json`). Bir ayar 0–600'ü değiştirirse derleme durur.
 - **601–1200'de yeni kural yok**, bugünkü altı öğenin (Meraklı müşteri, kilitli bant yeri, çabuk bozulan ürün, yön değiştiren bant, bağlı sütunlar, sıralı sipariş) karışımları. 30'luk dilimler sırayla Nefes, Orta, Orta, Zirve; beş kez döner. Her dilim üç onluk (sakin, orta, sıkı), her onlukta üç takım bölümden bölüme döner. Altısı birden yalnız Zirve'nin son onluğunda, üç bölümde bir. Ayar: `bolumler.yeniOgeler.birlikte.dilimler` (60 yeni dilim, **DENEME**). Müşteri sayısı, bant yeri, sabır ve bant hızı 571–600'deki gibi sürer.
+- **10 yeni ürün** (Kemal, 30 Aralık; adlar ve bölümler onaylı): 615 Karpuz, 655 Milkshake, 700 Trileçe, 750 Nane çikolata, 805 Krep, 865 Meyveli buz, 930 Salep, 1000 Yaban mersini, 1075 Elmalı turta, 1155 Kâğıt helva. Ürün o bölüm kazanılınca açılır, bir sonraki bölümde gelir. Toplam 45 ürün; listenin sonuna eklendi, 0–600 değişmedi. Salep sıcak içilir, buzlu gelmez. Karpuz, Nane çikolata, Meyveli buz, Yaban mersini, Kâğıt helva "dondurma" türünde.
+  - **Külah (ekibin önerisi, Kemal bakacak):** Meyveli buz ve Kâğıt helva bantta külaha konmaz (`KULAHSIZ_URUNLER`); külahın üstünde çubuklu buz ve kâğıt helva yanlış duruyordu. Öbür dondurmalar külahta.
+  - **Renkler (ekibin önerisi):** ürünlerin `renk` değerleri çizimlerden seçildi, Kemal onaylamadı.
+  - **Renk körlüğü işaretleri:** beş yeni şekil (üst yarım, yan kum saati, köşe, çerçeve, üç çizgi) ve boşta duran "kum saati, koyu". Dondurma türündekiler açık zeminde, şekilleri ayrı. 45 işaret küçük boyda ölçüldü: en yakın ikili eskisiyle aynı (fark 0,12).
+  - **"Bütün ürünleri aç" rozeti** 45 ürünle kazanılır; 35 ürünle kazanmış olan kaybetmez.
+  - Resimler Kemal ile Kol'dan geldi, olduğu gibi kondu (dosya başına 16–32 KB; eski ürün resimleri 9 KB dolayında). Kaynak aracı `docs/lisanslar.md`'de eksik yazıyor.
 - **Yıldız kilidi kalktı.** Bölümü geçen ilerler; sonraki sayfanın okunda kilit ve yıldız sayacı yok. Eski kilitte bekleyen oyuncu kaldığı bölümden sürer. `lokasyon.acmaYildizi` ayarı silindi.
 - **Yer adları Bölümler'den kalktı.** Başlık "Bölümler", altında sayfanın bölümleri ve geçilen bölüm ("601–630 · 12/30"); altta sayfa numarası ("21 / 40"). 30 bölümde bir değişen zemin rengi kaldı; 20 renk 601'den sonra ikinci tur döner. Sürekli Mod sayfasında da yer adı yazmaz, renk şeridi durur.
 - **Lokasyon kartları kalktı, 30 bölümde bir 150 altın sürer** (`para.kart`, tek sayı). Kart penceresi yerine bölüm sonu fişinde "+150" görünür. Albüm'de Kartlar sekmesi yok (Ürünler, Rozetler, Pullar). Ödülü verilen otuzluklar kayıtta eski `kartlar` listesinde durur; kartını almış oyuncuya aynı otuzluk için ikinci kez altın verilmez.

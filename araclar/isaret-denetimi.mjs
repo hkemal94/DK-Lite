@@ -2,7 +2,7 @@
 //   1) Her ürünün işareti var; iki ürünün işareti (şekil + zemin) aynı değil; fazladan işaret yok.
 //   2) İşaretler küçükken de ayrılıyor: her biri oyundaki en küçük boyda (11 × 11 nokta, gri tonlu) çizilir,
 //      bütün ikililer karşılaştırılır. En yakın ikilinin farkı EN_AZ_FARK'ın altına inemez.
-//   3) 0–600 arasında bir bölümde aynı işaret iki kez yok; aynı şekli paylaşan ikilinin türü farklı.
+//   3) Hiçbir bölümde (0–son) aynı işaret iki kez yok; aynı şekli paylaşan ikilinin türü farklı.
 //   4) Dondurmaların (yalnız renkle ayrılan toplar) şekli kendi arasında hep farklı.
 // Tek başına: node araclar/isaret-denetimi.mjs   (en yakın ikilileri de yazar)
 import { build } from 'vite';

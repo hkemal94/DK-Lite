@@ -1,7 +1,8 @@
 // Renk körlüğü desteği (Kemal, 8 ve 9 Aralık 2026; tasarım belgesi 1.03): Ayarlar → Görünüm'de kapalı gelir.
 // Açıkken her ürünün sol üst köşesinde küçük, yuvarlak bir işaret durur; sütunda, bantta ve müşterinin
 // balonunda aynı işaret. Bir ürünün işareti bütün bölümlerde aynıdır.
-// 35 ürün = 18 sade şekil × iki zemin (açık: beyaz üstüne koyu, koyu: koyu üstüne beyaz). Bütün dondurmalar
+// 45 ürün: 23 sade şekil × iki zemin (açık: beyaz üstüne koyu, koyu: koyu üstüne beyaz); ilk 35 ürün 18 şekille,
+// 1200 bölümün 10 ürünü beş yeni şekil ve boşta kalan "kum saati, koyu" ile (30 Aralık 2026; 1.28). Bütün dondurmalar
 // açık zeminde ve hepsinin şekli ayrı; aynı şekli paylaşan iki ürünün zemini de türü de farklıdır (ör. top ile
 // pasta dilimi) ve aynı bölüme az düşen çiftler seçildi. Renk kullanılmaz.
 // Farklı oldukları her derlemede denetlenir: araclar/isaret-denetimi.mjs. Yeni ürün gelince buraya da eklenir.
@@ -31,6 +32,8 @@ const HILAL: Nokta[] = [
   }),
 ];
 
+const KUM_SAATI: Nokta[] = [[5.5, 4.8], [18.5, 4.8], [13, 12], [18.5, 19.2], [5.5, 19.2], [11, 12]];
+
 export const SEKILLER = {
   nokta: [daire(12, 12, 4.2)],
   halka: [daire(12, 12, 8.6), daire(12, 12, 5.4)],
@@ -44,12 +47,18 @@ export const SEKILLER = {
   'yatik-iki-cizgi': [kutu(5, 6.5, 14, 4), kutu(5, 13.5, 14, 4)],
   'dik-iki-cizgi': [kutu(6.5, 5, 4, 14), kutu(13.5, 5, 4, 14)],
   hilal: [HILAL],
-  'kum-saati': [[[5.5, 4.8], [18.5, 4.8], [13, 12], [18.5, 19.2], [5.5, 19.2], [11, 12]] as Nokta[]],
+  'kum-saati': [KUM_SAATI],
   'uc-nokta': [daire(12, 7.2, 3.1), daire(7.2, 15.4, 3.1), daire(16.8, 15.4, 3.1)],
   ok: [OK],
   'ters-ok': [dondur(OK, 180)],
   'egik-cizgi': [dondur(kutu(9.6, 3.5, 4.8, 17), 45)],
   'sag-yarim': [[[12, 3], [18.4, 5.6], [21, 12], [18.4, 18.4], [12, 21]] as Nokta[]],
+  // Beş yeni şekil (30 Aralık 2026; 1200 bölümün ürünleri). Var olan 36 işaretle ve birbirleriyle küçük boyda ölçüldü.
+  'ust-yarim': [[[3, 12], [21, 12], [18.4, 5.6], [12, 3], [5.6, 5.6]] as Nokta[]],
+  'yan-kum-saati': [dondur(KUM_SAATI, 90)],
+  kose: [[[5, 4.5], [9.8, 4.5], [9.8, 14.7], [19.5, 14.7], [19.5, 19.5], [5, 19.5]] as Nokta[]],
+  cerceve: [kutu(4.6, 4.6, 14.8, 14.8), kutu(8.4, 8.4, 7.2, 7.2)],
+  'uc-cizgi': [kutu(4.5, 5, 15, 3), kutu(4.5, 10.5, 15, 3), kutu(4.5, 16, 15, 3)],
 } satisfies Record<string, Nokta[][]>;
 export type Sekil = keyof typeof SEKILLER;
 
@@ -91,6 +100,17 @@ export const URUN_ISARETLERI: Record<string, [Sekil, Zemin]> = {
   pasta: ['dik-iki-cizgi', 'koyu'],
   meyve: ['ters-ok', 'koyu'],
   'cam-bali': ['sag-yarim', 'koyu'],
+  // 1200 bölümün 10 ürünü. Dondurma türündekiler (kâğıt helva ve meyveli buz dahil) açık zeminde, şekilleri ayrı.
+  karpuz: ['yan-kum-saati', 'acik'],
+  'nane-cikolata': ['kose', 'acik'],
+  'meyveli-buz': ['uc-cizgi', 'acik'],
+  'yaban-mersini': ['ust-yarim', 'acik'],
+  'kagit-helva': ['cerceve', 'acik'],
+  milkshake: ['cerceve', 'koyu'],
+  trilece: ['kum-saati', 'koyu'],
+  krep: ['kose', 'koyu'],
+  salep: ['uc-cizgi', 'koyu'],
+  'elmali-turta': ['ust-yarim', 'koyu'],
 };
 
 // Ürünün işareti: topun köşesine konan küçük resim (yazısı yok; ürünün adını topun kendisi taşır).

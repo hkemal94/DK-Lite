@@ -223,6 +223,17 @@ export const EN: Record<string, string> = {
   'Çam balı': 'Pine honey',
   'Kola': 'Cola',
   'Keçi sütlü': "Goat's milk",
+  // 1200 bölümün 10 ürünü (Kemal, 30 Aralık 2026; tasarım belgesi 1.28).
+  'Karpuz': 'Watermelon',
+  'Milkshake': 'Milkshake',
+  'Trileçe': 'Tres leches',
+  'Nane çikolata': 'Mint chocolate',
+  'Krep': 'Crêpe',
+  'Meyveli buz': 'Fruit ice pop',
+  'Salep': 'Salep',
+  'Yaban mersini': 'Blueberry',
+  'Elmalı turta': 'Apple pie',
+  'Kâğıt helva': 'Wafer sandwich',
   'Sıcak tahin helvası': 'Warm tahini halva',
   // Yardımcılar
   'Bandı boşalt': 'Clear belt',

@@ -144,7 +144,7 @@ import { EV_SVG, haritaCiz } from './harita';
 import { DESENLI_MUSTERILER } from './musteriCesitleri';
 import { kaydet as koleksiyonKaydet, koleksiyon, otuzlukOdulVer, paraEkle, paraHarca } from './koleksiyon';
 import { gunlukAcildi, gunlukAcildiMi, gunlukAlindi, gunlukBugun, rastgeleYardimci, seriGuncelle, seriOku, yardimciAdet, yardimciEkle, yardimciHarca } from './yardim';
-import { BASLANGIC_URUNLERI, DENEME_KODU, HEDIYE_SIRASI, hediyeBolumu, urunSirasi } from './ayarlar';
+import { BASLANGIC_URUNLERI, DENEME_KODU, HEDIYE_SIRASI, hediyeBolumu, KULAHSIZ_URUNLER, urunSirasi } from './ayarlar';
 import { DENEME_GIRISI, denemeAcikMi, denemeAyarla, denemeKoduDogruMu } from './deneme';
 import { bolumdeYeniUrunler, CAN_DOLUM_DK, CAN_EN_COK, GUNLUK_CESIT, GUNLUK_HAMLE_SINIRI, SANDIK_ARALIGI, sandikOdulSec, SINIRSIZ_CAN_DK, SONSUZ_SANDIK_ARALIGI, sonsuzKatsayi, type SandikOdulu } from './ayarlar';
 import {
@@ -3257,7 +3257,7 @@ export class Oyun {
       el.classList.add('bantta');
       // Bantta dondurma topu külahın üstünde döner (Kemal, 30 Ekim: "Bantta").
       // Sütunlarda ve istek balonunda çıplak top kalır.
-      if (URUNLER[cesit].tur === 'dondurma') {
+      if (URUNLER[cesit].tur === 'dondurma' && !KULAHSIZ_URUNLER.includes(URUNLER[cesit].id)) {
         el.classList.add('kulahli');
         const kulah = document.createElement('img');
         kulah.className = 'kulah';
