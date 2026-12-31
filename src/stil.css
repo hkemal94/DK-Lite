@@ -71,7 +71,7 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
   overflow: hidden;
 }
 
-/* Üst şerit: solda erime düğmesi, sağda sayaçlar. Sade, göze batmayan. */
+/* Üst şerit. */
 .ust {
   position: absolute;
   top: var(--tente);
@@ -89,48 +89,12 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
   border-radius: 0 0 16px 16px;
 }
 
-.sayaclar {
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-}
 
-.sayac {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  line-height: 1.15;
-}
 
-.sayac-etiket {
-  font-size: 10px;
-  opacity: 0.6;
-}
 
-.sayac-deger {
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-}
 
-.cubuk {
-  width: 44px;
-  height: 6px;
-  margin: 5px 0 4px;
-  border-radius: 3px;
-  background: rgba(122, 63, 168, 0.18);
-  overflow: hidden;
-}
 
-.cubuk-dolu {
-  height: 100%;
-  width: 0;
-  background: var(--bant);
-  border-radius: 3px;
-  transition: width 0.3s;
-}
 
-#sayac-bant.dolu .cubuk-dolu { background: #F26B6F; }
 
 /* Dükkândan dışarısı: bütün sayfaya yayılır, biraz saydam (Kemal, 30 Ekim:
    "arkaplan gorseli biraz daha seffaf ve tum sayfaya yayilsin"). */
@@ -448,30 +412,7 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
 .musteri.dar .istek { padding: 4px 5px; gap: 2px; }
 .musteri.dar .adet { font-size: 14px; }
 
-/* Erime biçimi düğmesi: küçük, göze batmayan; dokundukça biçim değişir. */
-.erime-dugme {
-  flex: none;
-  white-space: nowrap;
-  font: inherit;
-  font-size: 12px;
-  color: var(--mor);
-  background: transparent;
-  border: 1px solid rgba(78, 36, 112, 0.25);
-  border-radius: 10px;
-  padding: 3px 8px;
-  opacity: 0.7;
-  cursor: pointer;
-}
 
-/* Üst şeridin sol yanı: bölüm numarası, altında erime düğmesi
-   (sağda hız ve duraklatma düğmelerine yer kalsın diye alt alta). */
-.ust-sol {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  min-width: 0;
-}
 
 /* "Bölüm 3": sade; dokununca Bölümler listesi açılır. */
 .bolum-no {
@@ -1032,7 +973,6 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
 .harita-geri,
 .harita-nokta,
 .bolum-no,
-.erime-dugme,
 .liste-yolu {
   transition: transform 0.08s ease-out, box-shadow 0.08s ease-out, filter 0.08s ease-out;
 }
@@ -1045,7 +985,6 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
 .harita-geri:active { transform: translateY(calc(-50% + 2px)); filter: brightness(0.95); }
 .harita-nokta:not(.kilitli):active { transform: scale(0.9); }
 .bolum-no:active,
-.erime-dugme:active,
 .liste-yolu:active { transform: scale(0.95); }
 
 /* ---------- Ortak düğme (arayüz dili, 5 Kasım 2026; docs/arayuz-dili.md) ----------
@@ -1222,7 +1161,7 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
 }
 .ayar-dugme { top: 16px; right: 16px; }
 
-/* ---------- Oyun içi üst şerit: koyu mor şerit, simgeli sayaç hapları ---------- */
+/* ---------- Oyun içi üst şerit: koyu mor şerit (içi dosyanın sonunda) ---------- */
 .ust {
   background: rgba(78, 36, 112, 0.94);
   border-bottom: 3px solid var(--hat);
@@ -1232,45 +1171,7 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
   color: #fff;
 }
 .bolum-no { color: #fff; font-size: 15px; font-weight: 700; padding: 0 2px; }
-.erime-dugme {
-  color: #fff;
-  opacity: 0.85;
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  font-size: 11px;
-  padding: 1px 8px;
-}
 .ust-sag { gap: 5px; }
-.sayaclar { align-items: center; gap: 4px; }
-.sayac {
-  flex-direction: row;
-  align-items: center;
-  height: 24px;
-  margin-left: 10px;
-  padding: 0 8px 0 0;
-  background: #fff7ea;
-  color: var(--mor);
-  border: 2px solid var(--hat);
-  border-radius: 999px;
-  line-height: 1;
-}
-.sayac-simge {
-  flex: none;
-  width: 26px;
-  height: 26px;
-  margin: 0 3px 0 -12px;
-  border-radius: 50%;
-  background: var(--sari);
-  border: 2px solid var(--hat);
-  box-shadow: inset 0 -3px 0 #d99400;
-  color: var(--mor);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.sayac-simge svg { width: 15px; height: 15px; margin-bottom: 2px; }
-.sayac-deger { font-size: 14px; font-weight: 700; }
-.sayac .cubuk { width: 34px; height: 8px; margin: 0; border-radius: 4px; background: rgba(122, 63, 168, 0.2); }
-.sayac .cubuk-dolu { border-radius: 4px; }
 .ust .kose-dugme { width: 32px; height: 32px; font-size: 12px; font-weight: 800; }
 .ust .kose-dugme.yuvarlak::before { left: 7px; right: 7px; height: 4px; top: 3px; }
 .duraklat-dugme.mor span { background: #fff; height: 12px; width: 4px; }
@@ -1425,30 +1326,13 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
 .son-dugmeler .dugme { font-size: 17px; padding: 10px 16px 15px; }
 .son-dugmeler .dugme:active { padding-top: 12px; padding-bottom: 13px; }
 .fis-logo { width: min(40%, 13vh); }
-/* Üst şerit: sol taraf daralabilir; erime yazısı sığmazsa sonu üç noktayla kısalır. */
-.ust-sol { flex: 1 1 auto; }
 .ust-sag { flex: none; }
-.erime-dugme { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 380px) {
-  .sayac { margin-left: 8px; padding-right: 6px; height: 22px; }
-  .sayac-simge { width: 22px; height: 22px; margin-left: -9px; }
-  .sayac-simge svg { width: 13px; height: 13px; }
-  .sayac-deger { font-size: 13px; }
-  .sayac .cubuk { width: 26px; }
   .ust .kose-dugme { width: 30px; height: 30px; }
   .ust-sag { gap: 3px; }
   .son-dugmeler .dugme { font-size: 16px; padding: 9px 13px 14px; }
-  /* Küçük telefonda erime yazısı kısalmasın diye biraz küçük. */
-  .erime-dugme { font-size: 10px; padding: 1px 6px; letter-spacing: -0.1px; }
   .bolum-no { font-size: 14px; }
-  .sayac .cubuk { width: 22px; }
 }
-/* Sayaç hapları biraz daha küçük: erime düğmesinin yazısı büyük telefonda tam sığsın. */
-.sayac { margin-left: 8px; padding-right: 6px; height: 22px; }
-.sayac-simge { width: 22px; height: 22px; margin-left: -9px; }
-.sayac-simge svg { width: 13px; height: 13px; }
-.sayac-deger { font-size: 13px; }
-.sayac .cubuk { width: 28px; }
 .ust-sag { gap: 4px; }
 /* Kısa ekranda fişteki logo küçülür, yıldızlara yer kalsın. */
 @media (max-height: 700px) {
@@ -1460,8 +1344,6 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
 }
 /* Küçük telefon (en sonda dursun ki yukarıdakileri ezsin). */
 @media (max-width: 380px) {
-  .sayac .cubuk { width: 20px; }
-  .sayac { margin-left: 7px; padding-right: 5px; }
   .ust { padding-left: 8px; padding-right: 6px; }
 }
 
@@ -1661,11 +1543,6 @@ body:has(.giris:not(.gizli)):has(.odul-ortu, .son.ayarlar:not(.gizli)):not(:has(
 .can-gosterge.bos .can-kalp { filter: grayscale(0.85); }
 .can-sure { min-width: 34px; text-align: center; }
 /* Üst şeritte küçük: yalnız kalp ve sayı, zeminsiz. */
-.can-gosterge.kucuk { height: auto; padding: 0; margin: 0; background: none; border: 0; box-shadow: none; }
-.can-gosterge.kucuk .can-kalp { width: 26px; height: 24px; margin: 0; }
-.can-gosterge.kucuk .can-sayi { font-size: 11px; margin-top: -1px; }
-.can-gosterge.kucuk.sinirsiz .can-sayi { font-size: 14px; margin-top: -3px; }
-.ust-sol-ust { display: flex; align-items: center; gap: 4px; }
 .giris-can { position: absolute; top: 20px; left: 20px; }
 .harita-can { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); }
 .can-yok-ortu { z-index: 45; }
@@ -2400,12 +2277,7 @@ img.sandik-acik { opacity: 0; animation: sandik-goster 0.35s cubic-bezier(0.2, 1
 #cikis-onay .son-dugmeler .dugme { min-width: 0; flex: 1; white-space: nowrap; font-size: 16px; padding-left: 8px; padding-right: 8px; }
 
 /* ---------- Hamle (Kemal, 9 Kasım) ---------- */
-#sayac-hamle .sayac-simge svg { color: var(--hat); }
-#sayac-hamle.iki-yildiz .sayac-deger { color: #d98a00; }
-#sayac-hamle.bir-yildiz .sayac-deger { color: #d6453d; }
 .ucan-ceza { color: #d6453d; font-weight: 800; font-size: 14px; text-shadow: 0 1px 0 #fff; }
-/* Sayaçlar 2x2 (müşteri, puan / hamle, bant) */
-.ust .sayaclar { display: grid; grid-template-columns: auto auto; gap: 4px 2px; align-items: center; }
 
 /* Tente (Kemal, 9 Kasım: "Alttaki açık lila şerit"): mor üst şerit dilimlerin arkasına uzanır,
    aradan açık zemin görünmez; dilimlerin altında koyu kahve kenar, mor şeride karışmasınlar. */
@@ -3175,15 +3047,9 @@ button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
   box-shadow: 0 0.125em 0 rgba(40, 14, 60, 0.35);
 }
 
-/* Yazı boyu "Büyük": bölüm içi üst bilgiler biraz büyür (Kemal, 16 Aralık 2026; 0.65'teki "sayaçlar aynı kalır"ın
-   yerine). Bölüm no, Bozulma ve sayaç hapları; köşe düğmeleri ve oyun alanı aynı. Şeridin boyu değişmesin (balonlara
-   binmesin) diye satır arası ve iç pay biraz daralır. */
+/* Yazı boyu "Büyük": üst şeritte yazılar biraz büyür, şeridin boyu değişmez (Kemal, 16 Aralık 2026; içi dosyanın sonunda). */
 .yazi-buyuk .ust { padding-top: 21px; padding-bottom: 5px; }
-.yazi-buyuk .ust .sayaclar { row-gap: 2px; }
 .yazi-buyuk .bolum-no { font-size: 17px; }
-.yazi-buyuk .erime-dugme { font-size: 12.5px; }
-.yazi-buyuk .sayac { height: 25px; }
-.yazi-buyuk .sayac-deger { font-size: 15px; }
 
 /* Üç çeşitli balon (Kemal, 16 Aralık 2026): ×N rozeti simgenin köşesinde değil altında; simgeyi örtmez, rozetler
    yan yana binmez. Balonun boyu aynı; iç pay daralır, rozet çerçevesiz ve ince. Simgeler aynı. */
@@ -3202,22 +3068,6 @@ button.ayar-satir:active { background: rgba(138, 76, 188, 0.07); }
 }
 .nasil-kutu #nasil-tamam { align-self: center; margin-top: 2px; }
 
-/* Giden müşteri sayacı (Kemal, 16 Aralık 2026; tasarım belgesi 0.95): üst şeridin solunda, Bozulma düğmesinin
-   yanında üzgün yüz ve "giden / sınır". Şeridin boyu ve sağdaki sayaçlar aynı. 1 giden sarı, sınıra bir kala kırmızı.
-   Büyük yazıda büyümez ve Bozulma düğmesinin yan payı biraz daralır: Portekizcede ("Derrete: 2 voltas") 360 px'te sığsın. */
-.ust-sol-alt { display: flex; align-items: center; gap: 3px; max-width: 100%; min-width: 0; }
-.ust-sol-alt .erime-dugme { flex: 0 1 auto; min-width: 0; }
-.giden-sayac { flex: none; display: inline-flex; align-items: center; gap: 1px; color: #fff; font-size: 12px; font-weight: 700; line-height: 1; white-space: nowrap; letter-spacing: -0.2px; }
-.giden-sayac svg { width: 13px; height: 13px; flex: none; }
-.giden-sayac.uyari span { color: var(--sari); }
-.giden-sayac.tehlike span { color: #ff8a84; }
-.yazi-buyuk .ust-sol-alt .erime-dugme { padding-left: 6px; padding-right: 6px; }
-@media (max-width: 380px) {
-  .ust-sol-alt { gap: 2px; }
-  .yazi-buyuk .ust-sol-alt .erime-dugme { padding-left: 5px; padding-right: 5px; }
-  .giden-sayac { font-size: 11px; }
-  .giden-sayac svg { width: 12px; height: 12px; }
-}
 
 /* ---------- 3 yıldızın şartları (Kemal, 19 Aralık 2026; tasarım belgesi 0.98) ----------
    Fişte puan, giden müşteri, hamle ve boşa giden top satırının sağında küçük "3★ ≤ 46 ✓" etiketi (tuttu yeşil,
@@ -3889,7 +3739,7 @@ button.gunluk-serit { cursor: pointer; }
   --m-soluk: #c6b4e0;
   --m-cizgi: rgba(255, 255, 255, 0.16);
 }
-#kok[data-tema="renk-koyu-mor"] { --m-karartma: rgba(12, 6, 26, 0.62); --tente-1: #3e2068; --tente-2: #fdc52b; }
+#kok[data-tema="renk-koyu-mor"] { --m-karartma: rgba(12, 6, 26, 0.62); --tente-1: #7d4bbf; --tente-2: #fdc52b; }
 #kok[data-tema="renk-koyu-mor"] .manzara.desenli {
   background-color: #2b1650;
   background-image: var(--zemin-desen), radial-gradient(ellipse 100% 55% at 50% 22%, #4a2a80 0%, #33195e 45%, #21103f 100%);
@@ -3901,7 +3751,7 @@ button.gunluk-serit { cursor: pointer; }
 .tema-ornek[data-tema^="renk-"] { --tema-simge: none; }
 .tema-ornek[data-tema="renk-krem"] { background: linear-gradient(180deg, #6b35a3 0 22%, #fdc52b 22% 30%, #fdf7ea 30%); }
 .tema-ornek[data-tema="renk-mor"] { background: linear-gradient(180deg, #6b35a3 0 22%, #f1e7fb 22% 30%, #dbc9f1 30%); }
-.tema-ornek[data-tema="renk-koyu-mor"] { background: linear-gradient(180deg, #3e2068 0 22%, #fdc52b 22% 30%, #2b1650 30%); }
+.tema-ornek[data-tema="renk-koyu-mor"] { background: linear-gradient(180deg, #7d4bbf 0 22%, #fdc52b 22% 30%, #2b1650 30%); }
 /* Albüm'de beş sekme (Temalar yalnız sahibinde): adlar tek satırda kalsın. */
 .m2-sekmeler.album-sekmeler.bes { display: flex; gap: 5px; }
 .m2-sekmeler.bes .m2-sekme, .m2-sekmeler.bes .m2-sekme.album-sekme, .yazi-buyuk .m2-sekmeler.bes .m2-sekme { flex: 1 1 auto; min-width: 0; padding-left: 4px; padding-right: 4px; font-size: 13px; letter-spacing: -0.01em; white-space: nowrap; }
@@ -4008,4 +3858,58 @@ button.gunluk-serit { cursor: pointer; }
    saniye oyunun üstüne gelir ve 48 noktalık bir şerit kaplar, güvenli alan payı o sırada 0 kalır. Kısa ekranda yer yok, eski yerinde. */
 @media (min-height: 701px) {
   .giris-alt { padding-bottom: max(16px, calc(54px - var(--guvenli-alt))); }
+}
+
+/* ---------- Oyunun üst sırası (Kemal onayladı, 31 Aralık 2026; tasarım belgesi 2.00) ----------
+   Tek sıra: solda bölüm adı; sağda müşteri, kalan hamle, 2× ve Duraklat. Çerçeve yok: ince çizgi sarı simge, beyaz rakam.
+   Şeridin boyu eskisi kadar kalır ki altındaki müşteriler, bant ve sütunlar yerinden oynamasın. */
+.ust { box-sizing: border-box; min-height: 81px; padding-left: 16px; padding-right: 14px; }
+.bolum-no { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; padding: 6px 0 0; margin-bottom: 6px; font-size: 16px; }
+.ust-sag { gap: 7px; }
+.sayaclar { display: flex; align-items: center; gap: 14px; margin-right: 6px; }
+.sayac { display: flex; align-items: center; gap: 5px; line-height: 1; white-space: nowrap; }
+.sayac.gizli { display: none; }
+.sayac-simge { flex: none; display: flex; color: var(--sari); }
+.sayac-simge svg { width: 17px; height: 17px; }
+.sayac-deger { color: #fff; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sayac-deger small { font-size: 13px; font-weight: 500; color: rgba(255, 255, 255, 0.62); }
+/* Giden müşteri: bölüm adının hemen altında, küçük; çıkınca ad ve sayaçlar yerinden oynamaz. */
+.giden-sayac { position: absolute; left: 16px; bottom: 6px; gap: 3px; }
+.giden-sayac .sayac-simge svg { width: 13px; height: 13px; }
+.giden-sayac .sayac-deger, .yazi-buyuk .giden-sayac .sayac-deger { font-size: 12.5px; }
+.sayac.uyari .sayac-deger { color: var(--sari); }
+.sayac.tehlike .sayac-deger { color: #ff9a94; }
+.yazi-buyuk .sayac-deger { font-size: 18.5px; }
+.yazi-buyuk .sayac-deger small { font-size: 14.5px; }
+/* 2×: köşede sayısı (sarı daire), hızlıyken üstünde kalan süre; çevresindeki halka süreyle kısalır. */
+.hiz-dugme { position: relative; }
+.hiz-adet { position: absolute; top: -13px; right: -5px; box-sizing: border-box; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 99px; background: #fdc52b; color: #2b1650; font-size: 11px; font-weight: 800; line-height: 17px; text-align: center; box-shadow: 0 0 0 1.5px #2b1650; }
+.hiz-dugme.acik .hiz-yazi { font-size: 11px; font-variant-numeric: tabular-nums; letter-spacing: -0.4px; }
+.hiz-dugme.sureli::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; pointer-events: none; background: conic-gradient(#fdc52b calc(var(--kalan) * 360deg), rgba(255, 255, 255, 0.22) 0); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); }
+.hiz-dugme.sureli .hiz-adet { z-index: 1; }
+@media (max-width: 380px) {
+  .ust { padding-left: 16px; padding-right: 12px; }
+  .bolum-no { font-size: 15px; }
+  .sayaclar { gap: 10px; margin-right: 4px; }
+  .sayac { gap: 3px; }
+  .sayac-simge svg { width: 15px; height: 15px; }
+  .sayac-deger { font-size: 15px; }
+  .sayac-deger small { font-size: 12px; }
+  .yazi-buyuk .sayac-deger { font-size: 16px; }
+  .hiz-dugme.acik .hiz-yazi { font-size: 10px; }
+  .giden-sayac .sayac-simge svg { width: 13px; height: 13px; }
+  .giden-sayac .sayac-deger, .yazi-buyuk .giden-sayac .sayac-deger { font-size: 12.5px; }
+  .yazi-buyuk .sayac-deger small { font-size: 13px; }
+}
+/* Mola'da Bozulma: üst şeritten buraya geldi. */
+.mola-bozulma { width: 100%; }
+/* 2× hız kalmayınca açılan soru: para hapı ortada, kendi eninde. */
+#hiz-al .para-gosterge { align-self: center; width: auto; }
+/* Büyük yazıda Portekizce "Após 2 voltas" dar telefonda sığsın. */
+@media (max-width: 400px) { .yazi-buyuk .mola-bozulma .ayar-secenek { font-size: 12.5px; } }
+/* En dar telefon: günlük bölümün tarihi ("30 de dezembro") Bozulma seçenekleri ve üç yıldız afişi sığsın. */
+@media (max-width: 340px) {
+  .bolum-no:not([data-gunluk=""]), .yazi-buyuk .bolum-no:not([data-gunluk=""]) { font-size: 12.5px; }
+  .yazi-buyuk .uc-yildiz-afis span { font-size: 12.5px; }
+  .mola-bozulma .ayar-secenek, .yazi-buyuk .mola-bozulma .ayar-secenek { font-size: 12px; }
 }

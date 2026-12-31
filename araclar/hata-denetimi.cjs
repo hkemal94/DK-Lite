@@ -28,7 +28,7 @@ const kayit = ({ acik = 30, can = 5, para = 0, ek = {} } = {}) => ({
   'dk-lite-ogretici': '1',
   'dk-lite-nasil': '1',
   'dk-lite-kayit': JSON.stringify({ acik, yildizlar: new Array(acik - 1).fill(3) }),
-  'dk-lite-yardim': JSON.stringify({ adet: { 'bant-bosalt': 1, karistir: 1, 'sabir-durdur': 1, 'fazla-bant': 1, 'ek-sutun': 1, 'ek-hamle': 0 }, seri: 0, gunlukSira: 2, gunlukTarih: '2026-12-30' }),
+  'dk-lite-yardim': JSON.stringify({ adet: { 'bant-bosalt': 1, karistir: 1, 'sabir-durdur': 1, 'fazla-bant': 1, 'ek-sutun': 1, 'ek-hamle': 0, hiz: 1 }, seri: 0, gunlukSira: 2, gunlukTarih: '2026-12-30' }),
   'dk-lite-can': JSON.stringify({ can, sonDolum: BASLANGIC, sinirsizBitis: 0 }),
   'dk-lite-koleksiyon': JSON.stringify({ para, eskiYildizParasi: true, temalar: ['mor'], tema: 'mor', kostumler: ['klasik'], kostum: 'klasik', rozetler: ROZETLER, kartlar: [] }),
   ...ek,

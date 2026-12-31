@@ -82,7 +82,7 @@ const p = a.para ?? {};
 for (const k of ['yildiz', 'gunluk', 'gunluk7', 'kart']) if (!tamSayi(p[k]) || p[k] < 0) sorun(`para.${k}`, '0 ya da pozitif tam sayı olmalı');
 if (!Array.isArray(p.sandik) || p.sandik.length !== 2 || !(p.sandik[0] <= p.sandik[1])) sorun('para.sandik', '[en az, en çok] olmalı');
 const m = a.magaza ?? {};
-for (const k of ['yardimciFiyati', 'canFiyati', 'temaFiyati', 'kostumFiyati']) if (!pozitif(m[k])) sorun(`magaza.${k}`, 'pozitif tam sayı olmalı');
+for (const k of ['yardimciFiyati', 'hizFiyati', 'canFiyati', 'temaFiyati', 'kostumFiyati']) if (!pozitif(m[k])) sorun(`magaza.${k}`, 'pozitif tam sayı olmalı');
 const tekId = (liste, yer) => {
   const g = new Set();
   (liste ?? []).forEach((x, i) => {

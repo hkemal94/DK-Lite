@@ -63,7 +63,7 @@ Sırayla `{ "urun": id, "bolum": n }`. Ürün, `bolum` ilk kez kazanılınca aç
 (30 bölümlük dilim bitince; adı lokasyon kartından kaldı, kart kalktı, para sürer: Kemal, 30 Aralık 2026). Hepsi onaylı (Kemal, 7 Aralık 2026).
 
 ### `magaza`
-- `yardimciFiyati`, `canFiyati`, `temaFiyati`, `kostumFiyati`: pozitif tam sayı.
+- `yardimciFiyati`, `hizFiyati` (2× hız), `canFiyati`, `temaFiyati`, `kostumFiyati`: pozitif tam sayı.
 - `eskiTemalar` (2.0.0): 1.0.x'in temaları `{ id, ad }`. Satılmaz; sahibi Albüm → Temalar'dan seçer. Listeden tema silinmez (sahibinin kaydından düşer; denetim durdurur).
 - `temalar` (2.0.0'da renkler: Krem, Mor, Koyu mor): `{ id, ad }`; ilki başta açık. **Yeni tema** için oyunun stil dosyasında o temanın görünüşü
   gerekir (`#kok[data-tema="<id>"]`); panel yalnız ad ve sırayı değiştirebilir, yeni temayı ekip ekler.

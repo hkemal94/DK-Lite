@@ -222,6 +222,10 @@ const DURUMLAR = [
   // Giden müşteri sayacı ve kuralı (Kemal, 16 Aralık 2026; tasarım belgesi 0.95): sayaç 0/3, 2/3, Büyük yazıda;
   // giden müşteri yüzünden yıldızı 0'a inen bölümün fişi ("Yıldız kalmadı") ve 1 giden ile kazanılan bölümün fişi.
   ['oyun-giden-0', kayitKur(), 'o.bolumBaslat(4)', 1500],
+  // 2.00 (31 Aralık 2026): üst sıra tek satır; 2× sayılı, süresi düğmede, bitince soru.
+  ['oyun-616-hiz-giden', kayitKur({ acik: 616, kadar: 615 }), "o.bolumBaslat(616); document.querySelector('#tanitim .odul-tamam')?.click(); setTimeout(() => { o.kacan = 1; o.sayaclariCiz(); document.querySelector('#hiz').click(); }, 200)", 1500],
+  ['oyun-1200-hiz-giden-buyuk', { ...kayitKur({ acik: 1200, kadar: 1199 }), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.bolumBaslat(1200); document.querySelector('#tanitim .odul-tamam')?.click(); setTimeout(() => { o.kacan = 2; o.sayaclariCiz(); document.querySelector('#hiz').click(); }, 200)", 1500],
+  ['oyun-hiz-sor', kayitKur(), "o.bolumBaslat(4); setTimeout(() => { document.querySelector('#hiz').click(); o.hizKalan = 0; o.hizli = false; document.querySelector('#hiz').click(); }, 200)", 1500],
   ['oyun-giden-2', kayitKur(), 'o.bolumBaslat(4); setTimeout(() => { o.kacan = 2; o.sayaclariCiz(); }, 200)', 1500],
   ['oyun-giden-2-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.bolumBaslat(4); setTimeout(() => { o.kacan = 2; o.sayaclariCiz(); }, 200)', 1500],
   ['oyun-571-giden-buyuk', { ...kayitKur({ acik: 571, kadar: 570 }), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.bolumBaslat(571); document.querySelector('#tanitim .odul-tamam')?.click(); setTimeout(() => { o.kacan = 2; o.sayaclariCiz(); }, 200)", 2500],

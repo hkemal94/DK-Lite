@@ -441,6 +441,7 @@ export const SONSUZ_BANT_KATI: number = bolumBantKati(BOLUM_SAYISI);
 // müşteri gelişi, uçuşlar). Tekrar basınca normale döner.
 // Kemal'in kararı (22 Ekim): 2 kat.
 export const HIZ_KATI = 2;
+export const HIZ_SURE_SN = 180; // bir 2× hız 3 dakika sürer (Kemal, 31 Aralık 2026); yalnız oyun akarken düşer
 
 // Sütundan gönderme biçimi:
 //  'dokun' : sütuna dokununca hemen gider.
@@ -469,9 +470,9 @@ export const SUTUNDA_GORUNEN_TOP = 4;
 // Oyun içindeki küçük düğmeyle biçimler arasında geçilir; Kemal oynayıp seçer.
 // Seçilen biçim bölüm değişince de kalır; sayfa yenilenince varsayılana döner.
 export const ERIME_BICIMLERI = [
-  { tur: 0, yazi: 'Yok', kisa: 'Bozulma yok' },
-  { tur: 1, yazi: '1 tur sonra', kisa: 'Bozulma: 1 tur' },
-  { tur: 2, yazi: '2 tur sonra', kisa: 'Bozulma: 2 tur' },
+  { tur: 0, yazi: 'Yok' },
+  { tur: 1, yazi: '1 tur sonra' },
+  { tur: 2, yazi: '2 tur sonra' },
 ];
 // Varsayılan biçimin sırası (2: "2 tur sonra").
 // Kemal, 22 Ekim: "2 tur olsun ama 1. turun sonunda kazanacağın puan %50'ye düşsün".
@@ -740,7 +741,10 @@ export function bolumdeTanitilanOge(no: number): YeniOge | null {
 export const YARDIMCI_IDLERI = ['bant-bosalt', 'karistir', 'sabir-durdur', 'fazla-bant', 'ek-sutun', 'ek-hamle'] as const;
 // Alttaki şeritte görünenler; "+5 hamle" yalnız hamle bitince sunulur (Kemal, 9 Kasım).
 export const SERITTEKI_YARDIMCILAR = ['bant-bosalt', 'karistir', 'sabir-durdur', 'fazla-bant', 'ek-sutun'] as const;
-export type Yardimci = (typeof YARDIMCI_IDLERI)[number];
+// 2× hız da yardımcı gibi sayılır (Kemal, 31 Aralık 2026; tasarım belgesi 2.00): alttaki şeritte değil, üstteki 2× düğmesinde
+// durur. Günlük Ödül, sandık ve gümüş rozetlerden çıkar, mağazada satılır; galibiyet serisinin ödülünde yok.
+export const ODUL_YARDIMCILARI = [...YARDIMCI_IDLERI, 'hiz'] as const;
+export type Yardimci = (typeof ODUL_YARDIMCILARI)[number];
 // Yazılar ne yaptığını söyler (Kemal'in kendi sözleri); süs adı değil.
 export const YARDIMCI_ADLARI: Record<Yardimci, string> = {
   'bant-bosalt': 'Bandı boşalt',
@@ -749,6 +753,7 @@ export const YARDIMCI_ADLARI: Record<Yardimci, string> = {
   'fazla-bant': 'Fazla bant yeri',
   'ek-sutun': '+1 sütun',
   'ek-hamle': '+5 hamle',
+  hiz: '2× hız',
 };
 export const BASLANGIC_YARDIMCI = 1; // her birinden
 export const SABIR_DURDUR_SN = 30; // onaylı (Kemal, 7 Aralık 2026)
@@ -844,6 +849,7 @@ export const SANDIK_PARA: number[] = AYAR.para.sandik; // sandıktan rastgele, b
 export const GUNLUK_PARA: number = AYAR.para.gunluk; // günlük ödülün her günü ayrıca
 export const GUNLUK_7_PARA: number = AYAR.para.gunluk7; // 7. gün ayrıca
 export const YARDIMCI_FIYATI: number = AYAR.magaza.yardimciFiyati;
+export const HIZ_FIYATI: number = AYAR.magaza.hizFiyati; // 2× hız (Kemal, 31 Aralık 2026)
 export const CAN_FIYATI: number = AYAR.magaza.canFiyati;
 export const TEMA_FIYATI: number = AYAR.magaza.temaFiyati;
 // Renkler (2.0.0; Kemal, 30 Aralık 2026): mağazada üç renk satılır: Krem (başta açık, bedava), Mor ve Koyu mor.
@@ -880,11 +886,8 @@ export const ESKI_ROZETLER: { id: string; ad: string }[] = [
 
 // Seçili dile çeviri (dil.ts; çeviriler src/ceviri/): ürün, yardımcı, tema, rozet adları ve bozulma yazıları.
 for (const u of URUNLER) u.ad = t(u.ad);
-for (const y of YARDIMCI_IDLERI) YARDIMCI_ADLARI[y] = t(YARDIMCI_ADLARI[y]);
+for (const y of ODUL_YARDIMCILARI) YARDIMCI_ADLARI[y] = t(YARDIMCI_ADLARI[y]);
 for (const tm of [...TEMALAR, ...ESKI_TEMALAR]) TEMA_ADLARI[tm] = t(TEMA_ADLARI[tm]);
 for (const k of KOSTUMLER) KOSTUM_ADLARI[k] = t(KOSTUM_ADLARI[k]);
 for (const r of ESKI_ROZETLER) r.ad = t(r.ad);
-for (const b of ERIME_BICIMLERI) {
-  b.yazi = t(b.yazi);
-  b.kisa = t(b.kisa);
-}
+for (const b of ERIME_BICIMLERI) b.yazi = t(b.yazi);

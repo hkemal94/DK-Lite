@@ -550,6 +550,7 @@
   },
   "magaza": {
     "yardimciFiyati": 200,
+    "hizFiyati": 100,
     "canFiyati": 180,
     "temaFiyati": 1000,
     "kostumFiyati": 1600,

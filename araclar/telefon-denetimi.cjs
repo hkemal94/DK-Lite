@@ -19,7 +19,7 @@ const kayit = (adet = 0) => ({
   'dk-lite-ogretici': '1',
   'dk-lite-kayit': JSON.stringify({ acik: 5, yildizlar: [3, 3, 3, 3] }),
   'dk-lite-yardim': JSON.stringify({
-    adet: { 'bant-bosalt': adet, karistir: adet, 'sabir-durdur': adet, 'fazla-bant': adet, 'ek-sutun': adet, 'ek-hamle': adet },
+    adet: { 'bant-bosalt': adet, karistir: adet, 'sabir-durdur': adet, 'fazla-bant': adet, 'ek-sutun': adet, 'ek-hamle': adet, hiz: adet },
     seri: 0, gunlukSira: 2, gunlukTarih: bugun,
   }),
 });

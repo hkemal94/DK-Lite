@@ -3,12 +3,13 @@
 // bellekte durur.
 
 import { saatGeriAlindiysa } from './saat';
-import { BASLANGIC_YARDIMCI, GUNLUK_ODULLER, YARDIMCI_IDLERI, type Yardimci } from './ayarlar';
+import { BASLANGIC_YARDIMCI, HIZ_SURE_SN, GUNLUK_ODULLER, ODUL_YARDIMCILARI, YARDIMCI_IDLERI, type Yardimci } from './ayarlar';
 
 const ANAHTAR = 'dk-lite-yardim';
 
 interface YardimKaydi {
-  adet: Record<Yardimci, number>;
+  adet: Record<Yardimci, number>; // kayıtta olmayan yardımcı 1 sayılır: 2× hız böylece eski oyuncuya da 1 hediye gelir
+  hizKalan: number; // başlamış 2× hızın kalan süresi (sn); 0: başlamış yok
   seri: number; // art arda kazanılan bölüm
   gunlukSira: number; // en son alınan günlük ödülün sırası (0–6); -1: hiç alınmadı
   gunlukTarih: string; // en son alındığı gün (YYYY-AA-GG, telefonun saatine göre)
@@ -20,11 +21,12 @@ let bellek: YardimKaydi | null = null;
 
 function oku(): YardimKaydi {
   if (bellek) return bellek;
-  const adet = Object.fromEntries(YARDIMCI_IDLERI.map((y) => [y, BASLANGIC_YARDIMCI])) as Record<Yardimci, number>;
-  const k: YardimKaydi = { adet, seri: 0, gunlukSira: -1, gunlukTarih: '', gunlukAcilan: [] };
+  const adet = Object.fromEntries(ODUL_YARDIMCILARI.map((y) => [y, BASLANGIC_YARDIMCI])) as Record<Yardimci, number>;
+  const k: YardimKaydi = { adet, hizKalan: 0, seri: 0, gunlukSira: -1, gunlukTarih: '', gunlukAcilan: [] };
   try {
     const h = JSON.parse(window.localStorage.getItem(ANAHTAR) ?? 'null') as Partial<YardimKaydi> | null;
-    if (h && h.adet) for (const y of YARDIMCI_IDLERI) if (Number.isFinite(h.adet[y])) adet[y] = Math.max(0, Math.floor(h.adet[y]));
+    if (h && h.adet) for (const y of ODUL_YARDIMCILARI) if (Number.isFinite(h.adet[y])) adet[y] = Math.max(0, Math.floor(h.adet[y]));
+    if (h && Number.isFinite(h.hizKalan)) k.hizKalan = Math.min(HIZ_SURE_SN, Math.max(0, h.hizKalan!));
     if (h && Number.isFinite(h.seri)) k.seri = Math.max(0, Math.floor(h.seri!));
     if (h && Number.isFinite(h.gunlukSira)) k.gunlukSira = Math.floor(h.gunlukSira!);
     if (h && typeof h.gunlukTarih === 'string') k.gunlukTarih = h.gunlukTarih;
@@ -63,8 +65,19 @@ export function yardimciHarca(y: Yardimci): boolean {
   return true;
 }
 
-export function rastgeleYardimci(r = Math.random()): Yardimci {
-  return YARDIMCI_IDLERI[Math.min(YARDIMCI_IDLERI.length - 1, Math.floor(r * YARDIMCI_IDLERI.length))];
+export function hizKalanOku(): number {
+  return oku().hizKalan;
+}
+
+export function hizKalanYaz(sn: number): void {
+  oku().hizKalan = Math.max(0, sn);
+  yaz();
+}
+
+// `hizli`: 2× hız da çıkabilir (Günlük Ödül, sandık, gümüş rozet); galibiyet serisinin ödülünde yok.
+export function rastgeleYardimci(hizli = false): Yardimci {
+  const havuz: readonly Yardimci[] = hizli ? ODUL_YARDIMCILARI : YARDIMCI_IDLERI;
+  return havuz[Math.min(havuz.length - 1, Math.floor(Math.random() * havuz.length))];
 }
 
 export function seriOku(): number {
