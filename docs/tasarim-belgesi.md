@@ -72,6 +72,7 @@ En yeni karar en üstte. Çelişen yerde en yeni karar geçerlidir.
   - *Günlük Ödül ve telefonun tarihi (Kemal, 30 Aralık 2026):* tarih geri alınınca alınmış ödül yeniden açılmaz; son alınan gün geçilince seri kaldığı yerden sürer. Son alınan gün bir haftadan daha ilerideyse saat yanlışlıkla ileri alınıp düzeltilmiş sayılır: o gün ödül yok, ertesi gün var (oyuncu kilitli kalmaz; bir hafta teknik değerdir). Tarihi ileri almak eskisi gibi geçen gün sayılır.
   - *Ada'nın küçük resimleri (Kemal, 30 Aralık 2026):* Bölümler'deki baş temiz çizimden yenilendi. Tezgâhtaki mor önlüklü Ada'nın yalnız başı yenilendi, gövdesinin kenarı yumuşatıldı: temiz çizimlerde bu poz (bir elde kepçe, öbürü belde) yok. Öbür kostümler aynı.
 - **Denetimler.** `araclar/ekran-denetimi.cjs` yeni ekranları da ölçer (yeni durumlar, 320x568 ve 430x932 boyları); `hata-denetimi`, `telefon-denetimi` ve emülatör denemesinin giriş yazıları yeni ekrana göre güncellendi, aradıkları şart aynı. Gerçek telefonda ve emülatörde denenmedi.
+- **"Düzada Games" imzası telefonun tuşlarının üstünde** (Kemal, 31 Aralık 2026): ana ekranda ve Kaybettin'de alt pay 54 noktaya çıktı. Tuşlar oyunda gizli, kenardan kaydırınca birkaç saniye oyunun üstüne gelir. 700 noktadan kısa ekranda yer yok, eski yerinde kalır.
 
 ### 1.30 Üç yıldızın puan sınırı her yerde aynı; tutan şart kırmızı yazmaz (Kemal, 30 Aralık 2026; öneri)
 

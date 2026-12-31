@@ -4004,3 +4004,9 @@ button.gunluk-serit { cursor: pointer; }
 .soru-kagit > .can-yok-gosterge .can-sayi { font-size: 25px; }
 .soru-kagit #yardimci-reklam-izle .m2-buyuk-alt { font-size: 20px; }
 .soru-kagit #yardimci-reklam-izle.kapali .m2-buyuk-alt { font-size: 17px; }
+
+/* "Düzada Games" imzası telefonun tuşlarının üstünde kalır (Kemal, 31 Aralık 2026). Tuşlar oyunda gizli; kenardan kaydırınca birkaç
+   saniye oyunun üstüne gelir ve 48 noktalık bir şerit kaplar, güvenli alan payı o sırada 0 kalır. Kısa ekranda yer yok, eski yerinde. */
+@media (min-height: 701px) {
+  .giris-alt, .kayip-alt { padding-bottom: max(16px, calc(54px - var(--guvenli-alt))); }
+}
