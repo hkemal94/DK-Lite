@@ -98,6 +98,17 @@ if (!d.hatalar.length) {
   ozet.push([`geri tuşu, ${kac} kısa açılış`, olu ? `HATA (${olu} açılışta çalışmadı)` : 'temiz']);
 }
 
+// Telefonun çizdiği açılış ekranının görüntüsü (logo ve altında "Düzada Games"; 31 Aralık 2026). Yalnız kanıt: sonucu değiştirmez,
+// ekran birkaç yüz milisaniye durduğu için arka arkaya dört kare alınır.
+try {
+  kabuk(`am force-stop ${AYAR.uygulama}`);
+  await bekle(2);
+  kabuk(`am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n ${AYAR.uygulama}/${AYAR.etkinlik}; for i in 1 2 3 4; do screencap /data/local/tmp/ac$i.raw; done; for i in 1 2 3 4; do gzip -f /data/local/tmp/ac$i.raw; done`);
+  for (const i of [1, 2, 3, 4]) adb('pull', `/data/local/tmp/ac${i}.raw.gz`, `${process.argv[2] ?? 'cikti'}/acilis-ekrani-${i}.raw.gz`);
+} catch (e) {
+  console.log(`açılış ekranının görüntüsü alınamadı: ${e.message}`);
+}
+
 let reklamYok = false;
 if (AYAR.reklam && !d.hatalar.length) {
   const { default: akis } = await import(AYAR.reklam);

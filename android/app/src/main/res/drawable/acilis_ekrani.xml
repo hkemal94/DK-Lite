@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 ve öncesinin açılış ekranı: eski resim, altında "Düzada Games" (Kemal, 31 Aralık 2026). Yeni sürümler: values-v31. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/splash" />
+    <item android:bottom="60dp">
+        <bitmap android:gravity="bottom|center_horizontal" android:src="@drawable/duzada_games_acilis" />
+    </item>
+</layer-list>
