@@ -3964,7 +3964,7 @@ export class Oyun {
     alt.className = 'kayip-alt';
     const kucukSira = uclu(...kucukler);
     if (kucukler.length === 2) kucukSira.classList.add('iki');
-    alt.append(buyuk('sari', kazandi ? 'sonuc-devam' : 'sonuc-tekrar'), kucukSira, imzaCiz());
+    alt.append(buyuk('sari', kazandi ? 'sonuc-devam' : 'sonuc-tekrar'), kucukSira);
     if (yildizSirasi) this.sonEl.append(ust, yildizSirasi, baslik, altYazi, ada, alt, ayrintiOrt);
     else this.sonEl.append(ust, baslik, altYazi, ada, alt, ayrintiOrt);
     this.canCiz();
@@ -5422,7 +5422,7 @@ function magazaUyari(kutu: HTMLElement, yazi: string): void {
 }
 const MAGAZA_UYARI_MS = 1800;
 
-// Küçük "Düzada Games" imzası (Kemal, 22 Aralık 2026): Sahne ekranlarının en altında; yalnız görünür, dokunulmaz.
+// Küçük "Düzada Games" imzası (Kemal, 22 Aralık 2026): yalnız ana sayfanın en altında (Kemal, 31 Aralık 2026); yalnız görünür, dokunulmaz.
 function imzaCiz(): HTMLDivElement {
   const imza = document.createElement('div');
   imza.className = 'dg-imza';
