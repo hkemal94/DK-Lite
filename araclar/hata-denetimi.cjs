@@ -134,7 +134,7 @@ function hazirla({ k, baslangic }) {
     }
     await p.context().close();
   }
-  // Mağaza kısa ekranda kayar: fiyat düğmesinden başlayan hızlı kaydırmalar satın aldırmaz; hızlı iki dokunuş iki kez alır.
+  // Mağaza kısa ekranda kayar: fiyat düğmesinden başlayan hızlı kaydırmalar satın aldırmaz; hızlı iki dokunuş yalnız sorar.
   {
     const p = await ac({ k: kayit({ para: 5000 }), boy: { width: 360, height: 560 } });
     await p.evaluate(() => window.dkLite.magazaAc('yardim'));
@@ -154,7 +154,37 @@ function hazirla({ k, baslangic }) {
     await f.dokun(al.x, al.y);
     await p.waitForTimeout(500);
     const fiyat = Number(await p.locator('#magaza .magaza-al').first().innerText());
-    bekle(ilk - (await para()) === 2 * fiyat, `Mağaza'da hızlı iki dokunuş ${(ilk - (await para())) / fiyat} kez aldı`);
+    // Satın alma önce sorar (Kemal, 1 Ocak 2027): hızlı iki dokunuş yalnız soruyu açar; Vazgeç ve geri almaz, "al" bir kez alır.
+    const soru = () => p.locator('#magaza-al-sor').count();
+    bekle((await soru()) === 1 && ilk === (await para()), `Mağaza'da hızlı iki dokunuş sormadan aldı (para ${ilk} → ${await para()}, soru ${await soru()})`);
+    await dokun(p, '#magaza-al-sor-vazgec', 400);
+    bekle((await soru()) === 0 && ilk === (await para()) && (await p.locator('#magaza').count()) === 1, 'Mağaza sorusunda Vazgeç altın harcadı ya da Mağaza kapandı');
+    for (const sekme of ['yardim', 'tema', 'kostum']) {
+      await p.evaluate((x) => window.dkLite.magazaAc(x), sekme);
+      await p.waitForTimeout(300);
+      const sayi = await p.locator('#magaza .magaza-al:not(.kapali):has(svg)').count();
+      for (let i = 0; i < sayi; i++) {
+        const once = await para();
+        const d = p.locator('#magaza .magaza-al:not(.kapali):has(svg)').nth(i);
+        const ucret = Number(await d.innerText());
+        await d.click();
+        await p.waitForTimeout(500);
+        bekle((await soru()) === 1 && once === (await para()), `Mağaza ${sekme} ${i}: sormadan aldı`);
+        bekle((await p.locator('#magaza-al-sor').innerText()).includes(String(ucret)), `Mağaza ${sekme} ${i}: soruda fiyat yok ya da farklı`);
+        await p.evaluate(() => window.dkLite.geriTusu());
+        await p.waitForTimeout(200);
+        bekle((await soru()) === 0 && once === (await para()), `Mağaza ${sekme} ${i}: geri tuşu soruyu kapatmadı ya da altın harcadı`);
+      }
+    }
+    await p.evaluate(() => window.dkLite.magazaAc('yardim'));
+    await p.waitForTimeout(300);
+    await p.locator('#magaza .magaza-al').first().click();
+    await p.waitForTimeout(600);
+    const alBtn = await orta(p, '#magaza-al-sor-dugme');
+    await f.dokun(alBtn.x, alBtn.y);
+    await f.dokun(alBtn.x, alBtn.y);
+    await p.waitForTimeout(500);
+    bekle(ilk - (await para()) === fiyat && (await soru()) === 0, `Mağaza'da "al"a hızlı iki dokunuş ${(ilk - (await para())) / fiyat} kez aldı`);
     await p.context().close();
   }
   // Hızlı dokunuşlar: beşi de sayılır, ikincisinde tarayıcının büyütmesi engellenir. Üst üste binen iki parmak da sayılır.

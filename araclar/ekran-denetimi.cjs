@@ -352,11 +352,12 @@ const DURUMLAR = [
   ['magaza-kostum', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 900, kostumler: ['klasik', 'maras'], kostum: 'maras' }) }, "o.magazaAc('kostum')", 500],
   ['oyun-kostum-maras', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ kostumler: ['klasik', 'maras'], kostum: 'maras' }) }, 'o.bolumBaslat(1)', 2500],
   ['magaza-yardim', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 640 }) }, "o.magazaAc('yardim')", 500],
-  // Satın alınca onay yok, kısa "Alındı." (Kemal, 16 Aralık 2026).
+  // Satın almadan önce sorar (Kemal, 1 Ocak 2027): her ürünün sorusu; "al" deyince kısa "Alındı.".
+  ...[['yardim', 8], ['tema', 1], ['kostum', 5]].flatMap(([s, n]) => Array.from({ length: n }, (_, i) => [`magaza-sor-${s}-${i}`, { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 12640 }), 'dk-lite-can': JSON.stringify({ can: 3, sonDolum: Date.now(), sinirsizBitis: 0 }) }, `o.magazaAc('${s}'); [...document.querySelectorAll('#magaza .magaza-al:not(.kapali)')].filter((d) => d.querySelector('svg'))[${i}].click()`, 500])),
   // Yeni fiyatlar (24 Aralık 2026; tasarım belgesi 1.19) büyük yazıda ve para yeterken.
   ...['tema', 'kostum', 'yardim'].map((x) => [`magaza-${x}-buyuk`, { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }), 'dk-lite-koleksiyon': JSON.stringify({ para: 12640 }) }, `o.magazaAc('${x}')`, 500]),
-  ['magaza-alindi', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 640 }) }, "o.magazaAc('yardim'); document.querySelector('#magaza .magaza-al').click()", 400],
-  ['magaza-alindi-tema', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 1640 }) }, "o.magazaAc('tema'); document.querySelector('#magaza .magaza-al:not(.kapali)').click()", 400],
+  ['magaza-alindi', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 640 }) }, "o.magazaAc('yardim'); document.querySelector('#magaza .magaza-al').click(); setTimeout(() => document.querySelector('#magaza-al-sor-dugme').click(), 500)", 900],
+  ['magaza-alindi-tema', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 1640 }) }, "o.magazaAc('tema'); document.querySelector('#magaza .magaza-al:not(.kapali):has(svg)').click(); setTimeout(() => document.querySelector('#magaza-al-sor-dugme').click(), 500)", 900],
   ['rozet-odul', kayitKur(), "o.odulSirasi([() => o.rozetPenceresi('musteri-gumus')], false, o.kok)", 900],
   ['oyun-tema-gece', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ temalar: ['mor', 'gece'], tema: 'gece' }) }, 'o.bolumBaslat(1)', 2500],
   // 2.0.0 renkleri (30 Aralık 2026): Mağaza'da üç renk; Mor ve Koyu mor'da Sayfa, Kâğıt, oyun ve Albüm; eski oyuncuda Temalar sekmesi.

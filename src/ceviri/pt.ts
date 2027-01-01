@@ -248,6 +248,18 @@ export const PT: Record<string, string> = {
   '{0} altınla 1 tane al': 'Comprar 1 por {0} moedas',
   'Bozulma: bantta kimsenin almadığı top, bant iki tur dönünce erir ve gider. Mola\'dan ya da Ayarlar\'dan değiştirebilirsin; "Yok" seçilirse hiç erimez.': 'Derretimento: a bola que ninguém pega derrete e some depois de a esteira dar duas voltas. Você pode mudar na Pausa ou nos Ajustes; com "Desligado" ela nunca derrete.',
   '+5 hamle': '+5 jogadas',
+  // Almadan önceki soru (Mağaza; 1 Ocak 2027; aday)
+  "Menülerin ve oyun ekranının rengi değişir; oyun aynı kalır.": "Muda as cores dos menus e da tela do jogo; o jogo continua igual.",
+  "Tezgâhtaki dondurmacının kıyafeti değişir; oyun aynı kalır.": "Muda a roupa da sorveteira; o jogo continua igual.",
+  "Canına hemen 1 can eklenir.": "Adiciona 1 vida na hora.",
+  "Banttaki toplar kalkar; sonra sütunlardan yeniden gelir.": "Tira as bolas da esteira; elas voltam depois pelas colunas.",
+  "Sütunlardaki topların yerleri karışır.": "Embaralha as bolas das colunas.",
+  "Müşterilerin sabrı {0} saniye durur.": "Pausa a paciência dos clientes por {0} segundos.",
+  "O bölümde bantta {0} yer daha açılır.": "Abre mais {0} espaços na esteira nessa fase.",
+  "O bölümde 1 sütun daha açılır.": "Abre mais 1 coluna nessa fase.",
+  "Hamlen bitince {0} hamle daha verir.": "Dá mais {0} jogadas quando as suas acabam.",
+  "Oyun iki kat hızlı akar. Bir tanesi {0} dakika sürer; Mola'da süre durur.": "O jogo fica duas vezes mais rápido. Cada uma dura {0} minutos; o tempo para na Pausa.",
+  "{0} altınla al": "Comprar por {0} moedas",
   // Temalar
   'Dükkân': 'Clássico',
   'Gece': 'Noite',

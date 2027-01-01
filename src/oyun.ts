@@ -319,6 +319,16 @@ const TANITIM_YAZISI: Record<YeniOge, string> = {
   'bagli-sutun': t('Bağlı sütunlar birlikte gider: birine dokununca ikisinin de en üstteki topu banda gider. Bağ {0} müşteri karşılanınca kopar.', bagliSutunMusteri(BAGLI_SUTUN_BOLUMU) ?? 1),
 };
 // Yardımcı simgeleri (ekibin basit çizimleri; koyu kahve hat, canlı dolgu).
+// Mağaza'da almadan önceki soruda yazar: yardımcı ne işe yarar.
+const YARDIMCI_NOTLARI: Record<Yardimci, string> = {
+  'bant-bosalt': t('Banttaki toplar kalkar; sonra sütunlardan yeniden gelir.'),
+  karistir: t('Sütunlardaki topların yerleri karışır.'),
+  'sabir-durdur': t('Müşterilerin sabrı {0} saniye durur.', SABIR_DURDUR_SN),
+  'fazla-bant': t('O bölümde bantta {0} yer daha açılır.', FAZLA_BANT_YERI),
+  'ek-sutun': t('O bölümde 1 sütun daha açılır.'),
+  'ek-hamle': t('Hamlen bitince {0} hamle daha verir.', EK_HAMLE),
+  hiz: t('Oyun iki kat hızlı akar. Bir tanesi {0} dakika sürer; Mola\'da süre durur.', HIZ_SURE_SN / 60),
+};
 const YARDIMCI_SVG: Record<Yardimci, string> = {
   // Bandı boşalt: dönen ok ve boş bant
   'bant-bosalt':
@@ -1416,29 +1426,44 @@ export class Oyun {
   // Elde 2× hız yokken: ne olduğu, fiyatı ve "Vazgeç". Oyun durur; alınca hemen başlar.
   private hizSor() {
     this.duraklatildi = true;
-    const acildi = performance.now();
-    const { ort, kagit } = kagitOrtusu('hiz-al', YARDIMCI_ADLARI.hiz);
-    const kapat = () => {
-      ort.remove();
-      this.duraklatildi = false;
-    };
     const simge = document.createElement('div');
     simge.className = 'yardim-buyuk';
     simge.innerHTML = YARDIMCI_SVG.hiz;
+    this.alSor({
+      id: 'hiz-al',
+      ad: YARDIMCI_ADLARI.hiz,
+      simge,
+      not: t('Elinde kalmadı. Bir tanesi {0} dakika sürer; Mola\'da süre durur.', HIZ_SURE_SN / 60),
+      fiyat: HIZ_FIYATI,
+      yazi: t('{0} altınla 1 tane al', HIZ_FIYATI),
+      al: () => this.hizBaslat(),
+      kapaninca: () => (this.duraklatildi = false),
+    });
+  }
+
+  // Altınla alma sorusu (oyunda 2× hız bitince ve Mağaza'daki bütün ürünlerde; Kemal, 1 Ocak 2027): ad, resim, ne işe
+  // yaradığı, eldeki altın, "… altınla al" ve "Vazgeç". Altın yalnız bu düğmeyle harcanır; geri tuşu Vazgeç demektir.
+  private alSor(o: { id: string; ad: string; simge: HTMLElement; not: string; fiyat: number; yazi: string; al: () => void; kapaninca?: () => void }) {
+    const acildi = performance.now();
+    const { ort, kagit } = kagitOrtusu(o.id, o.ad, 'al-sor');
+    const kapat = () => {
+      ort.remove();
+      o.kapaninca?.();
+    };
     const not = document.createElement('div');
     not.className = 'm2-not';
-    not.textContent = t('Elinde kalmadı. Bir tanesi {0} dakika sürer; Mola\'da süre durur.', HIZ_SURE_SN / 60);
-    const yeter = koleksiyon().para >= HIZ_FIYATI;
-    const al = buyukDugme('hiz-al-dugme', '', yeter ? t('{0} altınla 1 tane al', HIZ_FIYATI) : t('Yeterli para yok.'), 'mor', () => {
+    not.textContent = o.not;
+    const yeter = koleksiyon().para >= o.fiyat;
+    const al = buyukDugme(`${o.id}-dugme`, '', yeter ? o.yazi : t('Yeterli para yok.'), 'mor', () => {
       // Pencere açılırken gelen hızlı ikinci dokunuş altın harcamaz.
-      if (!yeter || performance.now() - acildi < YANLIS_DOKUNUS_MS || !paraHarca(HIZ_FIYATI)) return;
+      if (!yeter || !ort.isConnected || performance.now() - acildi < YANLIS_DOKUNUS_MS || !paraHarca(o.fiyat)) return;
       kapat();
-      this.hizBaslat();
+      o.al();
     });
     al.classList.toggle('kapali', !yeter);
-    const vazgec = yaziDugme('hiz-al-vazgec', t('Vazgeç'), kapat);
+    const vazgec = yaziDugme(`${o.id}-vazgec`, t('Vazgeç'), kapat);
     vazgec.dataset.geri = '';
-    kagit.append(simge, not, paraGostergesi(), al, vazgec);
+    kagit.append(o.simge, not, paraGostergesi(), al, vazgec);
     this.kok.appendChild(ort);
   }
 
@@ -4862,11 +4887,14 @@ export class Oyun {
       this.canCiz();
       this.magazaAc(sekme);
     };
-    // Satın alma onay sormaz (Kemal, 16 Aralık 2026); alınınca "Yeterli para yok." ile aynı yerde kısa "Alındı." çıkar.
+    // Satın alma önce sorar (Kemal, 1 Ocak 2027; 16 Aralık'taki "sormasın"ın yerine); alınınca "Yeterli para yok." ile aynı yerde kısa "Alındı." çıkar.
     const alindi = () => {
       this.canCiz();
       this.magazaAc(sekme, t('Alındı.'));
     };
+    // `al` altın harcandıktan sonra çalışır.
+    const sor = (gorsel: HTMLElement, ad: string, not: string, fiyat: number, yazi: string, al: () => void) => () =>
+      this.alSor({ id: 'magaza-al-sor', ad, simge: gorsel.cloneNode(true) as HTMLElement, not, fiyat, yazi, al });
     if (sekme === 'tema') {
       // Seçili tema üç renkten biri değilse (eski kayıttan gelen ya da etkinlikten kazanılan tema) o da "Seçili" kartıyla
       // görünür: yoksa üç renkte de "Seç" yazar, hangisinin seçili olduğu anlaşılmaz. Satılmaz; değiştirmek Albüm → Temalar'da.
@@ -4881,11 +4909,10 @@ export class Oyun {
         else if (var_) urunKart('', ornek, TEMA_ADLARI[tm], t('Seç'), null, () => this.temaSec(tm, yenile));
         else
           urunKart('', ornek, TEMA_ADLARI[tm], '', TEMA_FIYATI, k.para >= TEMA_FIYATI
-            ? () => {
-                if (!paraHarca(TEMA_FIYATI)) return;
+            ? sor(ornek, TEMA_ADLARI[tm], t('Menülerin ve oyun ekranının rengi değişir; oyun aynı kalır.'), TEMA_FIYATI, t('{0} altınla al', TEMA_FIYATI), () => {
                 k.temalar.push(tm);
                 this.temaSec(tm, alindi);
-              }
+              })
             : null);
       }
     } else if (sekme === 'kostum') {
@@ -4899,11 +4926,10 @@ export class Oyun {
         else if (var_) urunKart('', g, KOSTUM_ADLARI[ks], t('Seç'), null, () => this.kostumSec(ks, yenile));
         else
           urunKart('', g, KOSTUM_ADLARI[ks], '', KOSTUM_FIYATI, k.para >= KOSTUM_FIYATI
-            ? () => {
-                if (!paraHarca(KOSTUM_FIYATI)) return;
+            ? sor(g, KOSTUM_ADLARI[ks], t('Tezgâhtaki dondurmacının kıyafeti değişir; oyun aynı kalır.'), KOSTUM_FIYATI, t('{0} altınla al', KOSTUM_FIYATI), () => {
                 k.kostumler.push(ks);
                 this.kostumSec(ks, alindi);
-              }
+              })
             : null);
       }
     } else if (sekme === 'yardim') {
@@ -4912,13 +4938,15 @@ export class Oyun {
         const g = document.createElement('div');
         g.className = 'yardim-buyuk magaza-yardim';
         g.innerHTML = YARDIMCI_SVG[y] + `<span class="yardim-adet">${yardimciAdet(y)}</span>`;
+        const simge = document.createElement('div');
+        simge.className = 'yardim-buyuk';
+        simge.innerHTML = YARDIMCI_SVG[y];
         urunKart('', g, YARDIMCI_ADLARI[y], '', fiyat, k.para >= fiyat
-          ? () => {
-              if (!paraHarca(fiyat)) return;
+          ? sor(simge, YARDIMCI_ADLARI[y], YARDIMCI_NOTLARI[y], fiyat, t('{0} altınla 1 tane al', fiyat), () => {
               yardimciEkle(y);
               if (y === 'hiz') this.hizYazisi();
               alindi();
-            }
+            })
           : null);
       }
       const kalp = document.createElement('div');
@@ -4927,11 +4955,10 @@ export class Oyun {
       const canSayi = canDurumu().can;
       const alinir = k.para >= CAN_FIYATI && canSayi < HEDIYE_CAN_EN_COK;
       urunKart('', kalp, t('+1 can'), '', CAN_FIYATI, alinir
-        ? () => {
-            if (!paraHarca(CAN_FIYATI)) return;
+        ? sor(kalp, t('+1 can'), t('Canına hemen 1 can eklenir.'), CAN_FIYATI, t('{0} altınla 1 tane al', CAN_FIYATI), () => {
             canEkle(1);
             alindi();
-          }
+          })
         : null);
     }
     kutu.append(sekmeSira, izgara);

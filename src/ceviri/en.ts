@@ -242,6 +242,18 @@ export const EN: Record<string, string> = {
   '{0} altınla 1 tane al': 'Buy 1 for {0} coins',
   'Bozulma: bantta kimsenin almadığı top, bant iki tur dönünce erir ve gider. Mola\'dan ya da Ayarlar\'dan değiştirebilirsin; "Yok" seçilirse hiç erimez.': 'Spoiling: a scoop nobody takes melts away after the belt turns twice. You can change it in Break or in Settings; with "Off" it never melts.',
   '+5 hamle': '+5 moves',
+  // Almadan önceki soru (Mağaza; 1 Ocak 2027; aday)
+  "Menülerin ve oyun ekranının rengi değişir; oyun aynı kalır.": "Changes the colors of the menus and the game screen; the game stays the same.",
+  "Tezgâhtaki dondurmacının kıyafeti değişir; oyun aynı kalır.": "Changes what the ice cream seller wears; the game stays the same.",
+  "Canına hemen 1 can eklenir.": "Adds 1 life right away.",
+  "Banttaki toplar kalkar; sonra sütunlardan yeniden gelir.": "Clears the scoops off the belt; they come back later from the columns.",
+  "Sütunlardaki topların yerleri karışır.": "Shuffles the scoops in the columns.",
+  "Müşterilerin sabrı {0} saniye durur.": "Pauses the customers' patience for {0} seconds.",
+  "O bölümde bantta {0} yer daha açılır.": "Opens {0} more belt slots for that level.",
+  "O bölümde 1 sütun daha açılır.": "Opens 1 more column for that level.",
+  "Hamlen bitince {0} hamle daha verir.": "Gives you {0} more moves when you run out.",
+  "Oyun iki kat hızlı akar. Bir tanesi {0} dakika sürer; Mola'da süre durur.": "The game runs twice as fast. One lasts {0} minutes; the timer stops during a Break.",
+  "{0} altınla al": "Buy for {0} coins",
   // Temalar
   'Dükkân': 'Classic',
   'Gece': 'Night',

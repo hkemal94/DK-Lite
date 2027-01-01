@@ -3905,8 +3905,13 @@ button.gunluk-serit { cursor: pointer; }
 }
 /* Mola'da Bozulma: üst şeritten buraya geldi. */
 .mola-bozulma { width: 100%; }
-/* 2× hız kalmayınca açılan soru: para hapı ortada, kendi eninde. */
-#hiz-al .para-gosterge { align-self: center; width: auto; }
+/* Altınla alma sorusu (2× hız, Mağaza): para hapı ve resim ortada, kendi eninde. */
+.al-sor .para-gosterge { align-self: center; width: auto; }
+.al-sor .soru-kagit > .tema-ornek, .al-sor .soru-kagit > .kostum-ornek, .al-sor .soru-kagit > .magaza-kalp { align-self: center; flex: none; }
+.al-sor .soru-kagit > .tema-ornek { width: 92px; height: 92px; }
+.al-sor .soru-kagit > .kostum-ornek { height: 110px; }
+/* Kısa telefonda iki satırlık kostüm adı ve büyük yazıyla da Vazgeç ekranda kalsın. */
+@media (max-height: 600px) { .al-sor .soru-kagit > .kostum-ornek { height: 64px; } }
 /* Büyük yazıda Portekizce "Após 2 voltas" dar telefonda sığsın. */
 @media (max-width: 400px) { .yazi-buyuk .mola-bozulma .ayar-secenek { font-size: 12.5px; } }
 /* En dar telefon: günlük bölümün tarihi ("30 de dezembro") Bozulma seçenekleri ve üç yıldız afişi sığsın. */
