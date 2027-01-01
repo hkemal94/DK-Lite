@@ -63,9 +63,11 @@ export async function reklamiKapat(e) {
     testReklami ||= !!bul(s, 'testYazisi');
     const ok = testReklami && e.acik() && bul(s, 'sonrakiOku');
     if (!ok) return false;
-    e.kanit(`parca-${parca}`);
-    console.log(`iki parçalı reklam: "Next Ad" okuna basıldı (${ok.x}, ${ok.y})`);
+    // Önce basılır, görüntü sonra alınır: görüntü almak bir iki saniye sürer, o arada reklam ikinci parçaya kendiliğinden geçerse
+    // dokunuş ok yerine aynı köşedeki kapatma düğmesine gider, reklam ödülsüz kapanır (1 Ocak 2027, Android 13 denemesi).
     e.dokun(ok.x, ok.y);
+    console.log(`iki parçalı reklam: "Next Ad" okuna basıldı (${ok.x}, ${ok.y})`);
+    e.kanit(`parca-${parca}`);
     await e.bekle(2);
     return true;
   };
