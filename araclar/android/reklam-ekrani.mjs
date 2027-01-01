@@ -54,17 +54,23 @@ export function bul(serit, ad) {
 
 // Reklam kapanana kadar: sıradaki parçaya geçer, ödül kazanılınca kapatır. Dönen: kapandı mı. Ödülün geldiğine burada bakılmaz;
 // oyunun sayacından ayrıca okunur (reklam-akisi.mjs).
-// e: { acik, serit, agac, dokun, geri, bekle, kanit } (denetimde taklidi verilir).
+// e: { acik, serit, bitenParca, agac, dokun, geri, bekle, kanit } (denetimde taklidi verilir). `bitenParca`: reklam açıldığından beri
+// sonuna kadar oynayan parça sayısı (telefonun günlüğünden).
 export async function reklamiKapat(e) {
-  let testReklami = false, parca = 1;
-  // "Test Ad" görülmeden reklam ekranında hiçbir yere dokunulmaz. Ok görülür görülmez basılır (ağaç okumak saniyeler sürer).
+  let testReklami = false, parca = 1, gecilen = 0;
+  // "Test Ad" görülmeden reklam ekranında hiçbir yere dokunulmaz. Ok, parça bitmeden de ekranda
+  // durur; bitmeden basılırsa Google reklamı ödülsüz kapatır (1 Ocak 2027, Android 13 ve 15). Parçanın bitmesi, sonra da ikinci parçanın
+  // kendiliğinden başlaması için kısa süre beklenir; ok hâlâ duruyorsa basılır. Bitti haberi gelmezse en çok 60 sn.
   const sonrakiParca = async () => {
     const s = e.serit();
     testReklami ||= !!bul(s, 'testYazisi');
-    const ok = testReklami && e.acik() && bul(s, 'sonrakiOku');
+    if (!testReklami || !e.acik() || !bul(s, 'sonrakiOku')) return false;
+    for (let sn = 0; sn < 60 && e.acik() && e.bitenParca() <= gecilen; sn += 2) await e.bekle(2);
+    await e.bekle(4);
+    gecilen = e.bitenParca();
+    const ok = e.acik() && bul(e.serit(), 'sonrakiOku');
     if (!ok) return false;
-    // Önce basılır, görüntü sonra alınır: görüntü almak bir iki saniye sürer, o arada reklam ikinci parçaya kendiliğinden geçerse
-    // dokunuş ok yerine aynı köşedeki kapatma düğmesine gider, reklam ödülsüz kapanır (1 Ocak 2027, Android 13 denemesi).
+    // Önce basılır, görüntü sonra alınır: araya saniyeler girmesin.
     e.dokun(ok.x, ok.y);
     console.log(`iki parçalı reklam: "Next Ad" okuna basıldı (${ok.x}, ${ok.y})`);
     e.kanit(`parca-${parca}`);

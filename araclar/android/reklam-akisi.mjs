@@ -130,6 +130,8 @@ export default async function reklamAkisi(d, { ucak, satir = () => {} }) {
 
   // Reklam açıldıktan sonra: görüntüsünü alır, kapanana kadar bekler.
   const reklamiBitir = async (ad) => {
+    const bitenSayisi = () => (d.gunlukBak().match(/label=instream_ad_complete/g) ?? []).length;
+    const bitenOnce = bitenSayisi();
     let acildi = false;
     for (let i = 0; i < 30 && !(acildi = reklamEkrani()); i++) await bekle(0.5);
     if (!acildi) throw new Error(`${ad}: reklam ekranı açılmadı`);
@@ -142,6 +144,7 @@ export default async function reklamAkisi(d, { ucak, satir = () => {} }) {
     const kapandi = await reklamiKapat({
       acik: reklamEkrani,
       serit: () => griSerit(d.hamGoruntu()),
+      bitenParca: () => bitenSayisi() - bitenOnce,
       agac: d.ekranAgaci,
       dokun: (x, y) => kabuk(`input tap ${x} ${y}`),
       geri: () => kabuk('input keyevent 4'),
