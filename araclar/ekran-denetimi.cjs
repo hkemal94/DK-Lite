@@ -569,6 +569,9 @@ function olc() {
       }
     }
   }
+  // Tezgâhtaki dükkân resmi ezilmesin (31 Aralık 2026): resmin oranı 799 x 441.
+  const sahne = document.querySelector('.bar-sahne');
+  if (sahne && sahne.offsetHeight && Math.abs(sahne.offsetWidth / sahne.offsetHeight - 799 / 441) > 0.03) sorunlar.push(`dükkân resmi eziliyor: ${sahne.offsetWidth}x${sahne.offsetHeight}`);
   return [...new Set(sorunlar)];
 }
 

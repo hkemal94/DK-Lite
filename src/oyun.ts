@@ -217,6 +217,7 @@ const ADA_GULEN_RESMI = 'gorseller/ada-gulen.webp';
 // Dükkân sahnesi: arka resim ve Ada'nın önüne gelen tezgâh şeridi (aynı resmin alt %20'si).
 const DUKKAN_ARKA_RESMI = 'gorseller/dukkan/normal.webp';
 const DUKKAN_ON_RESMI = 'gorseller/dukkan/normal-on.webp';
+const DUKKAN_ORANI = 799 / 441; // resmin eni / boyu
 const LIMAN_RESMI = 'gorseller/liman.webp';
 const LIMAN_TAM_RESMI = 'gorseller/liman-tam.webp';
 const ADA_SEVINEN_RESMI = 'gorseller/ada-sevinen.webp';
@@ -735,13 +736,17 @@ export class Oyun {
     bar.className = 'bar';
     // Dükkân sahnesi (2.0.0; Kemal onayladı, 30 Aralık 2026): arkada sahne resmi, ortada Ada, önde tezgâh şeridi.
     // Önceki raflar ve üstlerindeki eşyalar kalktı; hepsi sahne resminin içinde.
-    bar.style.backgroundImage = `url("${DUKKAN_ARKA_RESMI}")`;
+    // Sahne kendi oranında durur; bandın içi alçaksa ezilmez, kırpılır (sabitleriCiz; 31 Aralık 2026).
+    const barSahne = document.createElement('div');
+    barSahne.className = 'bar-sahne';
+    barSahne.style.backgroundImage = `url("${DUKKAN_ARKA_RESMI}")`;
+    bar.appendChild(barSahne);
     this.dondurmaciEl = resim(dondurmaciResmi(), 'dondurmaci');
-    bar.appendChild(this.dondurmaciEl);
+    barSahne.appendChild(this.dondurmaciEl);
     const barTezgah = document.createElement('div');
     barTezgah.className = 'bar-tezgah';
     barTezgah.style.backgroundImage = `url("${DUKKAN_ON_RESMI}")`;
-    bar.appendChild(barTezgah);
+    barSahne.appendChild(barTezgah);
     this.bantEl.appendChild(bar);
 
     for (let i = 0; i < AYNI_ANDA_MUSTERI; i++) {
@@ -2787,6 +2792,19 @@ export class Oyun {
     b.borderRadius = `${disKose}px`;
     // İç alan (bar) bandın iç köşesi kadar yuvarlak: dış köşe eksi bant kalınlığı.
     b.setProperty('--ic-kose', `${Math.max(6, disKose - y.bantKalinlik)}px`);
+
+    // Dükkân sahnesi iç alanı oranını bozmadan doldurur, artanı kırpılır. Önce tavandan ince bir pay (%6), sonra alttan
+    // kesilir; iç alan çok alçaksa Ada'nın yüzü (sahnenin üstten %28'i) ortada kalır.
+    const icEn = y.bantG - y.bantKalinlik;
+    const icBoy = Math.max(0, y.bantY2 - y.bantKalinlik);
+    const sahneEn = Math.max(icEn, icBoy * DUKKAN_ORANI);
+    const sahneBoy = sahneEn / DUKKAN_ORANI;
+    const kesilen = Math.min(sahneBoy - icBoy, Math.max(sahneBoy * 0.06, sahneBoy * 0.28 - icBoy / 2));
+    b.setProperty('--sahne-en', `${sahneEn}px`);
+    b.setProperty('--sahne-boy', `${sahneBoy}px`);
+    b.setProperty('--sahne-ust', `${-kesilen}px`);
+    // Yüzü bile sığmayacak kadar alçaksa (sahnenin %30'undan az) yalnız dükkân görünür.
+    this.dondurmaciEl.classList.toggle('gizli', icBoy < sahneBoy * 0.3);
 
     // Tezgâhın önü bandın alt düz kısmının altında (arka plan bütün sayfaya yayılır, CSS).
     const onu = this.onuEl.style;

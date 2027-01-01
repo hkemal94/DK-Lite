@@ -3707,10 +3707,12 @@ button.gunluk-serit { cursor: pointer; }
 .odul-ortu.m2-odul .odul-tamam:active { transform: translateY(3px); box-shadow: 0 3px 0 #4b2380; }
 
 /* ---------- Dükkân sahnesi (2.0.0): arkada sahne resmi, Ada, önde tezgâh şeridi; arada boşluk yok ---------- */
-.bar, #kok[data-tema] .bar, #kok[data-ay-tema] .bar { background-color: #f3dfc2; background-size: 100% 100%; background-position: center; background-repeat: no-repeat; }
+.bar, #kok[data-tema] .bar, #kok[data-ay-tema] .bar { background: #f3dfc2; }
+.bar-sahne { position: absolute; left: 50%; top: var(--sahne-ust, 0); width: var(--sahne-en, 100%); height: var(--sahne-boy, 100%); transform: translateX(-50%); background-size: 100% 100%; background-repeat: no-repeat; }
 .bar::before { display: none; }
 .bar-tezgah { height: 20.4%; z-index: 2; border-top: 0; box-shadow: none; background-color: transparent; background-size: 100% 100%; background-position: center bottom; background-repeat: no-repeat; }
 .bar .dondurmaci { bottom: 9%; height: 80%; z-index: 1; filter: none; }
+.bar .dondurmaci.gizli { display: none; }
 
 /* ---------- Renkler (2.0.0; Kemal, 30 Aralık 2026): Krem, Mor, Koyu mor ----------
    Mağazada satılan üç renk (src/veri/oyun-ayarlari.json → magaza.temalar). Renk, menülerin "--m-" değişkenlerini ve oyun
