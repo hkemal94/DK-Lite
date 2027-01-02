@@ -63,8 +63,9 @@ Sırayla `{ "urun": id, "bolum": n }`. Ürün, `bolum` ilk kez kazanılınca aç
 (30 bölümlük dilim bitince; adı lokasyon kartından kaldı, kart kalktı, para sürer: Kemal, 30 Aralık 2026). Hepsi onaylı (Kemal, 7 Aralık 2026).
 
 ### `magaza`
-- `yardimciFiyati`, `canFiyati`, `temaFiyati`, `kostumFiyati`: pozitif tam sayı.
-- `temalar`: `{ id, ad }`; ilki başta açık. **Yeni tema** için oyunun stil dosyasında o temanın görünüşü
+- `yardimciFiyati`, `hizFiyati` (2× hız), `canFiyati`, `temaFiyati`, `kostumFiyati`: pozitif tam sayı.
+- `eskiTemalar` (2.0.0): 1.0.x'in temaları `{ id, ad }`. Satılmaz; sahibi Albüm → Temalar'dan seçer. Listeden tema silinmez (sahibinin kaydından düşer; denetim durdurur).
+- `temalar` (2.0.0'da renkler: Krem, Mor, Koyu mor): `{ id, ad }`; ilki başta açık. **Yeni tema** için oyunun stil dosyasında o temanın görünüşü
   gerekir (`#kok[data-tema="<id>"]`); panel yalnız ad ve sırayı değiştirebilir, yeni temayı ekip ekler.
 - `kostumler`: `{ id, ad }`; ilki başta açık (resmi `gorseller/tezgah/dondurmaci.webp`), ötekilerin resmi
   `gorseller/tezgah/dondurmaci-<id>.webp`. Yeni kostüm resmiyle birlikte eklenir.
@@ -160,6 +161,7 @@ temasıyla. Sayılar, renkler ve takvim onaylı (Kemal, 7 Aralık 2026).
   `musteriArtis` (her bölümde günlük bölüme göre kaç fazla müşteri; 1), `para` (her bölüm ilk kez kazanılınca; 20).
 - `gunler`: özel günlerin türü: `{ tur, ad, urun, tema }`. `ad` takvimdeki adı (ekranda; İngilizcesi `src/ceviri/en.ts`, Portekizcesi `src/ceviri/pt.ts`),
   `urun` var olan bir ürün, `tema` `etkinlikTemalari`'ndan.
+- 2.0.0 (Kemal, 30 Aralık 2026): `gunler` ve `etkinlikler`'de yalnız Yılbaşı, Sevgililer Günü, Ramazan Bayramı, Kurban Bayramı (ikisi tek tema) ve Anneler Günü. `etkinlikTemalari`'ndan tema silinmez: kalkan etkinliğin temasını kazanmış oyuncu olabilir.
 - `etkinlikler`: tarih sırasıyla `{ tur, gun: "YYYY-AA-GG", gunSayisi?, once?, sonra?, mevsimlik?, bitis?, not? }`.
   `gun` özel günün (ilk) günü; `gunSayisi` bayram gibi birkaç günlükse; `once` / `sonra` varsayılanın yerine.
   `mevsimlik: true` künyedeki günü yazmayan ada dönemi: `gun`'den `bitis`'e kadar bütün dönem. Çakışma: belli günlü

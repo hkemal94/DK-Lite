@@ -19,7 +19,7 @@ const kayit = (adet = 0) => ({
   'dk-lite-ogretici': '1',
   'dk-lite-kayit': JSON.stringify({ acik: 5, yildizlar: [3, 3, 3, 3] }),
   'dk-lite-yardim': JSON.stringify({
-    adet: { 'bant-bosalt': adet, karistir: adet, 'sabir-durdur': adet, 'fazla-bant': adet, 'ek-sutun': adet, 'ek-hamle': adet },
+    adet: { 'bant-bosalt': adet, karistir: adet, 'sabir-durdur': adet, 'fazla-bant': adet, 'ek-sutun': adet, 'ek-hamle': adet, hiz: adet },
     seri: 0, gunlukSira: 2, gunlukTarih: bugun,
   }),
 });
@@ -363,10 +363,12 @@ function taklit({ kayit, secenek }) {
         const sigar = () => p.evaluate((id) => {
           const d = document.getElementById(id);
           if (!d) return null;
-          const kutu = d.closest('.odul-kutu').getBoundingClientRect();
-          const tasan = [...d.closest('.odul-kutu').querySelectorAll('.dugme, .pencere-baslik')].some((e) => {
+          // 2.0.0: Mağaza Sayfa kalıbında (.m2-sayfa-kutu), ödül düğmesi büyük düğme (.m2-buyuk); öbür üçü Kâğıt kalıbında (.m2-kagit).
+          const kap = d.closest('.odul-kutu, .m2-sayfa-kutu, .m2-kagit');
+          const kutu = kap.getBoundingClientRect();
+          const tasan = [...kap.querySelectorAll('.dugme, .m2-buyuk, .m2-yazi-dugme, .pencere-baslik, .m2-sayfa-baslik, .m2-kagit-baslik')].some((e) => {
             const r = e.getBoundingClientRect();
-            return e.scrollWidth > e.clientWidth + 1 || r.left < Math.min(kutu.left, 0) - 1 || r.right > innerWidth + 1 || (e.classList.contains('dugme') && (r.left < kutu.left || r.right > kutu.right));
+            return e.scrollWidth > e.clientWidth + 1 || r.left < Math.min(kutu.left, 0) - 1 || r.right > innerWidth + 1 || ((e.classList.contains('dugme') || e.classList.contains('m2-buyuk')) && (r.left < kutu.left || r.right > kutu.right));
           });
           return { yazi: d.innerText, tasan };
         }, id);
@@ -385,6 +387,14 @@ function taklit({ kayit, secenek }) {
         }
         await p.context().close();
       }
+    }
+    // 3d. Ayarlar'daki "Web'de iPhone (Safari) titreşimi desteklemez." notu yalnız web'de; Android paketinde çıkmaz (2.0.0).
+    for (const web of [false, true]) {
+      const p = await ac({ web });
+      await dokun(p, '#ayarlar-ac', 500);
+      const yazi = await p.locator('.ayarlar').innerText();
+      bekle(yazi.includes('Titreşim') && yazi.includes('Safari') === web, web ? "web'de Safari titreşim notu yok" : 'Android paketinde Safari titreşim notu görünüyor');
+      await p.context().close();
     }
     // 3f. DÖRT reklam yerinin her biri (30 Aralık 2026): ödül tam bir kez (düğmeye art arda iki kez basılsa da), yarıda kapanınca
     // ve eklenti göstermeyi reddedince ödül yok, günün sayacı artmaz; reddedilince düğme "Reklam şu an yok." yazar, yerine hemen
@@ -459,7 +469,7 @@ function taklit({ kayit, secenek }) {
       const yazilar = [await p.locator('#para-reklam').innerText()];
       await p.evaluate(() => { document.querySelector('#magaza').remove(); window.dkLite.canYokGoster(); });
       yazilar.push(await p.locator('#can-reklam').innerText());
-      bekle(yazilar.map((y) => y.trim()).join('|') === '+25|+1 can', `web'de ödül yazıları değişti: ${yazilar.join('|')}`);
+      bekle(yazilar.map((y) => y.trim()).join('|') === '+25 altın|+1 can', `web'de ödül yazıları değişti: ${yazilar.join('|')}`);
       await p.context().close();
     }
     {
@@ -480,7 +490,7 @@ function taklit({ kayit, secenek }) {
       const p = await ac({ web: true });
       const enUst = await p.evaluate(() => new Promise((bitti) => {
         window.dkLite.albumAc();
-        const b = document.querySelector('.album-kutu > .pencere-baslik');
+        const b = document.querySelector('.album-kutu .m2-sayfa-baslik');
         let en = 99;
         const son = performance.now() + 600;
         const bak = () => { en = Math.min(en, b.getBoundingClientRect().top); performance.now() < son ? requestAnimationFrame(bak) : bitti(en); };

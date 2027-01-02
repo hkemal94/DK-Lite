@@ -22,8 +22,9 @@ ham.writeUInt32LE(260, 4);
 SERIT['iki-parcali-16'].veri.forEach((v, i) => ham.fill(v, 16 + i * 4, 19 + i * 4));
 bak('ham görüntüde ok görülmedi', bul(griSerit(ham, 260), 'sonrakiOku'));
 
+// `parcaSuresi`: ok birinci parça bitmeden görünür; parça bitmeden basılırsa reklam ödülsüz kapanır (1 Ocak 2027).
 // Akış: 28 Aralık'ın taklidi. İkinci parça kendiliğinden başlamaz, ağaç hep boş, birinci parçada geri tuşu işe yaramaz.
-async function dene({ gorur = true, test = true, kendiliginden = Infinity, okCalisir = true, odulSuresi = 25 }) {
+async function dene({ gorur = true, test = true, kendiliginden = Infinity, okCalisir = true, odulSuresi = 25, parcaSuresi = 16, haber = true }) {
   let an = 0, parca = 1, basladi = 0, acik = true, odul = false;
   const dokunuslar = [];
   const ilerle = (sn) => {
@@ -34,10 +35,12 @@ async function dene({ gorur = true, test = true, kendiliginden = Infinity, okCal
   const kapandi = await reklamiKapat({
     acik: () => acik,
     serit: () => (test ? ekran() : { en: 1080, veri: Buffer.concat([Buffer.alloc(1080 * 60), ekran().veri.subarray(1080 * 60)]) }), // "Test Ad" silinmiş
+    bitenParca: () => (haber && an >= Math.min(parcaSuresi, kendiliginden) ? 1 : 0),
     agac: () => (ilerle(3), ''),
     dokun: (x, y) => {
       dokunuslar.push([x, y]);
-      if (parca === 1 && okCalisir && x > 1008 && x < 1073 && y > 162 && y < 231) [parca, basladi] = [2, an];
+      if (parca === 1 && an < parcaSuresi) acik = false;
+      else if (parca === 1 && okCalisir && x > 1008 && x < 1073 && y > 162 && y < 231) [parca, basladi] = [2, an];
     },
     geri: () => {
       if (parca === 1) return;
@@ -57,6 +60,9 @@ const beklenen = async (ad, ayar, sonuc) => {
   bak(`${ad}: ${JSON.stringify(s)}`, JSON.stringify(s) === JSON.stringify(sonuc));
 };
 await beklenen('ikinci parça kendiliğinden başlamıyor', {}, { kapandi: true, odul: true, dokunus: 1 });
+await beklenen('ok parça bitmeden görünüyor', { parcaSuresi: 30 }, { kapandi: true, odul: true, dokunus: 1 });
+await beklenen('ok beklenirken ikinci parça kendiliğinden başlıyor', { parcaSuresi: 30, kendiliginden: 30 }, { kapandi: true, odul: true, dokunus: 0 });
+await beklenen('parçanın bittiği haberi gelmiyor', { parcaSuresi: 30, haber: false }, { kapandi: true, odul: true, dokunus: 1 });
 await beklenen('ok tanınmıyor (28 Aralık’taki hâl)', { gorur: false }, { kapandi: false, odul: false, dokunus: 0 });
 await beklenen('ikinci parça kendiliğinden başlıyor', { kendiliginden: 9 }, { kapandi: true, odul: true, dokunus: 0 });
 await beklenen('"Test Ad" yazmıyor: dokunulmaz', { test: false }, { kapandi: false, odul: false, dokunus: 0 });

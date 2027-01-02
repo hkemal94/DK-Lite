@@ -82,7 +82,7 @@ const p = a.para ?? {};
 for (const k of ['yildiz', 'gunluk', 'gunluk7', 'kart']) if (!tamSayi(p[k]) || p[k] < 0) sorun(`para.${k}`, '0 ya da pozitif tam sayı olmalı');
 if (!Array.isArray(p.sandik) || p.sandik.length !== 2 || !(p.sandik[0] <= p.sandik[1])) sorun('para.sandik', '[en az, en çok] olmalı');
 const m = a.magaza ?? {};
-for (const k of ['yardimciFiyati', 'canFiyati', 'temaFiyati', 'kostumFiyati']) if (!pozitif(m[k])) sorun(`magaza.${k}`, 'pozitif tam sayı olmalı');
+for (const k of ['yardimciFiyati', 'hizFiyati', 'canFiyati', 'temaFiyati', 'kostumFiyati']) if (!pozitif(m[k])) sorun(`magaza.${k}`, 'pozitif tam sayı olmalı');
 const tekId = (liste, yer) => {
   const g = new Set();
   (liste ?? []).forEach((x, i) => {
@@ -103,8 +103,17 @@ if (!pozitif(rk.para?.miktar)) sorun('reklam.para.miktar', 'pozitif tam sayı ol
 if (!pozitif(rk.ekHamle?.bolumdeEnCok)) sorun('reklam.ekHamle.bolumdeEnCok', 'pozitif tam sayı olmalı');
 tekId(m.temalar, 'magaza.temalar');
 tekId(m.kostumler, 'magaza.kostumler');
-(m.temalar ?? []).slice(1).forEach((x) => {
-  if (!css.includes(`data-tema="${x.id}"`)) sorun(`magaza.temalar (${x.id})`, 'bu temanın görünüşü stil.css\'te yok (yeni tema için ekipten CSS gerekir)');
+(m.temalar ?? []).forEach((x) => {
+  if (!css.includes(`data-tema="${x.id}"`)) sorun(`magaza.temalar (${x.id})`, 'bu rengin görünüşü stil.css\'te yok (yeni renk için ekipten CSS gerekir)');
+});
+// Eski temalar (2.0.0): satılmaz ama sahibinde durur; listeden silinirse sahibinin teması kayıttan düşer.
+tekId(m.eskiTemalar, 'magaza.eskiTemalar');
+for (const id of ['mor', 'gece', 'sonbahar', 'deniz', 'pamuk-seker', 'kis']) {
+  if (!(m.eskiTemalar ?? []).some((x) => x.id === id)) sorun('magaza.eskiTemalar', `"${id}" silinemez: 1.0.x oyuncusunun kaydında olabilir`);
+}
+(m.eskiTemalar ?? []).forEach((x) => {
+  if ((m.temalar ?? []).some((y) => y.id === x.id)) sorun(`magaza.eskiTemalar (${x.id})`, 'kimlik satılan renklerle çakışmamalı');
+  if (!css.includes(`data-tema="${x.id}"`)) sorun(`magaza.eskiTemalar (${x.id})`, 'bu temanın görünüşü stil.css\'te yok');
 });
 (m.kostumler ?? []).forEach((x, i) => {
   const resim = i === 0 ? 'gorseller/tezgah/dondurmaci.webp' : `gorseller/tezgah/dondurmaci-${x.id}.webp`;
@@ -296,12 +305,17 @@ const temaIdleri = new Set();
 (tk.etkinlikTemalari ?? []).forEach((x, i) => {
   const yer = `takvim.etkinlikTemalari[${i}]`;
   if (typeof x.id !== 'string' || !/^etk-[a-z0-9-]+$/.test(x.id)) sorun(`${yer}.id`, '"etk-" ile başlayan küçük harfli kimlik olmalı');
-  if (temaIdleri.has(x.id) || (m.temalar ?? []).some((y) => y.id === x.id)) sorun(`${yer}.id`, 'kimlik tek olmalı (mağaza temalarıyla da çakışmasın)');
+  if (temaIdleri.has(x.id) || [...(m.temalar ?? []), ...(m.eskiTemalar ?? [])].some((y) => y.id === x.id)) sorun(`${yer}.id`, 'kimlik tek olmalı (mağaza temalarıyla da çakışmasın)');
   temaIdleri.add(x.id);
   if (typeof x.ad !== 'string' || !x.ad.trim()) sorun(`${yer}.ad`, 'boş olamaz');
   if (!SUSLER.includes(x.sus)) sorun(`${yer}.sus`, `yalnız ${SUSLER.join(', ')}`);
   renkler(x.renk, yer);
 });
+// Kalkan etkinliklerin temaları (2.0.0): kazanmış olanın kaydında durur, listeden silinemez.
+for (const tur of ['yilbasi', 'sevgililer-gunu', 'kadinlar-gunu', 'ramazan-bayrami', 'cocuk-bayrami', 'emek-gunu', 'hidirellez', 'anneler-gunu', 'dirlik-kulup-gunu', 'genclik-bayrami', 'kurban-bayrami', 'babalar-gunu',
+  'deniz-senligi', 'zafer-bayrami', 'bag-bozumu', 'cumhuriyet-bayrami', 'zeytin-hasadi', 'ogretmenler-gunu', 'surek-gelenegi']) {
+  if (!temaIdleri.has(`etk-${tur}`)) sorun('takvim.etkinlikTemalari', `"etk-${tur}" silinemez: 1.0.x oyuncusu kazanmış olabilir`);
+}
 const turler = new Set();
 (tk.gunler ?? []).forEach((x, i) => {
   const yer = `takvim.gunler[${i}]`;

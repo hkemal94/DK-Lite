@@ -68,7 +68,8 @@ async function acilis(ad, sn) {
       agac = d.ekranAgaci();
     } else if (pencere) d.sorun(ad.startsWith('1') ? '"Consent"e basıldı ama Avrupa izni penceresi kapanmadı' : 'Avrupa izni penceresi yeniden çıktı: ilk açılışta verilen cevap hatırlanmıyor');
     d.yaz(`${ad}.xml`, agac);
-    eksik = AYAR.girisYazilari.filter((y) => !agac.includes(`text="${y}"`));
+    // Yazı tam olarak ya da iki satırlı düğmenin ilk satırı olarak (ardından boşluk ya da satır sonu) geçmeli.
+    eksik = AYAR.girisYazilari.filter((y) => ![`text="${y}"`, `text="${y} `, `text="${y}&#10;`, `text="${y}\n`].some((x) => agac.includes(x)));
     if (eksik.length) await bekle(5);
   }
   d.goruntu(ad);
@@ -95,6 +96,17 @@ if (!d.hatalar.length) {
   console.log(`geri tuşu: ${kac} kısa açılışın ${olu} tanesinde çalışmadı`);
   if (olu) d.sorun(`telefonun geri tuşu ${kac} açılışın ${olu} tanesinde çalışmadı`);
   ozet.push([`geri tuşu, ${kac} kısa açılış`, olu ? `HATA (${olu} açılışta çalışmadı)` : 'temiz']);
+}
+
+// Telefonun çizdiği açılış ekranının görüntüsü (logo ve altında "Düzada Games"; 31 Aralık 2026). Yalnız kanıt: sonucu değiştirmez,
+// ekran birkaç yüz milisaniye durduğu için arka arkaya dört kare alınır.
+try {
+  kabuk(`am force-stop ${AYAR.uygulama}`);
+  await bekle(2);
+  kabuk(`am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n ${AYAR.uygulama}/${AYAR.etkinlik}; for i in 1 2 3 4; do screencap /data/local/tmp/ac$i.raw; done; for i in 1 2 3 4; do gzip -f /data/local/tmp/ac$i.raw; done`);
+  for (const i of [1, 2, 3, 4]) adb('pull', `/data/local/tmp/ac${i}.raw.gz`, `${process.argv[2] ?? 'cikti'}/acilis-ekrani-${i}.raw.gz`);
+} catch (e) {
+  console.log(`açılış ekranının görüntüsü alınamadı: ${e.message}`);
 }
 
 let reklamYok = false;

@@ -32,6 +32,8 @@ const DILLER = process.env.DIL ? process.env.DIL.split(',') : ['tr', 'en', 'pt']
 const BOYUTLAR = [
   { ad: '360x640', width: 360, height: 640 },
   { ad: '390x844', width: 390, height: 844 },
+  { ad: '320x568', width: 320, height: 568, istenince: true }, // en küçük telefon (2.0.0 ekran düzeni); yalnız BOYUT='320x568' ile
+  { ad: '430x932', width: 430, height: 932, istenince: true }, // büyük telefon (2.0.0 ekran düzeni); yalnız BOYUT='430x932' ile
   { ad: '412x915', width: 412, height: 915, istenince: true }, // uzun Android telefonu (23 Aralık 2026); yalnız BOYUT='412x915' ile
   { ad: '800x1280', width: 800, height: 1280, istenince: true }, // tablet (24 Aralık 2026; tasarım belgesi 1.23); yalnız BOYUT='800x1280' ile
 ].filter((b) => (process.env.BOYUT ? b.ad === process.env.BOYUT : !b.istenince));
@@ -128,9 +130,9 @@ const DURUMLAR = [
   ['nasil-ilk-acilis', yeniOyuncu(), null, 600],
   ['nasil-ilk-acilis-buyuk', { ...yeniOyuncu(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, null, 600],
   ['nasil-ilk-acilis-kapat', yeniOyuncu(), "document.querySelector('#nasil-tamam').click()", 500],
-  ['nasil-duraklatma', kayitKur(), "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-nasil').click()", 900],
-  ['nasil-duraklatma-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-nasil').click()", 900],
-  ['nasil-duraklatma-kapat', kayitKur(), "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-nasil').click(); document.querySelector('#ayarlar-kapat').click()", 900],
+  ['nasil-duraklatma', kayitKur(), "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-ayarlar').click(); document.querySelector('#ayarlar-nasil').click()", 900],
+  ['nasil-duraklatma-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-ayarlar').click(); document.querySelector('#ayarlar-nasil').click()", 900],
+  ['nasil-duraklatma-kapat', kayitKur(), "o.bolumBaslat(1); o.duraklat(); document.querySelector('#menu-ayarlar').click(); document.querySelector('#ayarlar-nasil').click(); document.querySelector('#ayarlar-kapat').click()", 900],
   ['duraklat-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.bolumBaslat(1); o.duraklat()', 900],
   ['album', kayitKur({ acik: 25 }), 'o.albumAc()', 500],
   ['bolumler-liman', kayitKur({ acik: 31, yildiz: 2, kadar: 30 }), "o.listeAc('giris')", 600],
@@ -220,6 +222,10 @@ const DURUMLAR = [
   // Giden müşteri sayacı ve kuralı (Kemal, 16 Aralık 2026; tasarım belgesi 0.95): sayaç 0/3, 2/3, Büyük yazıda;
   // giden müşteri yüzünden yıldızı 0'a inen bölümün fişi ("Yıldız kalmadı") ve 1 giden ile kazanılan bölümün fişi.
   ['oyun-giden-0', kayitKur(), 'o.bolumBaslat(4)', 1500],
+  // 2.00 (31 Aralık 2026): üst sıra tek satır; 2× sayılı, süresi düğmede, bitince soru.
+  ['oyun-616-hiz-giden', kayitKur({ acik: 616, kadar: 615 }), "o.bolumBaslat(616); document.querySelector('#tanitim .odul-tamam')?.click(); setTimeout(() => { o.kacan = 1; o.sayaclariCiz(); document.querySelector('#hiz').click(); }, 200)", 1500],
+  ['oyun-1200-hiz-giden-buyuk', { ...kayitKur({ acik: 1200, kadar: 1199 }), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.bolumBaslat(1200); document.querySelector('#tanitim .odul-tamam')?.click(); setTimeout(() => { o.kacan = 2; o.sayaclariCiz(); document.querySelector('#hiz').click(); }, 200)", 1500],
+  ['oyun-hiz-sor', kayitKur(), "o.bolumBaslat(4); setTimeout(() => { document.querySelector('#hiz').click(); o.hizKalan = 0; o.hizli = false; document.querySelector('#hiz').click(); }, 200)", 1500],
   ['oyun-giden-2', kayitKur(), 'o.bolumBaslat(4); setTimeout(() => { o.kacan = 2; o.sayaclariCiz(); }, 200)', 1500],
   ['oyun-giden-2-buyuk', { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, 'o.bolumBaslat(4); setTimeout(() => { o.kacan = 2; o.sayaclariCiz(); }, 200)', 1500],
   ['oyun-571-giden-buyuk', { ...kayitKur({ acik: 571, kadar: 570 }), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.bolumBaslat(571); document.querySelector('#tanitim .odul-tamam')?.click(); setTimeout(() => { o.kacan = 2; o.sayaclariCiz(); }, 200)", 2500],
@@ -242,7 +248,7 @@ const DURUMLAR = [
   ['sonuc-uc-yildiz-buyuk', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.bolumBaslat(4); o.hamle = o.bolum.hedefHamle + 4; o.bosaTop = Math.round(o.hamle * 0.35); o.puan = o.enYuksekPuan() - 10; o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   ['sonuc-uc-yildiz-tam-buyuk', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.bolumBaslat(4); o.hamle = o.bolum.hedefHamle - 2; o.bosaTop = 3; o.puan = o.enYuksekPuan(); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   ['sonuc-uc-yildiz-sonsuz-buyuk', { ...kayitKur({ acik: SON, kadar: SON }), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }, "o.sonsuzBaslat(); o.hamle = 120; o.bosaTop = 20; o.puan = o.enYuksekPuan(); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
-  ['sonuc-uc-yildiz-etkinlik-buyuk', tarihli('2026-12-10', { 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }), "o.etkinlikBaslat(1); o.hamle = 30; o.bosaTop = 4; o.kacan = 1; o.puan = o.enYuksekPuan(); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
+  ['sonuc-uc-yildiz-etkinlik-buyuk', tarihli('2026-12-30', { 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }), "o.etkinlikBaslat(1); o.hamle = 30; o.bosaTop = 4; o.kacan = 1; o.puan = o.enYuksekPuan(); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   ['sonuc-600-kazandi', kayitKur({ acik: 600, kadar: 599 }), "o.bolumBaslat(600); o.bitir('kazandin')", 2500],
   // 1200 bölüm (Kemal, 30 Aralık 2026; tasarım belgesi 1.28): 601'in sayfası (20 rengin ikinci turu), son sayfa, son bölüm
   // ve bitişi ("Bütün bölümler bitti"; Sürekli Mod bundan sonra açılır). SON ayar dosyasından.
@@ -281,6 +287,23 @@ const DURUMLAR = [
   ['geri-cikis-sorusu', kayitKur(), 'o.cikisSor()', 600],
   ['sonuc-kazandi', kayitKur({ seri: 2 }), "o.bolumBaslat(4); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   ['sonuc-kaybetti', kayitKur(), "o.bolumBaslat(4); o.bitir('kacti')", 1800],
+  // 2.0.0 ekran düzeni (tasarım belgesi 2.00): Kaybettin sahnesi (ödül pencereleri kapalı) ve Ayrıntı kâğıdı;
+  // Mola'dan "Baştan mı?" sorusu (seri varken, sınırsız canda); ana ekrandan Günlük, ödül şeridi alınmış ve bekliyor.
+  ...['', '-buyuk'].flatMap((x) => {
+    const ek = x ? { 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) } : {};
+    const kayip = "o.bolumBaslat(4); o.kacan = 3; o.hamle = 70; o.bosaTop = 9; o.bitir('kacti'); document.querySelectorAll('.odul-ortu').forEach((e) => e.remove())";
+    return [
+      [`kaybettin-sahne${x}`, { ...kayitKur(), ...ek }, kayip, 900],
+      [`kaybettin-ayrinti${x}`, { ...kayitKur(), ...ek }, `${kayip}; document.querySelector('#sonuc-ayrinti').click()`, 900],
+      [`kaybettin-ayrinti-yildizsiz${x}`, { ...kayitKur(), ...ek }, "o.bolumBaslat(4); o.kacan = 1; o.hamle = 999; o.puan = o.enYuksekPuan(); o.bitir('yildizsiz'); document.querySelectorAll('.odul-ortu').forEach((e) => e.remove()); document.querySelector('#sonuc-ayrinti').click()", 900],
+      [`kaybettin-gunluk${x}`, { ...kayitKur(), ...ek }, `o.gunlukBaslat('${bugun()}'); o.bitir('doldu'); document.querySelectorAll('.odul-ortu').forEach((e) => e.remove())`, 900],
+      [`kaybettin-sonsuz-ayrinti${x}`, { ...kayitKur({ acik: SON, kadar: SON }), ...ek }, "o.sonsuzBaslat(); o.bitir('kalmadi'); document.querySelectorAll('.odul-ortu').forEach((e) => e.remove()); document.querySelector('#sonuc-ayrinti').click()", 900],
+      [`bastan-mi${x}`, { ...kayitKur({ seri: 4 }), ...ek }, "o.bolumBaslat(4); o.duraklat(); document.querySelector('#menu-bastan').click()", 900],
+      [`bastan-mi-sinirsiz${x}`, { ...kayitKur(), ...ek, 'dk-lite-can': JSON.stringify({ can: 5, sonDolum: Date.now(), sinirsizBitis: Date.now() + 3600000 }) }, "o.bolumBaslat(4); o.duraklat(); document.querySelector('#menu-bastan').click()", 900],
+      [`gunluk-serit-bekliyor${x}`, { ...kayitKur({ gunlukAlindi: false }), ...ek }, "document.querySelector('#gunluk-kapat').click(); document.querySelector('#giris-gunluk-bolum').click()", 700],
+      [`giris-bekleyen-bolum${x}`, { ...kayitKur(), ...ek }, 'o.bolumBaslat(4); o.geriTusu()', 900],
+    ];
+  }),
   ['sandik', kayitKur({ acik: 10, kadar: 9 }), "o.bolumBaslat(10); o.bitir('kazandin')", 4500],
   // Canlar doluyken (6) sandıktan "+1 can" yerine 1 yardımcı (Kemal, 17 Aralık 2026; tasarım belgesi 0.97). Şans sabit: "+1 can".
   ['sandik-can-dolu', { ...kayitKur({ acik: 10, kadar: 9 }), 'dk-lite-can': JSON.stringify({ can: 6, sonDolum: Date.now(), sinirsizBitis: 0 }) }, "o.bolumBaslat(10); Math.random = () => 0.1; o.bitir('kazandin')", 4500],
@@ -294,7 +317,7 @@ const DURUMLAR = [
   ['can-yok-odul', { ...kayitKur(), 'dk-lite-can': JSON.stringify({ can: 0, sonDolum: Date.now(), sinirsizBitis: 0 }) }, 'o.canYokGoster()', 500],
   ['hamle-bitti-odul', { ...kayitKur({ acik: 12, kadar: 11 }), 'dk-lite-yardim': JSON.stringify({ adet: { 'bant-bosalt': 0, karistir: 1, 'sabir-durdur': 0, 'fazla-bant': 1, 'ek-sutun': 1, 'ek-hamle': 0 }, seri: 0, gunlukSira: 2, gunlukTarih: bugun() }) }, 'o.bolumBaslat(12); o.hamleBittiGoster()', 700],
   ['album-rozet', { ...kayitKur({ acik: 40, kadar: 39 }), 'dk-lite-koleksiyon': JSON.stringify({ para: 640, rozetler: ['ilk-adim', 'seri-5', 'urun-10'] }) }, "o.albumAc('rozet')", 500],
-  ['rozet-bilgi', { ...kayitKur({ acik: 40, kadar: 39 }), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, "o.albumAc('rozet'); document.querySelector('[data-rozet=\"musteri-1000\"]').click()", 600],
+  ['rozet-bilgi', { ...kayitKur({ acik: 40, kadar: 39 }), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, "o.albumAc('rozet'); document.querySelector('[data-rozet=\"musteri-gumus\"]').click()", 600],
   // Pul koleksiyonu (tasarım belgesi 0.49): Albüm → Pullar. Pullar günlük bölümün yıldızlarından gelir (0.55).
   // Koleksiyon Ocak 2027'den başlar (Kemal, 7 Aralık 2026; 1.0): ikincisinde tarih 31 Aralık 2027 ve
   // 2027'nin son çeyreği tam (onaylı dört pul resimli).
@@ -322,20 +345,41 @@ const DURUMLAR = [
   ['pul-odul-buyuk-q2', tarihli('2027-06-30', { 'dk-lite-gunluk-bolum': JSON.stringify([...ayinGunleri(2027, 4), ...ayinGunleri(2027, 5), ...ayinGunleri(2027, 6, '2027-06-30')]) }, kayitKur()), "o.gunlukBaslat('2027-06-30'); o.bitir('kazandin')", 3000],
   ['pul-odul-buyuk-q3', tarihli('2027-09-30', { 'dk-lite-gunluk-bolum': JSON.stringify([...ayinGunleri(2027, 7), ...ayinGunleri(2027, 8), ...ayinGunleri(2027, 9, '2027-09-30')]) }, kayitKur()), "o.gunlukBaslat('2027-09-30'); o.bitir('kazandin')", 3000],
   ['pul-odul-buyuk', tarihli('2027-12-01', { 'dk-lite-gunluk-bolum': JSON.stringify([...ayinGunleri(2027, 10), ...ayinGunleri(2027, 11), ...ayinGunleri(2027, 12, '2027-12-01')]) }, kayitKur()), "o.gunlukBaslat('2027-12-01'); o.bitir('kazandin')", 3000],
-  ['takvim-sonuctan', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, `o.gunlukBaslat('${bugun()}'); o.bitir('kacti'); document.querySelector('#son .son-dugmeler .dugme').click()`, 1800],
+  ['takvim-sonuctan', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }, `o.gunlukBaslat('${bugun()}'); o.bitir('kacti'); document.querySelector('#sonuc-yan').click()`, 1800],
   ['oyun-tema-kis', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ temalar: ['mor', 'kis'], tema: 'kis', kostumler: ['klasik', 'kislik'], kostum: 'kislik' }) }, 'o.bolumBaslat(1)', 2500],
-  ['magaza-kostum-yeni', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 900, kostumler: ['klasik', 'yazlik'], kostum: 'yazlik' }) }, "o.magazaAc('kostum'); document.querySelector('#magaza .album-izgara').scrollTop = 999", 500],
+  ['magaza-kostum-yeni', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 900, kostumler: ['klasik', 'yazlik'], kostum: 'yazlik' }) }, "o.magazaAc('kostum'); document.querySelector('#magaza .m2-sayfa-govde').scrollTop = 999", 500],
   ['magaza-tema', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 640, temalar: ['mor', 'gece'], tema: 'gece' }) }, "o.magazaAc('tema')", 500],
   ['magaza-kostum', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 900, kostumler: ['klasik', 'maras'], kostum: 'maras' }) }, "o.magazaAc('kostum')", 500],
   ['oyun-kostum-maras', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ kostumler: ['klasik', 'maras'], kostum: 'maras' }) }, 'o.bolumBaslat(1)', 2500],
   ['magaza-yardim', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 640 }) }, "o.magazaAc('yardim')", 500],
-  // Satın alınca onay yok, kısa "Alındı." (Kemal, 16 Aralık 2026).
+  // Satın almadan önce sorar (Kemal, 1 Ocak 2027): her ürünün sorusu; "al" deyince kısa "Alındı.".
+  ...[['yardim', 8], ['tema', 1], ['kostum', 5]].flatMap(([s, n]) => Array.from({ length: n }, (_, i) => [`magaza-sor-${s}-${i}`, { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 12640 }), 'dk-lite-can': JSON.stringify({ can: 3, sonDolum: Date.now(), sinirsizBitis: 0 }) }, `o.magazaAc('${s}'); [...document.querySelectorAll('#magaza .magaza-al:not(.kapali)')].filter((d) => d.querySelector('svg'))[${i}].click()`, 500])),
   // Yeni fiyatlar (24 Aralık 2026; tasarım belgesi 1.19) büyük yazıda ve para yeterken.
   ...['tema', 'kostum', 'yardim'].map((x) => [`magaza-${x}-buyuk`, { ...kayitKur(), 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }), 'dk-lite-koleksiyon': JSON.stringify({ para: 12640 }) }, `o.magazaAc('${x}')`, 500]),
-  ['magaza-alindi', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 640 }) }, "o.magazaAc('yardim'); document.querySelector('#magaza .magaza-al').click()", 400],
-  ['magaza-alindi-tema', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 1640 }) }, "o.magazaAc('tema'); document.querySelector('#magaza .magaza-al:not(.kapali)').click()", 400],
-  ['rozet-odul', kayitKur(), "o.odulSirasi([() => o.rozetPenceresi('musteri-1000')], false, o.kok)", 900],
+  ['magaza-alindi', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 640 }) }, "o.magazaAc('yardim'); document.querySelector('#magaza .magaza-al').click(); setTimeout(() => document.querySelector('#magaza-al-sor-dugme').click(), 500)", 900],
+  ['magaza-alindi-tema', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ para: 1640 }) }, "o.magazaAc('tema'); document.querySelector('#magaza .magaza-al:not(.kapali):has(svg)').click(); setTimeout(() => document.querySelector('#magaza-al-sor-dugme').click(), 500)", 900],
+  ['rozet-odul', kayitKur(), "o.odulSirasi([() => o.rozetPenceresi('musteri-gumus')], false, o.kok)", 900],
   ['oyun-tema-gece', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ temalar: ['mor', 'gece'], tema: 'gece' }) }, 'o.bolumBaslat(1)', 2500],
+  // 2.0.0 renkleri (30 Aralık 2026): Mağaza'da üç renk; Mor ve Koyu mor'da Sayfa, Kâğıt, oyun ve Albüm; eski oyuncuda Temalar sekmesi.
+  ['magaza-renkler-yeni-oyuncu', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ surum: 2, para: 2400, temalar: ['renk-krem'], tema: 'renk-krem' }) }, "o.magazaAc('tema')", 500],
+  // Seçili tema üç renkten biri değilse (eski kayıt) o da "Seçili" kartıyla görünür; yeni renk seçiliyken çerçeveli.
+  ['magaza-eski-tema-secili', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ surum: 2, para: 640, temalar: ['renk-krem', 'renk-mor', 'renk-koyu-mor', 'mor', 'gece'], tema: 'gece' }) }, "o.magazaAc('tema')", 500],
+  ['album-yeni-oyuncu-temasiz', { ...kayitKur(), 'dk-lite-koleksiyon': JSON.stringify({ surum: 2, temalar: ['renk-krem'], tema: 'renk-krem' }) }, "o.albumAc('tema')", 500],
+  ...['renk-mor', 'renk-koyu-mor'].flatMap((r) => {
+    const k = { ...kayitKur({ acik: 40, kadar: 39 }), 'dk-lite-koleksiyon': JSON.stringify({ surum: 2, para: 640, temalar: ['renk-krem', 'renk-mor', 'renk-koyu-mor', 'mor', 'gece', 'etk-yilbasi'], tema: r, rozetler: ['bolum-bronz', 'musteri-bronz', 'musteri-gumus', 'ilk-adim', 'lokasyon-tam'] }) };
+    return [
+      [`giris-${r}`, k, null, 600],
+      [`magaza-${r}`, k, "o.magazaAc('tema')", 500],
+      [`album-rozet-${r}`, k, "o.albumAc('rozet')", 500],
+      [`album-tema-${r}`, k, "o.albumAc('tema')", 500],
+      [`takvim-${r}`, k, 'o.gunlukTakvimAc()', 600],
+      [`ayarlar-${r}`, k, 'o.ayarlarAc()', 400],
+      [`bolumler-${r}`, k, "o.listeAc('giris')", 600],
+      [`mola-${r}`, k, 'o.bolumBaslat(5); o.duraklat()', 900],
+      [`oyun-${r}`, k, 'o.bolumBaslat(12)', 2500],
+      [`rozet-odul-${r}`, k, "o.odulSirasi([() => o.rozetPenceresi('urun-altin')], false, o.kok)", 900],
+    ];
+  }),
   ['hamle-bitti', kayitKur({ acik: 12, kadar: 11 }), 'o.bolumBaslat(12); o.hamleBittiGoster()', 700],
   // Sonsuz bölümler (tasarım belgesi 0.50): bütün numaralı bölümler bitmiş kayıt.
   ['bolumler-sonsuz', kayitKur({ acik: SON, kadar: SON }), "o.listeAc('giris')", 600],
@@ -344,18 +388,20 @@ const DURUMLAR = [
   ['sonuc-sonsuz-kazandi', kayitKur({ acik: SON, kadar: SON }), "o.sonsuzBaslat(); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
   ['sonuc-sonsuz-kaybetti', kayitKur({ acik: SON, kadar: SON }), "o.sonsuzBaslat(); o.bitir('kacti')", 1800],
   // Aylık tema ve etkinlik (5 Aralık 2026; tasarım belgesi 0.63). Tarih deneme tarihiyle sabit (src/tarih.ts).
-  ['giris-etkinlik-ayi', tarihli('2026-12-10'), null, 600],
-  ['etkinlik-pencere', tarihli('2026-12-10'), 'o.etkinlikAc()', 600],
-  ['etkinlik-pencere-yarim', tarihli('2026-12-10', { 'dk-lite-etkinlik': JSON.stringify({ 'surek-gelenegi-2026-12-01': 3 }) }), 'o.etkinlikAc()', 600],
-  ['etkinlik-pencere-tamam', tarihli('2026-12-10', { 'dk-lite-etkinlik': JSON.stringify({ 'surek-gelenegi-2026-12-01': 5 }) }), 'o.etkinlikAc()', 600],
-  ['oyun-etkinlik', tarihli('2026-12-10'), 'o.etkinlikBaslat(1)', 2500],
-  ['oyun-etkinlik-buyuk', tarihli('2026-12-10', { 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }), 'o.etkinlikBaslat(1)', 2500],
-  ['sonuc-etkinlik', tarihli('2026-12-10'), "o.etkinlikBaslat(1); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
-  ['sonuc-etkinlik-kaybetti', tarihli('2026-12-10', { 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }), "o.etkinlikBaslat(1); o.bitir('kacti')", 1800],
-  ['tema-odul', tarihli('2026-12-10', { 'dk-lite-etkinlik': JSON.stringify({ 'surek-gelenegi-2026-12-01': 4 }) }), "o.etkinlikBaslat(5); o.bitir('kazandin'); document.querySelector('#sandik')?.remove()", 2500],
-  ['magaza-etkinlik-temasi', tarihli('2026-12-10', { 'dk-lite-koleksiyon': JSON.stringify({ para: 900, temalar: ['mor', 'etk-yilbasi'], tema: 'etk-yilbasi' }) }), "o.magazaAc('tema')", 600],
-  ['takvim-etkinlik', tarihli('2026-12-10'), 'o.gunlukTakvimAc()', 600],
-  ['oyun-gunluk-etkinlik', tarihli('2026-12-10'), "o.gunlukBaslat('2026-12-10')", 2500],
+  // 2.0.0 (30 Aralık 2026): takvimde yalnız Yılbaşı, Sevgililer Günü, Bayram ve Anneler Günü var; kalkan etkinliklerin
+  // günlerinde etkinlik çıkmadığına ve pencerenin çökmediğine bakılır. Eski ve etkinlik temaları Albüm → Temalar'da.
+  ['giris-aralik-etkinliksiz', tarihli('2026-12-10'), null, 600],
+  ['etkinlik-pencere', tarihli('2026-12-30'), 'o.etkinlikAc()', 600],
+  ['etkinlik-pencere-yarim', tarihli('2026-12-30', { 'dk-lite-etkinlik': JSON.stringify({ 'yilbasi-2027-01-01': 3 }) }), 'o.etkinlikAc()', 600],
+  ['etkinlik-pencere-tamam', tarihli('2026-12-30', { 'dk-lite-etkinlik': JSON.stringify({ 'yilbasi-2027-01-01': 5 }) }), 'o.etkinlikAc()', 600],
+  ['oyun-etkinlik', tarihli('2026-12-30'), 'o.etkinlikBaslat(1)', 2500],
+  ['oyun-etkinlik-buyuk', tarihli('2026-12-30', { 'dk-lite-ayarlar': JSON.stringify({ yaziBoyu: 'buyuk' }) }), 'o.etkinlikBaslat(1)', 2500],
+  ['sonuc-etkinlik', tarihli('2026-12-30'), "o.etkinlikBaslat(1); o.bitir('kazandin'); document.querySelectorAll('.odul-ortu').forEach(e => e.remove())", 2500],
+  ['sonuc-etkinlik-kaybetti', tarihli('2026-12-30', { 'dk-lite-koleksiyon': JSON.stringify({ rozetler: ['ilk-adim'] }) }), "o.etkinlikBaslat(1); o.bitir('kacti')", 1800],
+  ['tema-odul', tarihli('2026-12-30', { 'dk-lite-etkinlik': JSON.stringify({ 'yilbasi-2027-01-01': 4 }) }), "o.etkinlikBaslat(5); o.bitir('kazandin'); document.querySelector('#sandik')?.remove()", 2500],
+  ['album-tema', tarihli('2026-12-30', { 'dk-lite-koleksiyon': JSON.stringify({ para: 900, temalar: ['mor', 'etk-yilbasi'], tema: 'etk-yilbasi' }) }), "o.albumAc('tema')", 600],
+  ['takvim-etkinlik', tarihli('2026-12-30'), 'o.gunlukTakvimAc()', 600],
+  ['oyun-gunluk-etkinlik', tarihli('2026-12-30'), "o.gunlukBaslat('2026-12-30')", 2500],
   ['giris-ay-ocak', tarihli('2027-01-15'), null, 600],
   ['oyun-ay-ocak', tarihli('2027-01-15'), 'o.bolumBaslat(4)', 2500],
   ['oyun-ay-nisan', tarihli('2027-04-10'), 'o.bolumBaslat(4)', 2500],
@@ -366,17 +412,15 @@ const DURUMLAR = [
   ['giris-etkinlik-yilbasi', tarihli('2026-12-30'), null, 600],
   ['etkinlik-pencere-yilbasi', tarihli('2026-12-30'), 'o.etkinlikAc()', 600],
   ['oyun-etkinlik-yilbasi', tarihli('2026-12-30'), 'o.etkinlikBaslat(1)', 2500],
-  ['etkinlik-pencere-kadinlar', tarihli('2027-03-07'), 'o.etkinlikAc()', 600],
-  ['etkinlik-pencere-23-nisan', tarihli('2027-04-23'), 'o.etkinlikAc()', 600],
-  ['oyun-etkinlik-19-mayis', tarihli('2027-05-19'), 'o.etkinlikBaslat(1)', 2500],
-  ['etkinlik-pencere-bag-bozumu', tarihli('2027-09-10'), 'o.etkinlikAc()', 600],
+  ['etkinlik-pencere-ramazan', tarihli('2027-03-09'), 'o.etkinlikAc()', 600],
+  ['etkinlik-pencere-anneler', tarihli('2027-05-09'), 'o.etkinlikAc()', 600],
+  ['oyun-etkinlik-kurban', tarihli('2027-05-19'), 'o.etkinlikBaslat(1)', 2500],
+  ['etkinliksiz-gun-pencere', tarihli('2027-09-10'), 'o.etkinlikAc()', 600],
   ['takvim-mayis-etkinlikler', tarihli('2027-05-12'), 'o.gunlukTakvimAc()', 600],
   ['oyun-ay-ocak-etkinliksiz', tarihli('2027-01-20'), 'o.bolumBaslat(4)', 2500],
   // Brezilya'da başka günde kutlanan günlerin uzun Portekizce adları (22 Aralık 2026, tasarım belgesi 1.03).
   ['etkinlik-pencere-sevgililer', tarihli('2027-02-14'), 'o.etkinlikAc()', 600],
-  ['etkinlik-pencere-babalar', tarihli('2027-06-20'), 'o.etkinlikAc()', 600],
-  ['etkinlik-pencere-19-mayis', tarihli('2027-05-19'), 'o.etkinlikAc()', 600],
-  ['etkinlik-pencere-ogretmenler', tarihli('2027-11-24'), 'o.etkinlikAc()', 600],
+  ['etkinlik-pencere-kurban', tarihli('2027-05-19'), 'o.etkinlikAc()', 600],
   ['takvim-23-nisan', tarihli('2027-04-23'), 'o.gunlukTakvimAc()', 600],
   // Renk körlüğü desteği açıkken (22 Aralık 2026, tasarım belgesi 1.03): sütun, bant ve balonda işaretler.
   ['oyun-1-isaret', isaretli(1), 'o.bolumBaslat(1); setTimeout(() => o.gonder(0), 1500)', 2500],
@@ -386,14 +430,14 @@ const DURUMLAR = [
   ['ayarlar-deneme-tarihi', tarihli('2027-01-15', { 'dk-lite-deneme-modu': '1' }), 'o.ayarlarAc()', 500],
   // 2028 takvimi (8 Aralık 2026): Ramazan Bayramı, Kurban içinde Hıdırellez günü (çakışmada Hıdırellez), Mayıs takvimi.
   ['etkinlik-pencere-ramazan-2028', tarihli('2028-02-26'), 'o.etkinlikAc()', 600],
-  ['etkinlik-pencere-hidirellez-2028', tarihli('2028-05-06'), 'o.etkinlikAc()', 600],
+  ['etkinlik-pencere-kurban-2028', tarihli('2028-05-06'), 'o.etkinlikAc()', 600],
   ['takvim-mayis-2028', tarihli('2028-05-14'), 'o.gunlukTakvimAc()', 600],
   // Kabotaj Bayramı (Kemal, 8 Aralık 2026): yalnız 1 Temmuz, pencere 29 Haziran – 3 Temmuz; 10 Temmuz'da etkinlik yok.
-  ['etkinlik-pencere-kabotaj', tarihli('2027-07-01'), 'o.etkinlikAc()', 600],
+  ['etkinliksiz-temmuz-pencere', tarihli('2027-07-01'), 'o.etkinlikAc()', 600],
   ['giris-kabotaj-sonrasi', tarihli('2027-07-10'), null, 600],
   // Giriş ekranının arka planı (Kemal, 9 Aralık 2026; tasarım belgesi 0.72): Kabotaj ve Hıdırellez C (dalga), kış D, gerisi A.
-  ['giris-etkinlik-kabotaj', tarihli('2027-07-01'), null, 600],
-  ['giris-etkinlik-hidirellez', tarihli('2027-05-06'), null, 600],
+  ['giris-temmuz', tarihli('2027-07-01'), null, 600],
+  ['giris-mayis', tarihli('2027-05-06'), null, 600],
   ['giris-kis-ocak', tarihli('2027-01-20'), null, 600],
   ['giris-mart', tarihli('2027-03-10'), null, 600],
   // Sandığın üç ödülü ayrı ayrı (19 Aralık 2026): "+1 can" ve "Canlar doldu" İngilizce ve Portekizcede Türkçe kalıyordu.
@@ -451,10 +495,12 @@ function olc() {
 
   // Üstteki pencere(ler): en üstteki ödül/onay penceresi, yoksa açık sonuç / menü / ayarlar.
   const ortular = [...document.querySelectorAll('.odul-ortu')].filter(gorunur);
-  let kapsamlar = ortular.length ? [ortular[ortular.length - 1]] : [...document.querySelectorAll('.son:not(.gizli) .pencere, .harita-ekran:not(.gizli), .giris:not(.gizli)')].filter(gorunur);
+  let kapsamlar = ortular.length ? [ortular[ortular.length - 1]] : [...document.querySelectorAll('.son:not(.gizli) .pencere, .son:not(.gizli) .m2-kagit, .son.kayip-sahne:not(.gizli), .harita-ekran:not(.gizli), .giris:not(.gizli)')].filter(gorunur);
+  // Kaybettin sahnesinde Ayrıntı kâğıdı açıksa yalnız kâğıt ölçülür (sahne arkada kalır; ödül penceresindeki gibi).
+  if (kapsamlar.some((k) => k.classList.contains('m2-kagit'))) kapsamlar = kapsamlar.filter((k) => !k.classList.contains('kayip-sahne'));
   if (!kapsamlar.length) kapsamlar = [document.querySelector('.sahne')];
 
-  const SECICI = 'button, .giden-sayac, .pencere-baslik, .odul-ad, .odul-not, .son-baslik, .sonuc-bilgi > div, .sonuc-puan, .gunluk-gun, .album-urun, .istek, .sutun, .yardim-dugme, .can-gosterge, .sayac, .bolum-no, .erime-dugme, .liste-baslik, .durak-ilerleme, .sayfa-yazi, .ok-sayac, .seri-afis, .sonuc-sag, .sonuc-puan-deger, .sonuc-uc, .uc-yildiz-kisa';
+  const SECICI = 'button, .m2-sayfa-baslik, .m2-sayfa-sag, .m2-kagit-baslik, .m2-not, .m2-hap, .kayip-alt-yazi, .gunluk-serit-gun, .takvim-sayi, .giden-sayac, .pencere-baslik, .odul-ad, .odul-not, .son-baslik, .sonuc-bilgi > div, .sonuc-puan, .gunluk-gun, .album-urun, .mahalle-cubuk, .istek, .sutun, .yardim-dugme, .can-gosterge, .sayac, .bolum-no, .erime-dugme, .liste-baslik, .durak-ilerleme, .sayfa-yazi, .ok-sayac, .seri-afis, .sonuc-sag, .sonuc-puan-deger, .sonuc-uc, .uc-yildiz-kisa';
   for (const kap of kapsamlar) {
     const els = [...kap.querySelectorAll(SECICI)].filter(gorunur);
     for (const el of els) {
@@ -472,6 +518,13 @@ function olc() {
         const lh = parseFloat(s0(el).lineHeight) || parseFloat(s0(el).fontSize) * 1.3;
         const ic = el.clientHeight - parseFloat(s0(el).paddingTop) - parseFloat(s0(el).paddingBottom);
         if (el.classList.contains('dugme') && ic > lh * 1.8) sorunlar.push(`düğme yazısı bölünüyor: ${ad(el)}`);
+        // 2.0.0 sekmeleri ve yazı düğmeleri: dokunma alanı yazıdan yüksek olduğu için yazının satırları sayılır.
+        if (el.classList.contains('m2-sekme') || el.classList.contains('m2-yazi-dugme') || el.classList.contains('m2-kucuk')) {
+          const alan = document.createRange();
+          alan.selectNodeContents(el.querySelector('.m2-kucuk-yazi') || el);
+          const satirlar = new Set([...alan.getClientRects()].filter((q) => q.width > 1).map((q) => Math.round(q.top / 4)));
+          if (satirlar.size > 1) sorunlar.push(`düğme yazısı bölünüyor: ${ad(el)}`);
+        }
       }
       // Kesilen yazı: yazının kendi kutusuna sığmaması.
       const s = getComputedStyle(el);
@@ -492,7 +545,7 @@ function olc() {
       }
     }
     // Işık halesi başlığa binmesin: hale görünen kısmı (daire) ile başlık kutusu.
-    const basliklar = [...kap.querySelectorAll('.pencere-baslik')].filter(gorunur);
+    const basliklar = [...kap.querySelectorAll('.pencere-baslik, .m2-kagit-baslik, .m2-sayfa-baslik')].filter(gorunur);
     const haleler = [...kap.querySelectorAll('.odul-isik, .sandik-isik')].filter(gorunur);
     for (const h of haleler) {
       const r = h.getBoundingClientRect();
@@ -517,6 +570,9 @@ function olc() {
       }
     }
   }
+  // Tezgâhtaki dükkân resmi ezilmesin (31 Aralık 2026): resmin oranı 799 x 441.
+  const sahne = document.querySelector('.bar-sahne');
+  if (sahne && sahne.offsetHeight && Math.abs(sahne.offsetWidth / sahne.offsetHeight - 799 / 441) > 0.03) sorunlar.push(`dükkân resmi eziliyor: ${sahne.offsetWidth}x${sahne.offsetHeight}`);
   return [...new Set(sorunlar)];
 }
 
@@ -543,12 +599,64 @@ function olc() {
       await sayfa.waitForTimeout(500);
       if (yap) await sayfa.evaluate(`(() => { const o = window.dkLite; ${yap}; })()`);
       await sayfa.waitForTimeout(bekle);
+      // 2.0.0: Kâğıt alttan çıkarken ölçülmez; çıkışı bitene kadar (en çok 2 sn) beklenir.
+      await sayfa.waitForFunction(() => !document.getAnimations().some((a) => a.animationName === 'kagit-cik' && a.playState === 'running'), null, { timeout: 2000 }).catch(() => {});
       const sorunlar = [...hatalar.map((h) => `sayfa hatası: ${h}`), ...(await sayfa.evaluate(olc))];
       await sayfa.screenshot({ path: path.join(CIKTI, klasor, `${durum}.png`) });
       toplam += sorunlar.length;
       rapor.push(`${klasor} ${durum}: ${sorunlar.length ? sorunlar.length + ' sorun' : 'temiz'}`);
       for (const s of sorunlar) rapor.push(`    - ${s}`);
       await sayfa.close();
+    }
+  }
+  // Ana ekranın resimleri gelmezse (Kemal, 30 Aralık 2026): arkadan oyun ekranı görünmez, kırık resim simgesi çıkmaz.
+  // Resim istekleri engellenerek üç genişlikte bakılır (telefon, tablet, bilgisayar); geniş ekranın resmi tek başına
+  // gelmezse dar resim gelir. BOYUT ve DIL'den bağımsız, Türkçe bir kez çalışır (DURUM verilmişse adı uyarsa).
+  const resimsizFiltre = process.env.DURUM ? new RegExp(process.env.DURUM) : null;
+  if (DILLER.includes('tr')) for (const [durum, engel] of [['giris-resimsiz', /gorseller\/(liman|ada-|logo-)/], ['giris-genis-resimsiz', /gorseller\/liman-tam/]]) {
+    if (resimsizFiltre && !resimsizFiltre.test(durum)) continue;
+    for (const [en, boy] of [[390, 844], [820, 1180], [1366, 768]]) {
+      const klasor = `${en}x${boy}`;
+      fs.mkdirSync(path.join(CIKTI, klasor), { recursive: true });
+      const baglam = await tarayici.newContext({ viewport: { width: en, height: boy }, deviceScaleFactor: 1, isMobile: en < 1000, hasTouch: en < 1000 });
+      const sayfa = await baglam.newPage();
+      const hatalar = [];
+      sayfa.on('pageerror', (e) => hatalar.push(e.message));
+      await sayfa.route(engel, (r) => r.abort());
+      await sayfa.goto(ADRES);
+      await sayfa.evaluate((k) => { localStorage.clear(); for (const [a, d] of Object.entries(k)) localStorage.setItem(a, d); }, { ...kayitKur(), 'dk-lite-dil': 'tr' });
+      await sayfa.reload();
+      await sayfa.waitForTimeout(1500);
+      const sorunlar = [...hatalar.map((h) => `sayfa hatası: ${h}`), ...(await sayfa.evaluate((genisYalniz) => {
+        const s = [];
+        const gorunur = (el) => { for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e); if (c.display === 'none' || c.visibility === 'hidden' || Number(c.opacity) < 0.05) return false; } const r = el.getBoundingClientRect(); return r.width > 1 && r.height > 1; };
+        // Kırık resim simgesi: ana ekranda yüklenememiş ama görünen resim.
+        for (const r of document.querySelectorAll('#giris img')) if (gorunur(r) && r.complete && r.naturalWidth === 0) s.push(`kırık resim görünüyor: ${r.currentSrc || r.src}`);
+        // Oyun ekranı görünmesin: ekranı baştan sona kaplayan, zemini saydam olmayan bir giriş katmanı olmalı.
+        const opak = [...document.querySelectorAll('#giris, #giris .giris-arka')].some((el) => {
+          const r = el.getBoundingClientRect();
+          const m = getComputedStyle(el).backgroundColor.match(/rgba?\(([^)]+)\)/);
+          const alfa = m ? (m[1].split(',').length > 3 ? Number(m[1].split(',')[3]) : 1) : 0;
+          return gorunur(el) && alfa >= 1 && r.left <= 0 && r.top <= 0 && r.right >= innerWidth && r.bottom >= innerHeight;
+        });
+        if (!opak) s.push('giriş katmanının düz zemini ekranı kaplamıyor: arkadan oyun ekranı görünür');
+        for (const [x, y] of [[4, 4], [innerWidth - 4, 4], [4, innerHeight - 4], [innerWidth - 4, innerHeight - 4], [innerWidth / 2, innerHeight / 2]]) {
+          // Katmanlar dokunuşa kapalı olduğu için (pointer-events: none) ölçerken açılır: en üstteki öğe giriş ekranının olmalı.
+          for (const k of document.querySelectorAll('#giris .giris-arka, #giris .giris-golge')) k.style.pointerEvents = 'auto';
+          const el = document.elementFromPoint(x, y);
+          if (!el || !el.closest('#giris')) s.push(`(${Math.round(x)}, ${Math.round(y)}) noktasında giriş ekranı değil oyun ekranı üstte`);
+        }
+        const liman = document.querySelector('#giris .giris-arka img');
+        // Yalnız geniş resim engellenince dar resim gelmiş olmalı; hepsi engellenince resim gizli olmalı.
+        if (genisYalniz && !(liman && gorunur(liman) && liman.naturalWidth > 0)) s.push('geniş ekranın resmi gelmeyince dar resim denenmedi');
+        if (!genisYalniz && liman && gorunur(liman)) s.push('gelmeyen liman resmi gizlenmedi');
+        return s;
+      }, durum === 'giris-genis-resimsiz'))];
+      await sayfa.screenshot({ path: path.join(CIKTI, klasor, `${durum}.png`) });
+      toplam += sorunlar.length;
+      rapor.push(`${klasor} ${durum}: ${sorunlar.length ? sorunlar.length + ' sorun' : 'temiz'}`);
+      for (const x of sorunlar) rapor.push(`    - ${x}`);
+      await baglam.close();
     }
   }
   await tarayici.close();

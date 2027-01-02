@@ -21,7 +21,7 @@ const KAYIT = `(() => {
   L.setItem('dk-lite-ogretici', '1');
   L.setItem('dk-lite-nasil', '1');
   L.setItem('dk-lite-kayit', JSON.stringify({ acik: 5, yildizlar: [3, 3, 3, 3] }));
-  L.setItem('dk-lite-yardim', JSON.stringify({ adet: { 'bant-bosalt': 0, karistir: 0, 'sabir-durdur': 0, 'fazla-bant': 0, 'ek-sutun': 0, 'ek-hamle': 0 }, seri: 0, gunlukSira: 2, gunlukTarih: bugun }));
+  L.setItem('dk-lite-yardim', JSON.stringify({ adet: { 'bant-bosalt': 0, karistir: 0, 'sabir-durdur': 0, 'fazla-bant': 0, 'ek-sutun': 0, 'ek-hamle': 0, hiz: 0 }, seri: 0, gunlukSira: 2, gunlukTarih: bugun }));
   return true;
 })()`;
 const PARA = `Number([...document.querySelectorAll('.para-gosterge .para-sayi')].pop()?.textContent ?? NaN)`;
@@ -130,6 +130,8 @@ export default async function reklamAkisi(d, { ucak, satir = () => {} }) {
 
   // Reklam açıldıktan sonra: görüntüsünü alır, kapanana kadar bekler.
   const reklamiBitir = async (ad) => {
+    const bitenSayisi = () => (d.gunlukBak().match(/label=instream_ad_complete/g) ?? []).length;
+    const bitenOnce = bitenSayisi();
     let acildi = false;
     for (let i = 0; i < 30 && !(acildi = reklamEkrani()); i++) await bekle(0.5);
     if (!acildi) throw new Error(`${ad}: reklam ekranı açılmadı`);
@@ -142,6 +144,7 @@ export default async function reklamAkisi(d, { ucak, satir = () => {} }) {
     const kapandi = await reklamiKapat({
       acik: reklamEkrani,
       serit: () => griSerit(d.hamGoruntu()),
+      bitenParca: () => bitenSayisi() - bitenOnce,
       agac: d.ekranAgaci,
       dokun: (x, y) => kabuk(`input tap ${x} ${y}`),
       geri: () => kabuk('input keyevent 4'),
@@ -378,7 +381,7 @@ const bolumeBasla = async (s) => {
 
 // Bir sütuna dokunur; hamle sayacı ekranda artmalı.
 async function sutunaDokun(d, s, ad) {
-  const HAMLE = `Number([...document.querySelectorAll('.sayac-deger')].map((e) => /^(\\d+)\\/\\d+$/.exec(e.textContent)?.[1]).find(Boolean) ?? NaN)`; // "3/60"
+  const HAMLE = `Number(document.querySelector('#sayac-hamle')?.dataset.hamle ?? NaN)`; // yapılan hamle; ekranda kalan hamle yazar (2.00)
   const once = await s.oku(HAMLE);
   if (!(await s.dokunOlana('.sutun', `${HAMLE} > ${once}`, 4))) throw new Error(`${ad}: sütuna dokununca hamle artmadı (${once})`);
   console.log(`${ad}: oyun oynanıyor, hamle ${once} → ${await s.oku(HAMLE)}`);

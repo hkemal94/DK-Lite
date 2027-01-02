@@ -147,7 +147,9 @@ try {
     esit('600\'ü bitirmiş', 'bütün bölümler bitti mi (Sürekli Mod 1200 bitince açılır)', o.hepsiBitti(k), false);
     esit('600\'ü bitirmiş', 'otuzluk ödülü (20 kartı alınmış)', o.otuzlukOdulVer(k.yildizlar), 0);
     esit('600\'ü bitirmiş', 'altın', o.koleksiyon().para, 4321);
-    esit('600\'ü bitirmiş', 'rozetler', o.koleksiyon().rozetler, ['ilk-adim', 'lokasyon-tam', 'urun-hepsi']);
+    // 2.0.0: eski rozet kayıtta durur; yeni takımdaki karşılığı (urun-hepsi → urun-altin) açık gelir, ödülü verilmez
+    // (araclar/gecis-denetimi.mjs). Para aşağıda aynı kalmalı.
+    esit('600\'ü bitirmiş', 'rozetler', o.koleksiyon().rozetler, ['ilk-adim', 'lokasyon-tam', 'urun-hepsi', 'urun-altin']);
     esit('600\'ü bitirmiş', 'tema', o.koleksiyon().tema, 'gece');
     esit('600\'ü bitirmiş', 'sayaçlar', [o.koleksiyon().musteri, o.koleksiyon().enUzunSeri], [321, 4]);
     esit('600\'ü bitirmiş', 'Sürekli Mod kaydı (dokunulmadan)', m.get('dk-lite-sonsuz'), sonsuz);

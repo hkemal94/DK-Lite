@@ -5,7 +5,8 @@
 //   3. telefonun saati geri alınınca can sayacı ve ödül düğmeleri takılmaz; saati geri alıp yerine getirmek can ya da ödül vermez;
 //   4. iki ve üç çeşitli balonda ×N rozetinin üstünü kuyruk ya da yandaki simge örtmez;
 //   5. Mola'daki "Baştan Başla" önce sorar: Vazgeç ve geri tuşu Mola'ya döner, onayda yalnız 1 can gider (1.27);
-//   6. Günlük Ödül günde bir kez kendiliğinden açılır, kapatılırsa Günlük Bölüm takviminde bekler (1.27).
+//   6. Günlük Ödül günde bir kez kendiliğinden açılır, kapatılırsa Günlük Bölüm takviminde bekler (1.27); telefonun
+//      tarihi geri alınınca alınmış ödül yeniden açılmaz, yanlış ileri alınmış tarih düzeltilince de kilitli kalmaz (2.00).
 // Pencere başlığı ile köşe düğmesi: araclar/ekran-denetimi.cjs (BOYUT='800x1280').
 // Çalıştırma: araclar/telefon-denetimi.cjs ile aynı derleme ve önizleme; sonra
 //   node araclar/hata-denetimi.cjs            (ADRES=… başka adres, CIKTI=klasör: görüntüleri kaydeder)
@@ -16,16 +17,20 @@ const CIKTI = process.env.CIKTI;
 const DK = 60e3;
 const SAAT = 60 * DK;
 const GUN = 24 * SAAT;
-// Sabit saat: 10 Aralık 2026, 12:00 (İstanbul); etkinlik ayı.
-const BASLANGIC = Date.parse('2026-12-10T12:00:00+03:00');
+// Sabit saat: 30 Aralık 2026, 12:00 (İstanbul); Yılbaşı etkinliği açık (2.0.0 takvimi).
+const BASLANGIC = Date.parse('2026-12-30T12:00:00+03:00');
+
+// 2.0.0 rozetleri kayıtta alınmış gelir: sayısı dolmuş rozet ilk açılışta ödül (altın, can) verdiği için, alınmamış olsa
+// aşağıdaki para ve can hesapları oynardı. Rozetlerin kendi denemesi: araclar/gecis-denetimi.mjs.
+const ROZETLER = ['bolum', 'musteri', 'yildiz', 'ustuste', 'urun', 'gun', 'temiz', 'etkinlik'].flatMap((k) => ['bronz', 'gumus', 'altin'].map((d) => `${k}-${d}`));
 
 const kayit = ({ acik = 30, can = 5, para = 0, ek = {} } = {}) => ({
   'dk-lite-ogretici': '1',
   'dk-lite-nasil': '1',
   'dk-lite-kayit': JSON.stringify({ acik, yildizlar: new Array(acik - 1).fill(3) }),
-  'dk-lite-yardim': JSON.stringify({ adet: { 'bant-bosalt': 1, karistir: 1, 'sabir-durdur': 1, 'fazla-bant': 1, 'ek-sutun': 1, 'ek-hamle': 0 }, seri: 0, gunlukSira: 2, gunlukTarih: '2026-12-10' }),
+  'dk-lite-yardim': JSON.stringify({ adet: { 'bant-bosalt': 1, karistir: 1, 'sabir-durdur': 1, 'fazla-bant': 1, 'ek-sutun': 1, 'ek-hamle': 0, hiz: 1 }, seri: 0, gunlukSira: 2, gunlukTarih: '2026-12-30' }),
   'dk-lite-can': JSON.stringify({ can, sonDolum: BASLANGIC, sinirsizBitis: 0 }),
-  'dk-lite-koleksiyon': JSON.stringify({ para, eskiYildizParasi: true, temalar: ['mor'], tema: 'mor', kostumler: ['klasik'], kostum: 'klasik', rozetler: [], kartlar: [] }),
+  'dk-lite-koleksiyon': JSON.stringify({ para, eskiYildizParasi: true, temalar: ['mor'], tema: 'mor', kostumler: ['klasik'], kostum: 'klasik', rozetler: ROZETLER, kartlar: [] }),
   ...ek,
 });
 
@@ -71,7 +76,7 @@ function hazirla({ k, baslangic }) {
     await dokun(p, '#giris-basla', 900);
     await dokun(p, '#duraklat');
     await dokun(p, '#menu-ana-sayfa');
-    bekle((await p.locator('#giris-basla').innerText()) === 'Devam Et', `${ad}: bölüm beklemiyor`);
+    bekle((await p.locator('#giris-basla').innerText()).split('\n')[0] === 'Devam et', `${ad}: bölüm beklemiyor`);
     await yol(p);
     await p.waitForTimeout(500);
     const kalan = (await oku(p, 'dk-lite-can')).can;
@@ -82,8 +87,8 @@ function hazirla({ k, baslangic }) {
       bekle(await p.locator('.can-yok-ortu').isVisible(), `${ad}: "Can yok" çıkmadı`);
       await p.locator('.can-yok-ortu .odul-tamam').tap();
       await p.waitForTimeout(300);
-      const yazi = await p.locator('#giris-basla').innerText();
-      bekle(yazi === 'Başla', `${ad}: can 0 iken girişte "${yazi}" yazıyor`);
+      const yazi = (await p.locator('#giris-basla').innerText()).split('\n')[0];
+      bekle(yazi === 'Oyna', `${ad}: can 0 iken girişte "${yazi}" yazıyor`);
       await cek(p, `can0-giris-${ad}`);
       await dokun(p, '#giris-basla', 600);
       bekle((await durum(p)).giris, `${ad}: can 0 iken bölüm oynanıyor`);
@@ -129,7 +134,7 @@ function hazirla({ k, baslangic }) {
     }
     await p.context().close();
   }
-  // Mağaza kısa ekranda kayar: fiyat düğmesinden başlayan hızlı kaydırmalar satın aldırmaz; hızlı iki dokunuş iki kez alır.
+  // Mağaza kısa ekranda kayar: fiyat düğmesinden başlayan hızlı kaydırmalar satın aldırmaz; hızlı iki dokunuş yalnız sorar.
   {
     const p = await ac({ k: kayit({ para: 5000 }), boy: { width: 360, height: 560 } });
     await p.evaluate(() => window.dkLite.magazaAc('yardim'));
@@ -149,7 +154,37 @@ function hazirla({ k, baslangic }) {
     await f.dokun(al.x, al.y);
     await p.waitForTimeout(500);
     const fiyat = Number(await p.locator('#magaza .magaza-al').first().innerText());
-    bekle(ilk - (await para()) === 2 * fiyat, `Mağaza'da hızlı iki dokunuş ${(ilk - (await para())) / fiyat} kez aldı`);
+    // Satın alma önce sorar (Kemal, 1 Ocak 2027): hızlı iki dokunuş yalnız soruyu açar; Vazgeç ve geri almaz, "al" bir kez alır.
+    const soru = () => p.locator('#magaza-al-sor').count();
+    bekle((await soru()) === 1 && ilk === (await para()), `Mağaza'da hızlı iki dokunuş sormadan aldı (para ${ilk} → ${await para()}, soru ${await soru()})`);
+    await dokun(p, '#magaza-al-sor-vazgec', 400);
+    bekle((await soru()) === 0 && ilk === (await para()) && (await p.locator('#magaza').count()) === 1, 'Mağaza sorusunda Vazgeç altın harcadı ya da Mağaza kapandı');
+    for (const sekme of ['yardim', 'tema', 'kostum']) {
+      await p.evaluate((x) => window.dkLite.magazaAc(x), sekme);
+      await p.waitForTimeout(300);
+      const sayi = await p.locator('#magaza .magaza-al:not(.kapali):has(svg)').count();
+      for (let i = 0; i < sayi; i++) {
+        const once = await para();
+        const d = p.locator('#magaza .magaza-al:not(.kapali):has(svg)').nth(i);
+        const ucret = Number(await d.innerText());
+        await d.click();
+        await p.waitForTimeout(500);
+        bekle((await soru()) === 1 && once === (await para()), `Mağaza ${sekme} ${i}: sormadan aldı`);
+        bekle((await p.locator('#magaza-al-sor').innerText()).includes(String(ucret)), `Mağaza ${sekme} ${i}: soruda fiyat yok ya da farklı`);
+        await p.evaluate(() => window.dkLite.geriTusu());
+        await p.waitForTimeout(200);
+        bekle((await soru()) === 0 && once === (await para()), `Mağaza ${sekme} ${i}: geri tuşu soruyu kapatmadı ya da altın harcadı`);
+      }
+    }
+    await p.evaluate(() => window.dkLite.magazaAc('yardim'));
+    await p.waitForTimeout(300);
+    await p.locator('#magaza .magaza-al').first().click();
+    await p.waitForTimeout(600);
+    const alBtn = await orta(p, '#magaza-al-sor-dugme');
+    await f.dokun(alBtn.x, alBtn.y);
+    await f.dokun(alBtn.x, alBtn.y);
+    await p.waitForTimeout(500);
+    bekle(ilk - (await para()) === fiyat && (await soru()) === 0, `Mağaza'da "al"a hızlı iki dokunuş ${(ilk - (await para())) / fiyat} kez aldı`);
     await p.context().close();
   }
   // Hızlı dokunuşlar: beşi de sayılır, ikincisinde tarayıcının büyütmesi engellenir. Üst üste binen iki parmak da sayılır.
@@ -282,7 +317,7 @@ function hazirla({ k, baslangic }) {
   const seriKayit = (o) => { const k = kayit(o); k['dk-lite-yardim'] = JSON.stringify({ ...JSON.parse(k['dk-lite-yardim']), seri: 4 }); return k; };
   const BASTAN = [
     ['numaralı', seriKayit(), 'o.bolumBaslat(28)', 'son', 4, '1 can gider'],
-    ['günlük', seriKayit(), "o.gunlukBaslat('2026-12-10')", 'son', 4, '1 can gider'],
+    ['günlük', seriKayit(), "o.gunlukBaslat('2026-12-30')", 'son', 4, '1 can gider'],
     ['etkinlik', seriKayit(), 'o.etkinlikBaslat(1)', 'son', 4, '1 can gider'],
     ['son can', seriKayit({ can: 1 }), 'o.bolumBaslat(28)', 'can-yok', 0, '1 can gider'],
     ['sınırsız can', seriKayit({ ek: sinirsiz }), 'o.bolumBaslat(28)', 'son', 5, 'can gitmez'],
@@ -311,7 +346,7 @@ function hazirla({ k, baslangic }) {
     if (d.soru === 1) {
       bekle((await p.locator('#birak-onay').innerText()).includes(yazi), `Baştan Başla, ${ad}: "${yazi}" yazmıyor`);
       await cek(p, `bastan-basla-${ad.replaceAll(' ', '-')}`);
-      await p.locator('#birak-onay .dugme', { hasText: 'Vazgeç' }).tap();
+      await p.locator('#birak-onay button', { hasText: 'Vazgeç' }).tap();
       await p.waitForTimeout(300);
       ayni(await bakis(), 'Vazgeç');
       await dokun(p, '#menu-bastan', 500);
@@ -339,7 +374,7 @@ function hazirla({ k, baslangic }) {
 
   // 6. Günlük Ödül (Kemal, 29 Aralık 2026). Kayıt 1.0.4'ten kalma gibi: "kendiliğinden açıldı" alanı yok.
   try {
-    const eski = () => { const k = kayit(); k['dk-lite-yardim'] = JSON.stringify({ ...JSON.parse(k['dk-lite-yardim']), gunlukSira: 1, gunlukTarih: '2026-12-09' }); return k; };
+    const eski = () => { const k = kayit(); k['dk-lite-yardim'] = JSON.stringify({ ...JSON.parse(k['dk-lite-yardim']), gunlukSira: 1, gunlukTarih: '2026-12-29' }); return k; };
     const acik = (p) => p.locator('#gunluk').count();
     const isaret = (p) => p.locator('#giris-gunluk-bolum .gunluk-dugme-odul').count();
     const kapat = async (p) => { await p.locator('#gunluk-kapat').tap(); await p.waitForTimeout(300); };
@@ -369,7 +404,7 @@ function hazirla({ k, baslangic }) {
     const para = (await oku(p, 'dk-lite-koleksiyon')).para;
     await dokun(p, '#takvim-odul-al', 500);
     await dokun(p, '#gunluk .gunluk-al', 500);
-    bekle((await oku(p, 'dk-lite-koleksiyon')).para > para && (await oku(p, 'dk-lite-yardim')).gunlukTarih === '2026-12-10', 'takvimden ödül alınmadı');
+    bekle((await oku(p, 'dk-lite-koleksiyon')).para > para && (await oku(p, 'dk-lite-yardim')).gunlukTarih === '2026-12-30', 'takvimden ödül alınmadı');
     while (await p.locator('.odul-ortu:not(#gunluk-bolum) .odul-tamam').count()) { await p.locator('.odul-ortu:not(#gunluk-bolum) .odul-tamam').last().tap(); await p.waitForTimeout(300); }
     bekle((await p.locator('#gunluk-bolum').count()) === 1 && (await p.locator('#takvim-odul').count()) === 0 && (await isaret(p)) === 0, 'ödül alınınca satır ya da işaret kalktı görünmüyor');
     await p.evaluate(() => document.querySelector('#gunluk-bolum-kapat').click());
@@ -383,17 +418,40 @@ function hazirla({ k, baslangic }) {
     await p.evaluate(() => { window.dkLite.listeAc('giris'); window.dkLite.haritaGeri(); });
     bekle((await acik(p)) === 1, 'gün dönünce Günlük Ödül açılmadı');
     await kapat(p);
-    // Telefonun tarihi değişip yerine gelince aynı gün yeniden açılmaz; pencere hiçbir yönde takılı kalmaz.
+    // Telefonun tarihi değişip yerine gelince aynı gün yeniden açılmaz; pencere takılı kalmaz. Bugün 1 Ocak, son ödül 30 Aralık:
+    // on gün geride ödül zaten alınmış sayılır, pencere de açılmaz (Kemal, 30 Aralık 2026); ileride açılır.
     for (const yon of [-10, 10]) {
       await kaydir(p, yon * GUN, true);
-      bekle((await acik(p)) === 1, `tarih ${yon} gün oynayınca pencere takılı kaldı`);
-      await kapat(p);
+      bekle((await acik(p)) === (yon > 0 ? 1 : 0), `tarih ${yon} gün oynayınca Günlük Ödül ${yon > 0 ? 'açılmadı' : 'yeniden açıldı'}`);
+      if (await acik(p)) await kapat(p);
       await kaydir(p, -yon * GUN, true);
       bekle((await acik(p)) === 0, `tarih ${yon} gün oynayıp yerine gelince pencere aynı gün yeniden açıldı`);
+      bekle((await isaret(p)) === 1, `tarih ${yon} gün oynayıp yerine gelince bekleyen ödül kayboldu`);
     }
     await kaydir(p, GUN, true);
     bekle((await acik(p)) === 1, 'tarih yerine geldikten sonraki gün pencere açılmadı');
     await p.context().close();
+    // Telefonun tarihi geri alınınca alınmış ödül yeniden açılmaz (Kemal, 30 Aralık 2026). Son ödül 30 Aralık'ta, 3. gün.
+    const AD = (g) => `son ödülden ${Math.abs(g)} gün ${g < 0 ? 'önce' : 'sonra'}`;
+    const TURLAR = {
+      // Geri, ileri, yine geri: son alınan güne kadar hiçbir gün ödül vermez; geçilince seri kaldığı yerden sürer.
+      'küçük oynama': [[-1, null], [0, null], [-3, null], [-2, null], [-1, null], [0, null], [1, 4]],
+      'yerine gelen saat': [[-40, null], [0, null], [1, 4]],
+      // Saati yanlışlıkla çok ileride kalmış oyuncu: düzelttiği gün ödül yok, ertesi gün var; kilitli kalmaz.
+      'düzeltilen saat': [[-40, null], [-39, 4]],
+    };
+    for (const [ad, adimlar] of Object.entries(TURLAR)) {
+      const r = await ac({ k: kayit() });
+      let simdi = 0;
+      for (const [gun, beklenen] of adimlar) {
+        await kaydir(r, (gun - simdi) * GUN, true);
+        simdi = gun;
+        const acilan = (await acik(r)) ? Number(await r.locator('#gunluk').getAttribute('data-gun')) : null;
+        bekle(acilan === beklenen && (await isaret(r)) === (beklenen ? 1 : 0), `${ad}, ${AD(gun)}: Günlük Ödül ${acilan ?? 'yok'}, beklenen ${beklenen ?? 'yok'}`);
+        if (acilan) await kapat(r);
+      }
+      await r.context().close();
+    }
     // Yeni oyuncu: 0. bölümden önce ne pencere ne satır ne işaret.
     const k = eski();
     delete k['dk-lite-ogretici'];

@@ -5,6 +5,7 @@
 // satır dizilir ve yalnız kutular kayar. 1. bölüm en üstte solda. Bölüm sayısı
 // artınca yalnız BOLUM_SAYISI değişir, kutular kendiliğinden çoğalır.
 
+import { buyukDugme } from './ekran';
 import { t } from './dil';
 import { denemeAcikMi } from './deneme';
 import { BOLUM_SAYISI, LOKASYONLAR, SAYFADA_BOLUM, YILDIZ_ESIKLERI, bolumdeYeniUrunler, bolumTuru, sonsuzLokasyonu } from './ayarlar';
@@ -207,11 +208,9 @@ export function haritaCiz(
     const not = document.createElement('div');
     not.className = 'sonsuz-not';
     not.textContent = t('Kaybedince seri biter, Aşama 1\'den yeniden başlar.');
-    const oyna = document.createElement('button');
-    oyna.className = 'dugme yesil sonsuz-oyna';
-    oyna.id = 'sonsuz-oyna';
-    oyna.textContent = g.suruyor ? t('Devam Et') : g.asama > 1 ? t('Devam Et') : t('Başla');
-    oyna.addEventListener('click', () => (g.suruyor ? s.geri() : s.sonsuzSec()));
+    // 2.0.0 düzeni: büyük mor düğme (src/ekran.ts).
+    const oyna = buyukDugme('sonsuz-oyna', '', g.suruyor || g.asama > 1 ? t('Devam et') : t('Başla'), 'mor', () => (g.suruyor ? s.geri() : s.sonsuzSec()));
+    oyna.classList.add('sonsuz-oyna');
     sonsuzKart.append(bas, asama, satirlar, serit, not, oyna);
   };
 

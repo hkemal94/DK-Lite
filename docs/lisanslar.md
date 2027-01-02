@@ -22,14 +22,25 @@ yalnız yazılı tarif kullanıldı.
 | `public/gorseller/musteriler/` | 10 müşteri, tam boy (baştan ayağa; 30 Ekim, belden yukarı çizimler örnek verilerek yeniden çizildi) | https://www.canva.com/M/MAHZZvKWZio (1–5), https://www.canva.com/M/MAHZZnt6WHU (6–10) |
 | `public/gorseller/musteriler/musteri-11.webp` … `musteri-20.webp` | 10 yeni müşteri (5 Kasım 2026 gecesi; farklı kökenler, ten renkleri, saçlar, yaşlar). Canva'nın resim üretme aracıyla yazıyla tarif edilerek çizildi, arka planı Canva'da silindi; "DK Lite çalışma (7. paket görselleri)" tasarımının 19. sayfası ("Yeni müşteriler"), Kemal'in izniyle | https://www.canva.com/M/MAHaFkfZWuE (11–15), https://www.canva.com/M/MAHaFuiDZGA (16–20); saydam hâlleri MAHaFg-nUxk, MAHaFoQyQAo |
 | `public/gorseller/musteriler/musteri-12.webp` (6 Kasım'da yeniden), `musteri-21.webp` | 12: fularlı orta yaşlı kadın (eski uzun elbiseli çizimin yerine; Kemal: "ferace sevmiyorum"); 21: yazmalı nene. Canva, yazıyla tarif edilerek; arka planı Canva'da silindi; "DK Lite çalışma" tasarımının 20. sayfası | https://www.canva.com/M/MAHaJXYWxlg (12, son hâli 6 Kasım akşamı: Kemal "12 aykırı, ötekilere benzesin"; 11, 13 ve 18 örnek verilerek öbürlerinin tarzında yeniden çizildi, arka planı Canva'da silindi, 22. sayfa, saydam MAHaKGOSjdg; önceki hâli MAHaJT1RjhU, 21. sayfa; ilk hâli MAHaJBK4npc), https://www.canva.com/M/MAHaJEeUGBY (21; saydam MAHaJM-2C6g) |
-| `public/gorseller/tezgah/dondurmaci.webp` | Tezgâhtaki dondurmacı (sarı tişört, mor önlük, mor kasket) | https://www.canva.com/M/MAHZYsbgjPQ |
+| `public/gorseller/tezgah/dondurmaci.webp` | Tezgâhtaki dondurmacı (sarı tişört, mor önlük, mor kasket). Başı 30 Aralık 2026'da temiz Ada çiziminden yenilendi, gövde Canva çizimi | Baş: Google Flow, Nano Banana 3. Gövde: https://www.canva.com/M/MAHZYsbgjPQ |
 | `public/gorseller/kulah.webp` | Bantta dondurma topunun altındaki külah | https://www.canva.com/M/MAHZYtoyWcc |
 | `public/gorseller/bar/` | Bar rafındaki kafe eşyaları: kahve makinesi, bardaklar, şeker kavanozu, külah yığını, iki şurup şişesi, saksı, kâse | https://www.canva.com/M/MAHZYp3Zon8 |
-| `public/gorseller/dondurmaci-bas.webp` | Bölümler ekranında kaldığın bölümün üstündeki dondurmacı başı (5 Kasım 2026, tasarım belgesi 0.31) | Kayıtta kaynağı yazılmamıştı (8 Aralık 2026 lisans karşılaştırmasında bulundu). Çizim `tezgah/dondurmaci.webp` ile aynı (mor kasket, yüz); oradan kesilmiş görünüyor, yani kaynak ve koşullar yukarıdaki Canva çizimiyle aynı. Ekip teyit etmedi |
+| `public/gorseller/dondurmaci-bas.webp` | Bölümler ekranında kaldığın bölümün üstündeki dondurmacı başı (5 Kasım 2026, tasarım belgesi 0.31; 30 Aralık 2026'da temiz Ada çiziminden yenilendi) | Google Flow, Nano Banana 3 |
 
 Resimler beyaz zemini silinip tek tek kesildi ve küçültüldü (ekibin kendi
 işi; Canva'dan başka araç kullanılmadı). 15 Aralık 2026'da dondurmacı başı, tezgâhtaki dondurmacı ve kostümleri, ürünler, bar eşyaları ve külahtaki beyaz zemin artıkları ekibin aracıyla (`araclar/beyaz_artik_temizle.py`) temizlendi; kaynak ve koşullar aynı. Limon topunun rengi vanilyadan
 ayrılsın diye biraz daha sarı yapıldı.
+
+## 2.0.0 çizimleri (30 Aralık 2026)
+
+Kemal'in onayladığı çizimler. Müşteri, dükkân ve liman çizimleri Google Flow ile, Nano Banana 3 modeliyle yapıldı.
+
+| Klasör / dosya | Ne | Kaynak |
+|---|---|---|
+| `public/gorseller/musteriler/` | 24 müşteri, tam boy; 01–21 oyundaki aynı numaralı kişilerin yeni çizimi, 22–24 yeni. Eski renk çeşitleri kalktı | Google Flow, Nano Banana 3 |
+| `public/gorseller/dukkan/` | Dükkân sahnesi (Ada'nın arkası) ve öndeki tezgâh şeridi | Google Flow, Nano Banana 3 |
+| `public/gorseller/liman.webp`, `liman-tam.webp` | Ana ekranın arkası: gün batımlı liman (dar ve geniş ekran) | Google Flow, Nano Banana 3 |
+| `public/gorseller/rozetler/` | 24 rozet (8 konu; bronz, gümüş, altın). 512 pikselden 288'e küçültüldü, çizim değişmedi | Kemal'in onayladığı çizimler; hangi araçla yapıldığı kayıtta yazmıyor |
 
 ## Müşteri renk çeşitleri (5 Kasım 2026)
 
@@ -150,6 +161,13 @@ klasör satırına bağlandı; yalnız `dondurmaci-bas.webp` kayıtsızdı, yuka
 | `public/gorseller/logo-yazi.webp` | Dükkânın logosu (yazı) | Kemal'in logosu; Dondurmacı Kızlar `public/gorseller/logo-yazi.webp` | Kemal'in (Kems Company) |
 | `public/gorseller/logo-kulahli.webp` | Külahlı logo (5 Kasım 2026; giriş ekranı ve bölüm sonu fişi). Yalnız 600 piksel enine küçültüldü | Kemal'in logosu (14 Ekim'de gönderdi); Dondurmacı Kızlar `public/gorseller/logo-kulahli.webp` | Kemal'in (Kems Company) |
 | `public/gorseller/duzada-games-yatay-ters.svg` | "Düzada Games" yatay logosu, ters renk (22 Aralık 2026; giriş ekranının altı) | Kems Ajans marka kiti (`marka-kiti/duzada-games/logo/duzada-games_logo-yatay-ters.svg`; Kemal 10 Aralık 2026'da onayladı); dosya değiştirilmedi | Kems Company'nin kendi markası; harfler Poppins'ten yola çevrili (SIL OFL 1.1) |
+| `public/gorseller/logo-lite.webp` | Yeni logo, "Lite" resmin içinde (30 Aralık 2026; 2.0.0 ana ekranı). Yalnız küçültüldü, saydamlık korundu | Kemal'in gönderdiği saydam logo | Kemal'in (Kems Company) |
+| `public/gorseller/ada-gulen.webp`, `ada-saskin.webp` | Ada'nın temiz çizimleri (30 Aralık 2026; 2.0.0 ana ekranı ve Kaybettin). Yalnız küçültüldü, saydamlık korundu | Kemal'in gönderdiği temiz Ada çizimleri | Kemal'in (Kems Company) |
+| `public/gorseller/liman.webp`, `liman-tam.webp` | 2.0.0 ana ekranının arkası: gün batımlı liman (30 Aralık 2026). Yalnız küçültüldü | Kemal'in onaylayıp gönderdiği çizim | Kemal'in (Kems Company) |
+| `public/gorseller/ada-sevinen.webp` | Ada'nın sevinen çizimi (30 Aralık 2026; 2.0.0 bölüm sonu). Yalnız küçültüldü, saydamlık korundu | Kemal'in gönderdiği temiz Ada çizimleri | Kemal'in (Kems Company) |
+| `public/gorseller/musteriler/musteri-01.webp` … `musteri-24.webp` | 2.0.0 müşterileri: 24 kişi, Ada'nın çizgisiyle yeni çizim (30 Aralık 2026). Olduğu gibi kondu. Eski 21 kişi ve renk, desen çeşitleri (105 dosya) ile onları üreten araçlar (`araclar/musteri_*.py`) silindi | Kemal'in onaylayıp gönderdiği çizimler | Kemal'in (Kems Company) |
+| `public/gorseller/dukkan/normal.webp`, `normal-on.webp` | 2.0.0 dükkân sahnesi: arka resim ve Ada'nın önüne gelen tezgâh şeridi (30 Aralık 2026). Yalnız webp'ye çevrildi. Eski raf eşyaları (`public/gorseller/bar/`) silindi | Kemal'in onaylayıp gönderdiği çizimler | Kemal'in (Kems Company) |
+| `src/ekran.ts` içindeki çizgi simgeler | 2.0.0 ekranlarının küçük simgeleri (geri, bölümler, günlük, mağaza, albüm, ayarlar, baştan, ev, ayrıntı) | Ekibin kendi basit çizimleri (kodla) | Kems Company |
 
 29 Ekim'de Dondurmacı Kızlar'dan alınan geçici 3B resimler (müşteriler, külahlar,
 sundae, krem şanti, yazar kasa, külah figürü, üniformalı çalışan) 7. pakette
