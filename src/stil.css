@@ -3520,14 +3520,14 @@ body:has(.son.kayip-sahne:not(.gizli)):not(:has(.giris:not(.gizli))):not(:has(.l
 .m2-sayfa-alt:empty { display: none; }
 body:has(#kok > .m2-sayfa) { background: var(--m-zemin) !important; }
 @media (max-width: 340px) {
-  .m2-sayfa-ust { padding-left: 14px; padding-right: 14px; gap: 10px; }
+  .m2-sayfa-ust { padding-left: 16px; padding-right: 16px; gap: 10px; }
   .m2-sayfa-baslik { font-size: 24px; }
-  .m2-sayfa-govde { padding-left: 14px; padding-right: 14px; }
+  .m2-sayfa-govde { padding-left: 16px; padding-right: 16px; }
   .m2-sayfa-alt { padding-left: 18px; padding-right: 18px; }
   .m2-kagit { padding-left: 18px; padding-right: 18px; }
   .m2-tente { margin-left: -18px; margin-right: -18px; }
   .giris-alt, .kayip-alt { padding-left: 18px; padding-right: 18px; }
-  .giris-ust, .kayip-ust { padding-left: 14px; padding-right: 14px; }
+  .giris-ust, .kayip-ust { padding-left: 16px; padding-right: 16px; }
   .m2-uclu { gap: 8px; }
   .m2-buyuk-alt { font-size: 22px; }
 }
@@ -3916,6 +3916,12 @@ button.gunluk-serit { cursor: pointer; }
 @media (max-width: 400px) { .yazi-buyuk .mola-bozulma .ayar-secenek { font-size: 12.5px; } }
 /* En dar telefon: günlük bölümün tarihi ("30 de dezembro") Bozulma seçenekleri ve üç yıldız afişi sığsın. */
 @media (max-width: 340px) {
+  .ust { padding-right: 16px; }
+  .sayaclar { gap: 8px; margin-right: 2px; } /* sağ pay 4 arttı; "Bölüm 1200" büyük yazıda kesilmesin */
+  /* Albüm ve Mağaza kutuları: yan pay 16 iken de uzun ad ("Achocolatado", "dondurmacısı") ortasından bölünmez. */
+  .m2-sayfa .album-izgara { column-gap: 10px; }
+  .m2-sayfa .album-urun { padding-left: 3px; padding-right: 3px; }
+  .m2-sayfa .album-ad, .yazi-buyuk .m2-sayfa .album-ad, .m2-sayfa .magaza-urun .album-ad { font-size: 11.5px; letter-spacing: -0.01em; }
   .bolum-no:not([data-gunluk=""]), .yazi-buyuk .bolum-no:not([data-gunluk=""]) { font-size: 12.5px; }
   .yazi-buyuk .uc-yildiz-afis span { font-size: 12.5px; }
   .mola-bozulma .ayar-secenek, .yazi-buyuk .mola-bozulma .ayar-secenek { font-size: 12px; }
